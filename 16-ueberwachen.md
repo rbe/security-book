@@ -60,7 +60,7 @@ Einige nützliche Abfragen:
 PS> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-1)}
 ```
 
-Die Nummer 4625 steht für eine fehlgeschlagene Anmeldung, 4624 für eine erfolgreiche. Auf macOS leistet `log show --last 1h --predicate 'process == "sshd"'` Ähnliches. [PRÜFEN: Windows- und macOS-Befehle auf aktuellen Versionen]
+Die Nummer 4625 steht für eine fehlgeschlagene Anmeldung, 4624 für eine erfolgreiche. Auf macOS leistet `log show --last 1h --predicate 'process == "sshd"'` Ähnliches. [PRÜFEN: Befehl unter macOS 26]
 
 ## 16.4 Zentral sammeln
 

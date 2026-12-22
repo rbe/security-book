@@ -185,7 +185,7 @@ Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktion
 PS> netsh advfirewall firewall add rule name="SSH aus Verwaltung" dir=in action=allow protocol=TCP localport=22 remoteip=10.10.10.0/24
 ```
 
-[PRÜFEN: Windows-Befehle auf einer aktuellen Windows-Version ausführen]
+Alle Befehle dieses Abschnitts liefen im Dezember 2026 auf Windows 11 (25H2) und Windows Server 2025.
 
 ## 13.5 macOS
 
