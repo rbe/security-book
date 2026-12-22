@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 1 und 2. Für die Übung brauchst du nur etwas zu schreiben.
 
-> **Zum Stand:** Dieses Kapitel beschreibt die Rechtslage in Deutschland im Dezember 2026 aus Sicht der Technik. Es ersetzt keine Rechtsberatung. In deiner Organisation ist die Datenschutzbeauftragte die richtige Ansprechpartnerin, sofern es eine gibt. [PRÜFEN: vor einer Veröffentlichung juristisch gegenlesen lassen]
+> **Zum Stand:** Dieses Kapitel beschreibt die Rechtslage in Deutschland im Dezember 2026 aus Sicht der Technik. Die Aussagen wurden mit den Gesetzestexten und den Veröffentlichungen der Aufsichtsbehörden abgeglichen, aber von keiner Juristin und keinem Juristen geprüft. Das Kapitel ersetzt keine Rechtsberatung. In deiner Organisation ist die Datenschutzbeauftragte die richtige Ansprechpartnerin, sofern es eine gibt.
 
 ## 3.1 Das Protokoll, das zu viel wusste
 

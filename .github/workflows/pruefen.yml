@@ -1,0 +1,92 @@
+name: pruefen
+on:
+  push:
+    branches: [feature/project-thread-lg0x8s]
+permissions:
+  contents: read
+jobs:
+  windows:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          function T($n, [scriptblock]$b) { Write-Output "=== $n"; try { & $b 2>&1 | Out-String -Width 160 } catch { Write-Output "FEHLER: $_" } }
+          T 'os' { (Get-CimInstance Win32_OperatingSystem).Caption; [Environment]::OSVersion.Version; $PSVersionTable.PSVersion.ToString() }
+          T 'help' { Get-Help Get-NetTCPConnection | Select-Object -First 12 }
+          T 'ip' { Get-NetIPAddress | Select-Object InterfaceAlias, AddressFamily, PrefixLength }
+          T 'route' { Get-NetRoute -AddressFamily IPv4 | Select-Object DestinationPrefix, NextHop, RouteMetric }
+          T 'listen' { Get-NetTCPConnection -State Listen }
+          T 'listen-name' { Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, @{n='Programm'; e={(Get-Process -Id $_.OwningProcess).ProcessName}} }
+          T 'established' { Get-NetTCPConnection -State Established | Select-Object -First 3 LocalPort, RemotePort, State }
+          T 'udp' { Get-NetUDPEndpoint | Select-Object -First 5 }
+          T 'dns' { Resolve-DnsName github.com }
+          T 'testnet' { Test-NetConnection github.com -Port 443 }
+          T 'tracert' { tracert -h 2 -w 500 github.com }
+          T 'service' { Stop-Service Spooler; Set-Service Spooler -StartupType Disabled; Get-Service Spooler | Select-Object Status, StartType }
+          T 'connprofile' { Get-NetConnectionProfile | Select-Object NetworkCategory }
+          T 'fwprofile' { Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, LogBlocked }
+          T 'sshd' { Get-WindowsCapability -Online -Name 'OpenSSH.Server*' | Select-Object Name, State; if (-not (Get-Service sshd -ErrorAction SilentlyContinue)) { Add-WindowsCapability -Online -Name 'OpenSSH.Server~~~~0.0.1.0' }; Get-Service sshd }
+          T 'setprofile' { Set-NetFirewallProfile -All -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow }
+          T 'newrule' { New-NetFirewallRule -DisplayName "SSH aus Verwaltung" -Direction Inbound `
+                -Protocol TCP -LocalPort 22 -RemoteAddress 10.10.10.0/24 -Action Allow }
+          $t = Get-Date
+          T 'search' { Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True |
+                Where-Object { ($_ | Get-NetFirewallPortFilter).LocalPort -contains '22' } |
+                Select-Object DisplayName, Profile }
+          Write-Output "search seconds: $(((Get-Date) - $t).TotalSeconds)"
+          T 'disable' { Disable-NetFirewallRule -DisplayName "SSH aus Verwaltung"; (Get-NetFirewallRule -DisplayName "SSH aus Verwaltung").Enabled }
+          T 'log' { Set-NetFirewallProfile -All -LogBlocked True; Get-NetFirewallProfile | Select-Object Name, LogBlocked, LogFileName }
+          T 'netsh' { netsh advfirewall firewall add rule name="SSH aus Verwaltung" dir=in action=allow protocol=TCP localport=22 remoteip=10.10.10.0/24 }
+          T 'export' { netsh advfirewall export "$env:RUNNER_TEMP\fw.wfw" }
+          T 'audit' { auditpol /get /subcategory:'{0CCE9215-69AE-11D9-BED3-505054503030}' }
+          T 'badlogon' { net use \\localhost\ipc$ /user:niemand falsch1 }
+          Start-Sleep 3
+          T '4625' { Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-1)} | Select-Object -First 3 TimeCreated, Id }
+          T '4624' { Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624; StartTime=(Get-Date).AddHours(-1)} | Select-Object -First 2 TimeCreated, Id }
+          exit 0
+  macos:
+    timeout-minutes: 20
+    runs-on: macos-26
+    steps:
+      - shell: bash
+        run: |
+          set +e
+          t() { echo "=== $1"; shift; "$@" 2>&1 | head -40; echo "rc=${PIPESTATUS[0]}"; }
+          t os sw_vers
+          t ifconfig ifconfig
+          t route netstat -rn -f inet
+          t rget route -n get 10.10.30.10
+          t listen sudo lsof -nP -iTCP -sTCP:LISTEN
+          t est sudo lsof -nP -iTCP -sTCP:ESTABLISHED
+          t lsofi sudo lsof -i
+          t dig dig +short github.com
+          t nc nc -vz -w 3 github.com 443
+          t tr traceroute -m 2 -w 1 github.com
+          FW=/usr/libexec/ApplicationFirewall/socketfilterfw
+          t help sudo $FW -h
+          t on sudo $FW --setglobalstate on
+          t stealth sudo $FW --setstealthmode on
+          t state sudo $FW --getglobalstate
+          t getstealth sudo $FW --getstealthmode
+          t apps sudo $FW --listapps
+          t block sudo $FW --blockapp /usr/bin/python3
+          t blockall sudo $FW --setblockall on
+          t blockalloff sudo $FW --setblockall off
+          t logmode sudo $FW --setloggingmode on
+          printf '%s\n' 'block in all' 'pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state' 'pass in inet proto icmp all icmp-type echoreq keep state' 'pass out all keep state' > $RUNNER_TEMP/labor.conf
+          t pf sudo pfctl -nvf $RUNNER_TEMP/labor.conf
+          t sshon sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
+          sleep 3
+          t sshv ssh -V
+          t sshfail ssh -o BatchMode=yes -o StrictHostKeyChecking=no niemand@localhost true
+          sleep 5
+          t logsshd log show --last 1h --predicate 'process == "sshd"'
+          t logsession log show --last 1h --predicate 'process == "sshd-session"'
+          t logbegins log show --last 1h --predicate 'process BEGINSWITH "sshd"'
+          exit 0
