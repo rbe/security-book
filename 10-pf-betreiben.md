@@ -1,18 +1,18 @@
-# Kapitel 9: pf betreiben
+# Kapitel 10: pf betreiben
 
 **Lernziel:** Nach diesem Kapitel kannst du Regeln im laufenden Betrieb ändern, Fehler anhand der Protokolle finden und den alten Stand wiederherstellen.
 
-**Voraussetzungen:** Kapitel 5, 6 und 8. Das Regelwerk aus Kapitel 8 läuft auf `fw`.
+**Voraussetzungen:** Kapitel 6, 7 und 9. Das Regelwerk aus Kapitel 9 läuft auf `fw`.
 
 > **Zum Stand:** Befehle und Syntax folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0. Alle Beispiele gelten für pf auf **OpenBSD**. [PRÜFEN: Beispiele und Fehlersuche auf OpenBSD 8.0 nachvollziehen]
 
-## 9.1 „Seit gestern geht nichts mehr“
+## 10.1 „Seit gestern geht nichts mehr“
 
 Freitag, 16 Uhr. Die Kollegin mit den Lageplänen erreicht den Kartendienst nicht mehr. „Seit gestern“, sagt sie. Gestern hat Jonas eine Regel geändert. Oder war das vorgestern? Und was genau stand vorher da?
 
-Eine Firewall einzurichten, dauert einen Tag. Betrieben wird sie zehn Jahre. In dieser Zeit entscheidet sich, ob das Regelwerk ein Plan bleibt oder zu den 140 Regeln aus Kapitel 7 verkommt. Drei Fähigkeiten machen den Unterschied: sehen, was geschieht, nachvollziehbar ändern und schnell zurückkönnen.
+Eine Firewall einzurichten, dauert einen Tag. Betrieben wird sie zehn Jahre. In dieser Zeit entscheidet sich, ob das Regelwerk ein Plan bleibt oder zu den 140 Regeln aus Kapitel 8 verkommt. Drei Fähigkeiten machen den Unterschied: sehen, was geschieht, nachvollziehbar ändern und schnell zurückkönnen.
 
-## 9.2 Sehen: das Protokoll von pf
+## 10.2 Sehen: das Protokoll von pf
 
 Regeln mit dem Wort `log` zeichnen auf. In unserem Regelwerk ist das vor allem `block log all`. pf schickt eine Kopie der Kopfdaten an die Schnittstelle `pflog0`. Der Dienst `pflogd` schreibt sie nach `/var/log/pflog`.
 
@@ -39,7 +39,7 @@ Welche Regel die Nummer 0 trägt, verrät `pfctl -vvsr`. Die Zahl hinter dem `@`
 
 ### Das Protokoll filtern
 
-Zu den Filtern aus Kapitel 5 kommen einige besondere hinzu:
+Zu den Filtern aus Kapitel 6 kommen einige besondere hinzu:
 
 ```console
 # tcpdump -n -e -ttt -i pflog0 action block and on vio1
@@ -61,7 +61,7 @@ Erwartetes Rauschen filterst du mit einer eigenen Regel ohne `log` heraus, zum B
 
 Das Protokoll enthält Adressen und damit personenbezogene Daten. Beschränke den Zugang und lege fest, wie lange du es behältst. OpenBSD räumt die Datei mit `newsyslog` regelmäßig um, die Zahl der aufgehobenen Fassungen steht in `/etc/newsyslog.conf`.
 
-## 9.3 Sehen: Zustände und Zähler
+## 10.3 Sehen: Zustände und Zähler
 
 | Frage | Befehl |
 |---|---|
@@ -80,11 +80,11 @@ Willst du einem Rechner sofort alle Verbindungen nehmen, etwa weil er sich verd�
 
 Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von dieser Adresse ausgehen. Verbindungen *zu* ihr beendest du mit `pfctl -k 0.0.0.0/0 -k 10.10.20.10`.
 
-## 9.4 Handeln: Tabellen und Grenzen
+## 10.4 Handeln: Tabellen und Grenzen
 
 ### Adressen ohne Neuladen sperren
 
-Die Tabelle `<gesperrt>` aus Kapitel 8 ist dein Schnellschalter:
+Die Tabelle `<gesperrt>` aus Kapitel 9 ist dein Schnellschalter:
 
 ```console
 # pfctl -t gesperrt -T add 203.0.113.7
@@ -115,9 +115,9 @@ Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeil
 0 * * * * /sbin/pfctl -t rateversuche -T expire 86400
 ```
 
-> **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel 4).
+> **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel 5).
 
-## 9.5 Ordnen: Anker
+## 10.5 Ordnen: Anker
 
 Ein **Anker** (anchor) ist ein Regelwerk im Regelwerk. An seiner Stelle liest pf eine eigene, getrennt verwaltete Regelsammlung:
 
@@ -137,7 +137,7 @@ Drei Dinge machen Anker nützlich:
   ```
 
 - **Befristete Regeln.** Für eine Veranstaltung lädst du Regeln in einen Anker und leerst ihn danach mit `pfctl -a veranstaltung -Fr`.
-- **Zuständigkeiten.** Verschiedene Personen pflegen verschiedene Anker. Das wird in Kapitel 13 wichtig.
+- **Zuständigkeiten.** Verschiedene Personen pflegen verschiedene Anker. Das wird in Kapitel 14 wichtig.
 
 Zwei Stolperstellen: Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du musst sie dort erneut festlegen. Und auch in Ankern gilt „die letzte passende Regel entscheidet“. Eine spätere Regel im Hauptregelwerk kann den Anker also überstimmen, wenn dort kein `quick` steht.
 
@@ -145,7 +145,7 @@ Zwei Stolperstellen: Makros aus der Hauptdatei gelten in einem Anker mit eigener
 
 Manchmal soll nicht eine Adresse, sondern ein *Mensch* etwas dürfen. `authpf` ist eine besondere Anmeldeumgebung für SSH. Solange die Sitzung offen ist, lädt sie für die Adresse dieser Person zusätzliche Regeln in den Anker `authpf/*`. Endet die Sitzung, verschwinden die Regeln und die Verbindungen. So lässt sich etwa ein Servicetechniker für zwei Stunden zulassen, ohne danach aufräumen zu müssen.
 
-## 9.6 Ändern ohne Angst
+## 10.6 Ändern ohne Angst
 
 ### Der Ablauf
 
@@ -154,7 +154,7 @@ Jede Änderung geht denselben Weg, auch die kleine am Freitagnachmittag:
 1. **Anlass notieren.** Wer möchte was, wozu, bis wann?
 2. **Plan ändern.** Matrix und Nachweistabelle zuerst.
 3. **Datei ändern** und mit `pfctl -nf` prüfen.
-4. **Laden mit Rettungsleine** aus Abschnitt 8.4.
+4. **Laden mit Rettungsleine** aus Abschnitt 9.4.
 5. **Nachweisen.** Das Neue geht, *und* das bisher Gesperrte ist es noch.
 6. **Festhalten.** Was wurde wann von wem geändert?
 
@@ -169,7 +169,7 @@ Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung. Mit `gi
 ```console
 # pkg_add git
 # mkdir -m 700 /root/firewall && cd /root/firewall && git init
-# cp /etc/pf.conf . && git add pf.conf && git commit -m "Stand nach Kapitel 8"
+# cp /etc/pf.conf . && git add pf.conf && git commit -m "Stand nach Kapitel 9"
 ```
 
 Ab jetzt kopierst du nach jeder erfolgreichen Änderung die Datei und schreibst eine Zeile dazu, *warum*. Die Frage „Was hat sich seit Mittwoch geändert?“ beantwortet dann `git log -p`.
@@ -195,13 +195,13 @@ Setze dir zweimal im Jahr einen Termin:
 
 Die Zähler beginnen bei jedem Laden von vorn. Notiere ihren Stand, bevor du etwas änderst. Und lösche eine unbenutzte Regel nicht sofort, sondern schalte sie mit einem `#` und dem Datum ab. Beschwert sich vier Wochen niemand, kommt sie weg.
 
-## 9.7 Fehlersuche mit System
+## 10.7 Fehlersuche mit System
 
 Zurück zu der Kollegin mit den Lageplänen. Statt zu raten, gehst du den Weg des Pakets entlang:
 
-![Entscheidungsbaum für die Fehlersuche an pf](09-fehlersuche.svg)
+![Entscheidungsbaum für die Fehlersuche an pf](10-fehlersuche.svg)
 
-*Abbildung 9.1: Von der Beschwerde zur Ursache in höchstens vier Schritten.*
+*Abbildung 10.1: Von der Beschwerde zur Ursache in höchstens vier Schritten.*
 
 1. **Genau beschreiben lassen.** Welcher Rechner, welches Ziel, welche Uhrzeit? „Geht nicht“ ist keine Beschreibung.
 2. **Kommt das Paket an der Firewall an?** Mitschnitt an der Eingangsschnittstelle, während der Fehler ausgelöst wird.
@@ -211,13 +211,13 @@ Zurück zu der Kollegin mit den Lageplänen. Statt zu raten, gehst du den Weg de
 
 Ist im Protokoll nichts zu sehen, obwohl gesperrt wird, fehlt an der entscheidenden Regel das `log`. Deshalb steht es bei uns gleich an der Grundregel.
 
-## 9.8 Wenn die Firewall ausfällt
+## 10.8 Wenn die Firewall ausfällt
 
 Eine einzelne Firewall ist auch ein einzelner Punkt, an dem alles hängt. OpenBSD kann zwei Geräte zu einem Paar verbinden.
 
-![Zwei Firewalls teilen sich eine Adresse, pfsync überträgt die Zustände](09-carp.svg)
+![Zwei Firewalls teilen sich eine Adresse, pfsync überträgt die Zustände](10-carp.svg)
 
-*Abbildung 9.2: Beide Firewalls teilen sich eine Adresse. Fällt die aktive aus, übernimmt die andere.*
+*Abbildung 10.2: Beide Firewalls teilen sich eine Adresse. Fällt die aktive aus, übernimmt die andere.*
 
 - **CARP** gibt beiden eine gemeinsame Adresse. Die aktive meldet sich regelmäßig. Bleibt die Meldung aus, übernimmt die andere. Für die übrigen Rechner ändert sich nichts.
 - **pfsync** überträgt laufend die Zustandstabelle. Dadurch überleben bestehende Verbindungen den Wechsel.
@@ -238,9 +238,9 @@ pass on $sync proto pfsync
 
 Zwei Hinweise aus dem PF User’s Guide solltest du ernst nehmen. Regeln beziehen sich auf die *echte* Schnittstelle (`vio0`), nicht auf `carp0`. Und pfsync ist von sich aus nicht geschützt: Verbinde die beiden Geräte dafür über ein eigenes Kabel oder sichere die Strecke mit IPsec.
 
-Für ein kleines Büro ist ein Paar oft übertrieben. Eine zweite, vorbereitete Maschine im Schrank und eine aktuelle Kopie der Konfiguration bringen dich in einer halben Stunde zurück. Wichtig ist, dass du diese halbe Stunde einmal geübt hast. In Kapitel 13 baust du das Paar im Labor auf.
+Für ein kleines Büro ist ein Paar oft übertrieben. Eine zweite, vorbereitete Maschine im Schrank und eine aktuelle Kopie der Konfiguration bringen dich in einer halben Stunde zurück. Wichtig ist, dass du diese halbe Stunde einmal geübt hast. In Kapitel 14 baust du das Paar im Labor auf.
 
-## 9.9 Die Firewall selbst pflegen
+## 10.9 Die Firewall selbst pflegen
 
 Auch die Firewall ist ein Computer mit Software.
 
@@ -250,7 +250,7 @@ Auch die Firewall ist ein Computer mit Software.
 - **Uhrzeit** über `ntpd`. Ohne richtige Zeit sind Protokolle kaum etwas wert.
 - **Keine weiteren Aufgaben.** Eine Firewall, die nebenbei Dateien verteilt, ist keine gute Firewall.
 
-## 9.10 Übung: Drei Fehler
+## 10.10 Übung: Drei Fehler
 
 Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
 
@@ -304,7 +304,7 @@ Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typi
 - Die vollständige Nachweistabelle stimmt wieder, auch die gesperrten Felder.
 - Die korrigierte Fassung liegt mit einer Begründung in der Versionsverwaltung.
 
-## 9.11 Zusammenfassung
+## 10.11 Zusammenfassung
 
 - `block log all` macht Sperren sichtbar, `tcpdump` an `pflog0` zeigt sie live mit Regelnummer.
 - Aufgezeichnet wird, was selten und bedeutsam ist.
@@ -334,11 +334,11 @@ Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typi
 
 ### Neue Begriffe
 
-Anker, pflog, Verbindungsgrenze, Rückfallplan, CARP, pfsync. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Anker, pflog, Verbindungsgrenze, Rückfallplan, CARP, pfsync. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Damit ist der Kern des Buchs abgeschlossen: Du kannst ein Netz erfassen, planen, schützen und betreiben. In Kapitel 10 öffnest du es kontrolliert wieder, und zwar für Menschen, die von unterwegs arbeiten.
+Damit ist der Kern des Buchs abgeschlossen: Du kannst ein Netz erfassen, planen, schützen und betreiben. In Kapitel 11 öffnest du es kontrolliert wieder, und zwar für Menschen, die von unterwegs arbeiten.
 
 ## Quellen
 

@@ -1,16 +1,16 @@
-# Kapitel 16: Schwachstellen und Warnmeldungen
+# Kapitel 17: Schwachstellen und Warnmeldungen
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Warnmeldung lesen und begründet entscheiden, ob du sofort, später oder gar nicht handelst.
 
-**Voraussetzungen:** Kapitel 1, 6 und 14.
+**Voraussetzungen:** Kapitel 1, 7 und 15.
 
-## 16.1 160 neue Lücken, jeden Tag
+## 17.1 160 neue Lücken, jeden Tag
 
 Jonas hat den Newsletter mit Sicherheitswarnungen abonniert. Am ersten Tag liest er jede Meldung. Am dritten überfliegt er sie. Nach zwei Wochen legt eine Regel im Postfach sie ungelesen in einen Ordner. In der sechsten Woche ist eine dabei, die das Büro betrifft.
 
 Niemand kann 160 neue Schwachstellen pro Tag beurteilen, so viele zählte das BSI zuletzt (Kapitel 1). Das muss auch niemand. Fast alle betreffen Programme, die du nicht hast. Von den übrigen ist nur ein kleiner Teil unter *deinen* Umständen gefährlich. Die Kunst besteht nicht im Lesen, sondern im schnellen, begründeten Aussortieren.
 
-## 16.2 Die Sprache der Warnmeldungen
+## 17.2 Die Sprache der Warnmeldungen
 
 ### CVE: ein Name für jede Lücke
 
@@ -44,9 +44,9 @@ Eine „mittlere“ Lücke im KEV-Katalog ist dringender als eine „kritische�
 
 Eine **Zero-Day-Lücke** (zero-day) ist eine Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt. Dagegen hilft kein Update. Dagegen helfen die Schichten aus den vorigen Kapiteln.
 
-## 16.3 Woher die Meldungen kommen
+## 17.3 Woher die Meldungen kommen
 
-Eine **Warnmeldung** (advisory) beschreibt eine Schwachstelle, betroffene Versionen und die Abhilfe. Abonniere wenige Quellen, die zu deinem Bestandsverzeichnis aus Kapitel 6 passen:
+Eine **Warnmeldung** (advisory) beschreibt eine Schwachstelle, betroffene Versionen und die Abhilfe. Abonniere wenige Quellen, die zu deinem Bestandsverzeichnis aus Kapitel 7 passen:
 
 | Quelle | Für wen |
 |---|---|
@@ -86,11 +86,11 @@ openssh-server  1:9.2p1-2+deb12u7
 
 Der Debian Security Tracker sagt für diese Schwachstelle: behoben ab `1:9.2p1-2+deb12u3` [6]. Der Server ist also nicht betroffen, obwohl die Zahl 9.2 es vermuten lässt. Automatische Scanner stolpern regelmäßig darüber. Diese Prüfung brauchst du gleich wieder.
 
-## 16.4 Entscheiden in fünf Minuten
+## 17.4 Entscheiden in fünf Minuten
 
-![Entscheidungsweg von der Meldung zur Maßnahme](16-entscheidung.svg)
+![Entscheidungsweg von der Meldung zur Maßnahme](17-entscheidung.svg)
 
-*Abbildung 16.1: Vier Fragen führen zur Frist. Die meisten Meldungen enden bei der ersten.*
+*Abbildung 17.1: Vier Fragen führen zur Frist. Die meisten Meldungen enden bei der ersten.*
 
 1. **Haben wir das?** Ein Blick ins Bestandsverzeichnis. Kein Treffer: fertig. Hier enden über 95 Prozent.
 2. **Trifft es auf unsere Version und Einstellung zu?** Dazu die Prüfung von oben. Wird die betroffene Funktion überhaupt benutzt?
@@ -121,9 +121,9 @@ Notiere, welche du gewählt hast und wann du wieder nachsiehst. Übergangslösun
 
 ### War schon jemand da?
 
-Bei einer Lücke, die bereits ausgenutzt wird, ist das Update nur die halbe Arbeit. Es schließt die Tür, wirft aber niemanden hinaus. Prüfe die Protokolle ab dem Zeitpunkt, an dem die Ausnutzung bekannt wurde, und zwar die auf der Sammelstelle. Findest du etwas, geht es mit Kapitel 19 weiter.
+Bei einer Lücke, die bereits ausgenutzt wird, ist das Update nur die halbe Arbeit. Es schließt die Tür, wirft aber niemanden hinaus. Prüfe die Protokolle ab dem Zeitpunkt, an dem die Ausnutzung bekannt wurde, und zwar die auf der Sammelstelle. Findest du etwas, geht es mit Kapitel 20 weiter.
 
-## 16.5 Suchen lassen: der Schwachstellenscan
+## 17.5 Suchen lassen: der Schwachstellenscan
 
 Beim **Schwachstellenscan** (vulnerability scan) vergleicht ein Programm deine Systeme mit einer großen Sammlung bekannter Lücken. Verbreitet und frei ist die **Greenbone Community Edition**, deren Suchmaschine OpenVAS heißt. Das BSI beschreibt sie auf seinen Seiten [7].
 
@@ -140,7 +140,7 @@ Ein erster Scan liefert leicht 200 Funde. Bevor du sie an jemanden weiterreichst
 
 1. **Zusammenfassen.** Fünfzig Funde verschwinden oft mit *einem* Update.
 2. **Fehlalarme prüfen.** Bei jedem wichtigen Fund von Hand nachsehen, ob er stimmt.
-3. **Nach Risiko ordnen,** mit den Fragen aus Abschnitt 16.4.
+3. **Nach Risiko ordnen,** mit den Fragen aus Abschnitt 17.4.
 4. **Einen Zuständigen und eine Frist** eintragen.
 5. **Nach der Behebung erneut scannen.** Erst dann ist der Fund erledigt.
 
@@ -159,7 +159,7 @@ Für einzelne Debian-Rechner genügt oft `debsecan`. Es vergleicht installierte 
 
 `--only-fixed` zeigt nur Lücken, für die es bereits eine Korrektur gibt. Ist die Liste nicht leer, fehlt ein Update.
 
-## 16.6 Ein Updateplan
+## 17.6 Ein Updateplan
 
 Ein **Updateplan** (patch management) macht aus Einzelentscheidungen eine Gewohnheit:
 
@@ -174,7 +174,7 @@ Ein **Updateplan** (patch management) macht aus Einzelentscheidungen eine Gewohn
 
 Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nicht zur Ausrede werden: Ein Update, das drei Monate „getestet“ wird, schützt drei Monate lang niemanden.
 
-## 16.7 Übung: Drei Meldungen, drei Entscheidungen
+## 17.7 Übung: Drei Meldungen, drei Entscheidungen
 
 **Teil A: Entscheiden (30 Minuten).** Drei erfundene Meldungen für das Planungsbüro. Entscheide mit den vier Fragen und lege eine Frist fest.
 
@@ -197,7 +197,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 2. Der dringendste Fall, obwohl der Wert am niedrigsten ist: nachweislich ausgenutzt *und* für jeden Besucher erreichbar. Sofort die Oberfläche aus dem Gastnetz sperren, dann aktualisieren, dann prüfen, ob schon jemand da war.
 3. Hier kannst du nicht selbst handeln, aber fragen. Schreibe dem Hoster heute: „Sind wir betroffen, und seit wann ist es behoben?“ Notiere, wann du ohne Antwort nachfragst.
 
-**Teil B:** Rechne bei Funden ohne Anmeldung mit Fehlalarmen durch zurückübertragene Korrekturen. Juice Shop selbst wird kaum bekannte CVE-Nummern zeigen, obwohl es voller Lücken steckt. Es sind eigene Programmierfehler, die in keiner Datenbank stehen. Dafür ist Kapitel 17 da.
+**Teil B:** Rechne bei Funden ohne Anmeldung mit Fehlalarmen durch zurückübertragene Korrekturen. Juice Shop selbst wird kaum bekannte CVE-Nummern zeigen, obwohl es voller Lücken steckt. Es sind eigene Programmierfehler, die in keiner Datenbank stehen. Dafür ist Kapitel 18 da.
 
 </details>
 
@@ -207,7 +207,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 - Mindestens ein Fund ist von Hand widerlegt oder bestätigt, mit Angabe der Quelle.
 - Es gibt eine schriftliche Tabelle mit Fristen, der die Leitung zugestimmt hat.
 
-## 16.8 Zusammenfassung
+## 17.8 Zusammenfassung
 
 - CVE ist ein Name, CVSS misst die Schwere, das Risiko bestimmst du.
 - „Wird ausgenutzt“ schlägt jeden Punktwert.
@@ -236,11 +236,11 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 
 ### Neue Begriffe
 
-CVE, CVSS, Warnmeldung, Errata, Zero-Day-Lücke, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+CVE, CVSS, Warnmeldung, Errata, Zero-Day-Lücke, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Bekannte Lücken in fertigen Programmen lassen sich nachschlagen. In selbst entwickelten Webanwendungen steckt etwas anderes: Fehler, die noch niemand beschrieben hat, aber fast immer demselben Muster folgen. Diese Muster hat OWASP gesammelt, und ihnen widmet sich Kapitel 17.
+Bekannte Lücken in fertigen Programmen lassen sich nachschlagen. In selbst entwickelten Webanwendungen steckt etwas anderes: Fehler, die noch niemand beschrieben hat, aber fast immer demselben Muster folgen. Diese Muster hat OWASP gesammelt, und ihnen widmet sich Kapitel 18.
 
 ## Quellen
 

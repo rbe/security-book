@@ -1,30 +1,30 @@
-# Kapitel 7: Firewalls verstehen und planen
+# Kapitel 8: Firewalls verstehen und planen
 
 **Lernziel:** Nach diesem Kapitel kannst du für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
 
-**Voraussetzungen:** Kapitel 1, 3 und 6. Lege deine Risikoliste aus Kapitel 1 bereit. Einen Rechner brauchst du diesmal kaum.
+**Voraussetzungen:** Kapitel 1, 4 und 7. Lege deine Risikoliste aus Kapitel 1 bereit. Einen Rechner brauchst du diesmal kaum.
 
-## 7.1 Hundertvierzig Regeln und keine Ahnung
+## 8.1 Hundertvierzig Regeln und keine Ahnung
 
 Als der Dienstleister des Planungsbüros in Rente geht, bekommt Jonas die Zugangsdaten der alten Firewall. Sie enthält 140 Regeln. Eine heißt „temp“, eine „test2“, eine „Hr. Krause Drucker NEU“. Herr Krause hat das Büro vor sechs Jahren verlassen. Regel 87 erlaubt alles von einer Adresse im Internet, die heute jemand anderem gehört.
 
 Jonas traut sich nicht, etwas zu löschen, denn irgendetwas könnte davon abhängen. So bleibt alles, wie es ist, und morgen kommt Regel 141 dazu.
 
-Das Problem ist nicht die Technik. Die Firewall tut genau, was in den Regeln steht. Es fehlt der *Plan*, an dem man die Regeln messen könnte. Dieses Kapitel handelt deshalb nicht von Befehlen, sondern von Entscheidungen. Die Übersetzung in Befehle ist danach, in Kapitel 8, überraschend einfach.
+Das Problem ist nicht die Technik. Die Firewall tut genau, was in den Regeln steht. Es fehlt der *Plan*, an dem man die Regeln messen könnte. Dieses Kapitel handelt deshalb nicht von Befehlen, sondern von Entscheidungen. Die Übersetzung in Befehle ist danach, in Kapitel 9, überraschend einfach.
 
-## 7.2 Was eine Firewall tut
+## 8.2 Was eine Firewall tut
 
 Eine Firewall steht zwischen Netzen und entscheidet für jedes Paket: durchlassen oder nicht. Drei Techniken sind dafür üblich.
 
-**Paketfilter** (packet filter). Er liest die äußeren Umschläge aus Kapitel 3: Von welcher Adresse, zu welcher Adresse, welches Protokoll, welcher Port? Er ist schnell und berechenbar. Den Inhalt kennt er nicht.
+**Paketfilter** (packet filter). Er liest die äußeren Umschläge aus Kapitel 4: Von welcher Adresse, zu welcher Adresse, welches Protokoll, welcher Port? Er ist schnell und berechenbar. Den Inhalt kennt er nicht.
 
 **Zustandsverfolgung** (stateful inspection). Der Paketfilter merkt sich, welche Verbindungen erlaubt aufgebaut wurden. Antworten auf eine erlaubte Anfrage dürfen ohne eigene Regel zurück. Alle heutigen Paketfilter arbeiten so, auch pf.
 
 **Application-Layer-Firewall.** Sie versteht einzelne Anwendungsprotokolle und kann entscheiden: Diese Webadresse ja, jene nein. Dafür muss sie den Inhalt sehen. Bei verschlüsseltem Verkehr geht das nur, wenn sie ihn unterwegs entschlüsselt, und das ist ein tiefer Eingriff mit eigenen Risiken.
 
-![Zustandstabelle: Die Anfrage erzeugt einen Eintrag, die Antwort passt dazu, eine fremde Anfrage nicht](07-zustandstabelle.svg)
+![Zustandstabelle: Die Anfrage erzeugt einen Eintrag, die Antwort passt dazu, eine fremde Anfrage nicht](08-zustandstabelle.svg)
 
-*Abbildung 7.1: Nur die erste Anfrage braucht eine Regel. Die Antwort passt zum gemerkten Zustand.*
+*Abbildung 8.1: Nur die erste Anfrage braucht eine Regel. Die Antwort passt zum gemerkten Zustand.*
 
 Aus der Zustandsverfolgung folgt eine wichtige Vereinfachung für die Planung: **Du planst nur, wer eine Verbindung *beginnen* darf.** Um Antworten kümmert sich die Firewall.
 
@@ -39,7 +39,7 @@ Erinnere dich an den Vorfall aus Kapitel 1. Die Firewall hatte alles richtig gem
 
 Sie verkleinert die Angriffsfläche. Das ist viel, aber nicht alles.
 
-## 7.3 Vier Grundsätze
+## 8.3 Vier Grundsätze
 
 ### Grundsatz 1: Verboten ist, was nicht erlaubt ist
 
@@ -53,9 +53,9 @@ Eine **Zone** (zone) ist ein Netzbereich, dessen Geräte ähnlich vertrauenswür
 
 Die bekannteste Zone ist die **DMZ** (demilitarized zone). Darin stehen Dienste, die von außen erreichbar sein müssen. Man geht davon aus, dass eines Tages einer davon übernommen wird. Deshalb darf die DMZ selbst fast nichts, vor allem keine Verbindungen ins interne Netz beginnen.
 
-![Drei Zonen mit erlaubten und gesperrten Verbindungsrichtungen](07-zonen.svg)
+![Drei Zonen mit erlaubten und gesperrten Verbindungsrichtungen](08-zonen.svg)
 
-*Abbildung 7.2: Pfeile zeigen, wer eine Verbindung beginnen darf. Von der DMZ geht kein Pfeil aus.*
+*Abbildung 8.2: Pfeile zeigen, wer eine Verbindung beginnen darf. Von der DMZ geht kein Pfeil aus.*
 
 ### Grundsatz 3: Auch der Weg nach draußen ist ein Weg
 
@@ -70,13 +70,13 @@ Viele kleine Netze sperren alles von außen und erlauben alles von innen. Schads
 
 Eine Regel ohne Begründung kann niemand mehr löschen. Notiere zu jeder: *Wozu? Wer hat sie verlangt? Wer ist zuständig? Bis wann?* Befristete Regeln bekommen ein Ablaufdatum, keinen Namen mit „temp“.
 
-## 7.4 Zwei verbreitete Irrtümer
+## 8.4 Zwei verbreitete Irrtümer
 
 **„Wir haben NAT, also sind wir geschützt.“** Bei der Adressübersetzung, kurz **NAT**, treten alle internen Rechner nach außen unter einer gemeinsamen Adresse auf. Als Nebenwirkung kommen unaufgeforderte Verbindungen von außen meist nicht an, weil der Router nicht weiß, für wen sie bestimmt sind. Das ist aber eine Folge knapper Adressen und kein Schutzkonzept. Es regelt nicht, wer nach außen darf, es unterscheidet keine Zonen, und eine **Portweiterleitung** (port forwarding) durchbricht es gezielt. Bei IPv6 gibt es in der Regel kein NAT. Wer sich darauf verlassen hat, steht dort plötzlich offen da.
 
 **„IPv6 benutzen wir nicht.“** Deine Geräte benutzen es wahrscheinlich doch, denn heutige Betriebssysteme schalten es von selbst ein. Plane IPv6 entweder richtig mit, also mit denselben Regeln wie für IPv4, oder sperre es ausdrücklich. Ignorieren ist die einzige falsche Antwort.
 
-## 7.5 Vom Bedarf zur Regelmatrix
+## 8.5 Vom Bedarf zur Regelmatrix
 
 Jetzt wird geplant, und zwar in fünf Schritten.
 
@@ -114,7 +114,7 @@ Für unser Labor ergibt sich:
 | **Gastnetz** | Ping (2) | – | entfällt | Anwendung 3000 (5) |
 | **DMZ** | Ping (2) | – | – | entfällt |
 
-„Entfällt“ steht in der Diagonale, weil Verkehr innerhalb einer Zone gar nicht über die Firewall läuft. Das ist kein Freibrief, sondern eine Lücke, um die sich Kapitel 12 kümmert.
+„Entfällt“ steht in der Diagonale, weil Verkehr innerhalb einer Zone gar nicht über die Firewall läuft. Das ist kein Freibrief, sondern eine Lücke, um die sich Kapitel 13 kümmert.
 
 Schau dir die vielen Striche an. In einer guten Matrix überwiegen sie. Ein Feld mit „alles“ ist ein Zeichen, dass Schritt 2 übersprungen wurde.
 
@@ -149,7 +149,7 @@ Jedes Feld der Matrix ist eine Behauptung, und du weißt schon, wie man sie prü
 
 Diese Tabelle ist der wertvollste Teil des Plans. Wer sie *vorher* schreibt, prüft später gegen die Absicht. Wer erst scannt und dann überlegt, findet zu jedem Ergebnis eine Erklärung.
 
-## 7.6 Verwerfen oder ablehnen?
+## 8.6 Verwerfen oder ablehnen?
 
 Wird ein Paket gesperrt, gibt es zwei Möglichkeiten:
 
@@ -164,15 +164,15 @@ Ein verbreiteter Kompromiss: nach außen verwerfen, nach innen ablehnen. Eigene 
 
 Im Labor verwerfen wir. So unterscheidet sich „die Firewall sperrt“ in nmap eindeutig von „niemand lauscht“.
 
-## 7.7 Wohin mit der Firewall?
+## 8.7 Wohin mit der Firewall?
 
 **Eine Firewall mit mehreren Anschlüssen** ist für kleine Netze der übliche Aufbau. Jede Zone hängt an einer eigenen Schnittstelle. So ist auch unser Labor gebaut. Vorteil: ein Regelwerk, ein Gerät. Nachteil: Fällt es aus, steht alles, und ein Fehler darin betrifft alle Zonen.
 
 **Zwei Firewalls hintereinander** trennen Internet, DMZ und internes Netz. Ein Einbruch in die äußere öffnet nicht gleich das Innere. Das BSI empfiehlt für höhere Anforderungen einen Aufbau aus Paketfilter, Anwendungsprüfung und Paketfilter, kurz P-A-P. Der Aufwand lohnt sich ab einer gewissen Größe.
 
-**Zwei gleiche Firewalls nebeneinander** erhöhen nicht die Sicherheit, aber die Verfügbarkeit. Fällt eine aus, übernimmt die andere. Mehr dazu in den Kapiteln 9 und 13.
+**Zwei gleiche Firewalls nebeneinander** erhöhen nicht die Sicherheit, aber die Verfügbarkeit. Fällt eine aus, übernimmt die andere. Mehr dazu in den Kapiteln 10 und 14.
 
-## 7.8 Der Plan auf einer Seite
+## 8.8 Der Plan auf einer Seite
 
 Ein vollständiger Firewallplan für ein kleines Netz enthält:
 
@@ -185,11 +185,11 @@ Ein vollständiger Firewallplan für ein kleines Netz enthält:
 
 Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änderung beginnt in der Matrix, nicht auf der Kommandozeile.
 
-## 7.9 Übung: Deine Regelmatrix
+## 8.9 Übung: Deine Regelmatrix
 
-**Teil A: Labor (20 Minuten).** Übernimm die Matrix aus Abschnitt 7.5 und ergänze eine Anforderung: Vom LAN aus soll `gast` per SSH verwaltet werden können. Passe Matrix, Begründung und Nachweistabelle an.
+**Teil A: Labor (20 Minuten).** Übernimm die Matrix aus Abschnitt 8.5 und ergänze eine Anforderung: Vom LAN aus soll `gast` per SSH verwaltet werden können. Passe Matrix, Begründung und Nachweistabelle an.
 
-**Teil B: Dein Netz (60 Minuten).** Plane die Zonen für dein eigenes Netz, dein Büro oder das Planungsbüro. Verwende dein Bestandsverzeichnis aus Kapitel 6. Höchstens fünf Zonen, die Firewall als eigene Spalte.
+**Teil B: Dein Netz (60 Minuten).** Plane die Zonen für dein eigenes Netz, dein Büro oder das Planungsbüro. Verwende dein Bestandsverzeichnis aus Kapitel 7. Höchstens fünf Zonen, die Firewall als eigene Spalte.
 
 **Teil C: Gegenprobe (15 Minuten).** Nimm die fünf Risiken aus Kapitel 1. Welche verringert deine Matrix, welche nicht? Schreibe zu jedem nicht abgedeckten, wo die Lösung stattdessen liegt.
 
@@ -215,7 +215,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 - Zu jedem Feld gibt es einen erwarteten nmap-Zustand.
 - IPv6 kommt vor.
 
-## 7.10 Zusammenfassung
+## 8.10 Zusammenfassung
 
 - Eine Firewall setzt einen Plan um. Ohne Plan sammelt sie nur Regeln.
 - Dank Zustandsverfolgung planst du nur, wer Verbindungen beginnen darf.
@@ -244,11 +244,11 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 ### Neue Begriffe
 
-Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone, DMZ, Netzsegmentierung, NAT, Portweiterleitung, Regelmatrix. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone, DMZ, Netzsegmentierung, NAT, Portweiterleitung, Regelmatrix. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Der Plan steht. In Kapitel 8 wird aus der Matrix eine Datei mit etwa zwanzig Zeilen, und aus der Nachweistabelle ein bestandener Test.
+Der Plan steht. In Kapitel 9 wird aus der Matrix eine Datei mit etwa zwanzig Zeilen, und aus der Nachweistabelle ein bestandener Test.
 
 ## Quellen
 

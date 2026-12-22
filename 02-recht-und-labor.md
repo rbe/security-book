@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du entscheiden, ob ein Test erlaubt ist, und besitzt ein abgeschottetes Labor, in dem du alles aus diesem Buch ausprobieren darfst.
 
-**Voraussetzungen:** Kapitel 1. Für das Labor brauchst du einen Rechner, auf dem Proxmox VE bereits läuft, und Zugang zu dessen Kommandozeile. Netzwerkbegriffe erklärt Kapitel 3 genauer. Hier genügt es, den Schritten zu folgen.
+**Voraussetzungen:** Kapitel 1. Für das Labor brauchst du einen Rechner, auf dem Proxmox VE bereits läuft, und Zugang zu dessen Kommandozeile. Netzwerkbegriffe erklärt Kapitel 4 genauer. Hier genügt es, den Schritten zu folgen.
 
 > **Zum Stand:** Der rechtliche Teil beschreibt das deutsche Recht im Dezember 2026 und ersetzt keine Rechtsberatung. In Österreich und der Schweiz gelten andere Vorschriften. Die Befehle für Proxmox, Debian und Podman folgen der jeweiligen Dokumentation, wurden für diese Fassung aber noch nicht auf einem echten Server durchgespielt. [PRÜFEN: Labor einmal vollständig nachbauen]
 
@@ -154,7 +154,7 @@ Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür ein
 | Was bekomme ich? | Eine Zusammenfassung für die Leitung und einen technischen Teil mit Funden, Einstufung und Empfehlungen |
 | Wie oft? | Alle zwei bis drei Jahre, möglichst mit wechselnden Prüfern |
 
-Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel 6 bis 16 ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
+Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel 7 bis 17 ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
 
 ## 2.5 Daten, die du nebenbei siehst
 
@@ -162,7 +162,7 @@ Wer Netzverkehr mitschneidet, sieht mehr als Technik: wer wann welche Seite aufr
 
 **Das Fernmeldegeheimnis** steht in § 3 des Gesetzes mit dem sperrigen Kürzel TDDDG [10]. Es verpflichtet Anbieter von Telekommunikationsdiensten. Sie dürfen sich vom Inhalt und von den Umständen der Kommunikation nur so viel Kenntnis verschaffen, wie für den Betrieb und den Schutz ihrer Technik nötig ist. Geschützt ist schon die Tatsache, dass jemand kommuniziert hat. Ob auch ein Arbeitgeber oder eine Hochschule als Anbieter gilt, ist eine Rechtsfrage, die du vorab klären lassen solltest. [PRÜFEN]
 
-**Der Datenschutz** gilt, sobald sich Daten einer Person zuordnen lassen. Bei IP-Adressen im Firmennetz ist das meist der Fall. Du brauchst dann einen Zweck, eine Rechtsgrundlage und eine Löschfrist. In Betrieben und Behörden redet häufig auch die Personalvertretung mit. [PRÜFEN]
+**Der Datenschutz** gilt, sobald sich Daten einer Person zuordnen lassen. Bei IP-Adressen im Firmennetz ist das meist der Fall. Du brauchst dann einen Zweck, eine Rechtsgrundlage und eine Löschfrist. In Betrieben und Behörden redet häufig auch die Personalvertretung mit. Wie du damit arbeitest, zeigt Kapitel 3.
 
 Für die Praxis helfen vier Gewohnheiten:
 
@@ -196,16 +196,16 @@ Unser Labor bildet das Planungsbüro im Kleinen nach. Es hat drei Netze und vier
 
 | Maschine | System | Netz | Adresse | Aufgabe |
 |---|---|---|---|---|
-| `fw` | OpenBSD 8.0 | alle drei | jeweils `.1` | Firewall, ab Kapitel 8 im Einsatz |
+| `fw` | OpenBSD 8.0 | alle drei | jeweils `.1` | Firewall, ab Kapitel 9 im Einsatz |
 | `admin` | Debian 13 | LAN, `10.10.10.0/24` | `10.10.10.10` | Dein Arbeitsplatz mit den Werkzeugen |
 | `gast` | Debian 13 | Gastnetz, `10.10.20.0/24` | `10.10.20.10` | Spielt den Besucher |
 | `web` | Debian 13 mit Podman | DMZ, `10.10.30.0/24` | `10.10.30.10` | Betreibt verwundbare Übungsanwendungen |
 
-Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen. Warum man sie abtrennt, erklärt Kapitel 7.
+Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen. Warum man sie abtrennt, erklärt Kapitel 8.
 
-**Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Für die Überwachungswerkzeuge in Kapitel 15 solltest du mehr einplanen. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
+**Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Für die Überwachungswerkzeuge in Kapitel 16 solltest du mehr einplanen. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
 
-**Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 11 braucht echte Funkhardware. Eine Windows-Maschine kannst du später ergänzen. Kapitel 12 sagt, wann.
+**Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 12 braucht echte Funkhardware. Eine Windows-Maschine kannst du später ergänzen. Kapitel 13 sagt, wann.
 
 ### Virtuelle Maschine oder Container?
 
@@ -291,7 +291,7 @@ Lade das Installationsabbild und die Prüfsummen in das Verzeichnis, in dem Prox
 install80.iso: OK
 ```
 
-Steht dort nicht `OK`, lösche die Datei und lade sie neu. Die Prüfsumme erkennt Übertragungsfehler. Gegen eine Manipulation auf dem Server hilft sie nicht, denn ein Angreifer könnte beide Dateien austauschen. Dafür gibt es bei OpenBSD digitale Signaturen, die mit dem Programm `signify` geprüft werden. Wie das funktioniert, zeigt Kapitel 4.
+Steht dort nicht `OK`, lösche die Datei und lade sie neu. Die Prüfsumme erkennt Übertragungsfehler. Gegen eine Manipulation auf dem Server hilft sie nicht, denn ein Angreifer könnte beide Dateien austauschen. Dafür gibt es bei OpenBSD digitale Signaturen, die mit dem Programm `signify` geprüft werden. Wie das funktioniert, zeigt Kapitel 5.
 
 Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir anders lauten.
 
@@ -318,7 +318,7 @@ Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir and
 | Benutzer anlegen | ja, einen eigenen Benutzer |
 | Quelle der Dateien | `cd0`, das Abbild enthält alles Nötige |
 
-Dass keine Internetverbindung besteht, stört nicht. Starte nach der Installation neu und melde dich an. Die Adressen stehen in drei kleinen Dateien, die du dir ansehen solltest, weil du ihnen in Kapitel 8 wieder begegnest:
+Dass keine Internetverbindung besteht, stört nicht. Starte nach der Installation neu und melde dich an. Die Adressen stehen in drei kleinen Dateien, die du dir ansehen solltest, weil du ihnen in Kapitel 9 wieder begegnest:
 
 ```console
 # cat /etc/hostname.vio0
@@ -411,7 +411,7 @@ $ curl -sI http://10.10.30.10:3000 | head -1
 HTTP/1.1 200 OK
 ```
 
-Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. Mehr machen wir damit vorerst nicht. In Kapitel 17 wird sie zur Hauptperson.
+Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. Mehr machen wir damit vorerst nicht. In Kapitel 18 wird sie zur Hauptperson.
 
 ### Schritt 6: Der Weg zurück
 
@@ -540,11 +540,11 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 
 ### Neue Begriffe
 
-Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container, IS-Penetrationstest. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container, IS-Penetrationstest. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du hast jetzt einen Ort, an dem Fehler nichts kosten. Kapitel 3 erklärt, was du beim Aufbau schon benutzt hast: Adressen, Netze und Ports. Dort findest du auch heraus, welche Dienste auf deinem Rechner lauschen.
+Du hast jetzt einen Ort, an dem Fehler nichts kosten. Bevor die Technik beginnt, fehlt noch ein Blick auf die Menschen, deren Daten durch dein Netz laufen. Kapitel 3 zeigt, was der Datenschutz von dir verlangt und warum er oft dasselbe will wie die IT-Sicherheit, aber nicht immer.
 
 ## Quellen
 

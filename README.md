@@ -4,10 +4,10 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 
 ## Stand
 
-- 19 von 20 Kapiteln sind geschrieben. **Kapitel 18 ist ein Platzhalter.**
+- 20 von 21 Kapiteln sind geschrieben. **Kapitel 19 ist ein Platzhalter.**
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf.
-- Befehle für OpenBSD pf, Proxmox, WireGuard, Windows und macOS wurden noch nicht ausgeführt.
-- Die rechtlichen Abschnitte (Kapitel 2 und 19) sind nicht juristisch geprüft.
+- Befehle für OpenBSD pf und httpd, Proxmox, WireGuard, YubiKey, Windows und macOS wurden noch nicht ausgeführt.
+- Die rechtlichen Abschnitte (Kapitel 2, 3 und 20) sind nicht juristisch geprüft.
 
 ## Bauen
 
@@ -27,7 +27,7 @@ $ make help       # alle Ziele
 
 | Pfad | Inhalt |
 |---|---|
-| `01-*.md` bis `20-*.md` | Kapitel, je mit Übung, Kontrollfragen und Quellen |
+| `01-*.md` bis `21-*.md` | Kapitel, je mit Übung, Kontrollfragen und Quellen |
 | `NN-*.svg` | Diagramme zum Kapitel NN |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts und Anweisungen |
@@ -36,4 +36,4 @@ $ make help       # alle Ziele
 Zwei Dateigruppen werden erzeugt und nicht von Hand geändert:
 
 - Diagramme ab Kapitel 3: `tools/diagramme.py` ändern, dann `python3 tools/diagramme.py`
-- `20-glossar.md`: `tools/glossar.txt` ändern, dann `python3 tools/glossar.py`. Das Skript prüft, ob die Begriffe zu den Kapiteln passen.
+- `21-glossar.md`: `tools/glossar.txt` ändern, dann `python3 tools/glossar.py`. Das Skript prüft, ob die Begriffe zu den Kapiteln passen.

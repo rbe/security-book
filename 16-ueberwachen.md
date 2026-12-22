@@ -1,22 +1,22 @@
-# Kapitel 15: Überwachen und erkennen
+# Kapitel 16: Überwachen und erkennen
 
 **Lernziel:** Nach diesem Kapitel kannst du Protokolle zentral sammeln und eine Alarmregel anlegen, die nachweislich auslöst und im Alltag ruhig bleibt.
 
-**Voraussetzungen:** Kapitel 5, 6, 9 und 14. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt 2.5, denn Überwachung betrifft immer auch Menschen.
+**Voraussetzungen:** Kapitel 6, 7, 10 und 15. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt 2.5, denn Überwachung betrifft immer auch Menschen.
 
-## 15.1 Die Warnung, die niemand sah
+## 16.1 Die Warnung, die niemand sah
 
-Am ersten Tag des Angriffs in Kapitel 13 schlug auf einem Laborrechner der Virenschutz an. Die Meldung erschien auf dem Bildschirm *dieses* Rechners. Davor saß, aus der Ferne, der Angreifer. Er klickte sie weg. Bis das Rechenzentrum etwas bemerkte, vergingen sechs Tage.
+Am ersten Tag des Angriffs in Kapitel 14 schlug auf einem Laborrechner der Virenschutz an. Die Meldung erschien auf dem Bildschirm *dieses* Rechners. Davor saß, aus der Ferne, der Angreifer. Er klickte sie weg. Bis das Rechenzentrum etwas bemerkte, vergingen sechs Tage.
 
 Die Erkennung hatte funktioniert. Es fehlte der Weg von der Meldung zu einem Menschen, der etwas tun kann. Genau darum geht es beim Überwachen, und nicht um möglichst viele Daten oder bunte Anzeigetafeln:
 
 > Etwas geschieht. Es wird aufgezeichnet. Die Aufzeichnung kommt an einen sicheren Ort. Jemand oder etwas erkennt das Auffällige. Ein Mensch erfährt es. Er weiß, was zu tun ist.
 
-![Der Weg vom Ereignis über Protokoll, Sammelstelle und Regel zum Menschen](15-protokollwege.svg)
+![Der Weg vom Ereignis über Protokoll, Sammelstelle und Regel zum Menschen](16-protokollwege.svg)
 
-*Abbildung 15.1: Sechs Glieder einer Kette. Fehlt eines, sind die übrigen umsonst.*
+*Abbildung 16.1: Sechs Glieder einer Kette. Fehlt eines, sind die übrigen umsonst.*
 
-## 15.2 Was sich aufzuzeichnen lohnt
+## 16.2 Was sich aufzuzeichnen lohnt
 
 **Protokollierung** (logging) kostet Speicher, Zeit und Vertrauen. Beginne nicht mit der Frage „Was können wir alles aufzeichnen?“, sondern mit deiner Risikoliste aus Kapitel 1: *Woran würde ich merken, dass Risiko 1 gerade eintritt?*
 
@@ -33,13 +33,13 @@ Die Fehlschläge zeichnen fast alle auf. Vergiss die Erfolge nicht: Interessant 
 
 ### Wie lange aufheben?
 
-Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet den Anfang nicht mehr. Dem steht der Datenschutz entgegen. Ein verbreiteter Rahmen liegt bei etwa 90 Tagen. Für Einrichtungen des Bundes regelt das ein Mindeststandard des BSI [1]. Lege Zweck, Dauer und Zugriffsrechte schriftlich fest, *bevor* du sammelst. [PRÜFEN: Vorgaben für die eigene Organisation]
+Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet den Anfang nicht mehr. Dem steht der Datenschutz entgegen. Ein verbreiteter Rahmen liegt bei etwa 90 Tagen. Für Einrichtungen des Bundes regelt das ein Mindeststandard des BSI [1]. Lege Zweck, Dauer und Zugriffsrechte schriftlich fest, *bevor* du sammelst. Eine Vorlage dafür und die Frage, ob du eine Datenschutz-Folgenabschätzung brauchst, findest du in Kapitel 3. [PRÜFEN: Vorgaben für die eigene Organisation]
 
 ### Die Zeit
 
 Ohne **Zeitabgleich** (time synchronization) lassen sich Ereignisse mehrerer Rechner nicht zu einer Geschichte zusammensetzen. Alle Systeme beziehen ihre Zeit aus derselben Quelle, und Protokolle tragen am besten die Weltzeit UTC. Der Bericht aus der Fallstudie macht das vor.
 
-## 15.3 Wo die Protokolle liegen
+## 16.3 Wo die Protokolle liegen
 
 | System | Ort | Lesen mit |
 |---|---|---|
@@ -62,7 +62,7 @@ PS> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-
 
 Die Nummer 4625 steht für eine fehlgeschlagene Anmeldung, 4624 für eine erfolgreiche. Auf macOS leistet `log show --last 1h --predicate 'process == "sshd"'` Ähnliches. [PRÜFEN: Windows- und macOS-Befehle auf aktuellen Versionen]
 
-## 15.4 Zentral sammeln
+## 16.4 Zentral sammeln
 
 Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreifer. In der Fallstudie wurden die Aufzeichnungen des VPN mitverschlüsselt. Schicke sie deshalb laufend an eine **Sammelstelle**, die
 
@@ -101,7 +101,7 @@ Im Labor läuft das unverschlüsselt. In einem echten Netz benutzt du TLS, bei O
 > # find /var/log/entfernt -mindepth 1 -maxdepth 1 -type d ! -newermt "$(date +%F)"
 > ```
 
-## 15.5 Angriffe im Netz erkennen
+## 16.5 Angriffe im Netz erkennen
 
 Eine **Angriffserkennung** (intrusion detection, kurz IDS) betrachtet den Verkehr und meldet Auffälliges. Eine **Angriffsverhinderung** (intrusion prevention, IPS) sitzt *im* Weg und kann ihn unterbrechen. Beginne immer mit der Erkennung. Eine falsche Regel erzeugt dann nur eine überflüssige Meldung und keinen Ausfall.
 
@@ -112,9 +112,9 @@ Zwei Programme ergänzen sich:
 
 ### Wohin mit dem Sensor?
 
-![Sensor vor und hinter der Firewall im Vergleich](15-sensorplatz.svg)
+![Sensor vor und hinter der Firewall im Vergleich](16-sensorplatz.svg)
 
-*Abbildung 15.2: Vor der Firewall sieht der Sensor alles und meldet ständig. Dahinter sieht er, was durchkam.*
+*Abbildung 16.2: Vor der Firewall sieht der Sensor alles und meldet ständig. Dahinter sieht er, was durchkam.*
 
 Vor der Firewall siehst du jeden Versuch aus dem Internet. Das ist beeindruckend und nutzlos, denn du kannst nichts daraus ableiten. Der beste erste Platz ist an der Grenze *zwischen* den internen Zonen. Dort ist Ruhe der Normalfall und jede Meldung bedeutsam.
 
@@ -156,7 +156,7 @@ In unserem Versuch blieb das Protokoll **leer**. Der Scan hat dasselbe herausgef
 
 Das ist kein Fehler der Regel, sondern eine Grenze jeder Schwelle. Senkst du sie auf fünf Anfragen in zehn Minuten, erwischst du den langsamen Scan, aber auch jeden Browser. Du kannst sie nicht abschaffen, nur bewusst wählen. Und du kannst eine zweite Regel danebenstellen, die anders hinsieht: In der DMZ hat ein *Arbeitsplatz* an Port 113 nie etwas zu suchen, auch nicht einmal pro Woche. Solche Regeln auf Unmögliches brauchen keine Schwelle.
 
-## 15.6 Fehlalarme und Normalzustand
+## 16.6 Fehlalarme und Normalzustand
 
 Jede Erkennung macht zwei Arten von Fehlern:
 
@@ -188,7 +188,7 @@ Jede Regel, die ein Mensch zu sehen bekommt, muss drei Fragen bestehen:
 
 Jeder davon hätte in der Fallstudie früher als am sechsten Tag jemanden geweckt.
 
-## 15.7 Rechner überwachen mit Wazuh
+## 16.7 Rechner überwachen mit Wazuh
 
 Mit einigen Dutzend Rechnern wird das Durchsuchen von Textdateien mühsam. Ein **SIEM** (Security Information and Event Management) sammelt Meldungen vieler Quellen, verknüpft sie und zeigt sie an einer Stelle. **Wazuh** ist ein verbreitetes freies System dieser Art. Auf den überwachten Rechnern läuft ein Agent, in der Mitte stehen Server, Speicher und Oberfläche. Der Agent erkennt unter anderem veränderte Systemdateien, auffällige Anmeldungen und bekannte Schwachstellen.
 
@@ -198,9 +198,9 @@ Drei Hinweise, bevor du loslegst:
 - **Achte auf die Version.** Wazuh 5.0 ist am 15. Dezember 2026 erschienen und hat den Aufbau grundlegend verändert [2]. Viele Anleitungen beschreiben noch die Version 4. Halte dich an die offizielle Dokumentation *deiner* Version und gib einer neuen Hauptversion ein paar Monate, bevor du sie im Betrieb einsetzt.
 - **Ein SIEM ersetzt keine Fragen.** Es liefert vom ersten Tag an Hunderte Meldungen. Beginne mit den sechs Alarmen von oben und schalte den Rest stumm, bis du ihn verstehst.
 
-Für ein Netz von der Größe des Planungsbüros reicht oft die einfache Sammelstelle aus Abschnitt 15.4 und eine tägliche E-Mail.
+Für ein Netz von der Größe des Planungsbüros reicht oft die einfache Sammelstelle aus Abschnitt 16.4 und eine tägliche E-Mail.
 
-## 15.8 Vom Alarm zum Menschen
+## 16.8 Vom Alarm zum Menschen
 
 Die besten Regeln nützen nichts ohne die letzten beiden Glieder der Kette.
 
@@ -217,10 +217,10 @@ Heißt:   Ein Server in der DMZ versucht, was er nie darf.
 Prüfen:  pflog: welche Quelle, welches Ziel, seit wann?
          Hat heute jemand am Server gearbeitet?
 Handeln: Kein geplanter Grund? Server in die Tabelle <gesperrt>,
-         Zustände beenden, NICHT ausschalten. Weiter mit Kapitel 19.
+         Zustände beenden, NICHT ausschalten. Weiter mit Kapitel 20.
 ```
 
-## 15.9 Übung: Ein Alarm, der trifft
+## 16.9 Übung: Ein Alarm, der trifft
 
 **Teil A: Sammeln (60 Minuten).** Richte `wacht` ein und lass `fw`, `gast` und `web` dorthin protokollieren. Ergänze Matrix und Regeln. Nachweis: Eine fehlgeschlagene SSH-Anmeldung auf `web` erscheint auf `wacht`.
 
@@ -230,7 +230,7 @@ Handeln: Kein geplanter Grund? Server in die Tabelle <gesperrt>,
 
 **Teil D: Das Unmögliche melden (30 Minuten).** Schreibe eine Regel ohne Schwelle, die nur bei etwas anschlägt, das laut deiner Matrix nie vorkommen darf. Löse sie aus.
 
-**Teil E: Der Zettel (15 Minuten).** Schreibe zu deinem besten Alarm den Zettel aus Abschnitt 15.8. Gib ihn jemandem, der nicht dabei war. Versteht die Person, was zu tun ist?
+**Teil E: Der Zettel (15 Minuten).** Schreibe zu deinem besten Alarm den Zettel aus Abschnitt 16.8. Gib ihn jemandem, der nicht dabei war. Versteht die Person, was zu tun ist?
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -254,7 +254,7 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 - Eine Woche Alltagsbetrieb erzeugt höchstens zwei Fehlalarme.
 - Zu jedem Alarm gibt es einen Zettel und eine zuständige Person.
 
-## 15.10 Zusammenfassung
+## 16.10 Zusammenfassung
 
 - Überwachung ist eine Kette vom Ereignis bis zum handelnden Menschen.
 - Zeichne auf, was deine Risiken sichtbar macht, und regle Zweck und Dauer vorher.
@@ -283,11 +283,11 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 
 ### Neue Begriffe
 
-Protokollierung, Angriffserkennung, Angriffsverhinderung, SIEM, Signatur, Normalzustand, Fehlalarm, Übersehener Angriff, Zeitabgleich. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Protokollierung, Angriffserkennung, Angriffsverhinderung, SIEM, Signatur, Normalzustand, Fehlalarm, Übersehener Angriff, Zeitabgleich. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu schließen. Kapitel 16 zeigt, wie du aus der täglichen Flut von Warnmeldungen die herausfindest, die dich betreffen.
+Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu schließen. Kapitel 17 zeigt, wie du aus der täglichen Flut von Warnmeldungen die herausfindest, die dich betreffen.
 
 ## Quellen
 

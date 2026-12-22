@@ -1,20 +1,20 @@
-# Kapitel 12: Firewalls auf Linux, Windows und macOS
+# Kapitel 13: Firewalls auf Linux, Windows und macOS
 
 **Lernziel:** Nach diesem Kapitel kannst du auf jedem dieser Systeme per Kommandozeile eingehenden Verkehr sperren, eine Ausnahme anlegen und beides nachweisen.
 
-**Voraussetzungen:** Kapitel 3, 7 und 8.
+**Voraussetzungen:** Kapitel 4, 8 und 9.
 
-## 12.1 Zwei Schreibtische weiter
+## 13.1 Zwei Schreibtische weiter
 
 Auf einem Rechner im Planungsbüro läuft seit gestern ein Schadprogramm. Die Firewall zwischen den Netzen tut ihre Pflicht: Der Rechner kommt weder zur Verwaltungsoberfläche noch in die DMZ. Also sieht sich das Programm in der eigenen Zone um. Elf andere Arbeitsplätze stehen dort, alle mit derselben Dateifreigabe, alle mit demselben lokalen Administratorpasswort. Am Abend sind es zwölf befallene Rechner. Durch die Firewall ist dabei kein einziges Paket gelaufen.
 
-In der Regelmatrix aus Kapitel 7 stand in der Diagonale das Wort „entfällt“. Das ist die Lücke. Bewegt sich ein Angreifer im Inneren von Rechner zu Rechner, spricht man von **lateraler Bewegung** (lateral movement).
+In der Regelmatrix aus Kapitel 8 stand in der Diagonale das Wort „entfällt“. Das ist die Lücke. Bewegt sich ein Angreifer im Inneren von Rechner zu Rechner, spricht man von **lateraler Bewegung** (lateral movement).
 
 Dagegen hilft eine **Host-Firewall** (host-based firewall), also ein Paketfilter auf jedem einzelnen Rechner. Jedes gängige Betriebssystem bringt einen mit.
 
-![Die Netzfirewall sieht nur Verkehr zwischen den Zonen, die Host-Firewalls schützen innerhalb der Zone](12-netz-und-host.svg)
+![Die Netzfirewall sieht nur Verkehr zwischen den Zonen, die Host-Firewalls schützen innerhalb der Zone](13-netz-und-host.svg)
 
-*Abbildung 12.1: Zwischen zwei Rechnern im selben Netz steht keine Netzfirewall. Dort zählt nur die Firewall auf dem Rechner.*
+*Abbildung 13.1: Zwischen zwei Rechnern im selben Netz steht keine Netzfirewall. Dort zählt nur die Firewall auf dem Rechner.*
 
 Netzfirewall und Host-Firewall ersetzen einander nicht:
 
@@ -25,7 +25,7 @@ Netzfirewall und Host-Firewall ersetzen einander nicht:
 | Bei einem Einbruch auf dem Rechner | Wirkt weiter | Kann vom Angreifer abgeschaltet werden |
 | Unterwegs im Hotel | Fehlt | Reist mit |
 
-## 12.2 Dieselbe Aufgabe für alle
+## 13.2 Dieselbe Aufgabe für alle
 
 Damit du vergleichen kannst, lösen wir auf jedem System dieselbe Aufgabe:
 
@@ -45,7 +45,7 @@ Wer eine Regelsammlung gedankenlos von einem System auf ein anderes überträgt,
 
 > **Vorsicht:** Arbeitest du per SSH oder Fernsteuerung, gilt auch hier: Rettungsleine legen, alte Sitzung offen lassen, in einer neuen testen.
 
-## 12.3 Linux
+## 13.3 Linux
 
 Der Paketfilter im Linux-Kernel heißt **nftables**. Der ältere Befehl `iptables` arbeitet auf heutigen Systemen meist als Übersetzer davor. Es gibt drei übliche Wege, ihn zu bedienen. Entscheide dich je Rechner für **einen**. Zwei gleichzeitig führen zu Regeln, die niemand mehr nachvollziehen kann.
 
@@ -133,7 +133,7 @@ In unserem Nachbau ergab dieses Regelwerk auf `gast` genau das geplante Ergebnis
 
 > **Container umgehen die Host-Firewall.** Docker und in manchen Betriebsarten auch Podman legen eigene Regeln an, die *vor* deinen greifen. Ein Container mit veröffentlichtem Port kann erreichbar sein, obwohl `ufw` ihn angeblich sperrt. Verlass dich nicht auf `ufw status`, sondern miss mit nmap von außen. Binde Ports gezielt an eine Adresse, so wie in Kapitel 2 mit `-p 10.10.30.10:3000:3000`.
 
-## 12.4 Windows
+## 13.4 Windows
 
 Die Windows-Firewall ist seit Langem eingeschaltet und sperrt eingehende Verbindungen, für die es keine Regel gibt. Das Problem ist selten die Grundeinstellung, sondern die lange Liste von Ausnahmen, die sich im Lauf der Jahre ansammelt.
 
@@ -175,7 +175,7 @@ Die Datei liegt üblicherweise unter `%SystemRoot%\System32\LogFiles\Firewall\pf
 
 ### Was auf jedem Windows-Arbeitsplatz lohnt
 
-Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen* ihnen die Ports für Dateifreigabe (445), Fernsteuerung (3389) und Fernverwaltung (5985, 5986), nimmst du dem Angreifer aus Abschnitt 12.1 die wichtigsten Wege. Erlaubt bleiben sie nur aus der Verwaltungszone. In einer Domäne verteilst du das zentral über Gruppenrichtlinien.
+Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen* ihnen die Ports für Dateifreigabe (445), Fernsteuerung (3389) und Fernverwaltung (5985, 5986), nimmst du dem Angreifer aus Abschnitt 13.1 die wichtigsten Wege. Erlaubt bleiben sie nur aus der Verwaltungszone. In einer Domäne verteilst du das zentral über Gruppenrichtlinien.
 
 Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktioniert weiterhin:
 
@@ -185,7 +185,7 @@ PS> netsh advfirewall firewall add rule name="SSH aus Verwaltung" dir=in action=
 
 [PRÜFEN: Windows-Befehle auf einer aktuellen Windows-Version ausführen]
 
-## 12.5 macOS
+## 13.5 macOS
 
 macOS hat zwei Firewalls, und sie haben wenig miteinander zu tun.
 
@@ -222,7 +222,7 @@ pass out all keep state
 
 Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung und die Application Firewall. Berichte über Fehlverhalten von pf nach Systemaktualisierungen [4] sprechen dagegen, darauf dauerhaft zu bauen.
 
-## 12.6 pf ist nicht gleich pf
+## 13.6 pf ist nicht gleich pf
 
 Du wirst pf-Beispiele aus dem Netz finden, die auf deinem System nicht funktionieren. Der Grund ist die gemeinsame Herkunft mit getrennter Entwicklung:
 
@@ -237,7 +237,7 @@ Du wirst pf-Beispiele aus dem Netz finden, die auf deinem System nicht funktioni
 
 Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche haben in der Voreinstellung `quick`. Dort gewinnt also die *erste* passende Regel. Wer dieses Buch gelesen hat und zum ersten Mal vor OPNsense sitzt, sollte sich das groß an den Bildschirm schreiben. Alles andere, Zonen, Matrix, Nachweis, bleibt gleich.
 
-## 12.7 Dieselben Aufgaben im Vergleich
+## 13.7 Dieselben Aufgaben im Vergleich
 
 | Aufgabe | OpenBSD | Linux (nft) | Windows | macOS |
 |---|---|---|---|---|
@@ -248,7 +248,7 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 | Protokoll lesen | `tcpdump -i pflog0` | `journalctl -k` | `pfirewall.log` | Konsole |
 | Regeln sichern | Datei kopieren | Datei kopieren | `netsh advfirewall export DATEI` | – |
 
-## 12.8 Übung: Eine Aufgabe, drei Systeme
+## 13.8 Übung: Eine Aufgabe, drei Systeme
 
 **Teil A: Linux (30 Minuten).** Setze die Musteraufgabe auf `gast` mit nftables um. Damit du die Wirkung der Host-Firewall siehst, musst du auf `fw` vorübergehend den Weg freigeben: von LAN und DMZ zum Gastnetz, Port 22. Führe die Nachweise von `admin` und von `web`.
 
@@ -256,12 +256,12 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 
 **Teil C: Reihenfolge (15 Minuten).** Setze in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung 8.8, Teil D.
 
-**Teil D: Die Lücke in der Diagonale (15 Minuten).** Ergänze deine Regelmatrix aus Kapitel 7 um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
+**Teil D: Die Lücke in der Diagonale (15 Minuten).** Ergänze deine Regelmatrix aus Kapitel 8 um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil A:** Vergiss nicht, die vorübergehende Regel auf `fw` wieder zu entfernen und die Nachweistabelle aus Kapitel 8 noch einmal zu prüfen.
+**Teil A:** Vergiss nicht, die vorübergehende Regel auf `fw` wieder zu entfernen und die Nachweistabelle aus Kapitel 9 noch einmal zu prüfen.
 
 **Teil C:** Steht die Sperre vor der Erlaubnis, ist SSH gesperrt, denn die erste passende Regel entscheidet. Dahinter hat sie für die Verwaltung keine Wirkung. Bei pf war es genau umgekehrt.
 
@@ -275,7 +275,7 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 - Nach einem Neustart von `gast` gelten die Regeln noch.
 - Du kannst für jedes System sagen, welche Regel bei mehreren Treffern gewinnt.
 
-## 12.9 Zusammenfassung
+## 13.9 Zusammenfassung
 
 - Innerhalb einer Zone wirkt die Netzfirewall nicht. Dort schützt nur die Host-Firewall.
 - Arbeitsplätze müssen einander fast nie erreichen. Diese Sperre bremst laterale Bewegung.
@@ -304,11 +304,11 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 
 ### Neue Begriffe
 
-Host-Firewall, nftables, Profil, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Host-Firewall, nftables, Profil, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du kennst jetzt alle Bausteine: Zonen, pf, VPN, WLAN und Host-Firewalls. Kapitel 13 setzt sie zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
+Du kennst jetzt alle Bausteine: Zonen, pf, VPN, WLAN und Host-Firewalls. Kapitel 14 setzt sie zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
 
 ## Quellen
 

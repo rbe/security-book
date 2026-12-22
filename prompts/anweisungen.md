@@ -23,3 +23,7 @@ Wortlaut der Eingaben, mit denen das Buch entstanden ist. Antworten auf Rückfra
 9. > Plan a Makefile to render this Markdown to HTML, Word .docx, LibreOffice .odt and PDF. I will supply a GitHub repo later. Continue with next chapter.
 10. > Continue with all chapters
 11. > Did you include: BSI IT-Grundschutz-Kompendium, BSI Pentest / Webtest, BSI C5. I created a repository: GitHub rbe/security-book. Add any resources to it, prompts also.
+12. > Yes, I meant Grundschutz++. Is the following contained in the book? TLS client certificates; Yubikey; GPG; IT-Security und Datenschutz: Schutzbedarf, Schutzziele, Schutzklassen; Datenschutz: DSK, DSFA; EU DSGVO, BDSG
+13. Zustimmung zum Vorschlag, alle Themen zu ergänzen (Kapitel 1 und 5 erweitern, neues Kapitel 3 zum Datenschutz):
+
+    > 1: yes, 2: push as is

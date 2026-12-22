@@ -1,10 +1,10 @@
-# Kapitel 11: WLAN absichern
+# Kapitel 12: WLAN absichern
 
 **Lernziel:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
 
-**Voraussetzungen:** Kapitel 2, 4, 6 und 8. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt. Funk lässt sich im virtuellen Labor nicht nachbilden.
+**Voraussetzungen:** Kapitel 2, 5, 7 und 9. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt. Funk lässt sich im virtuellen Labor nicht nachbilden.
 
-## 11.1 Das Passwort an der Pinnwand
+## 12.1 Das Passwort an der Pinnwand
 
 Im Besprechungsraum des Planungsbüros hängt ein Zettel: WLAN-Name, darunter das Passwort, dasselbe seit sechs Jahren. Kunden kennen es, Handwerker kennen es, der frühere Praktikant kennt es, und seit Weihnachten kennt es auch das neue Tablet des Nachbarn.
 
@@ -12,7 +12,7 @@ Alle diese Menschen und Geräte landen im selben Netz wie die Dateifreigabe. Die
 
 WLAN ist kein besonderes Netz, es ist ein Netzwerkkabel, das durch die Wand auf die Straße reicht. Daraus folgen zwei Aufgaben: die Funkstrecke schützen und *dahinter* trennen. Die zweite Aufgabe ist die wichtigere und wird häufiger vergessen.
 
-## 11.2 Die Funkstrecke schützen
+## 12.2 Die Funkstrecke schützen
 
 ### Welches Verfahren?
 
@@ -47,11 +47,13 @@ WLAN-Geräte tauschen neben den Daten auch Verwaltungsnachrichten aus, etwa „I
 - **MAC-Filter.** Die Hardwareadressen erlaubter Geräte lassen sich mitlesen und nachahmen.
 - **Sendeleistung verringern** als Schutz. Mit einer besseren Antenne reicht der Empfang weiter, als du denkst.
 
-## 11.3 Ein Passwort für alle oder eine Anmeldung je Person?
+## 12.3 Ein Passwort für alle oder eine Anmeldung je Person?
 
 Ein gemeinsames Passwort hat einen Konstruktionsfehler: Man kann es niemandem wieder wegnehmen. Geht eine Person, müsste es auf allen Geräten geändert werden. Deshalb passiert es nie.
 
 Die Alternative heißt **802.1X**. Jede Person meldet sich mit eigenen Zugangsdaten oder einem Zertifikat an. Der Zugangspunkt fragt einen zentralen Server, ob die Anmeldung stimmt, und kann das Gerät je nach Person sogar in verschiedene Netze stecken. An Hochschulen kennst du das vielleicht als **eduroam**: Mit den Zugangsdaten der eigenen Einrichtung kommt man weltweit in das WLAN der teilnehmenden Hochschulen.
+
+Am stärksten ist die Anmeldung mit einem Client-Zertifikat, wie du es aus Abschnitt 5.3 kennst. Das Verfahren heißt EAP-TLS. Es gibt dann kein Passwort mehr, das ein falscher Zugangspunkt einsammeln könnte. Dafür muss auf jedes Gerät ein eigenes Zertifikat.
 
 | | Gemeinsames Passwort | 802.1X |
 |---|---|---|
@@ -64,9 +66,9 @@ Einige Zugangspunkte bieten einen Mittelweg an: mehrere Passwörter für dasselb
 
 ### Der wunde Punkt von 802.1X
 
-Bei 802.1X weist sich auch die *Gegenseite* aus, und zwar mit einem Zertifikat, wie du es aus Kapitel 4 kennst. Prüft das Gerät dieses Zertifikat nicht, kann jeder ein WLAN mit dem Namen „eduroam“ aufspannen und Zugangsdaten einsammeln. Deshalb raten Hochschulen dringend, eduroam mit dem Einrichtungsprogramm CAT einzurichten und nicht von Hand [2, 3]. Das Programm trägt ein, welches Zertifikat das richtige ist.
+Bei 802.1X weist sich auch die *Gegenseite* aus, und zwar mit einem Zertifikat, wie du es aus Kapitel 5 kennst. Prüft das Gerät dieses Zertifikat nicht, kann jeder ein WLAN mit dem Namen „eduroam“ aufspannen und Zugangsdaten einsammeln. Deshalb raten Hochschulen dringend, eduroam mit dem Einrichtungsprogramm CAT einzurichten und nicht von Hand [2, 3]. Das Programm trägt ein, welches Zertifikat das richtige ist.
 
-## 11.4 Angriffe verstehen, erkennen, abwehren
+## 12.4 Angriffe verstehen, erkennen, abwehren
 
 Drei Angriffe solltest du kennen. Es geht hier darum, wie du sie bemerkst und verhinderst. Anleitungen zur Durchführung findest du in diesem Buch nicht, und an fremden Netzen wären sie strafbar.
 
@@ -87,15 +89,15 @@ Gefälschte Abmeldenachrichten werfen Geräte aus dem WLAN, entweder als Störun
 ### Das erratene Passwort
 
 - **Erkennen:** kaum möglich, wenn es bei WPA2 außerhalb deines Netzes geschieht. Bemerkbar macht sich erst das unbekannte Gerät im Netz.
-- **Abwehren:** langes, zufälliges Passwort oder WPA3. Dazu ein regelmäßiger Abgleich mit dem Bestandsverzeichnis aus Kapitel 6.
+- **Abwehren:** langes, zufälliges Passwort oder WPA3. Dazu ein regelmäßiger Abgleich mit dem Bestandsverzeichnis aus Kapitel 7.
 
-## 11.5 Dahinter trennen
+## 12.5 Dahinter trennen
 
 Ein Zugangspunkt kann mehrere Netznamen gleichzeitig ausstrahlen. Entscheidend ist, dass sie *hinter* dem Zugangspunkt in verschiedene Zonen führen.
 
-![Zwei Funknetze eines Zugangspunkts laufen getrennt durch die Firewall](11-wlan-zonen.svg)
+![Zwei Funknetze eines Zugangspunkts laufen getrennt durch die Firewall](12-wlan-zonen.svg)
 
-*Abbildung 11.1: Zwei Funknetze, ein Gerät, zwei Zonen. Die Trennung geschieht an der Firewall, nicht im Funk.*
+*Abbildung 12.1: Zwei Funknetze, ein Gerät, zwei Zonen. Die Trennung geschieht an der Firewall, nicht im Funk.*
 
 Übertragen wird das meist mit **VLANs**, also mehreren getrennten Netzen auf einem Kabel. Jedes trägt eine Nummer. Der Zugangspunkt versieht die Pakete des Gast-WLANs zum Beispiel mit der 20, die des Büro-WLANs mit der 10. Auf OpenBSD entsteht daraus je eine eigene Schnittstelle. Eine Datei `/etc/hostname.vlan20` sieht so aus:
 
@@ -104,7 +106,7 @@ parent vio1 vnetid 20
 inet 10.10.20.1 255.255.255.0
 ```
 
-In `pf.conf` behandelst du `vlan20` wie jede andere Schnittstelle. Mehr über VLANs steht in Kapitel 13.
+In `pf.conf` behandelst du `vlan20` wie jede andere Schnittstelle. Mehr über VLANs steht in Kapitel 14.
 
 Für das Gastnetz genügen wenige Regeln:
 
@@ -119,7 +121,7 @@ pass in on $gast inet proto tcp to any port { 80 443 }
 pass in on $gast inet proto udp to any port 443
 ```
 
-Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel 8 erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<intern>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
+Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel 9 erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<intern>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
 
 ```text
 pass in quick on $gast inet proto { tcp udp } to ($gast) port 53
@@ -133,7 +135,7 @@ Zwei Geräte im selben WLAN sprechen direkt miteinander, ohne die Firewall zu be
 
 Geräte, die selten Updates bekommen, gehören in ein eigenes Netz. Es darf hinaus, soweit nötig, aber nicht zu den Arbeitsplätzen. Umgekehrt dürfen die Arbeitsplätze zum Drucker. Dank Zustandsverfolgung kommt die Antwort zurück.
 
-## 11.6 OpenBSD und WLAN
+## 12.6 OpenBSD und WLAN
 
 ### Als Client
 
@@ -151,11 +153,11 @@ Unterstützt der Treiber geschützte Verwaltungsrahmen, verwendet OpenBSD 8.0 vo
 
 OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber das beherrschen, steht in der FAQ [5]. Es sind wenige und eher ältere. Praktischer ist fast immer die andere Lösung, die auch die FAQ nennt: eine Firewall mit gewöhnlichen Netzwerkkarten und ein **eigener Zugangspunkt**, der nur Funk in Kabel übersetzt. Adressvergabe, Regeln und Protokolle bleiben auf der Firewall. Achte beim Kauf auf WPA3, mehrere Netze mit VLAN und vor allem darauf, wie lange der Hersteller Updates zusagt.
 
-## 11.7 Übung: Das Gastnetz auf dem Prüfstand
+## 12.7 Übung: Das Gastnetz auf dem Prüfstand
 
 **Schritt 1: Bestandsaufnahme (15 Minuten).** Notiere für deinen Zugangspunkt: Verfahren, Länge des Passworts, WPS an oder aus, Alter der Firmware, wer das Passwort kennt.
 
-**Schritt 2: Einrichten (45 Minuten).** Richte ein Gastnetz mit eigenem Namen und eigenem Passwort ein. Hast du eine OpenBSD-Firewall und einen Zugangspunkt mit VLAN, benutze die Regeln aus Abschnitt 11.5. Hast du nur einen handelsüblichen Router, nimm dessen Gastfunktion. Prüfen musst du sie trotzdem.
+**Schritt 2: Einrichten (45 Minuten).** Richte ein Gastnetz mit eigenem Namen und eigenem Passwort ein. Hast du eine OpenBSD-Firewall und einen Zugangspunkt mit VLAN, benutze die Regeln aus Abschnitt 12.5. Hast du nur einen handelsüblichen Router, nimm dessen Gastfunktion. Prüfen musst du sie trotzdem.
 
 **Schritt 3: Vorhersage.** Schreibe vor dem Test auf, was aus dem Gastnetz erreichbar sein soll.
 
@@ -189,7 +191,7 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 - WPS ist aus, WPA und WEP sind aus.
 - Drucker und Haustechnik stehen in der Matrix.
 
-## 11.8 Zusammenfassung
+## 12.8 Zusammenfassung
 
 - WLAN ist ein Kabel, das bis auf die Straße reicht.
 - WPA3 oder WPA2 mit langem Passwort, geschützte Verwaltungsrahmen ein, WPS aus.
@@ -217,11 +219,11 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 
 ### Neue Begriffe
 
-Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, Falscher Zugangspunkt, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, Falscher Zugangspunkt, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Bisher stand der Schutz *zwischen* den Netzen. Innerhalb einer Zone kann noch immer jeder mit jedem sprechen. Das ändert Kapitel 12 mit einer Firewall auf jedem einzelnen Rechner.
+Bisher stand der Schutz *zwischen* den Netzen. Innerhalb einer Zone kann noch immer jeder mit jedem sprechen. Das ändert Kapitel 13 mit einer Firewall auf jedem einzelnen Rechner.
 
 ## Quellen
 

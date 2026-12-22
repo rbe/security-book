@@ -1,10 +1,10 @@
-# Kapitel 6: Das eigene Netz mit nmap prüfen
+# Kapitel 7: Das eigene Netz mit nmap prüfen
 
 **Lernziel:** Nach diesem Kapitel kannst du ein Bestandsverzeichnis deines Netzes erstellen und jeden von nmap gemeldeten Portzustand deuten.
 
-**Voraussetzungen:** Kapitel 2, 3 und 5. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast.
+**Voraussetzungen:** Kapitel 2, 4 und 6. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast.
 
-## 6.1 Wie viele Geräte hast du?
+## 7.1 Wie viele Geräte hast du?
 
 Jonas soll für die Versicherung des Planungsbüros angeben, wie viele Geräte im Netz sind. Zwölf Rechner, ein Server, zwei Drucker, der Router: sechzehn, schreibt er. Zur Sicherheit scannt er das Büronetz, diesmal nur das eigene und mit Zustimmung der Chefin. Es antworten einunddreißig.
 
@@ -12,13 +12,13 @@ Dabei sind Telefone, ein Fernseher im Besprechungsraum, die Klimasteuerung, ein 
 
 Was man nicht kennt, kann man nicht schützen. Ein **Bestandsverzeichnis** (asset inventory) ist deshalb der Ausgangspunkt fast aller Sicherheitskonzepte. Das Werkzeug dafür heißt **nmap**. Es verschickt Pakete an viele Adressen und Ports und schließt aus den Antworten, wer da ist und was dort läuft.
 
-## 6.2 Was ein Portscan tut
+## 7.2 Was ein Portscan tut
 
-Du kennst das Prinzip aus Kapitel 3. Eine Verbindungsanfrage hat drei mögliche Verläufe. nmap macht daraus **Portzustände**:
+Du kennst das Prinzip aus Kapitel 4. Eine Verbindungsanfrage hat drei mögliche Verläufe. nmap macht daraus **Portzustände**:
 
-![Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert](06-portzustaende.svg)
+![Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert](07-portzustaende.svg)
 
-*Abbildung 6.1: nmap sieht nur die Antwort. Der Zustand ist eine Schlussfolgerung.*
+*Abbildung 7.1: nmap sieht nur die Antwort. Der Zustand ist eine Schlussfolgerung.*
 
 | Zustand | Beobachtung | Bedeutung |
 |---|---|---|
@@ -33,9 +33,9 @@ Zwei Punkte werden oft missverstanden:
 
 **Die Zustände beschreiben die Sicht von hier und jetzt.** Derselbe Port kann von `admin` aus offen und von `gast` aus gefiltert sein. Schreibe zu jedem Scan dazu, *von wo* er kam.
 
-**„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ steht jemand davor. Diesen Unterschied brauchst du in den Kapiteln 7 und 8, um die Wirkung deiner Firewall zu belegen.
+**„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ steht jemand davor. Diesen Unterschied brauchst du in den Kapiteln 8 und 9, um die Wirkung deiner Firewall zu belegen.
 
-## 6.3 Erster Schritt: Wer ist da?
+## 7.3 Erster Schritt: Wer ist da?
 
 Die **Hosterkennung** (host discovery) sucht Rechner, ohne Ports zu prüfen:
 
@@ -58,7 +58,7 @@ Willst du vorher nur sehen, *welche* Adressen betroffen wären, benutze `-sL`. D
 $ nmap -sL -n 10.10.30.0/28
 ```
 
-## 6.4 Zweiter Schritt: Welche Türen gibt es?
+## 7.4 Zweiter Schritt: Welche Türen gibt es?
 
 ```console
 # nmap -sS --reason -p 22,80,443,8080 10.10.30.10
@@ -110,7 +110,7 @@ PORT    STATE  SERVICE REASON
 
 Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Ports nicht erreichbar sind. Bleibt die Meldung aus, steht dort `open|filtered`. UDP-Scans dauern außerdem lange, weil viele Systeme solche Meldungen nur in begrenzter Zahl verschicken. Beschränke dich auf wenige wichtige Ports, etwa 53 (DNS), 123 (Zeit), 161 (Verwaltung von Netzgeräten) und 1194 oder 51820 (VPN).
 
-## 6.5 Dritter Schritt: Was steckt dahinter?
+## 7.5 Dritter Schritt: Was steckt dahinter?
 
 Die **Versionserkennung** (version detection) spricht mit dem Dienst und vergleicht seine Antworten mit einer Datenbank:
 
@@ -122,13 +122,13 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http SimpleHTTPServer 0.6 (Python 3.13.18)
 ```
 
-Aus „irgendetwas an Port 80“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Mit dieser Angabe kannst du nach bekannten Schwachstellen suchen. Wie das geht, zeigt Kapitel 16.
+Aus „irgendetwas an Port 80“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Mit dieser Angabe kannst du nach bekannten Schwachstellen suchen. Wie das geht, zeigt Kapitel 17.
 
 Vertraue der Version nicht blind. Linux-Distributionen übernehmen Fehlerbehebungen oft in ältere Versionen, ohne die Hauptnummer zu ändern. Ein OpenSSH 9.6 mit dem Zusatz `3ubuntu13.20` kann also Korrekturen enthalten, die nach der Nummer 9.6 fehlen müssten.
 
 Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen. Das Ergebnis ist eine Schätzung und bei Geräten hinter einer Firewall oft falsch.
 
-## 6.6 Vierter Schritt: genauer nachfragen mit Skripten
+## 7.6 Vierter Schritt: genauer nachfragen mit Skripten
 
 nmap bringt rund 600 kleine Programme mit, die gezielte Fragen stellen. Sie heißen zusammen **Nmap Scripting Engine** (NSE). `-sC` führt eine Standardauswahl aus, mit `--script` wählst du selbst:
 
@@ -159,7 +159,7 @@ Die Skripte sind in Kategorien eingeteilt. Harmlos sind `default` und `safe`. Vo
 $ nmap --script-help ssl-enum-ciphers
 ```
 
-## 6.7 Rücksicht nehmen
+## 7.7 Rücksicht nehmen
 
 Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel 2 seinen Drucker.
 
@@ -169,7 +169,7 @@ Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ung
 - **Kündige an.** Wer die Überwachung betreut, sollte Zeitpunkt und Herkunft kennen.
 - **Sei erreichbar,** solange der Scan läuft.
 
-## 6.8 So sieht ein Scan von der anderen Seite aus
+## 7.8 So sieht ein Scan von der anderen Seite aus
 
 Jetzt wechselst du die Rolle. Schneide auf `web` nur die eingehenden Verbindungsanfragen mit:
 
@@ -192,11 +192,11 @@ In unserem Nachbau kamen so rund 100 Anfragen in Sekundenbruchteilen an. Drei Me
 2. **Immer derselbe Quellport,** hier `40896`. Normale Verbindungen benutzen jedes Mal einen neuen.
 3. **Eine ungewöhnliche Fenstergröße.** `win 1024` ist typisch für den SYN-Scan von nmap, normale Verbindungen beginnen meist mit deutlich größeren Werten.
 
-Merkmal 1 ist das verlässlichste, weil sich die anderen leicht ändern lassen. Es hat aber eine Schwäche: Wer langsam scannt, etwa einen Port pro Minute, fällt darunter nicht auf. In Kapitel 15 baust du daraus eine Alarmregel und triffst diese Abwägung selbst.
+Merkmal 1 ist das verlässlichste, weil sich die anderen leicht ändern lassen. Es hat aber eine Schwäche: Wer langsam scannt, etwa einen Port pro Minute, fällt darunter nicht auf. In Kapitel 16 baust du daraus eine Alarmregel und triffst diese Abwägung selbst.
 
 Und was tut man gegen Scans aus dem Internet? Wenig, denn sie gehören zum Grundrauschen. Sorge dafür, dass sie nichts finden, und verwende die Energie auf das, was tatsächlich offen ist.
 
-## 6.9 Vom Scan zum Bestandsverzeichnis
+## 7.9 Vom Scan zum Bestandsverzeichnis
 
 Ein einzelner Scan ist ein Schnappschuss. Wertvoll wird er durch Wiederholung. Speichere die Ergebnisse deshalb immer:
 
@@ -222,22 +222,22 @@ Die Spalte *Zuständig* ist die wichtigste. Ein Gerät, für das niemand zustän
 
 > **Vorsicht:** Ein solches Verzeichnis ist für Angreifer Gold wert. Lege es nicht auf ein Netzlaufwerk, das alle lesen können.
 
-## 6.10 Übung: Bestand und Gegenprobe
+## 7.10 Übung: Bestand und Gegenprobe
 
-Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel 5.
+Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel 6.
 
 **Teil A: Das Labor erfassen (30 Minuten).** Erstelle von `admin` aus ein Bestandsverzeichnis aller drei Labornetze. Gehe in den vier Schritten vor und notiere zu jedem Schritt, was du neu erfahren hast.
 
-**Teil B: Beide Seiten (20 Minuten).** Führe auf `web` den Mitschnitt aus Abschnitt 6.8 durch, während du von `admin` aus scannst. Markiere im Mitschnitt je eine Anfrage an einen offenen und an einen geschlossenen Port und dazu die Antworten. Wiederhole den Scan mit `-sT`. Was ist jetzt anders?
+**Teil B: Beide Seiten (20 Minuten).** Führe auf `web` den Mitschnitt aus Abschnitt 7.8 durch, während du von `admin` aus scannst. Markiere im Mitschnitt je eine Anfrage an einen offenen und an einen geschlossenen Port und dazu die Antworten. Wiederhole den Scan mit `-sT`. Was ist jetzt anders?
 
-**Teil C: Innen und außen vergleichen (15 Minuten).** Vergleiche das Ergebnis für `web` mit der Liste aus Kapitel 3, die du dort *auf* der Maschine mit `ss` erstellt hast. Stimmen sie überein? Wenn nicht, warum?
+**Teil C: Innen und außen vergleichen (15 Minuten).** Vergleiche das Ergebnis für `web` mit der Liste aus Kapitel 4, die du dort *auf* der Maschine mit `ss` erstellt hast. Stimmen sie überein? Wenn nicht, warum?
 
 **Teil D: Dein eigenes Netz (30 Minuten, freiwillig).** Wiederhole Teil A in deinem Heimnetz, wenn alle Betroffenen einverstanden sind. Beginne mit `-sL` und `-sn`. Finde zu jedem Gerät heraus, was es ist.
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil A:** Zu erwarten sind sechs Adressen: dreimal `fw` (je `.1`) sowie `admin`, `gast` und `web`. Auf allen Debian-Maschinen ist SSH offen, auf `web` zusätzlich Port 3000. Auch auf `fw` ist SSH offen, und zwar von *jedem* Netz aus, also auch aus dem Gastnetz. Das ist ein Befund, den du in Kapitel 8 behebst.
+**Teil A:** Zu erwarten sind sechs Adressen: dreimal `fw` (je `.1`) sowie `admin`, `gast` und `web`. Auf allen Debian-Maschinen ist SSH offen, auf `web` zusätzlich Port 3000. Auch auf `fw` ist SSH offen, und zwar von *jedem* Netz aus, also auch aus dem Gastnetz. Das ist ein Befund, den du in Kapitel 9 behebst.
 
 **Teil B:** Beim SYN-Scan folgt auf das `[S.]` von `web` ein `[R]` von `admin`, die Verbindung wird abgebrochen. Mit `-sT` kommt der Handshake zustande, erst danach wird getrennt. Außerdem wechseln nun die Quellports.
 
@@ -251,7 +251,7 @@ Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel 5.
 - Du hast notiert, von welchem Netz aus gescannt wurde.
 - Für einen offenen und einen geschlossenen Port kannst du Anfrage und Antwort im Mitschnitt zeigen.
 
-## 6.11 Zusammenfassung
+## 7.11 Zusammenfassung
 
 - Man kann nur schützen, was man kennt. Ein Bestandsverzeichnis mit Zuständigen ist der Anfang.
 - nmap leitet Zustände aus Antworten ab. `--reason` zeigt, aus welcher.
@@ -274,17 +274,17 @@ Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel 5.
 1. Nein. So soll es sein, wenn eine Firewall den Dienst nach außen abschirmt.
 2. Geschlossen ist der Port nur, solange dort kein Programm läuft. Ein gefilterter Port bleibt auch dann unerreichbar, wenn jemand versehentlich einen Dienst startet.
 3. Ohne `-sV` gar nicht. nmap hat nur die übliche Bedeutung der Portnummer nachgeschlagen.
-4. Auf dem Server mit `ss -tulpn` das zugehörige Programm bestimmen und die fünf Fragen aus Abschnitt 3.6 stellen. Findet sich das Programm dort nicht, ist das ein ernster Hinweis auf einen Einbruch.
+4. Auf dem Server mit `ss -tulpn` das zugehörige Programm bestimmen und die fünf Fragen aus Abschnitt 4.6 stellen. Findet sich das Programm dort nicht, ist das ein ernster Hinweis auf einen Einbruch.
 
 </details>
 
 ### Neue Begriffe
 
-Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, Nmap Scripting Engine, Gefilterter Port, Bestandsverzeichnis. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, Nmap Scripting Engine, Gefilterter Port, Bestandsverzeichnis. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du kannst jetzt messen, was in einem Netz erreichbar ist. In Kapitel 7 legst du fest, was erreichbar sein *soll*. Der Unterschied zwischen beidem ist die Arbeit einer Firewall.
+Du kannst jetzt messen, was in einem Netz erreichbar ist. In Kapitel 8 legst du fest, was erreichbar sein *soll*. Der Unterschied zwischen beidem ist die Arbeit einer Firewall.
 
 ## Quellen
 

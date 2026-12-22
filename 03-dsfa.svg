@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Schwellwertanalyse</title>
+<desc id="d">Drei Fragen nacheinander: gesetzlicher Regelfall, Muss-Liste, zwei oder mehr Kriterien. Ein Ja führt zur Folgenabschätzung, dreimal Nein zur schriftlichen Begründung.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="460" fill="#ffffff"/>
+<rect x="40" y="20" width="290" height="72" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="185" y="50.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Regelfall nach</text>
+<text x="185" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Art. 35 Abs. 3?</text>
+<polyline points="330,56 506,56" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="418" y="46" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">ja</text>
+<polyline points="185,92 185,128" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="200" y="116" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">nein</text>
+<rect x="40" y="132" width="290" height="72" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="185" y="162.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Auf der Muss-Liste</text>
+<text x="185" y="183.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">der Aufsicht?</text>
+<polyline points="330,168 506,168" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="418" y="158" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">ja</text>
+<polyline points="185,204 185,240" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="200" y="228" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">nein</text>
+<rect x="40" y="244" width="290" height="72" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="185" y="274.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Zwei oder mehr</text>
+<text x="185" y="295.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">der neun Kriterien?</text>
+<polyline points="330,280 506,280" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="418" y="270" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">ja</text>
+<polyline points="185,316 185,352" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="200" y="340" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">nein</text>
+<rect x="510" y="20" width="350" height="296" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="685" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Folgenabschätzung</text>
+<text x="685" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">Beschreiben</text>
+<text x="685" y="141.75" font-size="15" text-anchor="middle" fill="#0f172a">Notwendigkeit prüfen</text>
+<text x="685" y="162.75" font-size="15" text-anchor="middle" fill="#0f172a">Risiken für Menschen bewerten</text>
+<text x="685" y="183.75" font-size="15" text-anchor="middle" fill="#0f172a">Maßnahmen festlegen</text>
+<text x="685" y="204.75" font-size="15" text-anchor="middle" fill="#0f172a"></text>
+<text x="685" y="225.75" font-size="15" text-anchor="middle" fill="#0f172a">Restrisiko noch hoch?</text>
+<text x="685" y="246.75" font-size="15" text-anchor="middle" fill="#0f172a">Aufsicht vor dem Start fragen</text>
+<rect x="40" y="356" width="290" height="72" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="185" y="386.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Keine DSFA</text>
+<text x="185" y="407.75" font-size="15" text-anchor="middle" fill="#0f172a">Begründung und Datum notieren</text>
+<rect x="510" y="356" width="350" height="72" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="685" y="386.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Bei jeder Änderung</text>
+<text x="685" y="407.75" font-size="15" text-anchor="middle" fill="#0f172a">erneut prüfen</text>
+<polyline points="330,392 506,392" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="685,316 685,352" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+</svg>

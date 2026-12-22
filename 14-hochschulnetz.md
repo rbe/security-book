@@ -1,12 +1,12 @@
-# Kapitel 13: Große Netze absichern am Beispiel einer Hochschule
+# Kapitel 14: Große Netze absichern am Beispiel einer Hochschule
 
 **Lernziel:** Nach diesem Kapitel kannst du ein Netz mit vielen Nutzergruppen, Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und die Trennung nachweisen.
 
-**Voraussetzungen:** Kapitel 1 und 7 bis 12.
+**Voraussetzungen:** Kapitel 1 und 8 bis 13.
 
 > **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Das Zonenmodell wurde mit gleichwertigen Regeln unter Linux nachgestellt und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1]. [PRÜFEN: Anker, VLAN und CARP-Paar auf OpenBSD 8.0 aufbauen]
 
-## 13.1 Sechs Tage im Februar
+## 14.1 Sechs Tage im Februar
 
 Am 14. Februar 2024 meldet sich im Netz der Berliner Hochschule für Technik (BHT) jemand mit einem gewöhnlichen Studierendenkonto an. Benutzername und Passwort stimmen, der Zugang läuft über das VPN der Hochschule. Es ist aber kein Student. Eine Erpressergruppe hat die Zugangsdaten erbeutet. Einen zweiten Faktor verlangt das VPN nicht.
 
@@ -27,13 +27,13 @@ Manches lief gut: Die aus dem Internet erreichbaren Systeme waren aktuell, die D
 - Die **Labornetze** waren nicht ausreichend voneinander und von den zentralen Servern getrennt.
 - Es gab **alte Ausnahmen** in der Firewall, einige noch aus der Corona-Zeit, andere unter dem Druck von Lehrenden entstanden.
 
-![Weg der Angreifer vom VPN über Labore zu den Servern und die Stellen, an denen Trennung ihn unterbricht](13-angriffsweg.svg)
+![Weg der Angreifer vom VPN über Labore zu den Servern und die Stellen, an denen Trennung ihn unterbricht](14-angriffsweg.svg)
 
-*Abbildung 13.1: Der Weg der Angreifer. An jeder markierten Stelle hätte eine Grenze ihn unterbrochen oder sichtbar gemacht.*
+*Abbildung 14.1: Der Weg der Angreifer. An jeder markierten Stelle hätte eine Grenze ihn unterbrochen oder sichtbar gemacht.*
 
 Es wäre billig, mit dem Finger auf diese Hochschule zu zeigen. Dieselben Zustände findest du fast überall, wo viele Menschen mit wenig Personal gewachsene Technik betreiben. Ungewöhnlich ist nicht der Vorfall, sondern die Offenheit danach.
 
-## 13.2 Warum große Netze anders sind
+## 14.2 Warum große Netze anders sind
 
 Das Planungsbüro hat zwölf Personen und eine Chefin, die entscheiden kann. Eine Hochschule hat zehntausend Personen und keine.
 
@@ -51,9 +51,9 @@ Dasselbe gilt für Kliniken, Stadtverwaltungen und größere Unternehmen. Die Ho
 
 Die wichtigste Verschiebung im Denken steht in der ersten Zeile. In einem kleinen Netz fragst du: *Wie verhindere ich, dass jemand hineinkommt?* In einem großen fragst du zusätzlich: ***Wie weit kommt jemand, der schon drin ist?***
 
-## 13.3 Erst die Daten, dann das Netz
+## 14.3 Erst die Daten, dann das Netz
 
-Zeichne nicht als Erstes Zonen. Beginne mit der Frage aus Kapitel 1: Was ist uns wichtig? Für große Organisationen teilt man Daten und Anwendungen in Stufen nach ihrem **Schutzbedarf** (protection requirement) ein. Drei Stufen genügen:
+Zeichne nicht als Erstes Zonen. Beginne mit der Frage aus Kapitel 1: Was ist uns wichtig? Dort hast du den **Schutzbedarf** mit zwei Stufen eingeteilt. Eine große Organisation unterscheidet feiner, damit nicht am Ende alles „hoch“ ist. Drei Stufen genügen. *Sehr hoch* ist dabei eine eigene Untergruppe von *hoch*, so bleibt die Einteilung mit Grundschutz++ verträglich:
 
 | Stufe | Schaden bei Verlust oder Veröffentlichung | Beispiele |
 |---|---|---|
@@ -75,11 +75,11 @@ Ordne danach jede Anwendung einem Schutzbedarf und einer Nutzergruppe zu:
 
 Diese Tabelle auszufüllen, ist mühsam und braucht Gespräche. Sie ist die eigentliche Arbeit. Alles Weitere folgt daraus.
 
-## 13.4 Die Zonen
+## 14.4 Die Zonen
 
-![Zonen eines Hochschulnetzes und erlaubte Wege zwischen ihnen](13-campus-zonen.svg)
+![Zonen eines Hochschulnetzes und erlaubte Wege zwischen ihnen](14-campus-zonen.svg)
 
-*Abbildung 13.2: Zonen einer Hochschule. Kein Nutzernetz erreicht Datenbanken oder die Verwaltung der Technik direkt.*
+*Abbildung 14.2: Zonen einer Hochschule. Kein Nutzernetz erreicht Datenbanken oder die Verwaltung der Technik direkt.*
 
 | Zone | VLAN | Netz | Enthält |
 |---|---|---|---|
@@ -119,7 +119,7 @@ Im Regelwerk ist `vlan130` eine Schnittstelle wie jede andere.
 
 Ein VLAN trennt nur, wenn die Switches richtig eingestellt sind. Anschlüsse in Büros und Hörsälen gehören fest zu *einem* VLAN und dürfen keine Nummern von angeschlossenen Geräten annehmen. Unbenutzte Anschlüsse sind abgeschaltet oder landen im Gästenetz.
 
-## 13.5 Das Regelwerk: zentral begrenzen, vor Ort entscheiden
+## 14.5 Das Regelwerk: zentral begrenzen, vor Ort entscheiden
 
 Ein einziges Regelwerk für zwanzig Institute kann niemand pflegen. Zwanzig unabhängige Regelwerke kann niemand verantworten. Die Lösung ist eine Aufteilung in zwei Stufen:
 
@@ -128,11 +128,11 @@ Ein einziges Regelwerk für zwanzig Institute kann niemand pflegen. Zwanzig unab
 
 Ein Institut kann damit den zentralen Rahmen enger machen, aber nie weiter.
 
-![Hauptregelwerk mit zentralen Grenzen und je einem Anker pro Institut](13-anker.svg)
+![Hauptregelwerk mit zentralen Grenzen und je einem Anker pro Institut](14-anker.svg)
 
-*Abbildung 13.3: Zwei Stufen. Die Anker der Institute können zentrale Grenzen nicht aufheben.*
+*Abbildung 14.3: Zwei Stufen. Die Anker der Institute können zentrale Grenzen nicht aufheben.*
 
-Das technische Mittel dafür sind Anker, die du aus Kapitel 9 kennst. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
+Das technische Mittel dafür sind Anker, die du aus Kapitel 10 kennst. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
 
 ```text
 # --- Makros (Ausschnitt) ---
@@ -217,9 +217,9 @@ Wir haben dieses Modell nachgebaut und aus dem Netz der Studierenden gescannt. Z
 | Datenbanken | SSH offen | alles filtered |
 | Technikverwaltung | SSH offen | alles filtered |
 
-Aus sechs erreichbaren Zonen ist ein einziger Port geworden. Der Angriff aus Abschnitt 13.1 wäre damit nicht unmöglich, aber er hätte schon an der ersten Station eine *Schwachstelle in einer Webanwendung* gebraucht statt nur ein Passwort.
+Aus sechs erreichbaren Zonen ist ein einziger Port geworden. Der Angriff aus Abschnitt 14.1 wäre damit nicht unmöglich, aber er hätte schon an der ersten Station eine *Schwachstelle in einer Webanwendung* gebraucht statt nur ein Passwort.
 
-## 13.6 Anwendungen und Daten schützen
+## 14.6 Anwendungen und Daten schützen
 
 ### Der Webproxy als Empfang
 
@@ -237,15 +237,15 @@ Das ist eine Richtung, kein Produkt zum Kaufen. Drei Schritte bringen dich weit:
 
 1. Eine zentrale Anmeldung mit zweitem Faktor vor allen wichtigen Anwendungen.
 2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz, VPN-Gruppen nach Rolle.
-3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten.
+3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt 5.3).
 
 Zonen werden dadurch nicht überflüssig. Sie fangen auf, was bei der Prüfung durchrutscht.
 
 ### Wo pf an Grenzen stößt
 
-pf entscheidet nach Adressen, Ports und Verbindungen. Es erkennt nicht, ob hinter Port 443 die Lernplattform oder eine Tauschbörse steckt, und kennt keine Benutzernamen, außer mit `authpf`. Brauchst du das, ergänzt du pf durch den Webproxy, durch Angriffserkennung (Kapitel 15) oder durch ein Produkt mit Anwendungserkennung. Bedenke dabei: Solche Geräte müssen verschlüsselten Verkehr aufbrechen, sind selbst Angriffsziel und an einer Hochschule ein Thema für Datenschutz und Personalrat.
+pf entscheidet nach Adressen, Ports und Verbindungen. Es erkennt nicht, ob hinter Port 443 die Lernplattform oder eine Tauschbörse steckt, und kennt keine Benutzernamen, außer mit `authpf`. Brauchst du das, ergänzt du pf durch den Webproxy, durch Angriffserkennung (Kapitel 16) oder durch ein Produkt mit Anwendungserkennung. Bedenke dabei: Solche Geräte müssen verschlüsselten Verkehr aufbrechen, sind selbst Angriffsziel und an einer Hochschule ein Thema für Datenschutz und Personalrat.
 
-## 13.7 Forschungsdaten: der Sonderweg
+## 14.7 Forschungsdaten: der Sonderweg
 
 Die Astrophysik will jede Nacht 40 Terabyte von einem Teleskop holen. Durch eine Firewall, die jedes Paket prüft, geht das zu langsam. Die übliche Reaktion, eine Ausnahme „alles erlauben“ für diesen Rechner, ist die schlechteste.
 
@@ -258,9 +258,9 @@ Bewährt hat sich ein Aufbau mit dem Namen **Science DMZ**, den das amerikanisch
 
 Das ist kein Loch, sondern eine Zone mit eigenen Regeln. Der Unterschied liegt im Plan.
 
-## 13.8 Zwei Firewalls
+## 14.8 Zwei Firewalls
 
-Eine Firewall für zehntausend Personen darf nicht ausfallen, auch nicht für Updates. In Kapitel 9 hast du CARP und pfsync kennengelernt. Für jede Zone gibt es eine gemeinsame Adresse, die als Gateway dient. Beide Geräte brauchen dafür eigene Adressen, zum Beispiel `.2` und `.3`, und teilen sich die `.1`. `/etc/hostname.carp130` auf dem ersten Gerät:
+Eine Firewall für zehntausend Personen darf nicht ausfallen, auch nicht für Updates. In Kapitel 10 hast du CARP und pfsync kennengelernt. Für jede Zone gibt es eine gemeinsame Adresse, die als Gateway dient. Beide Geräte brauchen dafür eigene Adressen, zum Beispiel `.2` und `.3`, und teilen sich die `.1`. `/etc/hostname.carp130` auf dem ersten Gerät:
 
 ```text
 inet 10.20.130.1 255.255.255.0 10.20.130.255 vhid 130 carpdev vlan130 pass GEHEIMNIS advskew 0
@@ -276,7 +276,7 @@ Damit beim Ausfall einer einzelnen Schnittstelle *alle* Zonen gemeinsam wechseln
 
 Der Gewinn zeigt sich im Alltag: Updates spielst du erst auf der Reserve ein, schaltest um, prüfst und aktualisierst dann die andere. Regeln müssen auf beiden gleich sein. Verteile sie deshalb aus der Versionsverwaltung, nie von Hand.
 
-## 13.9 Der schwierige Teil: Menschen und Ausnahmen
+## 14.9 Der schwierige Teil: Menschen und Ausnahmen
 
 Technisch ist dieses Kapitel lösbar. Scheitern wird es, wenn es scheitert, an Dienstag, 14 Uhr, wenn eine Professorin anruft: „Morgen kommt der Projektpartner, und nichts geht.“
 
@@ -308,7 +308,7 @@ done
 # sh abgelaufen.sh /etc/pf.conf /etc/pf.institut.*
 ```
 
-Eine Verlängerung ist erlaubt, muss aber beantragt werden. Schon dieser kleine Aufwand lässt die meisten Ausnahmen von selbst verschwinden. Genau solche Reste haben in Abschnitt 13.1 den Weg geebnet.
+Eine Verlängerung ist erlaubt, muss aber beantragt werden. Schon dieser kleine Aufwand lässt die meisten Ausnahmen von selbst verschwinden. Genau solche Reste haben in Abschnitt 14.1 den Weg geebnet.
 
 ### Alte Geräte
 
@@ -326,7 +326,7 @@ Der Messrechner mit dem Betriebssystem von 2008 lässt sich nicht aktualisieren,
 
 Die letzte Zeile muss *vor* dem Notfall beschlossen sein. An der BHT vergingen zwischen dem ersten Alarm und dem Trennen der Leitung rund 45 Minuten. Wer dann erst klären muss, ob er das darf, braucht länger.
 
-## 13.10 Einführen, ohne den Betrieb zu stoppen
+## 14.10 Einführen, ohne den Betrieb zu stoppen
 
 Niemand kann ein flaches Netz über Nacht in zehn Zonen teilen. Bewährt hat sich dieser Weg:
 
@@ -338,9 +338,9 @@ Niemand kann ein flaches Netz über Nacht in zehn Zonen teilen. Bewährt hat sic
 
 Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Meist heißt das: zuerst die Technikverwaltung, dann der Fernzugang mit zweitem Faktor, dann die Datenbanken, dann die Labore, eines nach dem anderen.
 
-## 13.11 Übung: Der gestohlene Zugang
+## 14.11 Übung: Der gestohlene Zugang
 
-**Teil A: Planen (60 Minuten).** Fülle für eine Hochschule, eine Klinik oder deine eigene Organisation die Tabelle aus Abschnitt 13.3 mit mindestens acht Anwendungen aus. Leite daraus höchstens zehn Zonen und eine Matrix ab.
+**Teil A: Planen (60 Minuten).** Fülle für eine Hochschule, eine Klinik oder deine eigene Organisation die Tabelle aus Abschnitt 14.3 mit mindestens acht Anwendungen aus. Leite daraus höchstens zehn Zonen und eine Matrix ab.
 
 **Teil B: Aufbauen (3 Stunden).** Lege auf Proxmox eine VLAN-fähige Brücke `vmbr40` ohne Netzwerkkarte an, mit den zusätzlichen Zeilen `bridge-vlan-aware yes` und `bridge-vids 2-4094`. Gib `fw` eine Karte daran. Kopiere deine Debian-Vorlage fünfmal und hänge die Kopien mit `tag=` in fünf Zonen: Studierende, Physik, Informatik, Server, Datenbanken:
 
@@ -348,7 +348,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 # qm set 241 --net0 virtio,bridge=vmbr40,tag=120
 ```
 
-Übernimm das Regelwerk aus Abschnitt 13.5, gekürzt auf diese Zonen.
+Übernimm das Regelwerk aus Abschnitt 14.5, gekürzt auf diese Zonen.
 
 **Teil C: Angreifen (45 Minuten).** Du bist das gestohlene Studierendenkonto. Finde mit nmap heraus, was erreichbar ist. Schreibe den kürzesten Weg zur Datenbank auf, den du dir vorstellen kannst. Wie viele Hindernisse liegen darauf?
 
@@ -359,7 +359,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann deren Zugangsdaten zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 17, um die Spuren in Kapitel 15.
+**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann deren Zugangsdaten zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 18, um die Spuren in Kapitel 16.
 
 **Teil D:** Es gelingt nicht. Pakete der Studierenden an die Labore werden schon beim Eingang an `vlan120` gesperrt, denn Regel 12 nennt dieses Netz nicht. Der Anker der Physik wird für sie nie gelesen.
 
@@ -374,7 +374,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 - Ein Institut kann seinen Bereich ändern, ohne einen anderen zu beeinflussen. Auch das ist getestet.
 - Jede Ausnahme hat ein Datum, und das Skript findet sie.
 
-## 13.12 Zusammenfassung
+## 14.12 Zusammenfassung
 
 - In großen Netzen ist immer irgendein Konto gestohlen. Plane danach, wie weit es reicht.
 - Zuerst Daten und Anwendungen nach Schutzbedarf ordnen, dann Zonen ziehen.
@@ -390,7 +390,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 1. Warum reicht es nicht, alle Labore in eine gemeinsame Zone zu legen?
 2. Ein Institut möchte seinen Messrechner direkt aus dem Internet erreichbar machen. Was bietest du stattdessen an?
 3. Weshalb steht die Sperre zum Kern mit `quick` ganz oben und nicht unten?
-4. Was hätte im Fall aus Abschnitt 13.1 ein zweiter Faktor am VPN verhindert, was nicht?
+4. Was hätte im Fall aus Abschnitt 14.1 ein zweiter Faktor am VPN verhindert, was nicht?
 
 <details>
 <summary>Antworten</summary>
@@ -404,11 +404,11 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 
 ### Neue Begriffe
 
-VLAN, Schutzbedarf, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+VLAN, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Die Wege sind begrenzt. In der Fallstudie genügte am Ende aber auch ein schwaches Passwort auf drei Servern. Kapitel 14 kümmert sich um die Rechner selbst.
+Die Wege sind begrenzt. In der Fallstudie genügte am Ende aber auch ein schwaches Passwort auf drei Servern. Kapitel 15 kümmert sich um die Rechner selbst.
 
 ## Quellen
 
