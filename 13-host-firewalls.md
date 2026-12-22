@@ -146,6 +146,8 @@ PS> Get-NetConnectionProfile
 PS> Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, LogBlocked
 ```
 
+Steht bei `DefaultInboundAction` der Wert `NotConfigured`, ist nichts eigens festgelegt. Es gilt dann die Voreinstellung, und die sperrt.
+
 ### Die Aufgabe lösen
 
 ```console

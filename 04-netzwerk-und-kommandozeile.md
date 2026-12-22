@@ -95,7 +95,7 @@ Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für 
 
 ### Vier Werkzeuge für jede Gelegenheit
 
-**Hilfe.** `man ss` öffnet das Handbuch zu `ss`. In der PowerShell heißt es `Get-Help Get-NetTCPConnection`. Gewöhne dir an, unbekannte Optionen nachzuschlagen, bevor du einen Befehl aus dem Netz ausführst.
+**Hilfe.** `man ss` öffnet das Handbuch zu `ss`. In der PowerShell heißt es `Get-Help Get-NetTCPConnection`. Zeigt sie nur eine Kurzfassung, lädt `Update-Help` als Administrator die ausführlichen Texte nach. Gewöhne dir an, unbekannte Optionen nachzuschlagen, bevor du einen Befehl aus dem Netz ausführst.
 
 **Weiterreichen.** Der senkrechte Strich `|` gibt die Ausgabe eines Befehls an den nächsten weiter: `ss -tln | grep 443` zeigt nur Zeilen mit „443“.
 
