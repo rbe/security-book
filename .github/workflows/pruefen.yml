@@ -9,67 +9,30 @@ env:
     t() { echo "=== $1"; shift; perl -e 'alarm shift; exec @ARGV' 60 "$@" > out.txt 2>&1 < /dev/null; echo "rc=$?"; head -40 out.txt; }
     FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 jobs:
-  netz:
-    timeout-minutes: 8
-    runs-on: macos-26-intel
-    steps:
-      - shell: bash
-        run: |
-          set +e; eval "$LIB"
-          t os sw_vers
-          t ifconfig ifconfig
-          t route netstat -rn -f inet
-          t rget route -n get 10.10.30.10
-          t listen sudo lsof -nP -iTCP -sTCP:LISTEN
-          t est sudo lsof -nP -iTCP -sTCP:ESTABLISHED
-          t dig dig +short github.com
-          t nc nc -vz -w 3 github.com 443
-          t tr traceroute -m 2 -w 1 github.com
-          printf '%s\n' 'block in all' 'pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state' 'pass in inet proto icmp all icmp-type echoreq keep state' 'pass out all keep state' > labor.conf
-          t pf sudo pfctl -nvf labor.conf
-          t lsofi sudo lsof -i
-          exit 0
-  firewall:
-    timeout-minutes: 8
-    runs-on: macos-26-intel
-    steps:
-      - shell: bash
-        run: |
-          set +e; eval "$LIB"
-          t os sw_vers
-          t help sudo $FW -h
-          t apps sudo $FW --listapps
-          t getstealth sudo $FW --getstealthmode
-          t logmode sudo $FW --setloggingmode on
-          t on sudo $FW --setglobalstate on
-          t state sudo $FW --getglobalstate
-          t stealth sudo $FW --setstealthmode on
-          t block sudo $FW --blockapp /usr/bin/python3
-          t apps2 sudo $FW --listapps
-          exit 0
-  blockall:
-    timeout-minutes: 5
-    runs-on: macos-26-intel
-    steps:
-      - shell: bash
-        run: |
-          set +e; eval "$LIB"
-          t blockall sudo $FW --setblockall on
-          t get sudo $FW --getblockall
-          t blockalloff sudo $FW --setblockall off
-          exit 0
   protokoll:
-    timeout-minutes: 12
+    timeout-minutes: 10
     runs-on: macos-26-intel
     steps:
       - shell: bash
         run: |
           set +e; eval "$LIB"
-          t sshv ssh -V
-          t sshon sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
-          sleep 3
-          t sshfail ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no niemand@localhost true
+          t add1 sudo $FW --blockapp /usr/bin/nc
+          t apps sudo $FW --listapps
+          t add2 sudo $FW --add /usr/bin/nc
+          t add3 sudo $FW --blockapp /usr/bin/nc
+          t apps3 sudo $FW --listapps
+          t key ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no niemand@localhost true
+          sudo sysadminctl -addUser labor -password 'Richtig-4711' > /dev/null 2>&1
+          printf '%s\n' 'set timeout 20' 'spawn ssh -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=no [lindex $argv 0]@localhost echo drin' 'expect -nocase "password:"' 'send "[lindex $argv 1]\r"' 'expect eof' > pw.exp
+          t falsch expect pw.exp labor falsch1
+          t unbekannt expect pw.exp niemand falsch1
+          t richtig expect pw.exp labor Richtig-4711
           sleep 5
-          for p in 'process == "sshd"' 'process == "sshd-session"' 'process BEGINSWITH "sshd"'; do t "log $p" sudo log show --last 5m --predicate "$p"; done
-          t 'book 1h' log show --last 1h --predicate 'process == "sshd"'
+          f() { echo "=== $1"; shift; perl -e 'alarm shift; exec @ARGV' 60 "$@" 2>&1 < /dev/null | grep -v 'libsystem_info' | cut -c1-230 | head -40; }
+          f 'ohne info' log show --last 5m --predicate 'process BEGINSWITH "sshd"'
+          f 'info' log show --last 5m --info --predicate 'process BEGINSWITH "sshd"'
+          f 'info sshd' log show --last 5m --info --predicate 'process == "sshd"'
+          f 'info session' log show --last 5m --info --style compact --predicate 'process == "sshd-session"'
+          f 'info ohne sudo' log show --last 5m --info --predicate 'process BEGINSWITH "sshd" AND eventMessage CONTAINS "Failed"'
+          f 'text' sudo log show --last 5m --info --debug --style compact --predicate 'eventMessage CONTAINS[c] "failed password" OR eventMessage CONTAINS[c] "invalid user" OR eventMessage CONTAINS[c] "authentication error" OR eventMessage CONTAINS[c] "Accepted"'
           exit 0
