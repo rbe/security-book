@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 1, 10, 15 und 16.
 
-> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, der für Proxmox noch nicht. [PRÜFEN: `qm snapshot` auf aktuellem Proxmox]
+> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
 
 ## 20.1 Freitag, 16:40 Uhr
 

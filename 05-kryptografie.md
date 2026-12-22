@@ -402,7 +402,7 @@ Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede
 | Anwendung | Wofür | PIN ab Werk |
 |---|---|---|
 | **FIDO2** | Anmeldung im Web, Passkeys, SSH | keine, du legst sie fest |
-| **PIV** | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt 5.3, Windows-Anmeldung | `123456` |
+| **PIV** | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt 5.3, Windows-Anmeldung | `123456`, zum Entsperren (PUK) `12345678` |
 | **OpenPGP** | private GPG-Schlüssel aus Abschnitt 5.5 | `123456`, für Verwaltung `12345678` |
 | **OATH** | Einmalcodes wie in einer Authenticator-App | keine |
 
@@ -412,8 +412,12 @@ Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede
 $ ykman info
 $ ykman fido access change-pin
 $ ykman piv access change-pin
+$ ykman piv access change-puk
 $ ykman openpgp access change-pin
+$ ykman openpgp access change-admin-pin
 ```
+
+Vergiss die PUK und die Verwaltungs-PIN nicht. Wer sie kennt, kann eine gesperrte PIN neu setzen.
 
 Nach acht falschen Versuchen sperrt sich die FIDO2-Anwendung. Dann hilft nur ein Zurücksetzen, und das löscht alle FIDO2-Einträge.
 

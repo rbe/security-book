@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 1. Für das Labor brauchst du einen Rechner, auf dem Proxmox VE bereits läuft, und Zugang zu dessen Kommandozeile. Netzwerkbegriffe erklärt Kapitel 4 genauer. Hier genügt es, den Schritten zu folgen.
 
-> **Zum Stand:** Der rechtliche Teil beschreibt das deutsche Recht im Dezember 2026 und ersetzt keine Rechtsberatung. In Österreich und der Schweiz gelten andere Vorschriften. Die Befehle für Proxmox, Debian und Podman folgen der jeweiligen Dokumentation, wurden für diese Fassung aber noch nicht auf einem echten Server durchgespielt. [PRÜFEN: Labor einmal vollständig nachbauen]
+> **Zum Stand:** Der rechtliche Teil beschreibt das deutsche Recht im Dezember 2026 und ersetzt keine Rechtsberatung. In Österreich und der Schweiz gelten andere Vorschriften. Die Befehle für das Labor wurden mit Proxmox VE 9.3, OpenBSD 8.0 und Debian 13 ausgeführt, allerdings in virtuellen Maschinen und nicht auf einem eigenen Server. OpenBSD und Debian wurden dabei neben Proxmox installiert und dann übernommen, die Trennung mit Ersatzgeräten an den Brücken gemessen. Die Bedienung der Weboberfläche wurde nicht geprüft.
 
 ## 2.1 Gut gemeint und trotzdem verboten
 
@@ -297,7 +297,7 @@ Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir and
 
 ```console
 # qm create 201 --name fw --ostype other --memory 1024 --cores 1 \
-    --scsihw virtio-scsi-pci --scsi0 local-lvm:16 \
+    --scsihw virtio-scsi-pci --scsi0 local-lvm:32 \
     --ide2 local:iso/install80.iso,media=cdrom \
     --net0 virtio,bridge=vmbr10 \
     --net1 virtio,bridge=vmbr20 \
@@ -305,6 +305,8 @@ Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir and
     --boot 'order=scsi0;ide2'
 # qm start 201
 ```
+
+Nimm die Platte nicht kleiner. OpenBSD teilt sie selbst in viele Bereiche auf, und bei 16 GB wird der Bereich `/usr` schon während der Installation voll. Auf Speicher vom Typ LVM-thin belegt die Maschine trotzdem nur den Platz, den sie wirklich beschreibt.
 
 Öffne in der Weboberfläche die Konsole der Maschine und wähle `I` für die Installation. Das Installationsprogramm stellt Fragen und schlägt sinnvolle Antworten vor. Von den Vorschlägen weichst du nur hier ab:
 
@@ -314,16 +316,21 @@ Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir and
 | Netzwerkkarte `vio0` | `10.10.10.1`, Netzmaske `255.255.255.0` |
 | Netzwerkkarte `vio1` | `10.10.20.1`, Netzmaske `255.255.255.0` |
 | Netzwerkkarte `vio2` | `10.10.30.1`, Netzmaske `255.255.255.0` |
-| Standardroute | keine |
+| IPv6-Adresse, bei jeder der drei Karten | `none` statt `autoconf` |
+| Standardroute | `none` |
 | Benutzer anlegen | ja, einen eigenen Benutzer |
-| Quelle der Dateien | `cd0`, das Abbild enthält alles Nötige |
+| Quelle der Dateien | `cd0` statt `http`, das Abbild enthält alles Nötige |
+| Ohne Prüfung fortfahren (`SHA256.sig` fehlt) | `yes`, du hast das Abbild vorher selbst geprüft |
+| Zeitzone | `Europe/Berlin` oder deine eigene |
 
 Dass keine Internetverbindung besteht, stört nicht. Starte nach der Installation neu und melde dich an. Die Adressen stehen in drei kleinen Dateien, die du dir ansehen solltest, weil du ihnen in Kapitel 9 wieder begegnest:
 
 ```console
 # cat /etc/hostname.vio0
-inet 10.10.10.1 255.255.255.0
+inet 10.10.10.1 0xffffff00
 ```
+
+Das Installationsprogramm schreibt die Netzmaske in hexadezimaler Form. `0xffffff00` bedeutet dasselbe wie `255.255.255.0`, und beide Schreibweisen gelten.
 
 `fw` leitet noch nichts weiter. Das ist die Voreinstellung von OpenBSD und für dieses Kapitel genau richtig.
 

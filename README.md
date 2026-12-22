@@ -9,7 +9,7 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
 - Befehle für Proxmox, YubiKey, Windows und macOS wurden noch nicht ausgeführt.
 - Die rechtlichen Abschnitte (Kapitel 2, 3 und 20) sind nicht juristisch geprüft.
-- Vor jeder Veröffentlichung neu nachsehen: Reform von § 202a StGB (Kapitel 2) und Digital Omnibus zur DSGVO (Kapitel 3). Beide Vorhaben waren im Dezember 2026 nicht abgeschlossen.
+- Vor jeder Veröffentlichung neu nachsehen: Reform von § 202a StGB (Kapitel 2) und drei Vorhaben in Kapitel 3: Digital Omnibus zur DSGVO, Omnibus IV (Verzeichnis der Verarbeitungstätigkeiten) und Streichung von § 38 BDSG. Keines war im Dezember 2026 in Kraft.
 
 ## Bauen
 

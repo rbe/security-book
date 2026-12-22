@@ -111,7 +111,7 @@ Art. 5 DSGVO nennt die Grundsätze. Für jeden gibt es etwas, das du einstellen 
 | Integrität und Vertraulichkeit | Alles aus den Kapiteln 5 bis 17 |
 | Rechenschaftspflicht | Du musst *belegen* können, dass du dich daran hältst |
 
-Der letzte Grundsatz dreht die Beweislast um. Er entspricht dem Satz aus Kapitel 1: Eine Maßnahme ohne Nachweis ist eine Hoffnung.
+Der letzte Grundsatz macht den Nachweis zu deiner Aufgabe. Er entspricht dem Satz aus Kapitel 1: Eine Maßnahme ohne Nachweis ist eine Hoffnung.
 
 ### Ohne Rechtsgrundlage geht nichts
 
@@ -143,7 +143,7 @@ Du als Administrator bist keine dieser vier. Du bist aber oft die einzige Person
 
 Private Stellen in Deutschland müssen sie nach § 38 BDSG benennen, wenn in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind [4]. Unabhängig von dieser Zahl ist sie Pflicht, sobald eine Verarbeitung eine Datenschutz-Folgenabschätzung braucht. Behörden und staatliche Hochschulen brauchen immer eine (Art. 37 DSGVO).
 
-> **Zum Stand:** Ein Entwurf des Bundesinnenministeriums vom November 2026 will § 38 BDSG streichen, wirksam frühestens 2028 [5]. Beschlossen ist das nicht. Die Pflichten der DSGVO blieben auch danach bestehen, nur wäre in vielen kleinen Betrieben niemand mehr eigens dafür benannt.
+> **Zum Stand:** Die Bundesregierung will § 38 BDSG streichen. Das Kabinett hat den Gesetzentwurf am 9. Dezember 2026 beschlossen, der vorausgegangene Entwurf des Innenministeriums nannte den 1. Januar 2028 als Termin [5]. Der Bundestag hat noch nicht entschieden, die Pflicht besteht also weiter. Die Pflichten der DSGVO blieben auch danach bestehen, nur wäre in vielen kleinen Betrieben niemand mehr eigens dafür benannt.
 
 ### Die Datenschutzkonferenz (DSK)
 
@@ -167,7 +167,7 @@ Du findest alles auf <https://www.datenschutzkonferenz-online.de>.
 
 ### Das Verzeichnis von Verarbeitungstätigkeiten
 
-Art. 30 DSGVO verlangt eine Liste aller Verarbeitungen. Für Organisationen unter 250 Beschäftigten gibt es zwar eine Ausnahme. Sie greift aber nicht, wenn die Verarbeitung mehr als gelegentlich stattfindet [7]. Protokolle, Konten und Gehälter laufen ständig, also braucht fast jeder ein Verzeichnis. Eine Lockerung dieser Grenze wird in der EU gerade beschlossen, war im Dezember 2026 aber noch nicht in Kraft [5].
+Art. 30 DSGVO verlangt eine Liste aller Verarbeitungen. Für Organisationen unter 250 Beschäftigten gibt es zwar eine Ausnahme. Sie greift aber nicht, wenn die Verarbeitung mehr als gelegentlich stattfindet [7]. Protokolle, Konten und Gehälter laufen ständig, also braucht fast jeder ein Verzeichnis. Das ändert sich bald: Der Rat hat am 11. Dezember 2026 eine Verordnung beschlossen, nach der das Verzeichnis unter 1000 Beschäftigten meist entfällt [13]. Pflicht bleibt es dort nur für Verarbeitungen mit voraussichtlich hohem Risiko und für solche, die schon nach der DSGVO eine Datenschutzbeauftragte erfordern. Die Verordnung gilt ab dem zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der EU. Mitte Dezember 2026 stand diese noch aus. Sieh nach, bevor du dich auf die alte oder die neue Regel berufst. Nützlich bleibt die Liste auch ohne Pflicht: Ohne sie weißt du nicht, was du schützen, löschen oder beauskunften musst.
 
 So könnte Jonas' Eintrag aussehen, nachdem er die Sammelstelle neu geplant hat:
 
@@ -337,7 +337,7 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 
 1. Ja. Vielleicht fehlt die Rechtsgrundlage, es werden zu viele Daten gespeichert, oder es wird nie gelöscht. Sicherheit ist nur einer der Grundsätze.
 2. Ja. Das ist Pseudonymisierung. Mit der Liste aus dem Tresor lässt sich der Bezug wiederherstellen.
-3. Nein. Die Ausnahme greift nicht, wenn Daten mehr als gelegentlich verarbeitet werden. Schon Lohnabrechnung und Protokolle laufen ständig.
+3. Nach dem Recht vom Dezember 2026 nicht. Die Ausnahme greift nicht, wenn Daten mehr als gelegentlich verarbeitet werden. Schon Lohnabrechnung und Protokolle laufen ständig. Die bereits beschlossene Lockerung würde das Büro weitgehend befreien, sobald sie in Kraft ist.
 4. Nein, er bindet nur die Mitglieder der DSK. Er zeigt aber, wie deine Aufsichtsbehörde den Fall voraussichtlich beurteilt.
 5. Das ist ein Schaden für die Organisation. Die DSFA fragt nach den Folgen für die Betroffenen, zum Beispiel Nachteile im Beruf, finanzielle Verluste oder Bloßstellung.
 
@@ -357,7 +357,7 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 2. Bundesdatenschutzgesetz, §§ 1 und 26, <https://www.gesetze-im-internet.de/bdsg_2018/>
 3. Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
 4. § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
-5. Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG, Stand 8. Dezember 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>
+5. Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG, Stand 8. Dezember 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Bundesregierung: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026, <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
 6. Datenschutzkonferenz: Geschäftsordnung, Stand Februar 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
 7. DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 36), <https://www.buzer.de/gesetz/14095/b43733.htm>
 8. Art. 35 DSGVO, <https://lxgesetze.de/dsgvo/35>
@@ -365,3 +365,4 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 10. Europäische Kommission: Vorschlag COM(2025) 837, 19. November 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
 11. Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
 12. Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
+13. Rat der EU: Verordnung „Omnibus IV“, PE-CONS 49/26, Verfahren 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; Tagesordnung der A-Punkte vom 11. Dezember 2026, Dokument 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
