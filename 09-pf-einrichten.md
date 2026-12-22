@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 2, 7 und 8. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt 8.5.
 
-> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel 13. Die erwarteten Scanergebnisse wurden mit gleichwertigen Regeln unter Linux geprüft. [PRÜFEN: Regelwerke auf OpenBSD 8.0 laden und Nachweistabelle abarbeiten]
+> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel 13. Das Regelwerk aus Abschnitt 9.4 und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt 9.6. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
 
 ## 9.1 Fünf Sekunden Stille
 
@@ -320,7 +320,24 @@ Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel 8), 
 
 ### Was bei IPv6 anders ist
 
-Willst du IPv6 benutzen, darfst du ICMP nicht pauschal sperren. Rechner finden einander dort mithilfe bestimmter ICMPv6-Nachrichten. Ohne sie funktioniert gar nichts. Die Filterregeln selbst lauten wie bei IPv4, nur mit `inet6`. Übersetzt wird in der Regel nicht, jedes Gerät hat eine eigene öffentliche Adresse, und umso mehr kommt es auf `block all` an. [PRÜFEN: Beispielregelwerk für IPv6 ergänzen und testen]
+Willst du IPv6 benutzen, darfst du ICMP nicht pauschal sperren. Rechner finden einander dort mithilfe bestimmter ICMPv6-Nachrichten. Ohne sie funktioniert gar nichts. Die Filterregeln selbst lauten wie bei IPv4, nur mit `inet6`. Übersetzt wird in der Regel nicht, jedes Gerät hat eine eigene öffentliche Adresse, und umso mehr kommt es auf `block all` an.
+
+Für das Labor ergänzt du das Regelwerk aus Abschnitt 9.4 um diese Zeilen. Die Netze heißen hier `fd10:10:10::/64` (LAN), `fd10:10:20::/64` (Gäste) und `fd10:10:30::/64` (Webserver):
+
+```text
+web6 = "fd10:10:30::10"
+
+# Nachbarn finden: ohne diese Zeile geht nichts
+pass inet6 proto icmp6 icmp6-type { neighbrsol neighbradv }
+pass in inet6 proto icmp6 to self icmp6-type echoreq
+
+pass in on $lan  inet6 proto tcp from $lan:network  to ($lan) port 22          # (1)
+pass in on $lan  inet6 proto tcp from $lan:network  to $web6 port { 22 3000 }  # (3, 4)
+pass in on $gast inet6 proto tcp from $gast:network to $web6 port 3000         # (5)
+pass out inet6
+```
+
+Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwarding=1`, dauerhaft in `/etc/sysctl.conf`. Danach gehst du die Nachweistabelle noch einmal mit `nmap -6` durch. Das Beispiel setzt feste Adressen voraus. Sollen die Rechner ihre Adressen selbst bilden, brauchst du zusätzlich Router-Ankündigungen, siehe rad(8).
 
 ## 9.7 Häufige Fehler
 

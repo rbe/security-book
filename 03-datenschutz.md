@@ -282,7 +282,7 @@ Für die Sammelstelle, so wie Jonas sie *zuerst* gebaut hatte:
 
 Kein Eintrag in der zweiten Spalte handelt vom Büro. Fällt dir beim Ausfüllen nur „Imageschaden“ ein, bist du in die falsche Blickrichtung gerutscht.
 
-> **Zum Stand:** Die EU verhandelt unter dem Namen *Digital Omnibus* über Änderungen der DSGVO. Der Rat will Pannen nur noch bei voraussichtlich hohem Risiko und binnen 96 statt 72 Stunden melden lassen und die nationalen DSFA-Listen durch eine europäische ersetzen. Das Parlament hatte im Dezember 2026 noch keine Position, es gilt also das bisherige Recht [10]. [PRÜFEN: Stand vor Veröffentlichung]
+> **Zum Stand:** Die EU verhandelt unter dem Namen *Digital Omnibus* über Änderungen der DSGVO. Die Kommission will Pannen nur noch bei voraussichtlich hohem Risiko und binnen 96 statt 72 Stunden melden lassen und die nationalen DSFA-Listen durch eine europäische ersetzen [10]. Der Rat unterstützt das seit dem 21. Oktober 2026 im Grundsatz [11]. Im Parlament lag im Oktober 2026 erst ein Berichtsentwurf der Ausschüsse vor [12]. Es gilt also das bisherige Recht.
 
 ## 3.7 Übung: Dein erstes Verzeichnis
 
@@ -353,7 +353,7 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 
 ## Quellen
 
-1. Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.0, beschlossen am 24. November 2022, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2024-02/sdm-methode-v30a-240213.pdf>. Inzwischen gibt es Version 3.1a. [PRÜFEN: Gewährleistungsziele mit der neuen Fassung abgleichen]
+1. Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitt C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>
 2. Bundesdatenschutzgesetz, §§ 1 und 26, <https://www.gesetze-im-internet.de/bdsg_2018/>
 3. Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
 4. § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
@@ -362,4 +362,6 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 7. DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 36), <https://www.buzer.de/gesetz/14095/b43733.htm>
 8. Art. 35 DSGVO, <https://lxgesetze.de/dsgvo/35>
 9. Datenschutzkonferenz: Liste von Verarbeitungsvorgängen nach Art. 35 Abs. 4 DS-GVO für den nichtöffentlichen Bereich, Version 1.1, 17. Oktober 2018, <https://datenschutz-hamburg.de/fileadmin/user_upload/HmbBfDI/Datenschutz/Informationen/DSFA_Muss-Liste_fuer_den_nicht-oeffentlicher_Bereich_-_Stand_17.10.2018.pdf>. Die neun Kriterien stammen aus dem dort genannten Arbeitspapier WP 248 rev. 01.
-10. Osborne Clarke: Digital Omnibus, Rat legt Verhandlungsmandat fest, Herbst 2026, <https://www.osborneclarke.com/de/insights/digital-omnibus-rat-legt-verhandlungsmandat-fest>
+10. Europäische Kommission: Vorschlag COM(2025) 837, 19. November 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
+11. Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
+12. Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>

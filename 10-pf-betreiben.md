@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 6, 7 und 9. Das Regelwerk aus Kapitel 9 läuft auf `fw`.
 
-> **Zum Stand:** Befehle und Syntax folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0. Alle Beispiele gelten für pf auf **OpenBSD**. [PRÜFEN: Beispiele und Fehlersuche auf OpenBSD 8.0 nachvollziehen]
+> **Zum Stand:** Befehle und Syntax folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0. Alle Beispiele gelten für pf auf **OpenBSD**. Protokoll, Tabellen, Verbindungsgrenze, Fehlersuche und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt, `authpf` und die Systemaktualisierung nicht.
 
 ## 10.1 „Seit gestern geht nichts mehr“
 

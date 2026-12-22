@@ -223,11 +223,11 @@ Was der Mitschnittfilter weggelassen hat, holt kein Anzeigefilter zurück. Nimm 
 
 ### Drei Funktionen für den Anfang
 
-- **Einem Gespräch folgen:** Rechtsklick auf ein Paket, dann „Folgen“ und „TCP-Stream“. Du siehst die ganze Unterhaltung am Stück.
-- **Endpunkte und Verbindungen:** Im Menü „Statistiken“ steht, wer mit wem wie viel gesprochen hat. Das ist der schnellste Weg, Auffälliges in einem großen Mitschnitt zu finden.
+- **Einem Gespräch folgen:** Rechtsklick auf ein Paket, dann „Folgen“ und „TCP Stream“. Du siehst die ganze Unterhaltung am Stück.
+- **Endpunkte und Verbindungen:** Im Menü „Statistiken“ steht unter „Endpunkte“ und „Verbindungen“, wer mit wem wie viel gesprochen hat. Das ist der schnellste Weg, Auffälliges in einem großen Mitschnitt zu finden.
 - **Experteninformationen:** Im Menü „Analyse“ sammelt Wireshark, was ihm selbst merkwürdig vorkommt.
 
-[PRÜFEN: Menünamen in der aktuellen deutschen Fassung von Wireshark]
+Die Menünamen stammen aus der deutschen Fassung von Wireshark 4.6.
 
 ## 6.7 Eine Störung Schritt für Schritt eingrenzen
 

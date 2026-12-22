@@ -127,7 +127,7 @@ Bei einer Lücke, die bereits ausgenutzt wird, ist das Update nur die halbe Arbe
 
 Beim **Schwachstellenscan** (vulnerability scan) vergleicht ein Programm deine Systeme mit einer großen Sammlung bekannter Lücken. Verbreitet und frei ist die **Greenbone Community Edition**, deren Suchmaschine OpenVAS heißt. Das BSI beschreibt sie auf seinen Seiten [7].
 
-Greenbone läuft im Labor als Gruppe von Containern in einer eigenen Maschine mit mindestens 4 GB Arbeitsspeicher und 20 GB Platz. Die offizielle Anleitung beschreibt den Aufbau mit Docker [8]. Die Maschine braucht zum Herunterladen der Prüfdaten Internet. Richte sie deshalb vollständig an `vmbr0` ein und hänge sie erst danach ins Labor. [PRÜFEN: Betrieb mit Podman statt Docker]
+Greenbone läuft im Labor als Gruppe von Containern in einer eigenen Maschine mit mindestens 4 GB Arbeitsspeicher und 20 GB Platz. Die offizielle Anleitung nennt Podman als Alternative, beschreibt die einzelnen Schritte aber nur für Docker [8]. Nimm hier deshalb Docker, dann passt die Anleitung. Die Maschine braucht zum Herunterladen der Prüfdaten Internet. Richte sie deshalb vollständig an `vmbr0` ein und hänge sie erst danach ins Labor.
 
 ### Zwei Blickwinkel
 

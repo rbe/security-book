@@ -227,7 +227,7 @@ Bisher stand der Schutz *zwischen* den Netzen. Innerhalb einer Zone kann noch im
 
 ## Quellen
 
-1. Empfehlungen des BSI zur Absicherung von Routern und WLAN, zusammengefasst bei t3n, <https://t3n.de/news/router-absichern-bsi-einstellungen-wlan-1758374/> [PRÜFEN: Originalseite des BSI]
+1. BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>
 2. RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057>
 3. eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
 4. OpenBSD-Handbuchseite ifconfig(8), <https://man.openbsd.org/ifconfig.8>

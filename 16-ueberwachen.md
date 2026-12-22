@@ -33,7 +33,7 @@ Die Fehlschläge zeichnen fast alle auf. Vergiss die Erfolge nicht: Interessant 
 
 ### Wie lange aufheben?
 
-Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet den Anfang nicht mehr. Dem steht der Datenschutz entgegen. Ein verbreiteter Rahmen liegt bei etwa 90 Tagen. Für Einrichtungen des Bundes regelt das ein Mindeststandard des BSI [1]. Lege Zweck, Dauer und Zugriffsrechte schriftlich fest, *bevor* du sammelst. Eine Vorlage dafür und die Frage, ob du eine Datenschutz-Folgenabschätzung brauchst, findest du in Kapitel 3. [PRÜFEN: Vorgaben für die eigene Organisation]
+Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet den Anfang nicht mehr. Dem steht der Datenschutz entgegen. Ein verbreiteter Rahmen liegt bei etwa 90 Tagen. Diese Zahl nennt auch der Mindeststandard des BSI für die Bundesverwaltung, allerdings nur als Beispiel: Jede Einrichtung muss ihre Frist aus den Gesetzen und Verträgen ableiten, die für sie gelten, und danach löschen [1]. Halte es genauso. Lege Zweck, Dauer und Zugriffsrechte schriftlich fest, *bevor* du sammelst. Eine Vorlage dafür und die Frage, ob du eine Datenschutz-Folgenabschätzung brauchst, findest du in Kapitel 3.
 
 ### Die Zeit
 
@@ -291,7 +291,7 @@ Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu 
 
 ## Quellen
 
-1. BSI: Mindeststandard zur Protokollierung und Detektion von Cyberangriffen, Version 2.1, November 2024, Hinweis darauf bei <https://borncity.com/blog/2024/11/19/bsi-mindeststandard-2-1-zur-protokollierung-und-detektion-von-cyberangriffen/>
+1. BSI: Mindeststandard zur Protokollierung und Detektion von Cyberangriffen, Version 2.1, 11. November 2024, Anforderung PD.2.1.04, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Mindeststandards/MST_BSI_PD_Version_2_1.pdf?__blob=publicationFile>
 2. Wazuh: 5.0.0 Release notes, 15. Dezember 2026, <https://documentation.wazuh.com/current/release-notes/release-5-0-0.html>
 3. OpenBSD-Handbuchseite syslog.conf(5), <https://man.openbsd.org/syslog.conf.5>
 4. Suricata User Guide, <https://docs.suricata.io>

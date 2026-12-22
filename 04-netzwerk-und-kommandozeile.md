@@ -228,7 +228,7 @@ Auf einem Arbeitsplatzrechner ist diese Liste lang, weil Browser und Programme s
 | Namen auflösen | `dig` oder `host` | `Resolve-DnsName` | `dig` | `dig` oder `host` |
 | Weg verfolgen | `tracepath` | `tracert` | `traceroute` | `traceroute` |
 
-[PRÜFEN: Befehle für Windows, macOS und OpenBSD auf echten Systemen ausführen; getestet sind bisher die Linux-Befehle]
+[PRÜFEN: Befehle für Windows und macOS auf echten Systemen ausführen; getestet sind bisher Linux und OpenBSD 8.0]
 
 ## 4.5 Einen einzelnen Port von außen prüfen
 

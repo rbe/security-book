@@ -168,7 +168,7 @@ Im Labor verwerfen wir. So unterscheidet sich „die Firewall sperrt“ in nmap 
 
 **Eine Firewall mit mehreren Anschlüssen** ist für kleine Netze der übliche Aufbau. Jede Zone hängt an einer eigenen Schnittstelle. So ist auch unser Labor gebaut. Vorteil: ein Regelwerk, ein Gerät. Nachteil: Fällt es aus, steht alles, und ein Fehler darin betrifft alle Zonen.
 
-**Zwei Firewalls hintereinander** trennen Internet, DMZ und internes Netz. Ein Einbruch in die äußere öffnet nicht gleich das Innere. Das BSI empfiehlt für höhere Anforderungen einen Aufbau aus Paketfilter, Anwendungsprüfung und Paketfilter, kurz P-A-P. Der Aufwand lohnt sich ab einer gewissen Größe.
+**Zwei Firewalls hintereinander** trennen Internet, DMZ und internes Netz. Ein Einbruch in die äußere öffnet nicht gleich das Innere. Das IT-Grundschutz-Kompendium des BSI geht noch weiter. Es sieht für den Internetanschluss einen Aufbau aus Paketfilter, Anwendungsprüfung und Paketfilter vor, kurz P-A-P. Das ist dort eine Standard-Anforderung und nicht erst für erhöhten Schutzbedarf gedacht [1]. Für ein Büro mit zwölf Personen ist der Aufwand trotzdem groß. Weichst du davon ab, halte die Gründe fest.
 
 **Zwei gleiche Firewalls nebeneinander** erhöhen nicht die Sicherheit, aber die Verfügbarkeit. Fällt eine aus, übernimmt die andere. Mehr dazu in den Kapiteln 10 und 14.
 
@@ -252,7 +252,7 @@ Der Plan steht. In Kapitel 9 wird aus der Matrix eine Datei mit etwa zwanzig Zei
 
 ## Quellen
 
-1. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 Netzarchitektur und -design sowie NET.3.2 Firewall, <https://www.bsi.bund.de> [PRÜFEN: genaue Anforderungen]
+1. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 Netzarchitektur und -design (A4 Netztrennung in Zonen, A18 P-A-P-Struktur für die Internet-Anbindung) sowie NET.3.2 Firewall (A2 Festlegen der Firewall-Regeln, A16 Aufbau einer „P-A-P“-Struktur), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_1_1_Netzarchitektur_und_design_Edition_2023.pdf?__blob=publicationFile> und <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_3_2_Firewall_Edition_2023.pdf?__blob=publicationFile>
 2. OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>
 
 Die Nachweistabelle wurde in einem Nachbau des Labornetzes mit gleichwertigen Filterregeln unter Linux geprüft.

@@ -229,11 +229,11 @@ Du wirst pf-Beispiele aus dem Netz finden, die auf deinem System nicht funktioni
 | | OpenBSD | FreeBSD, Grundlage von OPNsense | macOS |
 |---|---|---|---|
 | Stand | Original, wird laufend weiterentwickelt | Älterer Ableger mit eigenen Erweiterungen | Alter Ableger |
-| Adressübersetzung | `match out ... nat-to` | klassisch `nat on ... -> ...` | `nat on ... -> ...` |
-| Weiterleitung | `pass in ... rdr-to` | klassisch `rdr on ... -> ...` | `rdr on ... -> ...` |
+| Adressübersetzung | `match out ... nat-to` | klassisch `nat on ... -> ...`, seit FreeBSD 15.0 auch `nat-to` | `nat on ... -> ...` |
+| Weiterleitung | `pass in ... rdr-to` | klassisch `rdr on ... -> ...`, seit FreeBSD 15.0 auch `rdr-to` | `rdr on ... -> ...` |
 | Bedienung | Textdatei | Textdatei, bei OPNsense Weboberfläche | Textdatei, zusammen mit Systemregeln |
 
-[PRÜFEN: Neuere FreeBSD-Versionen übernehmen Teile der OpenBSD-Syntax]
+FreeBSD nähert sich also wieder an. Die alte Schreibweise gilt dort weiterhin [6]. Verlass dich trotzdem nicht darauf, dass ein Regelwerk unverändert auf beiden Systemen läuft.
 
 Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche haben in der Voreinstellung `quick`. Dort gewinnt also die *erste* passende Regel. Wer dieses Buch gelesen hat und zum ersten Mal vor OPNsense sitzt, sollte sich das groß an den Bildschirm schreiben. Alles andere, Zonen, Matrix, Nachweis, bleibt gleich.
 
@@ -317,3 +317,4 @@ Du kennst jetzt alle Bausteine: Zonen, pf, VPN, WLAN und Host-Firewalls. Kapitel
 3. Apple: TN3165, Packet Filter is not API, <https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api>
 4. Apple Developer Forums: PF rules issue on macOS 15, <https://developer.apple.com/forums/thread/776914>
 5. Microsoft: New-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule>
+6. FreeBSD 15.0 Release Notes, <https://www.freebsd.org/releases/15.0R/relnotes/>
