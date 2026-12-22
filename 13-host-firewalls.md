@@ -203,11 +203,11 @@ Sie entscheidet nach *Programmen*, nicht nach Ports und Adressen, und nur für e
 # $FW --listapps
 ```
 
-Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `--blockapp PFAD` sperrst du ein einzelnes Programm, mit `--setblockall on` alles außer den nötigsten Diensten.
+Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `--blockapp PFAD` sperrst du ein einzelnes Programm. Steht es nicht in der Liste von `--listapps`, nimmst du es vorher mit `--add PFAD` auf. Sonst bleibt der Befehl ohne Wirkung und meldet auch keinen Fehler. `--setblockall on` sperrt alles außer den nötigsten Diensten.
 
 Unsere Musteraufgabe lässt sich damit *nicht* lösen: „nur aus `10.10.10.0/24`“ kann die Application Firewall nicht ausdrücken. Für ein Notebook ist sie trotzdem die richtige Wahl. Schalte zusätzlich unter „Freigaben“ alles ab, was du nicht brauchst.
 
-Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [2]. [PRÜFEN: Optionen unter macOS 26]
+Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [2], auch nicht unter macOS 26. Dort liefen die Befehle dieses Abschnitts im Dezember 2026. `$FW -h` zeigt, was deine Fassung kennt.
 
 ### pf auf macOS
 

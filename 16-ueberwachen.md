@@ -60,7 +60,13 @@ Einige nützliche Abfragen:
 PS> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-1)}
 ```
 
-Die Nummer 4625 steht für eine fehlgeschlagene Anmeldung, 4624 für eine erfolgreiche. Auf macOS leistet `log show --last 1h --predicate 'process == "sshd"'` Ähnliches. [PRÜFEN: Befehl unter macOS 26]
+Die Nummer 4625 steht für eine fehlgeschlagene Anmeldung, 4624 für eine erfolgreiche. Auf macOS fragst du das einheitliche Protokoll ab:
+
+```console
+$ log show --last 1h --info --predicate 'process == "sshd-session"'
+```
+
+Fehlgeschlagene Anmeldungen erkennst du an `Invalid user` und `authentication error`. Ohne `--info` fehlt ein Teil der Meldungen. In älteren Anleitungen steht als Name des Prozesses `sshd`. Unter macOS 26 führt das in die Irre, denn die Anmeldung übernimmt dort `sshd-session`.
 
 ## 16.4 Zentral sammeln
 
