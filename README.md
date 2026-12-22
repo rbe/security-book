@@ -5,7 +5,7 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 ## Stand
 
 - 20 von 21 Kapiteln sind geschrieben. **Kapitel 19 ist ein Platzhalter.**
-- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf.
+- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
 - Die Befehle für den YubiKey (Kapitel 5) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.

@@ -228,7 +228,7 @@ Auf einem Arbeitsplatzrechner ist diese Liste lang, weil Browser und Programme s
 | Namen auflösen | `dig` oder `host` | `Resolve-DnsName` | `dig` | `dig` oder `host` |
 | Weg verfolgen | `tracepath` | `tracert` | `traceroute` | `traceroute` |
 
-Alle Befehle der Tabelle liefen im Dezember 2026 auf Linux, Windows 11, Windows Server 2025, macOS 26 und OpenBSD 8.0.
+Die Befehle der Tabelle liefen (außer `ping` unter Windows und macOS) im Dezember 2026 auf Linux, Windows 11, Windows Server 2025, macOS 26 und OpenBSD 8.0.
 
 ## 4.5 Einen einzelnen Port von außen prüfen
 

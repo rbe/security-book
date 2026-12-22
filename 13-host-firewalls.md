@@ -185,7 +185,7 @@ Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktion
 PS> netsh advfirewall firewall add rule name="SSH aus Verwaltung" dir=in action=allow protocol=TCP localport=22 remoteip=10.10.10.0/24
 ```
 
-Alle Befehle dieses Abschnitts liefen im Dezember 2026 auf Windows 11 (25H2) und Windows Server 2025.
+Alle Befehle dieses Abschnitts liefen im Dezember 2026 auf Windows 11 (25H2) und Windows Server 2025. Die Wirkung der Regeln wurde dabei nicht von einem zweiten Rechner aus gemessen.
 
 ## 13.5 macOS
 
@@ -207,7 +207,7 @@ Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `-
 
 Unsere Musteraufgabe lässt sich damit *nicht* lösen: „nur aus `10.10.10.0/24`“ kann die Application Firewall nicht ausdrücken. Für ein Notebook ist sie trotzdem die richtige Wahl. Schalte zusätzlich unter „Freigaben“ alles ab, was du nicht brauchst.
 
-Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [2], auch nicht unter macOS 26. Dort liefen die Befehle dieses Abschnitts im Dezember 2026. `$FW -h` zeigt, was deine Fassung kennt.
+Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [2], auch nicht unter macOS 26. Dort liefen die Befehle oben im Dezember 2026. `$FW -h` zeigt, was deine Fassung kennt.
 
 ### pf auf macOS
 
@@ -221,6 +221,8 @@ pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state
 pass in inet proto icmp all icmp-type echoreq keep state
 pass out all keep state
 ```
+
+Unter macOS 26 nimmt `pfctl -nf` diese Datei an. Geladen und gemessen wurde sie dort nicht.
 
 Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung und die Application Firewall. Berichte über Fehlverhalten von pf nach Systemaktualisierungen [4] sprechen dagegen, darauf dauerhaft zu bauen.
 
