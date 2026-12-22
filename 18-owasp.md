@@ -194,7 +194,7 @@ $ podman run --rm -v ./bericht:/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable \
     zap-baseline.py -t http://10.10.30.10:3000 -r bericht.html
 ```
 
-Die Kurzprüfung folgt etwa eine Minute lang allen Links und schreibt einen Bericht [3]. [PRÜFEN: Lauf im Labor mit Podman]
+Die Kurzprüfung folgt etwa eine Minute lang allen Links und schreibt einen Bericht [3]. Bei unserem Lauf gegen Juice Shop blieben 59 Prüfungen ohne Befund, drei ergaben eine Warnung, darunter eine fehlende Content Security Policy. Endet der Befehl mit dem Rückgabewert 2, ist nichts kaputt: Es gab Warnungen.
 
 ### Was ein Scanner nicht findet
 
@@ -242,11 +242,11 @@ Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben un
 1. Gilt er für genau den Dienst und die Region, die du nutzt?
 2. Ist es Typ 2, und welcher Zeitraum wurde geprüft?
 3. Welche Abweichungen hat der Prüfer festgestellt?
-4. Was muss *der Kunde* selbst tun? [PRÜFEN: Darstellung der Kundenpflichten in C5:2026]
+4. Was muss *der Kunde* selbst tun? Der Bericht nennt das „korrespondierende Kontrollen der Cloud-Kunden“, auf Englisch *Complementary User Entity Controls* (CUEC).
 
-Der vierte Punkt wird am häufigsten übersehen. Der Anbieter schützt Gebäude, Hardware und Plattform. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
+Der vierte Punkt wird am häufigsten übersehen. Der Katalog selbst führt bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [8]. Maßgeblich ist der Bericht zu deinem Dienst. Der Anbieter schützt Gebäude, Hardware und Plattform. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
 
-Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Prüfungen ab dem 1. Juni 2027 [9]. Den Aufbau von Cloud-Umgebungen behandelt dieses Buch nicht.
+Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [8]. Den Aufbau von Cloud-Umgebungen behandelt dieses Buch nicht.
 
 ### Schutz davor: der Webproxy
 
@@ -329,7 +329,6 @@ Du hast alle Bausteine beisammen: Plan, Schutz und Überwachung. Kapitel 19 sagt
 5. OWASP Application Security Verification Standard 5.0.0, <https://github.com/OWASP/ASVS>
 6. OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 7. BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
-8. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf>
-9. datenschutz notizen: C5:2026, der neue Kriterienkatalog ist da, 20. April 2026, <https://www.datenschutz-notizen.de/c52026-der-neue-kriterienkatalog-ist-da-4259808/>
+8. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
 
 Die Beschreibungen der zehn Risiken sind eigene Zusammenfassungen. Das Beispiel zur Injection wurde mit Python und SQLite ausgeführt.

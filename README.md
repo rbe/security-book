@@ -6,8 +6,10 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 
 - 20 von 21 Kapiteln sind geschrieben. **Kapitel 19 ist ein Platzhalter.**
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf.
-- Befehle für OpenBSD pf und httpd, Proxmox, WireGuard, YubiKey, Windows und macOS wurden noch nicht ausgeführt.
+- Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
+- Befehle für Proxmox, YubiKey, Windows und macOS wurden noch nicht ausgeführt.
 - Die rechtlichen Abschnitte (Kapitel 2, 3 und 20) sind nicht juristisch geprüft.
+- Vor jeder Veröffentlichung neu nachsehen: Reform von § 202a StGB (Kapitel 2) und Digital Omnibus zur DSGVO (Kapitel 3). Beide Vorhaben waren im Dezember 2026 nicht abgeschlossen.
 
 ## Bauen
 

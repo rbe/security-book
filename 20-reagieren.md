@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 1, 10, 15 und 16.
 
-> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf und Proxmox konnten wir nicht selbst ausführen. [PRÜFEN: Befehle auf OpenBSD 8.0 und aktuellem Proxmox]
+> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, der für Proxmox noch nicht. [PRÜFEN: `qm snapshot` auf aktuellem Proxmox]
 
 ## 20.1 Freitag, 16:40 Uhr
 
@@ -146,7 +146,7 @@ Manche Meldungen sind Pflicht und haben kurze Fristen. Die Uhr läuft ab dem Mom
 
 Auch eine Verschlüsselung durch Erpresser ist eine Datenschutzverletzung, selbst wenn nichts abgeflossen ist, denn die Daten sind nicht mehr verfügbar. Fehlen dir innerhalb der 72 Stunden noch Einzelheiten, melde, was du weißt, und reiche den Rest nach [2]. Begründe schriftlich, wenn du *nicht* meldest. Die EU verhandelt über eine längere Frist und eine höhere Schwelle für die Meldung. Beschlossen ist das nicht, es gelten die 72 Stunden (Kapitel 3).
 
-Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. [PRÜFEN: Betroffenheit der eigenen Organisation, für Hochschulen auch das Landesrecht]
+Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. Als Faustregel nach § 28 BSIG: Erfasst sind Unternehmen aus den im Gesetz genannten Branchen ab 50 Beschäftigten oder ab mehr als 10 Millionen Euro Umsatz und Bilanzsumme, einzelne Arten von Diensten auch darunter [7]. Bildungseinrichtungen gelten im Sinne des Gesetzes nicht als Forschungseinrichtungen (§ 2 BSIG). Eine Hochschule ist damit nicht automatisch außen vor: Sie kann mit einzelnen Tätigkeiten unter das Gesetz fallen, und das Landesrecht kann eigene Meldepflichten enthalten. Lass das juristisch klären.
 
 ### Anzeige
 
@@ -310,3 +310,4 @@ Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste au
 4. Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
 5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
 6. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
+7. BSI-Gesetz, § 28 Besonders wichtige Einrichtungen und wichtige Einrichtungen, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>

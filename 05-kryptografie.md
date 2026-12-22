@@ -206,7 +206,7 @@ tls {
 }
 ```
 
-[PRÜFEN: httpd-Beispiel auf OpenBSD 8.0 testen]
+Auf OpenBSD 8.0 ausprobiert: Ohne Zertifikat, mit einem fremden und mit einem gesperrten Zertifikat bricht der Server die Verbindung ab. Nur mit einem gültigen erscheint die Seite.
 
 **Der Client.** Browser und Betriebssysteme erwarten Zertifikat und Schlüssel gemeinsam in einer Datei mit der Endung `.p12`. Sie ist so wertvoll wie ein Passwort. Vergib beim Erzeugen ein starkes Kennwort und lösche die Datei nach dem Einspielen.
 

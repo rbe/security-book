@@ -52,7 +52,7 @@ Zwei Dinge folgen daraus für die Praxis. Besorge dir Werkzeuge aus den offiziel
 
 ### Schützt es, wenn man nur helfen will?
 
-Bisher nicht zuverlässig. § 202a fragt nicht nach dem Motiv. Das Bundesjustizministerium hat im November 2024 einen Entwurf vorgelegt, der redliche Sicherheitsforschung ausdrücklich straffrei stellen sollte [7]. Gesetz geworden ist er nicht. Im August 2026 hat die Gesellschaft für Informatik erneut eine Reform gefordert [8]. [PRÜFEN: Rechtslage vor Veröffentlichung erneut kontrollieren]
+Bisher nicht zuverlässig. § 202a fragt nicht nach dem Motiv. Das Bundesjustizministerium hat im November 2024 einen Entwurf vorgelegt, der redliche Sicherheitsforschung ausdrücklich straffrei stellen sollte [7]. Gesetz geworden ist er nicht: Am 22. Dezember 2026 enthielt § 202a keine Ausnahme für Sicherheitsforschung [1]. Im Oktober 2026 hat die Gesellschaft für Informatik erneut eine Reform gefordert [8].
 
 Für dich heißt das: Verlass dich nicht darauf, dass deine gute Absicht schon erkannt wird. Hole die Erlaubnis vorher ein.
 
@@ -76,7 +76,7 @@ Dieses Buch hält es einfach: **Gescannt wird nur, was dir gehört oder wofür d
 | Institut an der Hochschule | Institut **und** Rechenzentrum, weil das Netz gemeinsam genutzt wird |
 | System eines Kunden | Der Kunde, dazu eventuell dessen Dienstleister |
 
-An Hochschulen wird die Zuständigkeit besonders häufig unterschätzt. Eine Professorin kann den Test ihrer Laborrechner erlauben. Über die Netzkomponenten dazwischen und über die Rechner des Nachbarinstituts entscheidet sie nicht. Das Hochschulnetz ist außerdem an das Wissenschaftsnetz angeschlossen und unterliegt dessen Bedingungen. [PRÜFEN: Benutzungsordnung des DFN]
+An Hochschulen wird die Zuständigkeit besonders häufig unterschätzt. Eine Professorin kann den Test ihrer Laborrechner erlauben. Über die Netzkomponenten dazwischen und über die Rechner des Nachbarinstituts entscheidet sie nicht. Das Hochschulnetz ist außerdem an das Wissenschaftsnetz angeschlossen und unterliegt dessen Bedingungen. Die Benutzungsordnung des DFN-Vereins zählt „ungesichertes Experimentieren im Netz“ ausdrücklich zum Missbrauch, etwa Versuche zum Knacken von Passwörtern, ebenso eine nicht angekündigte massive Belastung des Netzes [12]. Einen größeren Scan meldest du deshalb vorher beim Rechenzentrum an.
 
 ### Vier Fragen vor jedem Test
 
@@ -160,7 +160,7 @@ Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst
 
 Wer Netzverkehr mitschneidet, sieht mehr als Technik: wer wann welche Seite aufruft, wer mit wem spricht, manchmal auch Inhalte. Zwei Regelwerke setzen hier Grenzen.
 
-**Das Fernmeldegeheimnis** steht in § 3 des Gesetzes mit dem sperrigen Kürzel TDDDG [10]. Es verpflichtet Anbieter von Telekommunikationsdiensten. Sie dürfen sich vom Inhalt und von den Umständen der Kommunikation nur so viel Kenntnis verschaffen, wie für den Betrieb und den Schutz ihrer Technik nötig ist. Geschützt ist schon die Tatsache, dass jemand kommuniziert hat. Ob auch ein Arbeitgeber oder eine Hochschule als Anbieter gilt, ist eine Rechtsfrage, die du vorab klären lassen solltest. [PRÜFEN]
+**Das Fernmeldegeheimnis** steht in § 3 des Gesetzes mit dem sperrigen Kürzel TDDDG [10]. Es verpflichtet Anbieter von Telekommunikationsdiensten. Sie dürfen sich vom Inhalt und von den Umständen der Kommunikation nur so viel Kenntnis verschaffen, wie für den Betrieb und den Schutz ihrer Technik nötig ist. Geschützt ist schon die Tatsache, dass jemand kommuniziert hat. Ob auch ein Arbeitgeber oder eine Hochschule als Anbieter gilt, ist eine Rechtsfrage, die du vorab klären lassen solltest.
 
 **Der Datenschutz** gilt, sobald sich Daten einer Person zuordnen lassen. Bei IP-Adressen im Firmennetz ist das meist der Fall. Du brauchst dann einen Zweck, eine Rechtsgrundlage und eine Löschfrist. In Betrieben und Behörden redet häufig auch die Personalvertretung mit. Wie du damit arbeitest, zeigt Kapitel 3.
 
@@ -180,7 +180,7 @@ Früher oder später fällt dir auch ohne Test etwas auf: ein offener Ordner, ei
 1. **Aufhören.** Klicke nicht weiter, um zu sehen, wie schlimm es ist.
 2. **Nichts mitnehmen.** Speichere keine fremden Daten, auch nicht als Beweis.
 3. **Notieren,** was du wann gesehen hast und wie es dazu kam.
-4. **Melden,** und zwar an den Betreiber. Wenn du unsicher bist, wie das aufgenommen wird, kann das BSI vermitteln. [PRÜFEN: aktueller Meldeweg]
+4. **Melden,** und zwar an den Betreiber. Reagiert er nicht oder bist du unsicher, wie das aufgenommen wird, wende dich an das BSI. Es nimmt Schwachstellen über ein Online-Formular entgegen, auf Wunsch anonym, und gibt sie an die Verantwortlichen weiter [13]. Ohne Kontaktdaten kann es allerdings nicht nachfragen.
 
 Jonas wäre nach Schritt 1 fein heraus gewesen. Kritisch wurde es erst mit der Anmeldung.
 
@@ -428,7 +428,7 @@ Zurück geht es so:
 # qm rollback 231 sauber
 ```
 
-Alles, was seit dem Sicherungspunkt geschah, ist danach verschwunden. Zwei Hinweise dazu: Nicht jeder Speichertyp von Proxmox beherrscht Sicherungspunkte. Meldet der Befehl einen Fehler, liegt es vermutlich daran. [PRÜFEN: Liste der geeigneten Speichertypen] Und ein Sicherungspunkt ist **keine Datensicherung**. Er liegt auf derselben Platte und geht mit ihr verloren.
+Alles, was seit dem Sicherungspunkt geschah, ist danach verschwunden. Zwei Hinweise dazu: Nicht jeder Speichertyp von Proxmox beherrscht Sicherungspunkte. Meldet der Befehl einen Fehler, liegt es vermutlich daran. Geeignet sind LVM-thin, ZFS, BTRFS und Ceph RBD. Auf Verzeichnissen, NFS und CIFS geht es nur, wenn die Festplatte der Maschine im Format `qcow2` vorliegt. Gewöhnliches LVM kann es erst seit Proxmox VE 9 und nur mit der Einstellung für verkettete Sicherungspunkte (volume chain) [14]. Und ein Sicherungspunkt ist **keine Datensicherung**. Er liegt auf derselben Platte und geht mit ihr verloren.
 
 ## 2.8 Die Trennung nachweisen
 
@@ -555,9 +555,12 @@ Du hast jetzt einen Ort, an dem Fehler nichts kosten. Bevor die Technik beginnt,
 5. § 303b StGB, <https://www.gesetze-im-internet.de/stgb/__303b.html>
 6. Bundesverfassungsgericht, Beschluss vom 18. Mai 2009, 2 BvR 2233/07 u. a., Pressemitteilung Nr. 67/2009, <https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2009/bvg09-067.html>
 7. Bundesministerium der Justiz: Referentenentwurf zur Modernisierung des Computerstrafrechts, November 2024, Informationspapier auf <https://www.bmjv.de>
-8. Gesellschaft für Informatik: Whitepaper Reform des Computerstrafrechts, August 2026, <https://gi.de/meldung/policy-brief-reform-des-computerstrafrechts>
+8. Gesellschaft für Informatik: Policy Brief zur Reform des Computerstrafrechts, 14. Oktober 2026, <https://gi.de/meldung/policy-brief-reform-des-computerstrafrechts>
 9. Nmap Network Scanning, Abschnitt „Legal Issues“, <https://nmap.org/book/legal-issues.html>
 10. § 3 TDDDG, <https://www.gesetze-im-internet.de/ttdsg/__3.html>
 11. BSI: Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2, November 2016, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Sicherheitsberatung/Pentest_Webcheck/Leitfaden_Penetrationstest.pdf>
+12. DFN-Verein: Benutzungsordnung DFNInternet, Abschnitt 3.1, <https://www.dfn.de/dienste/network-and-communication-services/dfninternet/benutzungsordnung-dfninternet>
+13. BSI: Schwachstelle melden, <https://www.bsi.bund.de/Schwachstellenmeldung>; Rechtsgrundlage ist § 5 BSIG, <https://www.gesetze-im-internet.de/bsig_2025/__5.html>
+14. Proxmox VE Storage, Tabelle „Available storage types“, <https://pve.proxmox.com/pve-docs/chapter-pvesm.html>
 
 Technische Grundlagen: Proxmox VE Administration Guide, <https://pve.proxmox.com/pve-docs/>; OpenBSD FAQ, Teil 4 (Installation) und Teil 6 (Netzwerk), <https://www.openbsd.org/faq/>; Podman-Dokumentation, <https://docs.podman.io>; OWASP Juice Shop, <https://hub.docker.com/r/bkimminich/juice-shop>.

@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 1 und 8 bis 13.
 
-> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Das Zonenmodell wurde mit gleichwertigen Regeln unter Linux nachgestellt und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1]. [PRÜFEN: Anker, VLAN und CARP-Paar auf OpenBSD 8.0 aufbauen]
+> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1].
 
 ## 14.1 Sechs Tage im Februar
 
@@ -269,8 +269,19 @@ inet 10.20.130.1 255.255.255.0 10.20.130.255 vhid 130 carpdev vlan130 pass GEHEI
 Auf dem zweiten steht `advskew 100`. Ein eigenes Kabel zwischen beiden überträgt die Zustände, `/etc/hostname.pfsync0`:
 
 ```text
-up syncdev vio3
+syncdev vio3 up
 ```
+
+Die Reihenfolge zählt. Mit `up syncdev vio3` meldet OpenBSD 8.0 „Device not configured“, und pfsync bleibt aus. Ob es läuft, zeigt `ifconfig pfsync0`: Dort müssen `UP` und `syncdev: vio3` stehen.
+
+Das Regelwerk aus Abschnitt 14.5 braucht für das Paar zwei weitere Zeilen, direkt nach `antispoof`:
+
+```text
+pass quick on vlan inet proto carp keep state (no-sync)
+pass quick on vio3 inet proto pfsync keep state (no-sync)
+```
+
+`vlan` steht hier für alle VLAN-Schnittstellen zusammen. Ohne die erste Zeile hört die Reserve die Meldungen der aktiven Firewall nicht. Dann halten sich *beide* für zuständig. Das `quick` ist nötig, weil sonst die spätere Sperre `block out log on $institute` auch die CARP-Meldungen in die Institutsnetze trifft. Prüfe nach dem Laden mit `ifconfig carp`, dass ein Gerät überall `MASTER` und das andere überall `BACKUP` zeigt.
 
 Damit beim Ausfall einer einzelnen Schnittstelle *alle* Zonen gemeinsam wechseln, setzt man auf beiden `net.inet.carp.preempt=1`. Sonst kann ein Gerät für die eine und das andere für die andere Zone zuständig sein, und Antworten kommen an der falschen Firewall an.
 
@@ -363,7 +374,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 
 **Teil D:** Es gelingt nicht. Pakete der Studierenden an die Labore werden schon beim Eingang an `vlan120` gesperrt, denn Regel 12 nennt dieses Netz nicht. Der Anker der Physik wird für sie nie gelesen.
 
-**Teil E:** Die Übertragung stockt kurz und läuft dann weiter, weil die zweite Firewall die Zustandstabelle schon kennt. Bricht sie ab, prüfe zuerst pfsync und ob beide Geräte dasselbe Regelwerk geladen haben.
+**Teil E:** Die Übertragung stockt kurz (in unserem Test sieben Sekunden) und läuft dann weiter, weil die zweite Firewall die Zustandstabelle schon kennt. Bricht sie ab, prüfe zuerst pfsync und ob beide Geräte dasselbe Regelwerk geladen haben.
 
 </details>
 

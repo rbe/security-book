@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 5, 6, 9 und 10.
 
-> **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. [PRÜFEN: Tunnel auf OpenBSD 8.0 mit einem Linux-Client aufbauen]
+> **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle.
 
 ## 11.1 Der bequeme Fernzugang
 
@@ -272,7 +272,7 @@ match on wg0 scrub (max-mss 1360)
 
 ## 11.9 Clients für Linux, Windows und macOS
 
-Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@buero`. Für Windows, macOS und Mobilgeräte bietet das WireGuard-Projekt Apps an, die dieselbe Datei einlesen oder als QR-Code abfotografieren. [PRÜFEN: aktuelle Clients]
+Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@buero`. Für Windows, macOS, iOS und Android bietet das WireGuard-Projekt eigene Apps an, die dieselbe Datei einlesen [5]. Auf dem Telefon geht es noch einfacher: Dort kannst du die Konfiguration als QR-Code abfotografieren.
 
 Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öffentlichen* schicken. Verschickst du fertige Konfigurationsdateien, reist der private Schlüssel mit, oft durch ein ungeschütztes Postfach.
 
@@ -343,3 +343,4 @@ Der Weg von draußen ist gesichert. Kapitel 12 kümmert sich um einen Zugang, de
 2. OpenBSD-Handbuchseite ifconfig(8), Abschnitt WireGuard, <https://man.openbsd.org/ifconfig.8>
 3. OpenBSD FAQ, Teil 17: Virtual Private Networks, <https://www.openbsd.org/faq/faq17.html>
 4. WireGuard: Quick Start, <https://www.wireguard.com/quickstart/>
+5. WireGuard: Installation, <https://www.wireguard.com/install/>
