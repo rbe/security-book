@@ -4,44 +4,72 @@ on:
     branches: [feature/project-thread-lg0x8s]
 permissions:
   contents: read
+env:
+  LIB: |
+    t() { echo "=== $1"; shift; perl -e 'alarm shift; exec @ARGV' 60 "$@" > out.txt 2>&1 < /dev/null; echo "rc=$?"; head -40 out.txt; }
+    FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 jobs:
-  macos:
-    timeout-minutes: 20
+  netz:
+    timeout-minutes: 8
     runs-on: macos-26-intel
     steps:
       - shell: bash
         run: |
-          set +e
-          t() { echo "=== $1"; shift; "$@" 2>&1 | head -40; echo "rc=${PIPESTATUS[0]}"; }
+          set +e; eval "$LIB"
           t os sw_vers
           t ifconfig ifconfig
           t route netstat -rn -f inet
           t rget route -n get 10.10.30.10
           t listen sudo lsof -nP -iTCP -sTCP:LISTEN
           t est sudo lsof -nP -iTCP -sTCP:ESTABLISHED
-          t lsofi sudo lsof -i
           t dig dig +short github.com
           t nc nc -vz -w 3 github.com 443
           t tr traceroute -m 2 -w 1 github.com
-          FW=/usr/libexec/ApplicationFirewall/socketfilterfw
+          printf '%s\n' 'block in all' 'pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state' 'pass in inet proto icmp all icmp-type echoreq keep state' 'pass out all keep state' > labor.conf
+          t pf sudo pfctl -nvf labor.conf
+          t lsofi sudo lsof -i
+          exit 0
+  firewall:
+    timeout-minutes: 8
+    runs-on: macos-26-intel
+    steps:
+      - shell: bash
+        run: |
+          set +e; eval "$LIB"
+          t os sw_vers
           t help sudo $FW -h
-          t on sudo $FW --setglobalstate on
-          t stealth sudo $FW --setstealthmode on
-          t state sudo $FW --getglobalstate
-          t getstealth sudo $FW --getstealthmode
           t apps sudo $FW --listapps
-          t block sudo $FW --blockapp /usr/bin/python3
-          t blockall sudo $FW --setblockall on
-          t blockalloff sudo $FW --setblockall off
+          t getstealth sudo $FW --getstealthmode
           t logmode sudo $FW --setloggingmode on
-          printf '%s\n' 'block in all' 'pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state' 'pass in inet proto icmp all icmp-type echoreq keep state' 'pass out all keep state' > $RUNNER_TEMP/labor.conf
-          t pf sudo pfctl -nvf $RUNNER_TEMP/labor.conf
+          t on sudo $FW --setglobalstate on
+          t state sudo $FW --getglobalstate
+          t stealth sudo $FW --setstealthmode on
+          t block sudo $FW --blockapp /usr/bin/python3
+          t apps2 sudo $FW --listapps
+          exit 0
+  blockall:
+    timeout-minutes: 5
+    runs-on: macos-26-intel
+    steps:
+      - shell: bash
+        run: |
+          set +e; eval "$LIB"
+          t blockall sudo $FW --setblockall on
+          t get sudo $FW --getblockall
+          t blockalloff sudo $FW --setblockall off
+          exit 0
+  protokoll:
+    timeout-minutes: 12
+    runs-on: macos-26-intel
+    steps:
+      - shell: bash
+        run: |
+          set +e; eval "$LIB"
+          t sshv ssh -V
           t sshon sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
           sleep 3
-          t sshv ssh -V
-          t sshfail ssh -o BatchMode=yes -o StrictHostKeyChecking=no niemand@localhost true
+          t sshfail ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no niemand@localhost true
           sleep 5
-          t logsshd log show --last 1h --predicate 'process == "sshd"'
-          t logsession log show --last 1h --predicate 'process == "sshd-session"'
-          t logbegins log show --last 1h --predicate 'process BEGINSWITH "sshd"'
+          for p in 'process == "sshd"' 'process == "sshd-session"' 'process BEGINSWITH "sshd"'; do t "log $p" sudo log show --last 5m --predicate "$p"; done
+          t 'book 1h' log show --last 1h --predicate 'process == "sshd"'
           exit 0
