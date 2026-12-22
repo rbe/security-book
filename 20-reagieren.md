@@ -1,20 +1,20 @@
-# Kapitel 19: Reagieren und verbessern
+# Kapitel 20: Reagieren und verbessern
 
 **Lernziel:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der richtigen Reihenfolge handeln und besitzt eine Notfallkarte und einen Jahresplan.
 
-**Voraussetzungen:** Kapitel 1, 9, 14 und 15.
+**Voraussetzungen:** Kapitel 1, 10, 15 und 16.
 
 > **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf und Proxmox konnten wir nicht selbst ausführen. [PRÜFEN: Befehle auf OpenBSD 8.0 und aktuellem Proxmox]
 
-## 19.1 Freitag, 16:40 Uhr
+## 20.1 Freitag, 16:40 Uhr
 
-Auf Jonas' Telefon erscheint der Alarm aus Kapitel 15: *Verbindung aus der DMZ ins LAN gesperrt.* Es ist der zwölfte Versuch in fünf Minuten. Jonas war am Webserver heute nicht. Sonst auch niemand.
+Auf Jonas' Telefon erscheint der Alarm aus Kapitel 16: *Verbindung aus der DMZ ins LAN gesperrt.* Es ist der zwölfte Versuch in fünf Minuten. Jonas war am Webserver heute nicht. Sonst auch niemand.
 
 In den nächsten Minuten wird er versucht sein, das Falsche zu tun: den Server ausschalten, schnell alle Updates einspielen, ein paar verdächtige Dateien löschen und hoffen, dass es am Montag gut ist. Jede dieser Handlungen vernichtet Spuren, und keine beantwortet die wichtigste Frage: *Ist der Angreifer noch woanders?*
 
 Unter Druck denkt niemand gut. Deshalb wird vorher gedacht. Dieses Kapitel besteht aus Entscheidungen, die du an einem ruhigen Dienstag triffst.
 
-## 19.2 Ereignis oder Vorfall?
+## 20.2 Ereignis oder Vorfall?
 
 Nicht jeder Alarm ist ein Notfall. Ein **Sicherheitsvorfall** (security incident) liegt vor, wenn ein Schutzziel tatsächlich oder sehr wahrscheinlich verletzt ist. Lege Stufen fest, damit niemand lange überlegen muss:
 
@@ -28,11 +28,11 @@ Nicht jeder Alarm ist ein Notfall. Ein **Sicherheitsvorfall** (security incident
 
 Dazu gehört eine Zusage, die von der Leitung kommen muss: Wer etwas meldet, bekommt keinen Ärger, auch nicht, wenn er selbst auf den falschen Link geklickt hat. Wer Strafe fürchtet, meldet spät.
 
-## 19.3 Der Ablauf
+## 20.3 Der Ablauf
 
-![Fünf Schritte vom Erkennen bis zum Auswerten mit den Aufgaben von Technik und Leitung](19-ablauf.svg)
+![Fünf Schritte vom Erkennen bis zum Auswerten mit den Aufgaben von Technik und Leitung](20-ablauf.svg)
 
-*Abbildung 19.1: Technik und Leitung arbeiten gleichzeitig. Jeder Schritt hat auf beiden Seiten eine Aufgabe.*
+*Abbildung 20.1: Technik und Leitung arbeiten gleichzeitig. Jeder Schritt hat auf beiden Seiten eine Aufgabe.*
 
 Der Ablauf ist kein strenges Nacheinander. Oft findest du beim Aufräumen eine weitere Maschine und beginnst dort von vorn. Auch die amerikanische Behörde NIST beschreibt die Reaktion auf Vorfälle inzwischen als Teil des laufenden Risikomanagements und nicht mehr als einmaligen Ablauf [1].
 
@@ -43,13 +43,13 @@ Zwei Dinge zuerst, noch vor jedem Befehl:
 1. **Beginne ein Protokoll.** Papier oder ein Rechner, der nicht betroffen ist. Uhrzeit, Beobachtung, Handlung, Name. Du brauchst es später für die Meldung, die Versicherung und die Auswertung.
 2. **Wechsle den Kanal.** Ist das eigene Netz betroffen, liest der Angreifer womöglich E-Mail und Chat mit. Telefoniert.
 
-Dann prüfst du, ob der Alarm stimmt. Der Zettel aus Abschnitt 15.8 sagt dir, wie. Sieh auf der Sammelstelle nach, nicht auf dem verdächtigen Rechner, denn dessen Auskünften kannst du nicht mehr trauen.
+Dann prüfst du, ob der Alarm stimmt. Der Zettel aus Abschnitt 16.8 sagt dir, wie. Sieh auf der Sammelstelle nach, nicht auf dem verdächtigen Rechner, denn dessen Auskünften kannst du nicht mehr trauen.
 
 ### Schritt 2: Eindämmen
 
 **Eindämmung** (containment) heißt: Es wird nicht schlimmer. Trenne den Rechner vom Netz, aber **schalte ihn nicht aus**. Im Arbeitsspeicher liegen Spuren, die mit dem Strom verschwinden: laufende Programme, offene Verbindungen, manchmal sogar Schlüssel.
 
-Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel 8:
+Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel 9:
 
 ```console
 # pfctl -t gesperrt -T add 10.10.30.10
@@ -57,7 +57,7 @@ Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel 8:
 # pfctl -k 0.0.0.0/0 -k 10.10.30.10
 ```
 
-Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und zu ihm. Ohne sie laufen sie weiter, wie du aus Kapitel 7 weißt.
+Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und zu ihm. Ohne sie laufen sie weiter, wie du aus Kapitel 8 weißt.
 
 Denke an die Grenze dieser Maßnahme: Andere Rechner *in derselben Zone* erreicht der Angreifer weiterhin, denn dieser Verkehr kommt an `fw` nicht vorbei. Bei einer virtuellen Maschine trennst du deshalb zusätzlich die Netzkarte, bei einem echten Rechner ziehst du das Kabel.
 
@@ -108,7 +108,7 @@ Drei Fragen musst du beantworten können, *bevor* du etwas wieder ans Netz läss
 - **Seit wann?** Davon hängt ab, welche Datensicherung noch sauber ist.
 - **Wo noch?** Suche nach denselben Auffälligkeiten auf allen Systemen.
 
-Ein übernommenes System wird **neu aufgebaut, nicht gereinigt**. Du kannst nie sicher sein, alles gefunden zu haben. Mit der Vorlage und den Skripten aus Kapitel 14 ist ein Neuaufbau ohnehin schneller. Aus der Sicherung kommen nur die Daten, nicht die Programme.
+Ein übernommenes System wird **neu aufgebaut, nicht gereinigt**. Du kannst nie sicher sein, alles gefunden zu haben. Mit der Vorlage und den Skripten aus Kapitel 15 ist ein Neuaufbau ohnehin schneller. Aus der Sicherung kommen nur die Daten, nicht die Programme.
 
 Eine sinnvolle Reihenfolge:
 
@@ -130,9 +130,9 @@ Die **Nachbereitung** (lessons learned) findet innerhalb von zwei Wochen statt, 
 4. Welche Maßnahme hätte den Weg unterbrochen?
 5. Was ändern wir, wer tut es, bis wann?
 
-Gesucht werden Ursachen, keine Schuldigen. „Der Mitarbeiter hat geklickt“ ist keine Ursache. „Ein Klick genügte, um an alle Projektdaten zu kommen“ ist eine. Die Hochschule aus Kapitel 13 hat ihren Bericht sogar veröffentlicht. Davon haben alle etwas, auch dieses Buch.
+Gesucht werden Ursachen, keine Schuldigen. „Der Mitarbeiter hat geklickt“ ist keine Ursache. „Ein Klick genügte, um an alle Projektdaten zu kommen“ ist eine. Die Hochschule aus Kapitel 14 hat ihren Bericht sogar veröffentlicht. Davon haben alle etwas, auch dieses Buch.
 
-## 19.4 Melden
+## 20.4 Melden
 
 Manche Meldungen sind Pflicht und haben kurze Fristen. Die Uhr läuft ab dem Moment, in dem du davon *weißt*, nicht erst, wenn alles aufgeklärt ist.
 
@@ -144,7 +144,7 @@ Manche Meldungen sind Pflicht und haben kurze Fristen. Die Uhr läuft ab dem Mom
 | **Versicherung** | Wenn eine Cyberversicherung besteht | laut Vertrag, oft sofort |
 | **Vertragspartner** | Wenn deren Daten betroffen sind | laut Vertrag |
 
-Auch eine Verschlüsselung durch Erpresser ist eine Datenschutzverletzung, selbst wenn nichts abgeflossen ist, denn die Daten sind nicht mehr verfügbar. Fehlen dir innerhalb der 72 Stunden noch Einzelheiten, melde, was du weißt, und reiche den Rest nach [2]. Begründe schriftlich, wenn du *nicht* meldest.
+Auch eine Verschlüsselung durch Erpresser ist eine Datenschutzverletzung, selbst wenn nichts abgeflossen ist, denn die Daten sind nicht mehr verfügbar. Fehlen dir innerhalb der 72 Stunden noch Einzelheiten, melde, was du weißt, und reiche den Rest nach [2]. Begründe schriftlich, wenn du *nicht* meldest. Die EU verhandelt über eine längere Frist und eine höhere Schwelle für die Meldung. Beschlossen ist das nicht, es gelten die 72 Stunden (Kapitel 3).
 
 Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. [PRÜFEN: Betroffenheit der eigenen Organisation, für Hochschulen auch das Landesrecht]
 
@@ -156,7 +156,7 @@ Die Polizeien der Länder und des Bundes haben **Zentrale Ansprechstellen Cyberc
 
 Die Polizei rät ausdrücklich davon ab, zu zahlen [4]. Eine Zahlung garantiert weder den Schlüssel noch das Schweigen der Täter, und sie bezahlt den nächsten Angriff. Die Entscheidung trifft die Leitung, nicht die Technik, und zwar nach Rücksprache mit Polizei und Rechtsberatung. Wer eine geprobte Rücksicherung hat, muss sie gar nicht erst treffen.
 
-## 19.5 Reden
+## 20.5 Reden
 
 Während die Technik arbeitet, fragt der Rest der Welt. Bestimme *eine* Person, die spricht. Drei Regeln:
 
@@ -175,7 +175,7 @@ Telefonisch sind wir erreichbar. Projektfristen klären wir einzeln.
 Nächste Nachricht: morgen, 10 Uhr, auch wenn es nichts Neues gibt.
 ```
 
-## 19.6 Die Notfallkarte
+## 20.6 Die Notfallkarte
 
 Ein Handbuch von 60 Seiten liest am Freitagabend niemand. Eine Seite schon. Sie hängt **ausgedruckt** neben dem Netzschrank und liegt bei den Verantwortlichen zu Hause, denn eine Datei auf dem verschlüsselten Server hilft nicht. Für alle Mitarbeitenden bietet das BSI eine fertige IT-Notfallkarte an, in die du nur noch eine Telefonnummer einträgst [5].
 
@@ -205,35 +205,35 @@ NOTFALLKARTE IT                              Stand: ____________
 
 Der Punkt mit den Zugangsdaten wird oft vergessen. Liegen alle Passwörter im Passwortmanager und der Passwortmanager auf einem betroffenen Server, steht ihr vor der Tür. Ein versiegelter Umschlag im Tresor löst das Problem.
 
-## 19.7 Der Jahresplan
+## 20.7 Der Jahresplan
 
 Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Dieser Plan fasst die Prüfungen aus allen Kapiteln zusammen:
 
 | Wann | Was | Kapitel |
 |---|---|---|
-| **täglich** | Bericht der Datensicherung und der Alarme, gefilterte Warnmeldungen | 14, 15, 16 |
-| **monatlich** | Neustarts und Geräte ohne Automatik aktualisieren | 16 |
-| | Eine Datei zurücksichern | 14 |
-| | Abgelaufene Ausnahmen und Konten Ausgeschiedener entfernen | 13, 14 |
-| **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | 6 |
-| | Regelmatrix von allen Zonen aus prüfen | 7, 9 |
-| | Schwachstellenscan | 16 |
-| | Jeden Alarm einmal absichtlich auslösen | 15 |
-| **halbjährlich** | OpenBSD auf die neue Version heben | 9 |
-| | Einen ganzen Server zurücksichern, Zeit messen | 14 |
+| **täglich** | Bericht der Datensicherung und der Alarme, gefilterte Warnmeldungen | 15, 16, 17 |
+| **monatlich** | Neustarts und Geräte ohne Automatik aktualisieren | 17 |
+| | Eine Datei zurücksichern | 15 |
+| | Abgelaufene Ausnahmen und Konten Ausgeschiedener entfernen | 14, 15 |
+| **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | 7 |
+| | Regelmatrix von allen Zonen aus prüfen | 8, 10 |
+| | Schwachstellenscan | 17 |
+| | Jeden Alarm einmal absichtlich auslösen | 16 |
+| **halbjährlich** | OpenBSD auf die neue Version heben | 10 |
+| | Einen ganzen Server zurücksichern, Zeit messen | 15 |
 | **jährlich** | Risikoliste neu bewerten, mit der Leitung | 1 |
-| | Vorfall am Tisch durchspielen, Notfallkarte erneuern | 19 |
-| | Geräte ohne künftige Updates ersetzen | 14 |
+| | Vorfall am Tisch durchspielen, Notfallkarte erneuern | 20 |
+| | Geräte ohne künftige Updates ersetzen | 15 |
 
 Für ein Büro mit zwölf Leuten sind das nach der Einrichtung einige Stunden im Monat. Trage sie als feste Termine ein, mit Namen. Was nur in einem Dokument steht, findet nicht statt.
 
-## 19.8 Übung: Der Vorfall am Tisch
+## 20.8 Übung: Der Vorfall am Tisch
 
 Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jemand von der Leitung. Eine Person leitet und liest vor.
 
 **Teil A: Durchspielen (60 Minuten).** Nach jeder Lage beantwortet die Runde drei Fragen: Was wissen wir? Was tun wir jetzt? Wer tut es?
 
-1. *Freitag, 16:40.* Der Alarm aus Abschnitt 19.1.
+1. *Freitag, 16:40.* Der Alarm aus Abschnitt 20.1.
 2. *17:05.* Auf der Sammelstelle findet ihr die erste Auffälligkeit am Webserver: Dienstag, 3:12 Uhr.
 3. *17:30.* Ein Konto mit Administratorrechten hat sich am Mittwoch nachts an einem zweiten Server angemeldet. Die Person war im Urlaub.
 4. *18:10.* Eine E-Mail trifft ein: Man habe eure Projektdaten und wolle Geld.
@@ -242,9 +242,9 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 
 **Teil B: Lücken notieren (15 Minuten).** Schreibt auf, an welchen Stellen niemand zuständig war oder eine Telefonnummer fehlte.
 
-**Teil C: Notfallkarte (30 Minuten).** Füllt die Karte aus Abschnitt 19.6 für eure Organisation aus. Ruft jede Nummer einmal an.
+**Teil C: Notfallkarte (30 Minuten).** Füllt die Karte aus Abschnitt 20.6 für eure Organisation aus. Ruft jede Nummer einmal an.
 
-**Teil D: Jahresplan (30 Minuten).** Übertrage den Plan aus Abschnitt 19.7 in deinen Kalender. Streiche, was nicht passt, und begründe es.
+**Teil D: Jahresplan (30 Minuten).** Übertrage den Plan aus Abschnitt 20.7 in deinen Kalender. Streiche, was nicht passt, und begründe es.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -267,7 +267,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Jede Lücke aus Teil B hat eine zuständige Person und ein Datum.
 - Der nächste Termin für diese Übung steht im Kalender.
 
-## 19.9 Zusammenfassung
+## 20.9 Zusammenfassung
 
 - Entscheidungen für den Ernstfall triffst du vorher.
 - Zuerst Protokoll beginnen und den Kanal wechseln, dann handeln.
@@ -296,11 +296,11 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 
 ### Neue Begriffe
 
-Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste aus Kapitel 1 zur Hand und bewerte sie neu. Einige Zeilen sind kleiner geworden, vielleicht ist eine neue dazugekommen. Kapitel 20 begleitet dich dabei als Nachschlagewerk.
+Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste aus Kapitel 1 zur Hand und bewerte sie neu. Einige Zeilen sind kleiner geworden, vielleicht ist eine neue dazugekommen. Kapitel 21 begleitet dich dabei als Nachschlagewerk.
 
 ## Quellen
 

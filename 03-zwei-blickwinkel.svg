@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zwei Blickwinkel auf dieselben Daten</title>
+<desc id="d">Links fragt die IT-Sicherheit nach dem Schaden für die Organisation, rechts der Datenschutz nach dem Schaden für die Menschen. In der Mitte stehen gemeinsame Maßnahmen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="140" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">IT-Sicherheit</text>
+<text x="450" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Gemeinsam</text>
+<text x="760" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Datenschutz</text>
+<rect x="20" y="50" width="240" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="140" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Schützt die Organisation</text>
+<text x="140" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">Was passiert uns?</text>
+<rect x="640" y="50" width="240" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="760" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Schützt die Menschen</text>
+<text x="760" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">Was passiert ihnen?</text>
+<rect x="330" y="50" width="240" height="150" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="98.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Dieselben Daten</text>
+<text x="450" y="119.75" font-size="15" text-anchor="middle" fill="#0f172a">Vertraulichkeit</text>
+<text x="450" y="140.75" font-size="15" text-anchor="middle" fill="#0f172a">Integrität</text>
+<text x="450" y="161.75" font-size="15" text-anchor="middle" fill="#0f172a">Verfügbarkeit</text>
+<polyline points="260,95 326,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="640,95 574,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="20" y="230" width="240" height="130" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="140" y="279.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Nur hier</text>
+<text x="140" y="300.25" font-size="15" text-anchor="middle" fill="#0f172a">Baupläne, Rezepte</text>
+<text x="140" y="321.25" font-size="15" text-anchor="middle" fill="#0f172a">Schaden für den Betrieb</text>
+<rect x="330" y="230" width="240" height="130" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="450" y="268.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Gleiche Maßnahmen</text>
+<text x="450" y="289.75" font-size="15" text-anchor="middle" fill="#0f172a">Verschlüsselung</text>
+<text x="450" y="310.75" font-size="15" text-anchor="middle" fill="#0f172a">Zugriffsrechte</text>
+<text x="450" y="331.75" font-size="15" text-anchor="middle" fill="#0f172a">Datensicherung</text>
+<rect x="640" y="230" width="240" height="130" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="760" y="268.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Nur hier</text>
+<text x="760" y="289.75" font-size="15" text-anchor="middle" fill="#0f172a">Zweck, Sparsamkeit</text>
+<text x="760" y="310.75" font-size="15" text-anchor="middle" fill="#0f172a">Transparenz</text>
+<text x="760" y="331.75" font-size="15" text-anchor="middle" fill="#0f172a">Rechte der Betroffenen</text>
+</svg>

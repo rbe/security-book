@@ -1,24 +1,24 @@
-# Kapitel 5: Netzverkehr analysieren
+# Kapitel 6: Netzverkehr analysieren
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
 
-**Voraussetzungen:** Kapitel 2, 3 und 4. Du arbeitest nur im Labor. Außerhalb gelten die Regeln aus Abschnitt 2.5.
+**Voraussetzungen:** Kapitel 2, 4 und 5. Du arbeitest nur im Labor. Außerhalb gelten die Regeln aus Abschnitt 2.5.
 
-## 5.1 Drei Meinungen und ein Mitschnitt
+## 6.1 Drei Meinungen und ein Mitschnitt
 
 Im Planungsbüro lädt die Projektsoftware seit Montag nicht mehr. Der Hersteller sagt, es liege an der Firewall. Der Dienstleister für die Firewall sagt, es liege am Server. Jonas vermutet das Kabel. So vergehen zwei Tage.
 
 Am Mittwoch schneidet Jonas zehn Sekunden lang mit, was der Arbeitsplatzrechner sendet. Er sieht: Der Rechner fragt nach einem Verbindungsaufbau, und der Server lehnt sofort ab. Das Paket kommt also an, damit sind Kabel und Firewall aus dem Spiel. Auf dem Server wartet niemand mehr am richtigen Port. Ein Update hatte den Dienst abgeschaltet. Nach fünf Minuten läuft alles wieder.
 
-Ein **Mitschnitt** (packet capture) beendet Diskussionen, weil er zeigt, was wirklich über die Leitung geht. In diesem Kapitel lernst du, ihn anzufertigen und zu lesen. In Kapitel 9 suchst du damit Fehler in Firewallregeln, in Kapitel 15 Spuren von Angriffen.
+Ein **Mitschnitt** (packet capture) beendet Diskussionen, weil er zeigt, was wirklich über die Leitung geht. In diesem Kapitel lernst du, ihn anzufertigen und zu lesen. In Kapitel 10 suchst du damit Fehler in Firewallregeln, in Kapitel 16 Spuren von Angriffen.
 
-## 5.2 Wo man messen muss
+## 6.2 Wo man messen muss
 
 Vor dem ersten Befehl steht eine Überlegung: *An welcher Stelle* kommt der Verkehr überhaupt vorbei, den ich sehen will? Ein falscher Messpunkt ist der häufigste Grund für falsche Schlüsse.
 
-![Drei Messpunkte im Labornetz und was an ihnen sichtbar ist](05-messpunkte.svg)
+![Drei Messpunkte im Labornetz und was an ihnen sichtbar ist](06-messpunkte.svg)
 
-*Abbildung 5.1: Derselbe Verbindungsversuch, drei Messpunkte. Erst der Vergleich zeigt, wo ein Paket verloren geht.*
+*Abbildung 6.1: Derselbe Verbindungsversuch, drei Messpunkte. Erst der Vergleich zeigt, wo ein Paket verloren geht.*
 
 In einem modernen Netz schickt ein Switch jedes Paket nur an den Anschluss, für den es bestimmt ist. Auf deinem Rechner siehst du deshalb deinen eigenen Verkehr und Rundrufe an alle, aber nicht die Gespräche der Nachbarn. Daran ändert auch der **Promiscuous Mode** nichts. In dieser Betriebsart nimmt die Netzwerkkarte alles an, was bei ihr ankommt, auch wenn es an andere gerichtet ist. Was der Switch nicht liefert, kann sie aber nicht annehmen.
 
@@ -27,13 +27,13 @@ In einem modernen Netz schickt ein Switch jedes Paket nur an den Anschluss, für
 | Auf dem Client | Was er sendet und was ihn erreicht | „Kommt eine Antwort zurück?“ |
 | Auf der Firewall, je Schnittstelle | Allen Verkehr zwischen den Netzen | „Kommt es an, geht es wieder hinaus?“ |
 | Auf dem Server | Was ihn wirklich erreicht | „Liegt es am Netz oder am Dienst?“ |
-| An einem Spiegelanschluss des Switches | Kopie des Verkehrs anderer Anschlüsse | Dauerhafte Überwachung, Kapitel 15 |
+| An einem Spiegelanschluss des Switches | Kopie des Verkehrs anderer Anschlüsse | Dauerhafte Überwachung, Kapitel 16 |
 
 Aus dem Vergleich ergibt sich die Diagnose. Verlässt die Anfrage den Client, erscheint auf der inneren Seite der Firewall, aber nicht auf der äußeren, dann hat die Firewall sie verworfen.
 
 > **Vorsicht:** Auch Kapitel 2 gehört zur Frage, wo man messen *darf*. Auf einer Firewall läuft der Verkehr aller vorbei. Grenze den Mitschnitt auf die Adressen und Ports ein, um die es geht.
 
-## 5.3 tcpdump: mitschneiden auf der Kommandozeile
+## 6.3 tcpdump: mitschneiden auf der Kommandozeile
 
 `tcpdump` gibt es auf Linux, macOS und OpenBSD. Es braucht Administratorrechte. Die Grundform:
 
@@ -74,7 +74,7 @@ Mit `and`, `or` und `not` lassen sie sich verbinden. Den letzten Filter brauchst
 
 Die Option `-s` ist gelebter Datenschutz: Für die meisten Fehlersuchen genügen die Kopfdaten.
 
-## 5.4 Drei Verbindungen lesen
+## 6.4 Drei Verbindungen lesen
 
 Damit zwischen den Labornetzen überhaupt etwas fließt, muss `fw` Pakete weiterleiten. Schalte das für dieses Kapitel vorübergehend ein. Auf `fw` als `root`:
 
@@ -83,7 +83,7 @@ Damit zwischen den Labornetzen überhaupt etwas fließt, muss `fw` Pakete weiter
 net.inet.ip.forwarding: 0 -> 1
 ```
 
-Nach einem Neustart ist die Einstellung wieder weg. Geregelt wird der Verkehr noch nicht, das folgt in Kapitel 8.
+Nach einem Neustart ist die Einstellung wieder weg. Geregelt wird der Verkehr noch nicht, das folgt in Kapitel 9.
 
 Du brauchst auf `admin` zwei Fenster: eines für den Mitschnitt, eines für den Versuch.
 
@@ -117,7 +117,7 @@ Jede Zeile nennt Zeit, Absender mit Port, Empfänger mit Port und dann die **Fla
 | `F` | FIN | Ich bin fertig |
 | `R` | RST | Abbruch oder Ablehnung |
 
-Die ersten drei Zeilen sind der TCP-Handshake aus Kapitel 3: `[S]`, `[S.]`, `[.]`. Zeile vier trägt mit 74 Bytes die Anfrage, Zeile sechs die Antwort. Am Ende verabschieden sich beide Seiten.
+Die ersten drei Zeilen sind der TCP-Handshake aus Kapitel 4: `[S]`, `[S.]`, `[.]`. Zeile vier trägt mit 74 Bytes die Anfrage, Zeile sechs die Antwort. Am Ende verabschieden sich beide Seiten.
 
 Der Port `38682` auf der Seite des Clients ist zufällig gewählt und bei jeder Verbindung anders. Für Regeln und Filter taugt er deshalb nicht. Orientiere dich am Port des Servers.
 
@@ -132,7 +132,7 @@ $ curl http://10.10.30.10:8080/
 15:03:23.070504 IP 10.10.30.10.8080 > 10.10.10.10.54210: Flags [R.], seq 0, ack 1628658833, length 0
 ```
 
-Eine Frage, eine Ablehnung, nach weniger als einer Zehntausendstelsekunde. Das ist der Fall aus Abschnitt 5.1. Der Rechner lebt, der Dienst nicht.
+Eine Frage, eine Ablehnung, nach weniger als einer Zehntausendstelsekunde. Das ist der Fall aus Abschnitt 6.1. Der Rechner lebt, der Dienst nicht.
 
 ### Fall 3: Jemand verwirft das Paket
 
@@ -158,9 +158,9 @@ Dreimal dieselbe Frage im Abstand von etwa einer Sekunde, keine Antwort. Dass es
 
 Die letzte Zeile ist wichtig. Ein leerer Mitschnitt ist kein Beweis für fehlenden Verkehr. Führe die Gegenprobe: Schicke etwas, das du sehen *müsstest*.
 
-## 5.5 Was ein Lauscher sieht
+## 6.5 Was ein Lauscher sieht
 
-Jetzt wird anschaulich, wovon Kapitel 4 gesprochen hat. Schneide einen unverschlüsselten Abruf mit Inhalt mit:
+Jetzt wird anschaulich, wovon Kapitel 5 gesprochen hat. Schneide einen unverschlüsselten Abruf mit Inhalt mit:
 
 ```console
 # tcpdump -A -ni ens18 'tcp port 80'
@@ -196,7 +196,7 @@ Zeile 4 nennt hinter `SNI` den Namen der Website im Klartext. Auch die Größe u
 
 Diese Angaben *über* eine Verbindung heißen **Metadaten** (metadata). Für den Datenschutz sind sie heikel, für die Abwehr wertvoll: Überwachungswerkzeuge erkennen vieles allein daran, ohne den Inhalt zu kennen.
 
-## 5.6 Wireshark: dieselben Daten, besser sortiert
+## 6.6 Wireshark: dieselben Daten, besser sortiert
 
 Bei längeren Mitschnitten verliert man in der Textausgabe den Überblick. **Wireshark** zeigt dieselben Daten in einer grafischen Oberfläche und läuft auf Linux, Windows und macOS. Bewährt hat sich die Arbeitsteilung:
 
@@ -229,7 +229,7 @@ Was der Mitschnittfilter weggelassen hat, holt kein Anzeigefilter zurück. Nimm 
 
 [PRÜFEN: Menünamen in der aktuellen deutschen Fassung von Wireshark]
 
-## 5.7 Eine Störung Schritt für Schritt eingrenzen
+## 6.7 Eine Störung Schritt für Schritt eingrenzen
 
 Aus den Einzelteilen wird ein Verfahren:
 
@@ -242,9 +242,9 @@ Aus den Einzelteilen wird ein Verfahren:
 
 Notiere bei jedem Schritt Uhrzeit, Ort und Ergebnis. Dafür müssen die Uhren der beteiligten Rechner übereinstimmen, sonst passt der Mitschnitt des einen nicht zum Protokoll des anderen.
 
-## 5.8 Übung: Der Vergleich
+## 6.8 Übung: Der Vergleich
 
-**Teil A: Klartext und verschlüsselt (30 Minuten).** Rufe von `admin` aus Juice Shop über HTTP an Port 3000 ab und den Testserver aus Kapitel 4 über HTTPS an Port 8443. Schneide beides in getrennte Dateien mit:
+**Teil A: Klartext und verschlüsselt (30 Minuten).** Rufe von `admin` aus Juice Shop über HTTP an Port 3000 ab und den Testserver aus Kapitel 5 über HTTPS an Port 8443. Schneide beides in getrennte Dateien mit:
 
 ```console
 # tcpdump -ni ens18 -w http.pcap 'host 10.10.30.10 and tcp port 3000'
@@ -253,7 +253,7 @@ Notiere bei jedem Schritt Uhrzeit, Ort und Ergebnis. Dafür müssen die Uhren de
 
 Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite wurde abgerufen? Welche Software nennt der Server? Bei welcher der drei Fragen macht die Verschlüsselung den Unterschied?
 
-**Teil B: Drei Verläufe (20 Minuten).** Erzeuge die drei Fälle aus Abschnitt 5.4 und speichere je einen Mitschnitt. Für Fall 3 schaltest du die Weiterleitung auf `fw` wieder aus:
+**Teil B: Drei Verläufe (20 Minuten).** Erzeuge die drei Fälle aus Abschnitt 6.4 und speichere je einen Mitschnitt. Für Fall 3 schaltest du die Weiterleitung auf `fw` wieder aus:
 
 ```console
 # sysctl net.inet.ip.forwarding=0
@@ -276,7 +276,7 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 - Du kannst begründen, warum in Teil C zwei Messpunkte nicht gereicht hätten.
 - Die Mitschnitte sind nach der Übung gelöscht. Im Labor wäre das nicht nötig, als Gewohnheit ist es Gold wert.
 
-## 5.9 Zusammenfassung
+## 6.9 Zusammenfassung
 
 - Überlege zuerst, wo der Verkehr vorbeikommt, und miss dann.
 - `tcpdump` zeichnet auf, Wireshark und `tshark` werten aus.
@@ -304,11 +304,11 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 ### Neue Begriffe
 
-Paket, Mitschnitt, Mitschnittfilter, Anzeigefilter, Promiscuous Mode, Metadaten. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Paket, Mitschnitt, Mitschnittfilter, Anzeigefilter, Promiscuous Mode, Metadaten. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Bisher hast du beobachtet, was ohnehin geschieht. In Kapitel 6 stellst du selbst Fragen, und zwar Tausende in wenigen Sekunden: Mit nmap erfasst du, was in einem Netz alles antwortet.
+Bisher hast du beobachtet, was ohnehin geschieht. In Kapitel 7 stellst du selbst Fragen, und zwar Tausende in wenigen Sekunden: Mit nmap erfasst du, was in einem Netz alles antwortet.
 
 ## Quellen
 

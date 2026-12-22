@@ -1,12 +1,12 @@
-# Kapitel 10: VPN einrichten und betreiben
+# Kapitel 11: VPN einrichten und betreiben
 
 **Lernziel:** Nach diesem Kapitel kannst du einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
 
-**Voraussetzungen:** Kapitel 4, 5, 8 und 9.
+**Voraussetzungen:** Kapitel 5, 6, 9 und 10.
 
 > **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. [PRÜFEN: Tunnel auf OpenBSD 8.0 mit einem Linux-Client aufbauen]
 
-## 10.1 Der bequeme Fernzugang
+## 11.1 Der bequeme Fernzugang
 
 Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
 
@@ -14,13 +14,13 @@ Der Schnee schmilzt, die Weiterleitung bleibt. Jeder im Internet kann nun Passw�
 
 Ein VPN wäre in derselben Zeit eingerichtet gewesen. Es stellt eine einzige, gut geprüfte Tür vor alle anderen.
 
-## 10.2 Was ein VPN ist und was nicht
+## 11.2 Was ein VPN ist und was nicht
 
 Ein **VPN** (virtual private network) verbindet Geräte über ein fremdes Netz so, als hingen sie an einem gemeinsamen Kabel. Die Pakete werden verschlüsselt und in andere Pakete verpackt. Diese verpackte Strecke heißt **Tunnel** (tunnel).
 
-![Verschlüsselte Strecke zwischen Laptop und Firewall, danach unverschlüsselt im internen Netz](10-tunnel.svg)
+![Verschlüsselte Strecke zwischen Laptop und Firewall, danach unverschlüsselt im internen Netz](11-tunnel.svg)
 
-*Abbildung 10.1: Der Tunnel schützt die Strecke zwischen seinen beiden Enden. Dahinter gelten wieder die normalen Regeln.*
+*Abbildung 11.1: Der Tunnel schützt die Strecke zwischen seinen beiden Enden. Dahinter gelten wieder die normalen Regeln.*
 
 | Ein VPN schützt vor | Ein VPN schützt nicht vor |
 |---|---|
@@ -31,13 +31,13 @@ Ein **VPN** (virtual private network) verbindet Geräte über ein fremdes Netz s
 
 Die letzte Zeile betrifft kommerzielle Angebote, die mit „anonymem Surfen“ werben. Sie verschieben das Vertrauen nur vom Internetanbieter zum VPN-Anbieter. In diesem Kapitel betreibst du beide Enden selbst.
 
-Am gefährlichsten ist der Satz: „Wer im VPN ist, ist drin.“ Ein VPN beantwortet die Frage, *wer* anklopft. Was diese Person dann darf, regelt weiterhin die Firewall. Wie teuer es wird, das zu vergessen, zeigt die Fallstudie in Kapitel 13.
+Am gefährlichsten ist der Satz: „Wer im VPN ist, ist drin.“ Ein VPN beantwortet die Frage, *wer* anklopft. Was diese Person dann darf, regelt weiterhin die Firewall. Wie teuer es wird, das zu vergessen, zeigt die Fallstudie in Kapitel 14.
 
 ### Zwei Arten
 
-![Fernzugang für einzelne Geräte und Standortkopplung zwischen zwei Netzen](10-vpn-arten.svg)
+![Fernzugang für einzelne Geräte und Standortkopplung zwischen zwei Netzen](11-vpn-arten.svg)
 
-*Abbildung 10.2: Beim Fernzugang verbinden sich Geräte, bei der Standortkopplung Netze.*
+*Abbildung 11.2: Beim Fernzugang verbinden sich Geräte, bei der Standortkopplung Netze.*
 
 - **Fernzugang** (remote access): Ein einzelnes Gerät von unterwegs verbindet sich mit dem Netz.
 - **Standortkopplung** (site-to-site VPN): Zwei Router verbinden dauerhaft zwei Netze. Die Rechner dahinter merken davon nichts.
@@ -55,7 +55,7 @@ Am gefährlichsten ist der Satz: „Wer im VPN ist, ist drin.“ Ein VPN beantwo
 
 Faustregel: WireGuard, wenn du beide Enden bestimmst. IPsec, wenn die Gegenseite ein fremdes Gerät oder eine Vorgabe mitbringt.
 
-## 10.3 WireGuard: die Idee
+## 11.3 WireGuard: die Idee
 
 WireGuard kennt keine Benutzernamen und keine Einwahl. Jedes Gerät hat ein Schlüsselpaar wie bei SSH. Beide Seiten tragen den öffentlichen Schlüssel der anderen ein und dazu, welche Adressen im Tunnel zu diesem Schlüssel gehören.
 
@@ -68,9 +68,9 @@ Trägst du auf der Firewall für einen Laptop genau eine Adresse ein, kann er si
 
 WireGuard antwortet außerdem nur auf Pakete, die mit einem bekannten Schlüssel erzeugt wurden. Ein Scan bekommt keine Antwort und kann nicht unterscheiden, ob dort ein VPN läuft oder nichts.
 
-## 10.4 Fernzugang einrichten
+## 11.4 Fernzugang einrichten
 
-Im Labor spielt `gast` den Laptop in einem fremden Netz. Das passt gut, denn vom Gastnetz aus ist nach Kapitel 8 fast alles gesperrt. Der Tunnel bekommt ein eigenes Netz, `10.10.40.0/24`.
+Im Labor spielt `gast` den Laptop in einem fremden Netz. Das passt gut, denn vom Gastnetz aus ist nach Kapitel 9 fast alles gesperrt. Der Tunnel bekommt ein eigenes Netz, `10.10.40.0/24`.
 
 ### Schritt 1: Plan ergänzen
 
@@ -153,7 +153,7 @@ pass in on $gast inet proto udp to ($gast) port 51820                    # (7)
 pass in on wg0 inet proto tcp from $fern to $web port 22                 # (8)
 ```
 
-Auf einer echten Firewall steht in Regel 7 statt `$gast` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel 8.
+Auf einer echten Firewall steht in Regel 7 statt `$gast` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel 9.
 
 Widerstehe der Versuchung, `set skip on wg0` zu schreiben. Das findet man in vielen Anleitungen. Es nimmt den Tunnel von *allen* Regeln aus und macht aus dem Fernzugang einen Generalschlüssel.
 
@@ -176,7 +176,7 @@ Beim zweiten Versuch lohnt es sich nachzudenken. Aus dem Gastnetz *ohne* Tunnel 
 
 Schneide zum Schluss mit, was ein Lauscher im Gastnetz sieht: `tcpdump -ni ens18` zeigt nur noch UDP-Pakete an Port 51820.
 
-## 10.5 Alles durch den Tunnel oder nur das Nötige?
+## 11.5 Alles durch den Tunnel oder nur das Nötige?
 
 Beim **geteilten Tunnel** (split tunneling) geht nur der Verkehr zum Büro durch das VPN, alles andere direkt ins Internet. Das Gegenteil erreichst du mit `AllowedIPs = 0.0.0.0/0, ::/0`.
 
@@ -191,17 +191,17 @@ Für ein kleines Büro ist die geteilte Fassung meist angemessen. Vergiss IPv6 n
 
 Ein Sonderfall ist **DNS**. Fragt der Laptop weiter den Namensserver des Hotels, erfährt dieser alle internen Namen, die du aufrufst, und kann sie nicht einmal auflösen. Trage mit `DNS = 10.10.40.1` im Abschnitt `[Interface]` den Namensserver des Büros ein und erlaube Port 53 aus dem Tunnel zur Firewall.
 
-## 10.6 Der zweite Faktor
+## 11.6 Der zweite Faktor
 
-WireGuard erkennt ein *Gerät*, keinen *Menschen*. Wer den Laptop oder die Schlüsseldatei stiehlt, ist im VPN. **Mehr-Faktor-Authentisierung** (multi-factor authentication) verlangt zusätzlich etwas anderes, etwa einen Code vom Telefon oder einen Sicherheitsschlüssel. WireGuard selbst kennt so etwas nicht. Du hast drei Möglichkeiten:
+WireGuard erkennt ein *Gerät*, keinen *Menschen*. Wer den Laptop oder die Schlüsseldatei stiehlt, ist im VPN. **Mehr-Faktor-Authentisierung** (multi-factor authentication) verlangt zusätzlich etwas anderes, etwa einen Code vom Telefon oder einen Sicherheitsschlüssel wie den YubiKey (Abschnitt 5.6). WireGuard selbst kennt so etwas nicht. Du hast drei Möglichkeiten:
 
 1. **Dahinter prüfen.** Der Tunnel führt nur zu Diensten, die selbst einen zweiten Faktor verlangen. Für kleine Netze ist das oft die einfachste Lösung.
-2. **Dazwischen prüfen.** Nach dem Verbinden erlaubt die Firewall zunächst nur die Anmeldung, zum Beispiel mit `authpf` aus Kapitel 9. Erst danach öffnen sich weitere Wege.
+2. **Dazwischen prüfen.** Nach dem Verbinden erlaubt die Firewall zunächst nur die Anmeldung, zum Beispiel mit `authpf` aus Kapitel 10. Erst danach öffnen sich weitere Wege.
 3. **Davor prüfen.** VPN-Lösungen, die eine Anmeldung mit zweitem Faktor eingebaut haben, etwa auf der Grundlage von IPsec oder TLS.
 
 Hängt an deinem VPN mehr als eine Handvoll vertrauter Personen, ist der zweite Faktor keine Kür mehr.
 
-## 10.7 Standorte koppeln
+## 11.7 Standorte koppeln
 
 Das Büro eröffnet eine Zweigstelle mit dem Netz `10.20.10.0/24`.
 
@@ -240,7 +240,7 @@ ikev2 "zweigstelle" active esp \
 
 Technisch verschmelzen die Netze. Organisatorisch solltest du sie weiter als getrennte Zonen behandeln. Die Zweigstelle bekommt eine eigene Zeile in der Matrix. Wird dort eingebrochen, steht der Einbrecher sonst sofort auch im Hauptbüro.
 
-## 10.8 Betrieb
+## 11.8 Betrieb
 
 **Ein Schlüssel je Gerät,** nie geteilt, mit Beschreibung. Führe eine Liste:
 
@@ -270,15 +270,15 @@ Kleine Anfragen gehen, große Dateien oder manche Websites bleiben stehen. Meist
 match on wg0 scrub (max-mss 1360)
 ```
 
-## 10.9 Clients für Linux, Windows und macOS
+## 11.9 Clients für Linux, Windows und macOS
 
 Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@buero`. Für Windows, macOS und Mobilgeräte bietet das WireGuard-Projekt Apps an, die dieselbe Datei einlesen oder als QR-Code abfotografieren. [PRÜFEN: aktuelle Clients]
 
 Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öffentlichen* schicken. Verschickst du fertige Konfigurationsdateien, reist der private Schlüssel mit, oft durch ein ungeschütztes Postfach.
 
-## 10.10 Übung: Der begrenzte Tunnel
+## 11.10 Übung: Der begrenzte Tunnel
 
-**Teil A: Aufbauen (60 Minuten).** Richte den Fernzugang nach Abschnitt 10.4 ein und führe alle drei Nachweise.
+**Teil A: Aufbauen (60 Minuten).** Richte den Fernzugang nach Abschnitt 11.4 ein und führe alle drei Nachweise.
 
 **Teil B: Mitschneiden (15 Minuten).** Baue durch den Tunnel eine SSH-Verbindung zu `web` auf. Schneide gleichzeitig auf `fw` an `vio1` und an `wg0` mit. Erkläre den Unterschied.
 
@@ -303,7 +303,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 - In `pf.conf` kommt kein `skip on wg0` vor.
 - Das Sperren eines Geräts dauert unter fünf Minuten und übersteht einen Neustart.
 
-## 10.11 Zusammenfassung
+## 11.11 Zusammenfassung
 
 - Ein VPN schützt eine Strecke. Was am Ende erlaubt ist, regelt die Firewall.
 - Fernzugang verbindet Geräte, Standortkopplung verbindet Netze.
@@ -331,11 +331,11 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 ### Neue Begriffe
 
-VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Der Weg von draußen ist gesichert. Kapitel 11 kümmert sich um einen Zugang, der oft übersehen wird, weil er durch die Wände geht: das WLAN.
+Der Weg von draußen ist gesichert. Kapitel 12 kümmert sich um einen Zugang, der oft übersehen wird, weil er durch die Wände geht: das WLAN.
 
 ## Quellen
 

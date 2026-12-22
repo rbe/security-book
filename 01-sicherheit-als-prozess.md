@@ -47,6 +47,53 @@ Deshalb lohnt es sich, für jeden wichtigen Bestand das führende Ziel zu bestim
 
 > **Merksatz:** Frage nicht „Ist das sicher?“, sondern „Welches Schutzziel ist hier verletzt, wenn etwas schiefgeht?“
 
+### Schutzbedarf: Wie schlimm wäre es?
+
+Die Schutzziele sagen, *was* verletzt werden kann. Der **Schutzbedarf** (protection requirement) sagt, *wie schlimm* das wäre. Du stufst ihn für jedes Ziel einzeln ein, und zwar nach dem Schaden und nicht nach der Wahrscheinlichkeit. Zwei Stufen genügen für den Anfang:
+
+| Stufe | Schaden, wenn das Ziel verletzt wird | Beispiel im Planungsbüro |
+|---|---|---|
+| **normal** | begrenzt und überschaubar | Der Kalender fällt einen Tag aus |
+| **hoch** | beträchtlich, womöglich existenzbedrohend | Gehaltsdaten werden öffentlich, alle Projektdateien sind verloren |
+
+Denke beim Schaden nicht nur an Geld. Frage auch nach verletzten Gesetzen und Verträgen, nach Gefahren für Menschen, nach gestörter Arbeit und nach dem Ruf.
+
+Ältere Unterlagen kennen eine dritte Stufe, *sehr hoch*. Der neue BSI-Standard 300-1 kommt mit *normal* und *hoch* aus. Feinere eigene Stufen sind erlaubt, wenn du sie diesen beiden zuordnest [7]. In Kapitel 14 nutzen wir das für eine Hochschule.
+
+Technik hat selbst keinen Schutzbedarf, sie *erbt* ihn. Drei Regeln helfen dabei:
+
+- **Das Höchste zählt.** Liegen auf einem Server ein Speiseplan und die Gehaltsdaten, gilt für ihn der Schutzbedarf der Gehaltsdaten.
+- **Vieles summiert sich.** Zwanzig Anwendungen mit normalem Schutzbedarf auf einem einzigen Server können zusammen einen hohen ergeben, weil sie alle zugleich ausfallen.
+- **Verteilung entlastet.** Laufen zwei gleichwertige Server nebeneinander, ist der Ausfall eines einzelnen weniger schlimm. Das gilt nur für die Verfügbarkeit, nicht für die Vertraulichkeit.
+
+### Schutzklassen: Wie wird vernichtet?
+
+Zum Schutz gehört das Ende: Was geschieht mit dem Ausdruck, der Festplatte, dem alten Telefon? Dafür gibt es die **Schutzklassen** (protection classes) der Norm DIN 66399, international ISO/IEC 21964. Sie teilen Daten danach ein, wie gründlich der Datenträger zerstört werden muss [8]:
+
+| Schutzklasse | Für | Beispiele | Sicherheitsstufen |
+|---|---|---|---|
+| **1** | normalen Schutzbedarf, interne Daten | gewöhnlicher Schriftwechsel, Werbung | 1 bis 3 |
+| **2** | hohen Schutzbedarf, vertrauliche Daten | Personalakten, Gehälter, Angebote, Steuerunterlagen | 3 bis 5 |
+| **3** | sehr hohen Schutzbedarf, geheime Daten | Gesundheitsdaten von Patienten, geheime Forschung | 4 bis 7 |
+
+Die **Sicherheitsstufe** beschreibt das Ergebnis: Je höher die Zahl, desto kleiner die Teilchen. Ein Buchstabe davor nennt das Material, zum Beispiel `P` für Papier, `H` für Festplatten mit Magnetscheiben und `E` für elektronische Speicher wie SSDs und USB-Sticks. Auf einem Aktenvernichter für Personalunterlagen sollte also mindestens `P-3` stehen, besser `P-4`. Bei personenbezogenen Daten beginnt die Auswahl nicht unter Stufe 3 [9].
+
+Bei SSDs ist sicheres Überschreiben kaum nachweisbar, weil das Gerät selbst entscheidet, wohin es schreibt. Verschlüssele solche Laufwerke deshalb vom ersten Tag an. Beim Ausmustern genügt es dann im Wesentlichen, den Schlüssel zu vernichten.
+
+### Drei Wörter, die leicht verrutschen
+
+| Begriff | Antwortet auf | Mögliche Werte |
+|---|---|---|
+| **Schutzziel** | Was darf nicht passieren? | Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität |
+| **Schutzbedarf** | Wie schlimm wäre es? | normal, hoch |
+| **Schutzklasse** | Wie gründlich muss der Datenträger vernichtet werden? | 1, 2, 3 |
+
+Ein Beispiel in einem Satz: Bei den Gehaltsdaten ist das führende *Schutzziel* die Vertraulichkeit, ihr *Schutzbedarf* ist hoch, und der Ausdruck fällt in *Schutzklasse* 2.
+
+Manche Organisationen nennen auch ihre internen Vertraulichkeitsstufen „Schutzklassen“. Frage nach, welche Bedeutung gemeint ist.
+
+Alle drei Begriffe blicken bisher auf den Schaden für *das Büro*. Der Datenschutz stellt dieselbe Frage für die *Menschen*, deren Daten dort liegen, und kommt manchmal zu einem anderen Ergebnis. Darum geht es in Kapitel 3.
+
 ## 1.3 Bedrohung, Schwachstelle, Risiko
 
 Diese drei Begriffe werden im Alltag oft gleichbedeutend benutzt. Wer sie trennt, findet schneller die richtige Maßnahme.
@@ -59,7 +106,7 @@ Ein Vergleich aus dem Haus: Der Einbrecher ist die Bedrohung, das gekippte Fenst
 
 ### Was das für die Praxis heißt
 
-Ein Schwachstellenscanner, wie ihn Kapitel 16 vorstellt, liefert schnell eine Liste mit 200 Funden. Diese Liste nennt Schwachstellen, keine Risiken. Eine als „kritisch“ bewertete Lücke in einem Drucker, der nur aus einem abgetrennten Netz erreichbar ist, kann warten. Eine „mittlere“ Lücke im öffentlich erreichbaren Mailserver vielleicht nicht. Die Übersetzung vom Fund zum Risiko nimmt dir kein Werkzeug ab, denn dafür muss man wissen, was das System für den Betrieb bedeutet.
+Ein Schwachstellenscanner, wie ihn Kapitel 17 vorstellt, liefert schnell eine Liste mit 200 Funden. Diese Liste nennt Schwachstellen, keine Risiken. Eine als „kritisch“ bewertete Lücke in einem Drucker, der nur aus einem abgetrennten Netz erreichbar ist, kann warten. Eine „mittlere“ Lücke im öffentlich erreichbaren Mailserver vielleicht nicht. Die Übersetzung vom Fund zum Risiko nimmt dir kein Werkzeug ab, denn dafür muss man wissen, was das System für den Betrieb bedeutet.
 
 Eine brauchbare Risikobeschreibung nennt immer alle Teile. Diese Satzform hilft:
 
@@ -182,11 +229,11 @@ Der Vorfall aus Abschnitt 1.1 sieht mit Schichten anders aus:
 | Schicht | Maßnahme | Wirkung im Beispiel | Kapitel |
 |---|---|---|---|
 | Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | nur hier |
-| Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | 14 |
-| Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | 7 bis 9 |
-| Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | 14 |
-| Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | 15 |
-| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | 14, 19 |
+| Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | 15 |
+| Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | 8 bis 10 |
+| Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | 15 |
+| Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | 16 |
+| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | 15, 20 |
 
 Entscheidend ist das Wort *unabhängig*. Zwei Schichten, die am selben Passwort hängen, sind in Wahrheit eine. Die Datensicherung auf demselben Netzlaufwerk war keine zweite Schicht, sondern eine zweite Kopie im selben brennenden Haus.
 
@@ -227,10 +274,10 @@ So verteilen sich die Phasen auf dieses Buch:
 
 | Phase | Kapitel |
 |---|---|
-| Planen | 1, 2 und 7; für große Netze 13; Grundlagen dafür in 3 |
-| Schützen | 4 und 8 bis 14 |
-| Erkennen | 5, 6 und 15 bis 18 |
-| Reagieren | 19 |
+| Planen | 1 bis 3 und 8; für große Netze 14; Grundlagen dafür in 4 |
+| Schützen | 5 und 9 bis 15 |
+| Erkennen | 6, 7 und 16 bis 19 |
+| Reagieren | 20 |
 
 Größere Organisationen arbeiten häufig mit dem Cybersecurity Framework des amerikanischen Instituts NIST. Dessen Version 2.0 kennt sechs Funktionen: Steuern, Identifizieren, Schützen, Erkennen, Reagieren und Wiederherstellen [4]. Der Gedanke ist derselbe. Unser Planen fasst die ersten beiden zusammen, unser Reagieren die letzten beiden.
 
@@ -242,35 +289,66 @@ Für ein kleines Netz genügt eine feste Durchsicht im Jahr. Dazu kommen drei An
 - Etwas ist passiert, bei dir oder in einem vergleichbaren Betrieb.
 - Eine neue Schwachstelle betrifft ein System, das aus dem Internet erreichbar ist.
 
-### Wenn du es gründlicher brauchst: IT-Grundschutz
+### Wenn du es gründlicher brauchst: Grundschutz++
 
-Du musst den Kreislauf nicht selbst erfinden. Der **IT-Grundschutz** des BSI ist eine ausgearbeitete Methode dafür. Sein Herzstück ist das IT-Grundschutz-Kompendium: 111 Bausteine, jeder zu einem Thema wie Firewall, Server oder Datensicherung [5]. Jeder Baustein beschreibt typische Gefahren und nennt Anforderungen in drei Stufen:
+Du musst den Kreislauf nicht selbst erfinden. Das BSI beschreibt mit dem **Grundschutz++** eine ausgearbeitete Methode dafür. Er löst seit Oktober 2026 schrittweise den bisherigen **IT-Grundschutz** ab und besteht aus zwei Teilen:
 
-- **Basis:** muss erfüllt werden und kommt zuerst.
-- **Standard:** soll erfüllt werden und entspricht dem Stand der Technik.
-- **Erhöhter Schutzbedarf:** Vorschläge für besonders wichtige Systeme, ausgewählt nach einer eigenen Risikoanalyse.
+- **Die Methode** steht im BSI-Standard 300-1. Sie führt in fünf Schritten durch Erhebung und Planung, Anforderungsanalyse, Realisierung, Überwachung und kontinuierliche Verbesserung [7]. Das ist unser Kreislauf mit etwas feinerer Einteilung.
+- **Der Anwenderkatalog** sagt, was zu tun ist. Im Dezember 2026 enthält er 1.014 Anforderungen in 20 Themengebieten, den **Praktiken** [5]. Er wird laufend gepflegt, die Zahl ändert sich also.
 
-Für ein Büro mit zwölf Leuten ist das ganze Kompendium zu viel. Als Prüfliste für ein einzelnes Thema ist es ausgezeichnet. Lies zuerst das Kapitel in diesem Buch, danach den passenden Baustein, und hake die Basis-Anforderungen ab:
+Jede Anforderung hat eine Nummer und ist nach demselben Muster gebaut. Ein Beispiel:
 
-| Thema | Bausteine | Kapitel |
+> **BER.5.8** Berechtigung für Anwendungen von Externe Netzanschlüssen SOLLTE Phishing-resistente Mehr-Faktor-Authentisierung für alle Schnittstellen, auf die von Extern zugegriffen werden könnte, aktivieren. [5]
+
+Schön klingt das nicht, aber es lässt sich lesen: `BER` ist die Praktik *Berechtigung*. Auf das großgeschriebene Wort kommt es an:
+
+| Wort | Bedeutung | Anzahl |
 |---|---|---|
-| Verschlüsselung | CON.1 Kryptokonzept | 4 |
-| Netzplanung und Firewall | NET.1.1 Netzarchitektur und -design, NET.3.2 Firewall | 7 bis 9, 13 |
-| VPN | NET.3.3 VPN | 10 |
-| WLAN | NET.2.1 WLAN-Betrieb, NET.2.2 WLAN-Nutzung | 11 |
-| Server und Arbeitsplätze | SYS.1.1 Allgemeiner Server, SYS.2.1 Allgemeiner Client | 12, 14 |
-| Konten und Rechte | ORP.4 Identitäts- und Berechtigungsmanagement | 14 |
-| Datensicherung | CON.3 Datensicherungskonzept | 14 |
-| Protokolle und Erkennung | OPS.1.1.5 Protokollierung, DER.1 Detektion | 15 |
-| Updates | OPS.1.1.3 Patch- und Änderungsmanagement | 16 |
-| Webanwendungen | APP.3.1 Webanwendungen und Webservices | 17 |
-| Vorfälle | DER.2.1 Behandlung von Sicherheitsvorfällen | 19 |
+| **MUSS** | ohne Ausnahme zu erfüllen | 150 |
+| **SOLLTE** | zu erfüllen; wer dauerhaft abweicht, bewertet und begründet das Risiko | 637 |
+| **KANN** | freiwillig | 227 |
 
-> **Zum Stand:** Die Edition 2023 ist die letzte des Kompendiums. Das BSI ersetzt es schrittweise durch **Grundschutz++**, dessen Methode seit Oktober 2026 als BSI-Standard 300-1 vorliegt. Der bisherige IT-Grundschutz bleibt nach dem Zeitplan des BSI bis zum 30. November 2031 zertifizierbar [6]. Wer heute neu mit einer Zertifizierung beginnt, sollte sich zuerst Grundschutz++ ansehen. Zum Lernen und Abhaken bleibt die Edition 2023 brauchbar.
+Dazu trägt jede Anforderung ein *Sicherheitsniveau*: `normal-SdT` für den Stand der Technik bei normalem Schutzbedarf (784 Anforderungen) oder `erhöht` für mehr (230). Hier schließt sich der Bogen zu Abschnitt 1.2: Bei hohem Schutzbedarf verlangt die Methode zusätzlich eine eigene Risikobetrachtung.
+
+Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste für ein einzelnes Thema ist er ausgezeichnet. Lies zuerst das Kapitel in diesem Buch und gehe danach die passende Gruppe durch, erst MUSS, dann SOLLTE:
+
+| Thema | Gruppen im Katalog | Kapitel |
+|---|---|---|
+| Schutzbedarf einstufen | GC.7 Informationssicherheitseinstufung | 1 |
+| Löschen und vernichten | ASST.7 Löschen und Vernichten | 1, 3 |
+| Schlüssel und Zertifikate | BER.7 Schlüsselmanagement | 5 |
+| Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | 5, 11 |
+| Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | 8 bis 10, 14 |
+| VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | 11 |
+| WLAN | ARCH.3 Wireless LAN | 12 |
+| Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | 13, 15 |
+| Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | 15 |
+| Datensicherung | NOT.4 Datensicherung | 15 |
+| Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | 16 |
+| Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | 17 |
+| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | 18 |
+| Vorfälle | REA Sicherheitsvorfallsbehandlung | 20 |
+
+Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL, die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
+
+```console
+$ curl -o katalog.json 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/main/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json'
+$ jq -r '.. | objects
+    | select(any(.props[]?; .name=="label" and (.value | startswith("NOT.4."))))
+    | (.props[] | select(.name=="label").value) + "  " + .title' katalog.json
+NOT.4.1  Dokumentation der Quellen
+NOT.4.2  Sicherung des Systems
+NOT.4.3  Sicherung der Anwendung
+...
+```
+
+Wer lieber blättert, benutzt den Viewer unter <https://bsi-community.github.io/Stand-der-Technik-Viewer/>.
+
+> **Zum Stand:** Der alte IT-Grundschutz mit seinem Kompendium (Edition 2023, 111 Bausteine wie `NET.3.2 Firewall`) wird nicht mehr fortgeschrieben, bleibt aber bis zum 30. November 2031 zertifizierbar. Anträge nach Grundschutz++ sollen ab dem 1. Januar 2027 möglich sein, das Jahr 2027 gilt als Phase für frühe Umsteiger [6]. Hilfen zur Umsetzung liegen erst für einen Teil der Anforderungen vor. Triffst du in Verträgen oder Ausschreibungen auf Bausteinnummern, ist die alte Fassung gemeint. Wer neu anfängt, beginnt mit Grundschutz++.
 
 ## 1.11 Übung: Deine Risikoliste
 
-**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel 7 leitest du daraus Firewallregeln ab, und in Kapitel 19 bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
+**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel 8 leitest du daraus Firewallregeln ab, und in Kapitel 20 bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
 
 **Schritt 1: Bestände (10 Minuten).** Notiere fünf bis zehn Dinge, deren Verlust, Veröffentlichung oder Verfälschung weh täte. Schreib das führende Schutzziel dazu.
 
@@ -315,6 +393,7 @@ Bemerkenswert ist, was in dieser Liste fehlt: Keines der beiden höchsten Risike
 
 - Sicherheit ist ein Kreislauf aus Planen, Schützen, Erkennen und Reagieren.
 - Schutzziele machen aus dem Wunsch nach Sicherheit eine prüfbare Aussage: Vertraulichkeit, Integrität, Verfügbarkeit und Authentizität.
+- Der Schutzbedarf stuft den möglichen Schaden ein, die Schutzklasse bestimmt, wie Datenträger vernichtet werden.
 - Bedrohungen kommen von außen oder innen, Schwachstellen gehören zum eigenen System. Erst zusammen mit einem Schaden wird daraus ein Risiko.
 - Ungezielte Angriffe treffen jeden, der eine passende Lücke hat.
 - Risiken kann man vermeiden, verringern, übertragen oder annehmen. Ignorieren gehört nicht dazu.
@@ -326,7 +405,8 @@ Bemerkenswert ist, was in dieser Liste fehlt: Keines der beiden höchsten Risike
 1. Ein Server hat eine bekannte Lücke, ist aber ausgeschaltet und soll entsorgt werden. Liegt eine Schwachstelle vor? Ein Risiko? Was könnte beim Entsorgen eines werden?
 2. Welches Schutzziel verletzt ein Angreifer, der eine Website mit Anfragen überlastet?
 3. Warum ist eine Datensicherung auf einem ständig angeschlossenen Laufwerk keine unabhängige Schicht?
-4. Ein Kollege schlägt vor, ein Risiko „erst einmal so zu lassen“. Was fehlt, damit daraus ein angenommenes Risiko wird?
+4. Auf einem Server liegen der Speiseplan und die Personalakten. Welchen Schutzbedarf hat er bei der Vertraulichkeit?
+5. Ein Kollege schlägt vor, ein Risiko „erst einmal so zu lassen“. Was fehlt, damit daraus ein angenommenes Risiko wird?
 
 <details>
 <summary>Antworten</summary>
@@ -334,17 +414,18 @@ Bemerkenswert ist, was in dieser Liste fehlt: Keines der beiden höchsten Risike
 1. Die Schwachstelle besteht. Ein Risiko durch Angriffe über das Netz besteht nicht, solange der Server aus ist. Beim Entsorgen entsteht ein anderes Risiko: Jemand könnte Daten von der Festplatte lesen.
 2. Die Verfügbarkeit.
 3. Ein Schadprogramm, das den Rechner beherrscht, erreicht auch das angeschlossene Laufwerk. Beide Kopien gehen durch dasselbe Ereignis verloren.
-4. Eine Begründung, eine verantwortliche Person mit der Befugnis zu dieser Entscheidung und ein Termin für die nächste Prüfung.
+4. Den der Personalakten, also hoch. Das Höchste zählt.
+5. Eine Begründung, eine verantwortliche Person mit der Befugnis zu dieser Entscheidung und ein Termin für die nächste Prüfung.
 
 </details>
 
 ### Neue Begriffe
 
-Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, Grundschutz++, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du weißt jetzt, was du schützen willst und wovor. Bevor du dein Netz untersuchst, fehlen noch zwei Dinge: die Gewissheit, was du überhaupt testen darfst, und ein Ort, an dem Fehler nichts kosten. Beides liefert Kapitel 2 mit den rechtlichen Grundlagen und dem Aufbau deines Labors. Danach beginnt die Technik.
+Du weißt jetzt, was du schützen willst und wovor. Bevor du dein Netz untersuchst, fehlen noch drei Dinge: die Gewissheit, was du überhaupt testen darfst, ein Ort, an dem Fehler nichts kosten, und ein sicherer Umgang mit den Daten anderer Menschen. Die ersten beiden liefert Kapitel 2 mit den rechtlichen Grundlagen und dem Aufbau deines Labors, das dritte Kapitel 3 zum Datenschutz. Danach beginnt die Technik.
 
 ## Quellen
 
@@ -352,7 +433,10 @@ Du weißt jetzt, was du schützen willst und wovor. Bevor du dein Netz untersuch
 2. BSI-Pressemitteilung zum Lagebericht 2026, wiedergegeben bei Silicon Saxony, <https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/>
 3. BSI-Standard 200-3: Risikoanalyse auf der Basis von IT-Grundschutz, Version 1.0, Oktober 2017. Die Stufen stammen aus dem Standard. Die Matrix stimmt mit den Beispielen in dessen Text überein; die übrigen Felder sind eine Festlegung dieses Buchs. [PRÜFEN: Abgleich mit Abbildung 3 des Standards]
 4. NIST: Cybersecurity Framework 2.0, Resource & Overview Guide (SP 1299), Februar 2024, <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1299.pdf>
-5. BSI: IT-Grundschutz-Kompendium, Edition 2023, <https://www.bsi.bund.de/grundschutz>
-6. Blackfort Technology: Das IT-Grundschutz-Kompendium richtig nutzen, abgerufen im Dezember 2026, <https://blackfort-tec.de/it-grundschutz/kompendium>
+5. BSI: Anwenderkatalog Grundschutz++, Stand 18. Dezember 2026, Stand-der-Technik-Bibliothek, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>, Lizenz CC BY-SA 4.0. Alle Zahlen sind aus dieser Datei ausgezählt.
+6. HiSolutions: Grundschutz++ kompakt, Der Anwenderkatalog nach BSI-Standard 300-1, Herbst 2026, <https://www.hisolutions.com/fileadmin/PDF/Knowhow-to-go/Know-how2go__Grundschutz___Anwenderkatalog_nach_BSI-Standard_300-1_Benjamin-Neweling.pdf>
+7. BSI-Standard 300-1: Methodik Grundschutz++, Version 1.0, 26. Oktober 2026, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>, ausgewertet nach der Darstellung auf <https://grundschutzkurs.de/wissen/grundschutz-plus-plus/> [PRÜFEN: Abgleich mit dem Standard selbst]
+8. Deutsches Ärzteblatt: Datenträgervernichtung nach DIN 66399, <https://www.aerzteblatt.de/archiv/149244>
+9. TU Braunschweig: Datenträgervernichtung nach DIN 66399, Dezember 2018, <https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Stabsstellen/Datenschutz/Infotexte_und_Rundschreiben/datentraegervernichtung_nach_din_66399_121218.pdf>
 
 Zum Weiterlesen: Bruce Schneier, *Secrets and Lies. Digital Security in a Networked World*, 15th Anniversary Edition, Wiley 2015.

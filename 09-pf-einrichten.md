@@ -1,18 +1,18 @@
-# Kapitel 8: pf auf OpenBSD einrichten
+# Kapitel 9: pf auf OpenBSD einrichten
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Regelmatrix als `pf.conf` umsetzen, prüfen und laden, ohne dich auszusperren.
 
-**Voraussetzungen:** Kapitel 2, 6 und 7. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt 7.5.
+**Voraussetzungen:** Kapitel 2, 7 und 8. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt 8.5.
 
-> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel 12. Die erwarteten Scanergebnisse wurden mit gleichwertigen Regeln unter Linux geprüft. [PRÜFEN: Regelwerke auf OpenBSD 8.0 laden und Nachweistabelle abarbeiten]
+> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel 13. Die erwarteten Scanergebnisse wurden mit gleichwertigen Regeln unter Linux geprüft. [PRÜFEN: Regelwerke auf OpenBSD 8.0 laden und Nachweistabelle abarbeiten]
 
-## 8.1 Fünf Sekunden Stille
+## 9.1 Fünf Sekunden Stille
 
 Jonas sitzt zu Hause und ändert per SSH eine Regel auf der Firewall im Büro. Er lädt die Datei. Der Cursor bleibt stehen. Kein Fehler, keine Meldung, nichts. In der neuen Datei fehlt die Zeile, die den Fernzugang erlaubt. Die Fahrt ins Büro dauert vierzig Minuten.
 
 Das passiert fast jedem einmal. Danach entwickelt man Gewohnheiten, die es verhindern. Du bekommst sie in diesem Kapitel gleich mitgeliefert, *bevor* du die erste Regel schreibst.
 
-## 8.2 Wie pf denkt
+## 9.2 Wie pf denkt
 
 **pf** steht für *packet filter* und ist seit vielen Jahren fester Bestandteil von OpenBSD. Es wird über eine einzige Textdatei gesteuert, `/etc/pf.conf`, und über einen einzigen Befehl, `pfctl`. pf ist nach der Installation eingeschaltet.
 
@@ -53,9 +53,9 @@ Das Wort `quick` bricht diese Suche ab. Passt eine Regel mit `quick`, gilt sie s
 block in quick from <gesperrt>
 ```
 
-![Ein Paket durchläuft die Regeln, einmal ohne und einmal mit quick](08-regelauswertung.svg)
+![Ein Paket durchläuft die Regeln, einmal ohne und einmal mit quick](09-regelauswertung.svg)
 
-*Abbildung 8.1: Ohne `quick` entscheidet die letzte passende Regel, mit `quick` die erste.*
+*Abbildung 9.1: Ohne `quick` entscheidet die letzte passende Regel, mit `quick` die erste.*
 
 Verwende `quick` sparsam und nur für Regeln, die in jedem Fall gelten sollen, etwa Sperrlisten. Ein Regelwerk, in dem beide Arten bunt gemischt sind, versteht nach einem halben Jahr niemand mehr.
 
@@ -69,7 +69,7 @@ Das hat eine Folge, die viele überrascht: **Lädst du strengere Regeln, laufen 
 
 Will `admin` zu `web`, läuft das Paket an `vio0` *hinein* und an `vio2` wieder *hinaus*. pf prüft es beide Male. Man kann an beiden Stellen filtern, übersichtlicher ist aber eine klare Arbeitsteilung: **Entschieden wird beim Eingang.** Was hineindarf, darf auch hinaus. Dafür genügt eine allgemeine Regel `pass out`.
 
-## 8.3 Bausteine für lesbare Regeln
+## 9.3 Bausteine für lesbare Regeln
 
 **Makros** (macros) geben Dingen einen Namen. Steht eine Adresse an zehn Stellen und ändert sich, änderst du sie einmal:
 
@@ -105,13 +105,13 @@ table <gesperrt> persist file "/etc/pf.gesperrt"
 | `self` | Alle Adressen der Firewall |
 | `egress` | Die Schnittstellen mit der Standardroute, also der Weg ins Internet |
 
-## 8.4 Die Matrix wird zum Regelwerk
+## 9.4 Die Matrix wird zum Regelwerk
 
-Jetzt übersetzen wir die Matrix aus Kapitel 7. Melde dich auf `fw` an und werde `root`.
+Jetzt übersetzen wir die Matrix aus Kapitel 8. Melde dich auf `fw` an und werde `root`.
 
 ### Schritt 1: Weiterleitung dauerhaft einschalten
 
-In den Kapiteln 5 und 6 hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
+In den Kapiteln 6 und 7 hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
 
 ```console
 # echo 'net.inet.ip.forwarding=1' >> /etc/sysctl.conf
@@ -132,7 +132,7 @@ Ersetze den Inhalt von `/etc/pf.conf`:
 
 ```text
 # /etc/pf.conf auf fw
-# Plan: Regelmatrix aus Kapitel 7, Nummern in Klammern
+# Plan: Regelmatrix aus Kapitel 8, Nummern in Klammern
 
 # --- Makros ---
 lan  = "vio0"
@@ -171,7 +171,7 @@ pass out inet
 Zwanzig Zeilen, und jede lässt sich auf den Plan zurückführen. Einige Erläuterungen:
 
 - **`set skip on lo`** nimmt die Loopback-Schnittstelle aus. Dort spricht die Firewall nur mit sich selbst.
-- **`block log all`** ist Default Deny. Das `log` schreibt mit, was gesperrt wurde. Damit arbeitest du in Kapitel 9.
+- **`block log all`** ist Default Deny. Das `log` schreibt mit, was gesperrt wurde. Damit arbeitest du in Kapitel 10.
 - **`antispoof`** sperrt Pakete mit gefälschtem Absender. Eine **Adressfälschung** (spoofing) liegt zum Beispiel vor, wenn an der Schnittstelle zum Gastnetz ein Paket mit einer LAN-Adresse ankommt. Dieses Paket kann nicht echt sein.
 - **IPv6** ist vollständig gesperrt, weil alle `pass`-Regeln `inet` enthalten. Das ist die ausdrückliche Entscheidung aus dem Plan.
 - **`pass out inet`** erlaubt auch der Firewall selbst alle ausgehenden Verbindungen. Im Labor ist das in Ordnung. In einem echten Netz solltest du auch das eingrenzen.
@@ -209,7 +209,7 @@ Die erste Zeile wartet zwei Minuten und lädt dann das alte Regelwerk zurück. H
 # kill %1
 ```
 
-Erst wenn auch die Nachweise aus Abschnitt 8.5 stimmen, wird die neue Datei zur guten:
+Erst wenn auch die Nachweise aus Abschnitt 9.5 stimmen, wird die neue Datei zur guten:
 
 ```console
 # cp -p /etc/pf.conf /etc/pf.conf.gut
@@ -229,9 +229,9 @@ Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
 
 Die Zähler sind nützlicher, als sie aussehen. Eine Regel, deren Zähler nach drei Monaten bei null steht, braucht vermutlich niemand.
 
-## 8.5 Der Nachweis
+## 9.5 Der Nachweis
 
-Hole die Nachweistabelle aus Kapitel 7 hervor und arbeite sie ab. Von `admin`:
+Hole die Nachweistabelle aus Kapitel 8 hervor und arbeite sie ab. Von `admin`:
 
 ```console
 # nmap -n -Pn -sS --reason -p 22,3000 10.10.30.10
@@ -253,17 +253,17 @@ Von `gast` und `web` entsprechend. So sieht das vollständige Ergebnis aus:
 | `web` | `admin` | filtered | filtered | ja |
 | `web` | `gast` | filtered | filtered | ja |
 
-Zum Vergleich: In Kapitel 6 war SSH noch von jedem Netz aus auf jeder Maschine offen, auch auf der Firewall. Diesen Unterschied hast du jetzt schriftlich.
+Zum Vergleich: In Kapitel 7 war SSH noch von jedem Netz aus auf jeder Maschine offen, auch auf der Firewall. Diesen Unterschied hast du jetzt schriftlich.
 
 Vergiss die Gegenprobe nicht. Stünde überall `filtered`, hättest du vielleicht nur die Weiterleitung vergessen. Die offenen Felder beweisen, dass der Weg grundsätzlich funktioniert.
 
-## 8.6 Vom Labor zum echten Anschluss
+## 9.6 Vom Labor zum echten Anschluss
 
 Dem Labor fehlt das Internet. Ein Router für ein kleines Büro braucht zusätzlich die Adressübersetzung, eventuell eine Portweiterleitung und zwei Dienste. Die folgenden Ausschnitte orientieren sich am Beispiel im PF User’s Guide.
 
-![Router mit Internetanschluss, LAN und DMZ sowie den Diensten dhcpd und unbound](08-router.svg)
+![Router mit Internetanschluss, LAN und DMZ sowie den Diensten dhcpd und unbound](09-router.svg)
 
-*Abbildung 8.2: OpenBSD als Router für ein kleines Büro.*
+*Abbildung 9.2: OpenBSD als Router für ein kleines Büro.*
 
 ### Adressen übersetzen
 
@@ -316,13 +316,13 @@ subnet 10.10.10.0 netmask 255.255.255.0 {
 }
 ```
 
-Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel 7), erlaubst du Port 53 aus dem LAN nur zur Firewall und nicht ins Internet.
+Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel 8), erlaubst du Port 53 aus dem LAN nur zur Firewall und nicht ins Internet.
 
 ### Was bei IPv6 anders ist
 
 Willst du IPv6 benutzen, darfst du ICMP nicht pauschal sperren. Rechner finden einander dort mithilfe bestimmter ICMPv6-Nachrichten. Ohne sie funktioniert gar nichts. Die Filterregeln selbst lauten wie bei IPv4, nur mit `inet6`. Übersetzt wird in der Regel nicht, jedes Gerät hat eine eigene öffentliche Adresse, und umso mehr kommt es auf `block all` an. [PRÜFEN: Beispielregelwerk für IPv6 ergänzen und testen]
 
-## 8.7 Häufige Fehler
+## 9.7 Häufige Fehler
 
 | Beobachtung | Ursache | Abhilfe |
 |---|---|---|
@@ -334,9 +334,9 @@ Willst du IPv6 benutzen, darfst du ICMP nicht pauschal sperren. Rechner finden e
 | Nach dem Neustart gilt das alte Regelwerk | Aus einer anderen Datei geladen | Immer `/etc/pf.conf` ändern |
 | Der gesperrte Rechner kommt trotzdem durch | Er benutzt IPv6 | `inet` und `inet6` prüfen |
 
-## 8.8 Übung: Von der Matrix zum bestandenen Test
+## 9.8 Übung: Von der Matrix zum bestandenen Test
 
-**Teil A: Umsetzen (45 Minuten).** Lege Sicherungspunkte an. Führe die sechs Schritte aus Abschnitt 8.4 durch und arbeite danach die Nachweistabelle ab.
+**Teil A: Umsetzen (45 Minuten).** Lege Sicherungspunkte an. Führe die sechs Schritte aus Abschnitt 9.4 durch und arbeite danach die Nachweistabelle ab.
 
 **Teil B: Erweitern (20 Minuten).** Setze die zusätzliche Anforderung aus Übung 7.9 um: SSH vom LAN zu `gast`. Halte die Reihenfolge ein: Matrix, Nachweistabelle, Regel, Laden mit Rettungsleine, Test.
 
@@ -366,7 +366,7 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 - Nach einem Neustart von `fw` gilt das Regelwerk weiterhin, und die Weiterleitung ist aktiv.
 - Du kannst für jede der drei Fassungen in Teil D erklären, welche Regel entschieden hat.
 
-## 8.9 Zusammenfassung
+## 9.9 Zusammenfassung
 
 - pf wird über `/etc/pf.conf` und `pfctl` gesteuert.
 - Die letzte passende Regel entscheidet, `quick` macht eine Ausnahme davon.
@@ -395,11 +395,11 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 
 ### Neue Begriffe
 
-Regelwerk, Makro, Tabelle, Zustandstabelle, Antispoofing, Adressfälschung, uRPF, Paketweiterleitung. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Regelwerk, Makro, Tabelle, Zustandstabelle, Antispoofing, Adressfälschung, uRPF, Paketweiterleitung. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, neugierige Besucher. Kapitel 9 zeigt, wie du pf im Betrieb beobachtest und pflegst.
+Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, neugierige Besucher. Kapitel 10 zeigt, wie du pf im Betrieb beobachtest und pflegst.
 
 ## Quellen
 

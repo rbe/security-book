@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Gegenseitiges TLS</title>
+<desc id="d">Der Server zeigt sein Zertifikat, der Client prüft es. Dann zeigt der Client sein Zertifikat, der Server prüft es gegen die eigene Zertifizierungsstelle. Erst danach erreicht die Anfrage die Anwendung.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="400" fill="#ffffff"/>
+<rect x="20" y="40" width="170" height="330" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="105" y="168.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Client</text>
+<text x="105" y="189.25" font-size="15" text-anchor="middle" fill="#0f172a">Gerät von Jonas</text>
+<text x="105" y="210.25" font-size="15" text-anchor="middle" fill="#0f172a"></text>
+<text x="105" y="231.25" font-size="15" text-anchor="middle" fill="#0f172a">prüft den</text>
+<text x="105" y="252.25" font-size="15" text-anchor="middle" fill="#0f172a">Namen des Servers</text>
+<rect x="490" y="40" width="170" height="330" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="575" y="168.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<text x="575" y="189.25" font-size="15" text-anchor="middle" fill="#0f172a"></text>
+<text x="575" y="210.25" font-size="15" text-anchor="middle" fill="#0f172a">fragt: Hat unsere</text>
+<text x="575" y="231.25" font-size="15" text-anchor="middle" fill="#0f172a">eigene Stelle</text>
+<text x="575" y="252.25" font-size="15" text-anchor="middle" fill="#0f172a">unterschrieben?</text>
+<rect x="740" y="40" width="125" height="150" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="802.5" y="99.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
+<text x="802.5" y="120.25" font-size="15" text-anchor="middle" fill="#0f172a">erst jetzt</text>
+<text x="802.5" y="141.25" font-size="15" text-anchor="middle" fill="#0f172a">erreichbar</text>
+<polyline points="490,85 194,85" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="342" y="74" font-size="15" text-anchor="middle" fill="#0f172a">1. Zertifikat des Servers</text>
+<polyline points="190,160 486,160" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="340" y="149" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Zertifikat des Clients</text>
+<polyline points="190,235 486,235" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="340" y="224" font-size="15" text-anchor="middle" fill="#0f172a">3. Anfrage</text>
+<polyline points="660,115 736,115" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="190,325 310,325" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M319 314 L341 336 M341 314 L319 336" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="340" y="300" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">ohne Zertifikat: Abbruch</text>
+</svg>

@@ -1,28 +1,28 @@
-# Kapitel 14: Systeme härten
+# Kapitel 15: Systeme härten
 
 **Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen und eine Datensicherung wirklich zurückspielen.
 
-**Voraussetzungen:** Kapitel 3, 4 und 12.
+**Voraussetzungen:** Kapitel 4, 5 und 13.
 
-## 14.1 Dreimal dasselbe Passwort
+## 15.1 Dreimal dasselbe Passwort
 
-In der Fallstudie aus Kapitel 13 entschied ein kleines Detail über das Ausmaß des Schadens. Auf drei Servern gab es ein lokales Administratorkonto. Es stammte von jemandem, der längst nicht mehr dort arbeitete, das Passwort war schwach und auf allen dreien gleich. Wer es auf dem ersten fand, hatte die anderen zwei umsonst.
+In der Fallstudie aus Kapitel 14 entschied ein kleines Detail über das Ausmaß des Schadens. Auf drei Servern gab es ein lokales Administratorkonto. Es stammte von jemandem, der längst nicht mehr dort arbeitete, das Passwort war schwach und auf allen dreien gleich. Wer es auf dem ersten fand, hatte die anderen zwei umsonst.
 
 Keine Firewall hätte daran etwas geändert. **Härtung** (hardening) heißt, einem System alles zu nehmen, was es nicht braucht, und den Rest so einzustellen, dass ein Fehler möglichst wenig Folgen hat. Das ist keine Kunst, sondern Sorgfalt. Sie lässt sich in eine Liste fassen, und eine Liste lässt sich abarbeiten, messen und wiederholen.
 
-## 14.2 Angriffsfläche und minimale Rechte
+## 15.2 Angriffsfläche und minimale Rechte
 
 Zwei Begriffe tragen das ganze Kapitel.
 
 Die **Angriffsfläche** (attack surface) ist die Summe aller Stellen, an denen jemand ansetzen könnte: offene Ports, installierte Programme, Benutzerkonten, Dateien mit zu weiten Rechten. Jede Stelle weniger ist eine Sorge weniger. Ein Programm, das nicht installiert ist, hat keine Schwachstelle und braucht kein Update.
 
-![Vor und nach der Härtung: Aus vielen Zugängen werden wenige](14-angriffsflaeche.svg)
+![Vor und nach der Härtung: Aus vielen Zugängen werden wenige](15-angriffsflaeche.svg)
 
-*Abbildung 14.1: Dasselbe System vor und nach der Härtung. Kein einzelner Schritt ist groß, die Summe schon.*
+*Abbildung 15.1: Dasselbe System vor und nach der Härtung. Kein einzelner Schritt ist groß, die Summe schon.*
 
 **Minimale Rechte** (least privilege) heißt: Jeder Mensch und jedes Programm bekommt genau das, was für die Aufgabe nötig ist. Dann bleibt ein Einbruch klein. Um mehr zu bekommen, muss der Angreifer eine weitere Hürde nehmen, die **Rechteausweitung** (privilege escalation), und die kostet Zeit und hinterlässt Spuren.
 
-## 14.3 Die sieben Schritte
+## 15.3 Die sieben Schritte
 
 Die Reihenfolge ist nach Nutzen sortiert. Wer nach Schritt 3 aufhören muss, hat trotzdem viel erreicht.
 
@@ -42,7 +42,7 @@ Zwei Dinge gehen dabei regelmäßig schief. Ein neuer Kernel wirkt erst nach ein
 
 ### Schritt 2: Weglassen
 
-Du kennst das Vorgehen aus Kapitel 3: lauschende Dienste auflisten, fünf Fragen stellen, abschalten. Dazu kommt hier das Entfernen:
+Du kennst das Vorgehen aus Kapitel 4: lauschende Dienste auflisten, fünf Fragen stellen, abschalten. Dazu kommt hier das Entfernen:
 
 ```console
 # ss -tulpn
@@ -60,9 +60,9 @@ Du kennst das Vorgehen aus Kapitel 3: lauschende Dienste auflisten, fünf Fragen
   ```
 
   Denke auch an die SSH-Schlüssel. Ein gesperrtes Passwort allein verhindert die Anmeldung mit Schlüssel nicht. Deshalb steht hier zusätzlich das Ablaufdatum.
-- **SSH nur mit Schlüssel,** wie in Kapitel 4.
+- **SSH nur mit Schlüssel,** wie in Kapitel 5.
 - **Kein Passwort zweimal.** Lokale Administratorkonten brauchen auf jedem Rechner ein eigenes, zufälliges Passwort. In Windows-Netzen erledigt das die kostenlose Funktion LAPS, die auch die Hochschule aus der Fallstudie danach eingeführt hat. Sonst hilft ein Passwortmanager für das Team.
-- **Zweiter Faktor** für alles, was aus dem Internet erreichbar ist, und für alle Administratoren.
+- **Zweiter Faktor** für alles, was aus dem Internet erreichbar ist, und für alle Administratoren. Am besten widersteht ein Sicherheitsschlüssel dem Phishing (Abschnitt 5.6).
 
 Nützlich ist eine eigene Datei für die SSH-Einstellungen. Auf Debian liest `sshd` alles aus `/etc/ssh/sshd_config.d/`:
 
@@ -105,7 +105,7 @@ Auch Dienste brauchen keine Administratorrechte. Unter Linux zeigt `systemd-anal
 
 ### Schritt 5: Host-Firewall
 
-Eingehend alles sperren, Nötiges erlauben, wie in Kapitel 12. Das fängt auf, was in Schritt 2 übersehen wurde.
+Eingehend alles sperren, Nötiges erlauben, wie in Kapitel 13. Das fängt auf, was in Schritt 2 übersehen wurde.
 
 ### Schritt 6: Daten auf dem Datenträger
 
@@ -115,9 +115,9 @@ Die Verschlüsselung schützt ein ausgeschaltetes Gerät. Läuft es und ist jema
 
 ### Schritt 7: Aufzeichnen und Zeit
 
-Sorge dafür, dass die Uhr stimmt (`timedatectl` auf Linux, `ntpctl -s status` auf OpenBSD) und dass die Protokolle den Rechner *verlassen*. Wer einen Server übernimmt, löscht als Erstes dort die Spuren. Wie das geht, zeigt Kapitel 15.
+Sorge dafür, dass die Uhr stimmt (`timedatectl` auf Linux, `ntpctl -s status` auf OpenBSD) und dass die Protokolle den Rechner *verlassen*. Wer einen Server übernimmt, löscht als Erstes dort die Spuren. Wie das geht, zeigt Kapitel 16.
 
-## 14.4 Messen mit Lynis
+## 15.4 Messen mit Lynis
 
 Woran erkennst du, dass die Mühe etwas gebracht hat? **Lynis** prüft ein System auf mehrere Hundert Punkte und läuft auf Linux, macOS und OpenBSD:
 
@@ -147,7 +147,7 @@ skip-test=DEB-0280
 
 Ausführlichere Vorgaben findest du in den CIS Benchmarks für viele Systeme und in den Bausteinen des BSI. Sie sind umfangreich. Übernimm sie nicht blind, sondern lies sie als Ideensammlung.
 
-## 14.5 Besonderheiten der Systeme
+## 15.5 Besonderheiten der Systeme
 
 | System | Lohnt sich besonders |
 |---|---|
@@ -157,9 +157,9 @@ Ausführlichere Vorgaben findest du in den CIS Benchmarks für viele Systeme und
 | **macOS** | FileVault, automatische Updates, Freigaben aus, Programme nur aus geprüften Quellen |
 | **Netzgeräte** | Standardpasswort ändern, Verwaltung nur aus der Technikzone, Ende der Herstellerunterstützung notieren |
 
-Der letzte Punkt gilt für alles: Notiere bei der Anschaffung, *bis wann* es Updates gibt. Danach ist ein Gerät kein Schnäppchen mehr, sondern ein Fall für eine eigene Zone wie die der Haustechnik in Abschnitt 13.4 oder für den Wertstoffhof.
+Der letzte Punkt gilt für alles: Notiere bei der Anschaffung, *bis wann* es Updates gibt. Danach ist ein Gerät kein Schnäppchen mehr, sondern ein Fall für eine eigene Zone wie die der Haustechnik in Abschnitt 14.4 oder für den Wertstoffhof.
 
-## 14.6 Datensicherung: die letzte Schicht
+## 15.6 Datensicherung: die letzte Schicht
 
 Wenn alles andere versagt, entscheidet die Datensicherung, ob aus dem Vorfall eine Anekdote wird oder das Ende. In der Fallstudie hat sie die Hochschule gerettet. Das erfundene Planungsbüro aus Kapitel 1 hatte sie auf demselben Laufwerk.
 
@@ -190,13 +190,13 @@ Eine **Rücksicherung** (restore), die nie geprobt wurde, ist eine Vermutung. Ü
 
 Die dritte Übung fördert oft Überraschendes zutage: Die Zugangsdaten zur Datensicherung liegen im Passwortmanager, und der läuft auf dem Server, der gerade wiederhergestellt werden soll.
 
-## 14.7 Einmal richtig, dann immer gleich
+## 15.7 Einmal richtig, dann immer gleich
 
 Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen sich Unterschiede ein. Halte die Schritte deshalb in einem Skript oder in einem Werkzeug wie **Ansible** fest. Das hat drei Vorteile: Alle Systeme sind gleich, die Änderungen liegen in der Versionsverwaltung, und nach einem Vorfall baust du neu auf, statt zu reparieren. Die Hochschule in der Fallstudie nennt genau das als einen Grund, warum manches schnell wieder lief.
 
 Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
-## 14.8 Übung: Vorher und nachher
+## 15.8 Übung: Vorher und nachher
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
@@ -240,7 +240,7 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 - Die Rücksicherung ist mit Prüfsummen belegt, und du kennst die Dauer.
 - Ein Neustart ändert nichts am Ergebnis.
 
-## 14.9 Zusammenfassung
+## 15.9 Zusammenfassung
 
 - Härten heißt weglassen, was nicht gebraucht wird, und begrenzen, was bleibt.
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
@@ -269,11 +269,11 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 
 ### Neue Begriffe
 
-Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. In Kapitel 15 sorgst du dafür, dass du es bemerkst, wenn es eintritt, und zwar nach Minuten statt nach sechs Tagen.
+Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. In Kapitel 16 sorgst du dafür, dass du es bemerkst, wenn es eintritt, und zwar nach Minuten statt nach sechs Tagen.
 
 ## Quellen
 

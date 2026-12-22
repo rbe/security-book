@@ -1,24 +1,24 @@
-# Kapitel 3: Netzwerk und Kommandozeile
+# Kapitel 4: Netzwerk und Kommandozeile
 
 **Lernziel:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
 
 **Voraussetzungen:** Kapitel 2. Du brauchst das Labor und deinen eigenen Rechner.
 
-## 3.1 Der Dienst, den niemand bestellt hat
+## 4.1 Der Dienst, den niemand bestellt hat
 
 Im Planungsbüro soll ein neuer Netzwerkdrucker eingerichtet werden. Jonas sieht bei der Gelegenheit nach, welche Programme auf dem kleinen Büroserver auf Verbindungen warten. Er rechnet mit zwei: der Dateifreigabe und dem Fernzugang. Er findet sieben. Eines davon ist eine Datenbank, die ein früherer Praktikant für ein Projekt installiert hat. Das Projekt ist seit drei Jahren beendet, die Datenbank läuft noch immer, und sie nimmt Verbindungen aus dem ganzen Netz an.
 
 Niemand hat etwas falsch bedient. Es hat nur niemand nachgesehen. Genau dieses Nachsehen ist Thema dieses Kapitels. Du brauchst dafür keine Spezialwerkzeuge, denn jedes Betriebssystem bringt die nötigen Befehle mit. Was du brauchst, ist ein Bild davon, was die Ausgaben bedeuten.
 
-## 3.2 Wie Rechner miteinander sprechen
+## 4.2 Wie Rechner miteinander sprechen
 
 ### Vier Schichten
 
 Eine Nachricht im Netz ist verpackt wie ein Brief in mehreren Umschlägen. Jeder Umschlag beantwortet eine andere Frage, und auf jeder Station wird nur der äußere geöffnet, den diese Station lesen muss.
 
-![Vier Schichten vom Kabel bis zur Anwendung mit Protokollen und Werkzeugen](03-schichten.svg)
+![Vier Schichten vom Kabel bis zur Anwendung mit Protokollen und Werkzeugen](04-schichten.svg)
 
-*Abbildung 3.1: Vier Schichten, ihre Fragen und die Werkzeuge, mit denen man sie untersucht.*
+*Abbildung 4.1: Vier Schichten, ihre Fragen und die Werkzeuge, mit denen man sie untersucht.*
 
 | Schicht | Frage | Beispiel |
 |---|---|---|
@@ -63,11 +63,11 @@ Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat 
 
 **TCP** baut zuerst eine Verbindung auf. Das geschieht in drei Schritten, dem **TCP-Handshake**: Der eine fragt an (SYN), der andere bestätigt und fragt zurück (SYN-ACK), der erste bestätigt (ACK). Danach sorgt TCP dafür, dass alles vollständig und in der richtigen Reihenfolge ankommt.
 
-![Der TCP-Handshake in drei Schritten sowie die Antworten bei geschlossenem und gefiltertem Port](03-tcp-handshake.svg)
+![Der TCP-Handshake in drei Schritten sowie die Antworten bei geschlossenem und gefiltertem Port](04-tcp-handshake.svg)
 
-*Abbildung 3.2: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
+*Abbildung 4.2: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
 
-Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 5 bis 9 baut darauf auf:
+Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 6 bis 10 baut darauf auf:
 
 - **Jemand lauscht:** Es kommt ein SYN-ACK zurück.
 - **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST). Der Rechner ist also da.
@@ -79,7 +79,7 @@ Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 5 bis 9 baut darau
 
 Menschen merken sich Namen, Rechner brauchen Adressen. **DNS** übersetzt zwischen beiden. Fällt DNS aus, scheint oft „das Internet kaputt“ zu sein, obwohl nur die Übersetzung fehlt. Für die Sicherheit ist DNS aus zwei Gründen interessant: Wer die Antworten fälscht, lenkt Menschen auf falsche Server. Und wer die Anfragen mitliest, weiß, wohin jemand will, selbst wenn die eigentliche Verbindung verschlüsselt ist.
 
-## 3.3 Keine Angst vor der Kommandozeile
+## 4.3 Keine Angst vor der Kommandozeile
 
 Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lassen sich aufschreiben und wiederholen. Sie funktionieren über eine Fernverbindung. Und ihre Ausgabe lässt sich filtern und vergleichen.
 
@@ -105,7 +105,7 @@ Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für 
 
 > **Praxistipp:** Kopiere keinen Befehl, den du nicht verstehst, in ein Fenster mit Administratorrechten. Das gilt auch für Befehle aus diesem Buch.
 
-## 3.4 Vier Fragen, vier Systeme
+## 4.4 Vier Fragen, vier Systeme
 
 Bei jedem unbekannten Rechner stellen sich dieselben Fragen. Nur die Befehle heißen anders.
 
@@ -230,7 +230,7 @@ Auf einem Arbeitsplatzrechner ist diese Liste lang, weil Browser und Programme s
 
 [PRÜFEN: Befehle für Windows, macOS und OpenBSD auf echten Systemen ausführen; getestet sind bisher die Linux-Befehle]
 
-## 3.5 Einen einzelnen Port von außen prüfen
+## 4.5 Einen einzelnen Port von außen prüfen
 
 Bisher hast du *auf* dem Rechner nachgesehen. Ob ein Dienst wirklich erreichbar ist, erfährst du nur von außen, denn dazwischen kann eine Firewall stehen.
 
@@ -258,7 +258,7 @@ PS> Test-NetConnection 10.10.30.10 -Port 443
 
 Achte in der Ausgabe auf die Zeile `TcpTestSucceeded`.
 
-## 3.6 Nötig oder unnötig?
+## 4.6 Nötig oder unnötig?
 
 Eine Liste lauschender Dienste ist erst der Anfang. Zu jedem Eintrag gehören fünf Fragen:
 
@@ -279,7 +279,7 @@ Bleibt nach Frage 2 keine Antwort, schalte den Dienst ab. Warte eine Woche, ob s
 
 Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, ohne einen zweiten Weg hinein. Wer `sshd` anhält, während er per SSH angemeldet ist, merkt es spätestens beim nächsten Verbindungsversuch.
 
-## 3.7 Übung: Bestandsaufnahme
+## 4.7 Übung: Bestandsaufnahme
 
 **Ziel:** eine bewertete Liste aller lauschenden Dienste auf deinem eigenen Rechner und auf der Labormaschine `web`.
 
@@ -297,7 +297,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Schritt 4: Innen und außen (10 Minuten).** Prüfe von `web` selbst und danach von `admin` aus mit `nc -vz -w 3 10.10.30.10 22`. Warum gelingt nur das eine? Denke an die Aufgabe von `fw` und an Test 3 aus Kapitel 2.
 
-**Schritt 5: Entscheiden (10 Minuten).** Beantworte die fünf Fragen aus Abschnitt 3.6 für die drei Dienste, die dich am meisten überrascht haben.
+**Schritt 5: Entscheiden (10 Minuten).** Beantworte die fünf Fragen aus Abschnitt 4.6 für die drei Dienste, die dich am meisten überrascht haben.
 
 **Schritt 6: Aufheben.** Speichere die Ausgabe mit Datum im Dateinamen, zum Beispiel `ports-2026-12-22.txt`. In einem Monat vergleichst du mit `diff`.
 
@@ -308,7 +308,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Zu Schritt 4:** Von `web` selbst gelingt die Verbindung. Von `admin` aus läuft sie in die Wartezeit, weil `fw` noch keine Pakete zwischen den Netzen weiterleitet. Der Dienst lauscht also, ist aber von dort nicht erreichbar. Beides sind verschiedene Aussagen.
 
-**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 12.
+**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 13.
 
 </details>
 
@@ -318,7 +318,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 - Du kannst für jeden Dienst sagen, ob er auf allen Adressen oder nur auf Loopback lauscht.
 - Deine Vorhersage aus Schritt 1 steht daneben.
 
-## 3.8 Zusammenfassung
+## 4.8 Zusammenfassung
 
 - Das Netz arbeitet in Schichten. Suche Fehler von unten nach oben.
 - Eine Adresse führt zum Rechner, ein Port zum Programm.
@@ -341,17 +341,17 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 1. Ja, in aller Regel. Die Ablehnung hat jemand gesendet, meist der Rechner selbst. Manche Firewalls lehnen allerdings stellvertretend ab.
 2. Nein. Diese Adresse ist nur vom selben Rechner aus erreichbar.
 3. Viele Geräte sind zusätzlich über IPv6 erreichbar. Eine Regel, die nur IPv4 kennt, wirkt dort nicht.
-4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 6.
+4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 7.
 
 </details>
 
 ### Neue Begriffe
 
-Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 20).
+Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
-Du weißt jetzt, welche Türen es gibt. Kapitel 4 beschäftigt sich mit den Schlössern: wie Verschlüsselung funktioniert, woran man einen echten Server erkennt und warum ein Passwort allein selten genügt.
+Du weißt jetzt, welche Türen es gibt. Kapitel 5 beschäftigt sich mit den Schlössern: wie Verschlüsselung funktioniert, woran man einen echten Server erkennt und warum ein Passwort allein selten genügt.
 
 ## Quellen
 
