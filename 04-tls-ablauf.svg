@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Ablauf einer TLS-Verbindung</title>
+<desc id="d">Der Client sendet Client Hello mit dem Namen der Website im Klartext. Nach der Antwort des Servers sind Zertifikat und Daten verschlüsselt.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="820" height="440" fill="#ffffff"/>
+<rect x="40" y="15" width="150" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="115" y="42.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Client</text>
+<rect x="630" y="15" width="150" height="44" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="705" y="42.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<rect x="20" y="75" width="780" height="135" rx="8" fill="#f9e1de" opacity=".55"/><rect x="20" y="220" width="780" height="205" rx="8" fill="#e3f1e5" opacity=".7"/>
+<polyline points="115,59 115,420" fill="none" stroke="#334155" stroke-width="1.5"/>
+<polyline points="705,59 705,420" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="35" y="97" font-size="15" text-anchor="start" fill="#9b2c1f" font-weight="bold">lesbar</text>
+<polyline points="115,135 705,135" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="410" y="126" font-size="15" text-anchor="middle" fill="#0f172a">Hallo, ich möchte zu www.example.org, mein Schlüsselanteil</text>
+<polyline points="705,192 115,192" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="410" y="183" font-size="15" text-anchor="middle" fill="#0f172a">Hallo, mein Schlüsselanteil</text>
+<text x="410" y="243" font-size="15" text-anchor="middle" fill="#2f6b3a" font-weight="bold">ab hier verschlüsselt</text>
+<polyline points="705,285 115,285" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="410" y="276" font-size="15" text-anchor="middle" fill="#0f172a">Zertifikat und Nachweis des privaten Schlüssels</text>
+<polyline points="115,340 705,340" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="410" y="331" font-size="15" text-anchor="middle" fill="#0f172a">Anfrage: Startseite bitte</text>
+<polyline points="705,395 115,395" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="410" y="386" font-size="15" text-anchor="middle" fill="#0f172a">Antwort: Inhalt der Seite</text>
+</svg>

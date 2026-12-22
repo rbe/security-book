@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Aufbau des Labors</title>
+  <desc id="d">Links das Produktivnetz mit Router, Arbeitsplatz und Proxmox-Verwaltung an der Brücke vmbr0. Rechts das Labor: Die Firewall fw ist mit drei Netzen verbunden, LAN mit admin, Gastnetz mit gast und DMZ mit web. Zwischen beiden Seiten besteht keine Verbindung.</desc>
+  <rect width="900" height="530" fill="#ffffff"/>
+  <rect x="20" y="20" width="215" height="450" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <rect x="300" y="20" width="580" height="450" rx="10" fill="#eef5fc" stroke="#1d4e89" stroke-width="2"/>
+  <path d="M267 14 V482" stroke="#9b2c1f" stroke-width="4" stroke-dasharray="12 8"/>
+  <g stroke="#334155" stroke-width="2.5" fill="none">
+    <path d="M127 150 V180 M127 250 V280"/>
+    <path d="M470 230 H500 V125 H530"/>
+    <path d="M470 255 H530"/>
+    <path d="M470 280 H500 V385 H530"/>
+    <path d="M680 125 H720 M680 255 H720 M680 385 H720"/>
+  </g>
+  <g stroke-width="2">
+    <g fill="#ffffff" stroke="#64748b">
+      <rect x="40" y="80" width="175" height="70" rx="6"/>
+      <rect x="40" y="180" width="175" height="70" rx="6"/>
+      <rect x="40" y="280" width="175" height="70" rx="6"/>
+    </g>
+    <rect x="320" y="200" width="150" height="110" rx="6" fill="#f9e1de" stroke="#9b2c1f"/>
+    <g fill="#ffffff" stroke="#1d4e89">
+      <rect x="530" y="80" width="150" height="90" rx="6"/>
+      <rect x="530" y="210" width="150" height="90" rx="6"/>
+      <rect x="530" y="340" width="150" height="90" rx="6"/>
+    </g>
+    <g fill="#e3f1e5" stroke="#2f6b3a">
+      <rect x="720" y="80" width="145" height="90" rx="6"/>
+      <rect x="720" y="210" width="145" height="90" rx="6"/>
+    </g>
+    <rect x="720" y="340" width="145" height="90" rx="6" fill="#fdf0d5" stroke="#8a5a00"/>
+  </g>
+  <g text-anchor="middle" fill="#0f172a">
+    <g font-size="18" font-weight="bold">
+      <text x="127" y="52">Produktivnetz</text>
+      <text x="590" y="52">Labor auf Proxmox VE</text>
+      <text x="395" y="236">fw</text>
+      <text x="605" y="110">LAN</text>
+      <text x="605" y="240">Gastnetz</text>
+      <text x="605" y="370">DMZ</text>
+      <text x="792" y="110">admin</text>
+      <text x="792" y="240">gast</text>
+      <text x="792" y="370">web</text>
+    </g>
+    <g font-size="15">
+      <text x="127" y="120">Router, Internet</text>
+      <text x="127" y="211">vmbr0 mit</text>
+      <text x="127" y="231">Netzwerkkarte</text>
+      <text x="127" y="311">Arbeitsplatz und</text>
+      <text x="127" y="331">Proxmox-Verwaltung</text>
+      <text x="395" y="262">OpenBSD, pf</text>
+      <text x="395" y="286">Adressen: .1</text>
+      <text x="605" y="133">vmbr10</text>
+      <text x="605" y="155">10.10.10.0/24</text>
+      <text x="605" y="263">vmbr20</text>
+      <text x="605" y="285">10.10.20.0/24</text>
+      <text x="605" y="393">vmbr30</text>
+      <text x="605" y="415">10.10.30.0/24</text>
+      <text x="792" y="133">Werkzeuge</text>
+      <text x="792" y="155">.10</text>
+      <text x="792" y="263">Besucher</text>
+      <text x="792" y="285">.10</text>
+      <text x="792" y="393">verwundbar</text>
+      <text x="792" y="415">.10</text>
+    </g>
+    <text x="450" y="512" font-size="16" font-weight="bold" fill="#9b2c1f">Grenze: vmbr10, vmbr20 und vmbr30 haben keine Netzwerkkarte</text>
+  </g>
+</svg>

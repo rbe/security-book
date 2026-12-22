@@ -1,0 +1,17 @@
+title: "IT-Sicherheit für das eigene Netz"
+subtitle: "Planen, schützen, prüfen mit OpenBSD, Linux, Windows und macOS"
+lang: de-DE
+toc: true
+toc-depth: 2
+toc-title: "Inhalt"
+# nur PDF
+documentclass: scrreprt
+papersize: a4
+fontsize: 11pt
+geometry: [margin=25mm]
+classoption: [numbers=noenddot]
+mainfont: "DejaVu Serif"
+sansfont: "DejaVu Sans"
+monofont: "DejaVu Sans Mono"
+monofontoptions: [Scale=0.8]
+colorlinks: true

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Portzustände bei nmap</title>
+<desc id="d">Tabelle in Bildform: Auf SYN folgt SYN-ACK, nmap meldet open. Auf SYN folgt RST, nmap meldet closed. Auf SYN folgt nichts, nmap meldet filtered.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="360" fill="#ffffff"/>
+<text x="110" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">nmap fragt</text>
+<text x="440" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Antwort</text>
+<text x="755" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">nmap meldet</text>
+<rect x="20" y="50" width="180" height="80" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="110" y="95.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">SYN</text>
+<rect x="320" y="50" width="240" height="80" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="440" y="95.25" font-size="15" text-anchor="middle" fill="#0f172a">SYN-ACK vom Ziel</text>
+<rect x="660" y="50" width="190" height="80" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="755" y="84.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">open</text>
+<text x="755" y="105.75" font-size="15" text-anchor="middle" fill="#0f172a">Programm lauscht</text>
+<polyline points="200,90 316,90" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="560,90 656,90" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="20" y="152" width="180" height="80" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="110" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">SYN</text>
+<rect x="320" y="152" width="240" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="440" y="197.25" font-size="15" text-anchor="middle" fill="#0f172a">RST vom Ziel</text>
+<rect x="660" y="152" width="190" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="755" y="186.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">closed</text>
+<text x="755" y="207.75" font-size="15" text-anchor="middle" fill="#0f172a">kein Programm</text>
+<polyline points="200,192 316,192" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="560,192 656,192" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="20" y="254" width="180" height="80" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="110" y="299.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">SYN</text>
+<rect x="320" y="254" width="240" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="440" y="299.25" font-size="15" text-anchor="middle" fill="#0f172a">keine oder Fehlermeldung</text>
+<rect x="660" y="254" width="190" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="755" y="288.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">filtered</text>
+<text x="755" y="309.75" font-size="15" text-anchor="middle" fill="#0f172a">etwas steht davor</text>
+<polyline points="200,294 316,294" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="560,294 656,294" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+</svg>

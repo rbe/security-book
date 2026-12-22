@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zustandsverfolgung</title>
+<desc id="d">Der Client beginnt eine Verbindung, die Regel erlaubt sie und ein Zustand entsteht. Die Antwort passt zum Zustand. Eine fremde Anfrage von außen hat weder Regel noch Zustand und wird gesperrt.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="390" fill="#ffffff"/>
+<rect x="20" y="40" width="150" height="320" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="95" y="194.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Client</text>
+<text x="95" y="215.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.10.10</text>
+<rect x="710" y="40" width="150" height="320" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="785" y="194.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<text x="785" y="215.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.30.10</text>
+<rect x="340" y="40" width="200" height="90" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="440" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Regel</text>
+<text x="440" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">LAN darf zu Port 3000</text>
+<rect x="340" y="165" width="200" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="440" y="204.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zustandstabelle</text>
+<text x="440" y="225.75" font-size="15" text-anchor="middle" fill="#0f172a">Verbindung gemerkt</text>
+<polyline points="170,85 336,85" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="540,85 706,85" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="253" y="72" font-size="15" text-anchor="middle" fill="#0f172a">1. Anfrage</text>
+<polyline points="440,130 440,161" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="706,210 544,210" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="336,210 174,210" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="623" y="197" font-size="15" text-anchor="middle" fill="#0f172a">2. Antwort</text>
+<polyline points="706,320 460,320" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<path d="M429 309 L451 331 M451 309 L429 331" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="600" y="306" font-size="15" text-anchor="middle" fill="#0f172a">3. eigene Anfrage</text>
+<text x="300" y="326" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">keine Regel, kein Zustand</text>
+</svg>

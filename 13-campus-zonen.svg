@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zonen einer Hochschule</title>
+<desc id="d">Links die Nutzernetze, in der Mitte die Firewall und der Webproxy, rechts Datenbanken und Technikverwaltung. Nutzer erreichen nur den Webproxy, dieser die Datenbank. Die Technikverwaltung ist nur über den Sprungrechner erreichbar.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="120" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Nutzernetze</text>
+<rect x="20" y="45" width="200" height="58" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="120" y="79.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Verwaltung</text>
+<polyline points="220,74 346,74" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="20" y="125" width="200" height="58" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="120" y="159.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Studierende</text>
+<polyline points="220,154 346,154" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="20" y="205" width="200" height="58" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="120" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Labor Physik</text>
+<polyline points="220,234 346,234" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="20" y="285" width="200" height="58" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="120" y="319.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Labor Informatik</text>
+<polyline points="220,314 346,314" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="20" y="365" width="200" height="58" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="120" y="399.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Fernzugang</text>
+<polyline points="220,394 346,394" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="20" y="445" width="200" height="58" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="120" y="479.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Gäste</text>
+<rect x="350" y="45" width="110" height="378" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="405" y="218.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw</text>
+<text x="405" y="239.25" font-size="15" text-anchor="middle" fill="#0f172a">Zonen</text>
+<text x="405" y="260.25" font-size="15" text-anchor="middle" fill="#0f172a">und Anker</text>
+<polyline points="220,474 405,474" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polyline points="405,474 405,427" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="460,120 536,120" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="498" y="108" font-size="15" text-anchor="middle" fill="#0f172a">443</text>
+<rect x="540" y="75" width="150" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="615" y="114.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Webproxy</text>
+<text x="615" y="135.75" font-size="15" text-anchor="middle" fill="#0f172a">Zone Server</text>
+<polyline points="690,120 736,120" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="740" y="75" width="145" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="812.5" y="114.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Datenbanken</text>
+<text x="812.5" y="135.75" font-size="15" text-anchor="middle" fill="#0f172a">nur vom Proxy</text>
+<rect x="540" y="225" width="150" height="80" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="615" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Haustechnik</text>
+<text x="615" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">keine Nutzer</text>
+<polyline points="460,265 505,265" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M509 254 L531 276 M531 254 L509 276" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<rect x="740" y="340" width="145" height="100" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="812.5" y="374.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Technik-</text>
+<text x="812.5" y="395.25" font-size="15" text-anchor="middle" fill="#0f172a">verwaltung</text>
+<text x="812.5" y="416.25" font-size="15" text-anchor="middle" fill="#0f172a">Insel</text>
+<rect x="540" y="350" width="150" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="615" y="384.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sprungrechner</text>
+<text x="615" y="405.75" font-size="15" text-anchor="middle" fill="#0f172a">zweiter Faktor</text>
+<polyline points="460,390 536,390" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="690,390 736,390" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="640" y="505" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Gäste kommen nur ins Internet</text>
+</svg>

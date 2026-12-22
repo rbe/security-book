@@ -1,0 +1,143 @@
+1|Schutzziel|security objective|Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit.
+1|Vertraulichkeit|confidentiality|Nur Berechtigte können Informationen lesen.
+1|Integrität|integrity|Daten sind vollständig und unverändert, oder eine Änderung fällt auf.
+1|Verfügbarkeit|availability|Daten und Dienste sind nutzbar, wenn sie gebraucht werden.
+1|Authentizität|authenticity|Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt.
+1|Bedrohung|threat|Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler.
+1|Schwachstelle|vulnerability|Eine Lücke, durch die eine Bedrohung wirksam werden kann.
+1|Risiko|risk|Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe.
+1|Restrisiko|residual risk|Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird.
+1|Bedrohungsmodell|threat model|Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?
+1|Gestaffelte Verteidigung|defense in depth|Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt.
+2|Testerlaubnis|permission to test|Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum.
+2|Testumfang|scope|Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht.
+2|Isoliertes Labor|isolated lab|Testumgebung ohne Verbindung zum produktiven Netz und zum Internet.
+2|Virtuelle Maschine|virtual machine|Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel.
+2|Sicherungspunkt|snapshot|Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung.
+2|Hypervisor|hypervisor|Software, die virtuelle Maschinen betreibt und voneinander trennt.
+2|Container|container|Abgegrenzte Programme, die sich den Kernel des Gastgebers teilen.
+3|Port|port|Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet.
+3|Protokoll|protocol|Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung.
+3|TCP-Handshake|TCP handshake|Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.
+3|UDP|User Datagram Protocol|Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung.
+3|Lauschender Dienst|listening service|Programm, das auf einem Port auf Verbindungen wartet.
+3|Route|route|Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird.
+3|DNS|Domain Name System|System, das Namen in Adressen übersetzt.
+3|IPv6|Internet Protocol version 6|Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln.
+3|Loopback|loopback|Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`.
+4|Symmetrische Verschlüsselung|symmetric encryption|Ver- und Entschlüsselung mit demselben Schlüssel. Schnell, aber der Schlüssel muss sicher übergeben werden.
+4|Asymmetrische Verschlüsselung|asymmetric encryption|Verfahren mit einem öffentlichen und einem privaten Schlüssel.
+4|Hashfunktion|hash function|Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt.
+4|Salt|salt|Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben.
+4|Digitale Signatur|digital signature|Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten.
+4|Zertifikat|certificate|Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört.
+4|Zertifizierungsstelle|certificate authority|Stelle, die Zertifikate ausstellt und signiert.
+4|Vertrauenskette|chain of trust|Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel.
+4|TLS|Transport Layer Security|Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS.
+4|SSH-Schlüssel|SSH key|Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts.
+4|Man-in-the-Middle-Angriff|man-in-the-middle attack|Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung.
+5|Paket|packet|Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt.
+5|Mitschnitt|packet capture|Aufzeichnung von Netzverkehr zur späteren Auswertung.
+5|Mitschnittfilter|capture filter|Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren.
+5|Anzeigefilter|display filter|Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren.
+5|Promiscuous Mode|promiscuous mode|Betriebsart, in der eine Netzkarte auch Pakete annimmt, die nicht an sie gerichtet sind.
+5|Metadaten|metadata|Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar.
+6|Hosterkennung|host discovery|Feststellen, welche Adressen in einem Netz antworten.
+6|Portscan|port scan|Systematisches Prüfen, welche Ports eines Rechners offen sind.
+6|SYN-Scan|SYN scan|Portscan, der den TCP-Handshake nicht abschließt.
+6|Versionserkennung|version detection|Ermitteln, welches Programm in welcher Version hinter einem offenen Port steht.
+6|Betriebssystemerkennung|OS detection|Schätzung des Betriebssystems aus Eigenheiten der Netzantworten.
+6|Nmap Scripting Engine|NSE|Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen.
+6|Gefilterter Port|filtered port|Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall.
+6|Bestandsverzeichnis|asset inventory|Liste aller Geräte und Dienste mit Zweck und zuständiger Person.
+7|Paketfilter|packet filter|Firewall, die nach Adressen, Ports und Protokollen entscheidet.
+7|Zustandsverfolgung|stateful inspection|Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch.
+7|Application-Layer-Firewall|application-layer firewall|Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet.
+7|Default Deny|default deny|Grundregel: Alles ist verboten, was nicht ausdrücklich erlaubt ist.
+7|Zone|zone|Netzbereich, dessen Systeme denselben Schutz brauchen.
+7|DMZ|demilitarized zone|Eigene Zone für Dienste, die von außen erreichbar sind.
+7|Netzsegmentierung|network segmentation|Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird.
+7|NAT|network address translation|Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln.
+7|Portweiterleitung|port forwarding|Leitet Verbindungen an einen Port der Firewall zu einem internen Rechner weiter.
+7|Regelmatrix|rule matrix|Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf.
+8|Regelwerk|ruleset|Gesamtheit aller Regeln einer Firewall.
+8|Makro|macro|Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse.
+8|Tabelle|table|Adressliste in pf, die sich im laufenden Betrieb ändern lässt.
+8|Zustandstabelle|state table|Verzeichnis der Verbindungen, die pf gerade erlaubt hat.
+8|Antispoofing|antispoofing|Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen.
+8|Adressfälschung|spoofing|Versenden von Paketen mit falscher Absenderadresse.
+8|uRPF|unicast reverse path forwarding|Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt.
+8|Paketweiterleitung|IP forwarding|Einstellung, die einen Rechner zum Router macht.
+9|Anker|anchor|Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann.
+9|pflog|pflog|Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet.
+9|Verbindungsgrenze|connection limit|Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle.
+9|Rückfallplan|rollback plan|Vorbereiteter Weg zurück zum letzten funktionierenden Zustand.
+9|CARP|Common Address Redundancy Protocol|Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf.
+9|pfsync|pfsync|Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab.
+10|VPN|virtual private network|Verschlüsselte Verbindung, die entfernte Geräte oder Netze über ein fremdes Netz verbindet.
+10|Tunnel|tunnel|Verpacken von Paketen in andere Pakete für den Transport.
+10|WireGuard|WireGuard|Schlankes VPN-Protokoll mit festen, modernen Verfahren.
+10|IPsec|Internet Protocol Security|Standardfamilie zum Verschlüsseln und Prüfen von IP-Paketen.
+10|IKEv2|Internet Key Exchange version 2|Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren.
+10|Fernzugang|remote access|VPN-Verbindung eines einzelnen Geräts ins Netz.
+10|Standortkopplung|site-to-site VPN|VPN-Verbindung zwischen zwei Netzen.
+10|Geteilter Tunnel|split tunneling|Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt.
+10|Mehr-Faktor-Authentisierung|multi-factor authentication|Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz.
+11|Zugangspunkt|access point|Gerät, das WLAN-Clients mit dem Kabelnetz verbindet.
+11|WPA2|Wi-Fi Protected Access 2|Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen.
+11|WPA3|Wi-Fi Protected Access 3|Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen.
+11|SAE|Simultaneous Authentication of Equals|Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt.
+11|Geschützte Verwaltungsrahmen|protected management frames|Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen.
+11|802.1X|IEEE 802.1X|Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort.
+11|Falscher Zugangspunkt|evil twin|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
+11|Gastnetz|guest network|Eigene Zone für Besucher, die nur ins Internet dürfen.
+12|Host-Firewall|host-based firewall|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
+12|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
+12|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.
+12|Laterale Bewegung|lateral movement|Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
+13|VLAN|virtual LAN|Logisch getrenntes Netz auf gemeinsamer Hardware.
+13|Schutzbedarf|protection requirement|Einstufung, wie schwer eine Verletzung der Schutzziele wöge.
+13|Sprungrechner|jump host|Einziger, streng gesicherter Weg in die Technikverwaltung.
+13|Vorgeschalteter Webproxy|reverse proxy|Nimmt Webanfragen an und reicht sie an interne Anwendungen weiter.
+13|Science DMZ|Science DMZ|Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen.
+13|Zero Trust|zero trust|Grundsatz, bei dem der Standort im Netz kein Vertrauen begründet. Jeder Zugriff wird geprüft.
+13|Ausnahme mit Ablaufdatum|time-limited exception|Sonderregel, die ohne erneute Begründung von selbst endet.
+13|Delegierte Regelpflege|delegated administration|Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen.
+14|Härtung|hardening|Entfernen und Einschränken von allem, was ein System nicht braucht.
+14|Angriffsfläche|attack surface|Alle Stellen, an denen ein Angriff ansetzen könnte.
+14|Minimale Rechte|least privilege|Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind.
+14|Rechteausweitung|privilege escalation|Jemand verschafft sich mehr Rechte, als ihm zustehen.
+14|Rücksicherung|restore|Wiederherstellen von Daten aus einer Datensicherung.
+15|Protokollierung|logging|Aufzeichnen von Ereignissen auf Systemen und im Netz.
+15|Angriffserkennung|intrusion detection, IDS|Beobachtet Verkehr oder Rechner und meldet Auffälliges.
+15|Angriffsverhinderung|intrusion prevention, IPS|Sitzt im Weg des Verkehrs und kann ihn unterbrechen.
+15|SIEM|Security Information and Event Management|Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle.
+15|Signatur|detection signature|Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur.
+15|Normalzustand|baseline|Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt.
+15|Fehlalarm|false positive|Alarm, obwohl nichts vorliegt.
+15|Übersehener Angriff|false negative|Kein Alarm, obwohl ein Angriff stattfindet.
+15|Zeitabgleich|time synchronization|Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle.
+16|CVE|Common Vulnerabilities and Exposures|Eindeutige Nummer für eine bekannte Schwachstelle.
+16|CVSS|Common Vulnerability Scoring System|Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko.
+16|Warnmeldung|advisory|Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe.
+16|Errata|errata|Nummerierte Korrekturen zu einer OpenBSD-Version.
+16|Zero-Day-Lücke|zero-day|Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
+16|Schwachstellenscan|vulnerability scan|Automatischer Vergleich von Systemen mit bekannten Schwachstellen.
+16|Updateplan|patch management|Fester Ablauf mit Fristen für das Einspielen von Korrekturen.
+17|OWASP|Open Worldwide Application Security Project|Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10.
+17|Zugriffskontrolle|access control|Prüfung, ob eine angemeldete Person etwas darf.
+17|Injection|injection|Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt.
+17|Cross-Site-Scripting|cross-site scripting, XSS|Eingeschleuster Programmcode läuft im Browser anderer Besucher.
+17|Fehlkonfiguration|security misconfiguration|Unsichere Einrichtung eines an sich brauchbaren Systems.
+17|Software-Lieferkette|software supply chain|Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht.
+17|Unsicherer Entwurf|insecure design|Fehler im Plan, den auch sauberes Programmieren nicht behebt.
+17|Sitzung|session|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.
+17|ASVS|Application Security Verification Standard|Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen.
+19|Sicherheitsvorfall|security incident|Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde.
+19|Eindämmung|containment|Maßnahmen, damit ein Vorfall sich nicht ausbreitet.
+19|Beweissicherung|evidence preservation|Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.
+19|Nachbereitung|lessons learned|Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen.
+1|IT-Grundschutz|IT-Grundschutz|Methode des BSI für Informationssicherheit mit Bausteinen und abgestuften Anforderungen. Nachfolger ist Grundschutz++.
+2|IS-Penetrationstest|penetration test|Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
+17|IS-Webcheck|web security check|Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
+17|C5|Cloud Computing Compliance Criteria Catalogue|Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.

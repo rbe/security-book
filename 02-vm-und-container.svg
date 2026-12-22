@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Virtuelle Maschinen und Container im Vergleich</title>
+  <desc id="d">Links zwei virtuelle Maschinen mit je eigenem Kernel über einem Hypervisor. Rechts zwei Container, die sich den Kernel des Hosts teilen.</desc>
+  <rect width="800" height="430" fill="#ffffff"/>
+  <g stroke-width="2">
+    <g fill="#f1f5f9" stroke="#64748b">
+      <rect x="20" y="360" width="360" height="50" rx="6"/>
+      <rect x="420" y="360" width="360" height="50" rx="6"/>
+    </g>
+    <rect x="20" y="290" width="360" height="50" rx="6" fill="#e0ecf8" stroke="#1d4e89"/>
+    <rect x="420" y="290" width="360" height="50" rx="6" fill="#fdf0d5" stroke="#8a5a00"/>
+    <g fill="#ffffff" stroke="#1d4e89">
+      <rect x="20" y="60" width="170" height="210" rx="8"/>
+      <rect x="210" y="60" width="170" height="210" rx="8"/>
+    </g>
+    <g fill="#ffffff" stroke="#8a5a00" stroke-dasharray="7 5">
+      <rect x="420" y="130" width="170" height="140" rx="8"/>
+      <rect x="610" y="130" width="170" height="140" rx="8"/>
+    </g>
+    <g fill="#fdf0d5" stroke="#8a5a00">
+      <rect x="35" y="205" width="140" height="50" rx="6"/>
+      <rect x="225" y="205" width="140" height="50" rx="6"/>
+    </g>
+    <g fill="#e3f1e5" stroke="#2f6b3a">
+      <rect x="35" y="110" width="140" height="75" rx="6"/>
+      <rect x="225" y="110" width="140" height="75" rx="6"/>
+      <rect x="435" y="180" width="140" height="75" rx="6"/>
+      <rect x="625" y="180" width="140" height="75" rx="6"/>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="#0f172a">
+    <g font-size="19" font-weight="bold">
+      <text x="200" y="36">Virtuelle Maschinen</text>
+      <text x="600" y="36">Container</text>
+    </g>
+    <g font-size="16" font-weight="bold">
+      <text x="105" y="92">Maschine 1</text>
+      <text x="295" y="92">Maschine 2</text>
+      <text x="505" y="162">Container 1</text>
+      <text x="695" y="162">Container 2</text>
+      <text x="600" y="321">ein gemeinsamer Kernel</text>
+    </g>
+    <g font-size="16">
+      <text x="105" y="153">Programme</text>
+      <text x="295" y="153">Programme</text>
+      <text x="505" y="223">Programme</text>
+      <text x="695" y="223">Programme</text>
+      <text x="105" y="236">eigener Kernel</text>
+      <text x="295" y="236">eigener Kernel</text>
+      <text x="200" y="321">Hypervisor (Proxmox VE)</text>
+      <text x="200" y="391">Hardware</text>
+      <text x="600" y="391">Hardware oder virtuelle Maschine</text>
+    </g>
+  </g>
+</svg>

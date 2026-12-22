@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zwei Firewalls mit CARP und pfsync</title>
+<desc id="d">Das LAN benutzt die gemeinsame Adresse 10.10.10.1. Firewall A ist aktiv, Firewall B steht bereit. Beide gleichen über pfsync die Zustände ab.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="380" fill="#ffffff"/>
+<rect x="20" y="145" width="170" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="105" y="184.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">LAN</text>
+<text x="105" y="205.75" font-size="15" text-anchor="middle" fill="#0f172a">Gateway 10.10.10.1</text>
+<rect x="350" y="30" width="200" height="100" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="450" y="74.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall A</text>
+<text x="450" y="95.75" font-size="15" text-anchor="middle" fill="#0f172a">aktiv</text>
+<rect x="350" y="250" width="200" height="100" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="450" y="294.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall B</text>
+<text x="450" y="315.75" font-size="15" text-anchor="middle" fill="#0f172a">in Reserve</text>
+<rect x="700" y="145" width="160" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="780" y="184.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Andere Netze</text>
+<text x="780" y="205.75" font-size="15" text-anchor="middle" fill="#0f172a">DMZ, Internet</text>
+<polyline points="190,175 270,175 270,80 346,80" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="550,80 780,80 780,141" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="190,210 270,210 270,300 346,300" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="550,300 780,300 780,239" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="450,134 450,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<text x="465" y="186" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">pfsync:</text>
+<text x="465" y="206" font-size="15" text-anchor="start" fill="#0f172a">Zustände abgleichen</text>
+</svg>

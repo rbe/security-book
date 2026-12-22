@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Fehlersuche an pf</title>
+<desc id="d">Entscheidungsbaum: Kommt das Paket an, sperrt pf es, geht es hinaus, kommt eine Antwort. Jede Abzweigung nennt die Ursache.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<rect x="30" y="15" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="54.6" font-size="16" text-anchor="middle" fill="#0f172a">Kommt das Paket an der Firewall an?</text>
+<rect x="580" y="15" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="43.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Vor der Firewall suchen</text>
+<text x="725" y="64.75" font-size="15" text-anchor="middle" fill="#0f172a">Route, Kabel, Zielname</text>
+<polyline points="410,49 576,49" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="39" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="220,83 220,119" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="107" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="30" y="123" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="162.6" font-size="16" text-anchor="middle" fill="#0f172a">Steht eine Sperre in pflog?</text>
+<rect x="580" y="123" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="151.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Genannte Regel prüfen</text>
+<text x="725" y="172.75" font-size="15" text-anchor="middle" fill="#0f172a">Reihenfolge, Tabelle</text>
+<polyline points="410,157 576,157" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="147" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">ja</text>
+<polyline points="220,191 220,227" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="215" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">nein</text>
+<rect x="30" y="231" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="270.6" font-size="16" text-anchor="middle" fill="#0f172a">Geht es an der anderen Seite hinaus?</text>
+<rect x="580" y="231" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sperre ohne log oder</text>
+<text x="725" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">Weiterleitung aus</text>
+<polyline points="410,265 576,265" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="255" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="220,299 220,335" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="323" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="30" y="339" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="378.6" font-size="16" text-anchor="middle" fill="#0f172a">Kommt eine Antwort zurück?</text>
+<rect x="580" y="339" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="367.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Hinter der Firewall suchen</text>
+<text x="725" y="388.75" font-size="15" text-anchor="middle" fill="#0f172a">Dienst, Rückweg</text>
+<polyline points="410,373 576,373" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="363" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="220,407 220,443" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="431" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="30" y="447" width="380" height="42" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="220" y="473.25" font-size="15" text-anchor="middle" fill="#0f172a">Netz in Ordnung: Anwendung prüfen</text>
+</svg>

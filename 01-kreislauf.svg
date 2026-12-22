@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Sicherheit als Kreislauf</title>
+  <desc id="d">Vier Phasen im Kreis: Planen führt zu Schützen, Schützen zu Erkennen, Erkennen zu Reagieren und Reagieren zurück zu Planen. In der Mitte steht, dass sich Netz und Bedrohungen ständig ändern.</desc>
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="720" height="520" fill="#ffffff"/>
+  <g fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)">
+    <path d="M460 62 Q600 62 600 214"/>
+    <path d="M600 302 Q600 458 464 458"/>
+    <path d="M260 458 Q120 458 120 306"/>
+    <path d="M120 218 Q120 62 256 62"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="260" y="20" width="200" height="84" rx="8" fill="#e0ecf8" stroke="#1d4e89"/>
+    <rect x="500" y="218" width="200" height="84" rx="8" fill="#e3f1e5" stroke="#2f6b3a"/>
+    <rect x="260" y="416" width="200" height="84" rx="8" fill="#fdf0d5" stroke="#8a5a00"/>
+    <rect x="20" y="218" width="200" height="84" rx="8" fill="#f9e1de" stroke="#9b2c1f"/>
+  </g>
+  <g text-anchor="middle" fill="#0f172a">
+    <g font-size="20" font-weight="bold">
+      <text x="360" y="54">1. Planen</text>
+      <text x="600" y="252">2. Schützen</text>
+      <text x="360" y="450">3. Erkennen</text>
+      <text x="120" y="252">4. Reagieren</text>
+    </g>
+    <g font-size="15">
+      <text x="360" y="82">Risiken bewerten</text>
+      <text x="600" y="280">Maßnahmen umsetzen</text>
+      <text x="360" y="478">Angriffe bemerken</text>
+      <text x="120" y="280">Schaden begrenzen</text>
+    </g>
+    <g font-size="16">
+      <text x="360" y="246">Netz und Bedrohungen</text>
+      <text x="360" y="268">ändern sich ständig:</text>
+      <text x="360" y="290" font-weight="bold">nach 4 folgt wieder 1</text>
+    </g>
+  </g>
+  <g font-size="15" font-style="italic" fill="#334155">
+    <text x="584" y="92">Prioritäten</text>
+    <text x="584" y="438">Restrisiko</text>
+    <text x="136" y="438" text-anchor="end">Alarm</text>
+    <text x="136" y="92" text-anchor="end">Lehren</text>
+  </g>
+</svg>

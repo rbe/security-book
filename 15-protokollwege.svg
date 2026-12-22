@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Vom Ereignis zum Menschen</title>
+<desc id="d">Sechs Glieder: Ereignis, Aufzeichnung, Sammelstelle, Regel, Benachrichtigung, Handlung. Darunter steht, was jeweils schiefgehen kann.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<rect x="15" y="60" width="118" height="90" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="74" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Ereignis</text>
+<text x="74" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">auf Rechner</text>
+<polyline points="133,105 161,105" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="15" y="215" width="118" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="74" y="244.75" font-size="15" text-anchor="middle" fill="#0f172a">passiert</text>
+<text x="74" y="265.75" font-size="15" text-anchor="middle" fill="#0f172a">ohnehin</text>
+<polyline points="74,150 74,215" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="165" y="60" width="118" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="224" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Aufzeich-</text>
+<text x="224" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">nung</text>
+<polyline points="283,105 311,105" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="165" y="215" width="118" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="224" y="244.75" font-size="15" text-anchor="middle" fill="#0f172a">nicht ein-</text>
+<text x="224" y="265.75" font-size="15" text-anchor="middle" fill="#0f172a">geschaltet</text>
+<polyline points="224,150 224,215" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="315" y="60" width="118" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="374" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sammel-</text>
+<text x="374" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">stelle</text>
+<polyline points="433,105 461,105" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="315" y="215" width="118" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="374" y="244.75" font-size="15" text-anchor="middle" fill="#0f172a">nur lokal,</text>
+<text x="374" y="265.75" font-size="15" text-anchor="middle" fill="#0f172a">gelöscht</text>
+<polyline points="374,150 374,215" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="465" y="60" width="118" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="524" y="110.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Regel</text>
+<polyline points="583,105 611,105" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="465" y="215" width="118" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="524" y="244.75" font-size="15" text-anchor="middle" fill="#0f172a">zu grob oder</text>
+<text x="524" y="265.75" font-size="15" text-anchor="middle" fill="#0f172a">zu fein</text>
+<polyline points="524,150 524,215" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="615" y="60" width="118" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="674" y="110.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Mensch</text>
+<polyline points="733,105 761,105" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="615" y="215" width="118" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="674" y="244.75" font-size="15" text-anchor="middle" fill="#0f172a">liest es</text>
+<text x="674" y="265.75" font-size="15" text-anchor="middle" fill="#0f172a">nicht mehr</text>
+<polyline points="674,150 674,215" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="765" y="60" width="118" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="824" y="110.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Handlung</text>
+<rect x="765" y="215" width="118" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="824" y="244.75" font-size="15" text-anchor="middle" fill="#0f172a">weiß nicht,</text>
+<text x="824" y="265.75" font-size="15" text-anchor="middle" fill="#0f172a">was tun</text>
+<polyline points="824,150 824,215" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="450" y="35" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">So soll es laufen</text>
+<text x="450" y="312" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Daran scheitert es</text>
+</svg>

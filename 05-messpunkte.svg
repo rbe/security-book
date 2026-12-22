@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Drei Messpunkte</title>
+<desc id="d">Ein Paket geht vom Client zur Firewall und weiter zum Server. Gemessen wird beim Client, an beiden Seiten der Firewall und beim Server.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="330" fill="#ffffff"/>
+<rect x="20" y="60" width="150" height="80" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="95" y="94.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">admin</text>
+<text x="95" y="115.75" font-size="15" text-anchor="middle" fill="#0f172a">Client</text>
+<rect x="350" y="60" width="180" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="440" y="94.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw</text>
+<text x="440" y="115.75" font-size="15" text-anchor="middle" fill="#0f172a">Firewall</text>
+<rect x="710" y="60" width="150" height="80" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="785" y="94.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">web</text>
+<text x="785" y="115.75" font-size="15" text-anchor="middle" fill="#0f172a">Server</text>
+<polyline points="170,100 346,100" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="530,100 706,100" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<text x="258" y="88" font-size="15" text-anchor="middle" fill="#0f172a">Anfrage</text>
+<text x="618" y="88" font-size="15" text-anchor="middle" fill="#0f172a">kommt sie an?</text>
+<text x="320" y="124" font-size="15" text-anchor="middle" fill="#0f172a">vio0</text>
+<text x="556" y="124" font-size="15" text-anchor="middle" fill="#0f172a">vio2</text>
+<polyline points="95,208 95,146" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="8" y="210" width="175" height="100" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="95.5" y="244.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Messpunkt A</text>
+<text x="95.5" y="265.25" font-size="15" text-anchor="middle" fill="#0f172a">Verlässt die Anfrage</text>
+<text x="95.5" y="286.25" font-size="15" text-anchor="middle" fill="#0f172a">den Rechner?</text>
+<polyline points="440,208 440,146" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="350.0" y="210" width="180" height="100" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="440" y="244.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Messpunkt B</text>
+<text x="440" y="265.25" font-size="15" text-anchor="middle" fill="#0f172a">Hinein an vio0,</text>
+<text x="440" y="286.25" font-size="15" text-anchor="middle" fill="#0f172a">hinaus an vio2?</text>
+<polyline points="785,208 785,146" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="697" y="210" width="175" height="100" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="784.5" y="244.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Messpunkt C</text>
+<text x="784.5" y="265.25" font-size="15" text-anchor="middle" fill="#0f172a">Kommt sie an?</text>
+<text x="784.5" y="286.25" font-size="15" text-anchor="middle" fill="#0f172a">Antwortet er?</text>
+</svg>

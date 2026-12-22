@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Netzfirewall und Host-Firewall</title>
+<desc id="d">Der befallene Rechner A erreicht Rechner B im selben LAN direkt. Nur die Host-Firewall auf B stoppt ihn. Zur DMZ steht die Netzfirewall dazwischen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="380" fill="#ffffff"/>
+<rect x="15" y="15" width="450" height="350" rx="10" fill="#eef5fc" stroke="#1d4e89" stroke-width="2"/>
+<text x="240" y="42" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">LAN, eine Zone</text>
+<rect x="40" y="60" width="190" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="135" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rechner A</text>
+<text x="135" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">befallen</text>
+<rect x="250" y="255" width="190" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="345" y="294.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rechner B</text>
+<text x="345" y="315.75" font-size="15" text-anchor="middle" fill="#0f172a">mit Host-Firewall</text>
+<rect x="40" y="255" width="190" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="135" y="294.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rechner C</text>
+<text x="135" y="315.75" font-size="15" text-anchor="middle" fill="#0f172a">ohne Host-Firewall</text>
+<polyline points="95,150 95,251" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="108" y="208" font-size="15" text-anchor="start" fill="#0f172a">erreicht</text>
+<polyline points="230,120 345,120 345,225" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<path d="M334 227 L356 249 M356 227 L334 249" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<rect x="520" y="60" width="130" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="585" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw</text>
+<text x="585" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">Netzfirewall</text>
+<rect x="720" y="60" width="140" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="790" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">DMZ</text>
+<text x="790" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">web</text>
+<polyline points="230,85 516,85" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="650,105 716,105" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M673 94 L695 116 M695 94 L673 116" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="670" y="210" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Die Netzfirewall sieht den</text>
+<text x="670" y="232" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Verkehr im LAN nie</text>
+</svg>

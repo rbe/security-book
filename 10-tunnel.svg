@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Was der Tunnel schützt</title>
+<desc id="d">Laptop und Firewall sind durch einen verschlüsselten Tunnel über das Internet verbunden. Hinter der Firewall läuft der Verkehr im internen Netz weiter und wird von pf geprüft.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="300" fill="#ffffff"/>
+<rect x="20" y="95" width="150" height="100" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="95" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Laptop</text>
+<text x="95" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.40.2</text>
+<rect x="490" y="95" width="150" height="100" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="565" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw</text>
+<text x="565" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">Tunnelende, pf</text>
+<rect x="740" y="95" width="140" height="100" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="810" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">web</text>
+<text x="810" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.30.10</text>
+<rect x="170" y="112" width="320" height="66" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<polyline points="174,145 486,145" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="330" y="134" font-size="15" text-anchor="middle" fill="#0f172a">verschlüsselt durch fremde Netze</text>
+<polyline points="640,145 736,145" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="688" y="132" font-size="15" text-anchor="middle" fill="#0f172a">Regel 8</text>
+<text x="330" y="215" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Lauscher sieht nur UDP an Port 51820</text>
+<text x="688" y="225" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">hier gelten die</text>
+<text x="688" y="245" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">normalen Regeln</text>
+</svg>

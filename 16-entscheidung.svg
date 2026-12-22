@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Entscheidungsweg für Warnmeldungen</title>
+<desc id="d">Vier Fragen nacheinander: Haben wir das, trifft es zu, kommt jemand heran, wird es ausgenutzt. Jede Antwort führt zu einer Frist.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="880" height="470" fill="#ffffff"/>
+<rect x="60" y="20" width="290" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="205" y="56.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Haben wir das?</text>
+<polyline points="350,51 516,51" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="433" y="42" font-size="15" text-anchor="middle" fill="#0f172a">nein</text>
+<rect x="520" y="20" width="300" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="670" y="56.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Fertig</text>
+<polyline points="205,82 205,108" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="222" y="101" font-size="15" text-anchor="start" fill="#0f172a">ja</text>
+<rect x="60" y="112" width="290" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="205" y="137.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Trifft es auf Version</text>
+<text x="205" y="158.75" font-size="15" text-anchor="middle" fill="#0f172a">und Einstellung zu?</text>
+<polyline points="350,143 516,143" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="433" y="134" font-size="15" text-anchor="middle" fill="#0f172a">nein</text>
+<rect x="520" y="112" width="300" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="670" y="148.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Fertig, kurz notieren</text>
+<polyline points="205,174 205,200" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="222" y="193" font-size="15" text-anchor="start" fill="#0f172a">ja</text>
+<rect x="60" y="204" width="290" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="205" y="229.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Kommen Fremde heran?</text>
+<text x="205" y="250.75" font-size="15" text-anchor="middle" fill="#0f172a">(Internet, Gastnetz)</text>
+<polyline points="350,235 516,235" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="433" y="226" font-size="15" text-anchor="middle" fill="#0f172a">nein</text>
+<rect x="520" y="204" width="300" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="670" y="229.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Schwerwiegend: 2 Wochen</text>
+<text x="670" y="250.75" font-size="15" text-anchor="middle" fill="#0f172a">sonst reguläres Update</text>
+<polyline points="205,266 205,292" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="222" y="285" font-size="15" text-anchor="start" fill="#0f172a">ja</text>
+<rect x="60" y="296" width="290" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="205" y="321.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Wird es schon</text>
+<text x="205" y="342.75" font-size="15" text-anchor="middle" fill="#0f172a">ausgenutzt?</text>
+<polyline points="350,327 516,327" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="433" y="318" font-size="15" text-anchor="middle" fill="#0f172a">nein</text>
+<rect x="520" y="296" width="300" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="670" y="321.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Schwerwiegend: 3 Tage</text>
+<text x="670" y="342.75" font-size="15" text-anchor="middle" fill="#0f172a">sonst reguläres Update</text>
+<polyline points="205,358 205,384" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="222" y="377" font-size="15" text-anchor="start" fill="#0f172a">ja</text>
+<rect x="60" y="388" width="290" height="62" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="205" y="424.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sofort handeln</text>
+<polyline points="350,419 516,419" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="520" y="388" width="300" height="62" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="670" y="413.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Danach prüfen:</text>
+<text x="670" y="434.75" font-size="15" text-anchor="middle" fill="#0f172a">War schon jemand da?</text>
+</svg>

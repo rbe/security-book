@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Regelauswertung in pf</title>
+<desc id="d">Links ohne quick: Alle vier Regeln werden gelesen, die letzte passende entscheidet und lässt durch. Rechts mit quick: Bei der zweiten Regel endet die Suche und das Paket wird gesperrt.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="225" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">ohne quick</text>
+<text x="675" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">mit quick</text>
+<rect x="25" y="48" width="235" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="142.5" y="78.25" font-size="15" text-anchor="middle" fill="#0f172a">block all</text>
+<text x="275" y="79" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">passt</text>
+<polyline points="142,98 142,116" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="25" y="120" width="235" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="142.5" y="150.25" font-size="15" text-anchor="middle" fill="#0f172a">block from gesperrt</text>
+<text x="275" y="151" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">passt</text>
+<polyline points="142,170 142,188" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="25" y="192" width="235" height="50" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="142.5" y="222.25" font-size="15" text-anchor="middle" fill="#0f172a">pass to port 22</text>
+<text x="275" y="223" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">passt, letzte</text>
+<polyline points="142,242 142,260" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="25" y="264" width="235" height="50" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="142.5" y="294.25" font-size="15" text-anchor="middle" fill="#0f172a">pass to port 3000</text>
+<text x="275" y="295" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">passt nicht</text>
+<rect x="85" y="350" width="280" height="50" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="225" y="380.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Ergebnis: durchgelassen</text>
+<rect x="475" y="48" width="235" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="592.5" y="78.25" font-size="15" text-anchor="middle" fill="#0f172a">block all</text>
+<text x="725" y="79" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">passt</text>
+<polyline points="592,98 592,116" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="475" y="120" width="235" height="50" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="592.5" y="150.25" font-size="15" text-anchor="middle" fill="#0f172a">block quick from gesperrt</text>
+<text x="725" y="151" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">passt, Ende</text>
+<rect x="475" y="192" width="235" height="50" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="592.5" y="222.25" font-size="15" text-anchor="middle" fill="#0f172a">pass to port 22</text>
+<text x="725" y="223" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">nicht gelesen</text>
+<rect x="475" y="264" width="235" height="50" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="592.5" y="294.25" font-size="15" text-anchor="middle" fill="#0f172a">pass to port 3000</text>
+<text x="725" y="295" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">nicht gelesen</text>
+<rect x="535" y="350" width="280" height="50" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="675" y="380.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Ergebnis: gesperrt</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zwei Funknetze, zwei Zonen</title>
+<desc id="d">Ein Zugangspunkt strahlt Büro-WLAN und Gast-WLAN aus. Über ein Kabel mit zwei VLANs gelangen sie getrennt zur Firewall. Gäste erreichen nur das Internet.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<rect x="20" y="50" width="150" height="80" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="95" y="84.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Notebook</text>
+<text x="95" y="105.75" font-size="15" text-anchor="middle" fill="#0f172a">WLAN Büro</text>
+<rect x="20" y="230" width="150" height="80" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="95" y="264.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Besucher</text>
+<text x="95" y="285.75" font-size="15" text-anchor="middle" fill="#0f172a">WLAN Gast</text>
+<rect x="250" y="50" width="130" height="260" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="315" y="174.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zugangspunkt</text>
+<text x="315" y="195.75" font-size="15" text-anchor="middle" fill="#0f172a">zwei Netze</text>
+<rect x="520" y="50" width="130" height="260" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="585" y="174.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw</text>
+<text x="585" y="195.75" font-size="15" text-anchor="middle" fill="#0f172a">pf</text>
+<rect x="740" y="50" width="140" height="80" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="810" y="84.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">LAN</text>
+<text x="810" y="105.75" font-size="15" text-anchor="middle" fill="#0f172a">Server, Drucker</text>
+<rect x="740" y="230" width="140" height="80" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="810" y="275.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<polyline points="170,90 246,90" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="170,270 246,270" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="380,90 516,90" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="380,270 516,270" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="448" y="78" font-size="15" text-anchor="middle" fill="#0f172a">VLAN 10</text>
+<text x="448" y="258" font-size="15" text-anchor="middle" fill="#0f172a">VLAN 20</text>
+<polyline points="650,90 736,90" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="650,270 736,270" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="650,235 735,135" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M679 177 L701 199 M701 177 L679 199" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+</svg>

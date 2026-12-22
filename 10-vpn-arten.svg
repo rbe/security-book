@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Fernzugang und Standortkopplung</title>
+<desc id="d">Links verbinden sich zwei einzelne Geräte mit der Firewall des Büros. Rechts verbinden zwei Firewalls ihre Netze dauerhaft.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="215" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Fernzugang</text>
+<text x="675" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Standortkopplung</text>
+<rect x="20" y="60" width="140" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="90" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Laptop</text>
+<text x="90" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">unterwegs</text>
+<rect x="20" y="230" width="140" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="90" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Telefon</text>
+<text x="90" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">zu Hause</text>
+<rect x="290" y="60" width="130" height="240" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="355" y="174.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall</text>
+<text x="355" y="195.75" font-size="15" text-anchor="middle" fill="#0f172a">Büro</text>
+<polyline points="160,95 286,95" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="160,265 286,265" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="223" y="82" font-size="15" text-anchor="middle" fill="#0f172a">Tunnel</text>
+<text x="223" y="252" font-size="15" text-anchor="middle" fill="#0f172a">Tunnel</text>
+<rect x="480" y="60" width="160" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="560" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Netz Büro</text>
+<text x="560" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.10.0/24</text>
+<rect x="480" y="230" width="160" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="560" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall</text>
+<text x="560" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">Büro</text>
+<rect x="720" y="60" width="160" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="800" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Netz Zweigstelle</text>
+<text x="800" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">10.20.10.0/24</text>
+<rect x="720" y="230" width="160" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="800" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall</text>
+<text x="800" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">Zweigstelle</text>
+<polyline points="560,134 560,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<polyline points="800,134 800,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<polyline points="644,265 716,265" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)" marker-start="url(#g)"/>
+<text x="680" y="252" font-size="15" text-anchor="middle" fill="#0f172a">Tunnel</text>
+<text x="215" y="340" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Geräte verbinden sich einzeln</text>
+<text x="680" y="340" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Rechner merken nichts davon</text>
+</svg>
