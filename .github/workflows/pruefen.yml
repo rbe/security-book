@@ -5,54 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
-  windows:
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2025, windows-11-arm]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - shell: powershell
-        run: |
-          $ErrorActionPreference = 'Continue'
-          function T($n, [scriptblock]$b) { Write-Output "=== $n"; try { & $b 2>&1 | Out-String -Width 160 } catch { Write-Output "FEHLER: $_" } }
-          T 'os' { (Get-CimInstance Win32_OperatingSystem).Caption; [Environment]::OSVersion.Version; $PSVersionTable.PSVersion.ToString() }
-          T 'help' { Get-Help Get-NetTCPConnection | Select-Object -First 12 }
-          T 'ip' { Get-NetIPAddress | Select-Object InterfaceAlias, AddressFamily, PrefixLength }
-          T 'route' { Get-NetRoute -AddressFamily IPv4 | Select-Object DestinationPrefix, NextHop, RouteMetric }
-          T 'listen' { Get-NetTCPConnection -State Listen }
-          T 'listen-name' { Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, @{n='Programm'; e={(Get-Process -Id $_.OwningProcess).ProcessName}} }
-          T 'established' { Get-NetTCPConnection -State Established | Select-Object -First 3 LocalPort, RemotePort, State }
-          T 'udp' { Get-NetUDPEndpoint | Select-Object -First 5 }
-          T 'dns' { Resolve-DnsName github.com }
-          T 'testnet' { Test-NetConnection github.com -Port 443 }
-          T 'tracert' { tracert -h 2 -w 500 github.com }
-          T 'service' { Stop-Service Spooler; Set-Service Spooler -StartupType Disabled; Get-Service Spooler | Select-Object Status, StartType }
-          T 'connprofile' { Get-NetConnectionProfile | Select-Object NetworkCategory }
-          T 'fwprofile' { Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, LogBlocked }
-          T 'sshd' { Get-WindowsCapability -Online -Name 'OpenSSH.Server*' | Select-Object Name, State; if (-not (Get-Service sshd -ErrorAction SilentlyContinue)) { Add-WindowsCapability -Online -Name 'OpenSSH.Server~~~~0.0.1.0' }; Get-Service sshd }
-          T 'setprofile' { Set-NetFirewallProfile -All -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow }
-          T 'newrule' { New-NetFirewallRule -DisplayName "SSH aus Verwaltung" -Direction Inbound `
-                -Protocol TCP -LocalPort 22 -RemoteAddress 10.10.10.0/24 -Action Allow }
-          $t = Get-Date
-          T 'search' { Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True |
-                Where-Object { ($_ | Get-NetFirewallPortFilter).LocalPort -contains '22' } |
-                Select-Object DisplayName, Profile }
-          Write-Output "search seconds: $(((Get-Date) - $t).TotalSeconds)"
-          T 'disable' { Disable-NetFirewallRule -DisplayName "SSH aus Verwaltung"; (Get-NetFirewallRule -DisplayName "SSH aus Verwaltung").Enabled }
-          T 'log' { Set-NetFirewallProfile -All -LogBlocked True; Get-NetFirewallProfile | Select-Object Name, LogBlocked, LogFileName }
-          T 'netsh' { netsh advfirewall firewall add rule name="SSH aus Verwaltung" dir=in action=allow protocol=TCP localport=22 remoteip=10.10.10.0/24 }
-          T 'export' { netsh advfirewall export "$env:RUNNER_TEMP\fw.wfw" }
-          T 'audit' { auditpol /get /subcategory:'{0CCE9215-69AE-11D9-BED3-505054503030}' }
-          T 'badlogon' { net use \\localhost\ipc$ /user:niemand falsch1 }
-          Start-Sleep 3
-          T '4625' { Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-1)} | Select-Object -First 3 TimeCreated, Id }
-          T '4624' { Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624; StartTime=(Get-Date).AddHours(-1)} | Select-Object -First 2 TimeCreated, Id }
-          exit 0
   macos:
     timeout-minutes: 20
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - shell: bash
         run: |
