@@ -302,6 +302,8 @@ Schlüssel sind bequem und werden deshalb gern vergessen. Drei Regeln halten Ord
 
 ## 5.5 GPG: Dateien und E-Mails schützen
 
+> **Beim ersten Lesen überspringbar.** Kein späteres Kapitel baut auf diesem Abschnitt auf. Komm zurück, wenn du Dateien oder E-Mails verschlüsseln oder signieren willst. Übungsteil E und Kontrollfrage 6 gehören dazu.
+
 TLS und SSH schützen Daten *unterwegs*. Kommt eine Datei an, liegt sie wieder offen da. Soll der Schutz an der Datei selbst haften, brauchst du ein anderes Werkzeug. Das bekannteste ist **GPG** (GNU Privacy Guard, auch GnuPG), die freie Umsetzung des Standards **OpenPGP**.
 
 GPG kann beides, was du aus Abschnitt 5.2 kennst: verschlüsseln und signieren. Vier Aufgaben begegnen dir in der Praxis:
@@ -378,6 +380,8 @@ In Unternehmen und Behörden ist deshalb **S/MIME** verbreitet. Es leistet dasse
 Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre die geänderte Kontonummer aufgefallen. Ein Rückruf unter der bekannten Nummer hätte allerdings ebenso geholfen und keine Technik gebraucht.
 
 ## 5.6 YubiKey: Schlüssel zum Anfassen
+
+> **Beim ersten Lesen überspringbar,** bis auf die Einleitung und „Warum Phishing daran scheitert“. Auf diese beiden Teile verweist Kapitel 15. Der Rest lohnt sich, sobald du ein Gerät hast. Übungsteil F gehört dazu.
 
 Alle Schlüssel dieses Kapitels haben eine gemeinsame Schwäche. Sie sind Dateien. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
 
@@ -552,7 +556,7 @@ $ curl --cacert zertifikat.pem --cert jonas.pem  --key jonas.key  https://web.la
 $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.labor.example:8443/
 ```
 
-**Teil E: Signieren und fälschen (20 Minuten).** Du brauchst zwei Personen, aber nur eine Maschine. Lege auf `admin` mit `adduser anna` ein zweites Konto an und melde dich damit in einem zweiten Fenster an (`ssh anna@localhost`). Ein Wechsel mit `su` genügt nicht, weil GPG sein Passwortfenster dann oft nicht öffnen kann. Erzeuge in beiden Konten ein GPG-Schlüsselpaar und tausche die öffentlichen Schlüssel über `/tmp` aus (`gpg --armor --export`). Signiere als du selbst eine Datei mit `gpg --armor --detach-sign rechnung.txt`, lege beide Dateien nach `/tmp` und prüfe sie als `anna` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, danach und nachdem du ein Zeichen in der Datei geändert hast.
+**Teil E: Signieren und fälschen (20 Minuten, zu Abschnitt 5.5).** Du brauchst zwei Personen, aber nur eine Maschine. Lege auf `admin` mit `adduser anna` ein zweites Konto an und melde dich damit in einem zweiten Fenster an (`ssh anna@localhost`). Ein Wechsel mit `su` genügt nicht, weil GPG sein Passwortfenster dann oft nicht öffnen kann. Erzeuge in beiden Konten ein GPG-Schlüsselpaar und tausche die öffentlichen Schlüssel über `/tmp` aus (`gpg --armor --export`). Signiere als du selbst eine Datei mit `gpg --armor --detach-sign rechnung.txt`, lege beide Dateien nach `/tmp` und prüfe sie als `anna` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, danach und nachdem du ein Zeichen in der Datei geändert hast.
 
 **Teil F: Mit YubiKey (freiwillig, 20 Minuten).** Lege auf deinem eigenen Rechner einen SSH-Schlüssel nach Abschnitt 5.6 an und trage ihn auf `fw` ein. Weise drei Dinge nach: Die Anmeldung gelingt mit Gerät, sie scheitert ohne Gerät, und sie scheitert, wenn du es nicht berührst.
 

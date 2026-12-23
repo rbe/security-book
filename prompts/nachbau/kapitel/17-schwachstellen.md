@@ -60,8 +60,9 @@ Parts as printed: Teil A: Entscheiden (30 Minuten); Teil B: Prüfen (45 Minuten)
 The number 160 also appears in chapter 1. Take it from the same BSI report in both places.
 
 ## New terms
-CVE (Common Vulnerabilities and Exposures), CVSS (Common Vulnerability Scoring
-System), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day),
+CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database),
+CVSS (Common Vulnerability Scoring System), KEV (Known Exploited Vulnerabilities),
+EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day),
 Schwachstellenscan (vulnerability scan), Updateplan (patch management).
 
 ## Sources of the first edition

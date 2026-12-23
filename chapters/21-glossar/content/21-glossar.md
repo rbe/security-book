@@ -110,7 +110,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Eindämmung** (containment). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Kapitel 20*
 
+**EPSS** (Exploit Prediction Scoring System). Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. *Kapitel 17*
+
 **Errata** (errata). Nummerierte Korrekturen zu einer OpenBSD-Version. *Kapitel 17*
+
+**EUVD** (European Vulnerability Database). Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA. *Kapitel 17*
 
 **Exploit** (exploit). Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt. *Kapitel 19*
 
@@ -179,6 +183,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Isoliertes Labor** (isolated lab). Testumgebung ohne Verbindung zum produktiven Netz und zum Internet. *Kapitel 2*
 
 **IT-Grundschutz**. Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst. *Kapitel 1*
+
+### K
+
+**KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel 17*
 
 ### L
 
@@ -391,6 +399,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### W
 
 **Warnmeldung** (advisory). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Kapitel 17*
+
+**Web Application Firewall** (web application firewall, WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Kapitel 18*
 
 **Widerrufszertifikat** (revocation certificate). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Kapitel 5*
 

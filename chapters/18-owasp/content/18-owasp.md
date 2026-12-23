@@ -314,7 +314,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 ### Neue Begriffe
 
-OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, Unsicherer Entwurf, Sitzung, ASVS, IS-Webcheck, C5. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck, C5. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 

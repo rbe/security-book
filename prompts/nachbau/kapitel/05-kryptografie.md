@@ -30,6 +30,9 @@ the problem; integrity and authenticity were.
 - GPG: key pair, fingerprint, encrypt, decrypt and sign, what it does not hide.
 - YubiKey: why phishing fails with FIDO2, passkeys, the applications and their
   factory PINs, SSH with `ed25519-sk`, GPG on the device, always two devices.
+- Mark 5.5 (GPG) and 5.6 (YubiKey) as skippable on a first reading, in a short note
+  under each heading that names the exercise part belonging to it. In 5.6 the
+  introduction and the part on phishing stay required, because chapter 15 refers to them.
 - Storing passwords (Argon2id, salt) and what cryptography cannot do.
 
 ## Outline
@@ -90,7 +93,7 @@ the problem; integrity and authenticity were.
 Six parts: SSH keys, own certificate, a real certificate, client certificate
 against a forged one, sign and forge with GPG, YubiKey (optional).
 
-Parts as printed: Teil A: SSH umstellen (30 Minuten); Teil B: Zertifikat erzeugen und prüfen (20 Minuten); Teil C: Ein echtes Zertifikat (10 Minuten); Teil D: Beide Seiten weisen sich aus (30 Minuten); Teil E: Signieren und fälschen (20 Minuten); Teil F: Mit YubiKey (freiwillig, 20 Minuten).
+Parts as printed: Teil A: SSH umstellen (30 Minuten); Teil B: Zertifikat erzeugen und prüfen (20 Minuten); Teil C: Ein echtes Zertifikat (10 Minuten); Teil D: Beide Seiten weisen sich aus (30 Minuten); Teil E: Signieren und fälschen (20 Minuten, zu Abschnitt 5.5); Teil F: Mit YubiKey (freiwillig, 20 Minuten).
 
 ## Take care
 The YubiKey commands were checked only against the manuals, not with a device. Say so.

@@ -124,7 +124,10 @@
 16|Übersehener Angriff|false negative|Kein Alarm, obwohl ein Angriff stattfindet.
 16|Zeitabgleich|time synchronization|Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle.
 17|CVE|Common Vulnerabilities and Exposures|Eindeutige Nummer für eine bekannte Schwachstelle.
+17|EUVD|European Vulnerability Database|Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA.
 17|CVSS|Common Vulnerability Scoring System|Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko.
+17|KEV|Known Exploited Vulnerabilities|Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden.
+17|EPSS|Exploit Prediction Scoring System|Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird.
 17|Warnmeldung|advisory|Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe.
 17|Errata|errata|Nummerierte Korrekturen zu einer OpenBSD-Version.
 17|Zero-Day-Lücke|zero-day|Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
@@ -138,6 +141,7 @@
 18|Software-Lieferkette|software supply chain|Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht.
 18|Unsicherer Entwurf|insecure design|Fehler im Plan, den auch sauberes Programmieren nicht behebt.
 18|Sitzung|session|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.
+18|Web Application Firewall|web application firewall, WAF|Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht.
 18|ASVS|Application Security Verification Standard|Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen.
 19|Penetrationstest|penetration test|Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme.
 19|Angriffssimulation|attack simulation|Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen.
