@@ -228,7 +228,7 @@ Der Vorfall aus Abschnitt 1.1 sieht mit Schichten anders aus:
 
 | Schicht | Maßnahme | Wirkung im Beispiel | Kapitel |
 |---|---|---|---|
-| Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | nur hier |
+| Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | 15 |
 | Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | 15 |
 | Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | 8 bis 10 |
 | Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | 15 |

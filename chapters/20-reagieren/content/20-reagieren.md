@@ -222,6 +222,7 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | **halbjährlich** | OpenBSD auf die neue Version heben | 10 |
 | | Regelmatrix von allen Zonen aus prüfen, unbenutzte Regeln abschalten | 8, 10 |
 | | Unbenutzte VPN-Schlüssel entfernen | 11 |
+| | Rückrufregel proben, SPF und DMARC nachsehen | 15 |
 | | Bestandene Angriffssimulationen wiederholen | 19 |
 | | Einen ganzen Server zurücksichern, Zeit messen | 15 |
 | **jährlich** | Risikoliste neu bewerten, mit der Leitung | 1 |

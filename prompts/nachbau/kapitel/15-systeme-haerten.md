@@ -5,8 +5,8 @@ lab, the rules and the checks for every chapter.
 
 - **File:** `chapters/15-systeme-haerten/content/15-systeme-haerten.md`
 - **Learning goal (as printed):** Nach diesem Kapitel kannst du ein System nach
-  einer Checkliste härten, die Verbesserung messen und eine Datensicherung
-  wirklich zurückspielen.
+  einer Checkliste härten, die Verbesserung messen, eine Datensicherung
+  wirklich zurückspielen und dein Büro gegen betrügerische E-Mails wappnen.
 - **Prerequisites (as printed):** Kapitel 4, 5 und 13.
 - **Length in the first edition:** about 2,300 words
 
@@ -22,6 +22,10 @@ with the same weak password. Whoever had it on the first had the other two for f
 - What is worth it on each system.
 - Backup as the last layer: 3-2-1-0, one copy that cannot be changed, fetching instead
   of pushing, practising the restore (table with three drills).
+- Email: three tricks (attachment, phishing, CEO fraud) and what helps against each;
+  attachment filters and macros; SPF, DKIM and DMARC with example records, the way from
+  `none` to `reject`, and what they do not prevent; a signed call-back rule on half a page;
+  what to do after a click.
 - Do it once, then always the same: configuration as text, Ansible as an outlook.
 
 ## Outline
@@ -41,9 +45,14 @@ with the same weak password. Whoever had it on the first had the other two for f
   - Drei, zwei, eins, null
   - Holen statt bringen
   - Rücksicherung üben
-- 15.7 Einmal richtig, dann immer gleich
-- 15.8 Übung: Vorher und nachher
-- 15.9 Zusammenfassung
+- 15.7 E-Mail: Technik und eine Regel für Menschen
+  - Anhänge entschärfen
+  - Den Absender prüfen: SPF, DKIM und DMARC
+  - Die Rückrufregel
+  - Wenn doch jemand geklickt hat
+- 15.8 Einmal richtig, dann immer gleich
+- 15.9 Übung: Vorher und nachher
+- 15.10 Zusammenfassung
 
 ## Figures
 - `angriffsflaeche.svg` (Abbildung 15.1): Vor und nach der Härtung: Aus vielen
@@ -54,11 +63,12 @@ with the same weak password. Whoever had it on the first had the other two for f
 Measure, harden, measure again, restore a deleted directory and prove it with
 checksums.
 
-Parts as printed: Teil A: Messen (20 Minuten); Teil B: Härten (60 Minuten); Teil C: Noch einmal messen (15 Minuten); Teil D: Rücksichern (45 Minuten).
+Parts as printed: Teil A: Messen (20 Minuten); Teil B: Härten (60 Minuten); Teil C: Noch einmal messen (15 Minuten); Teil D: Rücksichern (45 Minuten); Teil E: Die eigene Post (30 Minuten).
 
 ## New terms
 Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least
-privilege), Rechteausweitung (privilege escalation), Rücksicherung (restore).
+privilege), Rechteausweitung (privilege escalation), Rücksicherung (restore), Phishing
+(phishing), Chef-Betrug (CEO fraud), SPF, DKIM, DMARC.
 
 ## Sources of the first edition
 Open each one again and check whether there is a newer version.
@@ -67,3 +77,7 @@ Open each one again and check whether there is a newer version.
 - CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
 - Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
 - OpenBSD-Handbuchseiten doas.conf(5) und syspatch(8), <https://man.openbsd.org>
+- Microsoft: Macros from the internet are blocked by default in Office, <https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked>
+- BSI: Technische Richtlinie TR-03182, Email Authentication, Version 1.0, 24. Januar 2024, <https://www.bsi.bund.de/dok/TR-03182>
+- IETF: RFC 9989, DMARC, Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
+- Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
