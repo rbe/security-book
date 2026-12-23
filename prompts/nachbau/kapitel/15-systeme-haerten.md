@@ -5,7 +5,8 @@ lab, the rules and the checks for every chapter.
 
 - **File:** `chapters/15-systeme-haerten/content/15-systeme-haerten.md`
 - **Learning goal (as printed):** Nach diesem Kapitel kannst du ein System nach
-  einer Checkliste härten, die Verbesserung messen, eine Datensicherung
+  einer Checkliste härten, die Verbesserung messen, Schreibrechte auf gemeinsamen
+  Laufwerken aufteilen, eine Datensicherung
   wirklich zurückspielen und dein Büro gegen betrügerische E-Mails wappnen.
 - **Prerequisites (as printed):** Kapitel 4, 5 und 13.
 - **Length in the first edition:** about 2,300 words
@@ -20,6 +21,10 @@ with the same weak password. Whoever had it on the first had the other two for f
   (`doas`, `sudo`), host firewall, data on the disk, logging and time.
 - Measuring with Lynis and why the index is not a grade.
 - What is worth it on each system.
+- Shared drives: who must write here, and who must read; rights go to groups; one folder
+  per project with setgid; a Samba share (SMB3, encrypted); proof as a second user who
+  can read but not overwrite, rename or delete; closing finished projects with `chown`
+  and `chmod` (both are needed); what this does not stop (copying, administrators).
 - Backup as the last layer: 3-2-1-0, one copy that cannot be changed, fetching instead
   of pushing, practising the restore (table with three drills).
 - Email: three tricks (attachment, phishing, CEO fraud) and what helps against each;
@@ -41,18 +46,23 @@ with the same weak password. Whoever had it on the first had the other two for f
   - Schritt 7: Aufzeichnen und Zeit
 - 15.4 Messen mit Lynis
 - 15.5 Besonderheiten der Systeme
-- 15.6 Datensicherung: die letzte Schicht
+- 15.6 Gemeinsame Laufwerke: ein Projekt, nicht alle
+  - Ordner und Gruppen anlegen
+  - Die Freigabe
+  - Der Beweis
+  - Projekte schließen
+- 15.7 Datensicherung: die letzte Schicht
   - Drei, zwei, eins, null
   - Holen statt bringen
   - Rücksicherung üben
-- 15.7 E-Mail: Technik und eine Regel für Menschen
+- 15.8 E-Mail: Technik und eine Regel für Menschen
   - Anhänge entschärfen
   - Den Absender prüfen: SPF, DKIM und DMARC
   - Die Rückrufregel
   - Wenn doch jemand geklickt hat
-- 15.8 Einmal richtig, dann immer gleich
-- 15.9 Übung: Vorher und nachher
-- 15.10 Zusammenfassung
+- 15.9 Einmal richtig, dann immer gleich
+- 15.10 Übung: Vorher und nachher
+- 15.11 Zusammenfassung
 
 ## Figures
 - `angriffsflaeche.svg` (Abbildung 15.1): Vor und nach der Härtung: Aus vielen
@@ -63,11 +73,11 @@ with the same weak password. Whoever had it on the first had the other two for f
 Measure, harden, measure again, restore a deleted directory and prove it with
 checksums.
 
-Parts as printed: Teil A: Messen (20 Minuten); Teil B: Härten (60 Minuten); Teil C: Noch einmal messen (15 Minuten); Teil D: Rücksichern (45 Minuten); Teil E: Die eigene Post (30 Minuten).
+Parts as printed: Teil A: Messen (20 Minuten); Teil B: Härten (60 Minuten); Teil C: Noch einmal messen (15 Minuten); Teil D: Rücksichern (45 Minuten); Teil E: Die eigene Post (30 Minuten); Teil F: Das gemeinsame Laufwerk (45 Minuten).
 
 ## New terms
 Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least
-privilege), Rechteausweitung (privilege escalation), Rücksicherung (restore), Phishing
+privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Rücksicherung (restore), Phishing
 (phishing), Chef-Betrug (CEO fraud), SPF, DKIM, DMARC.
 
 ## Sources of the first edition
@@ -81,3 +91,4 @@ Open each one again and check whether there is a newer version.
 - BSI: Technische Richtlinie TR-03182, Email Authentication, Version 1.0, 24. Januar 2024, <https://www.bsi.bund.de/dok/TR-03182>
 - IETF: RFC 9989, DMARC, Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 - Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
+- Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>

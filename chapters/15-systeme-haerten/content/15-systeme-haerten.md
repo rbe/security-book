@@ -1,6 +1,6 @@
 # Kapitel 15: Systeme härten
 
-**Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen, eine Datensicherung wirklich zurückspielen und dein Büro gegen betrügerische E-Mails wappnen.
+**Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen, eine Datensicherung wirklich zurückspielen und dein Büro gegen betrügerische E-Mails wappnen.
 
 **Voraussetzungen:** Kapitel 4, 5 und 13.
 
@@ -159,7 +159,107 @@ Ausführlichere Vorgaben findest du in den CIS Benchmarks für viele Systeme und
 
 Der letzte Punkt gilt für alles: Notiere bei der Anschaffung, *bis wann* es Updates gibt. Danach ist ein Gerät kein Schnäppchen mehr, sondern ein Fall für eine eigene Zone wie die der Haustechnik in Abschnitt 14.4 oder für den Wertstoffhof.
 
-## 15.6 Datensicherung: die letzte Schicht
+## 15.6 Gemeinsame Laufwerke: ein Projekt, nicht alle
+
+Das Netzlaufwerk des Planungsbüros war für alle beschreibbar. Deshalb brauchte die Erpressungssoftware keine einzige Sicherheitslücke. Sie lief mit den Rechten der Mitarbeiterin, die den Anhang geöffnet hatte, und diese Rechte reichten für jede Datei der Firma. Ein Schadprogramm kann genau so viel zerstören, wie der angemeldete Mensch ändern darf.
+
+Daraus folgt eine einfache Frage für jeden Ordner: *Wer muss hier schreiben?* Lesen ist eine zweite, getrennte Frage.
+
+| Ordner | Schreiben | Lesen |
+|---|---|---|
+| Laufendes Projekt | Projektgruppe | Alle im Büro |
+| Abgeschlossenes Projekt | Niemand | Alle im Büro |
+| Personal | Personalgruppe | Nur die Personalgruppe |
+
+Vergib Rechte immer an **Gruppen** und nie an einzelne Personen. Wechselt jemand das Projekt, änderst du eine Mitgliedschaft und nicht die Rechte von tausend Dateien. Und nimm die Chefin nicht aus: Auch ihr Konto braucht keine Schreibrechte auf alles. Ihr Postfach ist das begehrteste.
+
+### Ordner und Gruppen anlegen
+
+Das Beispiel zeigt einen Linux-Server mit Samba, dem Programm, das Dateien für Windows, macOS und Linux freigibt. Jonas arbeitet am Projekt Nord, Mira am Projekt Süd:
+
+```console
+# apt install samba smbclient
+# groupadd buero
+# groupadd p-nord
+# groupadd p-sued
+# usermod -aG buero,p-nord jonas
+# useradd --create-home --shell /usr/sbin/nologin --groups buero,p-sued mira
+# install -d -m 0750 -o root -g buero /srv/projekte
+# install -d -m 2775 -o root -g p-nord /srv/projekte/nord
+# install -d -m 2775 -o root -g p-sued /srv/projekte/sued
+```
+
+Mira darf Dateien ablegen, sich aber nicht auf dem Server anmelden. Dafür sorgt `nologin`. Die Zahl `2775` liest sich so: Besitzer und Gruppe dürfen schreiben, alle anderen nur lesen. Die `2` vorn heißt **Setgid**. Sie sorgt dafür, dass neue Dateien der *Projektgruppe* gehören und nicht der privaten Gruppe dessen, der sie angelegt hat. Ohne sie könnten die Kollegen sie nicht bearbeiten. Ein Ordner wie „Personal“ bekommt `2770`. Dann sehen alle anderen nicht einmal den Inhalt.
+
+### Die Freigabe
+
+Ersetze den Inhalt von `/etc/samba/smb.conf`:
+
+```text
+[global]
+    server role = standalone server
+    server min protocol = SMB3
+    server smb encrypt = required
+    disable netbios = yes
+    smb ports = 445
+    load printers = no
+
+[projekte]
+    path = /srv/projekte
+    valid users = @buero
+    read only = no
+    inherit permissions = yes
+    map archive = no
+```
+
+`read only = no` sieht gefährlich aus, ist es hier aber nicht. Samba öffnet nur die Tür, entscheiden tun weiterhin die Rechte im Dateisystem. Es gewinnt immer die strengere von beiden Angaben. Dank `inherit permissions` übernehmen neue Dateien die Rechte ihres Ordners. Ältere Protokolle, unverschlüsselte Verbindungen und Anmeldungen ohne Passwort sind ausgeschlossen.
+
+Samba führt eigene Passwörter. Danach prüfst du die Datei und startest den Dienst neu:
+
+```console
+# smbpasswd -a jonas
+# smbpasswd -a mira
+# testparm -s
+# systemctl restart smbd
+```
+
+Port 445 gehört in die Regelmatrix, von den Arbeitsplätzen zum Dateiserver. Aus dem Gastnetz und aus dem Internet bleibt er zu.
+
+### Der Beweis
+
+Rechte, die niemand ausprobiert hat, sind eine Hoffnung. Melde dich als Mira an und tu, was Erpressungssoftware tun würde: überschreiben, umbenennen, löschen. Jonas hat vorher `plan.txt` in seinen Ordner gelegt.
+
+```console
+$ smbclient //127.0.0.1/projekte -U mira
+smb: \> cd nord
+smb: \nord\> get plan.txt
+getting file \nord\plan.txt of size 5 as plan.txt
+smb: \nord\> put plan.txt
+NT_STATUS_ACCESS_DENIED opening remote file \nord\plan.txt
+smb: \nord\> rename plan.txt plan.txt.locked
+NT_STATUS_ACCESS_DENIED renaming files \nord\plan.txt -> \nord\plan.txt.locked
+smb: \nord\> del plan.txt
+NT_STATUS_ACCESS_DENIED deleting remote file \nord\plan.txt
+```
+
+Lesen geht, ändern nicht. Hätte Mira den Anhang geöffnet, wäre das Projekt Süd verschlüsselt und das Projekt Nord unversehrt.
+
+### Projekte schließen
+
+Ein fertiges Projekt ändert niemand mehr. Nimm die Schreibrechte weg, und es scheidet als Beute aus:
+
+```console
+# chown -R root:p-nord /srv/projekte/nord
+# chmod -R g-w /srv/projekte/nord
+```
+
+Beide Zeilen sind nötig. Mit `chmod` allein dürfte jeder die Dateien weiter ändern, die er selbst angelegt hat, denn sie gehören ihm noch. Nach einigen Jahren ist auf diese Weise der größte Teil des Laufwerks geschützt, ohne dass es jemanden stört.
+
+Was bleibt, sind zwei Lücken. Eine Erpressungssoftware, die Projektdaten nicht zerstört, sondern *kopiert* und mit Veröffentlichung droht, braucht nur Leserechte. Beschränke deshalb bei vertraulichen Projekten auch das Lesen. Und wer Administrator des Servers wird, für den gelten all diese Rechte nicht. Dagegen hilft nur die nächste Schicht.
+
+> **Unter Windows** heißt das Prinzip genauso: Gruppen anlegen, die Freigabe öffnen, im Dateisystem (NTFS) genau festlegen, wer schreiben darf. Auch dort gilt die strengere von beiden Angaben. Auf einem fertigen Speichergerät (NAS) findest du Gruppen und Ordnerrechte in der Weboberfläche.
+
+## 15.7 Datensicherung: die letzte Schicht
 
 Wenn alles andere versagt, entscheidet die Datensicherung, ob aus dem Vorfall eine Anekdote wird oder das Ende. In der Fallstudie hat sie die Hochschule gerettet. Das erfundene Planungsbüro aus Kapitel 1 hatte sie auf demselben Laufwerk.
 
@@ -190,7 +290,7 @@ Eine **Rücksicherung** (restore), die nie geprobt wurde, ist eine Vermutung. Ü
 
 Die dritte Übung fördert oft Überraschendes zutage: Die Zugangsdaten zur Datensicherung liegen im Passwortmanager, und der läuft auf dem Server, der gerade wiederhergestellt werden soll.
 
-## 15.7 E-Mail: Technik und eine Regel für Menschen
+## 15.8 E-Mail: Technik und eine Regel für Menschen
 
 Die Geschichte in Kapitel 1 begann mit einem Mailanhang, und die beiden Risiken an der Spitze der Beispielliste kamen ebenfalls per Mail. Keine Firewall hält sie auf, denn E-Mail *soll* ja hereinkommen. Drei Maschen solltest du auseinanderhalten:
 
@@ -275,13 +375,13 @@ Einmal im halben Jahr probt ihr die Regel. Bitte die Chefin, eine passende Mail 
 
 Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder nach sechs Tagen. Nenne allen eine Telefonnummer für diesen Fall und bedanke dich bei jedem Anruf. Danach: Rechner vom Netz trennen, aber *nicht* ausschalten, Passwort von einem sauberen Gerät aus ändern, laufende Sitzungen beenden. Wie es weitergeht, steht in Kapitel 20.
 
-## 15.8 Einmal richtig, dann immer gleich
+## 15.9 Einmal richtig, dann immer gleich
 
 Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen sich Unterschiede ein. Halte die Schritte deshalb in einem Skript oder in einem Werkzeug wie **Ansible** fest. Das hat drei Vorteile: Alle Systeme sind gleich, die Änderungen liegen in der Versionsverwaltung, und nach einem Vorfall baust du neu auf, statt zu reparieren. Die Hochschule in der Fallstudie nennt genau das als einen Grund, warum manches schnell wieder lief.
 
 Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
-## 15.9 Übung: Vorher und nachher
+## 15.10 Übung: Vorher und nachher
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
@@ -299,6 +399,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 **Teil D: Rücksichern (45 Minuten).** Lege auf `web` ein Verzeichnis mit fünf Dateien an. Lass `admin` es mit `rsync` über SSH abholen (das Programm muss auf beiden Maschinen installiert sein). Lösche dann das Verzeichnis auf `web` und stelle es wieder her. Stoppe die Zeit. Beweise mit Prüfsummen, dass alles unverändert ist.
 
 **Teil E: Die eigene Post (30 Minuten).** Frage von deinem eigenen Rechner aus SPF und DMARC für deine Domain und für zwei Geschäftspartner ab. Schreibe dann die Rückrufregel für dein Büro oder deinen Verein und lass sie unterschreiben.
+
+**Teil F: Das gemeinsame Laufwerk (45 Minuten).** Richte auf `web` die Freigabe aus Abschnitt 15.6 ein. Damit sie nur auf der Maschine selbst erreichbar ist, ergänze im Abschnitt `[global]` die Zeilen `interfaces = lo` und `bind interfaces only = yes`. Führe den Beweis als Mira. Schließe dann das Projekt Nord und zeige, dass auch Jonas dort nichts mehr ändern kann. Entferne Samba am Ende wieder.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -320,6 +422,8 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 
 **Teil E:** Antwortet `dig` bei `_dmarc` gar nicht, gibt es keinen Eintrag, und jeder kann den Namen missbrauchen. Steht dort `p=none`, wird bisher nur beobachtet. Das ist ein guter Anfang, aber noch kein Schutz. Ein `~all` im SPF-Eintrag stuft fremde Server als verdächtig ein, ein `-all` als unzulässig.
 
+**Teil F:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `buero` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projekte` und `userdel -r mira`.
+
 </details>
 
 ### So prüfst du deine Lösung
@@ -329,13 +433,15 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 - Die Rücksicherung ist mit Prüfsummen belegt, und du kennst die Dauer.
 - Ein Neustart ändert nichts am Ergebnis.
 - Du kennst die DMARC-Stufe deiner Domain, und die Rückrufregel hängt unterschrieben dort, wo überwiesen wird.
+- Mira kann in einem fremden Projekt lesen, aber nichts ändern, umbenennen oder löschen.
 
-## 15.10 Zusammenfassung
+## 15.11 Zusammenfassung
 
 - Härten heißt weglassen, was nicht gebraucht wird, und begrenzen, was bleibt.
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
 - Persönliche Konten, kein Passwort zweimal, Ausgeschiedene sofort sperren.
 - Rechte nur so weit, wie die Aufgabe reicht.
+- Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
 - Die Sicherung wird geholt, nicht gebracht, und mindestens eine Kopie ist unveränderbar.
 - Nur eine geübte Rücksicherung ist eine Datensicherung.
@@ -348,6 +454,7 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 3. Was ist gefährlicher: ein Server mit Lynis-Index 60 oder einer, der noch nie gemessen wurde?
 4. Die Datensicherung liegt auf einem Netzlaufwerk, das am Server dauerhaft eingebunden ist. Was fehlt?
 5. Ein Lieferant teilt per Mail eine neue Bankverbindung mit. Absender und DMARC stimmen. Was tust du?
+6. Warum bekommt auch die Chefin nicht überall Schreibrechte?
 
 <details>
 <summary>Antworten</summary>
@@ -357,12 +464,13 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 3. Das lässt sich nicht sagen, und das ist die Antwort: Vom zweiten weißt du nichts. Der Wert der Messung liegt im Wissen, nicht in der Zahl.
 4. Die Unabhängigkeit. Wer den Server beherrscht, erreicht auch die Sicherung. Es fehlt mindestens eine Kopie, die von dort nicht veränderbar ist, und eine an einem anderen Ort.
 5. Zurückrufen, unter der Nummer aus dem eigenen Adressbuch. DMARC belegt nur, dass die Mail aus dem Postfach des Lieferanten kommt. Ob dort noch der Lieferant sitzt, belegt es nicht.
+6. Ein Schadprogramm in ihrem Konto dürfte sonst alles ändern. Rechte richten sich nach der Aufgabe, nicht nach dem Rang.
 
 </details>
 
 ### Neue Begriffe
 
-Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Rücksicherung, Phishing, Chef-Betrug, SPF, DKIM, DMARC. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Setgid, Rücksicherung, Phishing, Chef-Betrug, SPF, DKIM, DMARC. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
@@ -378,5 +486,6 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. In Ka
 6. BSI: Technische Richtlinie TR-03182, Email Authentication, Version 1.0, 24. Januar 2024, Abschnitte 4.1.1 bis 4.1.11, <https://www.bsi.bund.de/dok/TR-03182>
 7. IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 8. Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
+9. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
 
-Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Die DNS-Einträge in Abschnitt 15.7 sind Beispiele und wurden nicht mit einem Mailserver ausprobiert.
+Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Die DNS-Einträge in Abschnitt 15.8 sind Beispiele und wurden nicht mit einem Mailserver ausprobiert. Freigabe und Rechte aus Abschnitt 15.6 wurden mit Samba 4.22 auf Debian 13 geprüft, die Angaben zu Windows und NAS nicht.
