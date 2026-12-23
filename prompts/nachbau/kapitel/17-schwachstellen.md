@@ -24,6 +24,11 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
   Reading, TechCrunch (security section). Community links: Hacker News by Y Combinator.
   Warn that The Hacker News and Hacker News are different sites, point out sponsored
   content, and send the reader from the article to the vendor's advisory before acting.
+- Databases to look things up in, each with its use, its limit and the address. For
+  software you build: OSV.dev and the GitHub Advisory Database (OSV includes it, one is
+  enough). For incidents: EuRepoC, VERIS Community Database, Verizon DBIR. Do not repeat
+  NVD, EUVD, KEV and EPSS from 17.2. Say clearly that incident collections show examples
+  and patterns, not how likely an attack on the reader is.
 - Reading OpenBSD errata; the trap of version numbers with
   backported fixes, shown with a real Debian example.
 - Four questions that lead to a deadline (immediately, 3 days, 2 weeks, next regular
@@ -40,6 +45,7 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
   - Wird sie schon ausgenutzt?
 - 17.3 Woher die Meldungen kommen
   - Nachrichten: mitlesen, nicht abarbeiten
+  - Datenbanken: nachschlagen und vergleichen
   - OpenBSD-Errata lesen
   - Die Falle mit der Versionsnummer
 - 17.4 Entscheiden in fünf Minuten
@@ -94,3 +100,12 @@ News sites linked in the text (check that each address is still the official one
 - Dark Reading, <https://www.darkreading.com>
 - TechCrunch, security section, <https://techcrunch.com/category/security/>
 - Hacker News (Y Combinator), <https://news.ycombinator.com>
+
+Databases linked in the text (check the numbers, how current each one is, and its terms):
+
+- OSV.dev, <https://osv.dev>, data sources: <https://google.github.io/osv.dev/data>
+- GitHub Advisory Database, <https://github.com/advisories>
+- EuRepoC, <https://eurepoc.eu/database/>, inclusion criteria: <https://eurepoc.eu/methodology>
+- VERIS Community Database, <https://github.com/vz-risk/vcdb>. Clone it and count the
+  files in `data/json/validated` by year, country and industry; look at the latest commits.
+- Verizon Data Breach Investigations Report, <https://www.verizon.com/dbir>

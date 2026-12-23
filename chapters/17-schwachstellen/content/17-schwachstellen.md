@@ -83,6 +83,21 @@ Fachportale leben von Werbung. Achte auf Hinweise wie „gesponsert“ oder „P
 
 Betrifft dich eine Nachricht, handle nicht nach dem Artikel. Suche darin die CVE-Nummer oder den Produktnamen und öffne damit die Meldung des Herstellers. Erst dort stehen die betroffenen Versionen und die Abhilfe verlässlich. Danach helfen dir die vier Fragen aus Abschnitt 17.4.
 
+### Datenbanken: nachschlagen und vergleichen
+
+Eine Datenbank abonnierst du nicht, du fragst sie. NVD, EUVD und KEV kennst du aus Abschnitt 17.2. Zwei weitere helfen dir, sobald du Software selbst baust oder aus freien Paketen zusammensetzt. Beide sind englisch:
+
+- **OSV.dev** führt Meldungen zu freier Software aus vielen Quellen zusammen, darunter Paketsammlungen wie npm, PyPI und Maven sowie Linux-Distributionen wie Debian. Du fragst nach Paket und Version. Das Werkzeug `osv-scanner` prüft ganze Verzeichnisse und Bestandteillisten (SBOM, Kapitel 18). Grenze: Gekaufte Programme stehen nicht darin, und OpenBSD fehlt. <https://osv.dev>
+- **GitHub Advisory Database** sammelt Meldungen zu Paketen für Programmiersprachen. Einträge mit dem Vermerk *reviewed* hat GitHub geprüft, *unreviewed* kommt ungeprüft aus der NVD. Liegt dein Code bei GitHub, warnt dich Dependabot auf dieser Grundlage. OSV.dev übernimmt die Datenbank, eine von beiden genügt also. <https://github.com/advisories>
+
+**Vorfallsammlungen** beantworten eine andere Frage: Was ist anderen passiert, und wie?
+
+- **EuRepoC** (englisch) ist ein europäisches Forschungsprojekt unter Leitung der Universität Heidelberg. Es erfasst öffentlich bekannte Vorfälle seit dem Jahr 2000, die politisch bedeutsam sind oder kritische Infrastruktur treffen. Grenze: Viele gewöhnliche Erpressungen von Firmen fehlen mit Absicht. Die Daten darfst du nur für nicht kommerzielle Zwecke nutzen. <https://eurepoc.eu/database/>
+- **VERIS Community Database** (englisch) beschreibt über 11.000 öffentlich bekannte Vorfälle in einem einheitlichen Format, gut für eigene Auswertungen. Sie wird gepflegt, zuletzt im Dezember 2026. Grenze: Fast drei Viertel der Fälle stammen aus den USA, Gesundheitswesen und Behörden sind stark vertreten, und manche Jahre sind kaum erfasst. Vergleiche deshalb keine Jahre miteinander. <https://github.com/vz-risk/vcdb>
+- **Verizon DBIR** (Data Breach Investigations Report, englisch) ist keine Datenbank, sondern ein kostenloser Jahresbericht. Die Ausgabe 2026 wertet über 31.000 Vorfälle aus. Wenn du nur eine dieser drei Quellen ansiehst, nimm diese: Sie zeigt am schnellsten, auf welchen Wegen Angreifer hineinkommen. Grenze: Die Zahlen hängen davon ab, welche Partner Daten liefern. <https://www.verizon.com/dbir>
+
+> **Vorsicht:** Aus solchen Sammlungen kannst du nicht ablesen, wie wahrscheinlich ein Angriff auf *dich* ist. Viele Vorfälle werden nie bekannt, und was bekannt wird, ist keine zufällige Auswahl. Nutze sie für Beispiele und Muster: Welche Wege kommen immer wieder vor, und wären sie bei dir offen?
+
 ### OpenBSD-Errata lesen
 
 OpenBSD führt für jede Version eine Seite mit nummerierten Korrekturen, den **Errata**. Jeder Eintrag nennt Nummer, Art, Datum, betroffene Rechnerarten und eine Beschreibung. Ein Beispiel aus Version 8.0, sinngemäß [6]:
