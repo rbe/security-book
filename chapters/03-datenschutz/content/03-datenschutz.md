@@ -1,6 +1,6 @@
 # Kapitel 3: Datenschutz und IT-Sicherheit
 
-**Lernziel:** Nach diesem Kapitel kannst du für ein System in deinem Netz sagen, welche personenbezogenen Daten es verarbeitet, das Verzeichnis dafür ausfüllen und begründet entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist.
+**Lernziel:** Nach diesem Kapitel kannst du für ein System in deinem Netz sagen, welche personenbezogenen Daten es verarbeitet, das Verzeichnis dafür ausfüllen und begründet entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist. Du kannst die Risiken eines Projekts für die Organisation und für die Menschen in einer gemeinsamen Analyse behandeln.
 
 **Voraussetzungen:** Kapitel 1 und 2. Für die Übung brauchst du nur etwas zu schreiben.
 
@@ -74,7 +74,9 @@ Stufe deshalb zweimal ein, einmal für die Organisation und einmal für die Mens
 
 ## 3.3 Die Regeln: DSGVO, BDSG und Landesrecht
 
-Drei Ebenen greifen ineinander:
+Datenschutz ist ein Grundrecht. Artikel 8 der EU-Grundrechtecharta schützt personenbezogene Daten ausdrücklich. In Deutschland leitete das Bundesverfassungsgericht 1983 im Volkszählungsurteil aus dem Grundgesetz das Recht auf **informationelle Selbstbestimmung** ab: Grundsätzlich entscheidet jeder selbst, wer seine Daten bekommt und wofür [14]. Daraus folgt die Grundregel, die alles Weitere erklärt: Personenbezogene Daten zu verarbeiten ist verboten, solange es keine Erlaubnis gibt.
+
+Drei Ebenen füllen das aus:
 
 | Regelwerk | Gilt für | Was steht darin? |
 |---|---|---|
@@ -93,9 +95,46 @@ Die DSGVO geht vor. Wo sie unmittelbar gilt, ist für das BDSG kein Platz [2]. A
 - Standorte aus dem WLAN: welches Telefon wann an welchem Zugangspunkt war
 - Protokolle von Webproxy, VPN, DNS und Türschließanlage
 
-Einen Namen durch eine Nummer zu ersetzen, heißt **Pseudonymisierung**. Das senkt das Risiko. Solange irgendwo eine Liste liegt, die Nummern und Namen verbindet, bleiben die Daten aber personenbezogen. Erst wenn niemand den Bezug mehr herstellen kann, sind sie *anonym*, und die DSGVO gilt nicht mehr.
+### Pseudonym oder anonym?
 
-Manche Angaben sind besonders heikel: Gesundheit, Religion, politische Meinung, Gewerkschaft, Sexualleben, Herkunft, biometrische und genetische Daten. Sie zu verarbeiten ist grundsätzlich verboten und nur in aufgezählten Ausnahmen erlaubt (Art. 9 DSGVO). Jonas' Protokoll enthielt solche Hinweise, ohne dass er danach gesucht hätte.
+Einen Namen durch eine Nummer zu ersetzen, heißt **Pseudonymisierung**. Das senkt das Risiko. Solange du die Liste hast, die Nummern und Namen verbindet, bleiben die Daten für dich aber personenbezogen. Gibst du sie *ohne* die Liste weiter, kommt es darauf an, ob der Empfänger die Personen mit vertretbaren Mitteln wiedererkennen kann. Kann er das nicht, sind sie für ihn nicht personenbezogen, für dich schon. So hat es der Europäische Gerichtshof 2025 entschieden [15].
+
+Bei der **Anonymisierung** kann niemand den Bezug mit vertretbarem Aufwand wiederherstellen. Dann gilt die DSGVO nicht mehr. Diese Schwelle liegt höher, als sie aussieht:
+
+| Verfahren im Protokoll | Ergebnis |
+|---|---|
+| Benutzername durch eine Zufallsnummer ersetzt, Zuordnung im Tresor | pseudonym |
+| IP-Adresse durch ihren Hashwert ersetzt | pseudonym. Es gibt nur gut vier Milliarden IPv4-Adressen, ein Rechner probiert alle durch |
+| Name entfernt, aber Abteilung, Alter und Arbeitszeit belassen | oft noch bestimmbar. In einem Büro mit zwölf Leuten genügt das |
+| Nur Summen: „412 gesperrte Zugriffe am Dienstag“ | anonym, solange die Gruppe groß genug ist |
+
+### Besonders geschützt: Art. 9 und Art. 10
+
+Zwei Arten von Daten sind so heikel, dass die gewöhnliche Erlaubnis nicht reicht.
+
+**Besondere Kategorien personenbezogener Daten** (special categories of personal data) zählt Art. 9 DSGVO auf: rassische und ethnische Herkunft, politische Meinung, Religion und Weltanschauung, Gewerkschaft, Gesundheit, Sexualleben und sexuelle Orientierung, genetische Daten sowie biometrische Daten, mit denen man jemanden eindeutig erkennt. Sie zu verarbeiten ist verboten, außer eine der zehn Ausnahmen in Absatz 2 greift [16]. Drei davon triffst du am ehesten:
+
+- Die Person hat *ausdrücklich* eingewilligt.
+- Das Arbeits- oder Sozialrecht verlangt es, zum Beispiel bei Krankmeldungen.
+- Es geht um Behandlung oder Arbeitsmedizin durch Menschen mit Schweigepflicht.
+
+Eine Ausnahme ersetzt die Rechtsgrundlage nach Art. 6 nicht. Du brauchst beides [17]. Und eine fehlt in der Liste: das berechtigte Interesse. Der übliche Grund für Sicherheitsprotokolle trägt hier also nicht.
+
+Das betrifft auch Systeme, die niemand dafür gebaut hat. Es genügt, dass sich die Angabe durch Nachdenken erschließen lässt. Der Europäische Gerichtshof hat 2024 schon die Bestellung eines rezeptfreien, aber apothekenpflichtigen Medikaments als Gesundheitsdatum eingestuft [18]. Jonas' Protokoll mit den Adressen von Klinikseiten und Beratungsstellen lag gefährlich nah daran.
+
+**Daten über Straftaten** regelt Art. 10. Angaben über Verurteilungen und Straftaten dürfen nur unter behördlicher Aufsicht verarbeitet werden oder wenn ein Gesetz es erlaubt und die Betroffenen schützt [16]. Ein berechtigtes Interesse allein reicht auch hier nicht. In der IT begegnet dir das an zwei Stellen: beim Führungszeugnis in der Bewerbungsmappe und bei der Akte zu einem Vorfall, in der ein Kollege als Verdächtiger steht. Ob schon der bloße Verdacht unter Art. 10 fällt, sagt der Wortlaut nicht. Behandle die Akte so, als täte er es. Einen guten Maßstab für Ermittlungen gegen Beschäftigte gibt § 26 Abs. 1 BDSG, auch wenn seine Anwendbarkeit umstritten ist (siehe unten): dokumentierte Anhaltspunkte und eine Abwägung [2].
+
+Für deine Arbeit folgt daraus:
+
+| Frage | Bei Daten nach Art. 9 und 10 |
+|---|---|
+| Schutzbedarf | Für die Betroffenen in der Regel hoch |
+| Verzeichnis | Nach geltendem Recht immer nötig, unabhängig von der Größe (Art. 30 Abs. 5) |
+| Folgenabschätzung | Bei *umfangreicher* Verarbeitung Pflicht, siehe Abschnitt 3.6 |
+| Maßnahmen | Bei Art. 9 nennt § 22 Abs. 2 BDSG Beispiele: Zugriff beschränken, Eingaben und Änderungen nachvollziehen, pseudonymisieren, verschlüsseln, Beteiligte schulen, Wirksamkeit prüfen [2] |
+| Beste Maßnahme | Gar nicht erst sammeln |
+
+> **Praxistipp:** Suche nach Freitextfeldern. In „Bemerkung“ steht früher oder später „kommt wegen Chemo erst um zehn“. Ein Auswahlfeld mit „später da“ hätte genügt.
 
 ### Sieben Grundsätze, in Technik übersetzt
 
@@ -190,21 +229,124 @@ Vergleiche das mit Abschnitt 3.1. Die Frage des Büroleiters hat jetzt eine kurz
 
 Art. 32 DSGVO verlangt Sicherheit, die dem Risiko *für die Betroffenen* angemessen ist, und nennt als Beispiele Pseudonymisierung, Verschlüsselung, belastbare Systeme, schnelle Wiederherstellung und regelmäßiges Prüfen der Wirksamkeit [7]. Im Alltag heißen sie **TOM**. Der Rest dieses Buchs liefert sie dir. Die Regelmatrix, der Nachweis der Rücksicherung und der vierteljährliche Scan gehören genau in diesen Ordner.
 
-Zwei verwandte Pflichten stehen in Art. 25: Datenschutz schon beim *Entwurf* mitdenken und die *Voreinstellung* sparsam wählen. Wer eine neue Software einführt, stellt deshalb vorher die Frage, was sie von Haus aus alles aufzeichnet und nach außen schickt.
+Wer mit Grundschutz++ arbeitet, findet dieselben Themen im Katalog wieder [19]:
+
+| Maßnahme | Im Buch | Grundschutz++ |
+|---|---|---|
+| Rollen und Berechtigungen | unten, 14.6, 15.2 und 15.6 | BER.4 Berechtigungsmanagement |
+| Verschlüsselte Übertragung | 5.3, 5.4 und Kapitel 11 | KONF.14.1, ASST.4.2 |
+| Verschlüsselte Speicherung | 5.5, 15.3 und 15.7 | KONF.3.2, KONF.11.8, NOT.4.8 |
+| Pseudonymisieren, anonymisieren | 3.3 | ASST.3.7, ASST.3.8 |
+| Löschen | unten und 1.2 | ASST.7 |
+| Protokolle beschränken | 3.2 und 16.2 | DET.3.5 |
+
+### Wer darf was? Das Berechtigungskonzept
+
+Ein **Berechtigungskonzept** (authorization concept) beantwortet für jeden Datenbestand zwei Fragen: Welche Rolle braucht ihn, und genügt Lesen? Rechte bekommt die Rolle, nie die einzelne Person. Für die Personaldaten des Büros passt es auf eine halbe Seite:
+
+| Rolle | Stammdaten | Gehalt | Krankmeldungen |
+|---|---|---|---|
+| Personalverwaltung | ändern | ändern | ändern |
+| Buchhaltung | lesen | lesen | nur Zahl der Fehltage |
+| Projektleitung | Name, Durchwahl | nein | nur „abwesend bis“ |
+| Alle anderen | Name, Durchwahl | nein | nein |
+| Administration | nur im Störungsfall, protokolliert | ebenso | ebenso |
+
+Die Spalte zu den Krankmeldungen zeigt den Unterschied zur reinen IT-Sicherheit. Die Projektleitung ist vertrauenswürdig und angemeldet. Trotzdem geht sie nur an, *dass* jemand fehlt, und nicht, warum.
+
+Drei Termine halten das Konzept am Leben: beim Eintritt eine Rolle vergeben, beim Wechsel die alte *entziehen*, einmal im Jahr die Liste mit den tatsächlichen Rechten vergleichen. Der mittlere wird gern vergessen. Der Auszubildende, der alle Abteilungen durchlaufen hat, darf dann am Ende mehr als die Chefin.
+
+### Verschlüsseln: unterwegs und im Regal
+
+„Die Daten sind verschlüsselt“ sagt wenig, solange niemand fragt, *wo* und *gegen wen*:
+
+| Art | Schützt vor | Schützt nicht vor |
+|---|---|---|
+| **Transportverschlüsselung** (encryption in transit), etwa TLS | Mitlesen und Verändern auf dem Weg | allem, was am Anfang und am Ende geschieht |
+| **Verschlüsselung ruhender Daten** (encryption at rest) auf dem ganzen Datenträger | Diebstahl und Verlust des ausgeschalteten Geräts, Resten auf alten Platten | Zugriffen auf das laufende System |
+| Verschlüsselung einzelner Dateien oder Felder, Schlüssel getrennt | auch Administratoren und Anbietern, die den Schlüssel nicht haben | Menschen, die den Schlüssel haben dürfen |
+
+Ein Server läuft das ganze Jahr. Verschlüsselte Platten helfen ihm deshalb gegen den Einbruch in den Serverraum, aber nicht gegen den Einbruch übers Netz. Bei Cloud-Diensten entscheidet, wer den Schlüssel hält. Liegt er beim Anbieter, kann der Anbieter lesen.
+
+Keine der drei Zeilen hilft gegen die eigene Organisation, die ihre Daten für einen neuen Zweck benutzt. Die Frage des Büroleiters aus Abschnitt 3.1 hätte auch das beste Verfahren brav entschlüsselt.
+
+Gute Verschlüsselung lohnt sich noch aus einem anderen Grund. Geht ein Notebook verloren und sind die Daten für den Finder unlesbar, müssen die Betroffenen in der Regel nicht benachrichtigt werden (Art. 34 Abs. 3 DSGVO) [16].
+
+### Von Anfang an und ab Werk
+
+Zwei verwandte Pflichten stehen in Art. 25. **Datenschutz durch Technikgestaltung** (privacy by design) heißt, die Grundsätze schon beim Entwurf einzubauen. Datenschutzfreundliche *Voreinstellungen* (privacy by default) heißen: Wer nichts anklickt, bekommt die sparsamste Fassung. Das gilt für die Menge der Daten, den Umfang der Verarbeitung, die Speicherfrist und den Kreis derer, die sie sehen [16].
+
+| Statt | besser |
+|---|---|
+| Geburtsdatum als Pflichtfeld | weglassen, oder nur „über 18: ja“ |
+| Neue Freigabe für alle sichtbar | sichtbar nur für die Projektgruppe |
+| Protokollstufe „alles“, Frist „unbegrenzt“ | nötige Felder, 90 Tage |
+| Nutzungsstatistik an den Hersteller eingeschaltet | ausgeschaltet, bis jemand sie begründet |
+| Kundendaten als Testdaten | erfundene Daten |
+
+Führst du eine neue Software ein, stell also *vorher* die Frage, was sie von Haus aus aufzeichnet und nach außen schickt.
 
 ### Verträge mit Dienstleistern
 
 Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [7]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel 18. Er ersetzt ihn nicht.
 
-### Löschen, das wirklich stattfindet
+### Das Löschkonzept
 
-Eine Frist im Dokument löscht nichts. Richte die Löschung als Programm ein und prüfe sie wie jede andere Maßnahme: Suche einmal im Quartal nach dem ältesten Eintrag. Ist er älter als erlaubt, hast du einen Befund.
+„Wir löschen, was wir nicht mehr brauchen“ ist ein Vorsatz. Ein **Löschkonzept** (deletion concept) nennt für jede Datenart eine Frist, ein Ereignis, mit dem sie beginnt, und einen Weg, wie gelöscht wird. Eine Anleitung dafür gibt die Norm DIN EN ISO/IEC 27555, die 2025 die bekannte DIN 66398 abgelöst hat [20].
 
-Denke auch an die Kopien: Datensicherungen, Auszüge auf dem eigenen Rechner, Ausdrucke. Für ausgemusterte Datenträger helfen die Schutzklassen aus Abschnitt 1.2.
+Zwei Kräfte ziehen an der Frist. Der Datenschutz sagt: löschen, sobald der Zweck entfällt. Handels- und Steuerrecht sagen: aufheben, und zwar mindestens so lange [21]:
+
+| Unterlagen | Frist | Grundlage |
+|---|---|---|
+| Bücher, Inventare, Jahresabschlüsse | 10 Jahre | § 257 HGB, § 147 AO |
+| Buchungsbelege, zum Beispiel Rechnungen | 8 Jahre | dieselben |
+| Handels- und Geschäftsbriefe, auch als E-Mail | 6 Jahre | dieselben |
+
+Die Uhr startet jeweils am Ende des Kalenderjahres. Eine Rechnung vom 3. März 2026 darf also erst nach dem 31. Dezember 2034 weg. Im Steuerrecht kann es länger dauern, solange die Unterlagen für eine noch offene Steuerfestsetzung wichtig sind. Banken und Versicherungen haben eigene Fristen.
+
+Die Aufbewahrungspflicht gilt nur für das genannte Dokument und nicht für alles, was daneben liegt. Mit der Rechnung musst du nicht das ganze Kundenkonto acht Jahre behalten. So sieht der Anfang für das Büro aus:
+
+| Datenart | Beginn | Frist | Danach |
+|---|---|---|---|
+| Sicherheitsprotokolle | Eintrag | 90 Tage | löschen, automatisch |
+| Unterlagen abgelehnter Bewerber | Zugang der Absage | 6 Monate | löschen |
+| Kundenkonto | Ende des letzten Auftrags | 3 Jahre | löschen, Rechnungen bleiben |
+| Rechnungen | Ende des Kalenderjahres | 8 Jahre | löschen, nach Rückfrage bei der Buchhaltung |
+| Datensicherungen | Erstellung | 90 Tage | überschreiben |
+
+Nur die Rechnungsfrist steht so im Gesetz. Die übrigen hat das Büro selbst gewählt und muss sie begründen. Bei den Bewerbungen geht das so: Wer sich diskriminiert fühlt, hat zwei Monate für die Beschwerde und danach drei Monate für die Klage [22]. Mit etwas Luft ergibt das sechs.
+
+Was für den Alltag nicht mehr gebraucht wird, aber noch aufbewahrt werden muss, wird *gesperrt*: Es wandert in ein Archiv, das nur die Buchhaltung öffnen kann. Aus dem Kundensystem verschwindet es.
+
+Statt zu löschen, darfst du auch anonymisieren, wenn es wirklich anonym ist. Aus drei Jahren Störungsmeldungen wird dann eine Statistik ohne Namen.
+
+**Eine Frist im Dokument löscht nichts.** Richte die Löschung als Programm ein und prüfe sie wie jede andere Maßnahme: Suche einmal im Quartal nach dem ältesten Eintrag. Ist er älter als erlaubt, hast du einen Befund. Denke auch an die Kopien: Datensicherungen, Auszüge auf dem eigenen Rechner, Ausdrucke. Führe eine Liste der gelöschten Kennungen, damit eine Rücksicherung sie nicht wiederbelebt. Für ausgemusterte Datenträger helfen die Schutzklassen aus Abschnitt 1.2.
 
 ### Rechte der Betroffenen
 
-Menschen dürfen fragen, was über sie gespeichert ist, dürfen Fehler berichtigen und unter Bedingungen löschen lassen. Die Antwort muss in der Regel innerhalb eines Monats kommen (Art. 12 DSGVO). Kläre vorher, wie du in deinen Systemen nach einer Person suchst. Am Tag der Anfrage ist es dafür zu spät.
+Menschen können verlangen, dass du etwas mit ihren Daten tust. Ob das gelingt, entscheidet sich in der Technik [16]:
+
+| Recht | Was die Person verlangen kann | Was dein System können muss |
+|---|---|---|
+| **Auskunft** (Art. 15) | Eine Kopie ihrer Daten, dazu Zweck, Empfänger, Speicherdauer und Herkunft | Alle Systeme nach einer Person durchsuchen und das Ergebnis ausgeben, ohne Daten Dritter |
+| **Berichtigung** (Art. 16) | Falsches korrigieren, Unvollständiges ergänzen | An *einer* Stelle ändern und die Änderung überall ankommen lassen |
+| **Löschung** (Art. 17), „Recht auf Vergessenwerden“ | Löschen, etwa wenn der Zweck entfallen, die Einwilligung widerrufen oder die Verarbeitung unrechtmäßig ist | Einzelne Personen löschen, ohne die Datenbank zu beschädigen. Aufbewahrungspflichten erkennen und dann sperren |
+| **Einschränkung** (Art. 18) | Daten behalten, aber nicht benutzen, solange zum Beispiel ihre Richtigkeit strittig ist | Ein Sperrkennzeichen, das alle Auswertungen beachten |
+| **Datenübertragbarkeit** (Art. 20) | Die *selbst bereitgestellten* Daten in einem strukturierten, gängigen, maschinenlesbaren Format | Ausgabe als JSON, XML oder CSV. Ein PDF ist schwer weiterzuverarbeiten und taugt kaum |
+| **Widerspruch** (Art. 21) | Verarbeitung auf Grundlage berechtigter Interessen beenden. Bei Werbung ohne Begründung | Eine Person vom Verfahren ausnehmen |
+
+Kein Recht gilt grenzenlos. Eine Rechnung wird nicht gelöscht, solange das Steuerrecht sie verlangt (Art. 17 Abs. 3). Die Übertragbarkeit gibt es nur, wenn die Daten automatisiert und aufgrund einer Einwilligung oder eines Vertrags verarbeitet werden. Protokolle, die auf berechtigtem Interesse beruhen, gehören nicht dazu. Bei der Auskunft dürfen Daten außen vor bleiben, die nur noch in der Datensicherung liegen, wenn der Aufwand unverhältnismäßig wäre und die Sicherung technisch zu nichts anderem dient (§ 34 BDSG) [2]. Halte solche Ablehnungen mit Gründen fest.
+
+Ein fester Ablauf erspart Hektik:
+
+1. **Eingang notieren.** Die Antwort muss spätestens nach einem Monat draußen sein. In schwierigen Fällen sind zwei weitere Monate möglich, wenn du das im ersten Monat mit Begründung mitteilst (Art. 12).
+2. **Identität klären,** aber nur bei begründeten Zweifeln. Wer Auskünfte an jeden schickt, der danach fragt, hat eine Datenpanne mit Begleitschreiben.
+3. **Suchen.** Die Liste der Systeme liefert das Verzeichnis.
+4. **Prüfen,** ob Pflichten oder Rechte anderer entgegenstehen. Das entscheidet nicht die Administration.
+5. **Ausführen und Empfänger informieren.** Wer die Daten von euch bekommen hat, muss von Berichtigung, Löschung und Einschränkung erfahren (Art. 19).
+6. **Nachweisen.** Festhalten, was wann geschah, ohne die gelöschten Daten dabei zu wiederholen.
+
+Spiele das einmal mit deinem eigenen Namen durch. Am Tag der ersten echten Anfrage ist es dafür zu spät.
 
 ### Wenn etwas passiert
 
@@ -284,17 +426,105 @@ Kein Eintrag in der zweiten Spalte handelt vom Büro. Fällt dir beim Ausfüllen
 
 > **Zum Stand:** Die EU verhandelt unter dem Namen *Digital Omnibus* über Änderungen der DSGVO. Die Kommission will Pannen nur noch bei voraussichtlich hohem Risiko und binnen 96 statt 72 Stunden melden lassen und die nationalen DSFA-Listen durch eine europäische ersetzen [10]. Der Rat unterstützt das seit dem 21. Oktober 2026 im Grundsatz [11]. Im Parlament lag im Oktober 2026 erst ein Berichtsentwurf der Ausschüsse vor [12]. Es gilt also das bisherige Recht.
 
-## 3.7 Übung: Dein erstes Verzeichnis
+## 3.7 Eine Risikoanalyse, zwei Fragen
+
+Das Planungsbüro will die Personalakten digitalisieren und bei einem Cloud-Anbieter ablegen. Es gibt zwei Besprechungen. In der einen füllt Jonas die Risikoliste aus Kapitel 1 aus. In der anderen arbeitet die externe Datenschutzbeauftragte an der Folgenabschätzung. Beide Listen enthalten den Punkt „Verschlüsselung“, beide haben einen Termin und einen Zuständigen, und es sind nicht dieselben. Die Chefin fragt, ob sie das jetzt zweimal bezahlt.
+
+Eine brauchbare Eselsbrücke lautet: Der Datenschutz fragt, *was wem passieren kann*, die IT-Sicherheit, *wie man es löst*. Beide treffen sich bei den Maßnahmen. Das erklärt, warum sich eine gemeinsame Analyse lohnt. Es ist aber zu einfach, um danach zu arbeiten:
+
+- Auch die IT-Sicherheit fragt zuerst, was passieren kann. Sie meint nur jemand anderen: die Organisation.
+- Auch der Datenschutz bringt eigene Lösungen mit. Weglassen, Trennen und Löschen stehen in keiner Firewall.
+- Manche Risiken sieht nur eine Seite. Der erlaubte Gebrauch durch die eigene Organisation ist für die Beschäftigten ein Risiko und für die klassische IT-Sicherheit keines.
+
+Das BSI unterscheidet deshalb in seinem früheren Baustein `CON.2 Datenschutz` vier Arten von Risiken [23]. In einfachen Worten:
+
+| | Was ist das Problem? | Beispiel Personalakte |
+|---|---|---|
+| **A** | Das Vorhaben selbst greift zu tief ein | Jede Krankheit wird mit Diagnose erfasst |
+| **B** | Die Schutzmaßnahmen des Datenschutzes fehlen oder wirken nicht | Niemand löscht nach dem Austritt |
+| **C** | Die Maßnahmen der IT-Sicherheit fehlen oder wirken nicht | Das Notebook der Personalverwaltung ist unverschlüsselt |
+| **D** | Die Sicherheitsmaßnahme verletzt selbst den Datenschutz | Ein Protokoll verrät, wer wann wessen Akte geöffnet hat, und jeder kann es lesen |
+
+Nur bei C sind beide Fachgebiete von allein einer Meinung.
+
+### So läuft die gemeinsame Analyse
+
+![Ablauf der gemeinsamen Analyse: beschreiben, rechtliche Prüfung, Szenarien, zwei getrennte Bewertungen, eine Maßnahmenliste, zwei verschiedene Regeln für das Restrisiko](../images/gemeinsame-analyse.svg)
+
+*Abbildung 3.3: Gemeinsam sind Beschreibung, Szenarien und Maßnahmen. Getrennt bleiben die Bewertung und die Entscheidung über den Rest.*
+
+1. **Einmal beschreiben.** Netzplan, Datenarten, Beteiligte, Dienstleister. Der Eintrag im Verzeichnis und die Bestände aus Kapitel 1 sind dieselbe Welt. Der BSI-Standard 300-1 nennt das Verzeichnis sogar als Quelle, um Geschäftsprozesse zu finden [19].
+2. **Zuerst die Rechtsfrage.** Gibt es einen Zweck, eine Rechtsgrundlage und bei Art. 9 und 10 eine Ausnahme? Ein Nein ist kein Risiko, das man mit Technik verringert. Es stoppt das Vorhaben, bis es geändert ist.
+3. **Szenarien gemeinsam sammeln.** Benutze die Satzform aus Abschnitt 1.3 und nimm den Fall hinzu, dass alles wie geplant läuft. Gehe dafür die sieben Gewährleistungsziele durch, nicht nur die ersten drei.
+4. **Zweimal bewerten.** Jedes Szenario bekommt eine Einstufung für die Organisation und eine für die Menschen. Bilde keinen Mittelwert. „Hoch für die Beschäftigten, gering für uns“ ergibt nicht „mittel“, sondern hohen Handlungsbedarf.
+5. **Eine Maßnahmenliste führen.** Jede Maßnahme steht einmal darin, mit allen Risiken, gegen die sie wirkt, einer zuständigen Person, einem Termin und einem Nachweis. Danach prüfen beide Seiten: Schafft sie ein neues Risiko?
+6. **Nach zwei Regeln entscheiden.** Dazu gleich mehr.
+
+### Das Beispiel: die digitale Personalakte
+
+| Nr. | Was kann passieren? | Organisation | Menschen | Maßnahme |
+|---|---|---|---|---|
+| 1 | Ein Dieb nimmt das Notebook der Personalverwaltung mit und liest die Akten | mittel | hoch | M1 Datenträger verschlüsseln |
+| 2 | Jemand liest die Übertragung zum Anbieter mit | mittel | hoch | M2 nur TLS 1.2 und 1.3 |
+| 3 | Der Anbieter oder ein Einbrecher bei ihm liest die Akten | mittel | hoch | M3 Dateien vor dem Hochladen verschlüsseln, Schlüssel im Büro |
+| 4 | Erpresser verschlüsseln die Ablage, Gehälter bleiben aus | hoch | mittel | M4 getrennte Datensicherung |
+| 5 | Die Projektleitung sieht Krankmeldungen und verteilt danach die Aufgaben | gering | hoch | M5 Berechtigungskonzept |
+| 6 | Akten bleiben zehn Jahre nach dem Austritt liegen | gering | mittel | M6 Löschkonzept |
+
+Lies zuerst die Zeilen 1 bis 3. Hier führt der Wunsch, dass nichts abfließt, und der Wunsch, dass niemand mitliest, auf beiden Seiten zur Verschlüsselung. Es sind aber *drei* Maßnahmen gegen drei verschiedene Leser. Ein einziges Häkchen bei „Verschlüsselung“ verdeckt, welche davon fehlt.
+
+Die Zeilen 5 und 6 hätte die IT-Sicherheit allein mit „gering“ abgehakt. Zeile 4 hätte der Datenschutz allein womöglich zu niedrig eingestuft.
+
+Die Frage nach neuen Risiken fördert drei Nebenwirkungen zutage. M4 legt Kopien an, die M6 löschen will. Deshalb laufen die Sicherungen nach 90 Tagen ab, und gelöschte Akten werden nach einer Rücksicherung erneut gelöscht. M5 braucht ein Zugriffsprotokoll, und das ist wieder eine Verarbeitung personenbezogener Daten mit eigenem Zweck und eigener Frist. Und M3 schafft ein Risiko für die Verfügbarkeit: Ist der Schlüssel weg, sind es die Akten auch.
+
+### Umsetzen oder annehmen?
+
+In Abschnitt 1.7 durfte die Leitung ein Restrisiko annehmen. Das gilt weiter, aber nur für ihre *eigenen* Risiken. Die Risiken der Beschäftigten trägt sie nicht selbst, also kann sie auch nicht einfach darauf verzichten, sie zu verringern.
+
+| Was bleibt übrig? | Wer entscheidet, und wie? |
+|---|---|
+| Risiko für die Organisation | Die Leitung darf es annehmen: schriftlich, mit Grund und Termin für die nächste Prüfung |
+| Nicht erfülltes MUSS in Grundschutz++ | Annehmen ist ausgeschlossen, sagt der Standard 300-1 [19] |
+| Geringes oder mittleres Risiko für Menschen | Die Leitung begründet schriftlich, warum der Schutz angemessen ist, und fragt vorher die Datenschutzbeauftragte |
+| Hohes Risiko für Menschen | Vorhaben ändern oder aufgeben. Will die Organisation daran festhalten, fragt sie vor dem Start die Aufsichtsbehörde (Art. 36 DSGVO) |
+| Fehlende Rechtsgrundlage | Nichts zu entscheiden. Das ist ein Rechtsverstoß und kein Restrisiko |
+
+Die Aufsichtsbehörde hat für ihre Antwort bis zu acht Wochen Zeit und kann um sechs verlängern [16]. Das gehört in den Projektplan.
+
+Auch *übertragen* lässt sich das Risiko der Menschen nicht. Eine Versicherung ersetzt dem Büro einen Schaden. Der Kollegin, deren Diagnose im Netz steht, hilft sie nicht. Der bayerische Datenschutzbeauftragte lässt im Datenschutz deshalb nur zwei Wege gelten: verringern oder vermeiden [24].
+
+> **Merksatz:** Eigene Risiken kann die Organisation annehmen. Fremde muss sie vermeiden oder auf ein angemessenes Maß verringern.
+
+### Gibt es Rahmenwerke dafür?
+
+Ja, und fast alle bauen eine Brücke zwischen zwei Verfahren, statt sie zu verschmelzen:
+
+| Rahmenwerk | Was es verbindet | Wofür es taugt |
+|---|---|---|
+| **Standard-Datenschutzmodell** mit IT-Grundschutz | Dieselben drei Schutzziele, vier weitere und ein eigener Abschnitt zum Zusammenspiel [1]. Der frühere Baustein `CON.2` baut die Brücke von der anderen Seite [23] | In Deutschland die erste Wahl, kostenlos |
+| **Grundschutz++** | Nennt den Datenschutz als Schnittstelle, hat aber keinen eigenen Teil dafür. Das Risikoregister verlangt Vertraulichkeit, Integrität und Verfügbarkeit *mindestens*, du darfst also Ziele ergänzen [19] | Als Gerüst für Register, Zuständige und Freigaben |
+| **NIST Privacy Framework 1.1** (Dezember 2026) mit dem Cybersecurity Framework 2.0 | Zeichnet beide Risiken als zwei Kreise, die sich überschneiden. Aufbau und Teile des Inhalts sind abgestimmt [25] | Am klarsten in der Idee. Es kennt die DSGVO nicht und lässt das Annehmen eher zu |
+| **ISO/IEC 27701:2025** mit 27001 | Ein Managementsystem für Datenschutz, das zu dem für Informationssicherheit passt [26] | Für Firmen, die ein Zertifikat brauchen |
+| **ISO/IEC 27557** und **29134** | 27557 ordnet Datenschutzrisiken in das Risikomanagement der Organisation ein, 29134 leitet durch eine Folgenabschätzung [26] | Zum Nachschlagen, kostenpflichtig |
+| **LINDDUN** neben STRIDE | Zwei Fragelisten für Bedrohungen am selben Datenflussbild, eine für Datenschutz, eine für Sicherheit [27] | Für Teams, die selbst Software entwickeln |
+
+Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein warnt davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Der Vortrag empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [28]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
+
+Für ein kleines Projekt genügt eine Tabelle mit den Spalten von oben. Benutze die sieben Ziele des Standard-Datenschutzmodells zum Fragen und das Risikoregister zum Nachhalten. Das ist unser Vorschlag und keine zertifizierte Methode. Ist eine Folgenabschätzung Pflicht, muss die Tabelle zusätzlich alle vier Bestandteile aus Abschnitt 3.6 abdecken.
+
+## 3.8 Übung: Dein erstes Verzeichnis
 
 Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webproxy, das VPN, den WLAN-Controller, die Türschließanlage oder eine Kamera. Hast du keines, nimm das Gast-WLAN des Planungsbüros. Es speichert je Gerät die Hardwareadresse, den Zugangspunkt und die Zeit, bisher ohne Frist.
 
 **Schritt 1: Nachsehen (15 Minuten).** Finde heraus, was das System *wirklich* speichert. Verlass dich nicht auf das Handbuch, sieh dir einen Eintrag an. Bei fremden Systemen brauchst du dafür die Erlaubnis aus Kapitel 2.
 
-**Schritt 2: Verzeichnis (20 Minuten).** Fülle die Tabelle aus Abschnitt 3.5 aus. Streiche danach jedes Datenfeld, für das du beim Zweck keinen Satz findest.
+**Schritt 2: Verzeichnis (20 Minuten).** Fülle die Tabelle aus Abschnitt 3.5 aus. Streiche danach jedes Datenfeld, für das du beim Zweck keinen Satz findest. Prüfe, ob sich aus den übrigen etwas nach Art. 9 ablesen lässt.
 
 **Schritt 3: Schwellwertanalyse (15 Minuten).** Gehe die drei Stufen durch und schreibe das Ergebnis mit Begründung auf.
 
 **Schritt 4: Zwei Einstufungen (10 Minuten).** Bestimme den Schutzbedarf der Daten einmal für die Organisation und einmal für die Betroffenen.
+
+**Schritt 5: Gemeinsame Analyse (20 Minuten).** Schreibe drei Szenarien in eine Tabelle wie in Abschnitt 3.7. Mindestens eines soll ohne Angreifer auskommen. Trage beide Einstufungen, eine Maßnahme und den Nachweis ein, und entscheide, was mit dem Rest geschieht.
 
 <details>
 <summary>Musterlösung für das Gast-WLAN</summary>
@@ -305,6 +535,16 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 
 **Schutzbedarf:** Für das Büro normal. Für die Gäste ebenfalls normal, solange nur sieben Tage gespeichert werden. Bei einem Jahr ließe sich ablesen, wer wann mit wem im Haus war. Dann wäre er hoch.
 
+**Gemeinsame Analyse:**
+
+| Was kann passieren? | Organisation | Menschen | Maßnahme | Nachweis |
+|---|---|---|---|---|
+| Ein Gast nutzt den Anschluss für Betrug, und niemand kann es zuordnen | mittel | gering | Zugangspunkt und Zeit 7 Tage speichern | Testgerät im Protokoll gefunden |
+| Jemand liest aus dem Protokoll ab, wer wann im Haus war | gering | mittel | Zugriff nur für zwei Personen, Löschung nach 7 Tagen | Ältester Eintrag ist höchstens 7 Tage alt |
+| Ein anderer Gast greift ein Gerät im selben Netz an | gering | mittel | Geräte voneinander trennen (Kapitel 12) | Zwei Testgeräte erreichen sich nicht |
+
+Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere löschen. Sieben Tage sind der Kompromiss. Die Restrisiken für die Gäste stuft das Büro als gering ein und hält den Grund fest.
+
 </details>
 
 ### So prüfst du deine Lösung
@@ -313,16 +553,20 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 - Zu jedem gespeicherten Feld gibt es einen Grund.
 - Die Löschfrist setzt ein Programm durch, und du hast den ältesten Eintrag nachgesehen.
 - Die Schwellwertanalyse nennt ein Ergebnis, eine Begründung und ein Datum.
-- Deine Risiken beschreiben den Schaden für Menschen, nicht für die Organisation.
+- In der Spalte „Menschen“ steht der Schaden für Menschen und nicht der Imageschaden der Organisation.
+- Kein Mittelwert: Beide Einstufungen stehen nebeneinander, und die Maßnahme richtet sich nach der höheren.
 
-## 3.8 Zusammenfassung
+## 3.9 Zusammenfassung
 
 - IT-Sicherheit schützt die Organisation, Datenschutz schützt die Menschen hinter den Daten. Beide nutzen oft dieselben Maßnahmen.
 - Auch ein perfekt gesichertes System kann den Datenschutz verletzen, wenn der Zweck fehlt oder überdehnt wird.
 - Die DSGVO gilt unmittelbar. Das BDSG ergänzt sie für private Stellen und Bundesbehörden, Landesgesetze für Hochschulen und Behörden der Länder.
-- Zweck, Umfang und Löschfrist werden festgelegt, bevor gesammelt wird.
+- Für besondere Kategorien (Art. 9) und Straftaten (Art. 10) reicht ein berechtigtes Interesse nicht. Auch Daten, aus denen man so etwas nur erschließt, können darunterfallen.
+- Zweck, Umfang und Löschfrist werden festgelegt, bevor gesammelt wird. Das Löschkonzept beachtet auch die Aufbewahrungspflichten.
+- Rechte der Betroffenen lassen sich nur erfüllen, wenn die Systeme nach Personen suchen, ändern, löschen und ausgeben können.
 - Die DSK ist der Zusammenschluss der Aufsichtsbehörden. Ihre Papiere sind keine Gesetze, zeigen aber, wie die Aufsicht denkt.
 - Eine DSFA ist eine Risikoanalyse aus Sicht der Betroffenen. Ob du sie brauchst, klärt die Schwellwertanalyse, und auch ein Nein wird begründet.
+- In einem Projekt reichen eine Beschreibung, eine Szenarienliste und eine Maßnahmenliste. Bewertet wird zweimal, und hohe Risiken für andere Menschen kann die Leitung nicht einfach annehmen.
 
 ### Kontrollfragen
 
@@ -331,6 +575,9 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 3. Ein Büro mit acht Leuten sagt: „Das Verzeichnis gilt erst ab 250 Beschäftigten.“ Stimmt das?
 4. Ist ein Beschluss der DSK für dein Unternehmen verbindlich?
 5. Warum genügt es bei einer DSFA nicht, das Risiko „Imageschaden“ zu bewerten?
+6. Eine Kundin verlangt, alle ihre Daten zu löschen, auch die Rechnung von 2025. Was tust du?
+7. Alle Datenträger im Büro sind verschlüsselt. Welche Risiken aus der Tabelle in Abschnitt 3.7 bleiben davon unberührt?
+8. Für die Beschäftigten bleibt ein hohes Risiko. Die Chefin sagt: „Das nehme ich auf meine Kappe.“ Geht das?
 
 <details>
 <summary>Antworten</summary>
@@ -340,12 +587,15 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 3. Nach dem Recht vom Dezember 2026 nicht. Die Ausnahme greift nicht, wenn Daten mehr als gelegentlich verarbeitet werden. Schon Lohnabrechnung und Protokolle laufen ständig. Die bereits beschlossene Lockerung würde das Büro weitgehend befreien, sobald sie in Kraft ist.
 4. Nein, er bindet nur die Mitglieder der DSK. Er zeigt aber, wie deine Aufsichtsbehörde den Fall voraussichtlich beurteilt.
 5. Das ist ein Schaden für die Organisation. Die DSFA fragt nach den Folgen für die Betroffenen, zum Beispiel Nachteile im Beruf, finanzielle Verluste oder Bloßstellung.
+6. Alles löschen, wofür kein Grund mehr besteht. Die Rechnung bleibt bis Ende 2033 gesperrt im Archiv, weil § 147 AO acht Jahre verlangt. Die Kundin bekommt binnen eines Monats eine Antwort, die das erklärt.
+7. Alle bis auf das erste. Am deutlichsten sind die Zeilen 5 und 6: Die Projektleitung ist angemeldet und bekommt alles entschlüsselt, und zu lange gespeicherte Akten bleiben auch verschlüsselt zu lange gespeichert.
+8. Nein. Es ist nicht ihr Risiko. Sie kann das Vorhaben ändern, es aufgeben oder vor dem Start die Aufsichtsbehörde fragen.
 
 </details>
 
 ### Neue Begriffe
 
-Datenschutz, Personenbezogene Daten, Pseudonymisierung, DSGVO, BDSG, Zweckbindung, Datenminimierung, Gewährleistungsziel, Standard-Datenschutzmodell, Verzeichnis von Verarbeitungstätigkeiten, TOM, Auftragsverarbeitung, Datenschutzkonferenz, Datenschutz-Folgenabschätzung, Schwellwertanalyse. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Datenschutz, Informationelle Selbstbestimmung, Personenbezogene Daten, Besondere Kategorien personenbezogener Daten, Pseudonymisierung, Anonymisierung, DSGVO, BDSG, Zweckbindung, Datenminimierung, Gewährleistungsziel, Standard-Datenschutzmodell, Verzeichnis von Verarbeitungstätigkeiten, TOM, Berechtigungskonzept, Transportverschlüsselung, Verschlüsselung ruhender Daten, Datenschutz durch Technikgestaltung, Löschkonzept, Auftragsverarbeitung, Datenschutzkonferenz, Datenschutz-Folgenabschätzung, Schwellwertanalyse. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
@@ -366,3 +616,18 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 11. Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
 12. Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
 13. Rat der EU: Verordnung „Omnibus IV“, PE-CONS 49/26, Verfahren 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; Tagesordnung der A-Punkte vom 11. Dezember 2026, Dokument 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
+14. Bundesbeauftragte für den Datenschutz und die Informationsfreiheit: Die Grundlagen des Datenschutzrechts, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Bundesverfassungsgericht, Urteil vom 15. Dezember 1983, 1 BvR 209/83 u. a., Leitsatz 1, <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
+15. Europäischer Gerichtshof, Urteil vom 4. September 2025, C-413/23 P, Rn. 76 bis 86, <https://www.uni-bamberg.de/fileadmin/datenschutz/Gerichtsentscheidungen/EuGH-Urteil_vom_04.09.2025_-_Rechtssache_C-413-23_P.pdf>. Es erging zur Datenschutzverordnung für die Organe der EU (2018/1725), die denselben Begriff verwendet. Zu anonymen Daten: Erwägungsgrund 26 DSGVO
+16. DSGVO, Art. 9, 10, 12, 15 bis 21, 25, 34 und 36, einzeln unter <https://lxgesetze.de/dsgvo/9> (die Zahl am Ende ist der Artikel)
+17. Datenschutzkonferenz: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten, Stand 27. März 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
+18. Europäischer Gerichtshof, Urteil vom 4. Oktober 2024, C-21/23 (Lindenapotheke), Pressemitteilung Nr. 159/24, <https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-10/cp240159en.pdf>
+19. BSI-Standard 300-1: Methodik Grundschutz++, Version 1.0, 20. Oktober 2026, Abschnitt 4 und Anhang 3 (Kriterien 14, 15, 27 bis 30), <https://www.bsi.bund.de/dok/grundschutz-plus-plus>; Anwenderkatalog Grundschutz++, abgerufen am 23. Dezember 2026, darin zum Datenschutz als Schnittstelle GC.9.1, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>, Lizenz CC BY-SA 4.0
+20. DIN EN ISO/IEC 27555:2025-09, Leitlinien zur Löschung personenbezogener Daten, Ersatz für DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. Der Text der Norm lag nicht vor.
+21. § 257 HGB, <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>
+22. § 15 Abs. 4 AGG, <https://www.gesetze-im-internet.de/agg/__15.html>; § 61b ArbGG, <https://www.gesetze-im-internet.de/arbgg/__61b.html>
+23. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein CON.2 Datenschutz, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/03_CON_Konzepte_und_Vorgehensweisen/CON_2_Datenschutz_Edition_2023.pdf?__blob=publicationFile&v=3>
+24. Bayerischer Landesbeauftragter für den Datenschutz: Risikoanalyse und Datenschutz-Folgenabschätzung, Version 1.0, 1. Mai 2022, Kapitel IV.5, <https://www.datenschutz-bayern.de/dsfa/OH_Risiko.pdf>. Zu Schäden und Risikostufen auch: Datenschutzkonferenz, Kurzpapier Nr. 18, 26. April 2018, <https://lfd.niedersachsen.de/download/130405>
+25. NIST: Privacy Framework 1.1 (CSWP 40), 8. Dezember 2026, Abschnitt 1.2, <https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf>
+26. ISO/IEC 27701:2025, <https://www.iso.org/standard/27701>; ISO/IEC 27557:2022, <https://www.iso.org/standard/71675.html>; ISO/IEC 29134:2023, <https://www.iso.org/standard/86012.html>. Ausgewertet wurden nur die Beschreibungen der ISO, nicht die Normtexte.
+27. MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
+28. Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>

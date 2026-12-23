@@ -25,7 +25,8 @@ circumstances, not one mistake. The firewall worked without a fault.
 - The threat model with four questions, and drawing boundaries.
 - Risk rating with the four levels of frequency and damage and the matrix from
   BSI-Standard 200-3; a column "Einstufung" and a column "Nachweis".
-- Four ways to treat a risk, defence in depth, cost against benefit.
+- Four ways to treat a risk, defence in depth, cost against benefit. Management can
+  accept only risks it carries itself; for harm to other people point to section 3.7.
 - Security as a cycle. Then Grundschutz++: BSI-Standard 300-1, the user catalogue
   as an open OSCAL file, one query with `jq`, a small mapping table to the chapters
   of this book, and a box on how long the old Kompendium still counts. Count the

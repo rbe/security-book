@@ -18,7 +18,8 @@ with the same weak password. Whoever had it on the first had the other two for f
 ## What the chapter must cover
 - Attack surface and least privilege.
 - Seven steps: keep it current (table per system), leave out, access, rights
-  (`doas`, `sudo`), host firewall, data on the disk, logging and time.
+  (`doas`, `sudo`), host firewall, data on the disk (and why disk encryption does not
+  protect a running server, with a pointer to the table in 3.5), logging and time.
 - Measuring with Lynis and why the index is not a grade.
 - What is worth it on each system.
 - Shared drives: who must write here, and who must read; rights go to groups; one folder

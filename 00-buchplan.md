@@ -26,12 +26,12 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 
 ### Kapitel 3: Datenschutz und IT-Sicherheit
 - Datei: chapters/03-datenschutz/content/03-datenschutz.md
-- Lernziel: Der Leser kann für ein System das Verzeichnis ausfüllen und entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist.
-- Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Verzeichnis, technische und organisatorische Maßnahmen, Auftragsverarbeitung, Löschen, Schwellwertanalyse und Folgenabschätzung (DSFA)
+- Lernziel: Der Leser kann für ein System das Verzeichnis ausfüllen, entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist, und die Risiken eines Projekts für Organisation und Menschen gemeinsam analysieren.
+- Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Pseudonymisierung und Anonymisierung, besondere Kategorien und Straftaten (Art. 9 und 10), Verzeichnis, technische und organisatorische Maßnahmen mit Berechtigungskonzept, Verschlüsselung und Voreinstellungen, Auftragsverarbeitung, Löschkonzept mit Aufbewahrungsfristen, Rechte der Betroffenen, Schwellwertanalyse und Folgenabschätzung (DSFA), gemeinsame Risikoanalyse von Datenschutz und IT-Sicherheit
 - Voraussetzungen: Kapitel 1, 2
-- Übung: Für ein eigenes System Verzeichniseintrag und Schwellwertanalyse schreiben
-- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; dsfa.svg führt durch die Schwellwertanalyse
-- Umfang: 16 Seiten
+- Übung: Für ein eigenes System Verzeichniseintrag, Schwellwertanalyse und eine kleine gemeinsame Risikoanalyse schreiben
+- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; dsfa.svg führt durch die Schwellwertanalyse; gemeinsame-analyse.svg zeigt, was gemeinsam geschieht und was getrennt bleibt
+- Umfang: 28 Seiten
 
 ### Kapitel 4: Netzwerk und Kommandozeile
 - Datei: chapters/04-netzwerk-und-kommandozeile/content/04-netzwerk-und-kommandozeile.md

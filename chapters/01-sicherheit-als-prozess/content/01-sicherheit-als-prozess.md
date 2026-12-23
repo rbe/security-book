@@ -216,7 +216,7 @@ Für jedes Risiko gibt es vier Möglichkeiten. Die Reihenfolge entspricht der, i
 3. **Übertragen.** Jemand anderes trägt einen Teil, etwa eine Versicherung oder ein Dienstleister. Geld lässt sich so ersetzen, Vertrauen nicht. Auch die Verantwortung gegenüber Kunden bleibt in der Regel bei dir.
 4. **Annehmen.** Du kennst das Risiko und lebst damit, weil Abhilfe teurer wäre als der erwartete Schaden.
 
-Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule gehört diese Entscheidung zur Leitung, nicht zur Administration.
+Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule gehört diese Entscheidung zur Leitung, nicht zur Administration. Annehmen kann sie nur Risiken, die sie selbst trägt. Trifft der Schaden andere Menschen, etwa weil ihre Daten offenliegen, gelten strengere Regeln. Sie stehen in Abschnitt 3.7.
 
 > **Praxistipp:** Lass dir angenommene Risiken bestätigen, eine kurze E-Mail genügt. Das schützt dich im Ernstfall. Vor allem führt die Bitte um Bestätigung erstaunlich oft dazu, dass doch noch Geld für eine Maßnahme da ist.
 
