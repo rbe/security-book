@@ -30,7 +30,12 @@ passed. Detection worked; the way to a person was missing.
 - False alarms, missed attacks and the baseline; three questions for every alarm; six
   alarms to begin with.
 - Wazuh as the next step (check the current version).
-- From the alarm to a person: a note that says what to do.
+- From the alarm to a person: a note that says what to do, and one complete, tested path:
+  pflog to syslog on `fw` (a `crontab` line with `-s`, which survives a restart), a rule
+  in rsyslog on `wacht` that writes `alarm.log` and sends at most one mail in five
+  minutes (`ommail` to a local OpenSMTPD), and a daily report that names silent hosts and
+  proves that the mail path works.
+- Directories on `wacht` are named by sender address, not by the host name in the message.
 
 ## Outline
 - 16.1 Die Warnung, die niemand sah
@@ -48,6 +53,8 @@ passed. Detection worked; the way to a person was missing.
   - Sechs Alarme für den Anfang
 - 16.7 Rechner überwachen mit Wazuh
 - 16.8 Vom Alarm zum Menschen
+  - Der ganze Weg an einem Beispiel
+  - Der tägliche Beweis, dass der Weg noch steht
 - 16.9 Übung: Ein Alarm, der trifft
 - 16.10 Zusammenfassung
 
@@ -60,13 +67,16 @@ passed. Detection worked; the way to a person was missing.
   ständig. Dahinter sieht er, was durchkam.“
 
 ## Exercise
-Collect, detect, find a threshold, report the impossible, write the note for the
-alarm.
+Collect, detect, find a threshold, report the impossible, bring the alarm to a mailbox,
+write the note for the alarm.
 
-Parts as printed: Teil A: Sammeln (60 Minuten); Teil B: Erkennen (45 Minuten); Teil C: Abwägen (30 Minuten); Teil D: Das Unmögliche melden (30 Minuten); Teil E: Der Zettel (15 Minuten).
+Parts as printed: Teil A: Sammeln (60 Minuten); Teil B: Erkennen (45 Minuten); Teil C: Abwägen (30 Minuten); Teil D: Das Unmögliche melden (30 Minuten); Teil E: Bis zum Menschen (45 Minuten); Teil F: Der Zettel (15 Minuten).
 
 ## Take care
-pflog is not sent along by `syslogd`. Chapter 19 uses exactly this gap, so do not close it silently here.
+pflog is not sent along by `syslogd`; say so and close the gap openly in 16.8. Run the
+whole path, restart the firewall and trigger the alarm again. A line in `/etc/rc.local`
+did not survive the restart in the test. Chapter 19 checks this path and uses a missing
+forwarding as its example finding.
 
 ## New terms
 Protokollierung (logging), Angriffserkennung (intrusion detection, IDS),
@@ -83,3 +93,5 @@ Open each one again and check whether there is a newer version.
 - OpenBSD-Handbuchseite syslog.conf(5), <https://man.openbsd.org/syslog.conf.5>
 - Suricata User Guide, <https://docs.suricata.io>
 - Zeek Documentation, <https://docs.zeek.org>
+- OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
+- rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>

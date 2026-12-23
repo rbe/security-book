@@ -78,17 +78,19 @@ Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreif
 
 ### Eine einfache Sammelstelle im Labor
 
-Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage. `rsyslog` ist dort seit Kapitel 2 installiert, auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
+Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt 16.8. `rsyslog` ist seit Kapitel 2 in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
 
 ```text
 module(load="imtcp")
 input(type="imtcp" port="514")
-template(name="je_rechner" type="string" string="/var/log/entfernt/%HOSTNAME%/%$YEAR%-%$MONTH%-%$DAY%.log")
+template(name="je_rechner" type="string" string="/var/log/entfernt/%FROMHOST-IP%/%$YEAR%-%$MONTH%-%$DAY%.log")
 if ($fromhost-ip != "127.0.0.1") then {
     action(type="omfile" dynaFile="je_rechner")
     stop
 }
 ```
+
+Jeder Absender bekommt ein eigenes Verzeichnis, benannt nach seiner Adresse. Den Rechnernamen aus der Meldung nimmst du besser nicht. Den kann der Absender frei wählen, und OpenBSD schickt ihn in der Voreinstellung gar nicht mit.
 
 Auf den Absendern:
 
@@ -226,6 +228,83 @@ Handeln: Kein geplanter Grund? Server in die Tabelle <gesperrt>,
          Zustände beenden, NICHT ausschalten. Weiter mit Kapitel 20.
 ```
 
+### Der ganze Weg an einem Beispiel
+
+Bisher fehlen für diesen Alarm zwei Glieder. Das pflog liegt nur auf `fw`, denn `syslogd` verschickt es nicht von selbst. Und `wacht` sammelt, sagt aber niemandem Bescheid. Beides ergänzt du jetzt.
+
+**1. Das pflog weiterleiten.** `tcpdump` liest es mit, `logger` macht aus jeder Zeile eine gewöhnliche Meldung. Trage auf `fw` mit `crontab -e` als `root` eine Zeile ein:
+
+```text
+* * * * * -s /usr/sbin/tcpdump -n -e -l -i pflog0 2>/dev/null | /usr/bin/logger -t pf -p local0.info
+```
+
+Der Befehl läuft dauerhaft. `cron` versucht trotzdem jede Minute, ihn zu starten, und `-s` verhindert, dass er ein zweites Mal läuft [6]. So kommt die Weiterleitung nach einem Neustart oder Absturz von allein zurück. In unserem Test überlebte eine Startzeile in `/etc/rc.local` den Neustart *nicht*, und niemand hätte es gemerkt.
+
+**2. Die Regel und die Nachricht.** Auf `wacht` entsteht `/etc/rsyslog.d/05-alarm.conf`. Die Nummer 05 sorgt dafür, dass die Datei vor `10-empfang.conf` gelesen wird, denn dort endet die Verarbeitung mit `stop`:
+
+```text
+module(load="ommail")
+template(name="betreff" type="string" string="ALARM: DMZ will ins LAN")
+
+if ($programname == "pf" and $msg contains "block in on vio2"
+    and $msg contains " > 10.10.10.") then {
+    action(type="omfile" file="/var/log/alarm.log")
+    action(type="ommail" server="127.0.0.1" port="25"
+           mailfrom="wacht@localhost" mailto="jonas@localhost"
+           subject.template="betreff"
+           action.execOnlyOnceEveryInterval="300")
+}
+```
+
+Die letzte Zeile begrenzt die Nachrichten auf eine in fünf Minuten [7]. Ein Scan mit tausend Versuchen soll dich einmal wecken, nicht tausendmal. In `alarm.log` steht trotzdem jeder einzelne.
+
+**3. Auslösen.** Prüfe die Datei mit `rsyslogd -N1`, starte mit `systemctl restart rsyslog` neu und spiele auf `web` den Eindringling:
+
+```console
+$ nc -z -w 1 10.10.10.10 22
+```
+
+Wenige Sekunden später liegt auf `wacht` eine Nachricht im Postfach:
+
+```console
+# cat /home/jonas/Maildir/new/*
+...
+Subject: ALARM: DMZ will ins LAN
+...
+2026-12-23T08:32:08+00:00 10.10.10.1 pf: 08:32:08.089326 rule 0/(match) block in
+on vio2: 10.10.30.10.40292 > 10.10.10.10.22: S 2022041865:2022041865(0) win 64240 ...
+```
+
+**4. Aufs Telefon.** Im Labor endet der Weg in diesem Postfach. In einem echten Netz reicht `wacht` die Nachricht an ein Mailkonto weiter. Nimm dafür einen Anbieter, der vom eigenen Netz unabhängig ist, und lass dir dieses Konto auf dem Telefon mit Ton melden. In `/etc/smtpd.conf` ersetzt du die Zeile `action "relay" relay`:
+
+```text
+table zugang file:/etc/smtpd-zugang
+action "relay" relay host smtp+tls://buero@mail.anbieter.example:587 auth <zugang>
+```
+
+In `/etc/smtpd-zugang` steht eine Zeile mit `buero`, einem Leerzeichen und den Zugangsdaten in der Form `konto:passwort`. Lesen dürfen sie nur `root` und die Gruppe `opensmtpd`. In der Alarmregel trägst du bei `mailfrom` und `mailto` die echten Adressen ein. Diesen Umbau haben wir nur auf gültige Schreibweise geprüft, nicht mit einem Anbieter.
+
+### Der tägliche Beweis, dass der Weg noch steht
+
+Ein kaputter Alarmweg sieht genauso aus wie ein ruhiger Tag. Lass `wacht` deshalb jeden Morgen schreiben, auch wenn nichts war. Diese Datei liegt ausführbar unter `/etc/cron.daily/report`:
+
+```sh
+#!/bin/sh
+# Daily report by mail: proves that the mail path works and names silent hosts
+silent=$(for dir in /var/log/entfernt/*/; do
+    [ -n "$(find "$dir" -type f -mmin -1440)" ] || basename "$dir"
+done)
+alarms=$(grep -c "^$(date -d yesterday +%F)" /var/log/alarm.log 2>/dev/null)
+/usr/sbin/sendmail jonas <<END
+Subject: Daily report from $(hostname)
+
+Alarms yesterday: ${alarms:-0}
+Hosts silent for 24 hours: ${silent:-none}
+END
+```
+
+Damit ist auch der fünfte Alarm aus Abschnitt 16.6 erledigt: Der Bericht nennt Rechner, die seit einem Tag schweigen. Kommt der Bericht *selbst* nicht, ist das ebenfalls ein Alarm. Trage dir die Uhrzeit ein, zu der du ihn erwartest.
+
 ## 16.9 Übung: Ein Alarm, der trifft
 
 **Teil A: Sammeln (60 Minuten).** Richte `wacht` ein und lass `fw`, `gast` und `web` dorthin protokollieren. Ergänze Matrix und Regeln. Nachweis: Eine fehlgeschlagene SSH-Anmeldung auf `web` erscheint auf `wacht`.
@@ -236,7 +315,9 @@ Handeln: Kein geplanter Grund? Server in die Tabelle <gesperrt>,
 
 **Teil D: Das Unmögliche melden (30 Minuten).** Schreibe eine Regel ohne Schwelle, die nur bei etwas anschlägt, das laut deiner Matrix nie vorkommen darf. Löse sie aus.
 
-**Teil E: Der Zettel (15 Minuten).** Schreibe zu deinem besten Alarm den Zettel aus Abschnitt 16.8. Gib ihn jemandem, der nicht dabei war. Versteht die Person, was zu tun ist?
+**Teil E: Bis zum Menschen (45 Minuten).** Richte den Weg aus Abschnitt 16.8 ein und löse den Alarm aus. Unterbrich dann *ein* Glied deiner Wahl, zum Beispiel mit `systemctl stop rsyslog`, und lass jemanden anderen herausfinden, welches fehlt.
+
+**Teil F: Der Zettel (15 Minuten).** Schreibe zu deinem besten Alarm den Zettel aus Abschnitt 16.8. Gib ihn jemandem, der nicht dabei war. Versteht die Person, was zu tun ist?
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -249,7 +330,9 @@ Handeln: Kein geplanter Grund? Server in die Tabelle <gesperrt>,
 alert tcp 10.10.30.10 any -> [10.10.10.0/24,!10.10.10.20] any (msg:"LABOR DMZ will ins LAN"; flags:S,12; classtype:policy-violation; sid:1000003; rev:1;)
 ```
 
-Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewall sperrt den Versuch, Suricata meldet ihn trotzdem, weil es auf dem Absender läuft. Auf einem übernommenen Rechner könnte der Angreifer es abschalten. Denselben Alarm liefert unabhängig davon pflog auf `fw`.
+Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewall sperrt den Versuch, Suricata meldet ihn trotzdem, weil es auf dem Absender läuft. Auf einem übernommenen Rechner könnte der Angreifer es abschalten. Denselben Alarm liefert unabhängig davon das pflog auf `fw`, wenn du es wie in Abschnitt 16.8 weiterleitest.
+
+**Teil E:** Fange vorn an: Steht die Sperre im pflog? Läuft auf `fw` das `tcpdump` der Weiterleitung? Steht die Zeile auf `wacht` unter `/var/log/entfernt/10.10.10.1`? Steht sie in `alarm.log`? Erst danach suchst du beim Mailprogramm mit `journalctl -u opensmtpd`. Bleibt nur die zweite Nachricht aus, ist nichts kaputt: Innerhalb von fünf Minuten kommt absichtlich keine.
 
 </details>
 
@@ -258,6 +341,7 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 - Die Meldungen von drei Rechnern liegen auf `wacht` und tragen dieselbe Zeit.
 - Für jede Regel gibt es einen Test, der sie auslöst, mit Datum.
 - Eine Woche Alltagsbetrieb erzeugt höchstens zwei Fehlalarme.
+- Der Alarm aus Teil E liegt in einem Postfach, und nach einem Neustart von `fw` funktioniert er noch immer.
 - Zu jedem Alarm gibt es einen Zettel und eine zuständige Person.
 
 ## 16.10 Zusammenfassung
@@ -268,7 +352,7 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 - Suricata meldet Muster, Zeek schreibt mit, was geschah.
 - Jede Schwelle lässt langsame Angriffe durch. Regeln auf Unmögliches brauchen keine Schwelle.
 - Zu viele Alarme sind so gut wie keine.
-- Auch das Ausbleiben von Meldungen ist eine Meldung.
+- Auch das Ausbleiben von Meldungen ist eine Meldung. Ein täglicher Bericht beweist, dass der Weg zum Menschen noch steht.
 
 ### Kontrollfragen
 
@@ -302,5 +386,7 @@ Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu 
 3. OpenBSD-Handbuchseite syslog.conf(5), <https://man.openbsd.org/syslog.conf.5>
 4. Suricata User Guide, <https://docs.suricata.io>
 5. Zeek Documentation, <https://docs.zeek.org>
+6. OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
+7. rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>
 
-Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt.
+Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt 16.8 wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall.

@@ -65,7 +65,7 @@ The boss asks what happens if somebody comes in through the web server. Jonas ex
 
 ## Exercise
 Prove or refute the claim with one harmless connection attempt from `web`, find
-the missing link (pflog does not reach `wacht`), report, fix, repeat.
+the missing link (for example a forwarding of pflog that does not run), report, fix, repeat.
 
 Parts as printed: Teil A: Planen (30 Minuten); Teil B: Prüfen (45 Minuten); Teil C: Lücken finden (30 Minuten); Teil D: Berichten (30 Minuten); Teil E: Nachprüfen (30 Minuten).
 
