@@ -298,6 +298,19 @@ b.box(695, 190, 190, 75, ["A05 Eingabe wird", "zum Befehl"], "weiss", 0); b.lini
 b.box(15, 365, 870, 48, "Betrifft alles: A03 fremde Bestandteile, A06 der Entwurf, A09 Protokolle und Alarme", "grau", 0)
 b.speichern("18-anfrageweg.svg")
 
+# --- Kapitel 19
+b = Bild(900, 400, "Angriffskette mit Erkennung und Abwehr", "Vier Angriffsschritte nebeneinander: Passwortraten, Schwachstelle ausnutzen, Bewegung zwischen Zonen, Datenabfluss. Darunter steht je eine Erkennung und eine Abwehr.")
+b.text(12, 75, "Angriff", 16, True, anker="start"); b.text(12, 200, "Erkennung", 16, True, anker="start"); b.text(12, 330, "Abwehr", 16, True, anker="start")
+for i, (a, e, w) in enumerate(((["Passwortraten"], ["Fehlversuche,", "dann ein Erfolg", "Kapitel 16"], ["nur Schlüssel,", "Verbindungsgrenze", "Kapitel 10 und 15"]),
+    (["Schwachstelle", "ausnutzen"], ["ungewohntes", "Verhalten des", "Dienstes", "Kapitel 16"], ["Updates, wenige", "Dienste und Rechte", "Kapitel 15 und 17"]),
+    (["Bewegung", "zwischen Zonen"], ["laut Matrix", "unmögliche", "Verbindung", "Kapitel 10 und 16"], ["Zonen und", "Host-Firewalls", "Kapitel 8 bis 14"]),
+    (["Datenabfluss"], ["Menge, Ziel", "und Uhrzeit", "Kapitel 16"], ["ausgehend nur", "das Nötige", "Kapitel 8 und 9"]))):
+    x = 115 + i * 196
+    b.box(x, 30, 172, 80, a, "rot", 2); b.box(x, 145, 172, 105, e, "gelb", 0); b.box(x, 280, 172, 95, w, "gruen", 0)
+    b.linie((x + 86, 110), (x + 86, 145), pfeil=False, gestrichelt=True); b.linie((x + 86, 250), (x + 86, 280), pfeil=False, gestrichelt=True)
+    if i < 3: b.linie((x + 172, 70), (x + 192, 70))
+b.speichern("19-angriffskette.svg")
+
 # --- Kapitel 20
 b = Bild(900, 400, "Ablauf bei einem Sicherheitsvorfall", "Fünf Schritte: erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten. Oben die Aufgaben der Technik, unten die der Leitung.")
 s = (("1. Erkennen", ["Protokoll", "beginnen,", "bestätigen"], ["erreichbar", "sein, Stufe", "festlegen"]), ("2. Eindämmen", ["trennen,", "nicht", "ausschalten"], ["Abschaltung", "anordnen"]), ("3. Sichern", ["Speicher,", "Protokolle,", "Platten"], ["Meldungen,", "Anzeige,", "Fachleute"]), ("4. Herstellen", ["neu aufbauen,", "Daten zurück"], ["Reihenfolge", "festlegen,", "informieren"]), ("5. Auswerten", ["Ursache und", "Lücken"], ["Geld und", "Termine", "zusagen"]))

@@ -133,6 +133,14 @@
 18|Unsicherer Entwurf|insecure design|Fehler im Plan, den auch sauberes Programmieren nicht behebt.
 18|Sitzung|session|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.
 18|ASVS|Application Security Verification Standard|Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen.
+19|Penetrationstest|penetration test|Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme.
+19|Angriffssimulation|attack simulation|Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen.
+19|Exploit|exploit|Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt.
+19|Abbruchkriterium|stop criterion|Vorher festgelegtes Ereignis, bei dem ein Test sofort endet.
+19|Angriffskette|kill chain|Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen.
+19|MITRE ATT&CK|MITRE ATT&CK|Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken.
+19|Passwortraten|password guessing|Ausprobieren vieler Kennwörter für ein Konto oder eines Kennworts für viele Konten.
+19|Datenabfluss|exfiltration|Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz.
 20|Sicherheitsvorfall|security incident|Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde.
 20|Eindämmung|containment|Maßnahmen, damit ein Vorfall sich nicht ausbreitet.
 20|Beweissicherung|evidence preservation|Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.

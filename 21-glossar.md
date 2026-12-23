@@ -14,11 +14,17 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### A
 
+**Abbruchkriterium** (stop criterion). Vorher festgelegtes Ereignis, bei dem ein Test sofort endet. *Kapitel 19*
+
 **Adressfälschung** (spoofing). Versenden von Paketen mit falscher Absenderadresse. *Kapitel 9*
 
 **Angriffserkennung** (intrusion detection, IDS). Beobachtet Verkehr oder Rechner und meldet Auffälliges. *Kapitel 16*
 
 **Angriffsfläche** (attack surface). Alle Stellen, an denen ein Angriff ansetzen könnte. *Kapitel 15*
+
+**Angriffskette** (kill chain). Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen. *Kapitel 19*
+
+**Angriffssimulation** (attack simulation). Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen. *Kapitel 19*
 
 **Angriffsverhinderung** (intrusion prevention, IPS). Sitzt im Weg des Verkehrs und kann ihn unterbrechen. *Kapitel 16*
 
@@ -72,6 +78,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### D
 
+**Datenabfluss** (exfiltration). Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz. *Kapitel 19*
+
 **Datenminimierung** (data minimisation). Nur so viele Daten verarbeiten, wie der Zweck verlangt. *Kapitel 3*
 
 **Datenschutz** (data protection). Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann. *Kapitel 3*
@@ -97,6 +105,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Eindämmung** (containment). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Kapitel 20*
 
 **Errata** (errata). Nummerierte Korrekturen zu einer OpenBSD-Version. *Kapitel 17*
+
+**Exploit** (exploit). Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt. *Kapitel 19*
 
 ### F
 
@@ -184,6 +194,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Minimale Rechte** (least privilege). Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind. *Kapitel 15*
 
+**MITRE ATT&CK**. Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken. *Kapitel 19*
+
 **Mitschnitt** (packet capture). Aufzeichnung von Netzverkehr zur späteren Auswertung. *Kapitel 6*
 
 **Mitschnittfilter** (capture filter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Kapitel 6*
@@ -217,6 +229,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Paketweiterleitung** (IP forwarding). Einstellung, die einen Rechner zum Router macht. *Kapitel 9*
 
 **Passkey** (passkey). FIDO2-Zugang, der ein Passwort ersetzt, gespeichert auf einem Sicherheitsschlüssel, Telefon oder Rechner. *Kapitel 5*
+
+**Passwortraten** (password guessing). Ausprobieren vieler Kennwörter für ein Konto oder eines Kennworts für viele Konten. *Kapitel 19*
+
+**Penetrationstest** (penetration test). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Kapitel 19*
 
 **Personenbezogene Daten** (personal data). Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen. *Kapitel 3*
 

@@ -177,12 +177,12 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - Umfang: 24 Seiten
 
 ### Kapitel 19: Angriffe im Labor simulieren
-- Status: offen, nur Platzhalter mit Verweisen auf Prüfübungen; Begriffe dieses Kapitels fehlen deshalb im Glossar
+- Status: geschrieben ohne Anleitungen zum Eindringen
 - Datei: 19-angriffe-simulieren.md
-- Lernziel: Der Leser kann einen Test planen, im Labor durchführen und belegen, ob Schutz und Erkennung wirken.
-- Inhalte: Ablauf eines Penetrationstests, Umfang und Abbruchkriterien, MITRE ATT&CK als Landkarte; vier Szenarien mit je Angriff, Erkennung und Abwehr: Passwortraten gegen SSH, bekannte Schwachstelle auf einer Übungsmaschine (Metasploit), Bewegung zwischen Zonen, auffälliger ausgehender Verkehr; Testbericht
+- Lernziel: Der Leser kann einen Test planen, seine Grenzen festlegen und belegen, ob Schutz und Erkennung wirken.
+- Inhalte: Penetrationstest und Angriffssimulation, Testplan, Umfang und Abbruchkriterien, MITRE ATT&CK als Landkarte; vier Szenarien mit Erkennung, Abwehr und Nachweis: Passwortraten, bekannte Schwachstelle, Bewegung zwischen Zonen, Datenabfluss; Testbericht
 - Voraussetzungen: Kapitel 2, 7, 10, 15, 16, 17
-- Übung: Passwortraten gegen ein Testkonto simulieren, den Alarm nachweisen, mit `overload` sperren und den Test wiederholen
+- Übung: Prüfen, ob ein Verbindungsversuch aus der DMZ ins LAN gesperrt und gemeldet wird, das erste fehlende Glied beheben und nachprüfen
 - Diagramme: 19-angriffskette.svg ordnet jedem Angriffsschritt Erkennung und Abwehr zu, weil so Lücken sofort auffallen
 - Umfang: 24 Seiten
 
@@ -214,7 +214,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 | Glossar | 21 |
 | Werkzeuge: Analyse | 6, 7, 17 |
 | Werkzeuge: Überwachung | 10, 16 |
-| Werkzeuge: Angriffssimulation | 18, 19 |
+| Werkzeuge: Angriffssimulation | 18 |
 | nmap | 7; Anwendung in 8 bis 14 und 16 |
 | Firewall von außen prüfen | 9, 10, 13, 14 |
 | OWASP | 18 |
@@ -230,7 +230,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 | WLAN | 12, 14 |
 | Komplexe Netze (Hochschule) | 14 |
 | Kommandozeile Linux, Windows, macOS | 4, 13, 15 |
-| SVG-Diagramme | 1 bis 18, 20 |
+| SVG-Diagramme | 1 bis 20 |
 
 ## 3. Getroffene Entscheidungen
 
@@ -265,7 +265,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - **Kapitel 16:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
 - **Kapitel 17:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel 18:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
-- **Kapitel 19:** Penetrationstest (penetration test), Exploit (exploit), Payload (payload), Passwortraten (password guessing), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Datenabfluss (exfiltration)
+- **Kapitel 19:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
 - **Kapitel 20:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
 
 - **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 18). Die gepflegte Liste ist `tools/glossar.txt`.
@@ -291,8 +291,6 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | Wazuh | Überwachung | Hosts überwachen, Alarme auswerten | Agenten: Linux, Windows, macOS [PRÜFEN] | GPLv2 [PRÜFEN] | 16 |
 | ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [PRÜFEN] | Apache 2.0 [PRÜFEN] | 18 |
 | OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [PRÜFEN] | [PRÜFEN] | 18 |
-| Metasploit Framework | Angriffssimulation | Bekannte Schwachstellen im Labor nachstellen | [PRÜFEN] | BSD [PRÜFEN] | 19 |
-| Hydra | Angriffssimulation | Passwortraten gegen Testkonten | [PRÜFEN] | [PRÜFEN] | 19 |
 | pf, pfctl | Firewall | Paketfilter, Hauptbeispiel | OpenBSD; abweichend FreeBSD, macOS | [PRÜFEN] | 9, 10 |
 | nft, ufw, firewall-cmd | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | 13 |
 | New-NetFirewallRule, netsh advfirewall | Firewall | Windows-Firewall steuern | Windows | Teil von Windows | 13 |
