@@ -92,13 +92,14 @@ Diese Tabelle auszufüllen, ist mühsam und braucht Gespräche. Sie ist die eige
 | Haustechnik | 170 | `10.20.170.0/24` | Kameras, Türen, Klima |
 | Gäste | 180 | `10.20.180.0/24` | Besucher, fremdes eduroam |
 | Technikverwaltung | 190 | `10.20.190.0/24` | Virtualisierung, Sicherung, Switches, Firewalls |
-| Fernzugang | 200 | `10.20.200.0/24` | VPN |
+| Fernzugang Beschäftigte | 200 | `10.20.200.0/24` | VPN für Lehrende, Forschende und Verwaltung |
+| Fernzugang Studierende | 210 | `10.20.210.0/24` | VPN für Studierende |
 
 In Wirklichkeit gibt es Dutzende Labore und größere Netze. Das Muster bleibt dasselbe. Drei Entscheidungen tragen den Entwurf:
 
 **Jedes Labor ist eine eigene Zone.** Nicht „die Labore“. Ein befallener Messrechner in der Physik darf die Informatik nicht erreichen.
 
-**Der Fernzugang ist keine Abkürzung.** Wer per VPN kommt, landet in einer eigenen Zone mit den Rechten seiner *Rolle*. Studierende erreichen von zu Hause genau das, was sie auch vom Poolraum aus erreichen, und keinen Laborrechner.
+**Der Fernzugang ist keine Abkürzung.** Wer per VPN kommt, landet in einer eigenen Zone mit den Rechten seiner *Rolle*. Deshalb gibt es zwei Zonen für den Fernzugang, nicht eine. Das VPN liest aus der zentralen Anmeldung, zu welcher Gruppe das Konto gehört, und vergibt danach eine Adresse aus dem passenden Netz. Lägen alle im selben Netz, könnte die Firewall ein Studierendenkonto nicht von dem einer Professorin unterscheiden. Studierende erreichen von zu Hause genau das, was sie auch vom Poolraum aus erreichen, und keinen Laborrechner.
 
 **Technikverwaltung ist eine Insel.** Hinein führt nur ein **Sprungrechner** (jump host): ein einzelner, streng gepflegter Rechner, an dem man sich mit persönlichem Konto und zweitem Faktor anmeldet. Von dort geht es weiter. Mit SSH ist das für die Berechtigten kein Umweg:
 
@@ -143,7 +144,9 @@ informatik = "vlan140"
 server     = "vlan150"
 technik    = "vlan190"
 institute  = "{ vlan130 vlan140 }"
-nutzer     = "{ vlan110 vlan120 vlan130 vlan140 vlan200 }"
+vpn_besch  = "vlan200"
+vpn_stud   = "vlan210"
+nutzer     = "{ vlan110 vlan120 vlan130 vlan140 vlan200 vlan210 }"
 proxy      = "10.20.150.10"
 datenbank  = "10.20.160.10"
 
@@ -154,7 +157,7 @@ table <gesperrt> persist
 set block-policy drop
 set skip on lo
 block log all
-antispoof log quick for { vlan110 vlan120 vlan130 vlan140 vlan150 vlan160 vlan170 vlan180 vlan190 }
+antispoof log quick for { vlan110 vlan120 vlan130 vlan140 vlan150 vlan160 vlan170 vlan180 vlan190 vlan200 vlan210 }
 block in log quick from <gesperrt>
 
 # --- Stufe 1: zentrale Grenzen, beim Eingang ---
@@ -165,9 +168,9 @@ block in log quick on $nutzer inet from any to <kern>
 pass in on $nutzer inet proto tcp to $proxy port 443                      # (10)
 pass in on $server inet proto tcp from $proxy to $datenbank port 5432     # (11)
 
-# Zwischen Laboren und vom Fernzugang: grundsaetzlich moeglich,
-# das Zielinstitut entscheidet in Stufe 2
-pass in on { $informatik vlan200 } inet proto tcp to <labore>             # (12)
+# Zwischen Laboren und vom Fernzugang der Beschaeftigten: grundsaetzlich
+# moeglich, das Zielinstitut entscheidet in Stufe 2
+pass in on { $informatik $vpn_besch } inet proto tcp to <labore>          # (12)
 
 # Technikverwaltung darf verwalten
 pass in on $technik inet proto tcp to any port 22                         # (13)
@@ -182,7 +185,7 @@ load anchor "institut/physik"    from "/etc/pf.institut.physik"
 load anchor "institut/informatik" from "/etc/pf.institut.informatik"
 ```
 
-Studierende tauchen in Regel 12 nicht auf. Für sie sind die Labore gesperrt, egal was ein Institut in seine Datei schreibt. Die Physik erlaubt in ihrer eigenen Datei, was sie braucht:
+Studierende tauchen in Regel 12 nicht auf, weder mit `$studierende` noch mit `$vpn_stud`. Für sie sind die Labore gesperrt, egal was ein Institut in seine Datei schreibt. Die Physik erlaubt in ihrer eigenen Datei, was sie braucht:
 
 ```text
 # /etc/pf.institut.physik, zustaendig: Prof. Lind
@@ -217,7 +220,7 @@ Wir haben dieses Modell nachgebaut und aus dem Netz der Studierenden gescannt. Z
 | Datenbanken | SSH offen | alles filtered |
 | Technikverwaltung | SSH offen | alles filtered |
 
-Aus sechs erreichbaren Zonen ist ein einziger Port geworden. Der Angriff aus Abschnitt 14.1 wäre damit nicht unmöglich, aber er hätte schon an der ersten Station eine *Schwachstelle in einer Webanwendung* gebraucht statt nur ein Passwort.
+Aus sechs erreichbaren Zonen ist ein einziger Port geworden. Aus dem Fernzugang der Studierenden ist das Ergebnis dasselbe, auch wenn ein Institut in seinem Anker Zugriffe aus *allen* Netzen erlaubt. Mit nur einer Zone für den gesamten Fernzugang wäre der Messrechner der Physik in diesem Fall offen gewesen. Auch das haben wir gemessen. Der Angriff aus Abschnitt 14.1 wäre damit nicht unmöglich, aber er hätte schon an der ersten Station eine *Schwachstelle in einer Webanwendung* gebraucht statt nur ein Passwort.
 
 ## 14.6 Anwendungen und Daten schützen
 

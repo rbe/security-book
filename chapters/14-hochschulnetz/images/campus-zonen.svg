@@ -17,7 +17,8 @@
 <text x="120" y="319.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Labor Informatik</text>
 <polyline points="220,314 346,314" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <rect x="20" y="365" width="200" height="58" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="120" y="399.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Fernzugang</text>
+<text x="120" y="388.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Fernzugang</text>
+<text x="120" y="409.75" font-size="15" text-anchor="middle" fill="#0f172a">nach Rolle getrennt</text>
 <polyline points="220,394 346,394" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <rect x="20" y="445" width="200" height="58" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
 <text x="120" y="479.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Gäste</text>
