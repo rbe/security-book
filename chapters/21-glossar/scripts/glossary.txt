@@ -15,7 +15,7 @@
 2|Virtuelle Maschine|virtual machine|Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel.
 2|Sicherungspunkt|snapshot|Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung.
 2|Hypervisor|hypervisor|Software, die virtuelle Maschinen betreibt und voneinander trennt.
-2|Container|container|Abgegrenzte Programme, die sich den Kernel des Gastgebers teilen.
+2|Container|container|Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen.
 4|Port|port|Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet.
 4|Protokoll|protocol|Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung.
 4|TCP-Handshake|TCP handshake|Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.
@@ -139,7 +139,7 @@
 19|Abbruchkriterium|stop criterion|Vorher festgelegtes Ereignis, bei dem ein Test sofort endet.
 19|Angriffskette|kill chain|Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen.
 19|MITRE ATT&CK|MITRE ATT&CK|Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken.
-19|Passwortraten|password guessing|Ausprobieren vieler Kennwörter für ein Konto oder eines Kennworts für viele Konten.
+19|Passwortraten|password guessing|Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten.
 19|Datenabfluss|exfiltration|Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz.
 20|Sicherheitsvorfall|security incident|Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde.
 20|Eindämmung|containment|Maßnahmen, damit ein Vorfall sich nicht ausbreitet.

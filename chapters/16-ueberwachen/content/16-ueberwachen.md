@@ -78,7 +78,7 @@ Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreif
 
 ### Eine einfache Sammelstelle im Labor
 
-Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage und installiere `rsyslog`, *solange sie noch an `vmbr0` hängt*. Dann `/etc/rsyslog.d/10-empfang.conf`:
+Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage. `rsyslog` ist dort seit Kapitel 2 installiert, auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
 
 ```text
 module(load="imtcp")
@@ -192,7 +192,7 @@ Jede Regel, die ein Mensch zu sehen bekommt, muss drei Fragen bestehen:
 | Protokolle eines Rechners bleiben aus | Schweigen ist keine Normalität |
 | Datensicherung fehlgeschlagen oder ausgeblieben | Betrifft die letzte Schicht |
 
-Jeder davon hätte in der Fallstudie früher als am sechsten Tag jemanden geweckt.
+Schon einer davon hätte in der Fallstudie jemanden früher als am sechsten Tag wecken können.
 
 ## 16.7 Rechner überwachen mit Wazuh
 

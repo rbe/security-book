@@ -142,7 +142,7 @@ Für das eigene Heimnetz brauchst du das Formular nicht. Für den ersten Test in
 
 ### Fachleute beauftragen: der IS-Penetrationstest
 
-Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür einen Praxis-Leitfaden für den **IS-Penetrationstest** veröffentlicht [11]. Er richtet sich ausdrücklich auch an Auftraggeber. Diese Punkte daraus helfen dir beim Einkauf:
+Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür einen Praxis-Leitfaden für den **IS-Penetrationstest** veröffentlicht [11]. IS steht für Informationssicherheit. Er richtet sich ausdrücklich auch an Auftraggeber. Diese Punkte daraus helfen dir beim Einkauf:
 
 | Frage | Empfehlung des BSI |
 |---|---|
@@ -205,7 +205,7 @@ Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen
 
 **Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Für die Überwachungswerkzeuge in Kapitel 16 solltest du mehr einplanen. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
 
-**Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 12 braucht echte Funkhardware. Eine Windows-Maschine kannst du später ergänzen. Kapitel 13 sagt, wann.
+**Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 12 braucht echte Funkhardware. Eine Windows-Maschine kannst du für Kapitel 13 ergänzen, notwendig ist sie nicht.
 
 ### Virtuelle Maschine oder Container?
 
@@ -353,8 +353,11 @@ Wähle bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge
 
 ```console
 # apt update && apt full-upgrade
-# apt install nmap tcpdump tshark podman
+# apt install nmap ndiff tcpdump tshark podman curl netcat-openbsd openssl \
+    gnupg signify-openbsd git wireguard-tools rsync rsyslog
 ```
+
+Das sind mehr Programme, als du in diesem Kapitel brauchst. Die Labormaschinen haben später kein Internet, deshalb kommt alles in die Vorlage, was spätere Kapitel auf ihnen benutzen.
 
 Die Frage, ob auch normale Benutzer Pakete mitschneiden dürfen, beantwortest du mit „Nein“.
 
@@ -477,8 +480,8 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 1. Keine Maschine mit einer verwundbaren Anwendung kommt je an `vmbr0`. Brauchst du Updates, setze sie auf „sauber“ zurück und spiele die Updates in der Vorlage ein.
 2. Keine echten Daten und keine echten Passwörter im Labor.
 3. Keine gemeinsamen Ordner und keine Zwischenablage zwischen Labor und Arbeitsplatz.
-4. Vor jeder Übung ein Sicherungspunkt, nach jeder Übung zurück.
-5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
+4. Vor jeder Übung ein Sicherungspunkt. Ist etwas schiefgegangen oder hast du etwas absichtlich beschädigt, gehst du dorthin zurück. Was spätere Kapitel brauchen, etwa das Regelwerk aus Kapitel 9, behältst du und hältst es mit einem neuen Sicherungspunkt fest.
+5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen zwei Laborbereiche hinzu: `10.10.40.0/24` für das VPN (Kapitel 11) und `10.20.0.0/16` für das Hochschulnetz (Kapitel 14). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
 
 ## 2.9 Übung: Labor und Erlaubnis
 

@@ -275,10 +275,10 @@ Für die Sammelstelle, so wie Jonas sie *zuerst* gebaut hatte:
 
 | Gewährleistungsziel | Was kann den Menschen passieren? | Risiko | Maßnahme | Danach |
 |---|---|---|---|---|
-| Nichtverkettung | Der Arbeitgeber wertet aus, wer sich wegbewirbt | hoch | Zweck festgelegt, Abfrage nur zu zweit und mit Anlass, Abfragen protokolliert | normal |
-| Datenminimierung | Webadressen verraten Krankheiten oder Schulden | hoch | Nur Name der Gegenstelle, Kategorien Gesundheit und Banken ausgenommen | normal |
+| Nichtverkettung | Der Arbeitgeber wertet aus, wer sich wegbewirbt | hoch | Zweck festgelegt, Abfrage nur zu zweit und mit Anlass, Abfragen protokolliert | mittel |
+| Datenminimierung | Webadressen verraten Krankheiten oder Schulden | hoch | Nur Name der Gegenstelle, Kategorien Gesundheit und Banken ausgenommen | mittel |
 | Transparenz | Beschäftigte wissen nichts von der Aufzeichnung | hoch | Information vor dem Start, Vereinbarung mit allen | gering |
-| Vertraulichkeit | Ein Angreifer erbeutet das Protokoll | normal | 90 Tage Frist, Verschlüsselung, eigene Zone | gering |
+| Vertraulichkeit | Ein Angreifer erbeutet das Protokoll | mittel | 90 Tage Frist, Verschlüsselung, eigene Zone | gering |
 
 Kein Eintrag in der zweiten Spalte handelt vom Büro. Fällt dir beim Ausfüllen nur „Imageschaden“ ein, bist du in die falsche Blickrichtung gerutscht.
 

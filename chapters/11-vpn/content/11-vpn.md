@@ -8,7 +8,7 @@
 
 ## 11.1 Der bequeme Fernzugang
 
-Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
+Die Geschichte spielt vor Kapitel 8, als noch der Dienstleister die Firewall betreute. Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
 
 Der Schnee schmilzt, die Weiterleitung bleibt. Jeder im Internet kann nun Passwörter an diesen drei Rechnern ausprobieren, Tag und Nacht. Im Protokoll stehen nach einer Woche vierzigtausend Fehlversuche. Zum Glück sieht Jonas irgendwann nach.
 
@@ -78,8 +78,8 @@ Wie immer zuerst die Matrix. Neu ist die Zone *Fernzugang*:
 
 | von ↓ / nach → | Firewall | LAN | Gastnetz | DMZ |
 |---|---|---|---|---|
-| **Gastnetz** | WireGuard, UDP 51820 (7) | – | entfällt | Anwendung (5) |
-| **Fernzugang** | – | – | – | SSH zu `web` (8) |
+| **Gastnetz** | Ping (2), WireGuard, UDP 51820 (7) | – | entfällt | Anwendung (5) |
+| **Fernzugang** | Ping (2) | – | – | SSH zu `web` (8) |
 
 ### Schritt 2: Schlüssel und Schnittstelle auf `fw`
 
@@ -108,7 +108,7 @@ Schalte die Schnittstelle ein und lies den öffentlichen Schlüssel ab:
 
 ### Schritt 3: Schlüssel und Datei auf dem Laptop
 
-Auf `gast`, nach `apt install wireguard-tools`:
+Auf `gast`. Das Paket `wireguard-tools` ist aus der Vorlage schon vorhanden:
 
 ```console
 # umask 077
@@ -125,11 +125,11 @@ Address = 10.10.40.2/32
 [Peer]
 PublicKey = OEFFENTLICHER_SCHLUESSEL_FW
 Endpoint = 10.10.20.1:51820
-AllowedIPs = 10.10.30.0/24
+AllowedIPs = 10.10.10.0/24, 10.10.30.0/24
 PersistentKeepalive = 25
 ```
 
-`AllowedIPs` bestimmt hier, welche Ziele durch den Tunnel gehen. Alles andere nimmt den gewöhnlichen Weg. `PersistentKeepalive` schickt alle 25 Sekunden ein kleines Paket. Das hält die Verbindung offen, wenn der Laptop hinter einem Router mit Adressübersetzung sitzt.
+`AllowedIPs` bestimmt hier, welche Ziele durch den Tunnel gehen. Alles andere nimmt den gewöhnlichen Weg. Das LAN steht mit in der Liste, obwohl es gesperrt bleibt. Nur so läuft der dritte Nachweis in Schritt 6 wirklich durch den Tunnel. `PersistentKeepalive` schickt alle 25 Sekunden ein kleines Paket. Das hält die Verbindung offen, wenn der Laptop hinter einem Router mit Adressübersetzung sitzt.
 
 ### Schritt 4: Den Laptop auf `fw` bekannt machen
 

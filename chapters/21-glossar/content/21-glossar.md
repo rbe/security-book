@@ -68,7 +68,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel 5*
 
-**Container** (container). Abgegrenzte Programme, die sich den Kernel des Gastgebers teilen. *Kapitel 2*
+**Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel 2*
 
 **Cross-Site-Scripting** (cross-site scripting, XSS). Eingeschleuster Programmcode läuft im Browser anderer Besucher. *Kapitel 18*
 
@@ -230,7 +230,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Passkey** (passkey). FIDO2-Zugang, der ein Passwort ersetzt, gespeichert auf einem Sicherheitsschlüssel, Telefon oder Rechner. *Kapitel 5*
 
-**Passwortraten** (password guessing). Ausprobieren vieler Kennwörter für ein Konto oder eines Kennworts für viele Konten. *Kapitel 19*
+**Passwortraten** (password guessing). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Kapitel 19*
 
 **Penetrationstest** (penetration test). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Kapitel 19*
 

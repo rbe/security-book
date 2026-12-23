@@ -108,7 +108,7 @@ Dein Betriebssystem oder Browser bringt eine Liste von Stellen mit, denen er ver
 Bei jeder Verbindung prüft der Browser vier Dinge:
 
 1. Stimmt der **Name** im Zertifikat mit der aufgerufenen Adresse überein?
-2. Ist das Zertifikat **gültig**, also weder abgelaufen noch noch nicht gültig?
+2. Ist das Zertifikat **gültig**, also schon in Kraft und noch nicht abgelaufen?
 3. Führt die **Kette** zu einer vertrauten Wurzel?
 4. Besitzt der Server wirklich den **privaten Schlüssel** dazu?
 
@@ -208,7 +208,7 @@ tls {
 
 Auf OpenBSD 8.0 ausprobiert: Ohne Zertifikat, mit einem fremden und mit einem gesperrten Zertifikat bricht der Server die Verbindung ab. Nur mit einem gültigen erscheint die Seite.
 
-**Der Client.** Browser und Betriebssysteme erwarten Zertifikat und Schlüssel gemeinsam in einer Datei mit der Endung `.p12`. Sie ist so wertvoll wie ein Passwort. Vergib beim Erzeugen ein starkes Kennwort und lösche die Datei nach dem Einspielen.
+**Der Client.** Browser und Betriebssysteme erwarten Zertifikat und Schlüssel gemeinsam in einer Datei mit der Endung `.p12`. Sie ist so wertvoll wie ein Passwort. Vergib beim Erzeugen ein starkes Passwort und lösche die Datei nach dem Einspielen.
 
 **Sperren nicht vergessen.** Geht ein Laptop verloren, ist sein Zertifikat weiter gültig, bis es abläuft. Zwei Mittel helfen, am besten zusammen:
 
@@ -552,7 +552,7 @@ $ curl --cacert zertifikat.pem --cert jonas.pem  --key jonas.key  https://web.la
 $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.labor.example:8443/
 ```
 
-**Teil E: Signieren und fälschen (20 Minuten).** Lege auf `admin` und `web` je ein GPG-Schlüsselpaar an und tausche die öffentlichen Schlüssel aus (`gpg --armor --export`). Signiere auf `admin` eine Datei mit `gpg --armor --detach-sign rechnung.txt` und prüfe sie auf `web` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, danach und nachdem du ein Zeichen in der Datei geändert hast.
+**Teil E: Signieren und fälschen (20 Minuten).** Du brauchst zwei Personen, aber nur eine Maschine. Lege auf `admin` mit `adduser anna` ein zweites Konto an und melde dich damit in einem zweiten Fenster an (`ssh anna@localhost`). Ein Wechsel mit `su` genügt nicht, weil GPG sein Passwortfenster dann oft nicht öffnen kann. Erzeuge in beiden Konten ein GPG-Schlüsselpaar und tausche die öffentlichen Schlüssel über `/tmp` aus (`gpg --armor --export`). Signiere als du selbst eine Datei mit `gpg --armor --detach-sign rechnung.txt`, lege beide Dateien nach `/tmp` und prüfe sie als `anna` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, danach und nachdem du ein Zeichen in der Datei geändert hast.
 
 **Teil F: Mit YubiKey (freiwillig, 20 Minuten).** Lege auf deinem eigenen Rechner einen SSH-Schlüssel nach Abschnitt 5.6 an und trage ihn auf `fw` ein. Weise drei Dinge nach: Die Anmeldung gelingt mit Gerät, sie scheitert ohne Gerät, und sie scheitert, wenn du es nicht berührst.
 

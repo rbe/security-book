@@ -248,7 +248,7 @@ Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone,
 
 ### Ausblick
 
-Der Plan steht. In Kapitel 9 wird aus der Matrix eine Datei mit etwa zwanzig Zeilen, und aus der Nachweistabelle ein bestandener Test.
+Der Plan steht. In Kapitel 9 wird aus der Matrix eine Datei mit etwa fünfzehn Zeilen, und aus der Nachweistabelle ein bestandener Test.
 
 ## Quellen
 
