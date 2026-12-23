@@ -79,7 +79,7 @@ fail has a counter-check (*Gegenprobe*) that should succeed.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
 - WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch
   office is 10.20.10.0/24.
-- Chapter 14 uses the VLAN-aware bridge `vmbr40` and the VLANs 110 to 200 with
+- Chapter 14 uses the VLAN-aware bridge `vmbr40` and the VLANs 110 to 210 with
   10.20.VLAN.0/24.
 
 ### The rule matrix (planned in 8, built in 9, extended later)

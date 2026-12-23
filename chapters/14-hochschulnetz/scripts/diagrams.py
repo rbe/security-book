@@ -22,7 +22,7 @@ pic.save(IMAGES / "angriffsweg.svg")
 
 pic = Drawing(900, 560, "Zonen einer Hochschule", "Links die Nutzernetze, in der Mitte die Firewall und der Webproxy, rechts Datenbanken und Technikverwaltung. Nutzer erreichen nur den Webproxy, dieser die Datenbank. Die Technikverwaltung ist nur über den Sprungrechner erreichbar.")
 pic.text(120, 28, "Nutzernetze", 16, True)
-for i, (n, c) in enumerate((("Verwaltung", "blue"), ("Studierende", "blue"), ("Labor Physik", "yellow"), ("Labor Informatik", "yellow"), ("Fernzugang", "blue"), ("Gäste", "gray"))):
+for i, (n, c) in enumerate((("Verwaltung", "blue"), ("Studierende", "blue"), ("Labor Physik", "yellow"), ("Labor Informatik", "yellow"), (["Fernzugang", "nach Rolle getrennt"], "blue"), ("Gäste", "gray"))):
     pic.box(20, 45 + i * 80, 200, 58, n, c)
     if i < 5: pic.line((220, 74 + i * 80), (346, 74 + i * 80), color="#2f6b3a")
 pic.box(350, 45, 110, 378, ["fw", "Zonen", "und Anker"], "red"); pic.line((220, 474), (405, 474), arrow=False); pic.line((405, 474), (405, 427))
