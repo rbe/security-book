@@ -17,7 +17,14 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
 ## What the chapter must cover
 - The language of advisories: CVE, EUVD and NVD, CVSS (severity, not risk), KEV and
   EPSS (is it being exploited).
-- Sources in a table; reading OpenBSD errata; the trap of version numbers with
+- Sources of advisories in a table: vendor, OpenBSD errata, Debian, CERT-Bund (WID),
+  DFN-CERT, CISA. Explain what a CERT is and whom CERT-Bund and DFN-CERT serve.
+- News, kept apart from advisories, as a list with language, what each is good for and
+  the address. Edited sites: heise security, Security-Insider, The Hacker News, Dark
+  Reading, TechCrunch (security section). Community links: Hacker News by Y Combinator.
+  Warn that The Hacker News and Hacker News are different sites, point out sponsored
+  content, and send the reader from the article to the vendor's advisory before acting.
+- Reading OpenBSD errata; the trap of version numbers with
   backported fixes, shown with a real Debian example.
 - Four questions that lead to a deadline (immediately, 3 days, 2 weeks, next regular
   update); zero-day gaps; was somebody already there.
@@ -32,6 +39,7 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
   - CVSS: Schwere, nicht Risiko
   - Wird sie schon ausgenutzt?
 - 17.3 Woher die Meldungen kommen
+  - Nachrichten: mitlesen, nicht abarbeiten
   - OpenBSD-Errata lesen
   - Die Falle mit der Versionsnummer
 - 17.4 Entscheiden in fünf Minuten
@@ -52,7 +60,7 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
 
 ## Exercise
 Decide three invented advisories, confirm or refute three findings, order them
-without the word CVSS, subscribe to sources.
+without the word CVSS, subscribe to at most three sources of advisories and one news site.
 
 Parts as printed: Teil A: Entscheiden (30 Minuten); Teil B: Prüfen (45 Minuten); Teil C: Ordnen (15 Minuten); Teil D: Abonnieren (30 Minuten).
 
@@ -63,7 +71,7 @@ The number 160 also appears in chapter 1. Take it from the same BSI report in bo
 CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database),
 CVSS (Common Vulnerability Scoring System), KEV (Known Exploited Vulnerabilities),
 EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day),
-Schwachstellenscan (vulnerability scan), Updateplan (patch management).
+CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management).
 
 ## Sources of the first edition
 Open each one again and check whether there is a newer version.
@@ -72,7 +80,17 @@ Open each one again and check whether there is a newer version.
 - ENISA: European Vulnerability Database, <https://euvd.enisa.europa.eu>
 - FIRST: Common Vulnerability Scoring System v4.0, User Guide, <https://www.first.org/cvss/>
 - BSI: Warn- und Informationsdienst, <https://wid.cert-bund.de>
+- CISA: Cybersecurity Alerts & Advisories, <https://www.cisa.gov/news-events/cybersecurity-advisories>
 - OpenBSD 8.0 Errata, <https://www.openbsd.org/errata80.html>
 - Debian Security Tracker, CVE-2024-6387, <https://security-tracker.debian.org/tracker/CVE-2024-6387>
 - BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
 - Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
+
+News sites linked in the text (check that each address is still the official one):
+
+- heise security, <https://www.heise.de/security>
+- Security-Insider, <https://www.security-insider.de>
+- The Hacker News, <https://thehackernews.com>
+- Dark Reading, <https://www.darkreading.com>
+- TechCrunch, security section, <https://techcrunch.com/category/security/>
+- Hacker News (Y Combinator), <https://news.ycombinator.com>

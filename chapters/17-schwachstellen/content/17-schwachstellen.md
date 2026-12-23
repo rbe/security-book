@@ -55,12 +55,37 @@ Eine **Warnmeldung** (advisory) beschreibt eine Schwachstelle, betroffene Versio
 | Debian Security Tracker und Mailingliste | Wer Debian betreibt |
 | BSI, Warn- und Informationsdienst (WID) von CERT-Bund | Deutschsprachiger Überblick, einstellbar nach Produkten [4] |
 | DFN-CERT | Hochschulen und Forschung in Deutschland |
+| CISA, die amerikanische Behörde für Cybersicherheit | Englischsprachig, sinnvoll als Ergänzung: Warnungen vor laufenden Angriffen und der KEV-Katalog [5] |
+
+Ein **CERT** (Computer Emergency Response Team) ist eine Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft. Es gibt viele davon, jedes für einen eigenen Kreis. CERT-Bund gehört zum BSI und ist zuerst für die Bundesverwaltung da, DFN-CERT für die Einrichtungen im Deutschen Forschungsnetz.
 
 Beim WID kannst du ein Profil mit deinen Produkten anlegen. Damit wird aus der Flut ein Rinnsal. Die halbe Stunde dafür ist gut angelegt.
 
+### Nachrichten: mitlesen, nicht abarbeiten
+
+Warnmeldungen sagen dir, was du tun musst. Nachrichten erzählen, was gerade passiert: wer angegriffen wurde, wie die Täter vorgingen, worüber die Branche streitet. Das schärft den Blick, ersetzt aber keine Warnmeldung.
+
+**Redaktionen** wählen aus, ordnen ein und machen auch Fehler:
+
+- **heise security** (deutsch): Meldungen zu Lücken, Updates und Angriffen. Ein guter Anfang, wenn du nur eine Seite lesen willst. <https://www.heise.de/security>
+- **Security-Insider** (deutsch): Fachportal für Unternehmen, auch zu Organisation, Recht und Datenschutz. Manche Inhalte verlangen eine Anmeldung. <https://www.security-insider.de>
+- **The Hacker News** (englisch): viele kurze Meldungen zu Lücken, Schadsoftware und Angriffen. <https://thehackernews.com>
+- **Dark Reading** (englisch): Hintergründe für Leute, die Sicherheit beruflich verantworten. <https://www.darkreading.com>
+- **TechCrunch**, Rubrik Security (englisch): Datenpannen, Überwachung und Politik, weniger Technik. <https://techcrunch.com/category/security/>
+
+**Eine Gemeinschaft** sammelt Links, ohne dass eine Redaktion sie prüft:
+
+- **Hacker News** von Y Combinator (englisch): Mitglieder reichen Links ein, stimmen ab und diskutieren. Es geht um Technik aller Art, Sicherheit ist nur ein Teil davon. Wertvoll sind oft die Kommentare von Fachleuten, aber jeder darf schreiben. <https://news.ycombinator.com>
+
+> **Verwechslungsgefahr:** *The Hacker News* und *Hacker News* haben nichts miteinander zu tun. Das eine ist ein Nachrichtenportal für IT-Sicherheit, das andere eine Linksammlung der amerikanischen Gründerförderung Y Combinator.
+
+Fachportale leben von Werbung. Achte auf Hinweise wie „gesponsert“ oder „Pressemitteilung“: Dort spricht ein Anbieter, keine Redaktion.
+
+Betrifft dich eine Nachricht, handle nicht nach dem Artikel. Suche darin die CVE-Nummer oder den Produktnamen und öffne damit die Meldung des Herstellers. Erst dort stehen die betroffenen Versionen und die Abhilfe verlässlich. Danach helfen dir die vier Fragen aus Abschnitt 17.4.
+
 ### OpenBSD-Errata lesen
 
-OpenBSD führt für jede Version eine Seite mit nummerierten Korrekturen, den **Errata**. Jeder Eintrag nennt Nummer, Art, Datum, betroffene Rechnerarten und eine Beschreibung. Ein Beispiel aus Version 8.0, sinngemäß [5]:
+OpenBSD führt für jede Version eine Seite mit nummerierten Korrekturen, den **Errata**. Jeder Eintrag nennt Nummer, Art, Datum, betroffene Rechnerarten und eine Beschreibung. Ein Beispiel aus Version 8.0, sinngemäß [6]:
 
 > **003, SECURITY FIX, 20. Oktober 2026, amd64 und octeon.** Bei IPsec mit AES-GMAC kann ein Angreifer aus der Ferne einen Speicherfehler im Kernel auslösen. AES-GCM ist nicht betroffen.
 
@@ -84,7 +109,7 @@ $ dpkg-query -W openssh-server
 openssh-server  1:9.2p1-2+deb12u7
 ```
 
-Der Debian Security Tracker sagt für diese Schwachstelle: behoben ab `1:9.2p1-2+deb12u3` [6]. Der Server ist also nicht betroffen, obwohl die Zahl 9.2 es vermuten lässt. Automatische Scanner stolpern regelmäßig darüber. Diese Prüfung brauchst du gleich wieder.
+Der Debian Security Tracker sagt für diese Schwachstelle: behoben ab `1:9.2p1-2+deb12u3` [7]. Der Server ist also nicht betroffen, obwohl die Zahl 9.2 es vermuten lässt. Automatische Scanner stolpern regelmäßig darüber. Diese Prüfung brauchst du gleich wieder.
 
 ## 17.4 Entscheiden in fünf Minuten
 
@@ -125,9 +150,9 @@ Bei einer Lücke, die bereits ausgenutzt wird, ist das Update nur die halbe Arbe
 
 ## 17.5 Suchen lassen: der Schwachstellenscan
 
-Beim **Schwachstellenscan** (vulnerability scan) vergleicht ein Programm deine Systeme mit einer großen Sammlung bekannter Lücken. Verbreitet und frei ist die **Greenbone Community Edition**, deren Suchmaschine OpenVAS heißt. Das BSI beschreibt sie auf seinen Seiten [7].
+Beim **Schwachstellenscan** (vulnerability scan) vergleicht ein Programm deine Systeme mit einer großen Sammlung bekannter Lücken. Verbreitet und frei ist die **Greenbone Community Edition**, deren Suchmaschine OpenVAS heißt. Das BSI beschreibt sie auf seinen Seiten [8].
 
-Greenbone läuft im Labor als Gruppe von Containern in einer eigenen Maschine mit mindestens 4 GB Arbeitsspeicher und 20 GB Platz. Die offizielle Anleitung nennt Podman als Alternative, beschreibt die einzelnen Schritte aber nur für Docker [8]. Nimm hier deshalb Docker, dann passt die Anleitung. Die Maschine braucht zum Herunterladen der Prüfdaten Internet. Richte sie deshalb vollständig an `vmbr0` ein und hänge sie erst danach ins Labor.
+Greenbone läuft im Labor als Gruppe von Containern in einer eigenen Maschine mit mindestens 4 GB Arbeitsspeicher und 20 GB Platz. Die offizielle Anleitung nennt Podman als Alternative, beschreibt die einzelnen Schritte aber nur für Docker [9]. Nimm hier deshalb Docker, dann passt die Anleitung. Die Maschine braucht zum Herunterladen der Prüfdaten Internet. Richte sie deshalb vollständig an `vmbr0` ein und hänge sie erst danach ins Labor.
 
 ### Zwei Blickwinkel
 
@@ -186,7 +211,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 
 **Teil C: Ordnen (15 Minuten).** Bringe die bestätigten Funde in eine Reihenfolge. Begründe sie, ohne das Wort CVSS zu benutzen.
 
-**Teil D: Abonnieren (30 Minuten).** Richte für dein eigenes Bestandsverzeichnis höchstens drei Quellen ein. Notiere nach zwei Wochen: Wie viele Meldungen kamen, wie viele betrafen dich?
+**Teil D: Abonnieren (30 Minuten).** Richte für dein eigenes Bestandsverzeichnis höchstens drei Quellen für Warnmeldungen ein, dazu höchstens eine Nachrichtenseite. Notiere nach zwei Wochen: Wie viele Meldungen kamen, wie viele betrafen dich?
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -236,7 +261,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 
 ### Neue Begriffe
 
-CVE, EUVD, CVSS, KEV, EPSS, Warnmeldung, Errata, Zero-Day-Lücke, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+CVE, EUVD, CVSS, KEV, EPSS, Warnmeldung, Errata, Zero-Day-Lücke, CERT, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
@@ -248,7 +273,8 @@ Bekannte Lücken in fertigen Programmen lassen sich nachschlagen. In selbst entw
 2. ENISA: European Vulnerability Database, <https://euvd.enisa.europa.eu>
 3. FIRST: Common Vulnerability Scoring System v4.0, User Guide, <https://www.first.org/cvss/>
 4. BSI: Warn- und Informationsdienst, <https://wid.cert-bund.de>
-5. OpenBSD 8.0 Errata, <https://www.openbsd.org/errata80.html>
-6. Debian Security Tracker, CVE-2024-6387, <https://security-tracker.debian.org/tracker/CVE-2024-6387>
-7. BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
-8. Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
+5. CISA: Cybersecurity Alerts & Advisories, <https://www.cisa.gov/news-events/cybersecurity-advisories>
+6. OpenBSD 8.0 Errata, <https://www.openbsd.org/errata80.html>
+7. Debian Security Tracker, CVE-2024-6387, <https://security-tracker.debian.org/tracker/CVE-2024-6387>
+8. BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
+9. Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>

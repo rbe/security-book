@@ -72,6 +72,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Kapitel 10*
 
+**CERT** (Computer Emergency Response Team). Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI. *Kapitel 17*
+
 **Chef-Betrug** (CEO fraud). Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung. *Kapitel 15*
 
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel 5*

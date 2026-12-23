@@ -161,7 +161,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 ### Kapitel 17: Schwachstellen und Warnmeldungen
 - Datei: chapters/17-schwachstellen/content/17-schwachstellen.md
 - Lernziel: Der Leser kann eine Warnmeldung lesen und begründet entscheiden, ob er sofort, später oder nicht handelt.
-- Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [PRÜFEN]
+- Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Nachrichtenquellen, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [PRÜFEN]
 - Voraussetzungen: Kapitel 1, 7, 15
 - Übung: Eine Labormaschine scannen, drei Funde von Hand bestätigen oder widerlegen und nach Risiko ordnen
 - Diagramme: entscheidung.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
@@ -263,7 +263,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - **Kapitel 14:** VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ (Science DMZ), Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
 - **Kapitel 15:** Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Rücksicherung (restore)
 - **Kapitel 16:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
-- **Kapitel 17:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
+- **Kapitel 17:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel 18:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
 - **Kapitel 19:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
 - **Kapitel 20:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
