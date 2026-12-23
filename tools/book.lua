@@ -53,15 +53,19 @@ local function tab(t)
   for _, b in ipairs(t.bodies) do scan(b.body) end
   local need, base = 0, 0
   for c = 1, n do need = need + len[c] + 2; base = base + word[c] + 2 end
-  local rest, extra = math.max(0, LINE - base), 0
-  for c = 1, n do extra = extra + math.min(len[c], 90) - math.min(word[c], 90) end
   local w, sum = {}, 0
-  for c = 1, n do
-    w[c] = need <= LINE and len[c] + 2
-           or word[c] + 2 + (extra > 0 and rest * (math.min(len[c], 90) - word[c]) / extra or 0)
-    sum = sum + w[c]
+  if need <= LINE then
+    for c = 1, n do w[c] = len[c] + 2 end
+    sum = LINE
+  else
+    local rest, extra = math.max(0, LINE - base), 0
+    for c = 1, n do extra = extra + math.min(len[c], 90) - math.min(word[c], 90) end
+    for c = 1, n do
+      w[c] = word[c] + 2 + (extra > 0 and rest * (math.min(len[c], 90) - word[c]) / extra or 0)
+      sum = sum + w[c]
+    end
   end
-  for c = 1, n do t.colspecs[c] = {t.colspecs[c][1], w[c] / math.max(sum, need <= LINE and LINE or 0)} end
+  for c = 1, n do t.colspecs[c] = {t.colspecs[c][1], w[c] / sum} end
   if latex then
     local size = n >= 6 and '\\scriptsize' or '\\small'
     return {pandoc.RawBlock('latex', '{' .. size), t, pandoc.RawBlock('latex', '}')}

@@ -57,7 +57,7 @@ open-marks:                   ## List open [PRÜFEN] marks
 	@grep -nE '\[PRÜFEN' $(CHAPTERS) || echo "No open marks"
 
 diagrams:                     ## Redraw the diagrams from the chapter scripts
-	@set -e; for script in $(DIAGRAMS); do $(PYTHON) "$$script"; done
+	@set -e; for script in $(DIAGRAMS); do PYTHONPATH=tools $(PYTHON) "$$script"; done
 
 glossary:                     ## Rebuild the glossary chapter and check its terms
 	@$(PYTHON) $(GLOSSARY)
