@@ -116,7 +116,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Was es ist:** Der Fehler liegt schon im Plan. Ein **unsicherer Entwurf** lässt sich auch durch fehlerfreies Programmieren nicht retten. Beispiel: Das Zurücksetzen des Passworts verlangt den Geburtsort als Antwort. Den kennt halb Facebook.
 
-**Woran man es erkennt:** Stelle zu jeder Funktion die Frage aus Übung 7.9: *Wie würde ich das missbrauchen?* Tausend Bestellungen, negative Mengen, zwei Klicks gleichzeitig?
+**Woran man es erkennt:** Stelle zu jeder Funktion eine Frage wie in Übung 8.9, Teil D: *Wie würde ich das missbrauchen?* Tausend Bestellungen, negative Mengen, zwei Klicks gleichzeitig?
 
 **Was hilft:** Ein Bedrohungsmodell *vor* der Entwicklung (Kapitel 1). Zu jeder Anforderung auch eine schreiben, was *nicht* gehen darf.
 
@@ -180,7 +180,7 @@ ZAP hat zwei Arbeitsweisen, und der Unterschied ist wichtig:
 - **Passiv** sieht es sich an, was die Anwendung ausliefert, und meldet Auffälliges wie fehlende Schutzeinstellungen. Es verändert nichts.
 - **Aktiv** verschickt es Tausende manipulierter Anfragen. Dabei entstehen Einträge, E-Mails und Bestellungen, und Daten können kaputtgehen. Aktiv testest du *nur* im Labor oder auf einem Testsystem mit ausdrücklicher Erlaubnis.
 
-Für den Anfang genügt die passive Kurzprüfung. Weil die Labormaschinen kein Internet haben, muss das Abbild vorher in der Vorlage geladen sein:
+Für den Anfang genügt die passive Kurzprüfung. Weil die Labormaschinen kein Internet haben, muss das Abbild vorher in der Vorlage geladen sein. Erzeuge `admin` danach neu aus der Vorlage und sichere vorher, was du behalten willst, etwa deine Schlüssel:
 
 ```console
 $ podman pull ghcr.io/zaproxy/zaproxy:stable
@@ -256,7 +256,7 @@ Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel 14. Er kan
 
 Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast.
 
-> Alles, was du hier tust, ist gegen eine fremde Website strafbar. Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
+> Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel 2). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
 
 **Teil A: Kennenlernen (20 Minuten).** Lege zwei Konten an und benutze den Shop wie eine Kundin. Notiere, welche Daten zu einer Person gehören.
 
@@ -283,7 +283,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 - Drei eigene Funde sind beschrieben, zugeordnet und mit einer Gegenmaßnahme versehen.
 - Mindestens ein Fund stammt nicht vom Scanner.
-- `web` ist auf „sauber“ zurückgesetzt.
+- `web` ist auf den Sicherungspunkt von vor der Übung zurückgesetzt.
 
 ## 18.8 Zusammenfassung
 

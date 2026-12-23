@@ -137,7 +137,7 @@ Am Ende steht eine Zusammenfassung. Auf einer frisch installierten Testmaschine 
 
 Jeder Vorschlag trägt ein Kürzel, etwa `DEB-0280`. Mit `lynis show details DEB-0280` erfährst du mehr.
 
-> **Vorsicht vor der Zahl.** Der Index ist kein Schulzeugnis. Manche Vorschläge passen nicht zu deinem System, andere bringen viele Punkte und wenig Schutz. Ein Server mit Index 85 und vergessenem Administratorpasswort ist schlechter dran als einer mit 65 ohne. Benutze die Zahl nur zum Vergleich *desselben* Systems zu zwei Zeitpunkten.
+> **Vorsicht vor der Zahl.** Der Index ist kein Schulzeugnis. Manche Vorschläge passen nicht zu deinem System, andere bringen viele Punkte und wenig Schutz. Ein Server mit Index 85 und vergessenem Administratorkonto ist schlechter dran als einer mit 65 ohne. Benutze die Zahl nur zum Vergleich *desselben* Systems zu zwei Zeitpunkten.
 
 Geh die Vorschläge durch und entscheide bei jedem: umsetzen, begründet ablehnen oder später. Die abgelehnten schreibst du in die Datei `/etc/lynis/custom.prf`, dann verschwinden sie aus dem Bericht:
 
@@ -155,7 +155,7 @@ Ausführlichere Vorgaben findest du in den CIS Benchmarks für viele Systeme und
 | **Linux** | Vorhandene Schutzsysteme (AppArmor, SELinux) eingeschaltet *lassen*. „SELinux ausschalten“ ist der schlechteste Rat vieler Anleitungen |
 | **Windows** | Benutzer ohne Administratorrechte, Makros aus dem Internet sperren, SMBv1 entfernen, Virenschutz mit zentraler Meldung |
 | **macOS** | FileVault, automatische Updates, Freigaben aus, Programme nur aus geprüften Quellen |
-| **Netzgeräte** | Standardpasswort ändern, Verwaltung nur aus der Technikzone, Ende der Herstellerunterstützung notieren |
+| **Netzgeräte** | Standardpasswort ändern, Verwaltung nur aus der Technikverwaltung, Ende der Herstellerunterstützung notieren |
 
 Der letzte Punkt gilt für alles: Notiere bei der Anschaffung, *bis wann* es Updates gibt. Danach ist ein Gerät kein Schnäppchen mehr, sondern ein Fall für eine eigene Zone wie die der Haustechnik in Abschnitt 14.4 oder für den Wertstoffhof.
 

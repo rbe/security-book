@@ -184,7 +184,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 
 **Teil B: Prüfen (45 Minuten).** Suche auf der Labormaschine `web` mit `nmap -sV` oder Greenbone nach Schwachstellen. Nimm drei Funde und bestätige oder widerlege sie von Hand. Benutze dazu die genaue Paketversion und den Debian Security Tracker.
 
-**Teil C: Ordnen (15 Minuten).** Bringe die drei bestätigten Funde in eine Reihenfolge. Begründe sie, ohne das Wort CVSS zu benutzen.
+**Teil C: Ordnen (15 Minuten).** Bringe die bestätigten Funde in eine Reihenfolge. Begründe sie, ohne das Wort CVSS zu benutzen.
 
 **Teil D: Abonnieren (30 Minuten).** Richte für dein eigenes Bestandsverzeichnis höchstens drei Quellen ein. Notiere nach zwei Wochen: Wie viele Meldungen kamen, wie viele betrafen dich?
 
@@ -204,7 +204,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 ### So prüfst du deine Lösung
 
 - Jede Entscheidung nennt die Antwort auf alle vier Fragen.
-- Mindestens ein Fund ist von Hand widerlegt oder bestätigt, mit Angabe der Quelle.
+- Alle drei Funde sind von Hand widerlegt oder bestätigt, mit Angabe der Quelle.
 - Es gibt eine schriftliche Tabelle mit Fristen, der die Leitung zugestimmt hat.
 
 ## 17.8 Zusammenfassung

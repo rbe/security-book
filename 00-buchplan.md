@@ -18,7 +18,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 ### Kapitel 2: Recht, Erlaubnis und Labor
 - Datei: chapters/02-recht-und-labor/content/02-recht-und-labor.md
 - Lernziel: Der Leser kann entscheiden, ob ein Test erlaubt ist, und besitzt ein abgeschottetes Labor.
-- Inhalte: §§ 202a, 202b und 202c StGB, schriftliche Erlaubnis und ihr Mindestinhalt, Hochschulnetze und Providerregeln, Datenschutz bei Mitschnitten [PRÜFEN]; virtuelle Maschinen auf Proxmox VE 9.2 (OpenBSD, Linux, Windows), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; macOS und WLAN nur mit echter Hardware
+- Inhalte: §§ 202a, 202b und 202c StGB, schriftliche Erlaubnis und ihr Mindestinhalt, Hochschulnetze und Providerregeln, Datenschutz bei Mitschnitten [PRÜFEN]; virtuelle Maschinen auf Proxmox VE 9.3 (OpenBSD, Linux, Windows), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; macOS und WLAN nur mit echter Hardware
 - Voraussetzungen: Kapitel 1
 - Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Testerlaubnis als Vorlage ausfüllen
 - Diagramme: labornetz.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; vm-und-container.svg vergleicht die Trennung bei beiden Techniken
@@ -119,7 +119,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - Lernziel: Der Leser kann auf jedem System per Kommandozeile eingehenden Verkehr sperren und eine Ausnahme anlegen.
 - Inhalte: Linux mit `nft`, `ufw` und `firewall-cmd`; Windows mit `New-NetFirewallRule` und `netsh advfirewall`; macOS mit `socketfilterfw` und `pfctl` [PRÜFEN]; Unterschiede zwischen pf auf OpenBSD, FreeBSD (Grundlage von OPNsense) und macOS; Vergleichstabelle gleicher Aufgaben
 - Voraussetzungen: Kapitel 4, 8, 9
-- Übung: Dieselbe Regel (nur SSH aus dem LAN) auf drei Systemen umsetzen und mit nmap vergleichen
+- Übung: Eine Regel (nur SSH aus dem LAN) auf Linux umsetzen und mit nmap messen, dann die Firewall des eigenen Rechners prüfen
 - Diagramme: netz-und-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
 - Umfang: 20 Seiten
 

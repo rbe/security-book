@@ -168,7 +168,7 @@ pass in on $gast inet proto tcp from $gast:network to $web port 3000     # (5)
 pass out inet
 ```
 
-Zwanzig Zeilen, und jede lässt sich auf den Plan zurückführen. Einige Erläuterungen:
+Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückführen. Einige Erläuterungen:
 
 - **`set skip on lo`** nimmt die Loopback-Schnittstelle aus. Dort spricht die Firewall nur mit sich selbst.
 - **`block log all`** ist Default Deny. Das `log` schreibt mit, was gesperrt wurde. Damit arbeitest du in Kapitel 10.
@@ -355,7 +355,7 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 
 **Teil A: Umsetzen (45 Minuten).** Lege Sicherungspunkte an. Führe die sechs Schritte aus Abschnitt 9.4 durch und arbeite danach die Nachweistabelle ab.
 
-**Teil B: Erweitern (20 Minuten).** Setze die zusätzliche Anforderung aus Übung 7.9 um: SSH vom LAN zu `gast`. Halte die Reihenfolge ein: Matrix, Nachweistabelle, Regel, Laden mit Rettungsleine, Test.
+**Teil B: Erweitern (20 Minuten).** Setze die zusätzliche Anforderung aus Übung 8.9, Teil A, um: SSH vom LAN zu `gast`. Halte die Reihenfolge ein: Matrix, Nachweistabelle, Regel, Laden mit Rettungsleine, Test.
 
 **Teil C: Aussperren üben (15 Minuten).** Entferne absichtlich Regel 1 und lade mit Rettungsleine. Beobachte: Funktioniert deine offene Sitzung noch? Gelingt eine neue Anmeldung? Was geschieht nach zwei Minuten?
 

@@ -356,14 +356,14 @@ Wer lieber blättert, benutzt den Viewer unter <https://bsi-community.github.io/
 
 **Schritt 3: Risiken (15 Minuten).** Formuliere mindestens zehn Sätze nach dem Muster aus Abschnitt 1.3. Mindestens einer soll ein Versehen beschreiben und mindestens einer einen Technikausfall.
 
-**Schritt 4: Bewerten (15 Minuten).** Lege fest, was die vier Schadensstufen für dich bedeuten. Bestimme dann für jeden Satz Häufigkeit, Schaden und Risiko nach der Matrix. Gehe vom heutigen Zustand aus.
+**Schritt 4: Bewerten (15 Minuten).** Lege fest, was die vier Schadensstufen für dich bedeuten. Bestimme dann für jeden Satz Häufigkeit und Schaden und lies die Einstufung aus der Matrix ab. Gehe vom heutigen Zustand aus.
 
 **Schritt 5: Auswählen (10 Minuten).** Übernimm die fünf höchsten Risiken in die Tabelle. Entscheide je Risiko, ob du es vermeidest, verringerst, überträgst oder annimmst, und notiere einen Nachweis.
 
 Vorlage:
 
 ```markdown
-| Nr. | Risiko | Häufigkeit | Schaden | Risiko | Maßnahme | Nachweis | Prüfung am |
+| Nr. | Risiko | Häufigkeit | Schaden | Einstufung | Maßnahme | Nachweis | Prüfung am |
 |-----|--------|------------|---------|--------|----------|----------|------------|
 | 1   |        |            |         |        |          |          |            |
 ```
@@ -372,7 +372,7 @@ Vorlage:
 
 Die Einstufungen sind Annahmen für dieses Beispiel. Deine eigenen werden anders aussehen.
 
-| Nr. | Risiko | Häufigkeit | Schaden | Risiko | Umgang und Maßnahme | Nachweis |
+| Nr. | Risiko | Häufigkeit | Schaden | Einstufung | Umgang und Maßnahme | Nachweis |
 |---|---|---|---|---|---|---|
 | 1 | Erpresser verschlüsseln über einen Mailanhang das für alle beschreibbare Netzlaufwerk samt Datensicherung | mittel | existenzbedrohend | hoch | Verringern: Sicherung getrennt lagern, Schreibrechte aufteilen | Monatlich eine Datei zurückspielen |
 | 2 | Betrüger geben sich per Mail als Chefin aus und veranlassen eine Überweisung, weil niemand nachfragt | häufig | beträchtlich | hoch | Verringern: Rückruf ab 1.000 Euro | Halbjährlich eine Probe |

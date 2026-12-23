@@ -91,7 +91,7 @@ Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lasse
 | `#` | Administrator (`root`) auf diesen Systemen |
 | `PS>` | PowerShell auf Windows |
 
-Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. Auf Windows öffnest du die PowerShell „als Administrator“.
+Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt 15.3. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
 
 ### Vier Werkzeuge für jede Gelegenheit
 

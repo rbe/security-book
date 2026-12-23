@@ -111,7 +111,7 @@ Vieles kennst du von pf, nur in anderer Schreibweise:
 - `policy drop` ist das Gegenstück zu `block all`. Es gilt, wenn *keine* Regel gepasst hat.
 - `ct state established,related accept` musst du selbst schreiben. nftables merkt sich Verbindungen, lässt Antworten aber nicht von allein durch. Fehlt diese Zeile, geht gar nichts mehr.
 - `table inet` gilt für IPv4 *und* IPv6. Eine `table ip` wäre für IPv6 blind.
-- Die vorletzte Zeile protokolliert Gesperrtes, höchstens fünfmal pro Minute.
+- Die letzte Zeile der Kette `input` protokolliert Gesperrtes, höchstens fünfmal pro Minute.
 
 Prüfen, laden, dauerhaft einschalten:
 
@@ -252,13 +252,13 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 | Protokoll lesen | `tcpdump -i pflog0` | `journalctl -k` | `pfirewall.log` | Konsole |
 | Regeln sichern | Datei kopieren | Datei kopieren | `netsh advfirewall export DATEI` | – |
 
-## 13.8 Übung: Eine Aufgabe, drei Systeme
+## 13.8 Übung: Die Firewall auf dem Rechner
 
 **Teil A: Linux (30 Minuten).** Setze die Musteraufgabe auf `gast` mit nftables um. Damit du die Wirkung der Host-Firewall siehst, musst du auf `fw` vorübergehend den Weg freigeben: von LAN und DMZ zum Gastnetz, Port 22. Führe die Nachweise von `admin` und von `web`.
 
 **Teil B: Dein Arbeitsrechner (20 Minuten).** Prüfe die Firewall deines eigenen Systems: Ist sie an? Welche Ausnahmen gibt es? Streiche mindestens eine, deren Zweck du nicht kennst.
 
-**Teil C: Reihenfolge (15 Minuten).** Setze in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung 8.8, Teil D.
+**Teil C: Reihenfolge (15 Minuten).** Setze in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung 9.8, Teil D.
 
 **Teil D: Die Lücke in der Diagonale (15 Minuten).** Ergänze deine Regelmatrix aus Kapitel 8 um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
 

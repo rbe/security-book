@@ -111,13 +111,13 @@ Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken
 
 ### Szenario 1: Jemand rät Passwörter
 
-**Worum es geht:** Beim **Passwortraten** (password guessing, T1110) probiert ein Programm viele Kennwörter für ein Konto. Eine leisere Form probiert *ein* verbreitetes Kennwort bei vielen Konten, damit keines gesperrt wird.
+**Worum es geht:** Beim **Passwortraten** (password guessing, T1110) probiert ein Programm viele Passwörter für ein Konto. Eine leisere Form probiert *ein* verbreitetes Passwort bei vielen Konten, damit keines gesperrt wird.
 
-**Woran du es merkst:** an gehäuften Fehlversuchen von einer Adresse, bei der leisen Form an Fehlversuchen über viele Konten hinweg. Der wichtigste Alarm ist der dritte: eine *erfolgreiche* Anmeldung nach vielen Fehlversuchen.
+**Woran du es merkst:** an gehäuften Fehlversuchen von einer Adresse, bei der leisen Form an Fehlversuchen über viele Konten hinweg. Der wichtigste Alarm ist der vierte aus der Tabelle in Abschnitt 16.6: eine *erfolgreiche* Anmeldung nach vielen Fehlversuchen.
 
-**Was schützt:** Am besten gibt es nichts zu raten. Mit `PasswordAuthentication no` (Kapitel 15) nimmt SSH keine Kennwörter an. Wo sie nötig sind, helfen ein zweiter Faktor und die Verbindungsgrenze mit `overload` (Abschnitt 10.4).
+**Was schützt:** Am besten gibt es nichts zu raten. Mit `PasswordAuthentication no` (Kapitel 5 und 15) nimmt SSH keine Passwörter an. Wo sie nötig sind, helfen ein zweiter Faktor und die Verbindungsgrenze mit `overload` (Abschnitt 10.4).
 
-**Was du belegen solltest:** Der Server bietet keine Kennwörter an. Ein einzelner Fehlversuch erscheint auf `wacht`. Die Tabelle `<rateversuche>` wirkt, und Einträge verfallen wieder.
+**Was du belegen solltest:** Der Server bietet keine Anmeldung mit Passwort an. Ein einzelner Fehlversuch erscheint auf `wacht`. Die Tabelle `<rateversuche>` wirkt, und Einträge verfallen wieder.
 
 ### Szenario 2: Eine bekannte Schwachstelle wird ausgenutzt
 
@@ -135,7 +135,7 @@ Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken
 
 **Woran du es merkst:** an Verbindungen, die laut Regelmatrix nicht vorkommen können. Das ist der dankbarste Alarm überhaupt, weil er fast nie falsch ist.
 
-**Was schützt:** Zonen mit Default Deny (Kapitel 8 und 9), Host-Firewalls gegen Nachbarn im selben Netz (Kapitel 13), eigene Kennwörter je Rechner (Kapitel 15).
+**Was schützt:** Zonen mit Default Deny (Kapitel 8 und 9), Host-Firewalls gegen Nachbarn im selben Netz (Kapitel 13), eigene Passwörter je Rechner (Kapitel 15).
 
 **Was du belegen solltest:** jedes Feld der Matrix, das „gesperrt“ sagt. In Kapitel 14 schrumpfte die Sicht des gestohlenen Kontos so von sechs offenen Zonen auf einen Port. Dass die Firewall sperrt, ist aber nur die halbe Behauptung. Die andere Hälfte lautet: Jemand hat es erfahren.
 

@@ -57,7 +57,7 @@ Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel 9:
 # pfctl -k 0.0.0.0/0 -k 10.10.30.10
 ```
 
-Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und zu ihm. Ohne sie laufen sie weiter, wie du aus Kapitel 8 weißt.
+Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und zu ihm. Ohne sie laufen sie weiter, wie du aus Kapitel 9 weißt.
 
 Denke an die Grenze dieser Maßnahme: Andere Rechner *in derselben Zone* erreicht der Angreifer weiterhin, denn dieser Verkehr kommt an `fw` nicht vorbei. Bei einer virtuellen Maschine trennst du deshalb zusätzlich die Netzkarte, bei einem echten Rechner ziehst du das Kabel.
 
@@ -216,13 +216,18 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | | Eine Datei zurücksichern | 15 |
 | | Abgelaufene Ausnahmen und Konten Ausgeschiedener entfernen | 14, 15 |
 | **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | 7 |
-| | Regelmatrix von allen Zonen aus prüfen | 8, 10 |
 | | Schwachstellenscan | 17 |
+| | Löschfristen prüfen: Wie alt ist der älteste Eintrag? | 3 |
 | | Jeden Alarm einmal absichtlich auslösen | 16 |
 | **halbjährlich** | OpenBSD auf die neue Version heben | 10 |
+| | Regelmatrix von allen Zonen aus prüfen, unbenutzte Regeln abschalten | 8, 10 |
+| | Unbenutzte VPN-Schlüssel entfernen | 11 |
+| | Bestandene Angriffssimulationen wiederholen | 19 |
 | | Einen ganzen Server zurücksichern, Zeit messen | 15 |
 | **jährlich** | Risikoliste neu bewerten, mit der Leitung | 1 |
+| | Verzeichnis der Verarbeitungen und Folgenabschätzungen durchsehen | 3 |
 | | Vorfall am Tisch durchspielen, Notfallkarte erneuern | 20 |
+| | Mehrere Systeme in der richtigen Reihenfolge wiederherstellen | 15 |
 | | Geräte ohne künftige Updates ersetzen | 15 |
 
 Für ein Büro mit zwölf Leuten sind das nach der Einrichtung einige Stunden im Monat. Trage sie als feste Termine ein, mit Namen. Was nur in einem Dokument steht, findet nicht statt.

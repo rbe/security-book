@@ -353,7 +353,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 
 **Teil A: Planen (60 Minuten).** Fülle für eine Hochschule, eine Klinik oder deine eigene Organisation die Tabelle aus Abschnitt 14.3 mit mindestens acht Anwendungen aus. Leite daraus höchstens zehn Zonen und eine Matrix ab.
 
-**Teil B: Aufbauen (3 Stunden).** Lege auf Proxmox eine VLAN-fähige Brücke `vmbr40` ohne Netzwerkkarte an, mit den zusätzlichen Zeilen `bridge-vlan-aware yes` und `bridge-vids 2-4094`. Gib `fw` eine Karte daran. Kopiere deine Debian-Vorlage fünfmal und hänge die Kopien mit `tag=` in fünf Zonen: Studierende, Physik, Informatik, Server, Datenbanken:
+**Teil B: Aufbauen (3 Stunden).** Lege auf Proxmox eine VLAN-fähige Brücke `vmbr40` ohne Netzwerkkarte an, mit den zusätzlichen Zeilen `bridge-vlan-aware yes` und `bridge-vids 2-4094`. Gib `fw` eine Karte daran. Sie heißt dort `vio3`, und diesen Namen setzt du in den Dateien `hostname.vlan…` hinter `parent` ein. Kopiere deine Debian-Vorlage fünfmal und hänge die Kopien mit `tag=` in fünf Zonen: Studierende, Physik, Informatik, Server, Datenbanken:
 
 ```console
 # qm set 241 --net0 virtio,bridge=vmbr40,tag=120
@@ -365,12 +365,12 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 
 **Teil D: Das Institut (30 Minuten).** Versuche, aus dem Anker der Physik heraus den Studierenden Zugang zu verschaffen. Gelingt es? Warum nicht?
 
-**Teil E: Ausfall (60 Minuten, für Fortgeschrittene).** Kopiere `fw`, richte CARP und pfsync ein und starte eine lange Dateiübertragung von der Informatik zur Physik. Schalte die aktive Firewall hart aus. Was passiert mit der Übertragung?
+**Teil E: Ausfall (60 Minuten, für Fortgeschrittene).** Kopiere `fw` und gib beiden Firewalls eine weitere Karte an einer eigenen Brücke. Sie heißt `vio4` und steht in deinen Dateien und Regeln für pfsync an der Stelle von `vio3` aus Abschnitt 14.8. Dann richte CARP und pfsync ein und starte eine lange Dateiübertragung von der Informatik zur Physik. Schalte die aktive Firewall hart aus. Was passiert mit der Übertragung?
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann deren Zugangsdaten zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 18, um die Spuren in Kapitel 16.
+**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann die Zugangsdaten der Anwendung zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 18, um die Spuren in Kapitel 16.
 
 **Teil D:** Es gelingt nicht. Pakete der Studierenden an die Labore werden schon beim Eingang an `vlan120` gesperrt, denn Regel 12 nennt dieses Netz nicht. Der Anker der Physik wird für sie nie gelesen.
 

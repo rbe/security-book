@@ -172,6 +172,16 @@ Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung. Mit `gi
 # cp /etc/pf.conf . && git add pf.conf && git commit -m "Stand nach Kapitel 9"
 ```
 
+Im Labor hat `fw` kein Internet, `pkg_add` scheitert dort also. Führe das Verzeichnis dann auf `admin`, wo `git` aus der Vorlage schon vorhanden ist. Stelle die Datei auf `fw` für dein Konto bereit, hier `jonas`, und hole sie von `admin` aus ab:
+
+```console
+# install -o jonas -m 600 /etc/pf.conf /home/jonas/
+```
+
+```console
+$ scp jonas@10.10.10.1:pf.conf .
+```
+
 Ab jetzt kopierst du nach jeder erfolgreichen Änderung die Datei und schreibst eine Zeile dazu, *warum*. Die Frage „Was hat sich seit Mittwoch geändert?“ beantwortet dann `git log -p`.
 
 Nimm auch die anderen Dateien auf, die zur Firewall gehören: `/etc/sysctl.conf`, `/etc/hostname.*`, `/etc/dhcpd.conf` und den Plan. Und bewahre eine Kopie außerhalb der Firewall auf.
