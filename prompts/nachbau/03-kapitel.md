@@ -1,7 +1,3 @@
-> **Status:** new, 2026-12-23. The wording of the first chapter prompt was not
-> kept. The section "Subagents" is original; the rest was drawn from the finished
-> chapters, the plan and the decisions.
-
 ## Goal
 Each chapter brings the reader to a goal they can test: they can do something
 afterwards that they could not do before, and they can prove that it works.

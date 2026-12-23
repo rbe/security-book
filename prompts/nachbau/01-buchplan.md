@@ -1,6 +1,3 @@
-> **Status:** new, 2026-12-23. Combines `../buchplan-prompt-v4.md` with every
-> decision made after it. This text was not used for the first edition.
-
 ## Goal
 The book teaches IT security in German. Its readers are administrators and
 technically skilled people in universities, small companies and home labs.
@@ -160,6 +157,13 @@ Firewalls. Diagramm: Firewall."
 - Plan every scan and attack simulation for the isolated lab, because testing
   other people's systems can be a criminal offence.
 - Follow every attack with detection and defence.
+- Name the operating system for every pf example, because pf on OpenBSD differs
+  from pf on FreeBSD and macOS.
+- Explain OWASP content in your own words and name the document and version, because
+  the lists change between editions. Write "ZAP", not "OWASP ZAP", because it left
+  OWASP in 2023.
+- Use the common German term and give the English one at first mention, because tools
+  and documentation are mostly in English.
 
 ## Questions and uncertainty
 If something is unclear and a wrong guess would waste the work, ask me first.

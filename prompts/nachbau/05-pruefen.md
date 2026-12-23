@@ -1,6 +1,3 @@
-> **Status:** reconstructed on 2026-12-23 from the results. The request is quoted in
-> `../anweisungen.md` (no. 15 to 17); the wording of the longer brief was not kept.
-
 ## Goal
 Every command, number and legal statement in the book is checked against the original
 source or by running it, and the text says openly what was not checked.

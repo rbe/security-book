@@ -1,6 +1,3 @@
-> **Status:** drawn from the finished chapter on 2026-12-23. It was not used for the
-> first edition.
-
 # Chapter 17: Schwachstellen und Warnmeldungen
 
 Use this together with `../03-kapitel.md`, which holds the goal, the house style, the
