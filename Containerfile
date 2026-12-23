@@ -1,4 +1,5 @@
 # All tools that build the book. The Makefile builds this image and runs every step in it.
+# Ubuntu 24.04 LTS (noble). Use only LTS releases here.
 # Pinned: the base image by its digest (amd64 and arm64), all packages by the date of the Ubuntu snapshot.
 # To update, change the digest, SNAPSHOT and the ca-certificates package below, then compare the results.
 FROM docker.io/library/ubuntu:noble-20261214@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09

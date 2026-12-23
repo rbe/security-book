@@ -274,7 +274,8 @@ Linux, Windows und macOS", `lang: de-DE`, table of contents with depth 2 and the
 Serif, Sans and Sans Mono (mono scaled to 0.8), coloured links.
 
 ## Containerfile
-Ubuntu LTS with the tools from its packages, for amd64 and arm64. Pin everything, so that the
+Ubuntu 24.04 LTS with the tools from its packages, for amd64 and arm64. Use only LTS releases
+of Linux. Pin everything, so that the
 book builds the same way later: the base image by digest, the packages through
 `snapshot.ubuntu.com` with a fixed date. The base image has no CA certificates, and the
 snapshot server speaks HTTPS, so take them from the `ca-certificates` package of the same
