@@ -1,14 +1,14 @@
-% Lange Befehlszeilen umbrechen statt über den Rand laufen lassen
+% Wrap long command lines instead of letting them run over the margin
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
 \fvset{breaklines=true,breakanywhere=true}
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
-% Abbildungen an Ort und Stelle
+% Keep figures where they appear in the text
 \usepackage{float}
 \floatplacement{figure}{H}
 \setcounter{secnumdepth}{1}
 \emergencystretch=3em
 \RedeclareSectionCommand[tocnumwidth=3em]{section}
-% Die Nummer steht schon im Text der Bildunterschrift
+% The caption text already contains the number
 \usepackage{caption}
 \captionsetup{labelformat=empty,font={small,it}}
