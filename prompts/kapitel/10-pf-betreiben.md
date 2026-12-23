@@ -42,7 +42,7 @@ changed a rule yesterday, or was it the day before? And what stood there before?
 
 ## Figures
 - `fehlersuche.svg`: Entscheidungsbaum für die Fehlersuche an
-  pf. Caption: „Von der Beschwerde zur Ursache in höchstens vier Schritten.“
+  pf. Caption: „Von der Beschwerde zur Ursache mit höchstens vier Fragen.“
 - `carp.svg`: Zwei Firewalls teilen sich eine Adresse, pfsync
   überträgt die Zustände. Caption: „Beide Firewalls teilen sich eine Adresse.
   Fällt die aktive aus, übernimmt die andere.“

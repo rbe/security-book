@@ -10,7 +10,7 @@
 
 Freitag, 16 Uhr. Die Kollegin mit den Lageplänen erreicht den Kartendienst nicht mehr. „Seit gestern“, sagt sie. Gestern hat Jonas eine Regel geändert. Oder war das vorgestern? Und was genau stand vorher da?
 
-Eine Firewall einzurichten, dauert einen Tag. Betrieben wird sie zehn Jahre. In dieser Zeit entscheidet sich, ob das Regelwerk ein Plan bleibt oder zu den 140 Regeln aus Kapitel 8 verkommt. Drei Fähigkeiten machen den Unterschied: sehen, was geschieht, nachvollziehbar ändern und schnell zurückkönnen.
+Eine Firewall einzurichten, dauert einen Tag. Betrieben wird sie zehn Jahre. In dieser Zeit entscheidet sich, ob das Regelwerk ein Plan bleibt oder zu den 140 Regeln aus Kapitel 8 verkommt. Dafür brauchst du drei Fähigkeiten: sehen, was geschieht, nachvollziehbar ändern und schnell zurückkönnen.
 
 ## 10.2 Sehen: das Protokoll von pf
 
@@ -126,7 +126,7 @@ anchor "gastnetz" on $gast
 load anchor "gastnetz" from "/etc/pf.gastnetz"
 ```
 
-Drei Dinge machen Anker nützlich:
+Anker helfen dir auf mehrere Arten:
 
 - **Teile getrennt ändern.** Der Inhalt lässt sich allein neu laden, ohne den Rest zu berühren:
 
@@ -139,7 +139,7 @@ Drei Dinge machen Anker nützlich:
 - **Befristete Regeln.** Für eine Veranstaltung lädst du Regeln in einen Anker und leerst ihn danach mit `pfctl -a veranstaltung -Fr`.
 - **Zuständigkeiten.** Verschiedene Personen pflegen verschiedene Anker. Das wird in Kapitel 14 wichtig.
 
-Zwei Stolperstellen: Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du musst sie dort erneut festlegen. Und auch in Ankern gilt „die letzte passende Regel entscheidet“. Eine spätere Regel im Hauptregelwerk kann den Anker also überstimmen, wenn dort kein `quick` steht.
+Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du musst sie dort erneut festlegen. Auch in Ankern gilt „die letzte passende Regel entscheidet“. Eine spätere Regel im Hauptregelwerk kann den Anker also überstimmen, wenn dort kein `quick` steht.
 
 ### authpf: Regeln für angemeldete Personen
 
@@ -158,7 +158,7 @@ Jede Änderung geht denselben Weg, auch die kleine am Freitagnachmittag:
 5. **Nachweisen.** Das Neue geht, *und* das bisher Gesperrte ist es noch.
 6. **Festhalten.** Was wurde wann von wem geändert?
 
-Schritt 5 wird am häufigsten abgekürzt. Wer nur prüft, ob das Gewünschte jetzt funktioniert, übersieht, was er *zusätzlich* geöffnet hat.
+Kürze Schritt 5 nicht ab. Wer nur prüft, ob das Gewünschte jetzt funktioniert, übersieht, was er *zusätzlich* geöffnet hat.
 
 ### Alte Stände aufheben
 
@@ -211,7 +211,7 @@ Zurück zu der Kollegin mit den Lageplänen. Statt zu raten, gehst du den Weg de
 
 ![Entscheidungsbaum für die Fehlersuche an pf](../images/fehlersuche.svg)
 
-*Abbildung 10.1: Von der Beschwerde zur Ursache in höchstens vier Schritten.*
+*Abbildung 10.1: Von der Beschwerde zur Ursache mit höchstens vier Fragen.*
 
 1. **Genau beschreiben lassen.** Welcher Rechner, welches Ziel, welche Uhrzeit? „Geht nicht“ ist keine Beschreibung.
 2. **Kommt das Paket an der Firewall an?** Mitschnitt an der Eingangsschnittstelle, während der Fehler ausgelöst wird.
@@ -246,7 +246,7 @@ pass on $lan inet proto carp
 pass on $sync proto pfsync
 ```
 
-Zwei Hinweise aus dem PF User’s Guide solltest du ernst nehmen. Regeln beziehen sich auf die *echte* Schnittstelle (`vio0`), nicht auf `carp0`. Und pfsync ist von sich aus nicht geschützt: Verbinde die beiden Geräte dafür über ein eigenes Kabel oder sichere die Strecke mit IPsec.
+Beachte dazu den PF User’s Guide: Regeln beziehen sich auf die *echte* Schnittstelle (`vio0`), nicht auf `carp0`. Und pfsync ist von sich aus nicht geschützt: Verbinde die beiden Geräte dafür über ein eigenes Kabel oder sichere die Strecke mit IPsec.
 
 Für ein kleines Büro ist ein Paar oft übertrieben. Eine zweite, vorbereitete Maschine im Schrank und eine aktuelle Kopie der Konfiguration bringen dich in einer halben Stunde zurück. Wichtig ist, dass du diese halbe Stunde einmal geübt hast. In Kapitel 14 baust du das Paar im Labor auf.
 
@@ -298,7 +298,7 @@ Es liegen drei Beschwerden vor:
 <details>
 <summary>Lösungshinweise</summary>
 
-**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<gesperrt>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Der bestehende Zustand rettet niemanden, weil gar keiner zustande kommt. Korrektur: den Eintrag aus der Tabelle entfernen.
+**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<gesperrt>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Einen bestehenden Zustand, der die Pakete durchließe, gibt es nicht, weil keine Verbindung zustande kommt. Korrektur: den Eintrag aus der Tabelle entfernen.
 
 **Fehler 2:** Die Zeile `block in on $lan proto tcp to port 3000` steht hinter der Erlaubnis und ist damit die letzte passende Regel. pflog zeigt *nichts*, denn dieser Zeile fehlt das `log`. Genau das ist der Hinweis: Im Mitschnitt kommt das Paket an `vio0` an, an `vio2` nicht hinaus, und im Protokoll steht nichts. `pfctl -vsr` verrät die Regel am steigenden Zähler. Korrektur: Zeile löschen.
 

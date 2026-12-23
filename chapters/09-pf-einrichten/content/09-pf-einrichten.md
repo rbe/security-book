@@ -190,7 +190,7 @@ Auch sie macht SSH möglich, aber aus jedem Netz, zu jedem Ziel, über IPv4 und 
 # pfctl -nf /etc/pf.conf
 ```
 
-Keine Ausgabe bedeutet: Die Datei ist fehlerfrei *geschrieben*. Ob sie das Richtige *tut*, weiß `pfctl` nicht. Mit `-v` zeigt der Befehl zusätzlich, was pf aus Makros und Listen gemacht hat. Das ist sehr lehrreich:
+Keine Ausgabe bedeutet: Die Datei ist fehlerfrei *geschrieben*. Ob sie das Richtige *tut*, weiß `pfctl` nicht. Mit `-v` zeigt der Befehl zusätzlich, was pf aus Makros und Listen gemacht hat:
 
 ```console
 # pfctl -vnf /etc/pf.conf

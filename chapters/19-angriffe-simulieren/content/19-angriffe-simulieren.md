@@ -206,7 +206,7 @@ Maßnahme:     Weiterleitung einrichten. Jonas, bis 19.01.2027
 Nachprüfung:  offen
 ```
 
-Drei Regeln machen Berichte brauchbar:
+So wird der Bericht brauchbar:
 
 - **Trenne Beobachtung und Deutung.** „Kein Eintrag bis 14:30“ ist beobachtet. „Ein Einbruch bliebe unbemerkt“ ist gefolgert.
 - **Berichte auch, was funktioniert hat,** und was du *nicht* geprüft hast. Sonst hält jemand die Lücke im Bericht für Sicherheit.
@@ -287,7 +287,7 @@ Penetrationstest, Angriffssimulation, Exploit, Abbruchkriterium, Angriffskette, 
 
 ### Ausblick
 
-Du weißt jetzt, was deine Verteidigung bemerkt und was nicht. Irgendwann ist der Alarm keine Übung mehr. Kapitel 20 zeigt, was dann in welcher Reihenfolge geschieht.
+Irgendwann ist der Alarm keine Übung mehr. Kapitel 20 zeigt, was dann in welcher Reihenfolge geschieht.
 
 ## Quellen
 

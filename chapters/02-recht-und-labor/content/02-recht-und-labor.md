@@ -36,9 +36,7 @@ Für das Ausspähen drohen bis zu drei Jahre Freiheitsstrafe, für Computersabot
 
 ### Das Wort, an dem alles hängt: „unbefugt“
 
-Dieselbe Handlung kann Straftat oder Dienstleistung sein. Wer im Auftrag des Betreibers dessen Passwörter prüft, handelt nicht unbefugt. Wer es ohne Auftrag tut, schon. Der Unterschied liegt nicht in der Technik und auch nicht in der Absicht, sondern in der Erlaubnis.
-
-Das ist der wichtigste Satz dieses Kapitels:
+Dieselbe Handlung kann Straftat oder Dienstleistung sein. Wer im Auftrag des Betreibers dessen Passwörter prüft, handelt nicht unbefugt. Wer es ohne Auftrag tut, schon.
 
 > **Merksatz:** Nicht das Werkzeug entscheidet und nicht der gute Wille, sondern die Erlaubnis.
 
@@ -132,7 +130,7 @@ Ort, Datum, Unterschrift Auftraggeber
 Ort, Datum, Unterschrift Durchführung
 ```
 
-Drei Punkte werden gern vergessen:
+Achte besonders auf diese Punkte:
 
 - **Was nicht dazugehört.** Die Ausschlüsse sind genauso wichtig wie der Umfang (scope). Ein System, das niemand erwähnt, wird sonst zur Auslegungssache.
 - **Die Abbruchbedingung.** „Sobald ein Dienst für mehr als eine Minute nicht antwortet“ ist prüfbar. „Bei Problemen“ ist es nicht.
@@ -583,7 +581,7 @@ Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt
 
 ### Ausblick
 
-Du hast jetzt einen Ort, an dem Fehler nichts kosten. Bevor die Technik beginnt, fehlt noch ein Blick auf die Menschen, deren Daten durch dein Netz laufen. Kapitel 3 zeigt, was der Datenschutz von dir verlangt und warum er oft dasselbe will wie die IT-Sicherheit, aber nicht immer.
+Dein Labor steht, und Fehler kosten dort nichts. Bevor die Technik beginnt, fehlt noch ein Blick auf die Menschen, deren Daten durch dein Netz laufen. Kapitel 3 zeigt, was der Datenschutz von dir verlangt und warum er oft dasselbe will wie die IT-Sicherheit, aber nicht immer.
 
 ## Quellen
 

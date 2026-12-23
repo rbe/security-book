@@ -8,7 +8,7 @@
 
 Am ersten Tag des Angriffs in Kapitel 14 schlug auf einem Laborrechner der Virenschutz an. Die Meldung erschien auf dem Bildschirm *dieses* Rechners. Davor saß, aus der Ferne, der Angreifer. Er klickte sie weg. Bis das Rechenzentrum etwas bemerkte, vergingen sechs Tage.
 
-Die Erkennung hatte funktioniert. Es fehlte der Weg von der Meldung zu einem Menschen, der etwas tun kann. Genau darum geht es beim Überwachen, und nicht um möglichst viele Daten oder bunte Anzeigetafeln:
+Die Erkennung hatte funktioniert. Es fehlte der Weg von der Meldung zu einem Menschen, der etwas tun kann. Beim Überwachen geht es um diesen Weg:
 
 > Etwas geschieht. Es wird aufgezeichnet. Die Aufzeichnung kommt an einen sicheren Ort. Jemand oder etwas erkennt das Auffällige. Ein Mensch erfährt es. Er weiß, was zu tun ist.
 
@@ -200,7 +200,7 @@ Schon einer davon hätte in der Fallstudie jemanden früher als am sechsten Tag 
 
 Mit einigen Dutzend Rechnern wird das Durchsuchen von Textdateien mühsam. Ein **SIEM** (Security Information and Event Management) sammelt Meldungen vieler Quellen, verknüpft sie und zeigt sie an einer Stelle. **Wazuh** ist ein verbreitetes freies System dieser Art. Auf den überwachten Rechnern läuft ein Agent, in der Mitte stehen Server, Speicher und Oberfläche. Der Agent erkennt unter anderem veränderte Systemdateien, auffällige Anmeldungen und bekannte Schwachstellen.
 
-Drei Hinweise, bevor du loslegst:
+Bevor du loslegst:
 
 - **Plane Platz ein.** Die zentralen Teile brauchen auch für ein kleines Labor eine eigene Maschine mit mindestens 4, besser 8 GB Arbeitsspeicher.
 - **Achte auf die Version.** Wazuh 5.0 ist am 15. Dezember 2026 erschienen und hat den Aufbau grundlegend verändert [2]. Viele Anleitungen beschreiben noch die Version 4. Halte dich an die offizielle Dokumentation *deiner* Version und gib einer neuen Hauptversion ein paar Monate, bevor du sie im Betrieb einsetzt.

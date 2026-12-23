@@ -69,7 +69,7 @@ PORT     STATE  SERVICE    REASON
 8080/tcp closed http-proxy reset ttl 63
 ```
 
-Gewöhne dir `--reason` an. Die letzte Spalte nennt die Beobachtung, aus der nmap den Zustand ableitet: `syn-ack` für offen, `reset` für geschlossen. Du musst dem Werkzeug also nicht glauben, sondern kannst es nachvollziehen.
+Gewöhne dir `--reason` an. Die letzte Spalte nennt die Beobachtung, aus der nmap den Zustand ableitet: `syn-ack` für offen, `reset` für geschlossen. So kannst du das Ergebnis nachvollziehen.
 
 Die Spalte *SERVICE* ist an dieser Stelle nur geraten. nmap schlägt die Portnummer in einer Liste nach.
 
@@ -218,7 +218,7 @@ Das Verzeichnis selbst braucht nur wenige Spalten:
 |---|---|---|---|---|---|
 | `10.10.30.10` | `web`, Debian 13 | Jonas | SSH, Übungsanwendung | ja, Labor | 22.12.2026 |
 
-Die Spalte *Zuständig* ist die wichtigste. Ein Gerät, für das niemand zuständig ist, bekommt keine Updates. Die Kamera des Vormieters wurde noch am selben Tag abgehängt.
+Trage unter *Zuständig* immer einen Namen ein. Ein Gerät, für das niemand zuständig ist, bekommt keine Updates. Die Kamera des Vormieters wurde noch am selben Tag abgehängt.
 
 > **Vorsicht:** Ein solches Verzeichnis ist für Angreifer Gold wert. Lege es nicht auf ein Netzlaufwerk, das alle lesen können.
 

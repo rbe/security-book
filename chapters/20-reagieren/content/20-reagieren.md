@@ -158,7 +158,7 @@ Die Polizei rät ausdrücklich davon ab, zu zahlen [4]. Eine Zahlung garantiert 
 
 ## 20.5 Reden
 
-Während die Technik arbeitet, fragt der Rest der Welt. Bestimme *eine* Person, die spricht. Drei Regeln:
+Während die Technik arbeitet, fragt der Rest der Welt. Bestimme *eine* Person, die spricht. Für sie gilt:
 
 - **Sage, was du weißt, was du nicht weißt und wann du dich wieder meldest.** Und melde dich dann.
 - **Keine Vermutungen** über Täter oder Ausmaß.
@@ -203,7 +203,7 @@ NOTFALLKARTE IT                              Stand: ____________
 7. ZUGANGSDATEN für den Notfall: versiegelter Umschlag, Ort: ____
 ```
 
-Der Punkt mit den Zugangsdaten wird oft vergessen. Liegen alle Passwörter im Passwortmanager und der Passwortmanager auf einem betroffenen Server, steht ihr vor der Tür. Ein versiegelter Umschlag im Tresor löst das Problem.
+Denke rechtzeitig an die Zugangsdaten. Liegen alle Passwörter im Passwortmanager und der Passwortmanager auf einem betroffenen Server, steht ihr vor der Tür. Ein versiegelter Umschlag im Tresor löst das Problem.
 
 ## 20.7 Der Jahresplan
 

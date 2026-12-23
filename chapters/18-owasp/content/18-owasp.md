@@ -244,7 +244,7 @@ Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben un
 3. Welche Abweichungen hat der Prüfer festgestellt?
 4. Was muss *der Kunde* selbst tun? Der Bericht nennt das „korrespondierende Kontrollen der Cloud-Kunden“, auf Englisch *Complementary User Entity Controls* (CUEC).
 
-Der vierte Punkt wird am häufigsten übersehen. Der Katalog selbst führt bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [8]. Maßgeblich ist der Bericht zu deinem Dienst. Der Anbieter schützt Gebäude, Hardware und Plattform. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
+Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [8]. Maßgeblich ist der Bericht zu deinem Dienst. Der Anbieter schützt Gebäude, Hardware und Plattform. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
 
 Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [8]. Den Aufbau von Cloud-Umgebungen behandelt dieses Buch nicht.
 
