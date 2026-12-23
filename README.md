@@ -44,7 +44,7 @@ chapters/09-pf-einrichten/
 |---|---|
 | `chapters/01-*` bis `chapters/21-*` | Die Kapitel. Das Buch folgt der Nummer am Anfang des Namens |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
-| `prompts/` | Prompts und Anweisungen |
+| `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt, und der Wortlaut der Eingaben |
 | `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
 
 Skripte sind durchgehend englisch, mit Namen, Kommentaren und Meldungen. Texte, die im Buch erscheinen, bleiben deutsch, auch wenn sie in einem Skript stehen.
