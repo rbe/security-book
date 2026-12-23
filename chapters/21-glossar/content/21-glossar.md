@@ -66,6 +66,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Kapitel 10*
 
+**Chef-Betrug** (CEO fraud). Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung. *Kapitel 15*
+
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel 5*
 
 **Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel 2*
@@ -93,6 +95,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Delegierte Regelpflege** (delegated administration). Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen. *Kapitel 14*
 
 **Digitale Signatur** (digital signature). Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten. *Kapitel 5*
+
+**DKIM** (DomainKeys Identified Mail). Digitale Signatur der absendenden Domain in einer E-Mail. *Kapitel 15*
+
+**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen. *Kapitel 15*
 
 **DMZ** (demilitarized zone). Eigene Zone für Dienste, die von außen erreichbar sind. *Kapitel 8*
 
@@ -240,6 +246,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Kapitel 10*
 
+**Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten zu kommen. *Kapitel 15*
+
 **Port** (port). Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet. *Kapitel 4*
 
 **Portscan** (port scan). Systematisches Prüfen, welche Ports eines Rechners offen sind. *Kapitel 7*
@@ -313,6 +321,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Software-Lieferkette** (software supply chain). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Kapitel 18*
 
 **Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel 5*
+
+**SPF** (Sender Policy Framework). DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen. *Kapitel 15*
 
 **Sprungrechner** (jump host). Einziger, streng gesicherter Weg in die Technikverwaltung. *Kapitel 14*
 

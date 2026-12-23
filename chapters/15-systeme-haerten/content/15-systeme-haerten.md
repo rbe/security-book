@@ -1,6 +1,6 @@
 # Kapitel 15: Systeme härten
 
-**Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen und eine Datensicherung wirklich zurückspielen.
+**Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen, eine Datensicherung wirklich zurückspielen und dein Büro gegen betrügerische E-Mails wappnen.
 
 **Voraussetzungen:** Kapitel 4, 5 und 13.
 
@@ -190,13 +190,98 @@ Eine **Rücksicherung** (restore), die nie geprobt wurde, ist eine Vermutung. Ü
 
 Die dritte Übung fördert oft Überraschendes zutage: Die Zugangsdaten zur Datensicherung liegen im Passwortmanager, und der läuft auf dem Server, der gerade wiederhergestellt werden soll.
 
-## 15.7 Einmal richtig, dann immer gleich
+## 15.7 E-Mail: Technik und eine Regel für Menschen
+
+Die Geschichte in Kapitel 1 begann mit einem Mailanhang, und die beiden Risiken an der Spitze der Beispielliste kamen ebenfalls per Mail. Keine Firewall hält sie auf, denn E-Mail *soll* ja hereinkommen. Drei Maschen solltest du auseinanderhalten:
+
+| Masche | Was der Absender will | Was am besten hilft |
+|---|---|---|
+| Verseuchter Anhang | Ein Programm auf deinem Rechner starten | Filter, gesperrte Makros, Benutzer ohne Administratorrechte |
+| **Phishing** | Zugangsdaten auf einer gefälschten Seite abgreifen | Sicherheitsschlüssel oder Passkey (Abschnitt 5.6), Passwortmanager |
+| **Chef-Betrug** (CEO fraud) | Eine Überweisung oder geänderte Kontodaten | Rückruf über eine bekannte Nummer |
+
+Die letzte Zeile ist die unbequemste. Eine solche Mail enthält weder Schadsoftware noch einen Link. Es gibt nichts zu filtern, nur einen Menschen, der freundlich und dringend um etwas bittet.
+
+### Anhänge entschärfen
+
+Betreibt ein Hoster dein Postfach, sind das Fragen an ihn. Betreibst du den Mailserver selbst, sind es Einstellungen:
+
+- **Gefährliche Dateiarten abweisen.** Programme und Skripte (`.exe`, `.js`, `.vbs`, `.lnk`), Datenträgerabbilder (`.iso`) und Office-Dateien mit Makros (`.docm`, `.xlsm`) schickt fast niemand aus gutem Grund. Gibt es doch einen, nutzt ihr einen anderen Weg, zum Beispiel eine Dateiablage.
+- **Verschlüsselte Archive anhalten.** Der Filter kann nicht hineinsehen. Genau deshalb sind sie beliebt. Ein Mensch gibt sie nach Rückfrage frei.
+- **Makros aus dem Internet sperren.** Office unter Windows tut das von sich aus bei Dateien, die Windows als „aus dem Internet“ kennzeichnet [5]. Mach daraus mit der Gruppenrichtlinie *Block macros from running in Office files from the Internet* eine feste Vorgabe, sonst hebt jemand die Sperre mit zwei Klicks auf. Verlass dich nicht allein darauf: Die Kennzeichnung geht zum Beispiel auf Datenträgern verloren, die nicht mit NTFS formatiert sind.
+
+Kommt trotzdem etwas durch, entscheidet der Rest dieses Kapitels über die Größe des Schadens: wenige Rechte, eine unabhängige Datensicherung.
+
+### Den Absender prüfen: SPF, DKIM und DMARC
+
+Eine Absenderadresse in einer E-Mail ist so verlässlich wie ein Absender auf einem Briefumschlag: Jeder kann hinschreiben, was er will. Drei Einträge im DNS deiner Domain machen Fälschungen erkennbar. Jeder für sich hat eine Lücke, zusammen wirken sie:
+
+| Verfahren | Was es sagt |
+|---|---|
+| **SPF** (Sender Policy Framework) | Diese Server dürfen für meine Domain Mails verschicken |
+| **DKIM** (DomainKeys Identified Mail) | Diese Mail trägt eine digitale Signatur meiner Domain und ist unverändert |
+| **DMARC** (Domain-based Message Authentication, Reporting and Conformance) | Mindestens eines von beiden muss zur sichtbaren Absenderadresse passen. Sonst verfahre so, und schicke mir Berichte |
+
+Für das Planungsbüro sehen die Einträge so aus. Die Werte für SPF und DKIM nennt dir dein Hoster:
+
+```text
+buero.example.                     TXT "v=spf1 include:_spf.hoster.example -all"
+s2026._domainkey.buero.example.    TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkq..."
+_dmarc.buero.example.              TXT "v=DMARC1; p=none; rua=mailto:dmarc@buero.example"
+```
+
+Das `p=` ist die Bitte an die Empfänger: `none` heißt nur berichten, `quarantine` in den Spamordner legen, `reject` ablehnen. Beginne mit `none`. Lies einige Wochen lang die Berichte. Meist taucht dabei ein Absender auf, den alle vergessen hatten, etwa das Programm für Rechnungen oder der Newsletter. Trage ihn nach und gehe dann über `quarantine` zu `reject`. Das BSI lässt in seiner Technischen Richtlinie nur die beiden strengeren Stufen gelten und nennt `reject` als Ziel [6].
+
+Vergiss Domains nicht, über die ihr *keine* Post verschickt. Auch sie lassen sich als Absender missbrauchen. Dort trägst du `v=spf1 -all`, `v=DMARC1; p=reject` samt Berichtsadresse und einen leeren Mailserver (`MX 0 .`) ein, so verlangt es auch das BSI [6].
+
+Was für eine Domain eingetragen ist, kann jeder abfragen, auch du bei deinen Geschäftspartnern:
+
+```console
+$ dig +short TXT buero.example
+$ dig +short TXT _dmarc.buero.example
+```
+
+```console
+PS> Resolve-DnsName -Type TXT _dmarc.buero.example
+```
+
+DMARC wurde im Mai 2026 neu gefasst [7]. Ältere Anleitungen empfehlen, die Strenge mit `pct=` schrittweise zu erhöhen. Diese Angabe ist überholt.
+
+> **Was das nicht verhindert.** Die Einträge schützen *deinen* Namen. Sie helfen nicht gegen eine ähnlich geschriebene Domain, gegen einen falschen Anzeigenamen vor einer fremden Adresse und nicht gegen eine Mail aus dem *echten*, aber übernommenen Postfach eines Lieferanten. Deshalb braucht es zusätzlich den nächsten Schritt.
+
+### Die Rückrufregel
+
+Diese Maßnahme kostet nichts, passt auf eine halbe Seite und braucht nur eine Unterschrift:
+
+```text
+Rückrufregel des Planungsbüros
+
+Gilt für:  Überweisungen ab 1.000 Euro, jede neue oder geänderte
+           Bankverbindung, Herausgabe von Passwörtern und Personaldaten.
+Regel:     Vor der Ausführung rufen wir zurück. Die Nummer kommt aus
+           unserem Adressbuch, NIE aus der Nachricht selbst.
+Ausnahmen: Keine. Auch nicht, wenn es eilt, geheim ist oder
+           von der Chefin kommt.
+Zusage:    Niemand bekommt Ärger, weil er zurückgerufen hat.
+
+Unterschrift der Chefin
+```
+
+Die Zusage ist der wichtigste Satz. Betrüger spielen mit der Angst, die Chefin zu stören. Hat die Chefin selbst unterschrieben, dass sie gestört werden *will*, ist der Hebel weg. Auch die Polizei rät, ungewöhnliche Zahlungen per Rückruf zu prüfen [8]. Ruf dabei immer selbst an. Ein eingehender Anruf beweist nichts, denn Rufnummern und inzwischen auch Stimmen lassen sich fälschen.
+
+Einmal im halben Jahr probt ihr die Regel. Bitte die Chefin, eine passende Mail zu schreiben, und schau, ob das Telefon klingelt. Kündige *an, dass* es solche Proben gibt, aber nicht wann. Werte aus, ob die Regel funktioniert, und nicht, wer hereingefallen ist. Gibt es einen Betriebsrat oder einen Datenschutzbeauftragten, sprich vorher mit ihnen.
+
+### Wenn doch jemand geklickt hat
+
+Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder nach sechs Tagen. Nenne allen eine Telefonnummer für diesen Fall und bedanke dich bei jedem Anruf. Danach: Rechner vom Netz trennen, aber *nicht* ausschalten, Passwort von einem sauberen Gerät aus ändern, laufende Sitzungen beenden. Wie es weitergeht, steht in Kapitel 20.
+
+## 15.8 Einmal richtig, dann immer gleich
 
 Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen sich Unterschiede ein. Halte die Schritte deshalb in einem Skript oder in einem Werkzeug wie **Ansible** fest. Das hat drei Vorteile: Alle Systeme sind gleich, die Änderungen liegen in der Versionsverwaltung, und nach einem Vorfall baust du neu auf, statt zu reparieren. Die Hochschule in der Fallstudie nennt genau das als einen Grund, warum manches schnell wieder lief.
 
 Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
-## 15.8 Übung: Vorher und nachher
+## 15.9 Übung: Vorher und nachher
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
@@ -212,6 +297,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 **Teil C: Noch einmal messen (15 Minuten).** Vergleiche die Zahlen. Schreibe zu drei Vorschlägen von Lynis, die du *nicht* umsetzt, eine Begründung in einem Satz.
 
 **Teil D: Rücksichern (45 Minuten).** Lege auf `web` ein Verzeichnis mit fünf Dateien an. Lass `admin` es mit `rsync` über SSH abholen (das Programm muss auf beiden Maschinen installiert sein). Lösche dann das Verzeichnis auf `web` und stelle es wieder her. Stoppe die Zeit. Beweise mit Prüfsummen, dass alles unverändert ist.
+
+**Teil E: Die eigene Post (30 Minuten).** Frage von deinem eigenen Rechner aus SPF und DMARC für deine Domain und für zwei Geschäftspartner ab. Schreibe dann die Rückrufregel für dein Büro oder deinen Verein und lass sie unterschreiben.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -231,6 +318,8 @@ $ rsync -a sicherung/ jonas@10.10.30.10:daten/
 
 Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht überall `OK`, ist der Beweis erbracht. Beachte die Richtung: `admin` meldet sich bei `web` an, nicht umgekehrt. Nach der Regelmatrix wäre es andersherum gar nicht möglich.
 
+**Teil E:** Antwortet `dig` bei `_dmarc` gar nicht, gibt es keinen Eintrag, und jeder kann den Namen missbrauchen. Steht dort `p=none`, wird bisher nur beobachtet. Das ist ein guter Anfang, aber noch kein Schutz. Ein `~all` im SPF-Eintrag stuft fremde Server als verdächtig ein, ein `-all` als unzulässig.
+
 </details>
 
 ### So prüfst du deine Lösung
@@ -239,8 +328,9 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 - Du kannst dich nach der Härtung noch anmelden, ein Konto außerhalb der Gruppe `ssh-nutzer` nicht.
 - Die Rücksicherung ist mit Prüfsummen belegt, und du kennst die Dauer.
 - Ein Neustart ändert nichts am Ergebnis.
+- Du kennst die DMARC-Stufe deiner Domain, und die Rückrufregel hängt unterschrieben dort, wo überwiesen wird.
 
-## 15.9 Zusammenfassung
+## 15.10 Zusammenfassung
 
 - Härten heißt weglassen, was nicht gebraucht wird, und begrenzen, was bleibt.
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
@@ -249,6 +339,7 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
 - Die Sicherung wird geholt, nicht gebracht, und mindestens eine Kopie ist unveränderbar.
 - Nur eine geübte Rücksicherung ist eine Datensicherung.
+- SPF, DKIM und DMARC schützen den eigenen Namen, die Rückrufregel schützt das Geld.
 
 ### Kontrollfragen
 
@@ -256,6 +347,7 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 2. Ein Kollege geht. Du sperrst sein Passwort mit `passwd -l`. Reicht das?
 3. Was ist gefährlicher: ein Server mit Lynis-Index 60 oder einer, der noch nie gemessen wurde?
 4. Die Datensicherung liegt auf einem Netzlaufwerk, das am Server dauerhaft eingebunden ist. Was fehlt?
+5. Ein Lieferant teilt per Mail eine neue Bankverbindung mit. Absender und DMARC stimmen. Was tust du?
 
 <details>
 <summary>Antworten</summary>
@@ -264,12 +356,13 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 2. Nein. Mit einem SSH-Schlüssel kann er sich womöglich weiterhin anmelden. Zusätzlich braucht es ein Ablaufdatum für das Konto oder das Entfernen des Schlüssels, dazu das Ende laufender Sitzungen und Zugänge bei anderen Diensten.
 3. Das lässt sich nicht sagen, und das ist die Antwort: Vom zweiten weißt du nichts. Der Wert der Messung liegt im Wissen, nicht in der Zahl.
 4. Die Unabhängigkeit. Wer den Server beherrscht, erreicht auch die Sicherung. Es fehlt mindestens eine Kopie, die von dort nicht veränderbar ist, und eine an einem anderen Ort.
+5. Zurückrufen, unter der Nummer aus dem eigenen Adressbuch. DMARC belegt nur, dass die Mail aus dem Postfach des Lieferanten kommt. Ob dort noch der Lieferant sitzt, belegt es nicht.
 
 </details>
 
 ### Neue Begriffe
 
-Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Rücksicherung, Phishing, Chef-Betrug, SPF, DKIM, DMARC. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
@@ -281,5 +374,9 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. In Ka
 2. CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
 3. Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
 4. OpenBSD-Handbuchseiten doas.conf(5) und syspatch(8), <https://man.openbsd.org>
+5. Microsoft: Macros from the internet are blocked by default in Office, <https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked>
+6. BSI: Technische Richtlinie TR-03182, Email Authentication, Version 1.0, 24. Januar 2024, Abschnitte 4.1.1 bis 4.1.11, <https://www.bsi.bund.de/dok/TR-03182>
+7. IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
+8. Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 
-Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine.
+Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Die DNS-Einträge in Abschnitt 15.7 sind Beispiele und wurden nicht mit einem Mailserver ausprobiert.
