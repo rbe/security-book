@@ -6,7 +6,7 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 | Step | Result |
 |---|---|
 | 1 | `00-buchplan.md` |
-| 2 | folders, Makefile, pandoc filter, tools for figures and glossary |
+| 2 | folders, Makefile, container image, pandoc filter, tools for figures and glossary |
 | 3 | chapters 1 to 20, each from `kapitel/NN-name.md` |
 | 4 | chapter 21, the glossary |
 | 5 | checked commands and sources, no open marks |
@@ -236,14 +236,14 @@ Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewa
 The book is written in Markdown and built as HTML, Word, LibreOffice and PDF from one
 repository. It starts empty, except for `prompts/` and `00-buchplan.md`.
 
-1. Set up the folders, the Makefile and the pandoc filter.
+1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
 2. Write the Python helper for the diagrams and the glossary generator.
 3. Write a German `README.md`: state of the book, table of contents, how to build, how to
    edit diagrams and glossary, what each folder holds.
 
 Tools: GNU make, pandoc 3, Python 3 (standard library only), XeLaTeX, `rsvg-convert`
-(librsvg) and the DejaVu fonts. Add no other dependency, because readers should be able to
-build the book with the packages of their system.
+(librsvg), the DejaVu fonts and Liberation Sans (it stands in for Helvetica in the figures).
+All of them except make run in a container, so that readers need only make and Podman.
 
 Test the build with a short sample chapter that has a table, a code block, a figure, a
 `<details>` block and a quote box, and remove it afterwards.
@@ -251,6 +251,7 @@ Test the build with a short sample chapter that has a table, a code block, a fig
 ## Layout
 ```
 00-buchplan.md          the plan
+Containerfile           image with all tools for the build
 Makefile
 metadata.yaml           title and settings for pandoc
 chapters/NN-name/
@@ -272,6 +273,11 @@ Linux, Windows und macOS", `lang: de-DE`, table of contents with depth 2 and the
 "Inhalt". For PDF: class `scrreprt`, A4, 11pt, margin 25mm, `numbers=noenddot`, DejaVu
 Serif, Sans and Sans Mono (mono scaled to 0.8), coloured links.
 
+## Containerfile
+Ubuntu 26.04 LTS (`docker.io/library/ubuntu:26.04`) with the tools from its normal packages,
+for amd64 and arm64. Use only LTS releases of Linux, and no archive snapshots. Install without
+recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommended`.
+
 ## Makefile targets
 | Target | What it does |
 |---|---|
@@ -284,10 +290,19 @@ Serif, Sans and Sans Mono (mono scaled to 0.8), coloured links.
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
 | `glossary` | rebuilds chapter 21 and checks its terms |
 | `release` | `check`, then stops at open marks, then `all` |
+| `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
 
 Chapters, images and diagram scripts are found by wildcard, so that a new chapter needs no
-change in the Makefile. Pandoc reads
+change in the Makefile.
+
+Every tool runs through one variable, `RUN`: `podman run` without network, with the
+repository mounted at `/book` and SELinux labels off. The image tag is the `cksum` of the
+Containerfile, so a change there builds a new image, and all targets that need a tool depend
+on `image`. `make RUN=` uses the tools of the machine instead. The Makefile must also work
+with GNU make 3.81 and the BSD tools of macOS.
+
+Pandoc reads
 `markdown+lists_without_preceding_blankline+rebase_relative_paths`, because the image links
 are relative to the chapter file.
 
@@ -323,7 +338,8 @@ sorts umlauts like the base letter and stops with an error when a term is missin
 list "Neue Begriffe" of its chapter, or the other way round.
 
 **Done when**
-1. `make all` builds all four formats without an error or a missing character.
+1. `make all` builds all four formats without an error or a missing character, on a machine
+   that has only make and Podman.
 2. `make check` reports no missing image and no broken SVG, and it does report a broken
    link when you put one in as a test.
 3. `make diagrams glossary` leaves no difference in Git when nothing was edited.

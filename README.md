@@ -15,7 +15,9 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 
 ## Bauen
 
-Nötig sind `make`, `pandoc`, `rsvg-convert`, XeLaTeX (mit KOMA-Script) und die DejaVu-Schriften.
+Nötig sind nur `make` und [Podman](https://podman.io). Alle anderen Werkzeuge (pandoc, XeLaTeX, `rsvg-convert`, Python, Schriften) stecken in einem Container-Image, das `Containerfile` beschreibt. Auf macOS und Windows braucht Podman eine laufende Linux-Maschine: einmal `podman machine init`, danach `podman machine start`.
+
+Der erste Aufruf baut das Image. Das dauert einige Minuten und belegt rund 1 GB. Danach arbeitet der Bau ohne Netz.
 
 ```console
 $ make            # HTML, Word, LibreOffice und PDF nach build/
@@ -24,10 +26,15 @@ $ make check      # Bilder prüfen
 $ make open-marks # offene Prüfstellen anzeigen
 $ make diagrams   # Diagramme neu zeichnen
 $ make glossary   # Glossar neu erzeugen
+$ make image      # nur das Image bauen
 $ make help       # alle Ziele
 ```
 
 `make release` bricht ab, solange noch Prüfstellen offen sind.
+
+Das Image beruht auf Ubuntu 26.04 LTS mit den normalen Paketen dieser Version. Damit bleiben die Versionen von pandoc und LaTeX gleich, und Ubuntu liefert nur Fehlerkorrekturen nach. Wer sie holen will, löscht das Image und ruft `make image` auf. Nach jeder Änderung am `Containerfile` baut `make` ein neues Image. Alte Images zeigt `podman images`, `podman rmi` löscht sie.
+
+Mit `make RUN=` laufen stattdessen die Werkzeuge, die auf dem Rechner installiert sind.
 
 ## Aufbau
 
@@ -43,6 +50,7 @@ chapters/09-pf-einrichten/
 | Pfad | Inhalt |
 |---|---|
 | `chapters/01-*` bis `chapters/21-*` | Die Kapitel. Das Buch folgt der Nummer am Anfang des Namens |
+| `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt |
 | `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
