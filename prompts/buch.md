@@ -407,6 +407,13 @@ no marketing words. Many small tables. A new term is **bold** at first mention, 
 English word in brackets, and is explained at once. Refer to other sections by number, and
 only backwards for knowledge the reader needs now.
 
+Avoid these habits, because they make the text sound generated:
+- "nicht X, sondern Y" where nobody claims X. Keep it where it corrects a real mistake.
+- a closing sentence that repeats the paragraph or praises its point
+- a run-up such as "Bemerkenswert ist" or "Die letzte Zeile ist die wichtigste"
+- "wird gern vergessen" without the reason, and "Drei Punkte:" where the list follows anyway
+- one phrase that returns in several chapters, also as the opening of "Ausblick"
+
 Commands: `$` is a normal user, `#` is root, `PS>` is PowerShell. Outputs are real and
 shortened, never invented. Comments in code examples may be German, without umlauts.
 

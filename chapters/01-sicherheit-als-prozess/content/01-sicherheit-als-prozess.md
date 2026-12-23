@@ -136,13 +136,13 @@ Schutz muss zum Angreifer passen. Ein Türschloss hält Gelegenheitsdiebe auf, a
 
 Dieser Satz verwechselt zwei Arten von Angriffen. Beim gezielten Angriff wählt jemand dich aus. Beim ungezielten Angriff wählt ein Programm alle aus, die eine bestimmte Lücke haben, und fragt erst danach, was zu holen ist. Fast immer lässt sich etwas verwerten: Rechenleistung, ein Mailkonto mit gutem Ruf, der Zugang zu einem größeren Kunden oder die Bereitschaft, für die eigenen Daten zu zahlen.
 
-Die Zahlen stützen das. Nach Angaben des Bundesamts für Sicherheit in der Informationstechnik (BSI) vom November 2026 betrafen rund 90 Prozent der angezeigten Erpressungsfälle des Jahres 2025 kleine und mittlere Unternehmen [1]. Diese Zahl sagt nichts darüber, wie wahrscheinlich ein Angriff auf ein einzelnes Unternehmen ist, denn die meisten Unternehmen sind klein. Sie widerlegt aber die Vorstellung, Größe sei eine Voraussetzung.
+Nach Angaben des Bundesamts für Sicherheit in der Informationstechnik (BSI) vom November 2026 betrafen rund 90 Prozent der angezeigten Erpressungsfälle des Jahres 2025 kleine und mittlere Unternehmen [1]. Diese Zahl sagt nichts darüber, wie wahrscheinlich ein Angriff auf ein einzelnes Unternehmen ist, denn die meisten Unternehmen sind klein. Sie widerlegt aber die Vorstellung, Größe sei eine Voraussetzung.
 
 Auch das Tempo hat sich verändert. Das BSI zählte zuletzt 160 neue Schwachstellen pro Tag. Zwischen dem Bekanntwerden einer Lücke und ihrer Ausnutzung lagen im zweiten Quartal 2026 noch 8 Tage; im vorangegangenen Berichtszeitraum waren es 53 [2]. Wer Updates einmal im Quartal einspielt, ist damit regelmäßig zu spät.
 
 ### Versehen zählen mit
 
-Nicht jede Bedrohung hat eine Absicht. Eine Festplatte fällt aus, jemand löscht den falschen Ordner, ein Bagger trifft die Leitung. Für die Verfügbarkeit ist es gleichgültig, ob ein Erpresser oder ein Defekt die Daten vernichtet hat. Eine gute Datensicherung hilft in beiden Fällen, und genau das macht sie so wertvoll.
+Nicht jede Bedrohung hat eine Absicht. Eine Festplatte fällt aus, jemand löscht den falschen Ordner, ein Bagger trifft die Leitung. Für die Verfügbarkeit ist es gleichgültig, ob ein Erpresser oder ein Defekt die Daten vernichtet hat. Eine gute Datensicherung hilft in beiden Fällen.
 
 ## 1.5 Das Bedrohungsmodell: vier Fragen
 
@@ -162,7 +162,7 @@ Die zweite Hälfte der Frage fehlt in vielen Konzepten. „Wir haben eine Datens
 
 ### Grenzen ziehen
 
-Ein Modell, das alles erfassen will, wird nie fertig. Halte deshalb fest, was du bewusst ausklammerst, zum Beispiel: „Angriffe durch Geheimdienste betrachten wir nicht.“ Das ist kein Eingeständnis von Schwäche, sondern eine Entscheidung, die man später überprüfen kann.
+Ein Modell, das alles erfassen will, wird nie fertig. Halte deshalb fest, was du bewusst ausklammerst, zum Beispiel: „Angriffe durch Geheimdienste betrachten wir nicht.“ Diese Entscheidung kannst du später überprüfen.
 
 ## 1.6 Risiken bewerten
 
@@ -211,7 +211,7 @@ Die Einteilung ist eine Vereinbarung, kein Naturgesetz. Der Standard erlaubt aus
 
 Für jedes Risiko gibt es vier Möglichkeiten. Die Reihenfolge entspricht der, in der man sie prüfen sollte.
 
-1. **Vermeiden.** Die Ursache fällt weg. Das Büro sammelt keine Ausweiskopien von Bewerbern mehr, also können auch keine gestohlen werden. Diese Möglichkeit ist oft die billigste und wird am häufigsten vergessen.
+1. **Vermeiden.** Die Ursache fällt weg. Das Büro sammelt keine Ausweiskopien von Bewerbern mehr, also können auch keine gestohlen werden. Diese Möglichkeit ist oft die billigste.
 2. **Verringern.** Eine Maßnahme senkt Häufigkeit oder Schaden. Darum geht es in den meisten Kapiteln dieses Buchs.
 3. **Übertragen.** Jemand anderes trägt einen Teil, etwa eine Versicherung oder ein Dienstleister. Geld lässt sich so ersetzen, Vertrauen nicht. Auch die Verantwortung gegenüber Kunden bleibt in der Regel bei dir.
 4. **Annehmen.** Du kennst das Risiko und lebst damit, weil Abhilfe teurer wäre als der erwartete Schaden.
@@ -241,7 +241,7 @@ Mehr ist dabei nicht automatisch besser. Jede Schicht kostet Pflege und kann sel
 
 ## 1.9 Nutzen und Aufwand abwägen
 
-Sicherheit hat immer einen Preis: Geld, Zeit, Bequemlichkeit, manchmal auch Privatsphäre. Die Frage lautet daher nicht, ob eine Maßnahme die Sicherheit erhöht. Das tun fast alle. Die Frage lautet, ob sie ihren Preis wert ist.
+Sicherheit hat immer einen Preis: Geld, Zeit, Bequemlichkeit, manchmal auch Privatsphäre. Fast jede Maßnahme erhöht die Sicherheit. Frage deshalb, ob sie ihren Preis wert ist.
 
 Prüfe eine geplante Maßnahme mit fünf Fragen:
 
@@ -251,7 +251,7 @@ Prüfe eine geplante Maßnahme mit fünf Fragen:
 4. Welche neuen Probleme schafft sie?
 5. Wie werden die Menschen sie umgehen, wenn sie stört?
 
-Die letzte Frage entscheidet oft über Erfolg und Misserfolg. Ein Beispiel: Das Büro erwägt, alle Passwörter alle 30 Tage ändern zu lassen. Verringert werden soll das Risiko, dass ein gestohlenes Passwort lange nutzbar bleibt. In der Praxis hängen viele Menschen dann eine Zahl an, die sie monatlich hochzählen, oder sie kleben einen Zettel an den Bildschirm. Der Aufwand ist hoch, der Gewinn gering. Ein zweiter Faktor bei der Anmeldung stört seltener und hilft auch dann, wenn das Passwort bereits bekannt ist.
+Ob die Menschen eine Maßnahme umgehen, entscheidet oft über Erfolg und Misserfolg. Ein Beispiel: Das Büro erwägt, alle Passwörter alle 30 Tage ändern zu lassen. Verringert werden soll das Risiko, dass ein gestohlenes Passwort lange nutzbar bleibt. In der Praxis hängen viele Menschen dann eine Zahl an, die sie monatlich hochzählen, oder sie kleben einen Zettel an den Bildschirm. Der Aufwand ist hoch, der Gewinn gering. Ein zweiter Faktor bei der Anmeldung stört seltener und hilft auch dann, wenn das Passwort bereits bekannt ist.
 
 Eine Maßnahme, die im Alltag umgangen wird, ist schlechter als keine. Sie kostet Geld und erzeugt das Gefühl, das Problem sei gelöst.
 
@@ -380,7 +380,7 @@ Die Einstufungen sind Annahmen für dieses Beispiel. Deine eigenen werden anders
 | 4 | Die einzige Festplatte des Servers fällt aus und die Projektdaten eines Tages fehlen | mittel | beträchtlich | mittel | Verringern: gespiegelte Platten, tägliche Sicherung | Statusmeldung täglich per Mail |
 | 5 | Ein Besucher erreicht über das gemeinsame WLAN das Netzlaufwerk und kopiert Gehaltsdaten | selten | beträchtlich | mittel | Verringern: eigenes Gastnetz | Portscan aus dem Gastnetz |
 
-Bemerkenswert ist, was in dieser Liste fehlt: Keines der beiden höchsten Risiken lässt sich mit einer Firewall lösen, die nur eingehende Verbindungen sperrt. Und Risiko 2 braucht überhaupt keine Technik, sondern eine Absprache.
+Keines der beiden höchsten Risiken lässt sich mit einer Firewall lösen, die nur eingehende Verbindungen sperrt. Und Risiko 2 braucht überhaupt keine Technik, sondern eine Absprache.
 
 ### So prüfst du deine Lösung
 

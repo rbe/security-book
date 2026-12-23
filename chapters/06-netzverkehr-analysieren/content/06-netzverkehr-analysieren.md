@@ -156,7 +156,7 @@ Dreimal dieselbe Frage im Abstand von etwa einer Sekunde, keine Antwort. Dass es
 | Handshake, Daten, dann `[R]` | Eine Seite bricht ab | Prüfen, welche Seite das `R` sendet |
 | Gar nichts | Falsche Schnittstelle, falscher Filter, oder es wird nichts gesendet | Filter weglassen, Gegenprobe mit `ping` |
 
-Die letzte Zeile ist wichtig. Ein leerer Mitschnitt ist kein Beweis für fehlenden Verkehr. Führe die Gegenprobe: Schicke etwas, das du sehen *müsstest*.
+Ein leerer Mitschnitt ist kein Beweis für fehlenden Verkehr. Führe die Gegenprobe: Schicke etwas, das du sehen *müsstest*.
 
 ## 6.5 Was ein Lauscher sieht
 
@@ -274,7 +274,7 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 - Zu jedem Fall gibt es eine Datei, in der man den Verlauf an den Flags erkennt.
 - Du kannst begründen, warum in Teil C zwei Messpunkte nicht gereicht hätten.
-- Die Mitschnitte sind nach der Übung gelöscht. Im Labor wäre das nicht nötig, als Gewohnheit ist es Gold wert.
+- Die Mitschnitte sind nach der Übung gelöscht. Im Labor wäre das nicht nötig, aber es ist eine gute Gewohnheit.
 
 ## 6.9 Zusammenfassung
 
