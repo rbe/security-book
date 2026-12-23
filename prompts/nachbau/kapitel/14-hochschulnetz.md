@@ -22,13 +22,16 @@ the public report and look for the places where separation would have stopped th
 - Why large networks are different (table: property and consequence).
 - First the data, then the network: Schutzbedarf (normal, hoch, sehr hoch) per
   application and who uses it from where.
-- Ten zones as VLANs 110 (Verwaltung), 120 (Studierende), 130 (Labor Physik), 140
+- Eleven zones as VLANs 110 (Verwaltung), 120 (Studierende), 130 (Labor Physik), 140
   (Labor Informatik), 150 (Server), 160 (Datenbanken), 170 (Haustechnik), 180 (Gäste),
-  190 (Technikverwaltung), 200 (Fernzugang).
+  190 (Technikverwaltung), 200 (Fernzugang Beschäftigte), 210 (Fernzugang Studierende).
+  The VPN needs one zone per role, or the firewall cannot tell students from staff.
 - Two-stage rule set: central limits on the way in, institutes decide on the way out
   to their own network, in their own anchor. A `quick` rule protects the core (rules
   10 to 13). An anchor can narrow the frame but never widen it.
-- The proof: scan from the student network with and without zones, in one table.
+  Rule 12 names only the staff VPN, and both VPN zones are in `antispoof`.
+- The proof: scan from the student network with and without zones, in one table. Repeat
+  it from the student VPN with an anchor that lets any source in.
 - Web proxy, three tiers, access by role, Zero Trust as a direction, limits of pf.
 - Science DMZ for large research data; two firewalls with CARP and pfsync (the
   address order in `hostname.pfsync0` and the two extra pass rules matter).
