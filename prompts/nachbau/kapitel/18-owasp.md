@@ -72,7 +72,7 @@ OWASP (Open Worldwide Application Security Project), Zugriffskontrolle (access
 control), Injection (injection), Cross-Site-Scripting (cross-site scripting,
 XSS), Fehlkonfiguration (security misconfiguration), Software-Lieferkette
 (software supply chain), Unsicherer Entwurf (insecure design), Sitzung
-(session), ASVS (Application Security Verification Standard), IS-Webcheck (web
+(session), Web Application Firewall (web application firewall, WAF), ASVS (Application Security Verification Standard), IS-Webcheck (web
 security check), C5 (Cloud Computing Compliance Criteria Catalogue).
 
 ## Sources of the first edition

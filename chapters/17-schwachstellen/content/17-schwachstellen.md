@@ -236,7 +236,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 
 ### Neue Begriffe
 
-CVE, CVSS, Warnmeldung, Errata, Zero-Day-Lücke, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+CVE, EUVD, CVSS, KEV, EPSS, Warnmeldung, Errata, Zero-Day-Lücke, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
