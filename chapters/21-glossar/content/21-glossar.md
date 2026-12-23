@@ -288,6 +288,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel 15*
 
+**Referenzmaßnahmen-Katalog** (catalogue of reference measures). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Kapitel 3*
+
 **Regelmatrix** (rule matrix). Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf. *Kapitel 8*
 
 **Regelwerk** (ruleset). Gesamtheit aller Regeln einer Firewall. *Kapitel 9*
@@ -324,6 +326,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Science DMZ**. Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen. *Kapitel 14*
 
+**SDM-Würfel** (SDM cube). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Kapitel 3*
+
 **Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel 15*
 
 **Sicherheitsschlüssel** (security key). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Kapitel 5*
@@ -341,6 +345,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Sitzung** (session). Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden. *Kapitel 18*
 
 **Software-Lieferkette** (software supply chain). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Kapitel 18*
+
+**Sollwert** (target value). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Kapitel 3*
 
 **Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel 5*
 

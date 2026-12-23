@@ -1,6 +1,6 @@
 # Kapitel 3: Datenschutz und IT-Sicherheit
 
-**Lernziel:** Nach diesem Kapitel kannst du für ein System in deinem Netz sagen, welche personenbezogenen Daten es verarbeitet, das Verzeichnis dafür ausfüllen und begründet entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist. Du kannst die Risiken eines Projekts für die Organisation und für die Menschen in einer gemeinsamen Analyse behandeln.
+**Lernziel:** Nach diesem Kapitel kannst du für ein System in deinem Netz sagen, welche personenbezogenen Daten es verarbeitet, das Verzeichnis dafür ausfüllen und begründet entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist. Du kannst die Risiken eines Projekts für die Organisation und für die Menschen in einer gemeinsamen Analyse behandeln und mit dem Standard-Datenschutzmodell aus einem Ziel eine prüfbare Maßnahme machen.
 
 **Voraussetzungen:** Kapitel 1 und 2. Für die Übung brauchst du nur etwas zu schreiben.
 
@@ -43,7 +43,7 @@ Die letzte Zeile ist die wichtigste. Jonas' Sammelstelle war aus Sicht der IT-Si
 
 ### Sieben Ziele statt drei
 
-Aus Kapitel 1 kennst du Vertraulichkeit, Integrität und Verfügbarkeit. Der Datenschutz übernimmt sie und fügt vier hinzu. Das **Standard-Datenschutzmodell** (SDM) der deutschen Aufsichtsbehörden nennt alle sieben **Gewährleistungsziele** [1]:
+Aus Kapitel 1 kennst du Vertraulichkeit, Integrität und Verfügbarkeit. Der Datenschutz übernimmt sie und fügt vier hinzu. Das **Standard-Datenschutzmodell** (SDM) der deutschen Aufsichtsbehörden nennt alle sieben **Gewährleistungsziele** [1]. Hier lernst du sie kennen, in Abschnitt 3.8 arbeitest du damit:
 
 | Gewährleistungsziel | Frage | Bei der Sammelstelle |
 |---|---|---|
@@ -196,7 +196,7 @@ Die DSK ist keine Behörde und erlässt keine Gesetze. Ihre Beschlüsse binden n
 | **Orientierungshilfen** | Ausführliche Hinweise zu einem Einsatzgebiet |
 | **Beschlüsse und Entschließungen** | Auslegung von Vorschriften, Stellungnahmen zur Politik |
 | **Muss-Liste** | Verarbeitungen, die immer eine Folgenabschätzung brauchen |
-| **Standard-Datenschutzmodell** | Methode, um aus Rechtssätzen technische Maßnahmen abzuleiten |
+| **Standard-Datenschutzmodell** | Methode, um aus Rechtssätzen technische Maßnahmen abzuleiten, siehe Abschnitt 3.8 |
 
 Du findest alles auf <https://www.datenschutzkonferenz-online.de>.
 
@@ -436,7 +436,7 @@ Eine brauchbare Eselsbrücke lautet: Der Datenschutz fragt, *was wem passieren k
 - Auch der Datenschutz bringt eigene Lösungen mit. Weglassen, Trennen und Löschen stehen in keiner Firewall.
 - Manche Risiken sieht nur eine Seite. Der erlaubte Gebrauch durch die eigene Organisation ist für die Beschäftigten ein Risiko und für die klassische IT-Sicherheit keines.
 
-Das BSI unterscheidet deshalb in seinem früheren Baustein `CON.2 Datenschutz` vier Arten von Risiken [23]. In einfachen Worten:
+Das BSI unterscheidet deshalb in seinem früheren Baustein `CON.2 Datenschutz` vier Arten von Risiken [23]. Dieselben vier stehen im Standard-Datenschutzmodell [1]. In einfachen Worten:
 
 | | Was ist das Problem? | Beispiel Personalakte |
 |---|---|---|
@@ -491,7 +491,7 @@ In Abschnitt 1.7 durfte die Leitung ein Restrisiko annehmen. Das gilt weiter, ab
 
 Die Aufsichtsbehörde hat für ihre Antwort bis zu acht Wochen Zeit und kann um sechs verlängern [16]. Das gehört in den Projektplan.
 
-Auch *übertragen* lässt sich das Risiko der Menschen nicht. Eine Versicherung ersetzt dem Büro einen Schaden. Der Kollegin, deren Diagnose im Netz steht, hilft sie nicht. Der bayerische Datenschutzbeauftragte lässt im Datenschutz deshalb nur zwei Wege gelten: verringern oder vermeiden [24].
+Auch *übertragen* lässt sich das Risiko der Menschen nicht. Eine Versicherung ersetzt dem Büro einen Schaden. Der Kollegin, deren Diagnose im Netz steht, hilft sie nicht. Der bayerische Datenschutzbeauftragte lässt im Datenschutz deshalb nur zwei Wege gelten: verringern oder vermeiden [24]. Auch das Standard-Datenschutzmodell schließt das Übertragen aus. Annehmen darf die Leitung erst, was nach einem angemessenen Schutz noch übrig ist [1].
 
 > **Merksatz:** Eigene Risiken kann die Organisation annehmen. Fremde muss sie vermeiden oder auf ein angemessenes Maß verringern.
 
@@ -501,7 +501,7 @@ Ja, und fast alle bauen eine Brücke zwischen zwei Verfahren, statt sie zu versc
 
 | Rahmenwerk | Was es verbindet | Wofür es taugt |
 |---|---|---|
-| **Standard-Datenschutzmodell** mit IT-Grundschutz | Dieselben drei Schutzziele, vier weitere und ein eigener Abschnitt zum Zusammenspiel [1]. Der frühere Baustein `CON.2` baut die Brücke von der anderen Seite [23] | In Deutschland die erste Wahl, kostenlos |
+| **Standard-Datenschutzmodell** mit IT-Grundschutz | Dieselben drei Schutzziele, vier weitere, dieselbe Art zu zerlegen und ein eigener Abschnitt zum Zusammenspiel [1]. Er meint den bisherigen IT-Grundschutz, Grundschutz++ kommt darin noch nicht vor. Der frühere Baustein `CON.2` baut die Brücke von der anderen Seite [23] | In Deutschland die erste Wahl, kostenlos |
 | **Grundschutz++** | Nennt den Datenschutz als Schnittstelle, hat aber keinen eigenen Teil dafür. Das Risikoregister verlangt Vertraulichkeit, Integrität und Verfügbarkeit *mindestens*, du darfst also Ziele ergänzen [19] | Als Gerüst für Register, Zuständige und Freigaben |
 | **NIST Privacy Framework 1.1** (Dezember 2026) mit dem Cybersecurity Framework 2.0 | Zeichnet beide Risiken als zwei Kreise, die sich überschneiden. Aufbau und Teile des Inhalts sind abgestimmt [25] | Am klarsten in der Idee. Es kennt die DSGVO nicht und lässt das Annehmen eher zu |
 | **ISO/IEC 27701:2025** mit 27001 | Ein Managementsystem für Datenschutz, das zu dem für Informationssicherheit passt [26] | Für Firmen, die ein Zertifikat brauchen |
@@ -510,9 +510,155 @@ Ja, und fast alle bauen eine Brücke zwischen zwei Verfahren, statt sie zu versc
 
 Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein warnt davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Der Vortrag empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [28]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
 
-Für ein kleines Projekt genügt eine Tabelle mit den Spalten von oben. Benutze die sieben Ziele des Standard-Datenschutzmodells zum Fragen und das Risikoregister zum Nachhalten. Das ist unser Vorschlag und keine zertifizierte Methode. Ist eine Folgenabschätzung Pflicht, muss die Tabelle zusätzlich alle vier Bestandteile aus Abschnitt 3.6 abdecken.
+Für ein kleines Projekt genügt eine Tabelle mit den Spalten von oben. Benutze die sieben Ziele des Standard-Datenschutzmodells zum Fragen und das Risikoregister zum Nachhalten. Wie aus den Zielen Maßnahmen werden, zeigt der nächste Abschnitt. Das ist unser Vorschlag und keine zertifizierte Methode. Ist eine Folgenabschätzung Pflicht, muss die Tabelle zusätzlich alle vier Bestandteile aus Abschnitt 3.6 abdecken.
 
-## 3.8 Übung: Dein erstes Verzeichnis
+## 3.8 Mit dem SDM von der Pflicht zur Maßnahme
+
+In der Liste aus Abschnitt 3.7 steht „M5 Berechtigungskonzept“. Jonas legt in der Ablage zwei Gruppen an und will den Punkt abhaken. Dann findet er im Postfach der Personalverwaltung achtzig Krankmeldungen, im Speicher des Scanners noch einmal zwölf und im gemeinsamen Kalender den Eintrag „Reha“. An die Ablage hatte er gedacht. An den Weg dorthin nicht.
+
+Dagegen hilft Methode. Die sieben Gewährleistungsziele aus Abschnitt 3.2 sind nur das Vokabular des Standard-Datenschutzmodells. Der größere Teil des Dokuments beschreibt, wie man damit arbeitet: von der Vorschrift über das Ziel bis zu einer Maßnahme, die sich nachmessen lässt. Das SDM erfindet dabei keine neuen Pflichten. Es ordnet die der DSGVO [1].
+
+![Ablauf mit dem SDM: vorbereiten, zerlegen, Schutzbedarf bestimmen, Sollwerte festlegen, Maßnahmen wählen, umsetzen und messen. Abweichungen führen zurück zur Planung](../images/sdm-ablauf.svg)
+
+*Abbildung 3.4: Rechts steht, was jeder Schritt für die gemeinsame Tabelle aus Abschnitt 3.7 liefert. Die sechs Schritte sind unsere Einteilung. Das SDM ordnet dieselben Arbeiten in den Kreislauf aus Planen, Umsetzen, Prüfen und Verbessern ein.*
+
+### Schritt 1: Vorbereiten
+
+Bevor das SDM beginnt, müssen drei Dinge klar sein: was tatsächlich geschieht, ob es erlaubt ist und welche weiteren rechtlichen Bedingungen gelten [1]. Das ist die Rechtsfrage aus Schritt 2 der gemeinsamen Analyse, und das SDM beantwortet sie *nicht*. Risiken vom Typ A, bei denen das Vorhaben selbst zu tief eingreift, gehören deshalb vor das SDM und nicht hinein.
+
+Nützlich für die Technik ist ein kleiner Zusatz. Schreibe neben den Zweck auch, was *kein* Zweck ist. Das SDM nennt das Zweckabgrenzung:
+
+- **Zweck:** das Arbeitsverhältnis führen, also Verträge, Gehalt, Urlaub und Fehlzeiten
+- **Kein Zweck:** Projekte besetzen, Leistung vergleichen, Kündigungen vorbereiten
+
+Aus der zweiten Zeile werden später gesperrte Schnittstellen.
+
+### Schritt 2: Zerlegen
+
+„Die Personalakte“ lässt sich nicht absichern, so wenig wie „das Netz“. Zerlege sie in Teilprozesse. Das SDM folgt den Daten von der Entstehung bis zum Löschen und unterscheidet vier Phasen, darin neun Gruppen von Vorgängen: Sammeln, Aufbereiten, Aufbewahren, Bearbeiten, Benutzen, Bereitstellen, Zusammenführen, Einschränken und Beseitigen.
+
+Zu jedem Teilprozess gehören drei **Komponenten**: die *Daten*, die *Systeme und Dienste* und der *Prozess* selbst, also wer was in welcher Reihenfolge tut. Bei den Systemen lohnt es sich, zwei Ebenen zu trennen: das Programm, mit dem jemand arbeitet, und die Infrastruktur darunter.
+
+| Phase | Prozess | Daten | Programm | Infrastruktur |
+|---|---|---|---|---|
+| Kollektion | Krankmeldung annehmen | Name, Zeitraum | E-Mail | Mailserver |
+| Bereithaltung | Papier einscannen und ablegen | Verträge, Bescheinigungen | Ablage | *Speicher des Scanners*, Cloud, Datensicherung |
+| Nutzung | Gehalt abrechnen, Vertretung planen | Gehalt, Fehltage | Lohnprogramm, *Kalender* | Notebook, Netz |
+| Beseitigung | Nach Fristende löschen | alles ohne laufende Aufbewahrungspflicht | Ablage, *Postfach* | Cloud, Datensicherung |
+
+Die kursiven Einträge fehlten in Abschnitt 3.7. Gefunden hat sie niemand durch Nachdenken über Angreifer, sondern durch Verfolgen der Daten.
+
+Achte außerdem auf Systeme, die *eigene* Daten erzeugen. Die Ablage protokolliert, wer wann welche Akte geöffnet hat. Das sind neue personenbezogene Daten, diesmal über die Personalverwaltung.
+
+### Schritt 3: Schutzbedarf der Menschen bestimmen
+
+Das SDM bewertet das Risiko so, wie es *ohne* Maßnahmen wäre. Daraus folgt der Schutzbedarf:
+
+| Risiko für die Menschen | Schutzbedarf | In unserer Tabelle |
+|---|---|---|
+| keines oder gering | normal | gering |
+| normal | normal | mittel |
+| hoch | hoch | hoch |
+
+Zwei Regeln werden gern übersehen. Erstens gilt die festgesetzte Stufe für *alle* Daten, Systeme und Prozesse der Verarbeitung. In Abschnitt 3.7 stehen mehrere Risiken für Menschen auf „hoch“, also hat auch der Scanner hohen Schutzbedarf. Zweitens senken Maßnahmen das Risiko und nicht den Schutzbedarf. Wer verschlüsselt, darf die Akte hinterher nicht zu „normal“ umetikettieren und die Verschlüsselung wieder einsparen.
+
+An diese Stelle gehört auch die Schwellwertanalyse aus Abschnitt 3.6. Im Beispiel treffen mit Gesundheitsdaten und abhängigen Beschäftigten bereits zwei der neun Kriterien zu. Eine Folgenabschätzung ist dann meist nötig, und die folgenden Schritte liefern ihren Inhalt.
+
+Kommen IT-Sicherheit und Datenschutz zu verschiedenen Stufen, gilt entweder die höhere, oder ihr klärt den Grund genauer. Maßgeblich bleiben die Anforderungen des Datenschutzes, und die Entscheidung wird aufgeschrieben [1].
+
+### Schritt 4: Aus Zielen Sollwerte machen
+
+„Vertraulichkeit sicherstellen“ kann niemand prüfen. Das SDM verlangt deshalb zu jedem Ziel einen **Sollwert** (target value): eine Aussage über die Verarbeitung, die stimmt oder nicht stimmt. Später misst du den **Istwert** und vergleichst.
+
+| Ziel | Sollwert für die Personalakte | So misst du den Istwert |
+|---|---|---|
+| Verfügbarkeit | Gehaltsdaten sind zwei Arbeitstage nach einem Ausfall wieder da | Rücksicherung üben, Zeit stoppen |
+| Integrität | Jede Änderung am Gehalt trägt Person und Zeit | Testakte ändern, Eintrag suchen |
+| Vertraulichkeit | Krankmeldungen öffnet nur die Personalverwaltung | Mit einem Konto der Projektleitung versuchen, *Gegenprobe* mit der Personalverwaltung |
+| Nichtverkettung | Der Kalender kennt nur „abwesend bis“, die Projektplanung hat keinen Zugang zur Ablage | Kalender durchsehen, Schnittstellen auflisten |
+| Transparenz | Alle Beschäftigten wissen, was in der Akte steht und wer sie liest | Eine Kollegin nach dem Merkblatt fragen |
+| Intervenierbarkeit | Eine Auskunft ist binnen zwei Wochen vollständig | Anfrage für eine Testakte durchspielen |
+| Datenminimierung | Kein Dokument liegt länger als 30 Tage über seiner Frist | Ältesten Eintrag suchen, auch im Postfach |
+
+Die Zahlen hat das Büro gewählt. Das Gesetz setzt nur den Rahmen, bei der Auskunft zum Beispiel einen Monat.
+
+Manche Ziele ziehen in verschiedene Richtungen. Das Änderungsprotokoll dient der Integrität und widerspricht der Datenminimierung. Nebeneinander in einer Tabelle fällt das vor dem Einbau auf und nicht danach.
+
+### Schritt 5: Maßnahmen wählen, mit Bausteinen
+
+Für jeden Sollwert suchst du nun Maßnahmen, und zwar getrennt für Daten, Systeme und Prozesse. Das Kapitel D1 des SDM listet zu jedem Ziel typische auf. Ausführlicher sind die **Bausteine**, zusammen der *Referenzmaßnahmen-Katalog* (catalogue of reference measures). Im Dezember 2026 gibt es neun [29]:
+
+| Nr. | Baustein | Hilft bei |
+|---|---|---|
+| 11 | Aufbewahren | Daten über Jahre lesbar und unverändert halten |
+| 41, 42 | Planen und Spezifizieren, Dokumentieren | Sollwerte festlegen und nachweisen |
+| 43 | Protokollieren (neu gefasst im Juni 2026) | Istwerte gewinnen, ohne Beschäftigte zu überwachen |
+| 50 | Trennen | Zwecke, Abteilungen und Kunden auseinanderhalten |
+| 51 | Zugriffe regeln | Rollen im Betrieb auf Rechte im System abbilden |
+| 60 | Löschen und Vernichten | Löschkonzept, Datensicherungen, Datenträger |
+| 61, 62 | Berichtigen, Einschränken der Verarbeitung | Rechte der Betroffenen umsetzen |
+
+Aus „M6 Löschkonzept“ werden mit Baustein 60 sechs Aufträge, die jemand erledigen und abhaken kann:
+
+| Komponente | Maßnahme | Im Büro |
+|---|---|---|
+| Daten | M60.D01 | Krankmeldungen, Verträge und Lohnunterlagen getrennt ablegen, damit jede Art einzeln löschbar ist |
+| Systeme | M60.S09 | Die Ablage löscht zeitgesteuert, das Postfach ebenso |
+| Systeme | M60.S10 | Nach einer Rücksicherung wird erneut gelöscht, was schon gelöscht war |
+| Systeme | M60.S06 | Das Löschprotokoll nennt Kennung und Datum, nicht den Inhalt |
+| Prozesse | M60.P05 | Der Vertrag mit dem Cloud-Anbieter regelt das Löschen |
+| Prozesse | M60.P14 | Eine Liste führt alle Orte mit Kopien: Postfach, Scanner, Cloud, Sicherung |
+
+Die Bausteine sind kein Gesetz. Du darfst eine Maßnahme weglassen oder durch eine gleichwertige ersetzen. Wer das SDM anwendet, muss aber aufschreiben, wo und warum [1].
+
+Bei *hohem* Schutzbedarf reicht die Grundausstattung nicht. Das SDM empfiehlt fünf Dinge:
+
+1. alles umsetzen, was schon bei normalem Schutzbedarf fällig wäre
+2. zusätzliche Maßnahmen aus dem Katalog nehmen
+3. eigene Maßnahmen für den Einzelfall ergänzen, etwa eine Freigabe zu zweit
+4. die Wirkung erhöhen, zum Beispiel das Protokoll auf einen getrennten Server schreiben, auf den die Administration der Ablage keinen Zugriff hat
+5. die Maßnahmen selbst schützen: Auch das Protokoll braucht Zugriffsrechte, eine Frist und einen Test
+
+Der fünfte Punkt ist Risikotyp D aus Abschnitt 3.7 als Arbeitsauftrag.
+
+### Schritt 6: Umsetzen, messen, entscheiden
+
+Nach der Umsetzung vergleichst du Soll und Ist. Angenommen, der Versuch mit dem Konto der Projektleitung zeigt: Die Ablage ist dicht, aber der Kalender verrät noch immer „Reha“. Dann trennt das SDM zwei Fragen:
+
+- **Was weicht ab?** Der Kalender zeigt mehr als „abwesend bis“. Das stellst du fest, technisch und ohne Wertung.
+- **Was bedeutet das?** Ob es ein Verstoß ist und wie schwer er wiegt, ist eine rechtliche Frage. Dabei berät die Datenschutzbeauftragte, und die Leitung entscheidet.
+
+Die Entscheidung führt zu einer geänderten Maßnahme, und der Kreis beginnt von vorn. Lässt sich kein angemessenes Schutzniveau erreichen, darf die Verarbeitung nicht starten.
+
+### Zurück in die gemeinsame Tabelle
+
+Das SDM ist keine dritte Liste neben Risikoanalyse und Folgenabschätzung. Es füllt die Spalten, die in Abschnitt 3.7 schon da sind:
+
+| Ergebnis aus dem SDM | Gehört in Abschnitt 3.7 zu |
+|---|---|
+| Teilprozesse und Komponenten | „Was kann passieren?“, eine Frage je Zeile der Zerlegung |
+| Schutzbedarf | Spalte „Menschen“ |
+| Bausteine | Spalte „Maßnahme“ |
+| Soll- und Istwert | Nachweis |
+
+Im Büro kommen so zwei Zeilen hinzu, und M5 und M6 werden genauer:
+
+| Nr. | Was kann passieren? | Organisation | Menschen | Maßnahme | Nachweis |
+|---|---|---|---|---|---|
+| 7 | Krankmeldungen bleiben im Postfach und im Speicher des Scanners liegen | gering | hoch | M6, erweitert um beide Orte | Ältester Eintrag im Postfach, leerer Speicher am Scanner |
+| 8 | Der Kalender verrät allen den Grund der Abwesenheit | gering | hoch | M5, erweitert um den Kalender | Stichprobe: nur „abwesend bis“ |
+
+Die Spalte „Organisation“ füllt das SDM *nicht*. Es blickt nur auf die Betroffenen. Was ein Ausfall das Büro kostet, sagt dir weiterhin die Risikoanalyse aus Kapitel 1.
+
+### Wie viel davon brauchst du?
+
+Phasen oder Vorgänge, Ebenen und Ziele zusammen nennt das Dokument den **SDM-Würfel** (SDM cube). Mit neun Vorgängen, drei Ebenen und sieben Zielen hat er 189 Felder. Kein Büro mit zwölf Leuten füllt die aus, und das verlangt auch niemand. Bei geringem oder normalem Risiko können die vier Phasen genügen, und nicht jedes Feld braucht eine eigene Maßnahme [1].
+
+Benutze den Würfel als Suchhilfe: vier Phasen mal sieben Ziele ergeben 28 Fragen, etwa „Wie gewährleisten wir *Vertraulichkeit* beim *Sammeln*?“. Bei hohem Risiko wie hier gehst du an den kritischen Stellen tiefer.
+
+> **Merksatz:** Ein Gewährleistungsziel wird erst nützlich, wenn du es verfehlen kannst. Schreibe einen Sollwert, den ein Test widerlegen könnte.
+
+## 3.9 Übung: Dein erstes Verzeichnis
 
 Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webproxy, das VPN, den WLAN-Controller, die Türschließanlage oder eine Kamera. Hast du keines, nimm das Gast-WLAN des Planungsbüros. Es speichert je Gerät die Hardwareadresse, den Zugangspunkt und die Zeit, bisher ohne Frist.
 
@@ -525,6 +671,8 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 **Schritt 4: Zwei Einstufungen (10 Minuten).** Bestimme den Schutzbedarf der Daten einmal für die Organisation und einmal für die Betroffenen.
 
 **Schritt 5: Gemeinsame Analyse (20 Minuten).** Schreibe drei Szenarien in eine Tabelle wie in Abschnitt 3.7. Mindestens eines soll ohne Angreifer auskommen. Trage beide Einstufungen, eine Maßnahme und den Nachweis ein, und entscheide, was mit dem Rest geschieht.
+
+**Schritt 6: Ein Sollwert (15 Minuten).** Nimm eine deiner Maßnahmen und arbeite sie wie in Abschnitt 3.8 aus: ein Gewährleistungsziel, ein Sollwert, je ein Auftrag für Daten, Systeme und Prozesse, dazu der Test für den Istwert.
 
 <details>
 <summary>Musterlösung für das Gast-WLAN</summary>
@@ -545,6 +693,16 @@ Wähle ein System aus deinem Netz, das Menschen beobachten *könnte*: den Webpro
 
 Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere löschen. Sieben Tage sind der Kompromiss. Die Restrisiken für die Gäste stuft das Büro als gering ein und hält den Grund fest.
 
+**Ein Sollwert:** Ziel ist die Datenminimierung, der Sollwert „Kein Eintrag ist älter als sieben Tage“.
+
+| Komponente | Auftrag |
+|---|---|
+| Daten | Jeder Eintrag trägt einen Zeitstempel, sonst ist sein Alter nicht feststellbar |
+| Systeme | Der WLAN-Controller löscht täglich, die Sicherung enthält das Protokoll nicht |
+| Prozesse | Jonas prüft einmal im Quartal. Wer das Protokoll für eine Störung herauskopiert, löscht die Kopie danach |
+
+Istwert: den ältesten Eintrag im Controller suchen *und* in den Ordnern für Störungen. Dort liegen erfahrungsgemäß die Überraschungen.
+
 </details>
 
 ### So prüfst du deine Lösung
@@ -554,9 +712,10 @@ Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere
 - Die Löschfrist setzt ein Programm durch, und du hast den ältesten Eintrag nachgesehen.
 - Die Schwellwertanalyse nennt ein Ergebnis, eine Begründung und ein Datum.
 - In der Spalte „Menschen“ steht der Schaden für Menschen und nicht der Imageschaden der Organisation.
+- Dein Sollwert lässt sich widerlegen: Es gibt einen Test, der ihn als verfehlt erkennen würde.
 - Kein Mittelwert: Beide Einstufungen stehen nebeneinander, und die Maßnahme richtet sich nach der höheren.
 
-## 3.9 Zusammenfassung
+## 3.10 Zusammenfassung
 
 - IT-Sicherheit schützt die Organisation, Datenschutz schützt die Menschen hinter den Daten. Beide nutzen oft dieselben Maßnahmen.
 - Auch ein perfekt gesichertes System kann den Datenschutz verletzen, wenn der Zweck fehlt oder überdehnt wird.
@@ -567,6 +726,7 @@ Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere
 - Die DSK ist der Zusammenschluss der Aufsichtsbehörden. Ihre Papiere sind keine Gesetze, zeigen aber, wie die Aufsicht denkt.
 - Eine DSFA ist eine Risikoanalyse aus Sicht der Betroffenen. Ob du sie brauchst, klärt die Schwellwertanalyse, und auch ein Nein wird begründet.
 - In einem Projekt reichen eine Beschreibung, eine Szenarienliste und eine Maßnahmenliste. Bewertet wird zweimal, und hohe Risiken für andere Menschen kann die Leitung nicht einfach annehmen.
+- Das SDM führt von der Vorschrift zur Maßnahme: vorbereiten, zerlegen, Schutzbedarf bestimmen, Sollwerte festlegen, Bausteine wählen, Soll und Ist vergleichen. Die Ergebnisse stehen in derselben Tabelle wie die der IT-Sicherheit.
 
 ### Kontrollfragen
 
@@ -578,6 +738,8 @@ Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere
 6. Eine Kundin verlangt, alle ihre Daten zu löschen, auch die Rechnung von 2025. Was tust du?
 7. Alle Datenträger im Büro sind verschlüsselt. Welche Risiken aus der Tabelle in Abschnitt 3.7 bleiben davon unberührt?
 8. Für die Beschäftigten bleibt ein hohes Risiko. Die Chefin sagt: „Das nehme ich auf meine Kappe.“ Geht das?
+9. Die Personalakten sind jetzt verschlüsselt. Sinkt damit ihr Schutzbedarf nach dem SDM auf „normal“?
+10. Warum ist „Die Daten werden vertraulich behandelt“ kein Sollwert?
 
 <details>
 <summary>Antworten</summary>
@@ -590,12 +752,14 @@ Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere
 6. Alles löschen, wofür kein Grund mehr besteht. Die Rechnung bleibt bis Ende 2033 gesperrt im Archiv, weil § 147 AO acht Jahre verlangt. Die Kundin bekommt binnen eines Monats eine Antwort, die das erklärt und auf ihr Beschwerderecht hinweist.
 7. Alle bis auf das erste. Am deutlichsten sind die Zeilen 5 und 6: Die Projektleitung ist angemeldet und bekommt alles entschlüsselt, und zu lange gespeicherte Akten bleiben auch verschlüsselt zu lange gespeichert.
 8. Nein. Es ist nicht ihr Risiko. Sie kann das Vorhaben ändern, es aufgeben oder vor dem Start die Aufsichtsbehörde fragen.
+9. Nein. Die Verschlüsselung senkt das Risiko. Der Schutzbedarf ergibt sich aus dem Risiko *ohne* Maßnahmen und bleibt hoch.
+10. Kein Test könnte ihn widerlegen. Prüfbar wäre: „Ein Konto der Projektleitung kann keine Krankmeldung öffnen.“
 
 </details>
 
 ### Neue Begriffe
 
-Datenschutz, Informationelle Selbstbestimmung, Personenbezogene Daten, Besondere Kategorien personenbezogener Daten, Pseudonymisierung, Anonymisierung, DSGVO, BDSG, Zweckbindung, Datenminimierung, Gewährleistungsziel, Standard-Datenschutzmodell, Verzeichnis von Verarbeitungstätigkeiten, TOM, Berechtigungskonzept, Transportverschlüsselung, Verschlüsselung ruhender Daten, Datenschutz durch Technikgestaltung, Löschkonzept, Auftragsverarbeitung, Datenschutzkonferenz, Datenschutz-Folgenabschätzung, Schwellwertanalyse. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Datenschutz, Informationelle Selbstbestimmung, Personenbezogene Daten, Besondere Kategorien personenbezogener Daten, Pseudonymisierung, Anonymisierung, DSGVO, BDSG, Zweckbindung, Datenminimierung, Gewährleistungsziel, Standard-Datenschutzmodell, SDM-Würfel, Referenzmaßnahmen-Katalog, Sollwert, Verzeichnis von Verarbeitungstätigkeiten, TOM, Berechtigungskonzept, Transportverschlüsselung, Verschlüsselung ruhender Daten, Datenschutz durch Technikgestaltung, Löschkonzept, Auftragsverarbeitung, Datenschutzkonferenz, Datenschutz-Folgenabschätzung, Schwellwertanalyse. Kurze Erklärungen stehen im Glossar (Kapitel 21).
 
 ### Ausblick
 
@@ -603,7 +767,7 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 
 ## Quellen
 
-1. Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitt C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>
+1. Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitte A1, C1, D1 bis D4, E1 und E6, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>. Quellenvermerk: Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder (Datenschutzkonferenz), Datenlizenz Deutschland – Namensnennung – Version 2.0 (<https://www.govdata.de/dl-de/by-2-0>). Inhalte zusammengefasst und auf ein eigenes Beispiel übertragen.
 2. Bundesdatenschutzgesetz, §§ 1, 22, 26 und 34, <https://www.gesetze-im-internet.de/bdsg_2018/>
 3. Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
 4. § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
@@ -631,3 +795,4 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 26. ISO/IEC 27701:2025, <https://www.iso.org/standard/27701>; ISO/IEC 27557:2022, <https://www.iso.org/standard/71675.html>; ISO/IEC 29134:2023, <https://www.iso.org/standard/86012.html>. Ausgewertet wurden nur die Beschreibungen der ISO, nicht die Normtexte.
 27. MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
 28. Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
+29. Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie bei Quelle 1.

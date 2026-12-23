@@ -171,6 +171,9 @@
 3|Datenminimierung|data minimisation|Nur so viele Daten verarbeiten, wie der Zweck verlangt.
 3|Gewährleistungsziel|protection goal|Eines der sieben Ziele, in die das Standard-Datenschutzmodell die Anforderungen der DSGVO übersetzt.
 3|Standard-Datenschutzmodell|Standard Data Protection Model, SDM|Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten.
+3|SDM-Würfel|SDM cube|Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele.
+3|Referenzmaßnahmen-Katalog|catalogue of reference measures|Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren.
+3|Sollwert|target value|Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert.
 3|Verzeichnis von Verarbeitungstätigkeiten|records of processing activities|Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen.
 3|TOM|technical and organisational measures|Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen.
 3|Auftragsverarbeitung|processing on behalf of a controller|Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig.

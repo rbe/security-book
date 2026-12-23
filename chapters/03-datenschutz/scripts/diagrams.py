@@ -45,3 +45,20 @@ pic.line((270, 435), (190, 435), (190, 493)); pic.line((630, 435), (710, 435), (
 pic.box(20, 497, 340, 98, ["6a. Restrisiko der Organisation", "Die Leitung darf es annehmen,", "schriftlich und mit Termin"], "blue")
 pic.box(540, 497, 340, 98, ["6b. Restrisiko der Menschen", "Hoch: ändern, aufgeben", "oder vorher die Aufsicht fragen"], "green")
 pic.save(IMAGES / "gemeinsame-analyse.svg")
+
+pic = Drawing(900, 580, "Arbeiten mit dem Standard-Datenschutzmodell", "Sechs Schritte von oben nach unten: vorbereiten, zerlegen, Schutzbedarf bestimmen, Sollwerte festlegen, Maßnahmen wählen, umsetzen und messen. Rechts steht, was jeder Schritt für die gemeinsame Tabelle liefert. Eine Abweichung führt vom letzten Schritt zurück zum zweiten.")
+pic.text(290, 28, "Schritt im SDM", 17, True); pic.text(710, 28, "Liefert für die gemeinsame Tabelle", 17, True)
+for i, (step, detail, result, color) in enumerate((
+        ("1. Vorbereiten", "Zweck, Abgrenzung, Rechtsgrundlage", ["Erlaubnis", "sonst Stopp"], "red"),
+        ("2. Zerlegen", "Phasen, Daten, Systeme, Prozesse", ["Zeilen", "Was kann passieren?"], "yellow"),
+        ("3. Schutzbedarf bestimmen", "Risiko ohne Maßnahmen", ["Spalte „Menschen“", "gering, mittel oder hoch"], "green"),
+        ("4. Sollwerte festlegen", "für jedes der sieben Ziele", ["Spalte „Nachweis“", "woran du Erfolg erkennst"], "yellow"),
+        ("5. Maßnahmen wählen", "Kapitel D1 und Bausteine", ["Spalte „Maßnahme“", "mit Zuständigen und Termin"], "yellow"),
+        ("6. Umsetzen und messen", "Soll und Ist vergleichen", ["Spalte „Nachweis“", "gemessener Istwert"], "yellow"))):
+    y = 45 + i * 88
+    pic.box(120, y, 340, 62, [step, detail], "blue"); pic.box(560, y, 300, 62, result, color)
+    pic.line((460, y + 31), (556, y + 31), dashed=True)
+    if i < 5:
+        pic.line((290, y + 62), (290, y + 84))
+pic.line((120, 516), (50, 516), (50, 164), (116, 164), color="#9b2c1f"); pic.text(85, 335, "weicht", 15, True); pic.text(85, 355, "ab", 15, True)
+pic.save(IMAGES / "sdm-ablauf.svg")
