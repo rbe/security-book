@@ -8,10 +8,11 @@ lab, the rules and the checks for every chapter.
   deinem Netz sagen, welche personenbezogenen Daten es verarbeitet, das
   Verzeichnis dafür ausfüllen und begründet entscheiden, ob eine
   Datenschutz-Folgenabschätzung nötig ist. Du kannst die Risiken eines Projekts für
-  die Organisation und für die Menschen in einer gemeinsamen Analyse behandeln.
+  die Organisation und für die Menschen in einer gemeinsamen Analyse behandeln und mit
+  dem Standard-Datenschutzmodell aus einem Ziel eine prüfbare Maßnahme machen.
 - **Prerequisites (as printed):** Kapitel 1 und 2. Für die Übung brauchst du nur
   etwas zu schreiben.
-- **Length in the first edition:** about 8,300 words
+- **Length in the first edition:** about 10,500 words
 
 ## Opening scene
 After the incident Jonas records every web access, forever. Half a year later the
@@ -60,6 +61,18 @@ data, no end date.
   measures answer three different readers and measures create new risks; who may accept
   what: management accepts its own risks, but a high risk to people means change, stop
   or ask the authority first (Art. 36), and a missing legal basis is no risk at all.
+- Working with the SDM (section 3.8), from the original text and with the same personnel
+  files: opening scene in which Jonas ticks off the authorization concept, while sick
+  notes lie in the mailbox and the scanner and the calendar says "Reha". Six steps:
+  prepare (legal question first, purpose and what is not a purpose), take apart (four
+  phases, nine groups of operations; data, systems, processes), protection need of the
+  people (risk without measures; measures lower the risk, never the need; the level
+  counts for all components), a testable target value for each of the seven goals,
+  measures from chapter D1 and the building blocks (list all of them, work through
+  building block 60 with its numbers; the five extra steps for high risk), compare
+  target and actual value. Then show which column of the shared table in 3.7 each
+  result fills, add the two rows the method found, and say how much of the SDM cube a
+  small office needs.
 - Frameworks that connect both, with a judgement for whom each one is useful. Say that
   the recommended way is the book's own proposal.
 
@@ -98,8 +111,17 @@ data, no end date.
   - Das Beispiel: die digitale Personalakte
   - Umsetzen oder annehmen?
   - Gibt es Rahmenwerke dafür?
-- 3.8 Übung: Dein erstes Verzeichnis
-- 3.9 Zusammenfassung
+- 3.8 Mit dem SDM von der Pflicht zur Maßnahme
+  - Schritt 1: Vorbereiten
+  - Schritt 2: Zerlegen
+  - Schritt 3: Schutzbedarf der Menschen bestimmen
+  - Schritt 4: Aus Zielen Sollwerte machen
+  - Schritt 5: Maßnahmen wählen, mit Bausteinen
+  - Schritt 6: Umsetzen, messen, entscheiden
+  - Zurück in die gemeinsame Tabelle
+  - Wie viel davon brauchst du?
+- 3.9 Übung: Dein erstes Verzeichnis
+- 3.10 Zusammenfassung
 
 ## Figures
 - `zwei-blickwinkel.svg` (Abbildung 3.1): Links blickt die IT-Sicherheit auf den
@@ -115,12 +137,18 @@ data, no end date.
   Maßnahmenliste, zwei verschiedene Regeln für das Restrisiko. Caption: „Gemeinsam
   sind Beschreibung, Szenarien und Maßnahmen. Getrennt bleiben die Bewertung und die
   Entscheidung über den Rest.“
+- `sdm-ablauf.svg` (Abbildung 3.4): Ablauf mit dem SDM: vorbereiten, zerlegen,
+  Schutzbedarf bestimmen, Sollwerte festlegen, Maßnahmen wählen, umsetzen und messen,
+  rechts daneben die Spalte der gemeinsamen Tabelle, die jeder Schritt füllt.
+  Abweichungen führen zurück. Caption: say that the six steps are the book's own
+  division and that the SDM uses a plan, do, check, act cycle.
 
 ## Exercise
 Look at what a system really stores, write its record, do the threshold
-analysis, rate it twice, and write three scenarios as a small joint analysis.
+analysis, rate it twice, write three scenarios as a small joint analysis, and turn one measure
+into a target value with tasks for data, systems and processes.
 
-Parts as printed: Schritt 1: Nachsehen (15 Minuten); Schritt 2: Verzeichnis (20 Minuten); Schritt 3: Schwellwertanalyse (15 Minuten); Schritt 4: Zwei Einstufungen (10 Minuten); Schritt 5: Gemeinsame Analyse (20 Minuten).
+Parts as printed: Schritt 1: Nachsehen (15 Minuten); Schritt 2: Verzeichnis (20 Minuten); Schritt 3: Schwellwertanalyse (15 Minuten); Schritt 4: Zwei Einstufungen (10 Minuten); Schritt 5: Gemeinsame Analyse (20 Minuten); Schritt 6: Ein Sollwert (15 Minuten).
 
 ## Take care
 Check the current state of three open changes and date each one: the bill removing
@@ -129,7 +157,8 @@ article in the original law and compare each legal statement with its wording, n
 a summary. EUR-Lex refuses scripts; the Publications Office of the EU serves the same
 texts at `https://publications.europa.eu/resource/celex/` plus the CELEX number. Say
 which standards were available only as a description (ISO, DIN). Check the retention periods in § 257 HGB and § 147 AO; they were shortened
-for vouchers once already.
+for vouchers once already. Check the list and the versions of the SDM building blocks,
+and whether the SDM covers Grundschutz++ by now. Keep the licence note for the SDM.
 
 ## New terms
 Datenschutz (data protection), Informationelle Selbstbestimmung (informational
@@ -138,7 +167,9 @@ personenbezogener Daten (special categories of personal data), Pseudonymisierung
 (pseudonymisation), Anonymisierung (anonymisation), DSGVO (General Data Protection Regulation,
 GDPR), BDSG (Federal Data Protection Act), Zweckbindung (purpose limitation),
 Datenminimierung (data minimisation), Gewährleistungsziel (protection goal),
-Standard-Datenschutzmodell (Standard Data Protection Model, SDM), Verzeichnis
+Standard-Datenschutzmodell (Standard Data Protection Model, SDM), SDM-Würfel (SDM
+cube), Referenzmaßnahmen-Katalog (catalogue of reference measures), Sollwert (target
+value), Verzeichnis
 von Verarbeitungstätigkeiten (records of processing activities), TOM (technical
 and organisational measures), Berechtigungskonzept (authorization concept),
 Transportverschlüsselung (encryption in transit), Verschlüsselung ruhender Daten
@@ -151,7 +182,7 @@ Schwellwertanalyse (threshold analysis).
 ## Sources of the first edition
 Open each one again and check whether there is a newer version.
 
-- Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitt C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>
+- Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitte A1, C1, D1 bis D4, E1 und E6, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>. Quellenvermerk: Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder (Datenschutzkonferenz), Datenlizenz Deutschland – Namensnennung – Version 2.0 (<https://www.govdata.de/dl-de/by-2-0>). Inhalte zusammengefasst und auf ein eigenes Beispiel übertragen.
 - Bundesdatenschutzgesetz, §§ 1, 22, 26 und 34, <https://www.gesetze-im-internet.de/bdsg_2018/>
 - Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
 - § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
@@ -179,3 +210,4 @@ Open each one again and check whether there is a newer version.
 - ISO/IEC 27701:2025, <https://www.iso.org/standard/27701>; ISO/IEC 27557:2022, <https://www.iso.org/standard/71675.html>; ISO/IEC 29134:2023, <https://www.iso.org/standard/86012.html>. Ausgewertet wurden nur die Beschreibungen der ISO, nicht die Normtexte.
 - MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
 - Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
+- Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie beim SDM oben.

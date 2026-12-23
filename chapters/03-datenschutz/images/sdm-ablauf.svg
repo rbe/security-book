@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Arbeiten mit dem Standard-Datenschutzmodell</title>
+<desc id="d">Sechs Schritte von oben nach unten: vorbereiten, zerlegen, Schutzbedarf bestimmen, Sollwerte festlegen, Maßnahmen wählen, umsetzen und messen. Rechts steht, was jeder Schritt für die gemeinsame Tabelle liefert. Eine Abweichung führt vom letzten Schritt zurück zum zweiten.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="580" fill="#ffffff"/>
+<text x="290" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Schritt im SDM</text>
+<text x="710" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Liefert für die gemeinsame Tabelle</text>
+<rect x="120" y="45" width="340" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="70.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Vorbereiten</text>
+<text x="290" y="91.75" font-size="15" text-anchor="middle" fill="#0f172a">Zweck, Abgrenzung, Rechtsgrundlage</text>
+<rect x="560" y="45" width="300" height="62" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="710" y="70.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Erlaubnis</text>
+<text x="710" y="91.75" font-size="15" text-anchor="middle" fill="#0f172a">sonst Stopp</text>
+<polyline points="460,76 556,76" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="290,107 290,129" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="120" y="133" width="340" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="158.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Zerlegen</text>
+<text x="290" y="179.75" font-size="15" text-anchor="middle" fill="#0f172a">Phasen, Daten, Systeme, Prozesse</text>
+<rect x="560" y="133" width="300" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="710" y="158.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zeilen</text>
+<text x="710" y="179.75" font-size="15" text-anchor="middle" fill="#0f172a">Was kann passieren?</text>
+<polyline points="460,164 556,164" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="290,195 290,217" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="120" y="221" width="340" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="246.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Schutzbedarf bestimmen</text>
+<text x="290" y="267.75" font-size="15" text-anchor="middle" fill="#0f172a">Risiko ohne Maßnahmen</text>
+<rect x="560" y="221" width="300" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="710" y="246.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Spalte „Menschen“</text>
+<text x="710" y="267.75" font-size="15" text-anchor="middle" fill="#0f172a">gering, mittel oder hoch</text>
+<polyline points="460,252 556,252" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="290,283 290,305" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="120" y="309" width="340" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="334.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Sollwerte festlegen</text>
+<text x="290" y="355.75" font-size="15" text-anchor="middle" fill="#0f172a">für jedes der sieben Ziele</text>
+<rect x="560" y="309" width="300" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="710" y="334.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Spalte „Nachweis“</text>
+<text x="710" y="355.75" font-size="15" text-anchor="middle" fill="#0f172a">woran du Erfolg erkennst</text>
+<polyline points="460,340 556,340" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="290,371 290,393" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="120" y="397" width="340" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="422.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5. Maßnahmen wählen</text>
+<text x="290" y="443.75" font-size="15" text-anchor="middle" fill="#0f172a">Kapitel D1 und Bausteine</text>
+<rect x="560" y="397" width="300" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="710" y="422.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Spalte „Maßnahme“</text>
+<text x="710" y="443.75" font-size="15" text-anchor="middle" fill="#0f172a">mit Zuständigen und Termin</text>
+<polyline points="460,428 556,428" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="290,459 290,481" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="120" y="485" width="340" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="510.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6. Umsetzen und messen</text>
+<text x="290" y="531.75" font-size="15" text-anchor="middle" fill="#0f172a">Soll und Ist vergleichen</text>
+<rect x="560" y="485" width="300" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="710" y="510.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Spalte „Nachweis“</text>
+<text x="710" y="531.75" font-size="15" text-anchor="middle" fill="#0f172a">gemessener Istwert</text>
+<polyline points="460,516 556,516" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="120,516 50,516 50,164 116,164" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="85" y="335" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">weicht</text>
+<text x="85" y="355" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">ab</text>
+</svg>
