@@ -1,10 +1,4 @@
 """Draws the diagrams of chapter 19. Run all chapters with: make diagrams"""
-import sys
-from pathlib import Path
-
-CHAPTER = Path(__file__).resolve().parents[1]
-IMAGES = CHAPTER / "images"
-sys.path.insert(0, str(CHAPTER.parents[1] / "tools"))
 from svg import Drawing
 
 pic = Drawing(900, 400, "Angriffskette mit Erkennung und Abwehr", "Vier Angriffsschritte nebeneinander: Passwortraten, Schwachstelle ausnutzen, Bewegung zwischen Zonen, Datenabfluss. Darunter steht je eine Erkennung und eine Abwehr.")
@@ -17,4 +11,4 @@ for i, (a, e, w) in enumerate(((["Passwortraten"], ["Fehlversuche,", "dann ein E
     pic.box(x, 30, 172, 80, a, "red", 2); pic.box(x, 145, 172, 105, e, "yellow", 0); pic.box(x, 280, 172, 95, w, "green", 0)
     pic.line((x + 86, 110), (x + 86, 145), arrow=False, dashed=True); pic.line((x + 86, 250), (x + 86, 280), arrow=False, dashed=True)
     if i < 3: pic.line((x + 172, 70), (x + 192, 70))
-pic.save(IMAGES / "angriffskette.svg")
+pic.save("angriffskette.svg")

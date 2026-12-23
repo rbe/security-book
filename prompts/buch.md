@@ -306,12 +306,15 @@ italic and without an automatic label.
 
 ## tools/svg.py
 A class `Drawing(width, height, title, description)` with `box`, `text`, `line` (arrow,
-dashed, both ends), `cross`, `raw` and `save`. Boxes have rounded corners and the text sits
+dashed, both ends), `cross`, `raw` and `save`. `save("name.svg")` writes to the `images/`
+folder of the chapter whose script is running, and the Makefile sets `PYTHONPATH=tools`, so
+a chapter script needs only `from svg import Drawing`. Boxes have rounded corners and the text sits
 in the middle. It prints a warning when a text is wider than its box. Every SVG has
 `<title>` and `<desc>`, a white background and Helvetica.
 Colours (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; yellow
 `#fdf0d5`, `#8a5a00`; red `#f9e1de`, `#9b2c1f`; gray `#f1f5f9`, `#64748b`; white `#ffffff`,
-`#1d4e89`.
+`#1d4e89`. Lines and text use names too: black `#0f172a` (text only, the default there),
+dark `#334155` (default for lines), and red and green like the box strokes.
 
 ## Glossary generator
 `glossary.txt` has one term per line: `chapter|German|English|explanation`. `glossary.py`

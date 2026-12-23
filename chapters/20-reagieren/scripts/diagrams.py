@@ -1,10 +1,4 @@
 """Draws the diagrams of chapter 20. Run all chapters with: make diagrams"""
-import sys
-from pathlib import Path
-
-CHAPTER = Path(__file__).resolve().parents[1]
-IMAGES = CHAPTER / "images"
-sys.path.insert(0, str(CHAPTER.parents[1] / "tools"))
 from svg import Drawing
 
 pic = Drawing(900, 400, "Ablauf bei einem Sicherheitsvorfall", "Fünf Schritte: erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten. Oben die Aufgaben der Technik, unten die der Leitung.")
@@ -15,4 +9,4 @@ for i, (t, o, u) in enumerate(s):
     pic.box(x, 40, 138, 95, o, "blue", 0); pic.box(x, 175, 138, 60, t, "red"); pic.box(x, 275, 138, 95, u, "yellow", 0)
     pic.line((x + 69, 135), (x + 69, 175), arrow=False); pic.line((x + 69, 235), (x + 69, 275), arrow=False)
     if i < 4: pic.line((x + 138, 205), (x + 153, 205))
-pic.save(IMAGES / "ablauf.svg")
+pic.save("ablauf.svg")

@@ -1,10 +1,4 @@
 """Draws the diagrams of chapter 4. Run all chapters with: make diagrams"""
-import sys
-from pathlib import Path
-
-CHAPTER = Path(__file__).resolve().parents[1]
-IMAGES = CHAPTER / "images"
-sys.path.insert(0, str(CHAPTER.parents[1] / "tools"))
 from svg import Drawing
 
 pic = Drawing(860, 400, "Die vier Netzwerkschichten", "Vier Schichten übereinander: Anwendung, Transport, Internet, Netzzugang. Zu jeder stehen Frage, Protokolle und Werkzeuge.")
@@ -15,8 +9,8 @@ for i, (n, f, p, w, c) in enumerate((("Anwendung", "Was wird gesagt?", "HTTP, DN
     ("Netzzugang", "An welche Karte?", "Ethernet, WLAN", "ip link, ifconfig", "gray"))):
     y = 50 + i * 78
     pic.box(15, y, 160, 62, n, c); pic.box(195, y, 240, 62, f, c, 0); pic.box(455, y, 170, 62, p, c, 0); pic.box(645, y, 200, 62, w, c, 0)
-pic.text(430, 388, "Fehlersuche von unten nach oben", 16, True, color="#9b2c1f")
-pic.save(IMAGES / "schichten.svg")
+pic.text(430, 388, "Fehlersuche von unten nach oben", 16, True, color="red")
+pic.save("schichten.svg")
 
 pic = Drawing(900, 400, "Drei Verläufe eines Verbindungsaufbaus", "Links gelingt der Handshake mit SYN, SYN-ACK, ACK. In der Mitte antwortet der Server mit RST. Rechts verwirft eine Firewall die Anfrage.")
 for k, (t, u) in enumerate((("Jemand lauscht", "Verbindung steht"), ("Niemand lauscht", "sofort abgelehnt"), ("Firewall verwirft", "Zeit läuft ab"))):
@@ -26,13 +20,13 @@ for k, (t, u) in enumerate((("Jemand lauscht", "Verbindung steht"), ("Niemand la
     pic.line((x + 45, 88), (x + 45, 340), arrow=False, width=1.5); pic.line((x + 215, 88), (x + 215, 340), arrow=False, width=1.5)
     if k == 0:
         for y, a, z, l in ((130, 45, 215, "SYN"), (195, 215, 45, "SYN-ACK"), (260, 45, 215, "ACK")):
-            pic.line((x + a, y), (x + z, y + 22), color="#2f6b3a"); pic.text(x + 130, y - 4, l, 15, True)
+            pic.line((x + a, y), (x + z, y + 22), color="green"); pic.text(x + 130, y - 4, l, 15, True)
     if k == 1:
         pic.line((x + 45, 130), (x + 215, 152)); pic.text(x + 130, 126, "SYN", 15, True)
-        pic.line((x + 215, 195), (x + 45, 217), color="#9b2c1f"); pic.text(x + 130, 191, "RST", 15, True)
+        pic.line((x + 215, 195), (x + 45, 217), color="red"); pic.text(x + 130, 191, "RST", 15, True)
     if k == 2:
         pic.raw(f'<rect x="{x+123}" y="105" width="14" height="225" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>')
         for y in (130, 195, 260):
             pic.line((x + 45, y), (x + 118, y + 10)); pic.text(x + 82, y - 8, "SYN", 15, True)
-    pic.text(x + 130, 375, u, 16, color="#334155", italic=True)
-pic.save(IMAGES / "tcp-handshake.svg")
+    pic.text(x + 130, 375, u, 16, color="dark", italic=True)
+pic.save("tcp-handshake.svg")
