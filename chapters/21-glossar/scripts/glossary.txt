@@ -131,6 +131,7 @@
 17|Warnmeldung|advisory|Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe.
 17|Errata|errata|Nummerierte Korrekturen zu einer OpenBSD-Version.
 17|Zero-Day-Lücke|zero-day|Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
+17|CERT|Computer Emergency Response Team|Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI.
 17|Schwachstellenscan|vulnerability scan|Automatischer Vergleich von Systemen mit bekannten Schwachstellen.
 17|Updateplan|patch management|Fester Ablauf mit Fristen für das Einspielen von Korrekturen.
 18|OWASP|Open Worldwide Application Security Project|Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10.
