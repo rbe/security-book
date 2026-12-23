@@ -318,7 +318,7 @@ OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, So
 
 ### Ausblick
 
-Du hast alle Bausteine beisammen: Plan, Schutz und Überwachung. Kapitel 19 sagt dir, mit welchen Übungen du ihre Wirkung nachweist. In Kapitel 20 geht es um den Tag, an dem trotzdem etwas passiert.
+Du hast alle Bausteine beisammen: Plan, Schutz und Überwachung. Kapitel 19 zeigt dir, wie du ihre Wirkung mit einem geplanten Test nachweist. In Kapitel 20 geht es um den Tag, an dem trotzdem etwas passiert.
 
 ## Quellen
 
