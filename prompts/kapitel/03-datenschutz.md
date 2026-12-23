@@ -1,18 +1,15 @@
 # Chapter 3: Datenschutz und IT-Sicherheit
 
-Use this together with `../03-kapitel.md`, which holds the goal, the house style, the
-lab, the rules and the checks for every chapter.
+Read Part A and step 3 of `../buch.md` first.
 
-- **File:** `chapters/03-datenschutz/content/03-datenschutz.md`
-- **Learning goal (as printed):** Nach diesem Kapitel kannst du für ein System in
-  deinem Netz sagen, welche personenbezogenen Daten es verarbeitet, das
-  Verzeichnis dafür ausfüllen und begründet entscheiden, ob eine
-  Datenschutz-Folgenabschätzung nötig ist. Du kannst die Risiken eines Projekts für
-  die Organisation und für die Menschen in einer gemeinsamen Analyse behandeln und mit
-  dem Standard-Datenschutzmodell aus einem Ziel eine prüfbare Maßnahme machen.
-- **Prerequisites (as printed):** Kapitel 1 und 2. Für die Übung brauchst du nur
-  etwas zu schreiben.
-- **Length in the first edition:** about 10,500 words
+- **Learning goal:** Nach diesem Kapitel kannst du für ein System in deinem Netz sagen,
+  welche personenbezogenen Daten es verarbeitet, das Verzeichnis dafür ausfüllen und
+  begründet entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist. Du kannst die
+  Risiken eines Projekts für die Organisation und für die Menschen in einer gemeinsamen
+  Analyse behandeln und mit dem Standard-Datenschutzmodell aus einem Ziel eine prüfbare
+  Maßnahme machen.
+- **Prerequisites:** Kapitel 1 und 2. Für die Übung brauchst du nur etwas zu schreiben.
+- **Length:** about 10,500 words
 
 ## Opening scene
 After the incident Jonas records every web access, forever. Half a year later the
@@ -20,168 +17,168 @@ office manager wants to know from the log who is looking at job sites. A tool ag
 attackers has become surveillance of twelve people: no purpose written down, too much
 data, no end date.
 
-## What the chapter must cover
-- IT security protects the organisation, data protection protects the people. Where
-  both agree and where they collide; the seven Gewährleistungsziele of the
-  Standard-Datenschutzmodell; Schutzbedarf seen from both sides.
-- Data protection as a fundamental right (EU Charter Art. 8, the 1983 census ruling) and
-  the rule that processing is forbidden without a permission.
-- Pseudonymous or anonymous, with four examples from a log and the relative view of the
-  European Court of Justice (C-413/23 P).
-- Art. 9 and Art. 10 DSGVO: what falls under them, also by inference; the exceptions a
-  technician meets; Art. 6 is needed as well; legitimate interest is not an exception;
-  criminal record certificates and incident files; what follows for Schutzbedarf,
-  record, DSFA and measures (§ 22 BDSG).
-- DSGVO, BDSG and state law; what personal data are; the seven principles
-  translated into technology; legal bases, with care for employee data; fines.
-- Roles, when a data protection officer is mandatory (§ 38 BDSG), and the DSK
-  (Datenschutzkonferenz).
-- What the technician delivers: record of processing with a filled example; TOM with a
-  table that points to other chapters and to Grundschutz++; contracts with processors;
-  breaches.
-- Authorization concept: roles against data for the personnel files; joining, moving,
-  yearly comparison.
-- Encryption in transit, at rest and per file with separate keys: against whom each one
-  helps and against whom it does not. None protects from the organisation itself.
-- Privacy by design and by default (Art. 25), as pairs "Statt / besser".
-- Deletion concept: data type, start, period, action; the retention periods of HGB and
-  AO (10, 8 and 6 years, from the end of the calendar year; § 257 HGB binds merchants
-  only, § 147 AO covers tax records); locking instead of
-  deleting; backups; proof through the oldest entry.
-- Rights of the data subjects (Art. 15 to 18, 20, 21): what the person can ask for and
-  what the system must be able to do, limits, how to refuse a request (reasons and the
-  right to complain, Art. 12), and a procedure in six steps.
-- The DSFA: the threshold analysis in three steps, the nine criteria, how it runs,
-  an excerpt as example with the levels gering, mittel, hoch.
-- One risk analysis for both views. The mnemonic "data protection asks what can happen to
-  whom, IT security asks how to solve it" and where it is too simple; the four types of
-  risk from CON.2; six steps in which description, scenarios and measures are shared
-  while rating and decision stay separate; no average of the two ratings; a worked
-  example (digital personnel files with a cloud provider) in which three encryption
-  measures answer three different readers and measures create new risks; who may accept
-  what: management accepts its own risks, but a high risk to people means change, stop
-  or ask the authority first (Art. 36), and a missing legal basis is no risk at all.
-- Working with the SDM (section 3.8), from the original text and with the same personnel
-  files: opening scene in which Jonas ticks off the authorization concept, while sick
-  notes lie in the mailbox and the scanner and the calendar says "Reha". Six steps:
-  prepare (legal question first, purpose and what is not a purpose), take apart (four
-  phases, nine groups of operations; data, systems, processes), protection need of the
-  people (risk without measures; measures lower the risk, never the need; the level
-  counts for all components), a testable target value for each of the seven goals,
-  measures from chapter D1 and the building blocks (list all of them, work through
-  building block 60 with its numbers; the five extra steps for high risk), compare
-  target and actual value. Then show which column of the shared table in 3.7 each
-  result fills, add the two rows the method found, and say how much of the SDM cube a
-  small office needs.
-- Frameworks that connect both, with a judgement for whom each one is useful. Say that
-  the recommended way is the book's own proposal.
-
-## Outline
+## Outline and content
 - 3.1 Das Protokoll, das zu viel wusste
 - 3.2 Zwei Blickwinkel auf dieselben Daten
+  IT security protects the organisation, data protection protects the people.
   - Sieben Ziele statt drei
+    The Gewährleistungsziele of the Standard-Datenschutzmodell (SDM).
   - Wo sich beide in die Quere kommen
   - Schutzbedarf aus zwei Richtungen
 - 3.3 Die Regeln: DSGVO, BDSG und Landesrecht
+  Data protection as a fundamental right (EU Charter Art. 8, the 1983 census ruling) and the
+  rule that processing is forbidden without a permission.
   - Was sind personenbezogene Daten?
   - Pseudonym oder anonym?
+    Four examples from a log and the relative view of the European Court of Justice
+    (C-413/23 P).
   - Besonders geschützt: Art. 9 und Art. 10
+    What falls under them, also by inference; the exceptions a technician meets; Art. 6 is
+    needed as well; legitimate interest is not an exception; criminal record certificates
+    and incident files; what follows for Schutzbedarf, record, DSFA and measures (§ 22
+    BDSG).
   - Sieben Grundsätze, in Technik übersetzt
   - Ohne Rechtsgrundlage geht nichts
+    With care for employee data.
   - Was droht?
+    Fines.
 - 3.4 Wer ist wofür zuständig?
   - Wann ist eine Datenschutzbeauftragte Pflicht?
+    § 38 BDSG.
   - Die Datenschutzkonferenz (DSK)
 - 3.5 Was du liefern musst
   - Das Verzeichnis von Verarbeitungstätigkeiten
+    With a filled example.
   - Technische und organisatorische Maßnahmen
+    A table that points to other chapters and to Grundschutz++.
   - Wer darf was? Das Berechtigungskonzept
+    Roles against data for the personnel files; joining, moving, yearly comparison.
   - Verschlüsseln: unterwegs und im Regal
+    In transit, at rest and per file with separate keys: against whom each one helps and
+    against whom it does not. None protects from the organisation itself.
   - Von Anfang an und ab Werk
+    Privacy by design and by default (Art. 25), as pairs "Statt / besser".
   - Verträge mit Dienstleistern
   - Das Löschkonzept
+    Data type, start, period, action; the retention periods of HGB and AO (10, 8 and 6
+    years, from the end of the calendar year; § 257 HGB binds merchants only, § 147 AO
+    covers tax records); locking instead of deleting; backups; proof through the oldest
+    entry.
   - Rechte der Betroffenen
+    Art. 15 to 18, 20, 21: what the person can ask for and what the system must be able to
+    do, limits, how to refuse a request (reasons and the right to complain, Art. 12), and a
+    procedure in six steps.
   - Wenn etwas passiert
+    Breaches.
 - 3.6 Die Datenschutz-Folgenabschätzung
   - Brauche ich eine?
+    The threshold analysis in three steps, and the nine criteria.
   - Wie läuft sie ab?
   - Ein Ausschnitt als Beispiel
+    With the levels gering, mittel, hoch.
 - 3.7 Eine Risikoanalyse, zwei Fragen
+  The mnemonic "data protection asks what can happen to whom, IT security asks how to solve
+  it" and where it is too simple; the four types of risk from CON.2.
   - So läuft die gemeinsame Analyse
+    Six steps in which description, scenarios and measures are shared while rating and
+    decision stay separate; no average of the two ratings.
   - Das Beispiel: die digitale Personalakte
+    Digital personnel files with a cloud provider. Three encryption measures answer three
+    different readers, and measures create new risks.
   - Umsetzen oder annehmen?
+    Who may accept what: management accepts its own risks, but a high risk to people means
+    change, stop or ask the authority first (Art. 36), and a missing legal basis is no risk
+    at all.
   - Gibt es Rahmenwerke dafür?
+    Frameworks that connect both, with a judgement for whom each one is useful. Say that the
+    recommended way is the book's own proposal.
 - 3.8 Mit dem SDM von der Pflicht zur Maßnahme
+  From the original text of the SDM and with the same personnel files. Opening scene: Jonas
+  ticks off the authorization concept, while sick notes lie in the mailbox and the scanner
+  and the calendar says "Reha".
   - Schritt 1: Vorbereiten
+    The legal question first; purpose and what is not a purpose.
   - Schritt 2: Zerlegen
+    Four phases, nine groups of operations; data, systems, processes.
   - Schritt 3: Schutzbedarf der Menschen bestimmen
+    Risk without measures. Measures lower the risk, never the need. The level counts for all
+    components.
   - Schritt 4: Aus Zielen Sollwerte machen
+    A testable target value for each of the seven goals.
   - Schritt 5: Maßnahmen wählen, mit Bausteinen
+    From chapter D1 and the building blocks: list all of them, work through building block
+    60 with its numbers; the five extra steps for high risk.
   - Schritt 6: Umsetzen, messen, entscheiden
+    Compare target and actual value.
   - Zurück in die gemeinsame Tabelle
+    Which column of the shared table in 3.7 each result fills; add the two rows the method
+    found.
   - Wie viel davon brauchst du?
+    How much of the SDM cube a small office needs.
 - 3.9 Übung: Dein erstes Verzeichnis
-- 3.10 Zusammenfassung
 
 ## Figures
-- `zwei-blickwinkel.svg` (Abbildung 3.1): Links blickt die IT-Sicherheit auf den
+- `zwei-blickwinkel.svg`: Links blickt die IT-Sicherheit auf den
   Schaden für die Organisation, rechts der Datenschutz auf den Schaden für die
   Menschen, in der Mitte liegen gemeinsame Maßnahmen. Caption: „Beide schützen
   dieselben Daten, aber nicht dieselben Interessen.“
-- `dsfa.svg` (Abbildung 3.2): Entscheidungsweg: Gesetzlicher Regelfall,
+- `dsfa.svg`: Entscheidungsweg: Gesetzlicher Regelfall,
   Muss-Liste der DSK, zwei oder mehr Kriterien, sonst Begründung festhalten.
   Caption: „Die Vorprüfung heißt Schwellwertanalyse. Auch ein Nein wird
   aufgeschrieben.“
-- `gemeinsame-analyse.svg` (Abbildung 3.3): Ablauf der gemeinsamen Analyse:
+- `gemeinsame-analyse.svg`: Ablauf der gemeinsamen Analyse:
   beschreiben, rechtliche Prüfung, Szenarien, zwei getrennte Bewertungen, eine
   Maßnahmenliste, zwei verschiedene Regeln für das Restrisiko. Caption: „Gemeinsam
   sind Beschreibung, Szenarien und Maßnahmen. Getrennt bleiben die Bewertung und die
   Entscheidung über den Rest.“
-- `sdm-ablauf.svg` (Abbildung 3.4): Ablauf mit dem SDM: vorbereiten, zerlegen,
+- `sdm-ablauf.svg`: Ablauf mit dem SDM: vorbereiten, zerlegen,
   Schutzbedarf bestimmen, Sollwerte festlegen, Maßnahmen wählen, umsetzen und messen,
   rechts daneben die Spalte der gemeinsamen Tabelle, die jeder Schritt füllt.
   Abweichungen führen zurück. Caption: say that the six steps are the book's own
   division and that the SDM uses a plan, do, check, act cycle.
 
 ## Exercise
-Look at what a system really stores, write its record, do the threshold
-analysis, rate it twice, write three scenarios as a small joint analysis, and turn one measure
-into a target value with tasks for data, systems and processes.
+Step 1 looks at what a system really stores. Step 4 rates it from both views. Step 5 is a
+small joint analysis with three scenarios. Step 6 turns one measure into a target value with
+tasks for data, systems and processes.
 
-Parts as printed: Schritt 1: Nachsehen (15 Minuten); Schritt 2: Verzeichnis (20 Minuten); Schritt 3: Schwellwertanalyse (15 Minuten); Schritt 4: Zwei Einstufungen (10 Minuten); Schritt 5: Gemeinsame Analyse (20 Minuten); Schritt 6: Ein Sollwert (15 Minuten).
+- Schritt 1: Nachsehen (15 Minuten)
+- Schritt 2: Verzeichnis (20 Minuten)
+- Schritt 3: Schwellwertanalyse (15 Minuten)
+- Schritt 4: Zwei Einstufungen (10 Minuten)
+- Schritt 5: Gemeinsame Analyse (20 Minuten)
+- Schritt 6: Ein Sollwert (15 Minuten)
 
 ## Take care
-Check the current state of three open changes and date each one: the bill removing
-§ 38 BDSG, the EU Digital Omnibus, and Omnibus IV (record of processing). Read every
-article in the original law and compare each legal statement with its wording, not with
-a summary. EUR-Lex refuses scripts; the Publications Office of the EU serves the same
-texts at `https://publications.europa.eu/resource/celex/` plus the CELEX number. Say
-which standards were available only as a description (ISO, DIN). Check the retention periods in § 257 HGB and § 147 AO; they were shortened
-for vouchers once already. Check the list and the versions of the SDM building blocks,
-and whether the SDM covers Grundschutz++ by now. Keep the licence note for the SDM.
+State openly that no lawyer reviewed the chapter. Check the current state of three open
+changes and date each one: the bill removing § 38 BDSG, the EU Digital Omnibus, and Omnibus
+IV (record of processing). Read every article in the original law and compare each legal
+statement with its wording, not with a summary. EUR-Lex refuses scripts; the Publications
+Office of the EU serves the same texts at `https://publications.europa.eu/resource/celex/`
+plus the CELEX number. Say which standards were available only as a description (ISO, DIN).
+Check the retention periods in § 257 HGB and § 147 AO; they were shortened for vouchers once
+already. Check the list and the versions of the SDM building blocks, and whether the SDM
+covers Grundschutz++ by now. Keep the licence note for the SDM.
 
 ## New terms
 Datenschutz (data protection), Informationelle Selbstbestimmung (informational
 self-determination), Personenbezogene Daten (personal data), Besondere Kategorien
 personenbezogener Daten (special categories of personal data), Pseudonymisierung
-(pseudonymisation), Anonymisierung (anonymisation), DSGVO (General Data Protection Regulation,
-GDPR), BDSG (Federal Data Protection Act), Zweckbindung (purpose limitation),
+(pseudonymisation), Anonymisierung (anonymisation), DSGVO (General Data Protection
+Regulation, GDPR), BDSG (Federal Data Protection Act), Zweckbindung (purpose limitation),
 Datenminimierung (data minimisation), Gewährleistungsziel (protection goal),
-Standard-Datenschutzmodell (Standard Data Protection Model, SDM), SDM-Würfel (SDM
-cube), Referenzmaßnahmen-Katalog (catalogue of reference measures), Sollwert (target
-value), Verzeichnis
-von Verarbeitungstätigkeiten (records of processing activities), TOM (technical
+Standard-Datenschutzmodell (Standard Data Protection Model, SDM), SDM-Würfel (SDM cube),
+Referenzmaßnahmen-Katalog (catalogue of reference measures), Sollwert (target value),
+Verzeichnis von Verarbeitungstätigkeiten (records of processing activities), TOM (technical
 and organisational measures), Berechtigungskonzept (authorization concept),
-Transportverschlüsselung (encryption in transit), Verschlüsselung ruhender Daten
-(encryption at rest), Datenschutz durch Technikgestaltung (data protection by design,
-privacy by design), Löschkonzept (deletion concept), Auftragsverarbeitung (processing on behalf of a
+Transportverschlüsselung (encryption in transit), Verschlüsselung ruhender Daten (encryption
+at rest), Datenschutz durch Technikgestaltung (data protection by design, privacy by
+design), Löschkonzept (deletion concept), Auftragsverarbeitung (processing on behalf of a
 controller), Datenschutzkonferenz (German Data Protection Conference, DSK),
-Datenschutz-Folgenabschätzung (data protection impact assessment, DPIA),
-Schwellwertanalyse (threshold analysis).
+Datenschutz-Folgenabschätzung (data protection impact assessment, DPIA), Schwellwertanalyse
+(threshold analysis).
 
-## Sources of the first edition
-Open each one again and check whether there is a newer version.
-
+## Sources
 - Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitte A1, C1, D1 bis D4, E1 und E6, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>. Quellenvermerk: Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder (Datenschutzkonferenz), Datenlizenz Deutschland – Namensnennung – Version 2.0 (<https://www.govdata.de/dl-de/by-2-0>). Inhalte zusammengefasst und auf ein eigenes Beispiel übertragen.
 - Bundesdatenschutzgesetz, §§ 1, 22, 26 und 34, <https://www.gesetze-im-internet.de/bdsg_2018/>
 - Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>

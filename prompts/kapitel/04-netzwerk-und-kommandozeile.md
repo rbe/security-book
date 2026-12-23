@@ -1,0 +1,73 @@
+# Chapter 4: Netzwerk und Kommandozeile
+
+Read Part A and step 3 of `../buch.md` first.
+
+- **Learning goal:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD
+  Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
+- **Prerequisites:** Kapitel 2. Du brauchst das Labor und deinen eigenen Rechner.
+- **Length:** about 3,100 words
+
+## Opening scene
+Jonas sets up a printer and looks at the small office server. He expects two services
+and finds seven, one of them the database of a trainee's project that ended three years
+ago.
+
+## Outline and content
+- 4.1 Der Dienst, den niemand bestellt hat
+- 4.2 Wie Rechner miteinander sprechen
+  Only what the later chapters need.
+  - Vier Schichten
+  - Adressen und Netze
+  - Routen
+  - Ports
+  - TCP und UDP
+  - DNS
+- 4.3 Keine Angst vor der Kommandozeile
+  - So liest du Befehle in diesem Buch
+  - Vier Werkzeuge für jede Gelegenheit
+- 4.4 Vier Fragen, vier Systeme
+  Each question with the command for Linux, Windows, macOS and OpenBSD.
+  - Frage 1: Welche Adressen habe ich?
+  - Frage 2: Wohin gehen meine Pakete?
+  - Frage 3: Wer lauscht auf meinem Rechner?
+  - Frage 4: Mit wem spricht mein Rechner gerade?
+  - Alles auf einen Blick
+    All of it in one table.
+- 4.5 Einen einzelnen Port von außen prüfen
+  `nc` and `Test-NetConnection`.
+- 4.6 Nötig oder unnötig?
+  Five questions for each service.
+- 4.7 Übung: Bestandsaufnahme
+
+## Figures
+- `schichten.svg`: Vier Schichten vom Kabel bis zur Anwendung
+  mit Protokollen und Werkzeugen. Caption: „Vier Schichten, ihre Fragen und die
+  Werkzeuge, mit denen man sie untersucht.“
+- `tcp-handshake.svg`: Der TCP-Handshake in drei Schritten sowie
+  die Antworten bei geschlossenem und gefiltertem Port. Caption: „Drei mögliche
+  Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand
+  eines Ports.“
+
+## Exercise
+The result is a rated list of the listening services on the reader's computer and on `web`.
+
+- Schritt 1: Vorhersage (5 Minuten)
+- Schritt 2: Eigener Rechner (15 Minuten)
+- Schritt 3: Labormaschine (10 Minuten)
+- Schritt 4: Innen und außen (10 Minuten)
+- Schritt 5: Entscheiden (10 Minuten)
+- Schritt 6: Aufheben
+
+## Take care
+Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapters 7 and 17
+build on it.
+
+## New terms
+Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (User Datagram
+Protocol), Lauschender Dienst (listening service), Route (route), DNS (Domain Name System),
+IPv6 (Internet Protocol version 6), Loopback (loopback).
+
+## Sources
+- Microsoft: Get-NetTCPConnection, <https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection>
+- OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
+- OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
