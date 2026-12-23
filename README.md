@@ -32,7 +32,7 @@ $ make help       # alle Ziele
 
 `make release` bricht ab, solange noch Prüfstellen offen sind.
 
-Das Image ist festgeschrieben, damit das Buch auch später gleich gebaut wird: das Basis-Image (Ubuntu 24.04 LTS) über seine Prüfsumme, die Pakete über den Stand des Ubuntu-Archivs vom 20. Dezember 2026. Ubuntu sagt solche Stände für mindestens zwei Jahre zu. Vor Ende 2028 also `SNAPSHOT` im `Containerfile` erneuern, wie dort beschrieben. Nach jeder Änderung am `Containerfile` baut `make` ein neues Image. Alte Images zeigt `podman images`, `podman rmi` löscht sie.
+Das Image beruht auf Ubuntu 24.04 LTS mit den normalen Paketen dieser Version. Damit bleiben die Versionen von pandoc und LaTeX gleich, und Ubuntu liefert nur Fehlerkorrekturen nach. Wer sie holen will, löscht das Image und ruft `make image` auf. Nach jeder Änderung am `Containerfile` baut `make` ein neues Image. Alte Images zeigt `podman images`, `podman rmi` löscht sie.
 
 Mit `make RUN=` laufen stattdessen die Werkzeuge, die auf dem Rechner installiert sind.
 
