@@ -1,87 +1,85 @@
 # Chapter 17: Schwachstellen und Warnmeldungen
 
-Use this together with `../03-kapitel.md`, which holds the goal, the house style, the
-lab, the rules and the checks for every chapter.
+Read Part A and step 3 of `../buch.md` first.
 
-- **File:** `chapters/17-schwachstellen/content/17-schwachstellen.md`
-- **Learning goal (as printed):** Nach diesem Kapitel kannst du eine Warnmeldung
-  lesen und begründet entscheiden, ob du sofort, später oder gar nicht handelst.
-- **Prerequisites (as printed):** Kapitel 1, 7 und 15.
-- **Length in the first edition:** about 2,300 words
+- **Learning goal:** Nach diesem Kapitel kannst du eine Warnmeldung lesen und begründet
+  entscheiden, ob du sofort, später oder gar nicht handelst.
+- **Prerequisites:** Kapitel 1, 7 und 15.
+- **Length:** about 2,300 words
 
 ## Opening scene
 Jonas subscribes to a newsletter with security warnings. He reads all of them on day
 one, skims them on day three, and after two weeks a mail rule files them unread. In week
 six one of them concerns the office. The BSI counts about 160 new ones a day.
 
-## What the chapter must cover
-- The language of advisories: CVE, EUVD and NVD, CVSS (severity, not risk), KEV and
-  EPSS (is it being exploited).
-- Sources of advisories in a table: vendor, OpenBSD errata, Debian, CERT-Bund (WID),
-  DFN-CERT, CISA. Explain what a CERT is and whom CERT-Bund and DFN-CERT serve.
-- News, kept apart from advisories, as a list with language, what each is good for and
-  the address. Edited sites: heise security, Security-Insider, The Hacker News, Dark
-  Reading, TechCrunch (security section). Community links: Hacker News by Y Combinator.
-  Warn that The Hacker News and Hacker News are different sites, point out sponsored
-  content, and send the reader from the article to the vendor's advisory before acting.
-- Databases to look things up in, each with its use, its limit and the address. For
-  software you build: OSV.dev and the GitHub Advisory Database (OSV includes it, one is
-  enough). For incidents: EuRepoC, VERIS Community Database, Verizon DBIR. Do not repeat
-  NVD, EUVD, KEV and EPSS from 17.2. Say clearly that incident collections show examples
-  and patterns, not how likely an attack on the reader is.
-- Reading OpenBSD errata; the trap of version numbers with
-  backported fixes, shown with a real Debian example.
-- Four questions that lead to a deadline (immediately, 3 days, 2 weeks, next regular
-  update); zero-day gaps; was somebody already there.
-- Scanning with Greenbone: from outside and with login, the report is the beginning;
-  `debsecan` for Debian.
-- An update plan from daily to yearly.
-
-## Outline
+## Outline and content
 - 17.1 160 neue Lücken, jeden Tag
 - 17.2 Die Sprache der Warnmeldungen
   - CVE: ein Name für jede Lücke
+    Also EUVD and NVD.
   - CVSS: Schwere, nicht Risiko
   - Wird sie schon ausgenutzt?
+    KEV and EPSS.
 - 17.3 Woher die Meldungen kommen
+  A table: vendor, OpenBSD errata, Debian, CERT-Bund (WID), DFN-CERT, CISA. Explain what a
+  CERT is and whom CERT-Bund and DFN-CERT serve.
   - Nachrichten: mitlesen, nicht abarbeiten
+    Kept apart from advisories, as a list with language, what each is good for and the
+    address. Edited sites: heise security, Security-Insider, The Hacker News, Dark Reading,
+    TechCrunch (security section). Community links: Hacker News by Y Combinator. Warn that
+    The Hacker News and Hacker News are different sites, point out sponsored content, and
+    send the reader from the article to the vendor's advisory before acting.
   - Datenbanken: nachschlagen und vergleichen
+    Each with its use, its limit and the address. For software you build: OSV.dev and the
+    GitHub Advisory Database (OSV includes it, one is enough). For incidents: EuRepoC, VERIS
+    Community Database, Verizon DBIR. Do not repeat NVD, EUVD, KEV and EPSS from 17.2. Say
+    clearly that incident collections show examples and patterns, not how likely an attack
+    on the reader is.
   - OpenBSD-Errata lesen
   - Die Falle mit der Versionsnummer
+    Backported fixes, shown with a real Debian example.
 - 17.4 Entscheiden in fünf Minuten
+  Four questions that lead to a deadline: immediately, 3 days, 2 weeks, next regular update.
   - Wenn es noch keine Korrektur gibt
+    Zero-day gaps.
   - War schon jemand da?
 - 17.5 Suchen lassen: der Schwachstellenscan
+  Greenbone.
   - Zwei Blickwinkel
+    From outside and with login.
   - Der Bericht ist der Anfang
   - Ein kleines Werkzeug für Debian
+    `debsecan`.
 - 17.6 Ein Updateplan
+  From daily to yearly.
 - 17.7 Übung: Drei Meldungen, drei Entscheidungen
-- 17.8 Zusammenfassung
 
 ## Figures
-- `entscheidung.svg` (Abbildung 17.1): Entscheidungsweg von der Meldung zur
+- `entscheidung.svg`: Entscheidungsweg von der Meldung zur
   Maßnahme. Caption: „Vier Fragen führen zur Frist. Die meisten Meldungen enden
   bei der ersten.“
 
 ## Exercise
-Decide three invented advisories, confirm or refute three findings, order them
-without the word CVSS, subscribe to at most three sources of advisories and one news site.
+Part A has three invented advisories. Part B confirms or refutes three findings. Part C
+orders them without the word CVSS. Part D subscribes to at most three sources of advisories
+and one news site.
 
-Parts as printed: Teil A: Entscheiden (30 Minuten); Teil B: Prüfen (45 Minuten); Teil C: Ordnen (15 Minuten); Teil D: Abonnieren (30 Minuten).
+- Teil A: Entscheiden (30 Minuten)
+- Teil B: Prüfen (45 Minuten)
+- Teil C: Ordnen (15 Minuten)
+- Teil D: Abonnieren (30 Minuten)
 
 ## Take care
 The number 160 also appears in chapter 1. Take it from the same BSI report in both places.
 
 ## New terms
-CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database),
-CVSS (Common Vulnerability Scoring System), KEV (Known Exploited Vulnerabilities),
-EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day),
-CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management).
+CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database), CVSS
+(Common Vulnerability Scoring System), KEV (Known Exploited Vulnerabilities), EPSS (Exploit
+Prediction Scoring System), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke
+(zero-day), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability
+scan), Updateplan (patch management).
 
-## Sources of the first edition
-Open each one again and check whether there is a newer version.
-
+## Sources
 - Help Net Security: NIST will enrich only highest-risk CVEs going forward, 16. April 2026, <https://www.helpnetsecurity.com/2026/04/16/nist-national-vulnerability-database-nvd-enrichment/>
 - ENISA: European Vulnerability Database, <https://euvd.enisa.europa.eu>
 - FIRST: Common Vulnerability Scoring System v4.0, User Guide, <https://www.first.org/cvss/>
