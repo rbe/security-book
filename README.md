@@ -5,11 +5,13 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 ## Stand
 
 - 20 von 21 Kapiteln sind geschrieben. **Kapitel 19 ist ein Platzhalter.**
-- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf.
+- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
-- Befehle für Proxmox, YubiKey, Windows und macOS wurden noch nicht ausgeführt.
+- Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
+- Die Befehle für den YubiKey (Kapitel 5) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
+- Die Befehle für Windows (Kapitel 4, 13 und 16) liefen auf Windows 11 und Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub.
 - Die rechtlichen Abschnitte (Kapitel 2, 3 und 20) sind nicht juristisch geprüft.
-- Vor jeder Veröffentlichung neu nachsehen: Reform von § 202a StGB (Kapitel 2) und Digital Omnibus zur DSGVO (Kapitel 3). Beide Vorhaben waren im Dezember 2026 nicht abgeschlossen.
+- Vor jeder Veröffentlichung neu nachsehen: Reform von § 202a StGB (Kapitel 2) und drei Vorhaben in Kapitel 3: Digital Omnibus zur DSGVO, Omnibus IV (Verzeichnis der Verarbeitungstätigkeiten) und Streichung von § 38 BDSG. Keines war im Dezember 2026 in Kraft.
 
 ## Bauen
 

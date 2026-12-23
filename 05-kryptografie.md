@@ -381,7 +381,9 @@ Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre di
 
 Alle Schlüssel dieses Kapitels haben eine gemeinsame Schwäche. Sie sind Dateien. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
 
-Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel entsteht in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, und auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys.
+Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel liegt in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, bei der Anmeldung mit FIDO2 auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys.
+
+> **Zum Stand:** Die Befehle in diesem Abschnitt wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt. Probiere sie zuerst mit einem leeren Schlüssel aus.
 
 ### Warum Phishing daran scheitert
 
@@ -402,7 +404,7 @@ Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede
 | Anwendung | Wofür | PIN ab Werk |
 |---|---|---|
 | **FIDO2** | Anmeldung im Web, Passkeys, SSH | keine, du legst sie fest |
-| **PIV** | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt 5.3, Windows-Anmeldung | `123456` |
+| **PIV** | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt 5.3, Windows-Anmeldung | `123456`, zum Entsperren (PUK) `12345678` |
 | **OpenPGP** | private GPG-Schlüssel aus Abschnitt 5.5 | `123456`, für Verwaltung `12345678` |
 | **OATH** | Einmalcodes wie in einer Authenticator-App | keine |
 
@@ -412,14 +414,18 @@ Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede
 $ ykman info
 $ ykman fido access change-pin
 $ ykman piv access change-pin
+$ ykman piv access change-puk
 $ ykman openpgp access change-pin
+$ ykman openpgp access change-admin-pin
 ```
+
+Vergiss die PUK und die Verwaltungs-PIN nicht. Wer sie kennt, kann eine gesperrte PIN neu setzen.
 
 Nach acht falschen Versuchen sperrt sich die FIDO2-Anwendung. Dann hilft nur ein Zurücksetzen, und das löscht alle FIDO2-Einträge.
 
 ### SSH mit Sicherheitsschlüssel
 
-OpenSSH unterstützt FIDO2 seit Version 8.2 [7]. Du erzeugst einen Schlüssel mit der Endung `-sk`:
+OpenSSH unterstützt FIDO2 seit Version 8.2, die PIN-Abfrage im folgenden Beispiel seit 8.4 [7]. Du erzeugst einen Schlüssel mit der Endung `-sk`:
 
 ```console
 $ ssh-keygen -t ed25519-sk -O verify-required -C "jonas@yubikey-1"
@@ -436,11 +442,18 @@ PubkeyAuthOptions verify-required
 
 Prüfe vorher, ob alle Schlüssel in `authorized_keys` von einem Sicherheitsschlüssel stammen. Gewöhnliche Schlüssel kennen keine PIN, darum betrifft die Einstellung nur die mit `-sk`. Willst du gewöhnliche ganz ausschließen, entferne sie aus der Datei.
 
-> **macOS:** Das mitgelieferte `ssh` von Apple kann mit diesen Schlüsseln nicht umgehen. Installiere OpenSSH mit `brew install openssh` [7].
+> **macOS:** Das mitgelieferte `ssh` von Apple kann mit diesen Schlüsseln nicht umgehen. Installiere OpenSSH mit `brew install openssh` und achte darauf, dass das Verzeichnis von Homebrew im `PATH` vorne steht. `which ssh-keygen` zeigt, welches Programm du benutzt [7].
 
 ### GPG-Schlüssel auf dem YubiKey
 
 Mit `gpg --edit-key jonas@buero.example` und dem Befehl `keytocard` verschiebst du einen privaten Schlüssel auf das Gerät. *Verschiebst* ist wörtlich gemeint: Nach dem Speichern liegt er nicht mehr auf der Festplatte und lässt sich vom YubiKey nicht zurückholen. Sichere ihn vorher mit `gpg --armor --export-secret-keys` auf einen Datenträger, den du verschlossen aufbewahrst. Sonst sind mit dem Gerät auch alle verschlüsselten Dateien verloren.
+
+Anders als FIDO2 verlangt die OpenPGP-Anwendung ab Werk keine Berührung [9]. Solange das Gerät steckt und die PIN eingegeben ist, könnte ein Schadprogramm es unbemerkt benutzen. Schalte die Berührung für Signatur und Entschlüsselung ein:
+
+```console
+$ ykman openpgp keys set-touch sig on
+$ ykman openpgp keys set-touch enc on
+```
 
 ### Regeln für den Alltag
 
@@ -450,8 +463,6 @@ Mit `gpg --edit-key jonas@buero.example` und dem Befehl `keytocard` verschiebst 
 - **Updates gibt es nicht.** Die Firmware eines YubiKeys lässt sich nicht aktualisieren [8]. Wird darin eine Lücke bekannt, bleibt nur der Austausch. Kaufe beim Hersteller oder einem Händler, dem du vertraust.
 
 Fang mit den Konten an, die alle anderen öffnen: das Postfach, der Passwortmanager und die Zugänge der Administratoren. Auch Grundschutz++ verlangt für alles, was von außen erreichbar ist, eine gegen Phishing beständige Anmeldung (`BER.5.8`).
-
-[PRÜFEN: Befehle dieses Abschnitts mit einem echten YubiKey durchspielen]
 
 ## 5.7 Passwörter aufbewahren
 
@@ -617,3 +628,4 @@ Du weißt jetzt, was verschlüsselt sein sollte. In Kapitel 6 siehst du nach, ob
 6. Yubico: YubiKey Technical Manual, Protocols and Applications, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps.html>
 7. Yubico: Securing SSH Authentication with FIDO2 Security Keys, <https://developers.yubico.com/SSH/Securing_SSH_with_FIDO2.html>
 8. Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
+9. Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>

@@ -95,7 +95,7 @@ Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für 
 
 ### Vier Werkzeuge für jede Gelegenheit
 
-**Hilfe.** `man ss` öffnet das Handbuch zu `ss`. In der PowerShell heißt es `Get-Help Get-NetTCPConnection`. Gewöhne dir an, unbekannte Optionen nachzuschlagen, bevor du einen Befehl aus dem Netz ausführst.
+**Hilfe.** `man ss` öffnet das Handbuch zu `ss`. In der PowerShell heißt es `Get-Help Get-NetTCPConnection`. Zeigt sie nur eine Kurzfassung, lädt `Update-Help` als Administrator die ausführlichen Texte nach. Gewöhne dir an, unbekannte Optionen nachzuschlagen, bevor du einen Befehl aus dem Netz ausführst.
 
 **Weiterreichen.** Der senkrechte Strich `|` gibt die Ausgabe eines Befehls an den nächsten weiter: `ss -tln | grep 443` zeigt nur Zeilen mit „443“.
 
@@ -228,7 +228,7 @@ Auf einem Arbeitsplatzrechner ist diese Liste lang, weil Browser und Programme s
 | Namen auflösen | `dig` oder `host` | `Resolve-DnsName` | `dig` | `dig` oder `host` |
 | Weg verfolgen | `tracepath` | `tracert` | `traceroute` | `traceroute` |
 
-[PRÜFEN: Befehle für Windows und macOS auf echten Systemen ausführen; getestet sind bisher Linux und OpenBSD 8.0]
+Die Befehle der Tabelle liefen (außer `ping` unter Windows und macOS) im Dezember 2026 auf Linux, Windows 11, Windows Server 2025, macOS 26 und OpenBSD 8.0.
 
 ## 4.5 Einen einzelnen Port von außen prüfen
 
