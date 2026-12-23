@@ -44,10 +44,12 @@ data, no end date.
   helps and against whom it does not. None protects from the organisation itself.
 - Privacy by design and by default (Art. 25), as pairs "Statt / besser".
 - Deletion concept: data type, start, period, action; the retention periods of HGB and
-  AO (10, 8 and 6 years, from the end of the calendar year); locking instead of
+  AO (10, 8 and 6 years, from the end of the calendar year; § 257 HGB binds merchants
+  only, § 147 AO covers tax records); locking instead of
   deleting; backups; proof through the oldest entry.
 - Rights of the data subjects (Art. 15 to 18, 20, 21): what the person can ask for and
-  what the system must be able to do, limits, and a procedure in six steps.
+  what the system must be able to do, limits, how to refuse a request (reasons and the
+  right to complain, Art. 12), and a procedure in six steps.
 - The DSFA: the threshold analysis in three steps, the nine criteria, how it runs,
   an excerpt as example with the levels gering, mittel, hoch.
 - One risk analysis for both views. The mnemonic "data protection asks what can happen to
@@ -123,8 +125,10 @@ Parts as printed: Schritt 1: Nachsehen (15 Minuten); Schritt 2: Verzeichnis (20 
 ## Take care
 Check the current state of three open changes and date each one: the bill removing
 § 38 BDSG, the EU Digital Omnibus, and Omnibus IV (record of processing). Read every
-article in the original law. Say which standards were available only as a description
-(ISO, DIN). Check the retention periods in § 257 HGB and § 147 AO; they were shortened
+article in the original law and compare each legal statement with its wording, not with
+a summary. EUR-Lex refuses scripts; the Publications Office of the EU serves the same
+texts at `https://publications.europa.eu/resource/celex/` plus the CELEX number. Say
+which standards were available only as a description (ISO, DIN). Check the retention periods in § 257 HGB and § 147 AO; they were shortened
 for vouchers once already.
 
 ## New terms
@@ -148,23 +152,23 @@ Schwellwertanalyse (threshold analysis).
 Open each one again and check whether there is a newer version.
 
 - Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitt C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>
-- Bundesdatenschutzgesetz, §§ 1 und 26, <https://www.gesetze-im-internet.de/bdsg_2018/>
+- Bundesdatenschutzgesetz, §§ 1, 22, 26 und 34, <https://www.gesetze-im-internet.de/bdsg_2018/>
 - Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
 - § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
 - Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG, Stand 8. Dezember 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Bundesregierung: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026, <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
 - Datenschutzkonferenz: Geschäftsordnung, Stand Februar 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
-- DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 36), <https://www.buzer.de/gesetz/14095/b43733.htm>
-- Art. 35 DSGVO, <https://lxgesetze.de/dsgvo/35>
+- DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 36), amtlicher Text: <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679>
+- Art. 35 DSGVO, amtlicher Text wie bei Kapitel IV
 - Datenschutzkonferenz: Liste von Verarbeitungsvorgängen nach Art. 35 Abs. 4 DS-GVO für den nichtöffentlichen Bereich, Version 1.1, 17. Oktober 2018, <https://datenschutz-hamburg.de/fileadmin/user_upload/HmbBfDI/Datenschutz/Informationen/DSFA_Muss-Liste_fuer_den_nicht-oeffentlicher_Bereich_-_Stand_17.10.2018.pdf>. Die neun Kriterien stammen aus dem dort genannten Arbeitspapier WP 248 rev. 01.
 - Europäische Kommission: Vorschlag COM(2025) 837, 19. November 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
 - Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
 - Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
 - Rat der EU: Verordnung „Omnibus IV“, PE-CONS 49/26, Verfahren 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; Tagesordnung der A-Punkte vom 11. Dezember 2026, Dokument 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
 - Bundesbeauftragte für den Datenschutz und die Informationsfreiheit: Die Grundlagen des Datenschutzrechts, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Bundesverfassungsgericht, Urteil vom 15. Dezember 1983, 1 BvR 209/83 u. a., Leitsatz 1, <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
-- Europäischer Gerichtshof, Urteil vom 4. September 2025, C-413/23 P, Rn. 76 bis 86, <https://www.uni-bamberg.de/fileadmin/datenschutz/Gerichtsentscheidungen/EuGH-Urteil_vom_04.09.2025_-_Rechtssache_C-413-23_P.pdf>. Es erging zur Datenschutzverordnung für die Organe der EU (2018/1725), die denselben Begriff verwendet. Zu anonymen Daten: Erwägungsgrund 26 DSGVO
-- DSGVO, Art. 9, 10, 12, 15 bis 21, 25, 34 und 36, einzeln unter <https://lxgesetze.de/dsgvo/9> (die Zahl am Ende ist der Artikel)
+- Europäischer Gerichtshof, Urteil vom 4. September 2025, C-413/23 P, Rn. 76 bis 86, <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0413>. Es erging zur Datenschutzverordnung für die Organe der EU (2018/1725), die denselben Begriff verwendet. Zu anonymen Daten: Erwägungsgrund 26 DSGVO
+- DSGVO, Art. 9, 10, 12, 15 bis 21, 25, 34 und 36, amtlicher Text wie bei Kapitel IV
 - Datenschutzkonferenz: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten, Stand 27. März 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
-- Europäischer Gerichtshof, Urteil vom 4. Oktober 2024, C-21/23 (Lindenapotheke), Pressemitteilung Nr. 159/24, <https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-10/cp240159en.pdf>
+- Europäischer Gerichtshof, Urteil vom 4. Oktober 2024, C-21/23 (Lindenapotheke), Rn. 83 bis 90, <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0021>
 - BSI-Standard 300-1: Methodik Grundschutz++, Version 1.0, 20. Oktober 2026, Abschnitt 4 und Anhang 3 (Kriterien 14, 15, 27 bis 30), <https://www.bsi.bund.de/dok/grundschutz-plus-plus>; Anwenderkatalog Grundschutz++, abgerufen am 23. Dezember 2026, darin zum Datenschutz als Schnittstelle GC.9.1, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>, Lizenz CC BY-SA 4.0
 - DIN EN ISO/IEC 27555:2025-09, Leitlinien zur Löschung personenbezogener Daten, Ersatz für DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. Der Text der Norm lag nicht vor.
 - § 257 HGB, <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>

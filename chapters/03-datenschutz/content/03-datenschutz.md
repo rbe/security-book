@@ -97,7 +97,7 @@ Die DSGVO geht vor. Wo sie unmittelbar gilt, ist für das BDSG kein Platz [2]. A
 
 ### Pseudonym oder anonym?
 
-Einen Namen durch eine Nummer zu ersetzen, heißt **Pseudonymisierung**. Das senkt das Risiko. Solange du die Liste hast, die Nummern und Namen verbindet, bleiben die Daten für dich aber personenbezogen. Gibst du sie *ohne* die Liste weiter, kommt es darauf an, ob der Empfänger die Personen mit vertretbaren Mitteln wiedererkennen kann. Kann er das nicht, sind sie für ihn nicht personenbezogen, für dich schon. So hat es der Europäische Gerichtshof 2025 entschieden [15].
+Einen Namen durch eine Nummer zu ersetzen und die Zuordnung getrennt und geschützt aufzubewahren, heißt **Pseudonymisierung**. Das senkt das Risiko. Solange du die Liste hast, die Nummern und Namen verbindet, bleiben die Daten für dich aber personenbezogen. Gibst du sie *ohne* die Liste weiter, kommt es darauf an, ob der Empfänger die Personen mit vertretbaren Mitteln wiedererkennen kann. Kann er das nicht, sind sie für ihn nicht personenbezogen, für dich schon. So hat es der Europäische Gerichtshof 2025 entschieden [15].
 
 Bei der **Anonymisierung** kann niemand den Bezug mit vertretbarem Aufwand wiederherstellen. Dann gilt die DSGVO nicht mehr. Diese Schwelle liegt höher, als sie aussieht:
 
@@ -115,7 +115,7 @@ Zwei Arten von Daten sind so heikel, dass die gewöhnliche Erlaubnis nicht reich
 **Besondere Kategorien personenbezogener Daten** (special categories of personal data) zählt Art. 9 DSGVO auf: rassische und ethnische Herkunft, politische Meinung, Religion und Weltanschauung, Gewerkschaft, Gesundheit, Sexualleben und sexuelle Orientierung, genetische Daten sowie biometrische Daten, mit denen man jemanden eindeutig erkennt. Sie zu verarbeiten ist verboten, außer eine der zehn Ausnahmen in Absatz 2 greift [16]. Drei davon triffst du am ehesten:
 
 - Die Person hat *ausdrücklich* eingewilligt.
-- Das Arbeits- oder Sozialrecht verlangt es, zum Beispiel bei Krankmeldungen.
+- Es ist nötig, um Rechte oder Pflichten aus dem Arbeits- oder Sozialrecht wahrzunehmen, und ein Gesetz oder Tarifvertrag lässt es zu. Beispiel: Krankmeldungen.
 - Es geht um Behandlung oder Arbeitsmedizin durch Menschen mit Schweigepflicht.
 
 Eine Ausnahme ersetzt die Rechtsgrundlage nach Art. 6 nicht. Du brauchst beides [17]. Und eine fehlt in der Liste: das berechtigte Interesse. Der übliche Grund für Sicherheitsprotokolle trägt hier also nicht.
@@ -143,7 +143,7 @@ Art. 5 DSGVO nennt die Grundsätze. Für jeden gibt es etwas, das du einstellen 
 | Grundsatz | Was er für dein Netz heißt |
 |---|---|
 | Rechtmäßigkeit, Fairness, Transparenz | Rechtsgrundlage benennen, Betroffene vorher informieren |
-| Zweckbindung | Den Zweck aufschreiben, *bevor* du sammelst. Andere Zwecke sind damit in der Regel ausgeschlossen |
+| Zweckbindung | Den Zweck aufschreiben, *bevor* du sammelst. Zwecke, die damit nicht vereinbar sind, sind ausgeschlossen |
 | Datenminimierung | Felder weglassen, die du für den Zweck nicht brauchst |
 | Richtigkeit | Zeitabgleich, eindeutige Zuordnung von Geräten |
 | Speicherbegrenzung | Löschfrist, die ein Programm durchsetzt, nicht das Gedächtnis |
@@ -158,7 +158,7 @@ Jede Verarbeitung braucht einen der Gründe aus Art. 6 DSGVO. Für Technik im Be
 
 - **Vertrag:** Das Konto eines Mitarbeiters ist nötig, damit er arbeiten kann.
 - **Rechtliche Pflicht:** Ein Gesetz verlangt die Aufbewahrung, zum Beispiel bei Rechnungen.
-- **Berechtigtes Interesse:** Du wägst dein Interesse gegen das der Betroffenen ab und schreibst das Ergebnis auf. Netz- und Informationssicherheit nennt die DSGVO in Erwägungsgrund 49 ausdrücklich als solches Interesse. Behörden können sich bei ihren Aufgaben nicht darauf berufen. Sie brauchen eine gesetzliche Aufgabe.
+- **Berechtigtes Interesse:** Du wägst dein Interesse gegen das der Betroffenen ab und schreibst das Ergebnis auf. Netz- und Informationssicherheit nennt die DSGVO in Erwägungsgrund 49 ausdrücklich als solches Interesse, soweit die Verarbeitung dafür unbedingt notwendig und verhältnismäßig ist. Behörden können sich bei ihren Aufgaben nicht darauf berufen. Sie brauchen eine gesetzliche Aufgabe.
 - **Einwilligung:** Sie muss freiwillig sein. Zwischen Arbeitgeber und Beschäftigten ist das selten der Fall, darum taugt sie hier meist nicht.
 
 Für Beschäftigte gibt es im BDSG den § 26. Seit einem Urteil des Europäischen Gerichtshofs von 2023 zu einer fast gleichlautenden Vorschrift aus Hessen (C-34/21) ist zweifelhaft, ob sein erster Absatz noch anwendbar ist. Die hessische Aufsichtsbehörde rät, sich direkt auf die DSGVO zu stützen, für Maßnahmen der IT-Sicherheit etwa auf das berechtigte Interesse [3]. Ein Betriebsrat redet bei Technik, die Verhalten überwachen kann, außerdem mit.
@@ -274,7 +274,7 @@ Gute Verschlüsselung lohnt sich noch aus einem anderen Grund. Geht ein Notebook
 
 ### Von Anfang an und ab Werk
 
-Zwei verwandte Pflichten stehen in Art. 25. **Datenschutz durch Technikgestaltung** (privacy by design) heißt, die Grundsätze schon beim Entwurf einzubauen. Datenschutzfreundliche *Voreinstellungen* (privacy by default) heißen: Wer nichts anklickt, bekommt die sparsamste Fassung. Das gilt für die Menge der Daten, den Umfang der Verarbeitung, die Speicherfrist und den Kreis derer, die sie sehen [16].
+Zwei verwandte Pflichten stehen in Art. 25. **Datenschutz durch Technikgestaltung** (privacy by design) heißt, die Grundsätze schon beim Entwurf einzubauen. Datenschutzfreundliche *Voreinstellungen* (privacy by default) heißen: Wer nichts anklickt, gibt nur die Daten her, die der Zweck erfordert. Das gilt für die Menge der Daten, den Umfang der Verarbeitung, die Speicherfrist und den Kreis derer, die sie sehen [16].
 
 | Statt | besser |
 |---|---|
@@ -302,7 +302,7 @@ Zwei Kräfte ziehen an der Frist. Der Datenschutz sagt: löschen, sobald der Zwe
 | Buchungsbelege, zum Beispiel Rechnungen | 8 Jahre | dieselben |
 | Handels- und Geschäftsbriefe, auch als E-Mail | 6 Jahre | dieselben |
 
-Die Uhr startet jeweils am Ende des Kalenderjahres. Eine Rechnung vom 3. März 2026 darf also erst nach dem 31. Dezember 2034 weg. Im Steuerrecht kann es länger dauern, solange die Unterlagen für eine noch offene Steuerfestsetzung wichtig sind. Banken und Versicherungen haben eigene Fristen.
+Die Uhr startet jeweils am Ende des Kalenderjahres. Eine Rechnung vom 3. März 2026 darf also erst nach dem 31. Dezember 2034 weg. Im Steuerrecht kann es länger dauern, solange die Unterlagen für eine noch offene Steuerfestsetzung wichtig sind. Banken und Versicherungen haben eigene Fristen. § 257 HGB gilt nur für Kaufleute. Für Unterlagen, die für die Steuer wichtig sind, stehen dieselben Fristen in § 147 AO.
 
 Die Aufbewahrungspflicht gilt nur für das genannte Dokument und nicht für alles, was daneben liegt. Mit der Rechnung musst du nicht das ganze Kundenkonto acht Jahre behalten. So sieht der Anfang für das Büro aus:
 
@@ -314,7 +314,7 @@ Die Aufbewahrungspflicht gilt nur für das genannte Dokument und nicht für alle
 | Rechnungen | Ende des Kalenderjahres | 8 Jahre | löschen, nach Rückfrage bei der Buchhaltung |
 | Datensicherungen | Erstellung | 90 Tage | überschreiben |
 
-Nur die Rechnungsfrist steht so im Gesetz. Die übrigen hat das Büro selbst gewählt und muss sie begründen. Bei den Bewerbungen geht das so: Wer sich diskriminiert fühlt, hat zwei Monate für die Beschwerde und danach drei Monate für die Klage [22]. Mit etwas Luft ergibt das sechs.
+Nur die Rechnungsfrist steht so im Gesetz. Die übrigen hat das Büro selbst gewählt und muss sie begründen. Bei den Bewerbungen geht das so: Wer sich diskriminiert fühlt, hat ab dem Zugang der Absage zwei Monate, um den Anspruch schriftlich geltend zu machen, und danach drei Monate für die Klage [22]. Ein Tarifvertrag kann die erste Frist ändern. Mit etwas Luft ergibt das sechs.
 
 Was für den Alltag nicht mehr gebraucht wird, aber noch aufbewahrt werden muss, wird *gesperrt*: Es wandert in ein Archiv, das nur die Buchhaltung öffnen kann. Aus dem Kundensystem verschwindet es.
 
@@ -328,22 +328,22 @@ Menschen können verlangen, dass du etwas mit ihren Daten tust. Ob das gelingt, 
 
 | Recht | Was die Person verlangen kann | Was dein System können muss |
 |---|---|---|
-| **Auskunft** (Art. 15) | Eine Kopie ihrer Daten, dazu Zweck, Empfänger, Speicherdauer und Herkunft | Alle Systeme nach einer Person durchsuchen und das Ergebnis ausgeben, ohne Daten Dritter |
+| **Auskunft** (Art. 15) | Eine Kopie ihrer Daten, dazu Zweck, Empfänger, Speicherdauer und Herkunft | Alle Systeme nach einer Person durchsuchen und das Ergebnis ausgeben, ohne die Rechte Dritter zu verletzen |
 | **Berichtigung** (Art. 16) | Falsches korrigieren, Unvollständiges ergänzen | An *einer* Stelle ändern und die Änderung überall ankommen lassen |
 | **Löschung** (Art. 17), „Recht auf Vergessenwerden“ | Löschen, etwa wenn der Zweck entfallen, die Einwilligung widerrufen oder die Verarbeitung unrechtmäßig ist | Einzelne Personen löschen, ohne die Datenbank zu beschädigen. Aufbewahrungspflichten erkennen und dann sperren |
 | **Einschränkung** (Art. 18) | Daten behalten, aber nicht benutzen, solange zum Beispiel ihre Richtigkeit strittig ist | Ein Sperrkennzeichen, das alle Auswertungen beachten |
 | **Datenübertragbarkeit** (Art. 20) | Die *selbst bereitgestellten* Daten in einem strukturierten, gängigen, maschinenlesbaren Format | Ausgabe als JSON, XML oder CSV. Ein PDF ist schwer weiterzuverarbeiten und taugt kaum |
-| **Widerspruch** (Art. 21) | Verarbeitung auf Grundlage berechtigter Interessen beenden. Bei Werbung ohne Begründung | Eine Person vom Verfahren ausnehmen |
+| **Widerspruch** (Art. 21) | Verarbeitung auf Grundlage berechtigter Interessen oder öffentlicher Aufgaben beenden, mit Gründen aus der eigenen Lage. Bei Direktwerbung ohne Begründung | Eine Person vom Verfahren ausnehmen |
 
-Kein Recht gilt grenzenlos. Eine Rechnung wird nicht gelöscht, solange das Steuerrecht sie verlangt (Art. 17 Abs. 3). Die Übertragbarkeit gibt es nur, wenn die Daten automatisiert und aufgrund einer Einwilligung oder eines Vertrags verarbeitet werden. Protokolle, die auf berechtigtem Interesse beruhen, gehören nicht dazu. Bei der Auskunft dürfen Daten außen vor bleiben, die nur noch in der Datensicherung liegen, wenn der Aufwand unverhältnismäßig wäre und die Sicherung technisch zu nichts anderem dient (§ 34 BDSG) [2]. Halte solche Ablehnungen mit Gründen fest.
+Kein Recht gilt grenzenlos. Eine Rechnung wird nicht gelöscht, solange das Steuerrecht sie verlangt (Art. 17 Abs. 3). Die Übertragbarkeit gibt es nur, wenn die Daten automatisiert und aufgrund einer Einwilligung oder eines Vertrags verarbeitet werden. Protokolle, die auf berechtigtem Interesse beruhen, gehören nicht dazu. Einem Widerspruch kann die Organisation zwingende Gründe entgegenhalten, außer bei Direktwerbung. Bei der Auskunft dürfen Daten außen vor bleiben, die nur noch in der Datensicherung liegen, wenn der Aufwand unverhältnismäßig wäre und die Sicherung technisch zu nichts anderem dient (§ 34 BDSG) [2]. Halte solche Ablehnungen mit Gründen fest. Die Person erfährt binnen eines Monats, warum du ablehnst und dass sie sich bei der Aufsichtsbehörde beschweren oder klagen kann (Art. 12 Abs. 4).
 
 Ein fester Ablauf erspart Hektik:
 
-1. **Eingang notieren.** Die Antwort muss spätestens nach einem Monat draußen sein. In schwierigen Fällen sind zwei weitere Monate möglich, wenn du das im ersten Monat mit Begründung mitteilst (Art. 12).
+1. **Eingang notieren.** Die Antwort muss unverzüglich hinaus, spätestens nach einem Monat. In schwierigen Fällen sind zwei weitere Monate möglich, wenn du das im ersten Monat mit Begründung mitteilst (Art. 12).
 2. **Identität klären,** aber nur bei begründeten Zweifeln. Wer Auskünfte an jeden schickt, der danach fragt, hat eine Datenpanne mit Begleitschreiben.
 3. **Suchen.** Die Liste der Systeme liefert das Verzeichnis.
 4. **Prüfen,** ob Pflichten oder Rechte anderer entgegenstehen. Das entscheidet nicht die Administration.
-5. **Ausführen und Empfänger informieren.** Wer die Daten von euch bekommen hat, muss von Berichtigung, Löschung und Einschränkung erfahren (Art. 19).
+5. **Ausführen und Empfänger informieren.** Wer die Daten von euch bekommen hat, muss von Berichtigung, Löschung und Einschränkung erfahren, außer das ist unmöglich oder unverhältnismäßig aufwendig (Art. 19).
 6. **Nachweisen.** Festhalten, was wann geschah, ohne die gelöschten Daten dabei zu wiederholen.
 
 Spiele das einmal mit deinem eigenen Namen durch. Am Tag der ersten echten Anfrage ist es dafür zu spät.
@@ -587,7 +587,7 @@ Die ersten beiden Zeilen widersprechen sich: Die eine will speichern, die andere
 3. Nach dem Recht vom Dezember 2026 nicht. Die Ausnahme greift nicht, wenn Daten mehr als gelegentlich verarbeitet werden. Schon Lohnabrechnung und Protokolle laufen ständig. Die bereits beschlossene Lockerung würde das Büro weitgehend befreien, sobald sie in Kraft ist.
 4. Nein, er bindet nur die Mitglieder der DSK. Er zeigt aber, wie deine Aufsichtsbehörde den Fall voraussichtlich beurteilt.
 5. Das ist ein Schaden für die Organisation. Die DSFA fragt nach den Folgen für die Betroffenen, zum Beispiel Nachteile im Beruf, finanzielle Verluste oder Bloßstellung.
-6. Alles löschen, wofür kein Grund mehr besteht. Die Rechnung bleibt bis Ende 2033 gesperrt im Archiv, weil § 147 AO acht Jahre verlangt. Die Kundin bekommt binnen eines Monats eine Antwort, die das erklärt.
+6. Alles löschen, wofür kein Grund mehr besteht. Die Rechnung bleibt bis Ende 2033 gesperrt im Archiv, weil § 147 AO acht Jahre verlangt. Die Kundin bekommt binnen eines Monats eine Antwort, die das erklärt und auf ihr Beschwerderecht hinweist.
 7. Alle bis auf das erste. Am deutlichsten sind die Zeilen 5 und 6: Die Projektleitung ist angemeldet und bekommt alles entschlüsselt, und zu lange gespeicherte Akten bleiben auch verschlüsselt zu lange gespeichert.
 8. Nein. Es ist nicht ihr Risiko. Sie kann das Vorhaben ändern, es aufgeben oder vor dem Start die Aufsichtsbehörde fragen.
 
@@ -604,23 +604,23 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 ## Quellen
 
 1. Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitt C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>
-2. Bundesdatenschutzgesetz, §§ 1 und 26, <https://www.gesetze-im-internet.de/bdsg_2018/>
+2. Bundesdatenschutzgesetz, §§ 1, 22, 26 und 34, <https://www.gesetze-im-internet.de/bdsg_2018/>
 3. Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
 4. § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
 5. Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG, Stand 8. Dezember 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Bundesregierung: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026, <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
 6. Datenschutzkonferenz: Geschäftsordnung, Stand Februar 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
-7. DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 36), <https://www.buzer.de/gesetz/14095/b43733.htm>
-8. Art. 35 DSGVO, <https://lxgesetze.de/dsgvo/35>
+7. DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 36), amtlicher Text: <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679>
+8. Art. 35 DSGVO, amtlicher Text wie Quelle 7
 9. Datenschutzkonferenz: Liste von Verarbeitungsvorgängen nach Art. 35 Abs. 4 DS-GVO für den nichtöffentlichen Bereich, Version 1.1, 17. Oktober 2018, <https://datenschutz-hamburg.de/fileadmin/user_upload/HmbBfDI/Datenschutz/Informationen/DSFA_Muss-Liste_fuer_den_nicht-oeffentlicher_Bereich_-_Stand_17.10.2018.pdf>. Die neun Kriterien stammen aus dem dort genannten Arbeitspapier WP 248 rev. 01.
 10. Europäische Kommission: Vorschlag COM(2025) 837, 19. November 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
 11. Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
 12. Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
 13. Rat der EU: Verordnung „Omnibus IV“, PE-CONS 49/26, Verfahren 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; Tagesordnung der A-Punkte vom 11. Dezember 2026, Dokument 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
 14. Bundesbeauftragte für den Datenschutz und die Informationsfreiheit: Die Grundlagen des Datenschutzrechts, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Bundesverfassungsgericht, Urteil vom 15. Dezember 1983, 1 BvR 209/83 u. a., Leitsatz 1, <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
-15. Europäischer Gerichtshof, Urteil vom 4. September 2025, C-413/23 P, Rn. 76 bis 86, <https://www.uni-bamberg.de/fileadmin/datenschutz/Gerichtsentscheidungen/EuGH-Urteil_vom_04.09.2025_-_Rechtssache_C-413-23_P.pdf>. Es erging zur Datenschutzverordnung für die Organe der EU (2018/1725), die denselben Begriff verwendet. Zu anonymen Daten: Erwägungsgrund 26 DSGVO
-16. DSGVO, Art. 9, 10, 12, 15 bis 21, 25, 34 und 36, einzeln unter <https://lxgesetze.de/dsgvo/9> (die Zahl am Ende ist der Artikel)
+15. Europäischer Gerichtshof, Urteil vom 4. September 2025, C-413/23 P, Rn. 76 bis 86, <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0413>. Es erging zur Datenschutzverordnung für die Organe der EU (2018/1725), die denselben Begriff verwendet. Zu anonymen Daten: Erwägungsgrund 26 DSGVO
+16. DSGVO, Art. 9, 10, 12, 15 bis 21, 25, 34 und 36, amtlicher Text wie Quelle 7
 17. Datenschutzkonferenz: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten, Stand 27. März 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
-18. Europäischer Gerichtshof, Urteil vom 4. Oktober 2024, C-21/23 (Lindenapotheke), Pressemitteilung Nr. 159/24, <https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-10/cp240159en.pdf>
+18. Europäischer Gerichtshof, Urteil vom 4. Oktober 2024, C-21/23 (Lindenapotheke), Rn. 83 bis 90, <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0021>
 19. BSI-Standard 300-1: Methodik Grundschutz++, Version 1.0, 20. Oktober 2026, Abschnitt 4 und Anhang 3 (Kriterien 14, 15, 27 bis 30), <https://www.bsi.bund.de/dok/grundschutz-plus-plus>; Anwenderkatalog Grundschutz++, abgerufen am 23. Dezember 2026, darin zum Datenschutz als Schnittstelle GC.9.1, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>, Lizenz CC BY-SA 4.0
 20. DIN EN ISO/IEC 27555:2025-09, Leitlinien zur Löschung personenbezogener Daten, Ersatz für DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. Der Text der Norm lag nicht vor.
 21. § 257 HGB, <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>
