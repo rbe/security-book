@@ -4,7 +4,7 @@ lang: de-DE
 toc: true
 toc-depth: 2
 toc-title: "Inhalt"
-# nur PDF
+# PDF only
 documentclass: scrreprt
 papersize: a4
 fontsize: 11pt

@@ -7,124 +7,124 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 ## 1. Kapitelplan
 
 ### Kapitel 1: Sicherheit als Prozess
-- Datei: 01-sicherheit-als-prozess.md
+- Datei: chapters/01-sicherheit-als-prozess/content/01-sicherheit-als-prozess.md
 - Lernziel: Der Leser kann für sein Netz die fünf größten Risiken benennen, bewerten und nach Dringlichkeit ordnen.
 - Inhalte: Schutzziele, Schutzbedarf, Schutzklassen nach DIN 66399, Grundschutz++, Bedrohung, Schwachstelle, Risiko, Angreifertypen, Bedrohungsmodell, gestaffelte Verteidigung, Abwägung von Nutzen und Aufwand
 - Voraussetzungen: keine
 - Übung: Risikoliste für das eigene Netz mit Eintrittswahrscheinlichkeit, Schaden und Maßnahme erstellen
-- Diagramme: 01-kreislauf.svg zeigt Planen, Schützen, Erkennen, Reagieren als Kreis, weil Text die Wiederholung leicht als einmalige Abfolge erscheinen lässt
+- Diagramme: kreislauf.svg zeigt Planen, Schützen, Erkennen, Reagieren als Kreis, weil Text die Wiederholung leicht als einmalige Abfolge erscheinen lässt
 - Umfang: 14 Seiten
 
 ### Kapitel 2: Recht, Erlaubnis und Labor
-- Datei: 02-recht-und-labor.md
+- Datei: chapters/02-recht-und-labor/content/02-recht-und-labor.md
 - Lernziel: Der Leser kann entscheiden, ob ein Test erlaubt ist, und besitzt ein abgeschottetes Labor.
 - Inhalte: §§ 202a, 202b und 202c StGB, schriftliche Erlaubnis und ihr Mindestinhalt, Hochschulnetze und Providerregeln, Datenschutz bei Mitschnitten [PRÜFEN]; virtuelle Maschinen auf Proxmox VE 9.2 (OpenBSD, Linux, Windows), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; macOS und WLAN nur mit echter Hardware
 - Voraussetzungen: Kapitel 1
 - Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Testerlaubnis als Vorlage ausfüllen
-- Diagramme: 02-labornetz.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; 02-vm-und-container.svg vergleicht die Trennung bei beiden Techniken
+- Diagramme: labornetz.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; vm-und-container.svg vergleicht die Trennung bei beiden Techniken
 - Umfang: 18 Seiten
 
 ### Kapitel 3: Datenschutz und IT-Sicherheit
-- Datei: 03-datenschutz.md
+- Datei: chapters/03-datenschutz/content/03-datenschutz.md
 - Lernziel: Der Leser kann für ein System das Verzeichnis ausfüllen und entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist.
 - Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Verzeichnis, technische und organisatorische Maßnahmen, Auftragsverarbeitung, Löschen, Schwellwertanalyse und Folgenabschätzung (DSFA)
 - Voraussetzungen: Kapitel 1, 2
 - Übung: Für ein eigenes System Verzeichniseintrag und Schwellwertanalyse schreiben
-- Diagramme: 03-zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; 03-dsfa.svg führt durch die Schwellwertanalyse
+- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; dsfa.svg führt durch die Schwellwertanalyse
 - Umfang: 16 Seiten
 
 ### Kapitel 4: Netzwerk und Kommandozeile
-- Datei: 04-netzwerk-und-kommandozeile.md
+- Datei: chapters/04-netzwerk-und-kommandozeile/content/04-netzwerk-und-kommandozeile.md
 - Lernziel: Der Leser kann auf jedem der vier Systeme Adressen, Routen, offene Ports und zugehörige Prozesse anzeigen.
 - Inhalte: Schichtenmodell, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]
 - Voraussetzungen: Kapitel 2
 - Übung: Alle lauschenden Dienste des eigenen Rechners und einer Labormaschine auflisten und jeden Dienst als nötig oder unnötig einstufen
-- Diagramme: 04-schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; 04-tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
+- Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
 - Umfang: 20 Seiten
 
 ### Kapitel 5: Kryptografie verstehen und anwenden
-- Datei: 05-kryptografie.md
+- Datei: chapters/05-kryptografie/content/05-kryptografie.md
 - Lernziel: Der Leser kann ein TLS-Zertifikat prüfen und einen SSH-Zugang auf Schlüssel umstellen.
 - Inhalte: symmetrische und asymmetrische Verfahren, Hash, Signatur, Zertifikat und Vertrauenskette, TLS, Client-Zertifikate mit eigener Zertifizierungsstelle, SSH, GPG, YubiKey und FIDO2, Passwortspeicherung, Grenzen der Kryptografie
 - Voraussetzungen: Kapitel 2, 4
 - Übung: SSH-Schlüssel erzeugen, Passwortanmeldung im Labor abschalten und beides durch Anmeldeversuche nachweisen
-- Diagramme: 05-vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; 05-tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind
+- Diagramme: vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind
 - Umfang: 16 Seiten
 
 ### Kapitel 6: Netzverkehr analysieren
-- Datei: 06-netzverkehr-analysieren.md
+- Datei: chapters/06-netzverkehr-analysieren/content/06-netzverkehr-analysieren.md
 - Lernziel: Der Leser kann eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
 - Inhalte: `tcpdump`, Wireshark, `tshark`, Mitschnitt- und Anzeigefilter, DNS, TCP und TLS im Mitschnitt, sparsamer Umgang mit personenbezogenen Daten
 - Voraussetzungen: Kapitel 2, 4, 5
 - Übung: Einen HTTP- und einen HTTPS-Abruf im Labor mitschneiden und vergleichen, welche Inhalte sichtbar sind
-- Diagramme: 06-messpunkte.svg zeigt, an welcher Stelle im Netz welcher Verkehr sichtbar ist, weil ein falscher Messpunkt der häufigste Denkfehler ist
+- Diagramme: messpunkte.svg zeigt, an welcher Stelle im Netz welcher Verkehr sichtbar ist, weil ein falscher Messpunkt der häufigste Denkfehler ist
 - Umfang: 16 Seiten
 
 ### Kapitel 7: Das eigene Netz mit nmap prüfen
-- Datei: 07-nmap.md
+- Datei: chapters/07-nmap/content/07-nmap.md
 - Lernziel: Der Leser kann ein Bestandsverzeichnis seines Netzes erstellen und jeden Portzustand deuten.
 - Inhalte: Hosterkennung (`-sn`, `-Pn`), Scanarten (`-sS`, `-sT`, `-sU`), Portauswahl (`-p`), Versionen (`-sV`), Betriebssystem (`-O`), Nmap Scripting Engine (`-sC`, `--script`), Begründung (`--reason`), Ausgabe (`-oA`); Zustände offen, geschlossen, gefiltert; Erkennung von Scans
 - Voraussetzungen: Kapitel 2, 4, 6
 - Übung: Das Labor scannen, den Scan gleichzeitig mit `tcpdump` mitschneiden und die Spuren im Mitschnitt markieren
-- Diagramme: 07-portzustaende.svg stellt Anfrage und Antwort je Zustand gegenüber, weil sich die Zustände nur durch die Antwort unterscheiden
+- Diagramme: portzustaende.svg stellt Anfrage und Antwort je Zustand gegenüber, weil sich die Zustände nur durch die Antwort unterscheiden
 - Umfang: 22 Seiten
 
 ### Kapitel 8: Firewalls verstehen und planen
-- Datei: 08-firewalls-planen.md
+- Datei: chapters/08-firewalls-planen/content/08-firewalls-planen.md
 - Lernziel: Der Leser kann für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
 - Inhalte: Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zonen und DMZ, ein- und ausgehender Verkehr, NAT ist kein Schutzkonzept, IPv6, Regelmatrix, Dokumentation
 - Voraussetzungen: Kapitel 1, 4, 7
 - Übung: Regelmatrix für LAN, Gastnetz und DMZ erstellen und für jede Zelle den erwarteten nmap-Zustand eintragen
-- Diagramme: 08-zonen.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; 08-zustandstabelle.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
+- Diagramme: zonen.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; zustandstabelle.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
 - Umfang: 18 Seiten
 
 ### Kapitel 9: pf auf OpenBSD einrichten
-- Datei: 09-pf-einrichten.md
+- Datei: chapters/09-pf-einrichten/content/09-pf-einrichten.md
 - Lernziel: Der Leser kann eine Regelmatrix als `pf.conf` umsetzen, ohne sich auszusperren.
 - Inhalte: Aufbau von `pf.conf`, Makros, Listen, Tabellen; letzte passende Regel gilt, Ausnahme `quick`; `block all`; impliziter Zustand; NAT und Weiterleitung; `antispoof`, `urpf-failed`; Router mit `net.inet.ip.forwarding=1`, `dhcpd` und `unbound`; prüfen mit `pfctl -nf`, laden mit `pfctl -f`, anzeigen mit `pfctl -sr`
 - Voraussetzungen: Kapitel 2, 7, 8
 - Übung: Die Matrix aus Kapitel 8 als Regelwerk umsetzen und mit nmap aus jeder Zone gegen die erwarteten Zustände prüfen
-- Diagramme: 09-regelauswertung.svg führt ein Paket durch das Regelwerk, mit und ohne `quick`; 09-router.svg zeigt Schnittstellen, Netze und Dienste des Routers
+- Diagramme: regelauswertung.svg führt ein Paket durch das Regelwerk, mit und ohne `quick`; router.svg zeigt Schnittstellen, Netze und Dienste des Routers
 - Umfang: 26 Seiten
 
 ### Kapitel 10: pf betreiben
-- Datei: 10-pf-betreiben.md
+- Datei: chapters/10-pf-betreiben/content/10-pf-betreiben.md
 - Lernziel: Der Leser kann Regeln im laufenden Betrieb ändern, Fehler finden und den alten Stand wiederherstellen.
 - Inhalte: Protokollierung mit `log`, `pflog0` und `/var/log/pflog`; Zustände und Zähler (`pfctl -ss`, `-si`); Anker; Tabellen zur Laufzeit; Verbindungsgrenzen mit `max-src-conn-rate` und `overload`; `authpf`; Versionsverwaltung, Rückfallplan, regelmäßige Regelprüfung; Ausfallsicherheit mit CARP und pfsync im Überblick
 - Voraussetzungen: Kapitel 6, 7, 9
 - Übung: Drei vorbereitete Fehler im Regelwerk anhand von pflog finden, beheben und mit nmap nachprüfen
-- Diagramme: 10-fehlersuche.svg führt als Entscheidungsbaum vom Symptom zur Ursache; 10-carp.svg zeigt die Übernahme beim Ausfall einer Firewall
+- Diagramme: fehlersuche.svg führt als Entscheidungsbaum vom Symptom zur Ursache; carp.svg zeigt die Übernahme beim Ausfall einer Firewall
 - Umfang: 24 Seiten
 
 ### Kapitel 11: VPN einrichten und betreiben
-- Datei: 11-vpn.md
+- Datei: chapters/11-vpn/content/11-vpn.md
 - Lernziel: Der Leser kann einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
 - Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [PRÜFEN]
 - Voraussetzungen: Kapitel 5, 6, 9, 10
 - Übung: Einen Laptop per WireGuard mit dem Labor verbinden, nur SSH zu einer Maschine erlauben und mit nmap durch den Tunnel nachweisen, dass alles andere gesperrt ist
-- Diagramme: 11-tunnel.svg zeigt, auf welcher Strecke Daten verschlüsselt sind und wo der Schutz endet; 11-vpn-arten.svg vergleicht Fernzugang und Standortkopplung
+- Diagramme: tunnel.svg zeigt, auf welcher Strecke Daten verschlüsselt sind und wo der Schutz endet; vpn-arten.svg vergleicht Fernzugang und Standortkopplung
 - Umfang: 22 Seiten
 
 ### Kapitel 12: WLAN absichern
-- Datei: 12-wlan.md
+- Datei: chapters/12-wlan/content/12-wlan.md
 - Lernziel: Der Leser kann ein WLAN mit getrenntem Gastnetz einrichten und veraltete Verfahren abschalten.
 - Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, gemeinsames Passwort oder Anmeldung je Person mit 802.1X (Hochschulen, eduroam) [PRÜFEN]; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; OpenBSD als Client und Zugangspunkt, Grenzen durch Treiber, externer Zugangspunkt als Alternative; Gastnetz mit pf trennen
 - Voraussetzungen: Kapitel 2, 5, 7, 9
 - Übung: Ein eigenes Gast-WLAN aufbauen und aus diesem Netz mit nmap prüfen, dass LAN und Firewallverwaltung nicht erreichbar sind; dafür ist echte Funkhardware nötig
-- Diagramme: 12-wlan-zonen.svg zeigt den Weg von zwei Funknetzen durch die Firewall, weil die Trennung nicht im Funk, sondern dahinter entsteht
+- Diagramme: wlan-zonen.svg zeigt den Weg von zwei Funknetzen durch die Firewall, weil die Trennung nicht im Funk, sondern dahinter entsteht
 - Umfang: 16 Seiten
 
 ### Kapitel 13: Firewalls auf Linux, Windows und macOS
-- Datei: 13-host-firewalls.md
+- Datei: chapters/13-host-firewalls/content/13-host-firewalls.md
 - Lernziel: Der Leser kann auf jedem System per Kommandozeile eingehenden Verkehr sperren und eine Ausnahme anlegen.
 - Inhalte: Linux mit `nft`, `ufw` und `firewall-cmd`; Windows mit `New-NetFirewallRule` und `netsh advfirewall`; macOS mit `socketfilterfw` und `pfctl` [PRÜFEN]; Unterschiede zwischen pf auf OpenBSD, FreeBSD (Grundlage von OPNsense) und macOS; Vergleichstabelle gleicher Aufgaben
 - Voraussetzungen: Kapitel 4, 8, 9
 - Übung: Dieselbe Regel (nur SSH aus dem LAN) auf drei Systemen umsetzen und mit nmap vergleichen
-- Diagramme: 13-netz-und-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
+- Diagramme: netz-und-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
 - Umfang: 20 Seiten
 
 ### Kapitel 14: Große Netze absichern am Beispiel einer Hochschule
-- Datei: 14-hochschulnetz.md
+- Datei: chapters/14-hochschulnetz/content/14-hochschulnetz.md
 - Lernziel: Der Leser kann ein Netz mit vielen Nutzergruppen, Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und die Trennung nachweisen.
 - Inhalte:
   - Was anders ist: tausende Nutzer, private Geräte, selbstständige Institute, offene Forschung, alte Laborsysteme
@@ -137,66 +137,66 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
   - Betrieb: Ausnahmen mit Ablaufdatum, Zuständigkeiten, schrittweise Einführung (erst protokollieren, dann sperren), Grenzen von pf
 - Voraussetzungen: Kapitel 1, 8, 9, 10, 11, 12, 13
 - Übung: Fünf Zonen und zwei Institutsanker im Labor aufbauen, ein gestohlenes Studierendenkonto annehmen und mit nmap nachweisen, was von dort erreichbar ist; danach eine Firewall abschalten und prüfen, ob Verbindungen bestehen bleiben
-- Diagramme: 14-campus-zonen.svg zeigt Zonen und erlaubte Wege, weil sie als Text nicht mehr überschaubar sind; 14-anker.svg zeigt, wer welchen Teil des Regelwerks pflegt; 14-angriffsweg.svg zeigt den Weg der Fallstudie und die Stellen, an denen eine Trennung ihn unterbricht
+- Diagramme: campus-zonen.svg zeigt Zonen und erlaubte Wege, weil sie als Text nicht mehr überschaubar sind; anker.svg zeigt, wer welchen Teil des Regelwerks pflegt; angriffsweg.svg zeigt den Weg der Fallstudie und die Stellen, an denen eine Trennung ihn unterbricht
 - Umfang: 34 Seiten
 
 ### Kapitel 15: Systeme härten
-- Datei: 15-systeme-haerten.md
+- Datei: chapters/15-systeme-haerten/content/15-systeme-haerten.md
 - Lernziel: Der Leser kann ein System nach einer Checkliste härten und die Verbesserung messen.
 - Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Datensicherung und Rücksicherung, Prüfung mit Lynis, Besonderheiten je System [PRÜFEN]
 - Voraussetzungen: Kapitel 4, 5, 13
 - Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen
-- Diagramme: 15-angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
+- Diagramme: angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
 - Umfang: 16 Seiten
 
 ### Kapitel 16: Überwachen und erkennen
-- Datei: 16-ueberwachen.md
+- Datei: chapters/16-ueberwachen/content/16-ueberwachen.md
 - Lernziel: Der Leser kann Protokolle zentral sammeln und eine Alarmregel anlegen, die nachweislich auslöst.
 - Inhalte: Was sich zu protokollieren lohnt, `syslogd`, Ereignisanzeige, einheitliches Protokoll von macOS [PRÜFEN]; Angriffserkennung im Netz (Suricata, Zeek) und auf Hosts (Wazuh); Normalzustand, Fehlalarme, Zeitabgleich, Aufbewahrung
 - Voraussetzungen: Kapitel 6, 7, 10, 15
 - Übung: Eine Regel für Portscans einrichten, mit nmap auslösen und die Schwelle anpassen, bis der Alltagsverkehr keinen Alarm mehr erzeugt
-- Diagramme: 16-protokollwege.svg zeigt den Weg vom Gerät zum Alarm; 16-sensorplatz.svg vergleicht Sensoren vor und hinter der Firewall
+- Diagramme: protokollwege.svg zeigt den Weg vom Gerät zum Alarm; sensorplatz.svg vergleicht Sensoren vor und hinter der Firewall
 - Umfang: 24 Seiten
 
 ### Kapitel 17: Schwachstellen und Warnmeldungen
-- Datei: 17-schwachstellen.md
+- Datei: chapters/17-schwachstellen/content/17-schwachstellen.md
 - Lernziel: Der Leser kann eine Warnmeldung lesen und begründet entscheiden, ob er sofort, später oder nicht handelt.
 - Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [PRÜFEN]
 - Voraussetzungen: Kapitel 1, 7, 15
 - Übung: Eine Labormaschine scannen, drei Funde von Hand bestätigen oder widerlegen und nach Risiko ordnen
-- Diagramme: 17-entscheidung.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
+- Diagramme: entscheidung.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
 - Umfang: 16 Seiten
 
 ### Kapitel 18: Webanwendungen und OWASP
-- Datei: 18-owasp.md
+- Datei: chapters/18-owasp/content/18-owasp.md
 - Lernziel: Der Leser kann eine Webanwendung den zehn OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
 - Inhalte: Was OWASP ist; alle zehn Kategorien der Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); Vorbeugung mit den Cheat Sheets; Testen mit dem Web Security Testing Guide 4.2; Anforderungen aus ASVS 5.0.0; ZAP
 - Voraussetzungen: Kapitel 2, 5, 6, 16
 - Übung: Die absichtlich verwundbare Anwendung OWASP Juice Shop als Podman-Container im Labor mit ZAP prüfen, zwei Funde einer Kategorie zuordnen und ihre Spuren im Protokoll suchen
-- Diagramme: 18-anfrageweg.svg zeigt eine Webanfrage vom Browser bis zur Datenbank und wo jedes der zehn Risiken entsteht
+- Diagramme: anfrageweg.svg zeigt eine Webanfrage vom Browser bis zur Datenbank und wo jedes der zehn Risiken entsteht
 - Umfang: 24 Seiten
 
 ### Kapitel 19: Angriffe im Labor simulieren
 - Status: offen, nur Platzhalter mit Verweisen auf Prüfübungen; Begriffe dieses Kapitels fehlen deshalb im Glossar
-- Datei: 19-angriffe-simulieren.md
+- Datei: chapters/19-angriffe-simulieren/content/19-angriffe-simulieren.md
 - Lernziel: Der Leser kann einen Test planen, im Labor durchführen und belegen, ob Schutz und Erkennung wirken.
 - Inhalte: Ablauf eines Penetrationstests, Umfang und Abbruchkriterien, MITRE ATT&CK als Landkarte; vier Szenarien mit je Angriff, Erkennung und Abwehr: Passwortraten gegen SSH, bekannte Schwachstelle auf einer Übungsmaschine (Metasploit), Bewegung zwischen Zonen, auffälliger ausgehender Verkehr; Testbericht
 - Voraussetzungen: Kapitel 2, 7, 10, 15, 16, 17
 - Übung: Passwortraten gegen ein Testkonto simulieren, den Alarm nachweisen, mit `overload` sperren und den Test wiederholen
-- Diagramme: 19-angriffskette.svg ordnet jedem Angriffsschritt Erkennung und Abwehr zu, weil so Lücken sofort auffallen
+- Diagramme: angriffskette.svg ordnet jedem Angriffsschritt Erkennung und Abwehr zu, weil so Lücken sofort auffallen
 - Umfang: 24 Seiten
 
 ### Kapitel 20: Reagieren und verbessern
-- Datei: 20-reagieren.md
+- Datei: chapters/20-reagieren/content/20-reagieren.md
 - Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
 - Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; wiederkehrende Prüfungen
 - Voraussetzungen: Kapitel 1, 10, 15, 16
 - Übung: Einen Vorfall am Tisch durchspielen und daraus eine einseitige Notfallkarte erstellen
-- Diagramme: 20-ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
+- Diagramme: ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
 - Umfang: 12 Seiten
 
 ### Kapitel 21: Glossar
-- Datei: 21-glossar.md
+- Datei: chapters/21-glossar/content/21-glossar.md
 - Lernziel: Der Leser kann jeden Begriff in einem Satz erklären und die Fundstelle im Buch finden.
 - Inhalte: alle Begriffe aus Abschnitt 4 mit englischer Entsprechung, Erklärung und Kapitelverweis
 - Voraussetzungen: keine
@@ -249,7 +249,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 
 - **Kapitel 1:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
 - **Kapitel 2:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
-- **Kapitel 3:** siehe `tools/glossar.txt`
+- **Kapitel 3:** siehe `chapters/21-glossar/scripts/glossary.txt`
 - **Kapitel 4:** Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
 - **Kapitel 5:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority), Vertrauenskette (chain of trust), TLS (TLS), SSH-Schlüssel (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack)
 - **Kapitel 6:** Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter (display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata)
@@ -268,7 +268,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - **Kapitel 19:** Penetrationstest (penetration test), Exploit (exploit), Payload (payload), Passwortraten (password guessing), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Datenabfluss (exfiltration)
 - **Kapitel 20:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
 
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 18). Die gepflegte Liste ist `tools/glossar.txt`.
+- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 18). Die gepflegte Liste ist `chapters/21-glossar/scripts/glossary.txt`.
 
 ## 5. Werkzeuge
 
