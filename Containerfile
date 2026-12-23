@@ -1,6 +1,6 @@
 # All tools that build the book. The Makefile builds this image and runs every step in it.
-# Ubuntu 24.04 LTS with its normal packages. Use only LTS releases here.
-FROM docker.io/library/ubuntu:24.04
+# Ubuntu 26.04 LTS with its normal packages. Use only LTS releases here.
+FROM docker.io/library/ubuntu:26.04
 
 # The diagrams ask for Helvetica or Arial: Liberation Sans has the same letter widths
 RUN apt-get update \

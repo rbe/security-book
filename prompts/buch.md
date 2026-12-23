@@ -274,7 +274,7 @@ Linux, Windows und macOS", `lang: de-DE`, table of contents with depth 2 and the
 Serif, Sans and Sans Mono (mono scaled to 0.8), coloured links.
 
 ## Containerfile
-Ubuntu 24.04 LTS (`docker.io/library/ubuntu:24.04`) with the tools from its normal packages,
+Ubuntu 26.04 LTS (`docker.io/library/ubuntu:26.04`) with the tools from its normal packages,
 for amd64 and arm64. Use only LTS releases of Linux, and no archive snapshots. Install without
 recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommended`.
 
