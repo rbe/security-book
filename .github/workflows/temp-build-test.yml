@@ -1,0 +1,28 @@
+name: Temporary build test
+on:
+  push:
+    branches: [feature/project-thread-g6zbup]
+permissions:
+  contents: read
+jobs:
+  arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: uname -m; podman --version; time make image
+      - run: time make -j4 release diagrams glossary
+      - run: ls -l build; git status --short; git diff --exit-code
+      - run: sha256sum build/it-sicherheit.html
+      - run: sudo apt-get install -y poppler-utils >/dev/null; pdfinfo build/it-sicherheit.pdf
+  mac:
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: make --version | head -1; make help; make -n all | cut -c1-200
+      - run: brew install podman && podman --version
+      - run: podman machine init --cpus 3 --memory 6144 && podman machine start
+      - run: time make image
+      - run: time make release diagrams glossary
+      - run: ls -l build; git diff --exit-code; shasum -a 256 build/it-sicherheit.html
