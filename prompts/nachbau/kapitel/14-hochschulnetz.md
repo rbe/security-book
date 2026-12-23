@@ -1,6 +1,3 @@
-> **Status:** drawn from the finished chapter on 2026-12-23. It was not used for the
-> first edition.
-
 # Chapter 14: Große Netze absichern am Beispiel einer Hochschule
 
 Use this together with `../03-kapitel.md`, which holds the goal, the house style, the
@@ -26,6 +23,7 @@ the public report and look for the places where separation would have stopped th
   (Labor Informatik), 150 (Server), 160 (Datenbanken), 170 (Haustechnik), 180 (Gäste),
   190 (Technikverwaltung), 200 (Fernzugang Beschäftigte), 210 (Fernzugang Studierende).
   The VPN needs one zone per role, or the firewall cannot tell students from staff.
+  Explain in a few sentences how the VPN puts a person into the right zone.
 - Two-stage rule set: central limits on the way in, institutes decide on the way out
   to their own network, in their own anchor. A `quick` rule protects the core (rules
   10 to 13). An anchor can narrow the frame but never widen it.
@@ -80,7 +78,10 @@ an anchor, switch one firewall off.
 Parts as printed: Teil A: Planen (60 Minuten); Teil B: Aufbauen (3 Stunden); Teil C: Angreifen (45 Minuten); Teil D: Das Institut (30 Minuten); Teil E: Ausfall (60 Minuten, für Fortgeschrittene).
 
 ## Take care
-Build the zones, the anchors and the firewall pair and measure them. Use only facts from the public report for the case.
+Build the zones, the anchors and the firewall pair and measure them. Check that
+`antispoof` drops a staff address that arrives from the student VPN, and run the scan
+once without pf as counter-check. Say that assigning VPN addresses by group was not
+tested, unless you tested it. Use only facts from the public report for the case.
 
 ## New terms
 VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse

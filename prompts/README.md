@@ -1,6 +1,6 @@
 # Prompts
 
-Mit diesen Prompts lässt sich das Buch neu erstellen. Dafür brauchst du nur den Ordner `nachbau/`. Die übrigen Dateien zeigen, wie das Buch wirklich entstanden ist.
+Mit diesen Prompts lässt sich das Buch neu erstellen. Hier liegt von jedem Prompt nur die aktuelle Fassung. Ältere stehen in der Git-Geschichte.
 
 ## Das Buch nachbauen
 
@@ -14,7 +14,6 @@ Arbeite die Dateien in dieser Reihenfolge ab, am besten mit einem Modell, das Da
 | 4 | [`nachbau/04-glossar.md`](nachbau/04-glossar.md) | Kapitel 21 |
 | 5 | [`nachbau/05-pruefen.md`](nachbau/05-pruefen.md) | Geprüfte Befehle und Quellen, keine offenen Markierungen |
 | 6 | [`nachbau/06-lektorat.md`](nachbau/06-lektorat.md) | Durchgelesenes Buch und eine Liste größerer Änderungen |
-| 7 | `aenderungen/`, sobald vorhanden | Größere Änderungen nach dem Lektorat, je Änderung ein Prompt |
 
 Ein Aufruf für Schritt 3 sieht so aus:
 
@@ -30,22 +29,8 @@ and write chapter 8.
 - **Befehle sind erst nach Schritt 5 geprüft.** Dafür braucht es OpenBSD, Proxmox VE, Windows und macOS.
 - **Kapitel 19 bleibt ohne Anleitungen zum Eindringen.** Ein Sicherheitsfilter hat solche Teile beim ersten Mal gestoppt. Der Prompt ist darauf eingestellt.
 - **Der Nachbau ist nicht erprobt.** Die Prompts wurden mit dem fertigen Buch verglichen, aber das Buch wurde damit noch nicht neu erzeugt.
-
-## Woher die Texte stammen
-
-Jede Datei in `nachbau/` nennt ihre Herkunft in der ersten Zeile.
-
-| Datei | Herkunft |
-|---|---|
-| [`anweisungen.md`](anweisungen.md) | Wortlaut der Eingaben in ihrer Reihenfolge, Zusammengefasstes ist gekennzeichnet |
-| `buchplan-prompt-v1.md` bis `buchplan-prompt-v4.md` | Original. Aus Fassung 4 entstand der erste Buchplan |
-| `nachbau/01-buchplan.md` | Neu: Fassung 4 mit allen späteren Entscheidungen |
-| `nachbau/02-repository.md` | Rekonstruiert aus dem fertigen Repository |
-| `nachbau/03-kapitel.md`, `nachbau/kapitel/` | Neu, aus den fertigen Kapiteln abgeleitet. Der Abschnitt „Subagents“ ist Original |
-| `nachbau/kapitel/19-angriffe-simulieren.md` | Rekonstruiert, der ausführliche Auftrag ist nicht erhalten |
-| `nachbau/04-glossar.md` | Neu |
-| `nachbau/05-pruefen.md`, `nachbau/06-lektorat.md` | Rekonstruiert, die ausführlichen Aufträge sind nicht erhalten |
+- **Nicht der Originalwortlaut.** Die Prompts sind aus dem fertigen Buch, seinen Entscheidungen und den früheren Fassungen abgeleitet. Mit genau diesen Texten ist das Buch nicht entstanden.
 
 ## Aktuell halten
 
-Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt: die Datei des Kapitels, bei neuen Regeln `03-kapitel.md`. Neue Eingaben kommen im Wortlaut ans Ende von `anweisungen.md`. Größere Änderungen bekommen eine eigene Datei `aenderungen/NN-name.md`. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.
+Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt, sodass er das Ergebnis beschreibt: die Datei des Kapitels, bei Labor, Regelmatrix und festen Begriffen `03-kapitel.md`, bei Entscheidungen `01-buchplan.md`. Eigene Prompts für einzelne Änderungen und alte Fassungen kommen nicht dazu. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.

@@ -1,5 +1,3 @@
-> **Status:** new, 2026-12-23, drawn from the finished chapter and its generator.
-
 ## Goal
 Readers look up any term of the book, see its English name for use with manuals, and
 find the chapter that explains it. A self-test shows which terms they still confuse.

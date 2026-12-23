@@ -1,6 +1,3 @@
-> **Status:** reconstructed on 2026-12-23 from the finished repository. The
-> requests behind it are quoted in `../anweisungen.md` (no. 9, 11, 18 and 19).
-
 ## Goal
 The book is written in Markdown and built as HTML, Word, LibreOffice and PDF
 from one repository. Everything that belongs to a chapter lies together, so that

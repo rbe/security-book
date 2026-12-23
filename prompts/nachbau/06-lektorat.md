@@ -1,7 +1,3 @@
-> **Status:** reconstructed on 2026-12-23. The offer that Ralf accepted is quoted in
-> `../anweisungen.md` (no. 20). The rules, checks and limits are those the read-through
-> used, written down again afterwards. The wording of the longer brief was not kept.
-
 ## Goal
 The book reads as if one person had written it in one go. A reader who works through
 it from chapter 1 to 21 never meets a wrong reference, a contradiction, a term with

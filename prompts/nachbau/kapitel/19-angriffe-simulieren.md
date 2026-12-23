@@ -1,7 +1,3 @@
-> **Status:** reconstructed on 2026-12-23 from the finished chapter. The request was
-> "Write chapter 19." (`../../anweisungen.md`, no. 18). The wording of the longer brief
-> was not kept.
-
 # Chapter 19: Angriffe im Labor simulieren
 
 Use this together with `../03-kapitel.md`, which holds the goal, the house style, the
