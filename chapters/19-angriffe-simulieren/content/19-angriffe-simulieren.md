@@ -178,7 +178,7 @@ Geh die Kette aus Abbildung 16.1 vom Ereignis zum Menschen ab und suche das *ers
 | Frage | Häufige Ursache |
 |---|---|
 | Wurde es aufgezeichnet? | Der Regel fehlt das Wort `log` |
-| Kam es auf `wacht` an? | Weiterleitung gesperrt, falscher Rechnername |
+| Kam es auf `wacht` an? | Weiterleitung gesperrt oder nicht gestartet |
 | Hat die Regel angeschlagen? | Schwelle zu hoch, Sensor am falschen Platz |
 | Ging eine Nachricht hinaus? | Regel schreibt nur in eine Datei |
 | Hat sie jemand gelesen? | Sammelpostfach, Urlaub ohne Vertretung |
@@ -199,7 +199,8 @@ Durchgeführt: 12.01.2027, 14:05 UTC, von web (10.10.30.10)
 Ergebnis:     Schutz belegt. Erkennung widerlegt.
 Beleg:        pflog auf fw zeigt die Sperre um 14:05.
               Auf wacht kein Eintrag bis 14:30.
-Ursache:      pflog wird nicht an wacht weitergeleitet.
+Ursache:      Die Weiterleitung des pflog (Abschnitt 16.8) fehlt
+              seit der Neuinstallation von fw im Dezember.
 Bedeutung:    Ein übernommener Webserver bliebe unbemerkt.
 Maßnahme:     Weiterleitung einrichten. Jonas, bis 19.01.2027
 Nachprüfung:  offen
@@ -231,7 +232,7 @@ Halte fest: Was meldet `web`? Was steht im pflog? Was kommt auf `wacht` an, und 
 
 **Teil D: Berichten (30 Minuten).** Schreibe zu Teil B einen Fund nach der Vorlage und eine Zusammenfassung in fünf Sätzen. Gib sie jemandem ohne Technikwissen. Kann die Person sagen, was als Nächstes zu tun ist?
 
-**Teil E: Nachprüfen (30 Minuten).** Behebe das erste fehlende Glied und wiederhole Teil B unverändert.
+**Teil E: Nachprüfen (30 Minuten).** Behebe das erste fehlende Glied und wiederhole Teil B unverändert. Fehlt keines, starte `fw` neu und prüfe, ob der Alarm auch danach noch kommt.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -240,7 +241,7 @@ Halte fest: Was meldet `web`? Was steht im pflog? Was kommt auf `wacht` an, und 
 
 **Teil B:** Das Ergebnis von `nc` ist ungleich 0. Das allein beweist noch nicht, dass die *Firewall* gesperrt hat, denn auch ein abgeschalteter Dienst liefert keine Verbindung. Den Beleg gibt erst die Zeile mit `block` im pflog. Bleibt sie aus, prüfe, ob die sperrende Regel `log` enthält.
 
-Der Alarm bleibt wahrscheinlich aus. In Kapitel 16 hast du die Systemprotokolle an `wacht` geschickt. Das pflog ist eine eigene Datei im Format von `tcpdump` und wird von `syslogd` nicht mitgeschickt. Hast du die Suricata-Regel aus Übung 16.9, Teil D, steht die Meldung auf `web` in `fast.log`, also auf dem Rechner, der im Szenario dem Angreifer gehört.
+Hast du den Weg aus Abschnitt 16.8 eingerichtet, liegt nach wenigen Sekunden eine Nachricht im Postfach. Bleibt sie aus, geh die Kette aus Abschnitt 19.6 ab. Am häufigsten fehlt die Weiterleitung: Das pflog ist eine eigene Datei im Format von `tcpdump` und wird von `syslogd` nicht mitgeschickt. Hast du *nur* die Suricata-Regel aus Übung 16.9, Teil D, steht die Meldung auf `web` in `fast.log`, also auf dem Rechner, der im Szenario dem Angreifer gehört.
 
 **Teil E:** Ändere nur dieses eine Glied. Liegt danach das nächste offen, ist das ein Fortschritt und ein neuer Eintrag im Bericht.
 
