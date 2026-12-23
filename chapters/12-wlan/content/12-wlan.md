@@ -10,7 +10,7 @@ Im Besprechungsraum des Planungsbüros hängt ein Zettel: WLAN-Name, darunter da
 
 Alle diese Menschen und Geräte landen im selben Netz wie die Dateifreigabe. Die sorgfältig geplante Firewall sieht davon nichts, denn dieser Verkehr läuft nie durch sie hindurch.
 
-WLAN ist kein besonderes Netz, es ist ein Netzwerkkabel, das durch die Wand auf die Straße reicht. Daraus folgen zwei Aufgaben: die Funkstrecke schützen und *dahinter* trennen. Die zweite Aufgabe ist die wichtigere und wird häufiger vergessen.
+Ein WLAN ist wie ein Netzwerkkabel, das durch die Wand auf die Straße reicht. Daraus folgen zwei Aufgaben: die Funkstrecke schützen und *dahinter* trennen. Die zweite Aufgabe ist die wichtigere.
 
 ## 12.2 Die Funkstrecke schützen
 

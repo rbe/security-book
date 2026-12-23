@@ -59,9 +59,9 @@ Faustregel: WireGuard, wenn du beide Enden bestimmst. IPsec, wenn die Gegenseite
 
 WireGuard kennt keine Benutzernamen und keine Einwahl. Jedes Gerät hat ein Schlüsselpaar wie bei SSH. Beide Seiten tragen den öffentlichen Schlüssel der anderen ein und dazu, welche Adressen im Tunnel zu diesem Schlüssel gehören.
 
-Diese Liste heißt **AllowedIPs**, auf OpenBSD `wgaip`. Sie hat eine doppelte Aufgabe, die man einmal verstanden haben muss:
+Diese Liste heißt **AllowedIPs**, auf OpenBSD `wgaip`. Sie hat zwei Aufgaben:
 
-- **Beim Senden** ist sie eine Wegweiserin: Pakete an diese Adressen gehen an diesen Schlüssel.
+- **Beim Senden** ist sie ein Wegweiser: Pakete an diese Adressen gehen an diesen Schlüssel.
 - **Beim Empfangen** ist sie eine Kontrolle: Von diesem Schlüssel werden nur Pakete mit diesen Absenderadressen angenommen.
 
 Trägst du auf der Firewall für einen Laptop genau eine Adresse ein, kann er sich im Tunnel nicht als jemand anderes ausgeben. Deine pf-Regeln dürfen sich dann auf die Adresse verlassen.
@@ -139,7 +139,7 @@ Ergänze `/etc/hostname.wg0` um eine Zeile vor `inet`:
 wgpeer OEFFENTLICHER_SCHLUESSEL_LAPTOP wgaip 10.10.40.2/32 wgdescr "jonas-laptop"
 ```
 
-Die Beschreibung am Ende ist Gold wert, wenn du in zwei Jahren wissen willst, wem dieser Schlüssel gehört. Lade die Schnittstelle neu mit `sh /etc/netstart wg0`.
+Die Beschreibung am Ende hilft dir, wenn du in zwei Jahren wissen willst, wem dieser Schlüssel gehört. Lade die Schnittstelle neu mit `sh /etc/netstart wg0`.
 
 ### Schritt 5: Regeln
 
@@ -284,7 +284,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 **Teil C: Der Ernstfall (15 Minuten).** Der Laptop ist gestohlen. Stoppe die Zeit, bis der Zugang nachweislich gesperrt ist. Wie weist du es nach? Lade die Schnittstelle danach neu und prüfe noch einmal.
 
-**Teil D: Nachdenken (10 Minuten).** Die Chefin möchte vom Tunnel aus „einfach alles wie im Büro“. Schreibe zwei Sätze, die ihr erklären, warum du nur drei bestimmte Dienste freigibst.
+**Teil D: Nachdenken (10 Minuten).** Die Chefin möchte vom Tunnel aus „einfach alles wie im Büro“. Schreibe zwei Sätze, die ihr erklären, warum du nur bestimmte Dienste freigibst.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -293,7 +293,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 **Teil C:** Nachweis ist, dass die SSH-Verbindung durch den Tunnel nicht mehr zustande kommt, *und* als Gegenprobe, dass ein anderes eingetragenes Gerät weiterhin funktioniert. Ist nach dem Neuladen der Zugang wieder da, hast du den Eintrag in der Datei vergessen.
 
-**Teil D:** Zum Beispiel: „Dein Laptop reist und kann verloren gehen oder sich etwas einfangen. Wer ihn dann benutzt, soll an drei Dienste kommen und nicht an unser ganzes Büro.“
+**Teil D:** Zum Beispiel: „Dein Laptop reist und kann verloren gehen oder sich etwas einfangen. Wer ihn dann benutzt, soll nur an bestimmte Dienste kommen und nicht an unser ganzes Büro.“
 
 </details>
 
@@ -335,7 +335,7 @@ VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tu
 
 ### Ausblick
 
-Der Weg von draußen ist gesichert. Kapitel 12 kümmert sich um einen Zugang, der oft übersehen wird, weil er durch die Wände geht: das WLAN.
+Der Weg von draußen ist gesichert. Kapitel 12 kümmert sich um einen Zugang, der durch die Wände geht: das WLAN.
 
 ## Quellen
 

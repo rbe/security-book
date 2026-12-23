@@ -8,7 +8,7 @@
 
 Jonas hat den Newsletter mit Sicherheitswarnungen abonniert. Am ersten Tag liest er jede Meldung. Am dritten überfliegt er sie. Nach zwei Wochen legt eine Regel im Postfach sie ungelesen in einen Ordner. In der sechsten Woche ist eine dabei, die das Büro betrifft.
 
-Niemand kann 160 neue Schwachstellen pro Tag beurteilen, so viele zählte das BSI zuletzt (Kapitel 1). Das muss auch niemand. Fast alle betreffen Programme, die du nicht hast. Von den übrigen ist nur ein kleiner Teil unter *deinen* Umständen gefährlich. Die Kunst besteht nicht im Lesen, sondern im schnellen, begründeten Aussortieren.
+Niemand kann 160 neue Schwachstellen pro Tag beurteilen, so viele zählte das BSI zuletzt (Kapitel 1). Das muss auch niemand. Fast alle betreffen Programme, die du nicht hast. Von den übrigen ist nur ein kleiner Teil unter *deinen* Umständen gefährlich. Du musst lernen, schnell und begründet auszusortieren.
 
 ## 17.2 Die Sprache der Warnmeldungen
 
@@ -38,7 +38,7 @@ Erinnere dich an Kapitel 1. Schwachstelle und Risiko sind verschiedene Dinge. CV
 Die wichtigste Zusatzfrage beantworten zwei freie Quellen:
 
 - **KEV**, ein Katalog der amerikanischen Behörde CISA, listet Schwachstellen, die *nachweislich* ausgenutzt werden. Auch die EUVD führt eine solche Ansicht.
-- **EPSS** schätzt die Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. Für die große Mehrheit liegt sie unter fünf Prozent.
+- **EPSS** schätzt die Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. Für die große Mehrheit ist sie gering: Im März 2022 lagen 88 Prozent aller bewerteten Schwachstellen unter zehn Prozent [10].
 
 Eine „mittlere“ Lücke im KEV-Katalog ist dringender als eine „kritische“, die bisher nur in einem Fachaufsatz vorkommt.
 
@@ -132,7 +132,7 @@ Der Debian Security Tracker sagt für diese Schwachstelle: behoben ab `1:9.2p1-2
 
 *Abbildung 17.1: Vier Fragen führen zur Frist. Die meisten Meldungen enden bei der ersten.*
 
-1. **Haben wir das?** Ein Blick ins Bestandsverzeichnis. Kein Treffer: fertig. Hier enden über 95 Prozent.
+1. **Haben wir das?** Ein Blick ins Bestandsverzeichnis. Kein Treffer: fertig. Hier enden die meisten Meldungen.
 2. **Trifft es auf unsere Version und Einstellung zu?** Dazu die Prüfung von oben. Wird die betroffene Funktion überhaupt benutzt?
 3. **Kommt jemand heran?** Aus dem Internet, aus dem Gastnetz, nur aus der Technikverwaltung, nur nach Anmeldung?
 4. **Wird es schon ausgenutzt?** KEV, Meldung des Herstellers, WID.
@@ -293,3 +293,4 @@ Bekannte Lücken in fertigen Programmen lassen sich nachschlagen. In selbst entw
 7. Debian Security Tracker, CVE-2024-6387, <https://security-tracker.debian.org/tracker/CVE-2024-6387>
 8. BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
 9. Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
+10. FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>

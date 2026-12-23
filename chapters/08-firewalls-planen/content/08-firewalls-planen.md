@@ -10,7 +10,7 @@ Als der Dienstleister des Planungsbüros in Rente geht, bekommt Jonas die Zugang
 
 Jonas traut sich nicht, etwas zu löschen, denn irgendetwas könnte davon abhängen. So bleibt alles, wie es ist, und morgen kommt Regel 141 dazu.
 
-Das Problem ist nicht die Technik. Die Firewall tut genau, was in den Regeln steht. Es fehlt der *Plan*, an dem man die Regeln messen könnte. Dieses Kapitel handelt deshalb nicht von Befehlen, sondern von Entscheidungen. Die Übersetzung in Befehle ist danach, in Kapitel 9, überraschend einfach.
+Die Firewall tut genau, was in den Regeln steht. Es fehlt der *Plan*, an dem man die Regeln messen könnte. Um diesen Plan geht es hier. Die Übersetzung in Befehle folgt in Kapitel 9.
 
 ## 8.2 Was eine Firewall tut
 
@@ -37,7 +37,7 @@ Erinnere dich an den Vorfall aus Kapitel 1. Die Firewall hatte alles richtig gem
 - **gestohlenen Zugangsdaten**, denn eine Anmeldung mit richtigem Passwort sieht aus wie jede andere,
 - Fehlern in der **Anwendung** hinter dem geöffneten Port.
 
-Sie verkleinert die Angriffsfläche. Das ist viel, aber nicht alles.
+Sie verkleinert die Angriffsfläche.
 
 ## 8.3 Vier Grundsätze
 
@@ -114,7 +114,7 @@ Für unser Labor ergibt sich:
 | **Gastnetz** | Ping (2) | – | entfällt | Anwendung 3000 (5) |
 | **DMZ** | Ping (2) | – | – | entfällt |
 
-„Entfällt“ steht in der Diagonale, weil Verkehr innerhalb einer Zone gar nicht über die Firewall läuft. Das ist kein Freibrief, sondern eine Lücke, um die sich Kapitel 13 kümmert.
+„Entfällt“ steht in der Diagonale, weil Verkehr innerhalb einer Zone gar nicht über die Firewall läuft. Um diese Lücke kümmert sich Kapitel 13.
 
 Schau dir die vielen Striche an. In einer guten Matrix überwiegen sie. Ein Feld mit „alles“ ist ein Zeichen, dass Schritt 2 übersprungen wurde.
 
@@ -200,7 +200,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 **Teil A:** Neu ist Regel 6, vom LAN zum Gastnetz, TCP 22. In der Nachweistabelle wird aus `filtered` bei `admin` nach `gast` ein `open`. Überlege, ob die Regel für das ganze Gastnetz oder nur für die eine Adresse gelten soll. Die engere Fassung ist die bessere.
 
-**Teil C:** Für das Planungsbüro gilt: Risiko 5 (Besucher erreicht das Netzlaufwerk) deckt die Matrix ab. Risiko 1 (Erpressung über einen Mailanhang) wird nur teilweise kleiner, nämlich durch begrenzten ausgehenden Verkehr und getrennte Zonen. Risiko 2 (falsche Chefin) bleibt völlig unberührt. Das ist das eigentliche Ergebnis der Übung: Eine Firewall ist eine Maßnahme unter mehreren.
+**Teil C:** Für das Planungsbüro gilt: Risiko 5 (Besucher erreicht das Netzlaufwerk) deckt die Matrix ab. Risiko 1 (Erpressung über einen Mailanhang) wird nur teilweise kleiner, nämlich durch begrenzten ausgehenden Verkehr und getrennte Zonen. Risiko 2 (falsche Chefin) bleibt völlig unberührt. Dafür brauchst du andere Maßnahmen.
 
 **Teil D:** Gute Angriffswege, die in Matrizen oft fehlen: die Verwaltungsoberfläche der Firewall, das gemeinsame Netz für Datensicherungen, ein Drucker mit Zugang zu zwei Zonen, Zugangsdaten, die auf dem Webserver gespeichert sind.
 

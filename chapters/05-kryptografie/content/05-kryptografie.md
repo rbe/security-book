@@ -120,7 +120,7 @@ Das Schloss-Symbol sagt damit nur: Du sprichst verschlüsselt mit dem Inhaber *d
 
 *Abbildung 5.2: Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles verschlüsselt. Lesbar bleibt meist der Name der Website.*
 
-Bemerkenswert ist, was *vor* der Verschlüsselung geschieht. Der Client nennt in seiner ersten Nachricht den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel 6 siehst du das mit eigenen Augen.
+Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel 6 siehst du das mit eigenen Augen.
 
 Erlaubt sein sollten nur TLS 1.2 und 1.3. Ältere Versionen und alle Fassungen des Vorgängers SSL sind überholt.
 
@@ -281,7 +281,7 @@ KbdInteractiveAuthentication no
 PermitRootLogin no
 ```
 
-Die zweite Zeile wird gern vergessen. Ohne sie kann auf manchen Systemen über einen anderen Weg weiterhin nach dem Passwort gefragt werden. Prüfe die Datei auf Tippfehler, bevor du den Dienst neu startest:
+Lass die zweite Zeile nicht weg. Ohne sie kann auf manchen Systemen über einen anderen Weg weiterhin nach dem Passwort gefragt werden. Prüfe die Datei auf Tippfehler, bevor du den Dienst neu startest:
 
 ```console
 # sshd -t
@@ -306,7 +306,7 @@ Schlüssel sind bequem und werden deshalb gern vergessen. Drei Regeln halten Ord
 
 TLS und SSH schützen Daten *unterwegs*. Kommt eine Datei an, liegt sie wieder offen da. Soll der Schutz an der Datei selbst haften, brauchst du ein anderes Werkzeug. Das bekannteste ist **GPG** (GNU Privacy Guard, auch GnuPG), die freie Umsetzung des Standards **OpenPGP**.
 
-GPG kann beides, was du aus Abschnitt 5.2 kennst: verschlüsseln und signieren. Vier Aufgaben begegnen dir in der Praxis:
+GPG kann beides, was du aus Abschnitt 5.2 kennst: verschlüsseln und signieren. In der Praxis begegnen dir diese Aufgaben:
 
 - Eine Datei für bestimmte Personen verschlüsseln, zum Beispiel eine Datensicherung oder eine Liste mit Zugangsdaten.
 - E-Mails verschlüsseln und signieren.
@@ -383,7 +383,7 @@ Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre di
 
 > **Beim ersten Lesen überspringbar,** bis auf die Einleitung und „Warum Phishing daran scheitert“. Auf diese beiden Teile verweist Kapitel 15. Der Rest lohnt sich, sobald du ein Gerät hast. Übungsteil F gehört dazu.
 
-Alle Schlüssel dieses Kapitels haben eine gemeinsame Schwäche. Sie sind Dateien. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
+Alle Schlüssel dieses Kapitels sind bisher Dateien, und das ist ihre gemeinsame Schwäche. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
 
 Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel liegt in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, bei der Anmeldung mit FIDO2 auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys.
 
@@ -466,7 +466,7 @@ $ ykman openpgp keys set-touch enc on
 - **Den Hintereingang prüfen.** Der beste Schlüssel nützt nichts, wenn der Dienst zum Zurücksetzen eine SMS schickt.
 - **Updates gibt es nicht.** Die Firmware eines YubiKeys lässt sich nicht aktualisieren [8]. Wird darin eine Lücke bekannt, bleibt nur der Austausch. Kaufe beim Hersteller oder einem Händler, dem du vertraust.
 
-Fang mit den Konten an, die alle anderen öffnen: das Postfach, der Passwortmanager und die Zugänge der Administratoren. Auch Grundschutz++ verlangt für alles, was von außen erreichbar ist, eine gegen Phishing beständige Anmeldung (`BER.5.8`).
+Fang mit den Konten an, die alle anderen öffnen: dem Postfach, dem Passwortmanager und den Zugängen der Administratoren. Auch Grundschutz++ verlangt für alles, was von außen erreichbar ist, eine gegen Phishing beständige Anmeldung (`BER.5.8`).
 
 ## 5.7 Passwörter aufbewahren
 
@@ -620,7 +620,7 @@ Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Sal
 
 ### Ausblick
 
-Du weißt jetzt, was verschlüsselt sein sollte. In Kapitel 6 siehst du nach, ob es stimmt: Du schneidest eine unverschlüsselte und eine verschlüsselte Verbindung mit und vergleichst.
+In Kapitel 6 siehst du nach, ob wirklich verschlüsselt ist, was verschlüsselt sein sollte: Du schneidest eine unverschlüsselte und eine verschlüsselte Verbindung mit und vergleichst.
 
 ## Quellen
 

@@ -37,7 +37,7 @@ IT-Sicherheit und Datenschutz werden oft in einem Atemzug genannt. Sie benutzen 
 | Wer gilt als Gefahr? | Angreifer, Fehler, höhere Gewalt | Dieselben, dazu *die Organisation selbst* |
 | Leitfrage | Was passiert uns, wenn das schiefgeht? | Was passiert *ihnen*, auch wenn alles wie geplant läuft? |
 
-Die letzte Zeile ist die wichtigste. Jonas' Sammelstelle war aus Sicht der IT-Sicherheit einwandfrei: verschlüsselt übertragen, gegen Änderungen geschützt, täglich gesichert. Das Problem war nicht, dass Fremde herankamen. Das Problem war der erlaubte Gebrauch.
+An Jonas' Fall siehst du, wie weit die beiden Leitfragen auseinanderliegen. Jonas' Sammelstelle war aus Sicht der IT-Sicherheit einwandfrei: verschlüsselt übertragen, gegen Änderungen geschützt, täglich gesichert. Das Problem war nicht, dass Fremde herankamen. Das Problem war der erlaubte Gebrauch.
 
 > **Merksatz:** Datensicherheit fragt, ob nur Befugte an die Daten kommen. Datenschutz fragt, ob die Befugten sie überhaupt haben sollten.
 
@@ -150,7 +150,7 @@ Art. 5 DSGVO nennt die Grundsätze. Für jeden gibt es etwas, das du einstellen 
 | Integrität und Vertraulichkeit | Alles aus den Kapiteln 5 bis 17 |
 | Rechenschaftspflicht | Du musst *belegen* können, dass du dich daran hältst |
 
-Der letzte Grundsatz macht den Nachweis zu deiner Aufgabe. Er entspricht dem Satz aus Kapitel 1: Eine Maßnahme ohne Nachweis ist eine Hoffnung.
+Der letzte Grundsatz macht den Nachweis zu deiner Aufgabe.
 
 ### Ohne Rechtsgrundlage geht nichts
 
@@ -227,7 +227,7 @@ Vergleiche das mit Abschnitt 3.1. Die Frage des Büroleiters hat jetzt eine kurz
 
 ### Technische und organisatorische Maßnahmen
 
-Art. 32 DSGVO verlangt Sicherheit, die dem Risiko *für die Betroffenen* angemessen ist, und nennt als Beispiele Pseudonymisierung, Verschlüsselung, belastbare Systeme, schnelle Wiederherstellung und regelmäßiges Prüfen der Wirksamkeit [7]. Im Alltag heißen sie **TOM**. Der Rest dieses Buchs liefert sie dir. Die Regelmatrix, der Nachweis der Rücksicherung und der vierteljährliche Scan gehören genau in diesen Ordner.
+Art. 32 DSGVO verlangt Sicherheit, die dem Risiko *für die Betroffenen* angemessen ist, und nennt als Beispiele Pseudonymisierung, Verschlüsselung, belastbare Systeme, schnelle Wiederherstellung und regelmäßiges Prüfen der Wirksamkeit [7]. Im Alltag heißen sie **TOM**. Der Rest dieses Buchs liefert sie dir. Die Regelmatrix, der Nachweis der Rücksicherung und der vierteljährliche Scan gehören zu den Unterlagen darüber.
 
 Wer mit Grundschutz++ arbeitet, findet dieselben Themen im Katalog wieder [19]:
 
@@ -254,7 +254,7 @@ Ein **Berechtigungskonzept** (authorization concept) beantwortet für jeden Date
 
 Die Spalte zu den Krankmeldungen zeigt den Unterschied zur reinen IT-Sicherheit. Die Projektleitung ist vertrauenswürdig und angemeldet. Trotzdem geht sie nur an, *dass* jemand fehlt, und nicht, warum.
 
-Drei Termine halten das Konzept am Leben: beim Eintritt eine Rolle vergeben, beim Wechsel die alte *entziehen*, einmal im Jahr die Liste mit den tatsächlichen Rechten vergleichen. Der mittlere wird gern vergessen. Der Auszubildende, der alle Abteilungen durchlaufen hat, darf dann am Ende mehr als die Chefin.
+Drei Termine halten das Konzept am Leben: beim Eintritt eine Rolle vergeben, beim Wechsel die alte *entziehen*, einmal im Jahr die Liste mit den tatsächlichen Rechten vergleichen. Fällt der mittlere aus, darf der Auszubildende, der alle Abteilungen durchlaufen hat, am Ende mehr als die Chefin.
 
 ### Verschlüsseln: unterwegs und im Regal
 
@@ -508,13 +508,13 @@ Ja, und fast alle bauen eine Brücke zwischen zwei Verfahren, statt sie zu versc
 | **ISO/IEC 27557** und **29134** | 27557 ordnet Datenschutzrisiken in das Risikomanagement der Organisation ein, 29134 leitet durch eine Folgenabschätzung [26] | Zum Nachschlagen, kostenpflichtig |
 | **LINDDUN** neben STRIDE | Zwei Fragelisten für Bedrohungen am selben Datenflussbild, eine für Datenschutz, eine für Sicherheit [27] | Für Teams, die selbst Software entwickeln |
 
-Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein warnt davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Der Vortrag empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [28]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
+Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. In einem Vortrag von 2025 warnt Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Er empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [28]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
 
 Für ein kleines Projekt genügt eine Tabelle mit den Spalten von oben. Benutze die sieben Ziele des Standard-Datenschutzmodells zum Fragen und das Risikoregister zum Nachhalten. Wie aus den Zielen Maßnahmen werden, zeigt der nächste Abschnitt. Das ist unser Vorschlag und keine zertifizierte Methode. Ist eine Folgenabschätzung Pflicht, muss die Tabelle zusätzlich alle vier Bestandteile aus Abschnitt 3.6 abdecken.
 
 ## 3.8 Mit dem SDM von der Pflicht zur Maßnahme
 
-In der Liste aus Abschnitt 3.7 steht „M5 Berechtigungskonzept“. Jonas legt in der Ablage zwei Gruppen an und will den Punkt abhaken. Dann findet er im Postfach der Personalverwaltung achtzig Krankmeldungen, im Speicher des Scanners noch einmal zwölf und im gemeinsamen Kalender den Eintrag „Reha“. An die Ablage hatte er gedacht. An den Weg dorthin nicht.
+In der Liste aus Abschnitt 3.7 steht „M5 Berechtigungskonzept“. Jonas legt in der Ablage zwei Gruppen an und will den Punkt abhaken. Dann findet er im Postfach der Personalverwaltung achtzig Krankmeldungen, im Speicher des Scanners noch einmal zwölf und im gemeinsamen Kalender den Eintrag „Reha“. Er hatte nur an die Ablage gedacht, nicht an den Weg dorthin.
 
 Dagegen hilft Methode. Die sieben Gewährleistungsziele aus Abschnitt 3.2 sind nur das Vokabular des Standard-Datenschutzmodells. Der größere Teil des Dokuments beschreibt, wie man damit arbeitet: von der Vorschrift über das Ziel bis zu einer Maßnahme, die sich nachmessen lässt. Das SDM erfindet dabei keine neuen Pflichten. Es ordnet die der DSGVO [1].
 
@@ -560,7 +560,7 @@ Das SDM bewertet das Risiko so, wie es *ohne* Maßnahmen wäre. Daraus folgt der
 | normal | normal | mittel |
 | hoch | hoch | hoch |
 
-Zwei Regeln werden gern übersehen. Erstens gilt die festgesetzte Stufe für *alle* Daten, Systeme und Prozesse der Verarbeitung. In Abschnitt 3.7 stehen mehrere Risiken für Menschen auf „hoch“, also hat auch der Scanner hohen Schutzbedarf. Zweitens senken Maßnahmen das Risiko und nicht den Schutzbedarf. Wer verschlüsselt, darf die Akte hinterher nicht zu „normal“ umetikettieren und die Verschlüsselung wieder einsparen.
+Dabei gelten zwei Regeln. Erstens gilt die festgesetzte Stufe für *alle* Daten, Systeme und Prozesse der Verarbeitung. In Abschnitt 3.7 stehen mehrere Risiken für Menschen auf „hoch“, also hat auch der Scanner hohen Schutzbedarf. Zweitens senken Maßnahmen das Risiko und nicht den Schutzbedarf. Wer verschlüsselt, darf die Akte hinterher nicht zu „normal“ umetikettieren und die Verschlüsselung wieder einsparen.
 
 An diese Stelle gehört auch die Schwellwertanalyse aus Abschnitt 3.6. Im Beispiel treffen mit Gesundheitsdaten und abhängigen Beschäftigten bereits zwei der neun Kriterien zu. Eine Folgenabschätzung ist dann meist nötig, und die folgenden Schritte liefern ihren Inhalt.
 

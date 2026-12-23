@@ -312,7 +312,7 @@ Host-Firewall, nftables, Profil, Laterale Bewegung. Kurze Erklärungen stehen im
 
 ### Ausblick
 
-Du kennst jetzt alle Bausteine: Zonen, pf, VPN, WLAN und Host-Firewalls. Kapitel 14 setzt sie zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
+Kapitel 14 setzt Zonen, pf, VPN, WLAN und Host-Firewalls zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
 
 ## Quellen
 

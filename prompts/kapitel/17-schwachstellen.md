@@ -71,6 +71,7 @@ and one news site.
 
 ## Take care
 The number 160 also appears in chapter 1. Take it from the same BSI report in both places.
+State a share of EPSS scores only with its source and the date of the data.
 
 ## New terms
 CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database), CVSS
@@ -89,6 +90,7 @@ scan), Updateplan (patch management).
 - Debian Security Tracker, CVE-2024-6387, <https://security-tracker.debian.org/tracker/CVE-2024-6387>
 - BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
 - Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
+- FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
 
 News sites linked in the text (check that each address is still the official one):
 

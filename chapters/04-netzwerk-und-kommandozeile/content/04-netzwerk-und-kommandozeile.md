@@ -27,7 +27,7 @@ Eine Nachricht im Netz ist verpackt wie ein Brief in mehreren Umschlägen. Jeder
 | **Internet** | An welchen Rechner? | `10.10.30.10` |
 | **Netzzugang** | An welche Karte im selben Netz? | Die Hardwareadresse der Netzwerkkarte |
 
-Dieses Bild ist mehr als Theorie. Bei einer Störung fragst du dich von unten nach oben durch: Ist das Kabel dran? Hat der Rechner eine Adresse? Ist der andere Rechner erreichbar? Lauscht dort ein Programm? Antwortet es sinnvoll? Wer oben anfängt, sucht den Fehler im Webserver, obwohl der Stecker gezogen ist.
+Bei einer Störung fragst du dich von unten nach oben durch: Ist das Kabel dran? Hat der Rechner eine Adresse? Ist der andere Rechner erreichbar? Lauscht dort ein Programm? Antwortet es sinnvoll? Wer oben anfängt, sucht den Fehler im Webserver, obwohl der Stecker gezogen ist.
 
 Auch Schutzmaßnahmen wirken auf bestimmten Schichten. Ein Paketfilter wie pf liest vor allem Internet- und Transportschicht. Er sieht, *dass* jemand mit Port 443 spricht, aber nicht, *worüber*.
 
@@ -248,7 +248,7 @@ $ nc -vz -w 3 10.10.30.10 443
 nc: connect to 10.10.30.10 port 443 (tcp) timed out: Operation now in progress
 ```
 
-Der Unterschied ist lehrreich. *Connection refused* heißt: Der Rechner ist erreichbar, aber hinter dieser Tür wohnt niemand. *Timed out* heißt: Jemand hat die Anfrage verschluckt. Schon mit diesen beiden Meldungen kannst du viele Störungen eingrenzen.
+*Connection refused* heißt: Der Rechner ist erreichbar, aber hinter dieser Tür wohnt niemand. *Timed out* heißt: Jemand hat die Anfrage verschluckt. Schon mit diesen beiden Meldungen kannst du viele Störungen eingrenzen.
 
 Auf Windows heißt der Befehl:
 
@@ -283,7 +283,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Ziel:** eine bewertete Liste aller lauschenden Dienste auf deinem eigenen Rechner und auf der Labormaschine `web`.
 
-**Schritt 1: Vorhersage (5 Minuten).** Schreibe *vor* dem Nachsehen auf, welche Dienste du auf deinem Rechner erwartest. Der Vergleich mit der Wirklichkeit ist der eigentliche Lerneffekt.
+**Schritt 1: Vorhersage (5 Minuten).** Schreibe *vor* dem Nachsehen auf, welche Dienste du auf deinem Rechner erwartest. Vergleiche danach mit der Wirklichkeit.
 
 **Schritt 2: Eigener Rechner (15 Minuten).** Führe den Befehl aus Frage 3 aus und trage jeden Dienst ein:
 

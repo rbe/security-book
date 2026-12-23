@@ -31,7 +31,7 @@ Manches lief gut: Die aus dem Internet erreichbaren Systeme waren aktuell, die D
 
 *Abbildung 14.1: Der Weg der Angreifer. An jeder markierten Stelle hätte eine Grenze ihn unterbrochen oder sichtbar gemacht.*
 
-Es wäre billig, mit dem Finger auf diese Hochschule zu zeigen. Dieselben Zustände findest du fast überall, wo viele Menschen mit wenig Personal gewachsene Technik betreiben. Ungewöhnlich ist nicht der Vorfall, sondern die Offenheit danach.
+Dieselben Zustände findest du fast überall, wo viele Menschen mit wenig Personal gewachsene Technik betreiben. Ungewöhnlich ist, wie offen die Hochschule danach berichtet hat.
 
 ## 14.2 Warum große Netze anders sind
 
@@ -47,9 +47,9 @@ Das Planungsbüro hat zwölf Personen und eine Chefin, die entscheiden kann. Ein
 | Sehr verschiedene Daten | Prüfungsergebnisse und Speiseplan brauchen nicht denselben Schutz |
 | Wenig Personal | Was nicht automatisch geht, geschieht nicht |
 
-Dasselbe gilt für Kliniken, Stadtverwaltungen und größere Unternehmen. Die Hochschule ist nur das ehrlichste Beispiel.
+Dasselbe gilt für Kliniken, Stadtverwaltungen und größere Unternehmen.
 
-Die wichtigste Verschiebung im Denken steht in der ersten Zeile. In einem kleinen Netz fragst du: *Wie verhindere ich, dass jemand hineinkommt?* In einem großen fragst du zusätzlich: ***Wie weit kommt jemand, der schon drin ist?***
+Aus der ersten Zeile folgt eine zweite Frage. In einem kleinen Netz fragst du: *Wie verhindere ich, dass jemand hineinkommt?* In einem großen fragst du zusätzlich: ***Wie weit kommt jemand, der schon drin ist?***
 
 ## 14.3 Erst die Daten, dann das Netz
 
@@ -73,7 +73,7 @@ Ordne danach jede Anwendung einem Schutzbedarf und einer Nutzergruppe zu:
 | Messdatenspeicher | Forschungsdaten | je Projekt | Institut, Partner | Institut, ausgewählte Partner |
 | Virtualisierung | alles | sehr hoch | wenige Administratoren | nur Verwaltungszone der Technik |
 
-Diese Tabelle auszufüllen, ist mühsam und braucht Gespräche. Sie ist die eigentliche Arbeit. Alles Weitere folgt daraus.
+Diese Tabelle auszufüllen, ist mühsam und braucht Gespräche. Aus ihr leitest du Zonen und Regeln ab.
 
 ## 14.4 Die Zonen
 
@@ -236,7 +236,7 @@ Webproxy, Anwendung und Datenbank stehen in getrennten Netzen oder schützen sic
 
 „Aus dem Verwaltungsnetz“ ist ein schwaches Argument, wenn dort auch ein fremder Laptop stecken kann. Der Grundgedanke von **Zero Trust** lautet: Aus dem Ort im Netz folgt kein Vertrauen [2]. Jeder Zugriff wird für sich geprüft: Wer ist es, mit welchem Gerät, auf welche Anwendung?
 
-Das ist eine Richtung, kein Produkt zum Kaufen. Drei Schritte bringen dich weit:
+Das ist eine Richtung, kein Produkt zum Kaufen. Fang mit diesen Schritten an:
 
 1. Eine zentrale Anmeldung mit zweitem Faktor vor allen wichtigen Anwendungen.
 2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz, VPN-Gruppen nach Rolle.
@@ -259,7 +259,7 @@ Bewährt hat sich ein Aufbau mit dem Namen **Science DMZ**, den das amerikanisch
 - Geschützt wird er durch einfache Filterlisten im Router (nur bekannte Partner, nur bestimmte Ports), durch Härtung und durch Überwachung.
 - Ins Institut gelangen die Daten von dort wie aus jeder fremden Quelle, also durch die Firewall.
 
-Das ist kein Loch, sondern eine Zone mit eigenen Regeln. Der Unterschied liegt im Plan.
+Auch das ist eine Zone mit eigenen Regeln und gehört in den Plan.
 
 ## 14.8 Zwei Firewalls
 
@@ -292,7 +292,7 @@ Der Gewinn zeigt sich im Alltag: Updates spielst du erst auf der Reserve ein, sc
 
 ## 14.9 Der schwierige Teil: Menschen und Ausnahmen
 
-Technisch ist dieses Kapitel lösbar. Scheitern wird es, wenn es scheitert, an Dienstag, 14 Uhr, wenn eine Professorin anruft: „Morgen kommt der Projektpartner, und nichts geht.“
+Technisch ist das alles lösbar. Schwierig wird es am Dienstag um 14 Uhr, wenn eine Professorin anruft: „Morgen kommt der Projektpartner, und nichts geht.“
 
 ### Ausnahmen mit Ablaufdatum
 

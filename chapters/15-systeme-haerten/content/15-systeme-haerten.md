@@ -8,13 +8,13 @@
 
 In der Fallstudie aus Kapitel 14 entschied ein kleines Detail über das Ausmaß des Schadens. Auf drei Servern gab es ein lokales Administratorkonto. Es stammte von jemandem, der längst nicht mehr dort arbeitete, das Passwort war schwach und auf allen dreien gleich. Wer es auf dem ersten fand, hatte die anderen zwei umsonst.
 
-Keine Firewall hätte daran etwas geändert. **Härtung** (hardening) heißt, einem System alles zu nehmen, was es nicht braucht, und den Rest so einzustellen, dass ein Fehler möglichst wenig Folgen hat. Das ist keine Kunst, sondern Sorgfalt. Sie lässt sich in eine Liste fassen, und eine Liste lässt sich abarbeiten, messen und wiederholen.
+Keine Firewall hätte daran etwas geändert. **Härtung** (hardening) heißt, einem System alles zu nehmen, was es nicht braucht, und den Rest so einzustellen, dass ein Fehler möglichst wenig Folgen hat. Das lässt sich in eine Liste fassen, und eine Liste lässt sich abarbeiten, messen und wiederholen.
 
 ## 15.2 Angriffsfläche und minimale Rechte
 
 Zwei Begriffe tragen das ganze Kapitel.
 
-Die **Angriffsfläche** (attack surface) ist die Summe aller Stellen, an denen jemand ansetzen könnte: offene Ports, installierte Programme, Benutzerkonten, Dateien mit zu weiten Rechten. Jede Stelle weniger ist eine Sorge weniger. Ein Programm, das nicht installiert ist, hat keine Schwachstelle und braucht kein Update.
+Die **Angriffsfläche** (attack surface) ist die Summe aller Stellen, an denen jemand ansetzen könnte: offene Ports, installierte Programme, Benutzerkonten, Dateien mit zu weiten Rechten. Ein Programm, das nicht installiert ist, hat keine Schwachstelle und braucht kein Update.
 
 ![Vor und nach der Härtung: Aus vielen Zugängen werden wenige](../images/angriffsflaeche.svg)
 
@@ -227,7 +227,7 @@ Port 445 gehört in die Regelmatrix, von den Arbeitsplätzen zum Dateiserver. Au
 
 ### Der Beweis
 
-Rechte, die niemand ausprobiert hat, sind eine Hoffnung. Melde dich als Mira an und tu, was Erpressungssoftware tun würde: überschreiben, umbenennen, löschen. Jonas hat vorher `plan.txt` in seinen Ordner gelegt.
+Probiere die Rechte aus. Melde dich als Mira an und tu, was Erpressungssoftware tun würde: überschreiben, umbenennen, löschen. Jonas hat vorher `plan.txt` in seinen Ordner gelegt.
 
 ```console
 $ smbclient //127.0.0.1/projekte -U mira
@@ -280,7 +280,7 @@ Geht nur das Bringen, dann benutze einen Speicher, der ausschließlich das *Hinz
 
 ### Rücksicherung üben
 
-Eine **Rücksicherung** (restore), die nie geprobt wurde, ist eine Vermutung. Übe drei Stufen in steigenden Abständen:
+Übe die **Rücksicherung** (restore) in drei Stufen und in steigenden Abständen:
 
 | Übung | Wie oft | Frage |
 |---|---|---|
@@ -461,7 +461,7 @@ Dann auf `web` prüfen mit `cd daten && sha256sum -c ../summen.txt`. Steht über
 
 1. Es kann keine unbekannte Schwachstelle enthalten, braucht keine Pflege und taucht in keiner Meldung mehr auf.
 2. Nein. Mit einem SSH-Schlüssel kann er sich womöglich weiterhin anmelden. Zusätzlich braucht es ein Ablaufdatum für das Konto oder das Entfernen des Schlüssels, dazu das Ende laufender Sitzungen und Zugänge bei anderen Diensten.
-3. Das lässt sich nicht sagen, und das ist die Antwort: Vom zweiten weißt du nichts. Der Wert der Messung liegt im Wissen, nicht in der Zahl.
+3. Das lässt sich nicht sagen, denn vom zweiten weißt du nichts. Der Wert der Messung liegt im Wissen, nicht in der Zahl.
 4. Die Unabhängigkeit. Wer den Server beherrscht, erreicht auch die Sicherung. Es fehlt mindestens eine Kopie, die von dort nicht veränderbar ist, und eine an einem anderen Ort.
 5. Zurückrufen, unter der Nummer aus dem eigenen Adressbuch. DMARC belegt nur, dass die Mail aus dem Postfach des Lieferanten kommt. Ob dort noch der Lieferant sitzt, belegt es nicht.
 6. Ein Schadprogramm in ihrem Konto dürfte sonst alles ändern. Rechte richten sich nach der Aufgabe, nicht nach dem Rang.
