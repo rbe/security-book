@@ -107,6 +107,7 @@
 15|Angriffsfläche|attack surface|Alle Stellen, an denen ein Angriff ansetzen könnte.
 15|Minimale Rechte|least privilege|Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind.
 15|Rechteausweitung|privilege escalation|Jemand verschafft sich mehr Rechte, als ihm zustehen.
+15|Setgid|setgid|Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen.
 15|Rücksicherung|restore|Wiederherstellen von Daten aus einer Datensicherung.
 15|Phishing|phishing|Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten zu kommen.
 15|Chef-Betrug|CEO fraud|Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung.
