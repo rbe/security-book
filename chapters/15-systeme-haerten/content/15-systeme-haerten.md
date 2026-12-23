@@ -111,7 +111,7 @@ Eingehend alles sperren, Nötiges erlauben, wie in Kapitel 13. Das fängt auf, w
 
 Notebooks werden gestohlen, Festplatten ausgetauscht. Verschlüssele den ganzen Datenträger: BitLocker auf Windows, FileVault auf macOS, LUKS auf Linux, `softraid` auf OpenBSD. Bewahre den Wiederherstellungsschlüssel *außerhalb* des Geräts auf und probiere ihn einmal aus.
 
-Die Verschlüsselung schützt ein ausgeschaltetes Gerät. Läuft es und ist jemand angemeldet, liegen die Daten offen.
+Die Verschlüsselung schützt ein ausgeschaltetes Gerät. Läuft es und ist jemand angemeldet, liegen die Daten offen. Für einen Server, der nie ausgeht, reicht sie deshalb nicht: Dort schützen enge Rechte, und besonders heikle Dateien verschlüsselst du einzeln, etwa mit GPG aus Kapitel 5. Welche Verschlüsselung gegen wen hilft, zeigt die Tabelle in Abschnitt 3.5.
 
 ### Schritt 7: Aufzeichnen und Zeit
 

@@ -40,7 +40,7 @@ Language: address the reader as "du" in lower case. Short sentences, everyday
 comparisons, dry humour now and then, no marketing words. Many small tables.
 A new term is **bold** at first mention, with the English word in brackets, and
 is explained at once.
-Length: 2,000 to 6,000 words, as much as the learning goal needs.
+Length: 2,000 to 6,000 words, as much as the learning goal needs. Chapter 3 is longer.
 
 Commands: `$` is a normal user, `#` is root, `PS>` is PowerShell. Outputs are real
 and shortened, never invented. Comments in code examples may be German, without
@@ -103,7 +103,7 @@ section 9.6. New rules are loaded with a lifeline that restores `pf.conf.gut` af
 Passwort (not Kennwort), Host (not Gastgeber), Technikverwaltung (not Technikzone),
 Sicherungspunkt for snapshot, Einstufung for the result of a risk rating, Zone,
 Regelmatrix, Nachweistabelle, Gegenprobe.
-Risk levels in the DSFA example are gering, mittel, hoch.
+Risk levels in the DSFA example and the joint risk analysis are gering, mittel, hoch.
 
 ## Subagents
 - Write chapter 1 yourself first and show it to me. After my approval, it is the

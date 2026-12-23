@@ -70,7 +70,8 @@ Decisions:
 7. Vulnerability advisories (CVE, OpenBSD errata, BSI) get their own chapter (17).
 8. "BSI IT-Grundschutz" means Grundschutz++. The old Kompendium appears only as
    context, and as the source of rules that name its module numbers.
-9. Data protection gets its own chapter (3). DSK means Datenschutzkonferenz.
+9. Data protection gets its own chapter (3). DSK means Datenschutzkonferenz. The
+   chapter also shows a joint risk analysis of data protection and IT security.
 10. Chapter 5 covers TLS client certificates, GPG and YubiKey.
 11. Chapter 1 covers Schutzziele, Schutzbedarf and Schutzklassen (DIN 66399).
 12. The BSI guides appear where a reader needs them: IS-Penetrationstest in
@@ -89,7 +90,8 @@ Required contents:
 - Firewalls: concepts, planning, setup, administration, command line,
   with OpenBSD pf as the main example
 - VPN, Wi-Fi, and a large network with many user groups
-- Data protection: DSGVO, BDSG, DSK, DSFA
+- Data protection: DSGVO with Art. 9 and 10, BDSG, DSK, DSFA, TOM, deletion concept,
+  rights of the data subjects, and one risk analysis for both views in a project
 - Command line for Linux, Windows and macOS
 - SVG diagrams that support understanding
 

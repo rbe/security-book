@@ -30,6 +30,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Anker** (anchor). Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann. *Kapitel 10*
 
+**Anonymisierung** (anonymisation). Verändern von Daten, bis niemand den Bezug zu einer Person mit vertretbarem Aufwand wiederherstellen kann. *Kapitel 3*
+
 **Antispoofing** (antispoofing). Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen. *Kapitel 9*
 
 **Anzeigefilter** (display filter). Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren. *Kapitel 6*
@@ -53,6 +55,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Bedrohung** (threat). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Kapitel 1*
 
 **Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen? *Kapitel 1*
+
+**Berechtigungskonzept** (authorization concept). Festlegung, welche Rolle welche Daten lesen oder ändern darf. *Kapitel 3*
+
+**Besondere Kategorien personenbezogener Daten** (special categories of personal data). Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift. *Kapitel 3*
 
 **Bestandsverzeichnis** (asset inventory). Liste aller Geräte und Dienste mit Zweck und zuständiger Person. *Kapitel 7*
 
@@ -85,6 +91,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Datenminimierung** (data minimisation). Nur so viele Daten verarbeiten, wie der Zweck verlangt. *Kapitel 3*
 
 **Datenschutz** (data protection). Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann. *Kapitel 3*
+
+**Datenschutz durch Technikgestaltung** (data protection by design, privacy by design). Pflicht nach Art. 25 DSGVO, die Grundsätze des Datenschutzes schon beim Entwurf einzubauen. Dazu gehören sparsame Voreinstellungen. *Kapitel 3*
 
 **Datenschutz-Folgenabschätzung** (data protection impact assessment, DPIA). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Kapitel 3*
 
@@ -168,6 +176,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Kapitel 11*
 
+**Informationelle Selbstbestimmung** (informational self-determination). Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet. *Kapitel 3*
+
 **Injection** (injection). Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt. *Kapitel 18*
 
 **Integrität** (integrity). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Kapitel 1*
@@ -195,6 +205,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Lauschender Dienst** (listening service). Programm, das auf einem Port auf Verbindungen wartet. *Kapitel 4*
 
 **Loopback** (loopback). Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`. *Kapitel 4*
+
+**Löschkonzept** (deletion concept). Legt für jede Datenart fest, ab wann welche Frist läuft und wie danach gelöscht wird. *Kapitel 3*
 
 ### M
 
@@ -360,6 +372,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **TOM** (technical and organisational measures). Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen. *Kapitel 3*
 
+**Transportverschlüsselung** (encryption in transit). Schützt Daten auf dem Weg zwischen zwei Rechnern, etwa mit TLS. An beiden Enden liegen sie offen. *Kapitel 3*
+
 **Tunnel** (tunnel). Verpacken von Paketen in andere Pakete für den Transport. *Kapitel 11*
 
 ### U
@@ -379,6 +393,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Verbindungsgrenze** (connection limit). Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle. *Kapitel 10*
 
 **Verfügbarkeit** (availability). Daten und Dienste sind nutzbar, wenn sie gebraucht werden. *Kapitel 1*
+
+**Verschlüsselung ruhender Daten** (encryption at rest). Schützt gespeicherte Daten, etwa auf einem gestohlenen Datenträger. Ein laufendes System gibt sie trotzdem an Angemeldete heraus. *Kapitel 3*
 
 **Versionserkennung** (version detection). Ermitteln, welches Programm in welcher Version hinter einem offenen Port steht. *Kapitel 7*
 
