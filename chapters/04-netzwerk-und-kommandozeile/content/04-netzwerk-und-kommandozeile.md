@@ -1,0 +1,362 @@
+# Kapitel 4: Netzwerk und Kommandozeile
+
+**Lernziel:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
+
+**Voraussetzungen:** Kapitel 2. Du brauchst das Labor und deinen eigenen Rechner.
+
+## 4.1 Der Dienst, den niemand bestellt hat
+
+Im Planungsbüro soll ein neuer Netzwerkdrucker eingerichtet werden. Jonas sieht bei der Gelegenheit nach, welche Programme auf dem kleinen Büroserver auf Verbindungen warten. Er rechnet mit zwei: der Dateifreigabe und dem Fernzugang. Er findet sieben. Eines davon ist eine Datenbank, die ein früherer Praktikant für ein Projekt installiert hat. Das Projekt ist seit drei Jahren beendet, die Datenbank läuft noch immer, und sie nimmt Verbindungen aus dem ganzen Netz an.
+
+Niemand hat etwas falsch bedient. Es hat nur niemand nachgesehen. Genau dieses Nachsehen ist Thema dieses Kapitels. Du brauchst dafür keine Spezialwerkzeuge, denn jedes Betriebssystem bringt die nötigen Befehle mit. Was du brauchst, ist ein Bild davon, was die Ausgaben bedeuten.
+
+## 4.2 Wie Rechner miteinander sprechen
+
+### Vier Schichten
+
+Eine Nachricht im Netz ist verpackt wie ein Brief in mehreren Umschlägen. Jeder Umschlag beantwortet eine andere Frage, und auf jeder Station wird nur der äußere geöffnet, den diese Station lesen muss.
+
+![Vier Schichten vom Kabel bis zur Anwendung mit Protokollen und Werkzeugen](../images/schichten.svg)
+
+*Abbildung 4.1: Vier Schichten, ihre Fragen und die Werkzeuge, mit denen man sie untersucht.*
+
+| Schicht | Frage | Beispiel |
+|---|---|---|
+| **Anwendung** | Was wird gesagt? | „Schick mir die Startseite“ (HTTP) |
+| **Transport** | An welches Programm? | TCP, Port 443 |
+| **Internet** | An welchen Rechner? | `10.10.30.10` |
+| **Netzzugang** | An welche Karte im selben Netz? | Die Hardwareadresse der Netzwerkkarte |
+
+Dieses Bild ist mehr als Theorie. Bei einer Störung fragst du dich von unten nach oben durch: Ist das Kabel dran? Hat der Rechner eine Adresse? Ist der andere Rechner erreichbar? Lauscht dort ein Programm? Antwortet es sinnvoll? Wer oben anfängt, sucht den Fehler im Webserver, obwohl der Stecker gezogen ist.
+
+Auch Schutzmaßnahmen wirken auf bestimmten Schichten. Ein Paketfilter wie pf liest vor allem Internet- und Transportschicht. Er sieht, *dass* jemand mit Port 443 spricht, aber nicht, *worüber*.
+
+### Adressen und Netze
+
+Eine **IPv4-Adresse** besteht aus vier Zahlen zwischen 0 und 255. Der Zusatz hinter dem Schrägstrich sagt, wie viele Bits davon das Netz bezeichnen. Bei `10.10.10.10/24` gehören die ersten 24 Bits, also die ersten drei Zahlen, zum Netz. Alle Adressen von `10.10.10.0` bis `10.10.10.255` liegen im selben Netz und erreichen einander direkt.
+
+Drei Bereiche sind für private Netze reserviert und werden im Internet nicht weitergeleitet:
+
+| Bereich | Schreibweise | Typische Verwendung |
+|---|---|---|
+| `10.0.0.0` bis `10.255.255.255` | `10.0.0.0/8` | Firmen, Hochschulen, unser Labor |
+| `172.16.0.0` bis `172.31.255.255` | `172.16.0.0/12` | Firmen, Container |
+| `192.168.0.0` bis `192.168.255.255` | `192.168.0.0/16` | Router für zu Hause |
+
+**IPv6**-Adressen sind viel länger, zum Beispiel `2001:db8::10`. Für dieses Kapitel musst du dir zwei Dinge merken. Erstens sind die meisten Geräte heute über IPv4 *und* IPv6 erreichbar. Wer nur das eine absichert, lässt eine Tür offen. Zweitens vergibt sich jedes Gerät von selbst eine Adresse, die mit `fe80::` beginnt und nur im eigenen Netz gilt. Deshalb mussten wir IPv6 auf den Laborbrücken ausdrücklich abschalten.
+
+Die Adresse `127.0.0.1` (bei IPv6 `::1`) heißt **Loopback**. Sie bezeichnet immer den eigenen Rechner. Ein Programm, das nur dort lauscht, ist von außen nicht erreichbar.
+
+### Routen
+
+Will ein Rechner jemanden außerhalb des eigenen Netzes erreichen, schickt er das Paket an einen Vermittler. Welcher das ist, steht in der **Routingtabelle**. Meist gibt es darin eine Standardroute, die für alles gilt, was nicht genauer geregelt ist. In unserem Labor zeigt sie auf `fw`.
+
+### Ports
+
+Auf einem Rechner laufen viele Programme gleichzeitig. Damit eine Nachricht beim richtigen ankommt, trägt sie eine **Portnummer** zwischen 0 und 65535. Ein Webserver wartet üblicherweise an Port 443, ein SSH-Server an Port 22. Man sagt, das Programm **lauscht** an diesem Port.
+
+Die Zuordnung ist eine Verabredung, kein Zwang. Ein Webserver kann auch an Port 2222 lauschen. Verlass dich deshalb nie allein auf die Nummer.
+
+### TCP und UDP
+
+Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat und eine Postkarte.
+
+**TCP** baut zuerst eine Verbindung auf. Das geschieht in drei Schritten, dem **TCP-Handshake**: Der eine fragt an (SYN), der andere bestätigt und fragt zurück (SYN-ACK), der erste bestätigt (ACK). Danach sorgt TCP dafür, dass alles vollständig und in der richtigen Reihenfolge ankommt.
+
+![Der TCP-Handshake in drei Schritten sowie die Antworten bei geschlossenem und gefiltertem Port](../images/tcp-handshake.svg)
+
+*Abbildung 4.2: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
+
+Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 6 bis 10 baut darauf auf:
+
+- **Jemand lauscht:** Es kommt ein SYN-ACK zurück.
+- **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST). Der Rechner ist also da.
+- **Eine Firewall verwirft das Paket:** Es kommt nichts zurück. Der Absender wartet und versucht es mehrmals.
+
+**UDP** verschickt einzelne Nachrichten ohne Verbindungsaufbau und ohne Bestätigung. Das ist schnell und genügt für DNS-Anfragen, Sprache oder Video. Es macht UDP aber schwieriger zu prüfen: Bleibt eine Antwort aus, kann das vieles bedeuten.
+
+### DNS
+
+Menschen merken sich Namen, Rechner brauchen Adressen. **DNS** übersetzt zwischen beiden. Fällt DNS aus, scheint oft „das Internet kaputt“ zu sein, obwohl nur die Übersetzung fehlt. Für die Sicherheit ist DNS aus zwei Gründen interessant: Wer die Antworten fälscht, lenkt Menschen auf falsche Server. Und wer die Anfragen mitliest, weiß, wohin jemand will, selbst wenn die eigentliche Verbindung verschlüsselt ist.
+
+## 4.3 Keine Angst vor der Kommandozeile
+
+Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lassen sich aufschreiben und wiederholen. Sie funktionieren über eine Fernverbindung. Und ihre Ausgabe lässt sich filtern und vergleichen.
+
+### So liest du Befehle in diesem Buch
+
+| Zeichen am Zeilenanfang | Bedeutung |
+|---|---|
+| `$` | Normaler Benutzer auf Linux, macOS oder OpenBSD |
+| `#` | Administrator (`root`) auf diesen Systemen |
+| `PS>` | PowerShell auf Windows |
+
+Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. Auf Windows öffnest du die PowerShell „als Administrator“.
+
+### Vier Werkzeuge für jede Gelegenheit
+
+**Hilfe.** `man ss` öffnet das Handbuch zu `ss`. In der PowerShell heißt es `Get-Help Get-NetTCPConnection`. Zeigt sie nur eine Kurzfassung, lädt `Update-Help` als Administrator die ausführlichen Texte nach. Gewöhne dir an, unbekannte Optionen nachzuschlagen, bevor du einen Befehl aus dem Netz ausführst.
+
+**Weiterreichen.** Der senkrechte Strich `|` gibt die Ausgabe eines Befehls an den nächsten weiter: `ss -tln | grep 443` zeigt nur Zeilen mit „443“.
+
+**Speichern.** `>` schreibt die Ausgabe in eine Datei: `ss -tuln > ports.txt`. Vorsicht, eine vorhandene Datei wird dabei ersetzt. `>>` hängt an.
+
+**Vergleichen.** `diff alt.txt neu.txt` zeigt, was sich geändert hat. Zusammen mit dem Speichern wird daraus eine einfache, aber wirksame Überwachung.
+
+> **Praxistipp:** Kopiere keinen Befehl, den du nicht verstehst, in ein Fenster mit Administratorrechten. Das gilt auch für Befehle aus diesem Buch.
+
+## 4.4 Vier Fragen, vier Systeme
+
+Bei jedem unbekannten Rechner stellen sich dieselben Fragen. Nur die Befehle heißen anders.
+
+### Frage 1: Welche Adressen habe ich?
+
+| System | Befehl |
+|---|---|
+| Linux | `ip -br addr` |
+| Windows | `Get-NetIPAddress` |
+| macOS | `ifconfig` |
+| OpenBSD | `ifconfig` |
+
+Auf der Labormaschine `web` sieht das so aus:
+
+```console
+$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8
+ens18            UP             10.10.30.10/24
+```
+
+`lo` ist die Loopback-Schnittstelle, `ens18` die Netzwerkkarte. `UP` bedeutet eingeschaltet. Das `UNKNOWN` bei `lo` ist normal, denn Loopback hat kein Kabel, dessen Zustand man angeben könnte.
+
+Findest du mehr Adressen als erwartet, geh der Sache nach. Häufige harmlose Gründe sind VPN-Programme und Container. Ein weiterer Grund kann ein zweites Netz sein, von dem niemand wusste.
+
+### Frage 2: Wohin gehen meine Pakete?
+
+| System | Befehl |
+|---|---|
+| Linux | `ip route` |
+| Windows | `Get-NetRoute -AddressFamily IPv4` |
+| macOS | `netstat -rn -f inet` |
+| OpenBSD | `route -n show -inet` |
+
+```console
+$ ip route
+default via 10.10.30.1 dev ens18
+10.10.30.0/24 dev ens18 proto kernel scope link src 10.10.30.10
+```
+
+Die erste Zeile ist die Standardroute: Alles Unbekannte geht an `10.10.30.1`, also an `fw`. Die zweite sagt, dass das eigene Netz direkt erreichbar ist.
+
+Auf Linux kannst du auch nach einem bestimmten Ziel fragen. Auf `admin` ergibt das:
+
+```console
+$ ip route get 10.10.30.10
+10.10.30.10 via 10.10.10.1 dev ens18 src 10.10.10.10 uid 1000
+```
+
+Der Weg zu `web` führt über `10.10.10.1`. Auf macOS und OpenBSD leistet `route -n get 10.10.30.10` dasselbe.
+
+### Frage 3: Wer lauscht auf meinem Rechner?
+
+Das ist die wichtigste der vier Fragen. Jeder lauschende Dienst ist eine Tür.
+
+| System | Befehl |
+|---|---|
+| Linux | `ss -tulpn` als `root` |
+| Windows | `Get-NetTCPConnection -State Listen` |
+| macOS | `lsof -nP -iTCP -sTCP:LISTEN` als `root` |
+| OpenBSD | `netstat -ln -f inet` und `fstat` |
+
+Bei `ss` stehen die Buchstaben für: `t` TCP, `u` UDP, `l` nur lauschende, `p` Programm anzeigen, `n` Zahlen statt Namen. Ein Webserver mit SSH-Zugang liefert zum Beispiel:
+
+```console
+# ss -tulpn
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=2302,fd=3))
+```
+
+Entscheidend ist die Spalte *Local Address*. Sie sagt, für wen die Tür offen ist:
+
+| Angabe | Bedeutung |
+|---|---|
+| `127.0.0.1:5432` | Nur vom eigenen Rechner erreichbar |
+| `10.10.30.10:3000` | Nur über diese eine Adresse erreichbar |
+| `0.0.0.0:22` | Über alle IPv4-Adressen des Rechners erreichbar |
+| `[::]:22` oder `*:22` | Über alle Adressen erreichbar, auf den meisten Systemen einschließlich IPv4 |
+
+Eine Datenbank, die nur ein Programm auf demselben Rechner benutzt, gehört auf `127.0.0.1`. Steht dort `0.0.0.0`, ist sie für das ganze Netz offen. Genau das war das Problem im Planungsbüro.
+
+Auf Windows zeigt die Ausgabe nur die Nummer des Prozesses. Mit einer kleinen Erweiterung bekommst du auch den Namen:
+
+```console
+PS> Get-NetTCPConnection -State Listen |
+      Select-Object LocalAddress, LocalPort,
+        @{n='Programm'; e={(Get-Process -Id $_.OwningProcess).ProcessName}} |
+      Sort-Object LocalPort
+```
+
+Der Befehl kennt nur TCP. Für UDP gibt es `Get-NetUDPEndpoint`.
+
+Auf OpenBSD zeigt `netstat -ln -f inet` die lauschenden Ports, aber nicht das Programm. Das verrät `fstat`, das alle offenen Dateien und Verbindungen mit Benutzer und Programm auflistet:
+
+```console
+# fstat | grep internet
+```
+
+Suche in der Ausgabe nach der Portnummer hinter dem Doppelpunkt.
+
+### Frage 4: Mit wem spricht mein Rechner gerade?
+
+| System | Befehl |
+|---|---|
+| Linux | `ss -tpn state established` als `root` |
+| Windows | `Get-NetTCPConnection -State Established` |
+| macOS | `lsof -nP -iTCP -sTCP:ESTABLISHED` als `root` |
+| OpenBSD | `netstat -n -f inet` |
+
+Auf einem Arbeitsplatzrechner ist diese Liste lang, weil Browser und Programme ständig Verbindungen offen halten. Interessant wird sie auf Servern. Ein Druckserver, der eine dauerhafte Verbindung zu einer unbekannten Adresse im Ausland hält, verdient eine Erklärung.
+
+### Alles auf einen Blick
+
+| Aufgabe | Linux | Windows | macOS | OpenBSD |
+|---|---|---|---|---|
+| Adressen | `ip -br addr` | `Get-NetIPAddress` | `ifconfig` | `ifconfig` |
+| Routen | `ip route` | `Get-NetRoute` | `netstat -rn` | `route -n show` |
+| Lauschende Dienste | `ss -tulpn` | `Get-NetTCPConnection` | `lsof -i` | `netstat -ln` |
+| Erreichbarkeit | `ping` | `ping` | `ping` | `ping` |
+| Einen Port prüfen | `nc -vz` | `Test-NetConnection` | `nc -vz` | `nc -vz` |
+| Namen auflösen | `dig` oder `host` | `Resolve-DnsName` | `dig` | `dig` oder `host` |
+| Weg verfolgen | `tracepath` | `tracert` | `traceroute` | `traceroute` |
+
+Die Befehle der Tabelle liefen (außer `ping` unter Windows und macOS) im Dezember 2026 auf Linux, Windows 11, Windows Server 2025, macOS 26 und OpenBSD 8.0.
+
+## 4.5 Einen einzelnen Port von außen prüfen
+
+Bisher hast du *auf* dem Rechner nachgesehen. Ob ein Dienst wirklich erreichbar ist, erfährst du nur von außen, denn dazwischen kann eine Firewall stehen.
+
+Das Programm `nc` (Netcat) baut eine Verbindung zu einem Port auf. Mit `-z` schließt es sie sofort wieder, `-v` erklärt das Ergebnis, `-w` begrenzt die Wartezeit in Sekunden. Versucht man es an einem Port, an dem niemand lauscht, kommt die Antwort augenblicklich:
+
+```console
+$ nc -vz -w 3 10.10.30.10 8080
+nc: connect to 10.10.30.10 port 8080 (tcp) failed: Connection refused
+```
+
+Verwirft unterwegs eine Firewall die Pakete, dauert es bis zum Ablauf der Wartezeit:
+
+```console
+$ nc -vz -w 3 10.10.30.10 443
+nc: connect to 10.10.30.10 port 443 (tcp) timed out: Operation now in progress
+```
+
+Der Unterschied ist lehrreich. *Connection refused* heißt: Der Rechner ist erreichbar, aber hinter dieser Tür wohnt niemand. *Timed out* heißt: Jemand hat die Anfrage verschluckt. Schon mit diesen beiden Meldungen kannst du viele Störungen eingrenzen.
+
+Auf Windows heißt der Befehl:
+
+```console
+PS> Test-NetConnection 10.10.30.10 -Port 443
+```
+
+Achte in der Ausgabe auf die Zeile `TcpTestSucceeded`.
+
+## 4.6 Nötig oder unnötig?
+
+Eine Liste lauschender Dienste ist erst der Anfang. Zu jedem Eintrag gehören fünf Fragen:
+
+1. **Welches Programm ist das?** Kennst du den Namen nicht, sieh im Handbuch oder in der Paketverwaltung nach. Auf Debian verrät `dpkg -S $(which sshd)`, zu welchem Paket ein Programm gehört.
+2. **Wozu wird es gebraucht, und von wem?** „War schon immer da“ ist keine Antwort.
+3. **Muss es im Netz lauschen?** Oft genügt `127.0.0.1`.
+4. **Muss jeder im Netz es erreichen?** Wenn nicht, ist das ein Fall für die Firewall.
+5. **Wer hält es aktuell?** Ein Dienst ohne Zuständigen ist ein Risiko.
+
+Bleibt nach Frage 2 keine Antwort, schalte den Dienst ab. Warte eine Woche, ob sich jemand meldet. Entferne ihn erst danach.
+
+| System | Dienst anhalten und nicht mehr starten |
+|---|---|
+| Linux mit systemd | `systemctl disable --now NAME` |
+| Windows | `Stop-Service NAME; Set-Service NAME -StartupType Disabled` |
+| macOS | Für mitgelieferte Dienste die Systemeinstellungen, Bereich „Freigaben“ |
+| OpenBSD | `rcctl stop NAME; rcctl disable NAME` |
+
+Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, ohne einen zweiten Weg hinein. Wer `sshd` anhält, während er per SSH angemeldet ist, merkt es spätestens beim nächsten Verbindungsversuch.
+
+## 4.7 Übung: Bestandsaufnahme
+
+**Ziel:** eine bewertete Liste aller lauschenden Dienste auf deinem eigenen Rechner und auf der Labormaschine `web`.
+
+**Schritt 1: Vorhersage (5 Minuten).** Schreibe *vor* dem Nachsehen auf, welche Dienste du auf deinem Rechner erwartest. Der Vergleich mit der Wirklichkeit ist der eigentliche Lerneffekt.
+
+**Schritt 2: Eigener Rechner (15 Minuten).** Führe den Befehl aus Frage 3 aus und trage jeden Dienst ein:
+
+```markdown
+| Port | Protokoll | Adresse | Programm | Wozu? | Nötig? | Von wo erreichbar? |
+|------|-----------|---------|----------|-------|--------|--------------------|
+|      |           |         |          |       |        |                    |
+```
+
+**Schritt 3: Labormaschine (10 Minuten).** Wiederhole das auf `web`. Der Container mit Juice Shop muss laufen. Wie erscheint er in der Liste?
+
+**Schritt 4: Innen und außen (10 Minuten).** Prüfe von `web` selbst und danach von `admin` aus mit `nc -vz -w 3 10.10.30.10 22`. Warum gelingt nur das eine? Denke an die Aufgabe von `fw` und an Test 3 aus Kapitel 2.
+
+**Schritt 5: Entscheiden (10 Minuten).** Beantworte die fünf Fragen aus Abschnitt 4.6 für die drei Dienste, die dich am meisten überrascht haben.
+
+**Schritt 6: Aufheben.** Speichere die Ausgabe mit Datum im Dateinamen, zum Beispiel `ports-2026-12-22.txt`. In einem Monat vergleichst du mit `diff`.
+
+<details>
+<summary>Lösungshinweise</summary>
+
+**Zu Schritt 3:** Der Container erscheint als Eintrag für `10.10.30.10:3000`. Als Programm siehst du nicht „Juice Shop“, sondern das Hilfsprogramm von Podman, das den Port in den Container weiterreicht. Bei Containern verrät dir erst `podman ps`, was wirklich dahintersteckt.
+
+**Zu Schritt 4:** Von `web` selbst gelingt die Verbindung. Von `admin` aus läuft sie in die Wartezeit, weil `fw` noch keine Pakete zwischen den Netzen weiterleitet. Der Dienst lauscht also, ist aber von dort nicht erreichbar. Beides sind verschiedene Aussagen.
+
+**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 13.
+
+</details>
+
+### So prüfst du deine Lösung
+
+- Jeder Eintrag hat ein benanntes Programm. „Unbekannt“ ist erlaubt, aber nur mit einem Datum, bis wann du es klärst.
+- Du kannst für jeden Dienst sagen, ob er auf allen Adressen oder nur auf Loopback lauscht.
+- Deine Vorhersage aus Schritt 1 steht daneben.
+
+## 4.8 Zusammenfassung
+
+- Das Netz arbeitet in Schichten. Suche Fehler von unten nach oben.
+- Eine Adresse führt zum Rechner, ein Port zum Programm.
+- Ein Verbindungsversuch kennt drei Verläufe: angenommen, abgelehnt oder keine Antwort.
+- Auf jedem System stellst du dieselben vier Fragen: Adressen, Routen, lauschende Dienste, bestehende Verbindungen.
+- `0.0.0.0` heißt: für alle offen. `127.0.0.1` heißt: nur für mich.
+- Lauschen und erreichbar sein sind zwei verschiedene Dinge. Prüfe innen *und* außen.
+- Ein Dienst, dessen Zweck niemand kennt, wird abgeschaltet.
+
+### Kontrollfragen
+
+1. `nc` meldet *Connection refused*. Ist der Zielrechner eingeschaltet?
+2. Eine Datenbank lauscht auf `127.0.0.1:5432`. Kann ein Kollege vom Nachbarrechner aus zugreifen?
+3. Warum genügt es nicht, einen Rechner nur für IPv4 abzusichern?
+4. Du findest einen Dienst an Port 443. Ist es sicher ein Webserver?
+
+<details>
+<summary>Antworten</summary>
+
+1. Ja, in aller Regel. Die Ablehnung hat jemand gesendet, meist der Rechner selbst. Manche Firewalls lehnen allerdings stellvertretend ab.
+2. Nein. Diese Adresse ist nur vom selben Rechner aus erreichbar.
+3. Viele Geräte sind zusätzlich über IPv6 erreichbar. Eine Regel, die nur IPv4 kennt, wirkt dort nicht.
+4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 7.
+
+</details>
+
+### Neue Begriffe
+
+Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+
+### Ausblick
+
+Du weißt jetzt, welche Türen es gibt. Kapitel 5 beschäftigt sich mit den Schlössern: wie Verschlüsselung funktioniert, woran man einen echten Server erkennt und warum ein Passwort allein selten genügt.
+
+## Quellen
+
+1. Microsoft: Get-NetTCPConnection, <https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection>
+2. OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
+3. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
+
+Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Labornetzes und können bei dir in Einzelheiten abweichen.

@@ -1,35 +1,39 @@
-# Buch bauen: make help
+# Build the book: make help
 NAME     := it-sicherheit
 OUT      := build
-CHAPTERS := $(sort $(filter-out 00-%,$(wildcard [0-9][0-9]-*.md)))
-IMAGES   := $(wildcard [0-9][0-9]-*.svg)
+CHAPTERS := $(sort $(wildcard chapters/*/content/*.md))
+IMAGES   := $(sort $(wildcard chapters/*/images/*.svg))
+DIAGRAMS := $(sort $(wildcard chapters/*/scripts/diagrams.py))
+GLOSSARY := chapters/21-glossar/scripts/glossary.py
 
 PANDOC   ?= pandoc
+PYTHON   ?= python3
 PDFENGINE ?= xelatex
 
-COMMON   := --from=markdown+lists_without_preceding_blankline \
-            --metadata-file=metadata.yaml --lua-filter=tools/buch.lua \
-            --resource-path=. --standalone
-DEPS     := $(CHAPTERS) $(IMAGES) metadata.yaml tools/buch.lua Makefile
+# rebase_relative_paths: image links are relative to the chapter file
+COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_paths \
+            --metadata-file=metadata.yaml --lua-filter=tools/book.lua \
+            --standalone
+DEPS     := $(CHAPTERS) $(IMAGES) metadata.yaml tools/book.lua Makefile
 
-# Formatvorlagen: in Word bzw. LibreOffice öffnen und die Stile ändern
+# Style templates: open them in Word or LibreOffice and change the styles
 REFDOCX  := tools/reference.docx
 REFODT   := tools/reference.odt
 
-.PHONY: all html docx odt pdf check offen release clean help
+.PHONY: all html docx odt pdf check open-marks diagrams glossary release clean help
 .DELETE_ON_ERROR:
 
-all: html docx odt pdf        ## Alle vier Formate bauen
-html: $(OUT)/$(NAME).html     ## Eine HTML-Datei mit eingebetteten Bildern
+all: html docx odt pdf        ## Build all four formats
+html: $(OUT)/$(NAME).html     ## One HTML file with embedded images
 docx: $(OUT)/$(NAME).docx     ## Word
 odt:  $(OUT)/$(NAME).odt      ## LibreOffice
-pdf:  $(OUT)/$(NAME).pdf      ## PDF über LaTeX
+pdf:  $(OUT)/$(NAME).pdf      ## PDF through LaTeX
 
 $(OUT):
 	mkdir -p $@
 
-$(OUT)/$(NAME).html: $(DEPS) tools/buch.css | $(OUT)
-	$(PANDOC) $(COMMON) --embed-resources --css=tools/buch.css -o $@ $(CHAPTERS)
+$(OUT)/$(NAME).html: $(DEPS) tools/book.css | $(OUT)
+	$(PANDOC) $(COMMON) --embed-resources --css=tools/book.css -o $@ $(CHAPTERS)
 
 $(OUT)/$(NAME).docx: $(DEPS) $(REFDOCX) | $(OUT)
 	$(PANDOC) $(COMMON) --reference-doc=$(REFDOCX) -o $@ $(CHAPTERS)
@@ -40,23 +44,30 @@ $(OUT)/$(NAME).odt: $(DEPS) $(REFODT) | $(OUT)
 $(OUT)/$(NAME).pdf: $(DEPS) tools/pdf.tex | $(OUT)
 	$(PANDOC) $(COMMON) --number-sections -M toc-depth=1 --pdf-engine=$(PDFENGINE) -H tools/pdf.tex -o $@ $(CHAPTERS)
 
-check:                        ## Fehlende Bilder und kaputte SVG finden
+check:                        ## Find missing images and broken SVG files
 	@fail=0; \
-	for img in $$(grep -hoE '\]\([^)]+\.svg\)' $(CHAPTERS) | sed 's/^](//; s/)$$//' | sort -u); do \
-	  [ -f "$$img" ] || { echo "Bild fehlt: $$img"; fail=1; }; done; \
+	for md in $(CHAPTERS); do \
+	  for img in $$(grep -oE '\]\([^)]+\.svg\)' "$$md" | sed 's/^](//; s/)$$//' | sort -u); do \
+	    [ -f "$$(dirname "$$md")/$$img" ] || { echo "Missing image: $$img in $$md"; fail=1; }; done; done; \
 	for svg in $(IMAGES); do \
-	  rsvg-convert "$$svg" >/dev/null || { echo "SVG defekt: $$svg"; fail=1; }; done; \
-	[ $$fail -eq 0 ] && echo "Bilder in Ordnung"; exit $$fail
+	  rsvg-convert "$$svg" >/dev/null || { echo "Broken SVG: $$svg"; fail=1; }; done; \
+	[ $$fail -eq 0 ] && echo "Images are fine"; exit $$fail
 
-offen:                        ## Offene [PRÜFEN]-Stellen auflisten
-	@grep -nE '\[PRÜFEN' $(CHAPTERS) || echo "Keine offenen Stellen"
+open-marks:                   ## List open [PRÜFEN] marks
+	@grep -nE '\[PRÜFEN' $(CHAPTERS) || echo "No open marks"
 
-release: check                ## Wie all, bricht aber bei offenen [PRÜFEN]-Stellen ab
-	@if grep -nE '\[PRÜFEN' $(CHAPTERS); then echo "Abbruch: offene Stellen"; exit 1; fi
+diagrams:                     ## Redraw the diagrams from the chapter scripts
+	@set -e; for script in $(DIAGRAMS); do $(PYTHON) "$$script"; done
+
+glossary:                     ## Rebuild the glossary chapter and check its terms
+	@$(PYTHON) $(GLOSSARY)
+
+release: check                ## Like all, but stops at open [PRÜFEN] marks
+	@if grep -nE '\[PRÜFEN' $(CHAPTERS); then echo "Stopped: open marks"; exit 1; fi
 	$(MAKE) all
 
-clean:                        ## Ergebnisse löschen
+clean:                        ## Delete the results
 	rm -rf $(OUT)
 
-help:                         ## Diese Übersicht
-	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z]+):.*## /\1|/' | awk -F'|' '{printf "  %-10s %s\n",$$1,$$2}'
+help:                         ## This overview
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z-]+):.*## /\1|/' | awk -F'|' '{printf "  %-11s %s\n",$$1,$$2}'

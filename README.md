@@ -5,7 +5,7 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 ## Stand
 
 - Alle 21 Kapitel sind geschrieben. Kapitel 19 behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Seine Übung ist noch nicht im Labor durchgespielt.
-- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make offen` listet sie auf. Zurzeit gibt es keine.
+- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
 - Die Befehle für den YubiKey (Kapitel 5) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
@@ -21,7 +21,9 @@ Nötig sind `make`, `pandoc`, `rsvg-convert`, XeLaTeX (mit KOMA-Script) und die 
 $ make            # HTML, Word, LibreOffice und PDF nach build/
 $ make pdf        # nur ein Format
 $ make check      # Bilder prüfen
-$ make offen      # offene Prüfstellen anzeigen
+$ make open-marks # offene Prüfstellen anzeigen
+$ make diagrams   # Diagramme neu zeichnen
+$ make glossary   # Glossar neu erzeugen
 $ make help       # alle Ziele
 ```
 
@@ -29,15 +31,25 @@ $ make help       # alle Ziele
 
 ## Aufbau
 
+Alles, was zu einem Kapitel gehört, liegt in einem Verzeichnis:
+
+```text
+chapters/09-pf-einrichten/
+├── content/09-pf-einrichten.md    Text mit Übung, Kontrollfragen und Quellen
+├── images/                        Diagramme, im Text als ../images/router.svg verlinkt
+└── scripts/diagrams.py            zeichnet die Diagramme dieses Kapitels
+```
+
 | Pfad | Inhalt |
 |---|---|
-| `01-*.md` bis `21-*.md` | Kapitel, je mit Übung, Kontrollfragen und Quellen |
-| `NN-*.svg` | Diagramme zum Kapitel NN |
+| `chapters/01-*` bis `chapters/21-*` | Die Kapitel. Das Buch folgt der Nummer am Anfang des Namens |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts und Anweisungen |
-| `tools/` | Filter, Formatvorlagen und Generatoren |
+| `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
+
+Skripte sind durchgehend englisch, mit Namen, Kommentaren und Meldungen. Texte, die im Buch erscheinen, bleiben deutsch, auch wenn sie in einem Skript stehen.
 
 Zwei Dateigruppen werden erzeugt und nicht von Hand geändert:
 
-- Diagramme ab Kapitel 3: `tools/diagramme.py` ändern, dann `python3 tools/diagramme.py`
-- `21-glossar.md`: `tools/glossar.txt` ändern, dann `python3 tools/glossar.py`. Das Skript prüft, ob die Begriffe zu den Kapiteln passen.
+- Diagramme ab Kapitel 3: `scripts/diagrams.py` im Kapitel ändern, dann `make diagrams`. Die Diagramme der Kapitel 1 und 2 sind von Hand gezeichnet.
+- Das Glossar (Kapitel 21): `chapters/21-glossar/scripts/glossary.txt` ändern, dann `make glossary`. Das Skript prüft, ob die Begriffe zu den Kapiteln passen.
