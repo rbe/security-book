@@ -254,7 +254,7 @@ Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel 14. Er kan
 
 ## 18.7 Übung: Juice Shop
 
-Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast.
+Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast. Den Browser benutzt du auf `buero`, dem Arbeitsplatz im LAN des Labors (Einrichtung in Abschnitt 2.7).
 
 > Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel 2). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
 
@@ -271,7 +271,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil B:** Für A01: Sieh dir in den Entwicklerwerkzeugen des Browsers an, welche Anfrage der Shop beim Öffnen des Warenkorbs schickt, und achte auf Zahlen darin. Für A02: Rufe Adressen auf, die es nicht gibt, und suche nach Verzeichnissen, die mehr zeigen als gedacht. Für A05: Beginne beim Anmeldeformular mit einem einzelnen Apostroph und lies die Fehlermeldung. Die offizielle Begleitlektüre von Juice Shop enthält abgestufte Hinweise und Lösungen.
+**Teil B:** Für A01: Sieh dir in den Entwicklerwerkzeugen des Browsers an (in Firefox Taste F12, Bereich „Netzwerk“), welche Anfrage der Shop beim Öffnen des Warenkorbs schickt, und achte auf Zahlen darin. Für A02: Rufe Adressen auf, die es nicht gibt, und suche nach Verzeichnissen, die mehr zeigen als gedacht. Für A05: Beginne beim Anmeldeformular mit einem einzelnen Apostroph und lies die Fehlermeldung. Die offizielle Begleitlektüre von Juice Shop enthält abgestufte Hinweise und Lösungen.
 
 **Teil C:** Typisch ist, dass ZAP fehlende Schutzeinstellungen meldet (A02), den fremden Warenkorb aber nicht.
 

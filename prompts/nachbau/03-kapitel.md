@@ -67,6 +67,7 @@ fail has a counter-check (*Gegenprobe*) that should succeed.
 | `admin` (211) | Debian 13, administration, in the LAN | 10.10.10.10 |
 | `gast` (221) | Debian 13, guest network | 10.10.20.10 |
 | `web` (231) | Debian 13 with Podman, Juice Shop on port 3000, DMZ | 10.10.30.10 |
+| `buero` (212) | Debian 13 with Xfce and Firefox, in the LAN, from chapter 16 | 10.10.10.30 |
 | `wacht` | log collector with rsyslog and OpenSMTPD, from chapter 16 | 10.10.10.20 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card

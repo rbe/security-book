@@ -311,7 +311,7 @@ Damit ist auch der fünfte Alarm aus Abschnitt 16.6 erledigt: Der Bericht nennt 
 
 **Teil B: Erkennen (45 Minuten).** Setze die Regel für Portscans um und löse sie aus. Finde dann durch Versuche heraus, ab welcher Geschwindigkeit ein Scan unentdeckt bleibt.
 
-**Teil C: Abwägen (30 Minuten).** Erzeuge Alltagsverkehr: Rufe Juice Shop im Browser auf, klicke zehn Seiten an, kopiere Dateien per SSH. Senke die Schwelle, bis der erste Fehlalarm kommt. Entscheide dich für einen Wert und begründe ihn in zwei Sätzen.
+**Teil C: Abwägen (30 Minuten).** Erzeuge Alltagsverkehr: Rufe Juice Shop auf `buero` im Browser auf (Einrichtung in Abschnitt 2.7), klicke zehn Seiten an, kopiere Dateien per SSH. Senke die Schwelle, bis der erste Fehlalarm kommt. Entscheide dich für einen Wert und begründe ihn in zwei Sätzen.
 
 **Teil D: Das Unmögliche melden (30 Minuten).** Schreibe eine Regel ohne Schwelle, die nur bei etwas anschlägt, das laut deiner Matrix nie vorkommen darf. Löse sie aus.
 
