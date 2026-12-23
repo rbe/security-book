@@ -32,6 +32,8 @@ He crossed three borders without noticing.
 - The lab in six steps on Proxmox VE: three bridges without an exit (IPv6 switched
   off on the host), OpenBSD as `fw`, a Debian template with all tools for the later
   chapters, addresses, Juice Shop with Podman, snapshots. Commands with `qm`.
+- One optional fifth machine, `buero`, with a browser, needed from chapter 16 on. It is
+  installed on `vmbr0` and then moved to the LAN.
 - Virtual machine against container, and why vulnerable apps run in a VM.
 - The proof of separation: three pings with a counter-check, a look at the bridges
   from the host, a table of causes, five lab rules.
@@ -58,6 +60,7 @@ He crossed three borders without noticing.
   - Schritt 4: Adressen vergeben
   - Schritt 5: Die verwundbare Anwendung starten
   - Schritt 6: Der Weg zurück
+  - Ab Kapitel 16: ein Arbeitsplatz mit Browser
 - 2.8 Die Trennung nachweisen
   - Wenn etwas nicht stimmt
   - Laborregeln

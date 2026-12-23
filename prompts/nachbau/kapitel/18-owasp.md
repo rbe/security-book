@@ -58,6 +58,7 @@ not help.
   einer Anfrage welches der zehn Risiken entsteht.“
 
 ## Exercise
+The browser runs on `buero` in the lab (section 2.7), never on the reader's own computer.
 Use Juice Shop as a customer, find one example each for A01, A02 and A05,
 compare with ZAP, look for traces, question a vendor.
 
