@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Heimnetz und Gastnetz</title>
+<desc id="d">Ein Router spannt zwei WLANs auf. Aus dem Heimnetz geht es ins Internet und zu Drucker und Fotos. Aus dem Gastnetz geht es nur ins Internet.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<rect x="20" y="60" width="180" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="110" y="89.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Dein Telefon</text>
+<text x="110" y="110.25" font-size="15" text-anchor="middle" fill="#0f172a">im Heimnetz</text>
+<text x="110" y="131.25" font-size="15" text-anchor="middle" fill="#0f172a">(home network)</text>
+<rect x="20" y="260" width="180" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="110" y="289.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Telefon vom Besuch</text>
+<text x="110" y="309.9" font-size="14" text-anchor="middle" fill="#0f172a">im Gastnetz</text>
+<text x="110" y="329.9" font-size="14" text-anchor="middle" fill="#0f172a">(guest network)</text>
+<rect x="310" y="60" width="130" height="290" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="375" y="199.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Router</text>
+<text x="375" y="220.75" font-size="15" text-anchor="middle" fill="#0f172a">zwei WLANs</text>
+<rect x="560" y="60" width="180" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="650" y="89.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Deine Geräte</text>
+<text x="650" y="110.25" font-size="15" text-anchor="middle" fill="#0f172a">Drucker, Fotos,</text>
+<text x="650" y="131.25" font-size="15" text-anchor="middle" fill="#0f172a">Rechner</text>
+<rect x="560" y="260" width="180" height="90" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="650" y="310.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<polyline points="200,105 306,105" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="200,305 306,305" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="440,90 556,90" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="440,125 485,125 485,285 556,285" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="440,320 556,320" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="440,235 600,235 600,156" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M589 189 L611 211 M611 189 L589 211" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+</svg>

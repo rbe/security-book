@@ -53,6 +53,7 @@ chapters/10-pf-einrichten/
 | `chapters/01-*` bis `chapters/24-*` | Die Kapitel. Das Buch folgt der Nummer am Anfang des Namens |
 | `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
+| `drafts/` | Entwürfe für neue Kapitel. Sie sind noch nicht Teil des gebauten Buchs |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt |
 | `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
 
