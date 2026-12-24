@@ -252,6 +252,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Kapitel 13*
 
+**NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Kapitel 22*
+
 **Nmap Scripting Engine** (NSE). Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen. *Kapitel 7*
 
 **Normalzustand** (baseline). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Kapitel 18*

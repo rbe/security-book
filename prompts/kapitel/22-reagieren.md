@@ -31,6 +31,9 @@ things: switch off, update, delete, hope.
 - 22.4 Melden
   A table with recipient, trigger and deadline (DSGVO 72 hours, BSI-Gesetz 24 and 72 hours
   and one month, insurance, partners).
+  - NIS-2: mehr als melden
+    The ten points of § 30 (2) BSIG with the chapter that covers each, and what § 38 asks of
+    the management. Say where the book covers a point only in part.
   - Anzeige
     Police contact points (ZAC).
   - Lösegeld
@@ -69,7 +72,8 @@ Check deadlines against the text of the laws.
 
 ## New terms
 Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence
-preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation).
+preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation),
+NIS-2 (NIS 2 Directive).
 
 ## Sources
 - NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
@@ -79,3 +83,4 @@ preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation).
 - BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
 - BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
 - BSI-Gesetz, § 28 Besonders wichtige Einrichtungen und wichtige Einrichtungen, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
+- BSI-Gesetz, § 30 und § 38, <https://www.gesetze-im-internet.de/bsig_2025/__30.html>, <https://www.gesetze-im-internet.de/bsig_2025/__38.html>
