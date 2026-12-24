@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Ablauf eines Phishing-Angriffs</title>
+<desc id="d">Der Angreifer schickt eine Nachricht. Das Opfer gibt sein Passwort auf der falschen Seite ein. Diese reicht es an die echte Seite weiter. Der Angreifer ist angemeldet.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<rect x="30" y="40" width="190" height="85" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="125" y="87.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
+<rect x="30" y="265" width="190" height="85" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="125" y="302.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Mira</text>
+<text x="125" y="323.25" font-size="15" text-anchor="middle" fill="#0f172a">liest ihre Post</text>
+<rect x="390" y="265" width="190" height="85" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="485" y="302.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Falsche Seite</text>
+<text x="485" y="323.25" font-size="15" text-anchor="middle" fill="#0f172a">sieht echt aus</text>
+<rect x="680" y="265" width="190" height="85" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="775" y="302.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Echte Seite</text>
+<text x="775" y="323.25" font-size="15" text-anchor="middle" fill="#0f172a">Postfach</text>
+<polyline points="125,125 125,261" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="140" y="188" font-size="15" text-anchor="start" fill="#0f172a">1. „Ihr Postfach ist voll,</text>
+<text x="140" y="208" font-size="15" text-anchor="start" fill="#0f172a">bitte hier anmelden“</text>
+<polyline points="220,307 386,307" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="303" y="294" font-size="15" text-anchor="middle" fill="#0f172a">2. Passwort, Code</text>
+<polyline points="580,307 676,307" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="628" y="294" font-size="15" text-anchor="middle" fill="#0f172a">3. sofort</text>
+<text x="628" y="330" font-size="15" text-anchor="middle" fill="#0f172a">weiter</text>
+<polyline points="220,82 775,82 775,261" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="500" y="69" font-size="15" text-anchor="middle" fill="#0f172a">4. meldet sich als Mira an, liest mit, schreibt an ihre Kontakte</text>
+<text x="450" y="385" font-size="15" text-anchor="middle" fill="#2f6b3a" font-weight="bold">Ein Sicherheitsschlüssel unterbricht Schritt 2: Für den falschen Namen gibt er nichts heraus</text>
+</svg>

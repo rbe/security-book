@@ -1,0 +1,433 @@
+# Kapitel 15: Große Netze absichern am Beispiel einer Hochschule
+
+**Lernziel:** Nach diesem Kapitel kannst du ein Netz mit vielen Nutzergruppen, Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und die Trennung nachweisen.
+
+**Voraussetzungen:** Kapitel 1 und 9 bis 14.
+
+> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1].
+
+## 15.1 Sechs Tage im Februar
+
+Am 14. Februar 2024 meldet sich im Netz der Berliner Hochschule für Technik (BHT) jemand mit einem gewöhnlichen Studierendenkonto an. Benutzername und Passwort stimmen, der Zugang läuft über das VPN der Hochschule. Es ist aber kein Student. Eine Erpressergruppe hat die Zugangsdaten erbeutet. Einen zweiten Faktor verlangt das VPN nicht.
+
+Was dann geschieht, hat die Hochschule in einem bemerkenswert offenen Bericht nachgezeichnet. Hier ist er stark verkürzt:
+
+| Zeitpunkt | Ereignis |
+|---|---|
+| 14.02., mittags | Die Angreifer suchen im Netz nach Freigaben und probieren Standardpasswörter. Kurz darauf sind sie per Fernsteuerung auf einem Windows-Server in einem Labor. |
+| 14.02., nachmittags | Ein zweiter Server im selben Labor folgt, dann ein Rechner in einem anderen Labor. Der Virenschutz warnt, die Angreifer klicken die Warnung weg. Sie erreicht niemanden. |
+| 15.02. | Mit einem zweiten erbeuteten Konto testen sie den Zugriff auf Dateien. Die Zugriffsrechte halten stand. |
+| 16.02. | Auf Servern des Hochschulrechenzentrums finden sie ein lokales Administratorkonto mit schwachem Passwort. Drei Server haben dasselbe. Aus dem Arbeitsspeicher des einen gewinnen sie vermutlich die Daten eines zentralen Administrators. |
+| 18.02. | Behörden warnen, aber unbestimmt. Das Rechenzentrum trennt vorsorglich die Datensicherung vom Netz. |
+| 20.02., morgens | 252 virtuelle Server werden heruntergefahren, die Verschlüsselung beginnt. Jetzt schlagen die Alarme an. Rund 45 Minuten später trennt das Rechenzentrum die Verbindung nach außen und stoppt den Angriff. |
+
+Manches lief gut: Die aus dem Internet erreichbaren Systeme waren aktuell, die Datensicherung war getrennt, die Wiederherstellung geübt. Der Bericht benennt aber auch, was den Weg geebnet hat. Drei Punkte betreffen genau dieses Kapitel:
+
+- Das **VPN** führte ohne zweiten Faktor ins interne Netz.
+- Die **Labornetze** waren nicht ausreichend voneinander und von den zentralen Servern getrennt.
+- Es gab **alte Ausnahmen** in der Firewall, einige noch aus der Corona-Zeit, andere unter dem Druck von Lehrenden entstanden.
+
+![Weg der Angreifer vom VPN über Labore zu den Servern und die Stellen, an denen Trennung ihn unterbricht](../images/angriffsweg.svg)
+
+*Abbildung 15.1: Der Weg der Angreifer. An jeder markierten Stelle hätte eine Grenze ihn unterbrochen oder sichtbar gemacht.*
+
+Dieselben Zustände findest du fast überall, wo viele Menschen mit wenig Personal gewachsene Technik betreiben. Ungewöhnlich ist, wie offen die Hochschule danach berichtet hat.
+
+## 15.2 Warum große Netze anders sind
+
+Das Planungsbüro hat zwölf Personen und eine Chefin, die entscheiden kann. Eine Hochschule hat zehntausend Personen und keine.
+
+| Eigenschaft | Folge für die Sicherheit |
+|---|---|
+| Tausende Konten, jedes Jahr ein Viertel neu | Irgendein Konto ist *immer* gestohlen. Rechne damit. |
+| Private Geräte in der Überzahl | Der Zustand der Geräte lässt sich nicht erzwingen |
+| Institute mit eigener Technik und eigenem Willen | Regeln brauchen Zustimmung, nicht nur Technik |
+| Forschung will offen zusammenarbeiten | „Alles sperren“ ist keine Antwort |
+| Messgeräte mit zwanzig Jahre altem Betriebssystem | Updates sind unmöglich, Trennung ist Pflicht |
+| Sehr verschiedene Daten | Prüfungsergebnisse und Speiseplan brauchen nicht denselben Schutz |
+| Wenig Personal | Was nicht automatisch geht, geschieht nicht |
+
+Dasselbe gilt für Kliniken, Stadtverwaltungen und größere Unternehmen.
+
+Aus der ersten Zeile folgt eine zweite Frage. In einem kleinen Netz fragst du: *Wie verhindere ich, dass jemand hineinkommt?* In einem großen fragst du zusätzlich: ***Wie weit kommt jemand, der schon drin ist?***
+
+## 15.3 Erst die Daten, dann das Netz
+
+Zeichne nicht als Erstes Zonen. Beginne mit der Frage aus Kapitel 1: Was ist uns wichtig? Dort hast du den **Schutzbedarf** mit zwei Stufen eingeteilt. Eine große Organisation unterscheidet feiner, damit nicht am Ende alles „hoch“ ist. Drei Stufen genügen. *Sehr hoch* ist dabei eine eigene Untergruppe von *hoch*, so bleibt die Einteilung mit Grundschutz++ verträglich:
+
+| Stufe | Schaden bei Verlust oder Veröffentlichung | Beispiele |
+|---|---|---|
+| normal | begrenzt | Vorlesungsfolien, Website, Raumplan |
+| hoch | beträchtlich | Prüfungsleistungen, Personalakten, unveröffentlichte Forschung |
+| sehr hoch | existenzbedrohend oder nicht wiedergutzumachen | Patientendaten der Forschung, zentrale Anmeldung, Datensicherung |
+
+Überraschend sind oft die Einträge in der letzten Zeile. Die *zentrale Anmeldung* enthält kaum schützenswerte Inhalte, öffnet aber jede andere Tür. Verwaltungssysteme der Technik selbst, also Virtualisierung, Datensicherung und Netzverwaltung, gehören immer in die höchste Stufe. Im Fall der BHT wurden die virtuellen Server über genau diese Ebene abgeschaltet.
+
+Ordne danach jede Anwendung einem Schutzbedarf und einer Nutzergruppe zu:
+
+| Anwendung | Daten | Schutzbedarf | Wer benutzt sie? | Von wo? |
+|---|---|---|---|---|
+| Lernplattform | Kurse, Abgaben | normal bis hoch | Alle | überall |
+| Prüfungsverwaltung | Noten | hoch | Verwaltung, Lehrende | Verwaltungsnetz, VPN mit zweitem Faktor |
+| Personalsystem | Personalakten | hoch | Personalabteilung | nur Verwaltungsnetz |
+| Messdatenspeicher | Forschungsdaten | je Projekt | Institut, Partner | Institut, ausgewählte Partner |
+| Virtualisierung | alles | sehr hoch | wenige Administratoren | nur Verwaltungszone der Technik |
+
+Diese Tabelle auszufüllen, ist mühsam und braucht Gespräche. Aus ihr leitest du Zonen und Regeln ab.
+
+## 15.4 Die Zonen
+
+![Zonen eines Hochschulnetzes und erlaubte Wege zwischen ihnen](../images/campus-zonen.svg)
+
+*Abbildung 15.2: Zonen einer Hochschule. Kein Nutzernetz erreicht Datenbanken oder die Verwaltung der Technik direkt.*
+
+| Zone | VLAN | Netz | Enthält |
+|---|---|---|---|
+| Verwaltung | 110 | `10.20.110.0/24` | Rechner von Prüfungsamt und Personalabteilung |
+| Studierende | 120 | `10.20.120.0/24` | Poolräume, eduroam für Studierende |
+| Labor Physik | 130 | `10.20.130.0/24` | Messrechner, auch veraltete |
+| Labor Informatik | 140 | `10.20.140.0/24` | Wechselnde Versuchsaufbauten |
+| Server | 150 | `10.20.150.0/24` | Webproxy und Anwendungen |
+| Datenbanken | 160 | `10.20.160.0/24` | Nur von den Anwendungen erreichbar |
+| Haustechnik | 170 | `10.20.170.0/24` | Kameras, Türen, Klima |
+| Gäste | 180 | `10.20.180.0/24` | Besucher, fremdes eduroam |
+| Technikverwaltung | 190 | `10.20.190.0/24` | Virtualisierung, Sicherung, Switches, Firewalls |
+| Fernzugang Beschäftigte | 200 | `10.20.200.0/24` | VPN für Lehrende, Forschende und Verwaltung |
+| Fernzugang Studierende | 210 | `10.20.210.0/24` | VPN für Studierende |
+
+In Wirklichkeit gibt es Dutzende Labore und größere Netze. Das Muster bleibt dasselbe. Drei Entscheidungen tragen den Entwurf:
+
+**Jedes Labor ist eine eigene Zone.** Nicht „die Labore“. Ein befallener Messrechner in der Physik darf die Informatik nicht erreichen.
+
+**Der Fernzugang ist keine Abkürzung.** Wer per VPN kommt, landet in einer eigenen Zone mit den Rechten seiner *Rolle*. Deshalb gibt es zwei Zonen für den Fernzugang, nicht eine. Das VPN liest aus der zentralen Anmeldung, zu welcher Gruppe das Konto gehört, und vergibt danach eine Adresse aus dem passenden Netz. Lägen alle im selben Netz, könnte die Firewall ein Studierendenkonto nicht von dem einer Professorin unterscheiden. Studierende erreichen von zu Hause genau das, was sie auch vom Poolraum aus erreichen, und keinen Laborrechner.
+
+**Technikverwaltung ist eine Insel.** Hinein führt nur ein **Sprungrechner** (jump host): ein einzelner, streng gepflegter Rechner, an dem man sich mit persönlichem Konto und zweitem Faktor anmeldet. Von dort geht es weiter. Mit SSH ist das für die Berechtigten kein Umweg:
+
+```console
+$ ssh -J sprung.hochschule.example admin@10.20.190.20
+```
+
+### VLANs auf OpenBSD
+
+Ein **VLAN** (virtual LAN) ist ein getrenntes Netz, das sich ein Kabel mit anderen teilt. Jedes Paket trägt die Nummer seines VLANs. So genügt der Firewall ein schneller Anschluss für alle Zonen. Für jede gibt es eine Datei, hier `/etc/hostname.vlan130`:
+
+```text
+parent vio0 vnetid 130 description "Labor Physik"
+inet 10.20.130.1 255.255.255.0
+```
+
+Im Regelwerk ist `vlan130` eine Schnittstelle wie jede andere.
+
+Ein VLAN trennt nur, wenn die Switches richtig eingestellt sind. Anschlüsse in Büros und Hörsälen gehören fest zu *einem* VLAN und dürfen keine Nummern von angeschlossenen Geräten annehmen. Unbenutzte Anschlüsse sind abgeschaltet oder landen im Gästenetz.
+
+## 15.5 Das Regelwerk: zentral begrenzen, vor Ort entscheiden
+
+Ein einziges Regelwerk für zwanzig Institute kann niemand pflegen. Zwanzig unabhängige Regelwerke kann niemand verantworten. Die Lösung ist eine Aufteilung in zwei Stufen:
+
+1. **Die zentrale Stelle entscheidet beim Eingang,** welche Zonen überhaupt miteinander sprechen dürfen.
+2. **Das Institut entscheidet beim Ausgang zu seinem Netz,** wer davon tatsächlich zu welchem seiner Rechner darf.
+
+Ein Institut kann damit den zentralen Rahmen enger machen, aber nie weiter.
+
+![Hauptregelwerk mit zentralen Grenzen und je einem Anker pro Institut](../images/anker.svg)
+
+*Abbildung 15.3: Zwei Stufen. Die Anker der Institute können zentrale Grenzen nicht aufheben.*
+
+Das technische Mittel dafür sind Anker, die du aus Kapitel 11 kennst. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
+
+```text
+# --- Makros (Ausschnitt) ---
+verwaltung = "vlan110"
+studierende = "vlan120"
+physik     = "vlan130"
+informatik = "vlan140"
+server     = "vlan150"
+technik    = "vlan190"
+institute  = "{ vlan130 vlan140 }"
+vpn_besch  = "vlan200"
+vpn_stud   = "vlan210"
+nutzer     = "{ vlan110 vlan120 vlan130 vlan140 vlan200 vlan210 }"
+proxy      = "10.20.150.10"
+datenbank  = "10.20.160.10"
+
+table <kern>    const { 10.20.110.0/24, 10.20.160.0/24, 10.20.170.0/24, 10.20.190.0/24 }
+table <labore>  const { 10.20.130.0/24, 10.20.140.0/24 }
+table <gesperrt> persist
+
+set block-policy drop
+set skip on lo
+block log all
+antispoof log quick for { vlan110 vlan120 vlan130 vlan140 vlan150 vlan160 vlan170 vlan180 vlan190 vlan200 vlan210 }
+block in log quick from <gesperrt>
+
+# --- Stufe 1: zentrale Grenzen, beim Eingang ---
+# Kein Nutzernetz erreicht jemals den Kern
+block in log quick on $nutzer inet from any to <kern>
+
+# Anwendungen gibt es nur ueber den Webproxy
+pass in on $nutzer inet proto tcp to $proxy port 443                      # (10)
+pass in on $server inet proto tcp from $proxy to $datenbank port 5432     # (11)
+
+# Zwischen Laboren und vom Fernzugang der Beschaeftigten: grundsaetzlich
+# moeglich, das Zielinstitut entscheidet in Stufe 2
+pass in on { $informatik $vpn_besch } inet proto tcp to <labore>          # (12)
+
+# Technikverwaltung darf verwalten
+pass in on $technik inet proto tcp to any port 22                         # (13)
+
+# --- Stufe 2: Ausgang ---
+pass out inet
+block out log on $institute inet
+pass out on $institute inet proto tcp from $technik:network to any port 22
+anchor "institut/physik"    out on $physik
+anchor "institut/informatik" out on $informatik
+load anchor "institut/physik"    from "/etc/pf.institut.physik"
+load anchor "institut/informatik" from "/etc/pf.institut.informatik"
+```
+
+Studierende tauchen in Regel 12 nicht auf, weder mit `$studierende` noch mit `$vpn_stud`. Für sie sind die Labore gesperrt, egal was ein Institut in seine Datei schreibt. Die Physik erlaubt in ihrer eigenen Datei, was sie braucht:
+
+```text
+# /etc/pf.institut.physik, zustaendig: Prof. Lind
+messrechner = "10.20.130.10"
+pass out inet proto tcp from 10.20.140.0/24 to $messrechner port 443  # (P1) Auswertung, bis 2027-03-31
+```
+
+Zwei Einzelheiten machen die Aufteilung sicher:
+
+- Die Sperre zum Kern steht mit `quick` *vor* allem anderen. Kein Anker kann sie überstimmen.
+- Die Anker werden nur für Pakete gelesen, die *zum eigenen Netz* hinausgehen (`out on $physik`). Die Physik kann in ihrer Datei schreiben, was sie will, es betrifft nur Verkehr in ihr eigenes Labor.
+
+Geprüft und geladen wird jeder Anker einzeln, ohne die übrigen zu berühren:
+
+```console
+# pfctl -a institut/physik -nf /etc/pf.institut.physik
+# pfctl -a institut/physik -f /etc/pf.institut.physik
+```
+
+Direkten Zugang zur Firewall braucht das Institut dafür nicht. Besser reicht es Änderungen über eine Versionsverwaltung ein. Eine zweite Person liest gegen, ein Skript prüft und lädt. So hast du Freigabe, Protokoll und Rückweg in einem.
+
+### Der Nachweis: Wie weit kommt ein gestohlenes Konto?
+
+Wir haben dieses Modell nachgebaut und aus dem Netz der Studierenden gescannt. Zuerst ohne Regeln, wie in einem gewachsenen, flachen Netz, dann mit Zonen:
+
+| Ziel | Flaches Netz | Mit Zonen |
+|---|---|---|
+| Verwaltung | SSH offen | alles filtered |
+| Labor Physik | SSH offen | alles filtered |
+| Labor Informatik | SSH offen | alles filtered |
+| Server | SSH offen | nur 443 zum Webproxy |
+| Datenbanken | SSH offen | alles filtered |
+| Technikverwaltung | SSH offen | alles filtered |
+
+Aus sechs erreichbaren Zonen ist ein einziger Port geworden. Aus dem Fernzugang der Studierenden ist das Ergebnis dasselbe, auch wenn ein Institut in seinem Anker Zugriffe aus *allen* Netzen erlaubt. Mit nur einer Zone für den gesamten Fernzugang wäre der Messrechner der Physik in diesem Fall offen gewesen. Auch das haben wir gemessen. Der Angriff aus Abschnitt 15.1 wäre damit nicht unmöglich, aber er hätte schon an der ersten Station eine *Schwachstelle in einer Webanwendung* gebraucht statt nur ein Passwort.
+
+## 15.6 Anwendungen und Daten schützen
+
+### Der Webproxy als Empfang
+
+Statt jede Anwendung einzeln zu veröffentlichen, steht davor ein **vorgeschalteter Webproxy** (reverse proxy). Er nimmt alle Anfragen an und reicht sie weiter. Dort erledigst du an *einer* Stelle, was sonst zwanzigmal nötig wäre: TLS und Zertifikate, Anmeldung mit zweitem Faktor, Protokolle, Begrenzung der Anfragen. OpenBSD bringt mit `relayd` ein passendes Programm mit, verbreitet sind auch nginx, HAProxy und Caddy.
+
+### Drei Ebenen
+
+Webproxy, Anwendung und Datenbank stehen in getrennten Netzen oder schützen sich wenigstens mit Host-Firewalls voreinander. Die Datenbank nimmt nur Verbindungen der Anwendung an, die sie braucht. Wer den Webserver übernimmt, steht dann immer noch vor einer verschlossenen Tür.
+
+### Zugriff nach Rolle statt nach Standort
+
+„Aus dem Verwaltungsnetz“ ist ein schwaches Argument, wenn dort auch ein fremder Laptop stecken kann. Der Grundgedanke von **Zero Trust** lautet: Aus dem Ort im Netz folgt kein Vertrauen [2]. Jeder Zugriff wird für sich geprüft: Wer ist es, mit welchem Gerät, auf welche Anwendung?
+
+Das ist eine Richtung, kein Produkt zum Kaufen. Fang mit diesen Schritten an:
+
+1. Eine zentrale Anmeldung mit zweitem Faktor vor allen wichtigen Anwendungen.
+2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz, VPN-Gruppen nach Rolle.
+3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt 5.3).
+
+Zonen werden dadurch nicht überflüssig. Sie fangen auf, was bei der Prüfung durchrutscht.
+
+### Wo pf an Grenzen stößt
+
+pf entscheidet nach Adressen, Ports und Verbindungen. Es erkennt nicht, ob hinter Port 443 die Lernplattform oder eine Tauschbörse steckt, und kennt keine Benutzernamen, außer mit `authpf`. Brauchst du das, ergänzt du pf durch den Webproxy, durch Angriffserkennung (Kapitel 19) oder durch ein Produkt mit Anwendungserkennung. Bedenke dabei: Solche Geräte müssen verschlüsselten Verkehr aufbrechen, sind selbst Angriffsziel und an einer Hochschule ein Thema für Datenschutz und Personalrat.
+
+## 15.7 Forschungsdaten: der Sonderweg
+
+Die Astrophysik will jede Nacht 40 Terabyte von einem Teleskop holen. Durch eine Firewall, die jedes Paket prüft, geht das zu langsam. Die übliche Reaktion, eine Ausnahme „alles erlauben“ für diesen Rechner, ist die schlechteste.
+
+Bewährt hat sich ein Aufbau mit dem Namen **Science DMZ**, den das amerikanische Forschungsnetz ESnet entwickelt hat [3]. Die Idee:
+
+- Der Übertragungsrechner steht *außerhalb* der allgemeinen Firewall in einem eigenen, schnellen Netz nahe am Internetanschluss.
+- Er tut *nur* das: große Daten übertragen. Keine E-Mail, kein Browser, keine Benutzerkonten für alle.
+- Geschützt wird er durch einfache Filterlisten im Router (nur bekannte Partner, nur bestimmte Ports), durch Härtung und durch Überwachung.
+- Ins Institut gelangen die Daten von dort wie aus jeder fremden Quelle, also durch die Firewall.
+
+Auch das ist eine Zone mit eigenen Regeln und gehört in den Plan.
+
+## 15.8 Zwei Firewalls
+
+Eine Firewall für zehntausend Personen darf nicht ausfallen, auch nicht für Updates. In Kapitel 11 hast du CARP und pfsync kennengelernt. Für jede Zone gibt es eine gemeinsame Adresse, die als Gateway dient. Beide Geräte brauchen dafür eigene Adressen, zum Beispiel `.2` und `.3`, und teilen sich die `.1`. `/etc/hostname.carp130` auf dem ersten Gerät:
+
+```text
+inet 10.20.130.1 255.255.255.0 10.20.130.255 vhid 130 carpdev vlan130 pass GEHEIMNIS advskew 0
+```
+
+Auf dem zweiten steht `advskew 100`. Ein eigenes Kabel zwischen beiden überträgt die Zustände, `/etc/hostname.pfsync0`:
+
+```text
+syncdev vio3 up
+```
+
+Die Reihenfolge zählt. Mit `up syncdev vio3` meldet OpenBSD 8.0 „Device not configured“, und pfsync bleibt aus. Ob es läuft, zeigt `ifconfig pfsync0`: Dort müssen `UP` und `syncdev: vio3` stehen.
+
+Das Regelwerk aus Abschnitt 15.5 braucht für das Paar zwei weitere Zeilen, direkt nach `antispoof`:
+
+```text
+pass quick on vlan inet proto carp keep state (no-sync)
+pass quick on vio3 inet proto pfsync keep state (no-sync)
+```
+
+`vlan` steht hier für alle VLAN-Schnittstellen zusammen. Ohne die erste Zeile hört die Reserve die Meldungen der aktiven Firewall nicht. Dann halten sich *beide* für zuständig. Das `quick` ist nötig, weil sonst die spätere Sperre `block out log on $institute` auch die CARP-Meldungen in die Institutsnetze trifft. Prüfe nach dem Laden mit `ifconfig carp`, dass ein Gerät überall `MASTER` und das andere überall `BACKUP` zeigt.
+
+Damit beim Ausfall einer einzelnen Schnittstelle *alle* Zonen gemeinsam wechseln, setzt man auf beiden `net.inet.carp.preempt=1`. Sonst kann ein Gerät für die eine und das andere für die andere Zone zuständig sein, und Antworten kommen an der falschen Firewall an.
+
+Der Gewinn zeigt sich im Alltag: Updates spielst du erst auf der Reserve ein, schaltest um, prüfst und aktualisierst dann die andere. Regeln müssen auf beiden gleich sein. Verteile sie deshalb aus der Versionsverwaltung, nie von Hand.
+
+## 15.9 Der schwierige Teil: Menschen und Ausnahmen
+
+Technisch ist das alles lösbar. Schwierig wird es am Dienstag um 14 Uhr, wenn eine Professorin anruft: „Morgen kommt der Projektpartner, und nichts geht.“
+
+### Ausnahmen mit Ablaufdatum
+
+Ausnahmen wird es immer geben. Gefährlich werden sie, wenn sie bleiben. Eine **Ausnahme mit Ablaufdatum** (time-limited exception) hat immer fünf Angaben: Zweck, Person, Quelle und Ziel, Schutzmaßnahme, Ende. Trage das Ende so in die Regel ein, dass ein Programm es findet:
+
+```text
+pass out inet proto tcp from 10.20.140.0/24 to $messrechner port 443  # (P1) Auswertung, bis 2027-03-31
+```
+
+Dieses kleine Skript meldet jede Nacht, was abgelaufen ist:
+
+```sh
+#!/bin/sh
+# abgelaufen.sh: zeigt befristete Regeln, deren Datum ueberschritten ist
+heute=$(date +%Y-%m-%d)
+for f in "$@"; do
+    awk -v heute="$heute" -v datei="$f" '
+        match($0, /bis [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) {
+            datum = substr($0, RSTART + 4, 10)
+            if (datum < heute)
+                print datei ":" FNR ": abgelaufen am " datum ": " $0
+        }' "$f"
+done
+```
+
+```console
+# sh abgelaufen.sh /etc/pf.conf /etc/pf.institut.*
+```
+
+Eine Verlängerung ist erlaubt, muss aber beantragt werden. Schon dieser kleine Aufwand lässt die meisten Ausnahmen von selbst verschwinden. Genau solche Reste haben in Abschnitt 15.1 den Weg geebnet.
+
+### Alte Geräte
+
+Der Messrechner mit dem Betriebssystem von 2008 lässt sich nicht aktualisieren, weil die Software des Mikroskops nichts anderes kennt. Verbieten hilft nicht, er würde heimlich weiterlaufen. Sperre ihn stattdessen in eine eigene kleine Zone: Er darf nichts von sich aus, auf ihn darf nur ein einziger Auswertungsrechner zugreifen, und Dateien wandern über eine Zwischenablage mit Virenprüfung. Dazu ein Eintrag in der Risikoliste mit dem Namen der Person, die das Restrisiko angenommen hat.
+
+### Wer entscheidet?
+
+| Aufgabe | Institut | Rechenzentrum | Leitung |
+|---|---|---|---|
+| Bedarf melden | verantwortlich | berät | – |
+| Regeln im eigenen Anker | verantwortlich | prüft Form und Wirkung | – |
+| Zentrale Grenzen | wird gehört | verantwortlich | beschließt |
+| Ausnahme von zentralen Grenzen | beantragt | bewertet | entscheidet, übernimmt das Risiko |
+| Abschalten im Notfall | wird informiert | handelt sofort | hat es vorab erlaubt |
+
+Die letzte Zeile muss *vor* dem Notfall beschlossen sein. An der BHT vergingen zwischen dem ersten Alarm und dem Trennen der Leitung rund 45 Minuten. Wer dann erst klären muss, ob er das darf, braucht länger.
+
+## 15.10 Einführen, ohne den Betrieb zu stoppen
+
+Niemand kann ein flaches Netz über Nacht in zehn Zonen teilen. Bewährt hat sich dieser Weg:
+
+1. **Beobachten.** Lege die Zonen an, erlaube aber zunächst alles und zeichne auf: `pass in log on vlan130`. Nach vier Wochen weißt du, wer wirklich mit wem spricht.
+2. **Das Nötige erlauben.** Schreibe aus den Aufzeichnungen und Gesprächen die Regeln.
+3. **Warnen statt sperren.** Setze `pass in log` ans Ende für alles, was *noch keine* Regel hat. Jede Zeile im Protokoll ist jetzt ein Fall, den du übersehen hast.
+4. **Sperren.** Aus dem letzten `pass` wird `block`. Wähle einen Dienstag, nicht den Freitag und nicht die Prüfungszeit. Halte den Rückweg bereit.
+5. **Nächste Zone.**
+
+Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Meist heißt das: zuerst die Technikverwaltung, dann der Fernzugang mit zweitem Faktor, dann die Datenbanken, dann die Labore, eines nach dem anderen.
+
+## 15.11 Übung: Der gestohlene Zugang
+
+**Teil A: Planen (60 Minuten).** Fülle für eine Hochschule, eine Klinik oder deine eigene Organisation die Tabelle aus Abschnitt 15.3 mit mindestens acht Anwendungen aus. Leite daraus höchstens zehn Zonen und eine Matrix ab.
+
+**Teil B: Aufbauen (3 Stunden).** Lege auf Proxmox eine VLAN-fähige Brücke `vmbr40` ohne Netzwerkkarte an, mit den zusätzlichen Zeilen `bridge-vlan-aware yes` und `bridge-vids 2-4094`. Gib `fw` eine Karte daran. Sie heißt dort `vio3`, und diesen Namen setzt du in den Dateien `hostname.vlan…` hinter `parent` ein. Kopiere deine Debian-Vorlage fünfmal und hänge die Kopien mit `tag=` in fünf Zonen: Studierende, Physik, Informatik, Server, Datenbanken:
+
+```console
+# qm set 241 --net0 virtio,bridge=vmbr40,tag=120
+```
+
+Übernimm das Regelwerk aus Abschnitt 15.5, gekürzt auf diese Zonen.
+
+**Teil C: Angreifen (45 Minuten).** Du bist das gestohlene Studierendenkonto. Finde mit nmap heraus, was erreichbar ist. Schreibe den kürzesten Weg zur Datenbank auf, den du dir vorstellen kannst. Wie viele Hindernisse liegen darauf?
+
+**Teil D: Das Institut (30 Minuten).** Versuche, aus dem Anker der Physik heraus den Studierenden Zugang zu verschaffen. Gelingt es? Warum nicht?
+
+**Teil E: Ausfall (60 Minuten, für Fortgeschrittene).** Kopiere `fw` und gib beiden Firewalls eine weitere Karte an einer eigenen Brücke. Sie heißt `vio4` und steht in deinen Dateien und Regeln für pfsync an der Stelle von `vio3` aus Abschnitt 15.8. Dann richte CARP und pfsync ein und starte eine lange Dateiübertragung von der Informatik zur Physik. Schalte die aktive Firewall hart aus. Was passiert mit der Übertragung?
+
+<details>
+<summary>Lösungshinweise</summary>
+
+**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann die Zugangsdaten der Anwendung zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 21, um die Spuren in Kapitel 19.
+
+**Teil D:** Es gelingt nicht. Pakete der Studierenden an die Labore werden schon beim Eingang an `vlan120` gesperrt, denn Regel 12 nennt dieses Netz nicht. Der Anker der Physik wird für sie nie gelesen.
+
+**Teil E:** Die Übertragung stockt kurz (in unserem Test sieben Sekunden) und läuft dann weiter, weil die zweite Firewall die Zustandstabelle schon kennt. Bricht sie ab, prüfe zuerst pfsync und ob beide Geräte dasselbe Regelwerk geladen haben.
+
+</details>
+
+### So prüfst du deine Lösung
+
+- Für jede Zone ist gemessen, was aus dem Netz der Studierenden erreichbar ist.
+- Kein Nutzernetz erreicht Datenbanken oder Technikverwaltung.
+- Ein Institut kann seinen Bereich ändern, ohne einen anderen zu beeinflussen. Auch das ist getestet.
+- Jede Ausnahme hat ein Datum, und das Skript findet sie.
+
+## 15.12 Zusammenfassung
+
+- In großen Netzen ist immer irgendein Konto gestohlen. Plane danach, wie weit es reicht.
+- Zuerst Daten und Anwendungen nach Schutzbedarf ordnen, dann Zonen ziehen.
+- Jedes Labor ist eine eigene Zone, die Technikverwaltung eine Insel mit Sprungrechner.
+- Zentral wird begrenzt, vor Ort entschieden. Anker setzen das technisch durch.
+- Anwendungen stehen hinter einem Webproxy, Datenbanken hinter den Anwendungen.
+- Vertrauen folgt aus Person, Gerät und Zweck, nicht aus dem Ort im Netz.
+- Ausnahmen haben ein Ablaufdatum.
+- Eingeführt wird schrittweise: beobachten, erlauben, warnen, sperren.
+
+### Kontrollfragen
+
+1. Warum reicht es nicht, alle Labore in eine gemeinsame Zone zu legen?
+2. Ein Institut möchte seinen Messrechner direkt aus dem Internet erreichbar machen. Was bietest du stattdessen an?
+3. Weshalb steht die Sperre zum Kern mit `quick` ganz oben und nicht unten?
+4. Was hätte im Fall aus Abschnitt 15.1 ein zweiter Faktor am VPN verhindert, was nicht?
+
+<details>
+<summary>Antworten</summary>
+
+1. Dann wäre ein befallener Rechner in einem Labor sofort Nachbar aller anderen. Genau so breiteten sich die Angreifer in der Fallstudie aus.
+2. Je nach Bedarf einen Zugang über das VPN mit zweitem Faktor, eine Veröffentlichung über den Webproxy oder, bei großen Datenmengen, einen Übertragungsrechner in einer Science DMZ.
+3. Mit `quick` endet dort die Suche, und keine spätere Regel, auch kein Anker, kann sie aufheben. Unten ohne `quick` würde sie zwar auch gelten, könnte aber von einem Anker mit `quick` überholt werden.
+4. Das erbeutete Passwort allein hätte nicht gereicht. Gegen ein übernommenes Gerät oder eine Schwachstelle im VPN selbst hätte er nicht geholfen. Deshalb braucht es zusätzlich die Zonen.
+
+</details>
+
+### Neue Begriffe
+
+VLAN, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+
+### Ausblick
+
+Die Wege sind begrenzt. In der Fallstudie genügte am Ende aber auch ein schwaches Passwort auf drei Servern. Kapitel 16 kümmert sich um die Rechner selbst.
+
+## Quellen
+
+1. Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. Die Uhrzeiten im Bericht sind in UTC angegeben.
+2. NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
+3. Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
+4. OpenBSD PF User’s Guide, Abschnitte „Anchors“ und „Firewall Redundancy with CARP and pfsync“, <https://www.openbsd.org/faq/pf/>
+5. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 und NET.3.2, <https://www.bsi.bund.de>

@@ -67,7 +67,7 @@ Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat 
 
 *Abbildung 4.2: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
 
-Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 6 bis 10 baut darauf auf:
+Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 7 bis 11 baut darauf auf:
 
 - **Jemand lauscht:** Es kommt ein SYN-ACK zurück.
 - **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST). Der Rechner ist also da.
@@ -91,7 +91,7 @@ Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lasse
 | `#` | Administrator (`root`) auf diesen Systemen |
 | `PS>` | PowerShell auf Windows |
 
-Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt 15.3. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
+Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt 16.3. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
 
 ### Vier Werkzeuge für jede Gelegenheit
 
@@ -308,7 +308,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Zu Schritt 4:** Von `web` selbst gelingt die Verbindung. Von `admin` aus läuft sie in die Wartezeit, weil `fw` noch keine Pakete zwischen den Netzen weiterleitet. Der Dienst lauscht also, ist aber von dort nicht erreichbar. Beides sind verschiedene Aussagen.
 
-**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 13.
+**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 14.
 
 </details>
 
@@ -341,13 +341,13 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 1. Ja, in aller Regel. Die Ablehnung hat jemand gesendet, meist der Rechner selbst. Manche Firewalls lehnen allerdings stellvertretend ab.
 2. Nein. Diese Adresse ist nur vom selben Rechner aus erreichbar.
 3. Viele Geräte sind zusätzlich über IPv6 erreichbar. Eine Regel, die nur IPv4 kennt, wirkt dort nicht.
-4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 7.
+4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 8.
 
 </details>
 
 ### Neue Begriffe
 
-Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

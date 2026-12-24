@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Drei Arten, Passwörter anzugreifen</title>
+<desc id="d">Brute Force: viele Passwörter für ein Konto. Password Spraying: ein Passwort für viele Konten. Credential Stuffing: gestohlene Paare eines anderen Dienstes.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="152" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Brute Force</text>
+<rect x="15" y="58" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="72.5" y="85.25" font-size="15" text-anchor="middle" fill="#0f172a">123456</text>
+<rect x="15" y="128" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="72.5" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">sommer26</text>
+<rect x="15" y="198" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="72.5" y="225.25" font-size="15" text-anchor="middle" fill="#0f172a">passwort1</text>
+<rect x="200" y="128" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="245" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">jonas</text>
+<polyline points="130,80 196,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="130,150 196,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="130,220 196,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="152" y="280" font-size="15" text-anchor="middle" fill="#0f172a">viele Passwörter,</text>
+<text x="152" y="301" font-size="15" text-anchor="middle" fill="#0f172a">ein Konto</text>
+<rect x="47" y="320" width="210" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="152" y="344.25" font-size="15" text-anchor="middle" fill="#0f172a">Bremse hilft</text>
+<text x="450" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Password Spraying</text>
+<rect x="313" y="128" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="370.5" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">sommer26</text>
+<rect x="498" y="58" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="543" y="85.25" font-size="15" text-anchor="middle" fill="#0f172a">jonas</text>
+<rect x="498" y="128" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="543" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">mira</text>
+<rect x="498" y="198" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="543" y="225.25" font-size="15" text-anchor="middle" fill="#0f172a">chefin</text>
+<polyline points="428,150 494,80" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="428,150 494,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="428,150 494,220" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="450" y="280" font-size="15" text-anchor="middle" fill="#0f172a">ein Passwort,</text>
+<text x="450" y="301" font-size="15" text-anchor="middle" fill="#0f172a">viele Konten</text>
+<rect x="345" y="320" width="210" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="344.25" font-size="15" text-anchor="middle" fill="#0f172a">Bremse hilft nicht</text>
+<text x="748" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Credential Stuffing</text>
+<rect x="611" y="58" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="668.5" y="85.25" font-size="15" text-anchor="middle" fill="#0f172a">mira: Rk7…</text>
+<rect x="611" y="128" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="668.5" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">ute: w9T…</text>
+<rect x="611" y="198" width="115" height="44" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="668.5" y="225.25" font-size="15" text-anchor="middle" fill="#0f172a">jan: hallo</text>
+<rect x="796" y="58" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="841" y="85.25" font-size="15" text-anchor="middle" fill="#0f172a">mira</text>
+<rect x="796" y="128" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="841" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">ute</text>
+<rect x="796" y="198" width="90" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="841" y="225.25" font-size="15" text-anchor="middle" fill="#0f172a">jan</text>
+<polyline points="726,80 792,80" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="726,150 792,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="726,220 792,220" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="748" y="280" font-size="15" text-anchor="middle" fill="#0f172a">gestohlene Paare</text>
+<text x="748" y="301" font-size="15" text-anchor="middle" fill="#0f172a">eines anderen Dienstes</text>
+<rect x="643" y="320" width="210" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="748" y="344.25" font-size="15" text-anchor="middle" fill="#0f172a">Bremse hilft kaum</text>
+<rect x="15" y="375" width="870" height="42" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="450" y="401.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Ein zweiter Faktor hilft gegen alle drei</text>
+</svg>

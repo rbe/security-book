@@ -120,7 +120,7 @@ Das Schloss-Symbol sagt damit nur: Du sprichst verschlüsselt mit dem Inhaber *d
 
 *Abbildung 5.2: Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles verschlüsselt. Lesbar bleibt meist der Name der Website.*
 
-Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel 6 siehst du das mit eigenen Augen.
+Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel 7 siehst du das mit eigenen Augen.
 
 Erlaubt sein sollten nur TLS 1.2 und 1.3. Ältere Versionen und alle Fassungen des Vorgängers SSL sind überholt.
 
@@ -381,7 +381,7 @@ Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre di
 
 ## 5.6 YubiKey: Schlüssel zum Anfassen
 
-> **Beim ersten Lesen überspringbar,** bis auf die Einleitung und „Warum Phishing daran scheitert“. Auf diese beiden Teile verweist Kapitel 15. Der Rest lohnt sich, sobald du ein Gerät hast. Übungsteil F gehört dazu.
+> **Beim ersten Lesen überspringbar,** bis auf die Einleitung und „Warum Phishing daran scheitert“. Auf diese beiden Teile verweist Kapitel 16. Der Rest lohnt sich, sobald du ein Gerät hast. Übungsteil F gehört dazu.
 
 Alle Schlüssel dieses Kapitels sind bisher Dateien, und das ist ihre gemeinsame Schwäche. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
 
@@ -616,11 +616,11 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 
 ### Neue Begriffe
 
-Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2, Passkey. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2, Passkey. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 
-In Kapitel 6 siehst du nach, ob wirklich verschlüsselt ist, was verschlüsselt sein sollte: Du schneidest eine unverschlüsselte und eine verschlüsselte Verbindung mit und vergleichst.
+Phishing-Seite, Angreifer in der Mitte, durchprobierte Passwörter: In diesem Kapitel tauchten Angriffe nur am Rand auf. Kapitel 6 stellt die häufigsten nebeneinander und erklärt, woran du sie erkennst und was sie aufhält.
 
 ## Quellen
 

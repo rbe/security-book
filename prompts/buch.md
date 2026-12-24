@@ -7,8 +7,8 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 |---|---|
 | 1 | `00-buchplan.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures and glossary |
-| 3 | chapters 1 to 22, each from `kapitel/NN-name.md` |
-| 4 | chapter 23, the glossary |
+| 3 | chapters 1 to 23, each from `kapitel/NN-name.md` |
+| 4 | chapter 24, the glossary |
 | 5 | checked commands and sources, no open marks |
 | 6 | a book read from start to end, and a list of larger changes |
 
@@ -47,28 +47,29 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | 3 | Datenschutz und IT-Sicherheit |
 | 4 | Netzwerk und Kommandozeile |
 | 5 | Kryptografie verstehen und anwenden |
-| 6 | Netzverkehr analysieren |
-| 7 | Das eigene Netz mit nmap prüfen |
-| 8 | Firewalls verstehen und planen |
-| 9 | pf auf OpenBSD einrichten |
-| 10 | pf betreiben |
-| 11 | VPN einrichten und betreiben |
-| 12 | WLAN absichern |
-| 13 | Firewalls auf Linux, Windows und macOS |
-| 14 | Große Netze absichern am Beispiel einer Hochschule |
-| 15 | Systeme härten |
-| 16 | Datensicherung und Rücksicherung |
-| 17 | Zentrale Anmeldung und Administratorkonten |
-| 18 | Überwachen und erkennen |
-| 19 | Schwachstellen und Warnmeldungen |
-| 20 | Webanwendungen und OWASP |
-| 21 | Angriffe im Labor simulieren |
-| 22 | Reagieren und verbessern |
-| 23 | Glossar |
+| 6 | Häufige Angriffe verstehen |
+| 7 | Netzverkehr analysieren |
+| 8 | Das eigene Netz mit nmap prüfen |
+| 9 | Firewalls verstehen und planen |
+| 10 | pf auf OpenBSD einrichten |
+| 11 | pf betreiben |
+| 12 | VPN einrichten und betreiben |
+| 13 | WLAN absichern |
+| 14 | Firewalls auf Linux, Windows und macOS |
+| 15 | Große Netze absichern am Beispiel einer Hochschule |
+| 16 | Systeme härten |
+| 17 | Datensicherung und Rücksicherung |
+| 18 | Zentrale Anmeldung und Administratorkonten |
+| 19 | Überwachen und erkennen |
+| 20 | Schwachstellen und Warnmeldungen |
+| 21 | Webanwendungen und OWASP |
+| 22 | Angriffe im Labor simulieren |
+| 23 | Reagieren und verbessern |
+| 24 | Glossar |
 
-The way through the book: understand (1 to 5), see (6 and 7), protect (8 to 17), then
-monitor, test and respond (18 to 22). `NN-name` is the name of the chapter's file in
-`kapitel/`; chapter 23 is `23-glossar`. The text of a chapter is
+The way through the book: understand (1 to 6), see (7 and 8), protect (9 to 18), then
+monitor, test and respond (19 to 23). `NN-name` is the name of the chapter's file in
+`kapitel/`; chapter 24 is `24-glossar`. The text of a chapter is
 `chapters/NN-name/content/NN-name.md`.
 
 ## Rules for the whole book
@@ -105,7 +106,7 @@ monitor, test and respond (18 to 22). `NN-name` is the name of the chapter's fil
 - Everything of a chapter (content, images, scripts) lies in its folder.
 - File names, folders, comments and messages in scripts and in the Makefile are in
   English, except that chapter names, figure names and the book's own words stay German.
-- Change generated files at their source: figures in `diagrams.py`, chapter 23 in
+- Change generated files at their source: figures in `diagrams.py`, chapter 24 in
   `glossary.txt`, `intro.md` or `self-test.md`.
 - Change a term everywhere: text, figures, glossary, plan.
 - Keep keys, addresses of real systems and test workflows out of the repository.
@@ -118,11 +119,11 @@ counter-check (*Gegenprobe*) that should succeed.
 ## People and places
 - An invented planning office (*Planungsbüro*) with twelve staff. Jonas looks after its IT
   on the side. *Die Chefin* decides and pays. An external service provider looked after
-  the firewall until the opening scene of chapter 8.
+  the firewall until the opening scene of chapter 9.
 - The case study is the Akira attack on the Berliner Hochschule für Technik in February
   2024, from its public post-mortem report:
-  <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter 14
-  and used again in 15, 17, 18 and 21.
+  <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter 15
+  and used again in 6, 16, 18, 19 and 22.
 
 ## The lab (built in chapter 2, used everywhere)
 | Machine | Role | Address |
@@ -131,10 +132,10 @@ counter-check (*Gegenprobe*) that should succeed.
 | `admin` (211) | Debian, administration, in the LAN | 10.10.10.10 |
 | `gast` (221) | Debian, guest network | 10.10.20.10 |
 | `web` (231) | Debian with Podman, Juice Shop on port 3000, DMZ | 10.10.30.10 |
-| `buero` (212) | Debian with Xfce and Firefox, in the LAN, from chapter 17 | 10.10.10.30 |
-| `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter 16 | 10.10.10.40, .41 |
-| `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter 17 | 10.10.10.5 |
-| `wacht` | log collector with rsyslog and OpenSMTPD, from chapter 18 | 10.10.10.20 |
+| `buero` (212) | Debian with Xfce and Firefox, in the LAN, from chapter 18 | 10.10.10.30 |
+| `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter 17 | 10.10.10.40, .41 |
+| `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter 18 | 10.10.10.5 |
+| `wacht` | log collector with rsyslog and OpenSMTPD, from chapter 19 | 10.10.10.20 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
@@ -142,7 +143,7 @@ counter-check (*Gegenprobe*) that should succeed.
   tool adds it to the template in section 2.7.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
 - WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch office is
-  10.20.10.0/24. Chapter 14 has its own bridge and addresses.
+  10.20.10.0/24. Chapter 15 has its own bridge and addresses.
 
 ### Reference versions and how to test
 | System | Version (December 2026) | Tests |
@@ -153,7 +154,7 @@ counter-check (*Gegenprobe*) that should succeed.
 | Windows | 11 (25H2) and Server 2025 | GitHub's test machines. A temporary workflow is allowed; remove it afterwards |
 | macOS | 26 | the same |
 
-## The rule matrix (planned in 8, built in 9, extended later)
+## The rule matrix (planned in 9, built in 10, extended later)
 | No. | From | To | Allowed |
 |---|---|---|---|
 | 1 | LAN | firewall | SSH |
@@ -161,15 +162,15 @@ counter-check (*Gegenprobe*) that should succeed.
 | 3 | LAN | `web` | SSH |
 | 4 | LAN | `web` | 3000 |
 | 5 | guests | `web` | 3000 |
-| 6 | LAN | `gast` | SSH (exercise 8.9) |
-| 7 | guests | firewall | UDP 51820 (chapter 11) |
-| 8 | tunnel | `web` | SSH (chapter 11) |
-| 10 to 13 | university zones | | chapter 14 |
-| none | guests, `web` | `wacht` | TCP 514 (chapter 18) |
+| 6 | LAN | `gast` | SSH (exercise 9.9) |
+| 7 | guests | firewall | UDP 51820 (chapter 12) |
+| 8 | tunnel | `web` | SSH (chapter 12) |
+| 10 to 13 | university zones | | chapter 15 |
+| none | guests, `web` | `wacht` | TCP 514 (chapter 19) |
 
 Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
 `block log all`, `antispoof`, the table `<gesperrt>` (later also `<rateversuche>`), rule
-numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section 9.6. New
+numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section 10.6. New
 rules are loaded with a lifeline that restores `pf.conf.gut` after 120 seconds.
 
 ## Terms that must not vary
@@ -191,7 +192,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 23 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 24 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (1 page = about 300 words; for information, not a limit). Take them from the
    chapter files and from step 4.
@@ -209,6 +210,8 @@ Required items:
 - firewalls: concepts, planning, setup, administration, command line
 - VPN, Wi-Fi, and a large network with many user groups
 - Schutzziele, Schutzbedarf, Schutzklassen and Grundschutz++; vulnerability advisories
+- the most common attacks on users and networks, each with a text and a diagram: phishing,
+  ransomware, brute force, man-in-the-middle, buffer overflow, zero-day, DDoS and others
 - data protection: DSGVO, BDSG, DSK, DSFA, TOM, deletion concept, rights of the data
   subjects, and one risk analysis for both views
 - TLS client certificates, GPG and YubiKey
@@ -230,7 +233,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 23 chapters in order, each with all eight details.
+1. The plan has all 24 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -262,7 +265,7 @@ chapters/NN-name/
   content/NN-name.md    the text
   images/*.svg          the figures
   scripts/diagrams.py   draws the figures of this chapter
-chapters/23-glossar/scripts/
+chapters/24-glossar/scripts/
   glossary.txt, glossary.py, intro.md, self-test.md
 tools/                  shared: svg.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
@@ -292,7 +295,7 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 | `check` | finds missing images and broken SVG files |
 | `open-marks` | lists open `[PRÜFEN` marks |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
-| `glossary` | rebuilds chapter 23 and checks its terms |
+| `glossary` | rebuilds chapter 24 and checks its terms |
 | `release` | `check`, then stops at open marks, then `all` |
 | `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
@@ -337,7 +340,7 @@ dark `#334155` (default for lines), and red and green like the box strokes.
 
 ## Glossary generator
 `glossary.txt` has one term per line: `chapter|German|English|explanation`. `glossary.py`
-builds `content/23-glossar.md` from `intro.md`, the sorted terms and `self-test.md`. It
+builds `content/24-glossar.md` from `intro.md`, the sorted terms and `self-test.md`. It
 sorts umlauts like the base letter and stops with an error when a term is missing from the
 list "Neue Begriffe" of its chapter, or the other way round.
 
@@ -360,8 +363,8 @@ Run the commands while you write, and mark what you could not run.
 ## Order and subagents
 - Write chapter 1 yourself first and show it to me. After my approval, it is the model for
   style and depth, because separate agents otherwise drift apart.
-- Write a chapter after the chapters named in its prerequisites are finished. 15, 17, 18 and
-  21 also come after 14, and 22 comes last. Finish and test the rule set of chapter 9 before you
+- Write a chapter after the chapters named in its prerequisites are finished. 16, 18, 19 and
+  22 also come after 15, and 23 comes last. Finish and test the rule set of chapter 10 before you
   start a chapter that builds on it.
 - Then use one subagent per chapter, at most 4 at the same time, because each one adds cost.
 - Give each subagent Part A, step 3, its chapter file, chapter 1, and the terms and reports
@@ -399,7 +402,7 @@ Every chapter has this shape:
    `<summary>Lösungshinweise</summary>`, then `### So prüfst du deine Lösung`.
 8. `## N.y Zusammenfassung` with a few bullets, then `### Kontrollfragen` (about five,
    answers in `<details>`), `### Neue Begriffe` (a comma-separated list that ends with
-   "Kurze Erklärungen stehen im Glossar (Kapitel 23).") and `### Ausblick` with the bridge to
+   "Kurze Erklärungen stehen im Glossar (Kapitel 24).") and `### Ausblick` with the bridge to
    the next chapter.
 9. `## Quellen`: a numbered list, cited in the text as [1], [2].
 
@@ -439,7 +442,7 @@ umfassend überprüfen lässt."
 **Report also**
 - which commands you ran on which system, and which you only took from sources
 - the open `[PRÜFEN]` marks and what each one needs
-- what later chapters must know: recurring checks for the yearly plan in chapter 22 (with the
+- what later chapters must know: recurring checks for the yearly plan in chapter 23 (with the
   section), changes to the lab or the rules, and added tools
 
 # Step 4: the glossary
@@ -450,9 +453,9 @@ chapter that explains it. A self-test shows which terms they still confuse.
 1. Read all explanations in `glossary.txt` together. One sentence per term, because a glossary
    is for looking up, not for learning.
 2. Write `intro.md`: learning goal, "keine" as prerequisite, how to read an entry, and the
-   heading "23.1 Begriffe von A bis Z".
-3. Write `self-test.md`: section 23.2 with the twelve pairs below and folded answers that name
-   the chapter, "So prüfst du deine Lösung", and 23.3 "Wie es weitergeht", a short end that
+   heading "24.1 Begriffe von A bis Z".
+3. Write `self-test.md`: section 24.2 with the twelve pairs below and folded answers that name
+   the chapter, "So prüfst du deine Lösung", and 24.3 "Wie es weitergeht", a short end that
    asks the reader to restore one file from their backup today.
 4. Run `make glossary`.
 
@@ -505,10 +508,10 @@ stays open and what it needs.
 # Step 6: edit
 
 The book reads as if one person had written it in one go. A reader who works through it from
-chapter 1 to 23 never meets a wrong reference, a contradiction, a term with two names or an
+chapter 1 to 24 never meets a wrong reference, a contradiction, a term with two names or an
 exercise that does not work.
 
-Read all chapters completely and in order, 1 to 21, as an editor. Read them yourself, because
+Read all chapters completely and in order, 1 to 23, as an editor. Read them yourself, because
 consistency shows only to somebody who has seen everything.
 
 1. Check consistency, repetition, terms and cross-references, and whether each chapter builds
@@ -533,7 +536,7 @@ consistency shows only to somebody who has seen everything.
 
 **Deliberate, leave as it is:**
 - the order of the chapters and the house style
-- the notes on what was not tested, that no lawyer reviewed chapter 3, and that chapter 21 has
+- the notes on what was not tested, that no lawyer reviewed chapter 3, and that chapter 22 has
   no instructions for breaking in
 - tested commands and outputs: do not reword them for the sake of style, because then they are
   no longer tested
@@ -544,8 +547,8 @@ consistency shows only to somebody who has seen everything.
 1. Every chapter was read completely. Name each one with the number of corrections.
 2. Points 1, 2 and 4 of step 3 hold for every chapter, and every reference to a chapter fits
    what stands there. Check the numbers with a script, the meaning by reading.
-3. The yearly plan in chapter 22 holds every recurring check that a chapter asks for.
-4. The matrix, the rule set and the proof tables agree in chapters 8 to 11, 13, 14, 18.
+3. The yearly plan in chapter 23 holds every recurring check that a chapter asks for.
+4. The matrix, the rule set and the proof tables agree in chapters 9 to 12, 14, 15, 19.
 5. `make release` builds all four formats.
 
 If you cannot tell whether something is an error or intended, put it on the list and leave the

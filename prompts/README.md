@@ -5,7 +5,7 @@ Mit diesen Prompts lässt sich das Buch neu erstellen. Es gibt nur zwei Arten:
 | Datei | Inhalt |
 |---|---|
 | [`buch.md`](buch.md) | Der Prompt für das ganze Buch: Teil A mit Entscheidungen, Regeln, Labor und festen Begriffen, danach die Schritte 1 bis 6 vom Buchplan bis zum Lektorat |
-| [`kapitel/NN-name.md`](kapitel/) | Je ein Prompt für die Kapitel 1 bis 22: Lernziel, Gliederung mit Inhalt, Abbildungen, Übung, Begriffe und Quellen |
+| [`kapitel/NN-name.md`](kapitel/) | Je ein Prompt für die Kapitel 1 bis 23: Lernziel, Gliederung mit Inhalt, Abbildungen, Übung, Begriffe und Quellen |
 
 Hier liegt von jedem Prompt nur die aktuelle Fassung. Ältere stehen in der Git-Geschichte.
 
@@ -18,16 +18,16 @@ Read Part A and step 1 of prompts/buch.md and do step 1.
 ```
 
 ```text
-Read Part A and step 3 of prompts/buch.md, then prompts/kapitel/08-firewalls-planen.md,
-and write chapter 8.
+Read Part A and step 3 of prompts/buch.md, then prompts/kapitel/09-firewalls-planen.md,
+and write chapter 9.
 ```
 
 ## Was du erwarten kannst
 
 - **Dasselbe Buch, nicht derselbe Wortlaut.** Aufbau, Themen, Beispiele, Labor, Diagramme und Quellen sind festgelegt. Die Sätze schreibt das Modell jedes Mal neu.
-- **Die Prompts beschreiben den Stand vom 23. Dezember 2026.** Versionen, Gesetze und Links ändern sich. Schritt 5 nennt, was zuerst nachzusehen ist.
+- **Die Prompts beschreiben den Stand vom 24. Dezember 2026.** Versionen, Gesetze und Links ändern sich. Schritt 5 nennt, was zuerst nachzusehen ist.
 - **Zum Prüfen der Befehle** braucht es OpenBSD, Proxmox VE, Windows und macOS. Was beim Schreiben nicht lief, prüft Schritt 5.
-- **Kapitel 21 bleibt ohne Anleitungen zum Eindringen.** Ein Sicherheitsfilter hat solche Teile beim ersten Mal gestoppt. Der Prompt ist darauf eingestellt.
+- **Kapitel 22 bleibt ohne Anleitungen zum Eindringen.** Ein Sicherheitsfilter hat solche Teile beim ersten Mal gestoppt. Der Prompt ist darauf eingestellt.
 - **Der Nachbau ist nicht erprobt.** Die Prompts sind aus dem fertigen Buch, seinen Entscheidungen und früheren Fassungen abgeleitet und mit dem Buch verglichen. Das Buch wurde damit noch nicht neu erzeugt.
 
 ## Aktuell halten

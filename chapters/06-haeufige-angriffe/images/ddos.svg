@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">DDoS-Angriff</title>
+<desc id="d">Der Angreifer steuert ein Botnetz. Dessen Verkehr füllt die Leitung zur Firewall. Die Anfrage der Kundin kommt nicht durch. Nur der Anbieter vor der Leitung kann filtern.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<rect x="15" y="130" width="120" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="75" y="170.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
+<rect x="200" y="30" width="120" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="260" y="60.25" font-size="15" text-anchor="middle" fill="#0f172a">Kamera</text>
+<polyline points="135,165 196,55" fill="none" stroke="#9b2c1f" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<polyline points="320,55 401,140" fill="none" stroke="#9b2c1f" stroke-width="4" marker-end="url(#r)"/>
+<rect x="200" y="102" width="120" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="260" y="132.25" font-size="15" text-anchor="middle" fill="#0f172a">Router</text>
+<polyline points="135,165 196,127" fill="none" stroke="#9b2c1f" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<polyline points="320,127 401,156" fill="none" stroke="#9b2c1f" stroke-width="4" marker-end="url(#r)"/>
+<rect x="200" y="174" width="120" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="260" y="204.25" font-size="15" text-anchor="middle" fill="#0f172a">PC</text>
+<polyline points="135,165 196,199" fill="none" stroke="#9b2c1f" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<polyline points="320,199 401,172" fill="none" stroke="#9b2c1f" stroke-width="4" marker-end="url(#r)"/>
+<rect x="200" y="246" width="120" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="260" y="276.25" font-size="15" text-anchor="middle" fill="#0f172a">Fernseher</text>
+<polyline points="135,165 196,271" fill="none" stroke="#9b2c1f" stroke-width="1.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<polyline points="320,271 401,188" fill="none" stroke="#9b2c1f" stroke-width="4" marker-end="url(#r)"/>
+<text x="260" y="330" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Botnetz</text>
+<rect x="405" y="105" width="120" height="120" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="465" y="159.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anbieter</text>
+<text x="465" y="180.75" font-size="15" text-anchor="middle" fill="#0f172a">kann filtern</text>
+<rect x="525" y="130" width="140" height="70" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="595" y="161" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Leitung</text>
+<text x="595" y="181" font-size="15" text-anchor="middle" fill="#9b2c1f" font-weight="bold">voll</text>
+<rect x="665" y="120" width="90" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="710" y="170.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall</text>
+<rect x="800" y="120" width="90" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="845" y="170.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<polyline points="755,165 796,165" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="200" y="350" width="120" height="50" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="260" y="380.25" font-size="15" text-anchor="middle" fill="#0f172a">Kundin</text>
+<polyline points="320,375 465,375 465,262" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<path d="M454 235 L476 257 M476 235 L454 257" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="490" y="380" font-size="15" text-anchor="start" fill="#0f172a" font-style="italic">kommt nicht mehr durch</text>
+<text x="710" y="240" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">sperrt zu spät</text>
+</svg>

@@ -1,0 +1,409 @@
+# Kapitel 6: Häufige Angriffe verstehen
+
+**Lernziel:** Nach diesem Kapitel kannst du die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und zu jedem die Maßnahme finden, die ihn aufhält.
+
+**Voraussetzungen:** Kapitel 1, 4 und 5. Für Teil B der Übung brauchst du die Labormaschinen `admin` und `fw` aus Kapitel 2.
+
+> **Zum Stand:** Dieses Kapitel erklärt, wie Angriffe funktionieren, damit du sie erkennst und abwehrst. Anleitungen zum Durchführen enthält es nicht. Die Ausgaben in den Abschnitten 6.5 und 6.6 stammen aus eigenen Versuchen unter Linux. `arp -a` und `ifconfig` wurden für dieses Kapitel nicht erneut ausgeführt.
+
+## 6.1 Elf Kästchen
+
+Ein großer Auftraggeber schickt dem Planungsbüro einen Fragebogen. „Sind Sie gegen folgende Angriffe geschützt?“ Darunter stehen elf Wörter, von Phishing über Brute Force bis Zero-Day, jedes mit einem Kästchen für „ja“ und einem für „nein“.
+
+Jonas setzt elfmal „ja“. Das Büro hat schließlich eine Firewall. Beim Mittagessen fragt die Chefin, was ein Pufferüberlauf sei und was die Firewall dagegen tue. Jonas weiß es nicht. Am Nachmittag geht er die Liste noch einmal durch und schreibt zu jedem Wort einen Satz: Was geschieht dabei, und was hält es bei uns auf? Nach einer Stunde stehen vier Kreuze bei „ja“, drei bei „nein“, und vier Kästchen sind leer, weil die Frage so nicht zu beantworten ist.
+
+Für diese Stunde ist das Kapitel gedacht. Es stellt die häufigsten Angriffe nebeneinander und sagt zu jedem dasselbe: wie er funktioniert, woran du ihn merkst, was schützt und wo im Buch die Abwehr steht. Du musst dir nicht alles merken. Komm zurück, wenn dir eines der Wörter in einer Meldung oder einem Fragebogen begegnet.
+
+## 6.2 Fünf Stellen, an denen Angriffe ansetzen
+
+Die vielen Namen lassen sich nach einer einzigen Frage ordnen: *Was wird überlistet?*
+
+![Fünf Ansatzpunkte zwischen Mensch und Server: Mensch, Konto, Weg, Programm und Erreichbarkeit, darunter die passenden Angriffe](../images/ansatzpunkte.svg)
+
+*Abbildung 6.1: Ein Mensch meldet sich an, die Daten reisen durchs Netz, ein Programm verarbeitet sie. An jeder Station setzt eine andere Gruppe von Angriffen an.*
+
+| Stelle | Der Angreifer nutzt aus | Abschnitt |
+|---|---|---|
+| **Mensch** | Vertrauen, Eile, Hilfsbereitschaft | 6.3 |
+| **Konto** | schwache oder mehrfach verwendete Passwörter | 6.4 |
+| **Weg** | dass sich im Netz jeder als jemand anderes ausgeben kann | 6.5 |
+| **Programm** | Fehler beim Verarbeiten von Eingaben | 6.6 |
+| **Erreichbarkeit** | dass jede Leitung und jeder Rechner Grenzen hat | 6.7 |
+
+Eine Firewall arbeitet vor allem beim Weg. Sie entscheidet, wer überhaupt mit wem sprechen darf. Eine erlaubte Verbindung lässt sie durch, auch wenn am anderen Ende ein gestohlenes Passwort eingetippt wird.
+
+Welche Stelle am häufigsten nachgibt, ändert sich. Der Jahresbericht DBIR von Verizon führte 2026 zum ersten Mal ausgenutzte Schwachstellen als häufigsten Einstieg, mit 31 Prozent der untersuchten Einbrüche. In den Jahren davor lagen gestohlene Zugangsdaten vorn [1, 3]. Aus solchen Zahlen kannst du nicht ablesen, was *dein* Netz trifft. Sie zeigen aber, dass du dich nicht auf eine der fünf Stellen beschränken kannst.
+
+## 6.3 Angriffe auf Menschen
+
+Wer einen Menschen dazu bringt, die Tür zu öffnen, braucht kein Werkzeug. Dieses Überreden heißt **Social Engineering**. Es nutzt Eigenschaften, die im Alltag erwünscht sind: Hilfsbereitschaft, Vertrauen, Respekt vor Vorgesetzten [2].
+
+### Phishing
+
+Beim **Phishing** gibt sich eine Nachricht oder Website als vertraute Stelle aus, um an Zugangsdaten zu kommen. Der Anlass ist fast immer eilig: Das Postfach sei voll, das Paket hänge fest, das Konto werde gesperrt.
+
+![Ablauf eines Phishing-Angriffs in vier Schritten von der Nachricht bis zum Missbrauch des Kontos](../images/phishing.svg)
+
+*Abbildung 6.2: Die falsche Seite reicht die Eingaben sofort an die echte weiter. Das Opfer landet oft wirklich in seinem Postfach und bemerkt nichts.*
+
+Der Kanal wechselt, die Masche bleibt:
+
+| Name | Kanal | Beispiel |
+|---|---|---|
+| Phishing | E-Mail an viele | „Ihr Postfach ist voll“ |
+| Spear-Phishing | E-Mail an eine bestimmte Person | Bezug auf ein echtes Projekt, vorher auf der Website nachgelesen |
+| Smishing | SMS oder Messenger | „Ihr Paket konnte nicht zugestellt werden“ |
+| Vishing | Anruf | „Hier ist die IT, wir brauchen kurz Ihren Code“ |
+| Quishing | QR-Code auf Brief, Aushang oder Parkautomat | Der Code führt auf eine falsche Seite, und das Telefon zeigt kaum etwas von der Adresse |
+| Chef-Betrug | E-Mail oder Anruf im Namen der Leitung | „Bitte heute noch überweisen, vertraulich“ |
+
+**Woran du es merkst:** Die Adresse in der Adresszeile ist eine andere. Der Passwortmanager bietet kein Passwort an, weil er den Namen der Seite vergleicht und sich von Logos nicht beeindrucken lässt. Auf der Gegenseite fallen Anmeldungen aus ungewohnten Ländern auf.
+
+**Was schützt:** Ein Sicherheitsschlüssel oder Passkey unterschreibt nur für die echte Website (Abschnitt 5.6). Der Passwortmanager hilft aus demselben Grund. Gegen den Chef-Betrug hilft die Rückrufregel in Abschnitt 16.7, wo es auch um Filter und gefälschte Absender geht.
+
+### Schadsoftware und Erpressung
+
+**Schadsoftware** (malware) ist jedes Programm, das gegen den Willen des Besitzers arbeitet. Hinein kommt sie als Anhang, als Download, über eine Schwachstelle oder mit dem Konto eines Kollegen. Die teuerste Sorte ist **Erpressungssoftware** (ransomware). Sie verschlüsselt Daten und verlangt Geld für den Schlüssel. Im DBIR 2026 kam sie in 48 Prozent der Einbrüche vor [3].
+
+![Fünf Schritte eines Erpressungsangriffs: Einstieg, Ausbreitung, Kopieren, Sicherung löschen, Verschlüsseln](../images/erpressung.svg)
+
+*Abbildung 6.3: Die Verschlüsselung ist der letzte Schritt. Vorher liegen oft Tage, in denen sich der Angriff bemerken und stoppen lässt.*
+
+Viele Gruppen kopieren die Daten, bevor sie verschlüsseln, und drohen zusätzlich mit der Veröffentlichung. Eine Datensicherung rettet dann den Betrieb, aber nicht die Vertraulichkeit.
+
+Eine jüngere Masche heißt **ClickFix**. Eine Website behauptet, etwas sei defekt oder du müsstest beweisen, dass du ein Mensch bist. Dazu sollst du eine Tastenkombination drücken und etwas einfügen. Eingefügt wird ein Befehl, den die Seite vorher in die Zwischenablage gelegt hat, und du startest die Schadsoftware selbst. Weil ein Mensch den Befehl eingibt, rutscht der Angriff durch manchen automatischen Schutz [4]. Die Regel dagegen ist kurz: *Keine echte Website verlangt, dass du einen Befehl einfügst.*
+
+**Woran du es merkst:** Der Virenschutz meldet sich oder ist plötzlich abgeschaltet. Ein Rechner spricht nachts mit unbekannten Zielen. Viele Dateien ändern sich in kurzer Zeit.
+
+**Was schützt:** Benutzer ohne Administratorrechte, enge Schreibrechte auf dem gemeinsamen Laufwerk und gesperrte Makros (Kapitel 16), getrennte Zonen (Kapitel 9) und eine Datensicherung, die der Angreifer nicht löschen kann (Kapitel 17).
+
+## 6.4 Angriffe auf Konten
+
+Mit einem gültigen Passwort ist ein Einbruch eine normale Anmeldung. Angreifer kommen auf drei Arten daran, ohne jemanden zu fragen.
+
+![Drei Muster nebeneinander: viele Passwörter für ein Konto, ein Passwort für viele Konten, gestohlene Paare auf einer anderen Website](../images/passwortangriffe.svg)
+
+*Abbildung 6.4: Dieselbe Anmeldeseite, drei Muster. Eine Sperre nach zehn Fehlversuchen stoppt nur das linke.*
+
+- **Brute Force** heißt „rohe Gewalt“. Ein Programm probiert Passwörter der Reihe nach durch. Meist beginnt es mit Listen beliebter Passwörter, denn alle Kombinationen durchzugehen dauert länger.
+- **Password Spraying** dreht das um: *ein* verbreitetes Passwort, probiert bei *vielen* Konten. Jedes Konto sieht nur einen Fehlversuch, und keine Sperre greift.
+- **Credential Stuffing** rät gar nicht. Es benutzt Paare aus Name und Passwort, die bei einem *anderen* Dienst gestohlen wurden, und probiert sie bei dir [5]. Es gelingt genau dann, wenn jemand ein Passwort zweimal verwendet hat.
+
+### Vor der Tür oder zu Hause
+
+Ob Durchprobieren gelingt, hängt davon ab, *wo* es geschieht. An einer Anmeldeseite bestimmst du das Tempo. Hat der Angreifer dagegen die Datenbank mit den Hashes gestohlen (Abschnitt 5.7) oder eine WLAN-Anmeldung mit WPA2 aufgezeichnet (Abschnitt 13.2), rechnet er auf eigenen Geräten, und niemand bremst ihn. Bei einem Passwort aus acht Kleinbuchstaben und Ziffern gibt es 36⁸ Möglichkeiten, rund 2,8 Billionen:
+
+| Wo wird probiert? | Angenommenes Tempo | Dauer für alle Möglichkeiten |
+|---|---|---|
+| An der Anmeldeseite, mit Bremse | 10 Versuche je Minute | rund 540.000 Jahre |
+| Gestohlener Hash, schnelles Verfahren | 10 Milliarden je Sekunde | knapp 5 Minuten |
+| Gestohlener Hash, langsames Verfahren | 1.000 je Sekunde | rund 90 Jahre |
+
+Mit jedem weiteren Zeichen dauert es 36-mal so lange. Deshalb schlägt Länge die Sonderzeichen. Die Tabelle gilt nur für zufällige Passwörter: `sommer26` findet jedes Programm, das mit Wörtern und Jahreszahlen anfängt.
+
+**Woran du es merkst:** an vielen Fehlversuchen bei einem Konto, beim Spraying an einzelnen Fehlversuchen bei vielen Konten. Beim Credential Stuffing siehst du viele unbekannte Benutzernamen und dazwischen vereinzelte Erfolge.
+
+**Was schützt:** ein zweiter Faktor, gegen alle drei Muster zugleich. OWASP nennt ihn mit Abstand die beste Abwehr [5]. Dazu kommt ein eigenes Passwort je Dienst. SSH nimmt am besten gar keine Passwörter an (Abschnitt 5.4). Die Bremse für zu viele Verbindungen baust du in Abschnitt 11.4, den Alarm in Kapitel 19.
+
+## 6.5 Angriffe auf den Weg
+
+Beim Man-in-the-Middle-Angriff aus Abschnitt 5.3 sitzt jemand zwischen zwei Seiten und gibt sich jeder gegenüber als die andere aus. Er kann mitlesen und verändern.
+
+![Oben die gedachte direkte Verbindung, unten der Umweg über den Angreifer, dazu das Ergebnis mit und ohne geprüftes Zertifikat](../images/mitm.svg)
+
+*Abbildung 6.5: Der Angreifer braucht zwei Dinge: einen Platz in der Mitte und ein Opfer, das die Gegenseite nicht prüft.*
+
+Offen blieb in Kapitel 5, wie er in die Mitte *kommt*. Dafür gibt es drei verbreitete Wege. Alle beruhen darauf, dass Rechner einer Auskunft glauben, die sie nicht prüfen.
+
+### ARP-Spoofing: die falsche Hausnummer im eigenen Netz
+
+Innerhalb eines Netzes braucht ein Rechner zur IP-Adresse des Nachbarn dessen Hardwareadresse. Er ruft deshalb in die Runde: „Wer hat 10.10.10.1?“ Das zugehörige Protokoll heißt **ARP** (Address Resolution Protocol). Wer antwortet, dem wird geglaubt, denn ARP kennt keine Unterschrift. Beim **ARP-Spoofing** antwortet der Angreifer ungefragt: „Die 10.10.10.1 bin ich.“
+
+![Links die richtige Zuordnung zur Firewall, rechts die gefälschte Antwort, die den Verkehr zum Angreifer lenkt](../images/arp-spoofing.svg)
+
+*Abbildung 6.6: Eine einzige falsche Zuordnung genügt, und der gesamte Verkehr ins Internet nimmt den Umweg.*
+
+Der Angreifer muss dafür schon *im selben Netz* sein, etwa als Gast im WLAN oder auf einem übernommenen Rechner. Über eine Firewall hinweg funktioniert es nicht, weil ARP das eigene Netz nie verlässt.
+
+**Woran du es merkst:** Die Hardwareadresse des Gateways ändert sich, obwohl niemand ein Gerät getauscht hat. Oder zwei IP-Adressen haben plötzlich dieselbe. Nachsehen kannst du mit einem Befehl:
+
+```console
+$ ip neigh show 10.10.10.1
+10.10.10.1 dev ens18 lladdr 1e:63:61:80:b9:ef REACHABLE
+```
+
+**Was schützt:** Verschlüsselung mit geprüfter Gegenseite macht den Platz in der Mitte wertlos. Zonen halten Fremde aus dem Netz der Arbeitsplätze heraus (Kapitel 9 und 13). Größere Switches können falsche Antworten verwerfen. Die Funktionen heißen *DHCP Snooping* und *Dynamic ARP Inspection* [6].
+
+### DNS-Spoofing: das falsche Telefonbuch
+
+DNS übersetzt Namen in Adressen. Beim **DNS-Spoofing** bekommt der Rechner eine falsche Übersetzung und geht ahnungslos zur falschen Adresse. In der Adresszeile steht dabei der *richtige* Name.
+
+![Drei Stellen, an denen die Antwort auf eine DNS-Frage verfälscht werden kann: Einstellung im Router, Antwort unterwegs, Eintrag beim Anbieter der Domain](../images/dns-spoofing.svg)
+
+*Abbildung 6.7: Die Frage ist harmlos, die Antwort kann an drei Stellen verfälscht werden.*
+
+- **Die Einstellung ist verändert.** Wer in den Router hineinkommt, trägt dort einen eigenen DNS-Server ein. Ein ab Werk gesetztes Passwort genügt dafür.
+- **Die Antwort ist gefälscht.** Der Namensserver nimmt die erste Antwort an, die zu seiner Frage passt. Fälscher müssen schneller sein und unter anderem Kennnummer und Port treffen. Deshalb wählen Namensserver beides zufällig [7].
+- **Der Eintrag selbst ist falsch,** weil jemand das Konto beim Verwalter der Domain übernommen hat. Dann bekommen *alle* die falsche Auskunft (Abschnitt 16.8).
+
+**Woran du es merkst:** an einer Zertifikatswarnung auf einer Seite, die gestern noch in Ordnung war. Zwei verschiedene Namensserver geben unterschiedliche Antworten. Das allein beweist noch nichts, denn große Anbieter verteilen ihre Besucher absichtlich.
+
+**Was schützt:** Das Zertifikat deckt den Schwindel auf, denn für den richtigen Namen bekommt der Angreifer in den ersten beiden Fällen normalerweise keines. Im dritten Fall schon: Wer die Domain beherrscht, kann sich ein gültiges ausstellen lassen. Dagegen hilft ein zweiter Faktor für das Domainkonto. **DNSSEC** ergänzt DNS um digitale Signaturen, sodass ein prüfender Namensserver die Fälschung unterwegs erkennt. Beide Seiten müssen es eingerichtet haben.
+
+### Der falsche Zugangspunkt
+
+Im Funk ist es am einfachsten. Der Angreifer spannt ein WLAN mit einem bekannten Namen auf, und Geräte verbinden sich oft von selbst.
+
+![Zwei WLANs mit demselben Namen, der Laptop wählt das stärkere Signal des Angreifers](../images/falsches-wlan.svg)
+
+*Abbildung 6.8: Ein Netzname ist kein Ausweis. Das Gerät sieht zweimal denselben Namen und nimmt das stärkere Signal.*
+
+**Woran du es merkst und was schützt,** steht in Abschnitt 13.4. Unterwegs gilt: In einem fremden WLAN schützt dich HTTPS, wenn du Warnungen ernst nimmst, oder das VPN aus Kapitel 12.
+
+> **Merksatz:** Du kannst nicht verhindern, dass jemand in der Mitte sitzt. Du kannst dafür sorgen, dass es ihm nichts nützt: verschlüsseln *und* die Gegenseite prüfen.
+
+## 6.6 Angriffe auf Programme
+
+Ein Programm erwartet eine bestimmte Eingabe und bekommt eine andere. Behandelt es sie falsch, tut es Dinge, die niemand vorgesehen hat. Die beiden ersten Angriffe dieses Abschnitts sind Spielarten dieses einen Fehlers.
+
+### Pufferüberlauf
+
+Ein Programm legt Eingaben in einem Speicherbereich fester Größe ab, dem Puffer. Bei einem **Pufferüberlauf** (buffer overflow) ist die Eingabe länger als der Platz, und das Programm prüft das nicht. Der Rest überschreibt, was im Speicher dahinter liegt.
+
+![Speicher als Reihe von Kästchen: oben passt der Name, unten läuft er über und überschreibt Schutzwert und Rücksprungadresse](../images/pufferueberlauf.svg)
+
+*Abbildung 6.9: Wie ein Formular mit acht Kästchen, bei dem jemand einfach auf dem Nachbarfeld weiterschreibt. Dort steht, wo das Programm weitermachen soll.*
+
+Dahinter liegen Daten, mit denen das Programm sich selbst steuert, zum Beispiel die Adresse, an der es gleich weiterarbeitet. Meist stürzt es bei einem Überlauf ab. Ein Angreifer wählt die Eingabe so, dass es *nicht* abstürzt, sondern Befehle ausführt, die er bestimmt. Er arbeitet dann mit den Rechten des Programms. Aus einer Schwachstelle in einem Netzwerkdienst wird so ein Zugang von außen, ganz ohne Passwort.
+
+Betroffen sind vor allem Programme in C und C++, wo sich das Programm selbst um die Grenzen kümmern muss. Hier ist der Fehler in einer Zeile, darunter die Korrektur:
+
+```c
+char name[8];
+
+strcpy(name, eingabe);                         /* falsch: kopiert ohne Grenze */
+snprintf(name, sizeof name, "%s", eingabe);    /* richtig: hoert rechtzeitig auf */
+```
+
+Heutige Compiler legen einen zufälligen Schutzwert hinter den Puffer und prüfen ihn vor dem Rücksprung. Ist er verändert, beendet sich das Programm lieber, als dem Angreifer zu gehorchen. Ein Versuch mit dem falschen Code und einem zu langen Namen endet so:
+
+```console
+$ ./begruessung Jonas
+Hallo Jonas
+$ ./begruessung Jonas-aus-dem-Planungsbuero
+*** stack smashing detected ***: terminated
+```
+
+Der Fehler ist damit noch da, aber statt eines Einbruchs gibt es nur einen Absturz. Sprachen wie Python, Java, Go und Rust prüfen die Grenzen im Normalfall von selbst. Verschwunden ist das Problem trotzdem nicht: In der Liste der 25 gefährlichsten Schwächen von 2025 steht das Schreiben außerhalb der Grenzen auf Platz 5, und drei Arten des Pufferüberlaufs folgen auf den Plätzen 11, 14 und 16 [8].
+
+**Woran du es merkst:** Ein Dienst stürzt wiederholt ab oder startet eine Kommandozeile, was er sonst nie tut. In Warnmeldungen steht „buffer overflow“, „out-of-bounds write“ oder „memory corruption“.
+
+**Was schützt:** Du reparierst den Fehler nicht selbst, das tut der Hersteller. Deine Mittel sind Updates (Kapitel 20), wenige erreichbare Dienste und Dienste ohne Administratorrechte (Kapitel 16). Auch die Wahl des Systems zählt: OpenBSD schaltet Schutzwerte, zufällige Speicheradressen und die Trennung von beschreibbarem und ausführbarem Speicher ab Werk ein [9].
+
+### Eingaben, die zu Befehlen werden
+
+Webanwendungen setzen aus Eingaben Befehle zusammen. Trennt das Programm beides nicht sauber, liest es die Eingabe als Teil des Befehls.
+
+![Links trifft eine Eingabe als Befehl auf die Datenbank, rechts trifft ein Kommentar als Programmcode auf die Browser anderer Besucher](../images/einschleusen.svg)
+
+*Abbildung 6.10: Derselbe Fehler, zwei Opfer. Links gehorcht die Datenbank des Betreibers, rechts der Browser eines Besuchers.*
+
+- Bei der *Injection* gibt jemand in ein Suchfeld ein Stück Datenbankbefehl ein, und die Datenbank führt es aus. So lassen sich fremde Daten lesen oder ändern.
+- Beim *Cross-Site-Scripting* (XSS) hinterlässt jemand Programmcode, etwa in einem Kommentar. Er läuft im Browser aller, die die Seite später öffnen, und handelt dort in ihrem Namen.
+
+Beide führen die eben genannte Liste an, XSS auf Platz 1 und SQL-Injection auf Platz 2 [8].
+
+**Woran du es merkst:** Fehlermeldungen der Datenbank erscheinen auf der Website. Im Protokoll des Webservers stehen Anfragen mit Anführungszeichen und Befehlswörtern.
+
+**Was schützt:** Befehl und Daten getrennt übergeben, Ausgaben entschärfen. Kapitel 21 zeigt beides an einem Beispiel. Benutzt du nur fertige Anwendungen, sind Updates dein Mittel.
+
+### Zero-Day: die Lücke ohne Korrektur
+
+Eine **Zero-Day-Lücke** (zero-day) wird ausgenutzt, bevor es eine Korrektur gibt. Der Hersteller hatte null Tage Zeit. Der Name beschreibt also einen Zeitpunkt. Dahinter kann jeder Fehler stecken, auch ein Pufferüberlauf.
+
+![Zeitachse: Lücke entsteht, wird ausgenutzt, Korrektur erscheint, Korrektur wird eingespielt. Vor der Korrektur Zero-Day, danach hausgemachte Lücke](../images/zero-day.svg)
+
+*Abbildung 6.11: Den gelben Abschnitt bestimmt der Hersteller, den roten du.*
+
+Zero-Day klingt nach dem Schlimmsten, was passieren kann. In den meisten Netzen ist der rote Abschnitt das größere Problem. Sobald eine Korrektur erscheint, können Angreifer nachlesen, was sie behebt, und nach allen suchen, die sie noch nicht eingespielt haben. Von den nachweislich ausgenutzten Schwachstellen hatten die Organisationen im DBIR 2026 nur 26 Prozent vollständig behoben. Bis zur vollständigen Behebung vergingen im Median 43 Tage [3].
+
+**Woran du es merkst:** an der Lücke selbst gar nicht, denn niemand kennt sie. Auffallen können die Folgen: neue Prozesse, neue Konten, ungewohnte Verbindungen nach außen (Kapitel 19).
+
+**Was schützt:** im gelben Abschnitt alles, was keine Kenntnis der Lücke voraussetzt. Ein Dienst, der nicht erreichbar ist, lässt sich nicht angreifen. Ein Webserver in der DMZ, der nicht ins LAN darf, begrenzt den Schaden (Kapitel 9). Im roten Abschnitt hilft der Updateplan aus Kapitel 20.
+
+### Der Umweg über den Lieferanten
+
+Statt hundert Firmen anzugreifen, genügt es, das Programm zu verändern, das alle hundert benutzen. Bei einem Angriff auf die *Lieferkette* kommt der Schadcode mit einem Update, einem Programmbaustein oder über den Fernzugang eines Dienstleisters.
+
+![Ein veränderter Baustein gelangt über den Hersteller und das normale Update zu vielen Kunden](../images/lieferkette.svg)
+
+*Abbildung 6.12: Das Update ist echt, der Absender stimmt, die Signatur auch. Verändert wurde das Programm davor.*
+
+Ein bekannter Fall ist `xz`, ein kleines Programm zum Komprimieren, das in vielen Linux-Systemen steckt. Im März 2024 fiel auf, dass in den Paketen des Projekts ab Version 5.6.0 Schadcode versteckt war [10]. Entdeckt wurde er, bevor er die stabile Ausgabe von Debian erreichte.
+
+**Woran du es merkst:** meist aus den Nachrichten oder vom Hersteller. Deshalb musst du wissen, welche Programme bei dir laufen.
+
+**Was schützt:** ein Bestandsverzeichnis (Kapitel 8), wenige Programme, nur Quellen, denen du vertraust, und Dienstleister, die nur dort hineindürfen, wo sie arbeiten. Mehr dazu steht in Abschnitt 21.4.
+
+## 6.7 Angriffe auf die Erreichbarkeit
+
+Bei einem **Denial of Service** (DoS, wörtlich „Dienstverweigerung“) will niemand hinein. Der Angreifer sorgt dafür, dass auch sonst keiner mehr hineinkommt. Kommt die Last von vielen Rechnern zugleich, heißt der Angriff **DDoS** (distributed denial of service). Die Rechner gehören meist ahnungslosen Leuten: schlecht gesicherte Kameras, Router und PCs, die jemand übernommen und zu einem **Botnetz** zusammengeschaltet hat.
+
+![Ein Angreifer steuert ein Botnetz, dessen Anfragen die Leitung füllen, sodass die Kundin den Server nicht mehr erreicht](../images/ddos.svg)
+
+*Abbildung 6.13: Der Engpass ist die Leitung. Was die Firewall dahinter verwirft, hat den Platz schon verbraucht.*
+
+| Was wird überlastet? | Wie? | Wer kann helfen? |
+|---|---|---|
+| Die Leitung | schiere Menge an Daten | nur der Anbieter *vor* deiner Leitung |
+| Firewall oder Betriebssystem | sehr viele halb geöffnete Verbindungen | du, mit Verbindungsgrenzen und aktueller Software |
+| Die Anwendung | wenige, aber teure Anfragen, etwa eine Suche über alles | du, mit Zwischenspeicher und Grenzen je Besucher |
+
+Eine Spielart nutzt fremde Server als Verstärker. Der Angreifer schickt kleine Anfragen mit *deiner* Absenderadresse an offene DNS-Server, und deren viel größere Antworten treffen dich. Das geht mit UDP, weil es keinen Verbindungsaufbau kennt. Sorge deshalb auch dafür, dass dein eigener Namensserver nur dem eigenen Netz antwortet und deine Firewall keine gefälschten Absender hinauslässt (Kapitel 10). Damit bist du wenigstens nicht Teil des Problems.
+
+**Woran du es merkst:** Von außen ist nichts erreichbar, die Leitung ist voll, der Server selbst langweilt sich vielleicht. Prüfe zuerst die harmlosen Gründe: ein Bagger, ein Fehler beim Anbieter, eine Erwähnung im Fernsehen.
+
+**Was schützt:** Vorbereitung. Frage deinen Anbieter, was er bei einem Angriff tut und wen du nachts anrufst. Bei einer überlasteten Leitung geht es ohne ihn nicht [11]. Die Website eines kleinen Büros gehört zu einem Hoster, der solche Filter schon hat. Für ein Büro ohne eigene öffentliche Dienste ist DDoS ein kleines Risiko.
+
+## 6.8 Angriffe kommen selten allein
+
+Die elf Wörter im Fragebogen klingen wie elf getrennte Gefahren. In echten Vorfällen folgt eine auf die andere. Der Angriff auf die Berliner Hochschule für Technik, den Kapitel 15 nacherzählt, begann mit einem erbeuteten Konto. Dann kamen Standardpasswörter, dann dasselbe Passwort auf drei Servern, und am Ende stand die Erpressungssoftware. Kein Schritt war für sich genommen raffiniert.
+
+Für dich hat das eine gute Seite. Du musst nicht jeden Angriff an der ersten Stelle stoppen. Wenige Maßnahmen wirken gegen viele Namen auf der Liste:
+
+| Maßnahme | Wirkt gegen | Kapitel |
+|---|---|---|
+| Zweiter Faktor, am besten ein Sicherheitsschlüssel | Phishing, Brute Force, Spraying, Credential Stuffing | 5, 12 |
+| Updates nach Plan | Pufferüberlauf, Injection und XSS in fertigen Programmen, fast alles nach dem Tag der Korrektur | 20 |
+| Verschlüsselung mit geprüfter Gegenseite | Man-in-the-Middle, ARP- und DNS-Spoofing, falsches WLAN | 5, 13 |
+| Zonen und wenige offene Dienste | Ausbreitung, Zero-Day, ARP-Spoofing durch Gäste | 9 bis 11, 15 |
+| Wenige Rechte | Schadsoftware, Erpressung, Folgen jeder Schwachstelle | 16, 18 |
+| Getrennte Datensicherung | Erpressung, auch Defekte und Versehen | 17 |
+| Rückrufregel | Chef-Betrug, falsche Kontonummern | 16 |
+| Absprache mit dem Anbieter | DDoS | 6.7 |
+
+Am Ende des Nachmittags schickt Jonas den Fragebogen zurück. In den leeren Kästchen steht jetzt ein Satz, bei Zero-Day zum Beispiel: „Verhindern können wir sie nicht. Der Webserver steht in einer eigenen Zone und erreicht das Büronetz nicht.“ Der Auftraggeber ruft an und fragt, ob er diese Formulierung übernehmen darf.
+
+## 6.9 Übung: Die Liste für dein Netz
+
+**Teil A: Welcher Angriff ist das? (20 Minuten).** Ordne jedem Fall einen Angriff zu, nenne das verletzte Schutzziel aus Abschnitt 1.2 und eine Maßnahme, die ihn aufgehalten hätte.
+
+1. In einer Nacht scheitert bei 180 Konten je eine Anmeldung. Bei einem gelingt sie.
+2. Der Browser warnt im Hotel-WLAN vor dem Zertifikat des Mailanbieters. Zu Hause kam diese Warnung nie.
+3. Der Webshop ist seit einer Stunde nicht erreichbar. Der Server hat kaum etwas zu tun.
+4. Eine Kollegin sollte auf einer Website „zur Prüfung“ die Tasten Windows und R drücken und etwas einfügen. Seitdem ist der Virenschutz aus.
+5. Ein Dienst auf dem Server stürzt seit gestern alle paar Minuten ab. Der Hersteller hat vor zwei Wochen ein Update veröffentlicht: „fixes out-of-bounds write“.
+6. Jemand liest Miras Mails mit. Ihr Passwort war lang und zufällig, aber dasselbe wie in einem Forum, das im Frühjahr gehackt wurde.
+
+**Teil B: Wer ist mein Gateway? (15 Minuten).** Du hältst den Normalzustand fest, an dem du ARP-Spoofing erkennen würdest. Schreibe vorher auf, welche beiden Werte gleich sein müssen. Frage dann auf `admin` die gemerkte Hardwareadresse ab:
+
+```console
+$ ping -c 1 10.10.10.1
+$ ip neigh show 10.10.10.1
+```
+
+Sieh anschließend an der *Konsole* von `fw` nach, welche Adresse die Karte wirklich hat. In der Ausgabe steht sie hinter `lladdr`:
+
+```console
+$ ifconfig vio0
+```
+
+Wiederhole das zu Hause oder im Büro mit deinem eigenen Rechner und deinem Router. Unter Windows und macOS zeigt `arp -a` die gemerkten Adressen. Die richtige steht meist auf dem Aufkleber des Routers oder in seiner Weboberfläche.
+
+**Teil C: Mehrfach verwendet? (20 Minuten).** Nimm die fünf Konten, die dir am wichtigsten sind, das Postfach zuerst. Hat jedes ein eigenes Passwort und einen zweiten Faktor? Viele Passwortmanager melden mehrfach verwendete und bekannt gewordene Passwörter von selbst. Ändere, was auffällt.
+
+**Teil D: Deine Liste (45 Minuten).** Fülle für dein Netz diese Tabelle aus. Eine Maßnahme zählt nur mit einem Nachweis und einem Datum:
+
+```markdown
+| Angriff           | Trifft uns wo? | Was hält ihn auf? | Nachweis, Datum | Anzeichen |
+|-------------------|----------------|-------------------|-----------------|-----------|
+| Phishing          |                |                   |                 |           |
+| Erpressung        |                |                   |                 |           |
+| Passwortangriffe  |                |                   |                 |           |
+| Man-in-the-Middle |                |                   |                 |           |
+| Schwachstellen    |                |                   |                 |           |
+| Lieferkette       |                |                   |                 |           |
+| DDoS              |                |                   |                 |           |
+```
+
+Übertrage die leeren Felder als Risiken in deine Liste aus Kapitel 1.
+
+<details>
+<summary>Lösungshinweise</summary>
+
+**Teil A:**
+
+1. Password Spraying. Verletzt ist die Vertraulichkeit, sobald die eine Anmeldung gelingt. Ein zweiter Faktor hätte genügt.
+2. Vermutlich jemand in der Mitte, etwa ein falscher Zugangspunkt. Manche Hotels fangen Verbindungen auch nur für ihre Anmeldeseite ab. In beiden Fällen gilt: abbrechen, nicht wegklicken. Bedroht sind Vertraulichkeit und Integrität.
+3. Denkbar ist ein DDoS-Angriff auf die Leitung. Ein Fehler beim Anbieter sieht genauso aus. Verletzt ist die Verfügbarkeit. Aufhalten kann es nur jemand vor deiner Leitung.
+4. ClickFix. Der abgeschaltete Virenschutz spricht dafür, dass Schadsoftware läuft, also sind alle Schutzziele betroffen. Der Rechner gehört vom Netz. Aufgehalten hätte es die Regel, nie einen Befehl aus einer Website einzufügen, und den Schaden begrenzt ein Konto ohne Administratorrechte.
+5. Möglicherweise versucht jemand, einen Speicherfehler auszunutzen, und scheitert bisher. Mit dem Update wäre es kein Thema mehr. Es ist *kein* Zero-Day, denn die Korrektur gibt es seit zwei Wochen.
+6. Credential Stuffing. Länge hilft nicht, wenn das Passwort anderswo gestohlen wird. Verletzt ist die Vertraulichkeit. Ein eigenes Passwort je Dienst oder ein zweiter Faktor hätte es verhindert.
+
+**Teil B:** Die Adresse hinter `lladdr` auf `admin` muss dieselbe sein wie die hinter `lladdr` von `vio0`. Zeigt `ip neigh` nichts oder `FAILED`, hat `fw` nicht geantwortet: Läuft die Maschine, und hängt `admin` an der richtigen Brücke? Die Konsole ist wichtig. Meldest du dich über das Netz an, fragst du womöglich genau den, dem du misstraust.
+
+**Teil D:** Beim Planungsbüro bliebe das Feld „Nachweis, Datum“ in mehreren Zeilen leer. Das ist an dieser Stelle des Buchs der erwartete Zustand. Ein Feld, in dem nur „Firewall“ steht, prüfe besonders genau: Welche der fünf Stellen aus Abbildung 6.1 deckt sie ab?
+
+</details>
+
+### So prüfst du deine Lösung
+
+- In Teil A hast du zu jedem Fall Angriff, Schutzziel und Maßnahme genannt, bevor du nachgesehen hast.
+- Die Hardwareadresse deines Gateways steht mit Datum in deinen Unterlagen und stimmt mit der des Geräts überein.
+- Deine fünf wichtigsten Konten haben verschiedene Passwörter und einen zweiten Faktor, oder die fehlenden stehen mit Termin auf der Liste.
+- Jede Maßnahme in Teil D hat einen Nachweis. Alles andere ist ein Risiko in deiner Liste.
+
+## 6.10 Zusammenfassung
+
+- Angriffe setzen an fünf Stellen an: Mensch, Konto, Weg, Programm, Erreichbarkeit.
+- Phishing scheitert an einer Anmeldung, die den Namen der Website prüft.
+- Gegen Brute Force, Spraying und Credential Stuffing hilft ein zweiter Faktor. Ein eigenes Passwort je Dienst nimmt dem dritten die Grundlage.
+- ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte bringen jemanden in die Mitte. Verschlüsselung mit geprüfter Gegenseite macht diesen Platz wertlos.
+- Pufferüberlauf und Injection haben dieselbe Ursache: Eine Eingabe wird nicht geprüft oder nicht vom Befehl getrennt.
+- Zero-Day beschreibt einen Zeitpunkt. Häufiger schadet die Lücke, für die es längst eine Korrektur gibt.
+- Gegen eine volle Leitung hilft nur, wer davor sitzt.
+
+### Kontrollfragen
+
+1. Warum hält eine Firewall, die eingehende Verbindungen sperrt, weder Phishing noch Erpressungssoftware auf?
+2. Ein Konto wird nach fünf Fehlversuchen gesperrt. Gegen welches der drei Muster aus Abschnitt 6.4 hilft das nicht, und warum?
+3. Kann jemand aus dem Internet ARP-Spoofing in deinem LAN betreiben?
+4. In der Adresszeile steht der richtige Name, das Zertifikat ist gültig. Bei welcher Art von DNS-Spoofing kann die Seite trotzdem falsch sein?
+5. Ein Hersteller veröffentlicht heute die Korrektur für eine Zero-Day-Lücke. Wird es dadurch für dich sicherer oder gefährlicher?
+6. Deine Firewall verwirft alle Pakete eines DDoS-Angriffs. Warum ist deine Website trotzdem nicht erreichbar?
+
+<details>
+<summary>Antworten</summary>
+
+1. Beide kommen über erlaubte Wege: Die E-Mail soll hereinkommen, und die Verbindung zur falschen Seite baut das Opfer selbst von innen auf.
+2. Gegen Password Spraying, denn jedes Konto sieht nur einen Fehlversuch. Auch Credential Stuffing läuft darunter hindurch, weil es je Konto nur ein Paar probiert.
+3. Nicht direkt. ARP verlässt das eigene Netz nicht. Hat er aber einen Rechner im LAN übernommen, kann er es von dort aus tun.
+4. Wenn jemand das Konto beim Verwalter der Domain übernommen hat. Dann kann er den Eintrag ändern und sich ein gültiges Zertifikat ausstellen lassen.
+5. Beides. Mit dem Update bist du geschützt. Ohne das Update wächst die Gefahr, denn jetzt kann jeder nachlesen, was behoben wurde.
+6. Die Pakete haben die Leitung schon gefüllt, bevor die Firewall sie sieht. Für die Anfragen der Kundschaft ist kein Platz mehr.
+
+</details>
+
+### Neue Begriffe
+
+Social Engineering, Phishing, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, Password Spraying, Credential Stuffing, ARP, ARP-Spoofing, DNS-Spoofing, DNSSEC, Pufferüberlauf, Zero-Day-Lücke, Denial of Service, DDoS, Botnetz. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+
+### Ausblick
+
+Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen Antwort, einem ungewohnten Ziel, einem Passwort im Klartext. Kapitel 7 zeigt dir, wie du diesen Verkehr mitschneidest und liest.
+
+## Quellen
+
+1. Verizon: Vulnerability exploitation top breach entry point, 2026 industry-wide DBIR finds, <https://www.verizon.com/about/news/breach-industry-wide-dbir-finds>
+2. BSI: Social Engineering, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/social-engineering_node.html>
+3. Zahlen des Verizon DBIR 2026 zu Erpressungssoftware und Updates nach: Help Net Security, 20. Mai 2026, <https://helpnetsecurity.com/2026/05/20/verizon-2026-dbir-findings>
+4. Microsoft: Think before you Click(Fix), Analyzing the ClickFix social engineering technique, 21. August 2025, <https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/>
+5. OWASP: Credential Stuffing Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html>
+6. MITRE ATT&CK: T1557.002 ARP Cache Poisoning, <https://attack.mitre.org/techniques/T1557/002>
+7. IETF: RFC 5452, Measures for Making DNS More Resilient against Forged Answers, Januar 2009, <https://datatracker.ietf.org/doc/html/rfc5452>
+8. MITRE: 2025 CWE Top 25 Most Dangerous Software Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html>
+9. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
+10. Debian Security Tracker: CVE-2024-3094, <https://security-tracker.debian.org/tracker/CVE-2024-3094>
+11. Landesamt für Sicherheit in der Informationstechnik (Bayern): Leitfaden zur Abwehr von Distributed Denial of Service (DDoS) - Angriffen, Version 1.0, 18. August 2023, <https://lsi.bayern.de/mam/aktuelles/ddos-prevention-leitfaden_v1_0.pdf>. Eine Übersicht des BSI steht unter <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Gefaehrdungen/DDoS/ddos_node.html>
+
+Das Tempo in der Tabelle in Abschnitt 6.4 ist angenommen, die Dauer daraus berechnet. Die Beispiele in der Übung sind erfunden.

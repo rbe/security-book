@@ -58,7 +58,7 @@ Die Schutzziele sagen, *was* verletzt werden kann. Der **Schutzbedarf** (protect
 
 Denke beim Schaden nicht nur an Geld. Frage auch nach verletzten Gesetzen und Verträgen, nach Gefahren für Menschen, nach gestörter Arbeit und nach dem Ruf.
 
-Ältere Unterlagen kennen eine dritte Stufe, *sehr hoch*. Der neue BSI-Standard 300-1 kommt mit *normal* und *hoch* aus. Feinere eigene Stufen sind erlaubt, wenn du sie diesen beiden zuordnest [7]. In Kapitel 14 nutzen wir das für eine Hochschule.
+Ältere Unterlagen kennen eine dritte Stufe, *sehr hoch*. Der neue BSI-Standard 300-1 kommt mit *normal* und *hoch* aus. Feinere eigene Stufen sind erlaubt, wenn du sie diesen beiden zuordnest [7]. In Kapitel 15 nutzen wir das für eine Hochschule.
 
 Technik hat selbst keinen Schutzbedarf, sie *erbt* ihn. Drei Regeln helfen dabei:
 
@@ -106,7 +106,7 @@ Ein Vergleich aus dem Haus: Der Einbrecher ist die Bedrohung, das gekippte Fenst
 
 ### Was das für die Praxis heißt
 
-Ein Schwachstellenscanner, wie ihn Kapitel 19 vorstellt, liefert schnell eine Liste mit 200 Funden. Diese Liste nennt Schwachstellen, keine Risiken. Eine als „kritisch“ bewertete Lücke in einem Drucker, der nur aus einem abgetrennten Netz erreichbar ist, kann warten. Eine „mittlere“ Lücke im öffentlich erreichbaren Mailserver vielleicht nicht. Die Übersetzung vom Fund zum Risiko nimmt dir kein Werkzeug ab, denn dafür muss man wissen, was das System für den Betrieb bedeutet.
+Ein Schwachstellenscanner, wie ihn Kapitel 20 vorstellt, liefert schnell eine Liste mit 200 Funden. Diese Liste nennt Schwachstellen, keine Risiken. Eine als „kritisch“ bewertete Lücke in einem Drucker, der nur aus einem abgetrennten Netz erreichbar ist, kann warten. Eine „mittlere“ Lücke im öffentlich erreichbaren Mailserver vielleicht nicht. Die Übersetzung vom Fund zum Risiko nimmt dir kein Werkzeug ab, denn dafür muss man wissen, was das System für den Betrieb bedeutet.
 
 Eine brauchbare Risikobeschreibung nennt immer alle Teile. Diese Satzform hilft:
 
@@ -228,12 +228,12 @@ Der Vorfall aus Abschnitt 1.1 sieht mit Schichten anders aus:
 
 | Schicht | Maßnahme | Wirkung im Beispiel | Kapitel |
 |---|---|---|---|
-| Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | 15 |
-| Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | 15 |
-| Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | 8 bis 10 |
-| Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | 15 |
-| Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | 18 |
-| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | 16, 22 |
+| Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | 16 |
+| Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | 16 |
+| Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | 9 bis 11 |
+| Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | 16 |
+| Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | 19 |
+| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | 17, 23 |
 
 Entscheidend ist das Wort *unabhängig*. Zwei Schichten, die am selben Passwort hängen, sind in Wahrheit eine. Die Datensicherung auf demselben Netzlaufwerk war keine zweite Schicht, sondern eine zweite Kopie im selben brennenden Haus.
 
@@ -274,10 +274,10 @@ So verteilen sich die Phasen auf dieses Buch:
 
 | Phase | Kapitel |
 |---|---|
-| Planen | 1 bis 3 und 8; für große Netze 14; Grundlagen dafür in 4 |
-| Schützen | 5 und 9 bis 15 |
-| Erkennen | 6, 7 und 18 bis 21 |
-| Reagieren | 22 |
+| Planen | 1 bis 3 und 9; für große Netze 15; Grundlagen dafür in 4 und 6 |
+| Schützen | 5 und 10 bis 16 |
+| Erkennen | 7, 8 und 19 bis 22 |
+| Reagieren | 23 |
 
 Größere Organisationen arbeiten häufig mit dem Cybersecurity Framework des amerikanischen Instituts NIST. Dessen Version 2.0 kennt sechs Funktionen: Steuern, Identifizieren, Schützen, Erkennen, Reagieren und Wiederherstellen [4]. Der Gedanke ist derselbe. Unser Planen fasst die ersten beiden zusammen, unser Reagieren die letzten beiden.
 
@@ -317,17 +317,17 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | Schutzbedarf einstufen | GC.7 Informationssicherheitseinstufung | 1 |
 | Löschen und vernichten | ASST.7 Löschen und Vernichten | 1, 3 |
 | Schlüssel und Zertifikate | BER.7 Schlüsselmanagement | 5 |
-| Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | 5, 11 |
-| Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | 8 bis 10, 14 |
-| VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | 11 |
-| WLAN | ARCH.3 Wireless LAN | 12 |
-| Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | 13, 15 |
-| Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | 15, 17 |
-| Datensicherung | NOT.4 Datensicherung | 16 |
-| Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | 18 |
-| Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | 19 |
-| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | 20 |
-| Vorfälle | REA Sicherheitsvorfallsbehandlung | 22 |
+| Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | 5, 12 |
+| Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | 9 bis 11, 15 |
+| VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | 12 |
+| WLAN | ARCH.3 Wireless LAN | 13 |
+| Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | 14, 16 |
+| Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | 16, 18 |
+| Datensicherung | NOT.4 Datensicherung | 17 |
+| Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | 19 |
+| Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | 20 |
+| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | 21 |
+| Vorfälle | REA Sicherheitsvorfallsbehandlung | 23 |
 
 Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL, die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
 
@@ -348,7 +348,7 @@ Wer lieber blättert, benutzt den Viewer unter <https://bsi-community.github.io/
 
 ## 1.11 Übung: Deine Risikoliste
 
-**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel 8 leitest du daraus Firewallregeln ab, und in Kapitel 22 bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
+**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel 9 leitest du daraus Firewallregeln ab, und in Kapitel 23 bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
 
 **Schritt 1: Bestände (10 Minuten).** Notiere fünf bis zehn Dinge, deren Verlust, Veröffentlichung oder Verfälschung weh täte. Schreib das führende Schutzziel dazu.
 
@@ -421,7 +421,7 @@ Keines der beiden höchsten Risiken lässt sich mit einer Firewall lösen, die n
 
 ### Neue Begriffe
 
-Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, Grundschutz++, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, Grundschutz++, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

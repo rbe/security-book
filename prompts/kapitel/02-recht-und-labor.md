@@ -52,7 +52,7 @@ He crossed three borders without noticing.
     Juice Shop with Podman.
   - Schritt 6: Der Weg zurück
     Snapshots.
-  - Ab Kapitel 17: ein Arbeitsplatz mit Browser
+  - Ab Kapitel 18: ein Arbeitsplatz mit Browser
     The optional fifth machine `buero`. It is installed on `vmbr0` and then moved to the
     LAN.
 - 2.8 Die Trennung nachweisen
@@ -82,7 +82,7 @@ Part B deletes something on `web` and rolls back. Part D has four cases.
 
 ## Take care
 The use of the Proxmox web interface was not checked; say so. Forwarding on `fw` stays off
-here. Chapter 6 switches it on; chapter 9 makes it permanent.
+here. Chapter 7 switches it on; chapter 10 makes it permanent.
 
 ## New terms
 Testerlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab),

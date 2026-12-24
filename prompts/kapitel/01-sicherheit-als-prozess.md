@@ -38,7 +38,7 @@ circumstances, not one mistake. The firewall worked without a fault.
   The four levels of frequency and damage and the matrix from BSI-Standard 200-3; a column
   "Einstufung" and a column "Nachweis". Then a worked solution: the five risks of the
   planning office. Number 5 is the visitor who reaches the file share over the shared Wi-Fi;
-  rule 5 in chapter 8 refers to it.
+  rule 5 in chapter 9 refers to it.
   - Typische Fehler beim Bewerten
 - 1.7 Vier Arten, mit einem Risiko umzugehen
   Management can accept only risks it carries itself; for harm to other people point to
@@ -59,7 +59,7 @@ circumstances, not one mistake. The firewall worked without a fault.
   Phase liefert der nächsten etwas: Prioritäten, Restrisiko, Alarm, Lehren.“
 
 ## Exercise
-The reader ends with five rated risks for their own network. Chapters 8 and 22 use the list
+The reader ends with five rated risks for their own network. Chapters 9 and 23 use the list
 again.
 
 - Schritt 1: Bestände (10 Minuten)
@@ -70,7 +70,7 @@ again.
 
 ## Take care
 Take figures on attacks from the BSI situation report and name the report. The number 160
-for new gaps a day also appears in chapter 19; take it from the same report.
+for new gaps a day also appears in chapter 20; take it from the same report.
 
 ## New terms
 Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity),

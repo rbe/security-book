@@ -1,0 +1,88 @@
+# Chapter 19: Überwachen und erkennen
+
+Read Part A and step 3 of `../buch.md` first.
+
+- **Learning goal:** Nach diesem Kapitel kannst du Protokolle zentral sammeln und eine
+  Alarmregel anlegen, die nachweislich auslöst und im Alltag ruhig bleibt.
+- **Prerequisites:** Kapitel 7, 8, 11 und 16. Kläre außerhalb des Labors vorab die Fragen
+  aus Abschnitt 2.5, denn Überwachung betrifft immer auch Menschen.
+- **Length:** about 2,600 words
+
+## Opening scene
+On the first day of the attack in chapter 15 the antivirus raised an alarm on the screen
+of the attacked computer. The attacker, working remotely, clicked it away. Six days
+passed. Detection worked; the way to a person was missing.
+
+## Outline and content
+- 19.1 Die Warnung, die niemand sah
+- 19.2 Was sich aufzuzeichnen lohnt
+  - Wie lange aufheben?
+    90 days as orientation, with the BSI minimum standard and data protection.
+  - Die Zeit
+- 19.3 Wo die Protokolle liegen
+  On four systems.
+- 19.4 Zentral sammeln
+  - Eine einfache Sammelstelle im Labor
+    rsyslog on `wacht`, and the change in matrix and rules that this needs. Directories on
+    `wacht` are named by sender address, not by the host name in the message.
+- 19.5 Angriffe im Netz erkennen
+  Suricata and Zeek.
+  - Wohin mit dem Sensor?
+  - Eine eigene Regel
+    For port scans.
+  - Auslösen
+    Also a slow scan that stays unnoticed.
+- 19.6 Fehlalarme und Normalzustand
+  Missed attacks too; three questions for every alarm.
+  - Sechs Alarme für den Anfang
+- 19.7 Rechner überwachen mit Wazuh
+  As the next step. Check the current version.
+- 19.8 Vom Alarm zum Menschen
+  A note that says what to do.
+  - Der ganze Weg an einem Beispiel
+    One complete, tested path: pflog to syslog on `fw` (a `crontab` line with `-s`, which
+    survives a restart), a rule in rsyslog on `wacht` that writes `alarm.log` and sends at
+    most one mail in five minutes (`ommail` to a local OpenSMTPD).
+  - Der tägliche Beweis, dass der Weg noch steht
+    A daily report that names silent hosts and proves that the mail path works.
+- 19.9 Übung: Ein Alarm, der trifft
+
+## Figures
+- `protokollwege.svg`: Der Weg vom Ereignis über Protokoll,
+  Sammelstelle und Regel zum Menschen. Caption: „Sechs Glieder einer Kette.
+  Fehlt eines, sind die übrigen umsonst.“
+- `sensorplatz.svg`: Sensor vor und hinter der Firewall im
+  Vergleich. Caption: „Vor der Firewall sieht der Sensor alles und meldet
+  ständig. Dahinter sieht er, was durchkam.“
+
+## Exercise
+Part C finds a threshold. Part E brings the alarm to a mailbox. Part F writes the note for
+the alarm.
+
+- Teil A: Sammeln (60 Minuten)
+- Teil B: Erkennen (45 Minuten)
+- Teil C: Abwägen (30 Minuten)
+- Teil D: Das Unmögliche melden (30 Minuten)
+- Teil E: Bis zum Menschen (45 Minuten)
+- Teil F: Der Zettel (15 Minuten)
+
+## Take care
+pflog is not sent along by `syslogd`; say so and close the gap openly in 19.8. Run the whole
+path, restart the firewall and trigger the alarm again. A line in `/etc/rc.local` did not
+survive the restart in the test. Chapter 22 checks this path and uses a missing forwarding
+as its example finding.
+
+## New terms
+Protokollierung (logging), Angriffserkennung (intrusion detection, IDS),
+Angriffsverhinderung (intrusion prevention, IPS), SIEM (Security Information and Event
+Management), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false
+positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization).
+
+## Sources
+- BSI: Mindeststandard zur Protokollierung und Detektion von Cyberangriffen, Version 2.1, 11. November 2024, Anforderung PD.2.1.04, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Mindeststandards/MST_BSI_PD_Version_2_1.pdf?__blob=publicationFile>
+- Wazuh: 5.0.0 Release notes, 15. Dezember 2026, <https://documentation.wazuh.com/current/release-notes/release-5-0-0.html>
+- OpenBSD-Handbuchseite syslog.conf(5), <https://man.openbsd.org/syslog.conf.5>
+- Suricata User Guide, <https://docs.suricata.io>
+- Zeek Documentation, <https://docs.zeek.org>
+- OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
+- rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>
