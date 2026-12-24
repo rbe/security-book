@@ -1,6 +1,6 @@
 # Kapitel 22: Reagieren und verbessern
 
-**Lernziel:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der richtigen Reihenfolge handeln und besitzt eine Notfallkarte und einen Jahresplan.
+**Lernziel:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den Notbetrieb und einen Jahresplan.
 
 **Voraussetzungen:** Kapitel 1, 10, 15 und 18.
 
@@ -205,7 +205,36 @@ NOTFALLKARTE IT                              Stand: ____________
 
 Denke rechtzeitig an die Zugangsdaten. Liegen alle Passwörter im Passwortmanager und der Passwortmanager auf einem betroffenen Server, steht ihr vor der Tür. Ein versiegelter Umschlag im Tresor löst das Problem.
 
-## 22.7 Der Jahresplan
+## 22.7 Arbeiten, während die IT steht
+
+Die Technik braucht für den Neuaufbau Tage. In der Zwischenzeit klingelt das Telefon, der Bauantrag muss am Mittwoch beim Amt sein, und am Monatsende wollen alle ihr Gehalt. **Notbetrieb** (fallback operation) heißt: Die wichtigste Arbeit geht ohne den Server weiter, langsamer und mit Papier.
+
+Das kann die Technik nicht allein planen, denn sie weiß nicht, welche Arbeit warten kann. Setz dich mit der Leitung und je einer Person aus jedem Bereich zusammen und fülle diese Tabelle aus. Beim Planungsbüro sieht sie so aus:
+
+| Dienst | Längster erträglicher Ausfall | Bis dahin so | Wiederherstellen als |
+|---|---|---|---|
+| Telefon | 1 Stunde | Rufumleitung auf zwei Mobiltelefone, beim Anbieter einschaltbar | 1. |
+| E-Mail | 1 Tag | Notfallpostfach bei einem anderen Anbieter, Adresse steht auf der Karte | 2. |
+| Projektdaten | 2 Tage | Pläne der laufenden Wettbewerbe liegen als PDF auf einem verschlüsselten Datenträger im Tresor, jeden Freitag erneuert | 3. |
+| Zeichenprogramm | 3 Tage | Zwei Notebooks mit eigener Lizenz, die nicht im Netz hängen | 4. |
+| Gehälter | bis zum 27. des Monats | Die Bank wiederholt die Zahlung des Vormonats, abgerechnet wird später | 5. |
+| Website | 2 Wochen | Eine Seite beim Hoster mit Telefonnummer | 6. |
+
+Drei Dinge fallen beim Ausfüllen fast immer auf:
+
+- **Die zweite Spalte ist kürzer als die Zeit für die Rücksicherung.** Aus der Übung in Kapitel 16 weißt du, wie lange sie dauert. Passt das nicht zusammen, brauchst du einen besseren Ersatz oder eine schnellere Sicherung. Die Leitung entscheidet, wofür sie bezahlt.
+- **Dienste hängen aneinander.** Das Zeichenprogramm fragt beim Start einen Lizenzserver, der Lizenzserver braucht die zentrale Anmeldung und die den DNS. Schreibe hinter jeden Dienst, was er zum Leben braucht. Daraus ergibt sich die Reihenfolge in Schritt 4 aus Abschnitt 22.3.
+- **Der Ersatz ist selbst nicht vorbereitet.** Eine Rufumleitung, für die man sich am abgeschalteten Server anmelden muss, ist keine.
+
+Für den ersten Tag kommt eine Mappe aus Papier dazu: Telefonnummern der Kundschaft und der laufenden Baustellen, Fristen der nächsten vier Wochen, Vordrucke für Bestellungen und Stunden, Ansprechpartner bei Bank und Steuerbüro. In der Mappe stehen personenbezogene Daten, also gehört sie in den Schrank mit Schloss. Jemand erneuert sie einmal im Quartal, und der Name steht im Jahresplan.
+
+Was im Notbetrieb entsteht, muss später zurück in die Systeme. Sammelt deshalb alles an *einem* Ort und schreibt Datum und Namen darauf.
+
+### Wenn nur der Strom weg ist
+
+Der häufigste Ausfall hat mit Angreifern nichts zu tun. Eine unterbrechungsfreie Stromversorgung (USV) überbrückt Minuten. Sie reicht, um Server geordnet herunterzufahren, wenn ihnen jemand Bescheid gibt. Richte das ein und zieh einmal im Jahr zur Probe den Stecker *der USV*, nach Feierabend und mit frischer Datensicherung. Eine alte Batterie fällt sonst erst auf, wenn sie gebraucht wird. An die USV gehören auch die Firewall und die Box des Anbieters, sonst laufen die Server für niemanden.
+
+## 22.8 Der Jahresplan
 
 Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Dieser Plan fasst die Prüfungen aus allen Kapiteln zusammen:
 
@@ -218,6 +247,7 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | | Abgelaufene Ausnahmen und Konten Ausgeschiedener entfernen | 14, 15 |
 | **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | 7 |
 | | Schwachstellenscan | 19 |
+| | Mappe für den Notbetrieb erneuern | 22 |
 | | Löschfristen prüfen: Wie alt ist der älteste Eintrag? | 3 |
 | | Jeden Alarm einmal absichtlich auslösen | 18 |
 | **halbjährlich** | OpenBSD auf die neue Version heben | 10 |
@@ -232,10 +262,11 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | | Vorfall am Tisch durchspielen, Notfallkarte erneuern | 22 |
 | | Mehrere Systeme in der richtigen Reihenfolge wiederherstellen | 16 |
 | | Geräte ohne künftige Updates ersetzen | 15 |
+| | Stecker der USV ziehen, Batterie prüfen | 22 |
 
 Für ein Büro mit zwölf Leuten sind das nach der Einrichtung einige Stunden im Monat. Trage sie als feste Termine ein, mit Namen. Was nur in einem Dokument steht, findet nicht statt.
 
-## 22.8 Übung: Der Vorfall am Tisch
+## 22.9 Übung: Der Vorfall am Tisch
 
 Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jemand von der Leitung. Eine Person leitet und liest vor.
 
@@ -252,7 +283,9 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 
 **Teil C: Notfallkarte (30 Minuten).** Füllt die Karte aus Abschnitt 22.6 für eure Organisation aus. Ruft jede Nummer einmal an.
 
-**Teil D: Jahresplan (30 Minuten).** Übertrage den Plan aus Abschnitt 22.7 in deinen Kalender. Streiche, was nicht passt, und begründe es.
+**Teil D: Ein Tag ohne Server (45 Minuten).** Füllt die Tabelle aus Abschnitt 22.7 für die fünf wichtigsten Dienste eurer Organisation aus. Probiert dann einen Ersatz wirklich aus, am besten die Rufumleitung.
+
+**Teil E: Jahresplan (30 Minuten).** Übertrage den Plan aus Abschnitt 22.8 in deinen Kalender. Streiche, was nicht passt, und begründe es.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -263,6 +296,7 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 - **Lage 4:** Nicht antworten, nicht zahlen, E-Mail sichern. Personenbezogene Daten sind vermutlich betroffen. Die Frist von 72 Stunden läuft, auch am Wochenende.
 - **Lage 5:** Nur die benannte Person spricht. Bekanntes, Unbekanntes, nächster Zeitpunkt.
 - **Lage 6:** Die Sicherung von Montag liegt vor der ersten *bekannten* Auffälligkeit. Prüft trotzdem, ob es frühere gibt. Spätere Daten einzeln prüfen und nachtragen. Programme neu installieren, nicht zurücksichern.
+- **Teil D:** Steht in der zweiten Spalte überall „sofort“, hat die Runde noch nicht über Geld gesprochen. Fragt bei jedem Dienst, was am zweiten Tag tatsächlich geschähe.
 
 Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer geblieben ist.
 
@@ -273,15 +307,17 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Die Notfallkarte ist ausgedruckt, und jede Nummer darauf wurde getestet.
 - Eine Person, die nicht dabei war, kann mit der Karte die ersten drei Schritte ausführen.
 - Jede Lücke aus Teil B hat eine zuständige Person und ein Datum.
+- Für fünf Dienste gibt es einen Ersatz, und einer davon wurde ausprobiert.
 - Der nächste Termin für diese Übung steht im Kalender.
 
-## 22.9 Zusammenfassung
+## 22.10 Zusammenfassung
 
 - Entscheidungen für den Ernstfall triffst du vorher.
 - Zuerst Protokoll beginnen und den Kanal wechseln, dann handeln.
 - Trennen, nicht ausschalten. Nur bei laufender Verschlüsselung zählt allein die Schnelligkeit.
 - Flüchtige Spuren zuerst sichern, danach nur mit Kopien arbeiten.
 - Neu aufbauen statt reinigen, und erst, wenn der Weg hinein bekannt ist.
+- Für jeden wichtigen Dienst steht fest, wie lange er fehlen darf und was ihn so lange ersetzt.
 - Meldefristen laufen ab Kenntnis, auch am Wochenende.
 - Ein Jahresplan mit Terminen und Namen hält alles am Leben, was du in diesem Buch gebaut hast.
 
@@ -291,6 +327,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 2. Jonas sperrt den Webserver mit der Tabelle `<gesperrt>`. Welche Rechner erreicht der Angreifer von dort aus noch?
 3. Am Montag um 9 Uhr entdeckst du, dass am Freitag Kundendaten abgeflossen sind. Ab wann laufen die 72 Stunden?
 4. Warum genügt es nicht, ein übernommenes System mit einem Virenscanner zu reinigen?
+5. Warum kann die Technik nicht allein festlegen, in welcher Reihenfolge die Dienste zurückkommen?
 
 <details>
 <summary>Antworten</summary>
@@ -299,12 +336,13 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 2. Alle in derselben Zone, denn dieser Verkehr läuft nicht über die Firewall. Deshalb wird zusätzlich die Netzkarte getrennt.
 3. Ab Montag, 9 Uhr, denn da wurde die Verletzung bekannt. Sie enden am Donnerstag um 9 Uhr.
 4. Der Scanner findet nur Bekanntes. Zusätzliche Konten, geänderte Einstellungen oder unbekannte Hintertüren bleiben womöglich zurück.
+5. Sie kennt die Abhängigkeiten, aber nicht die Fristen. Ob das Gehalt oder der Bauantrag zuerst dran ist, weiß die Leitung.
 
 </details>
 
 ### Neue Begriffe
 
-Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung, Notbetrieb. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

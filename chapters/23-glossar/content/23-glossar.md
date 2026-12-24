@@ -256,6 +256,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Normalzustand** (baseline). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Kapitel 18*
 
+**Notbetrieb** (fallback operation). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Kapitel 22*
+
 **Notfallkonto** (break-glass account). Von der zentralen Anmeldung unabhängiges Konto für den Fall, dass sie ausfällt. *Kapitel 17*
 
 **Nur-Hinzufügen** (append-only). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Kapitel 16*

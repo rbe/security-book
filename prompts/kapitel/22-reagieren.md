@@ -3,7 +3,8 @@
 Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der
-  richtigen Reihenfolge handeln und besitzt eine Notfallkarte und einen Jahresplan.
+  richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den
+  Notbetrieb und einen Jahresplan.
 - **Prerequisites:** Kapitel 1, 10, 15 und 18.
 - **Length:** about 2,800 words
 
@@ -36,9 +37,14 @@ things: switch off, update, delete, hope.
 - 22.5 Reden
   One person speaks, a draft for the first day.
 - 22.6 Die Notfallkarte
-- 22.7 Der Jahresplan
+- 22.7 Arbeiten, während die IT steht
+  A table per service: longest bearable outage, substitute until then, order of restoring.
+  Dependencies between services, a paper folder.
+  - Wenn nur der Strom weg ist
+    UPS, tested once a year.
+- 22.8 Der Jahresplan
   Collects every recurring check that the earlier chapters ask for, with its chapter number.
-- 22.8 Übung: Der Vorfall am Tisch
+- 22.9 Übung: Der Vorfall am Tisch
 
 ## Figures
 - `ablauf.svg`: Fünf Schritte vom Erkennen bis zum Auswerten
@@ -51,14 +57,15 @@ Part C writes the one-page card from what part A and B showed.
 - Teil A: Durchspielen (60 Minuten)
 - Teil B: Lücken notieren (15 Minuten)
 - Teil C: Notfallkarte (30 Minuten)
-- Teil D: Jahresplan (30 Minuten)
+- Teil D: Ein Tag ohne Server (45 Minuten)
+- Teil E: Jahresplan (30 Minuten)
 
 ## Take care
 Check deadlines against the text of the laws.
 
 ## New terms
 Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence
-preservation), Nachbereitung (lessons learned).
+preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation).
 
 ## Sources
 - NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
