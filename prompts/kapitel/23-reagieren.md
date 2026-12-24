@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den
   Notbetrieb und einen Jahresplan.
 - **Prerequisites:** Kapitel 1, 11, 16 und 19.
-- **Length:** about 4,400 words
 
 ## Opening scene
 Friday, 16:40. The alarm from chapter 19 appears on Jonas's phone: a connection from the

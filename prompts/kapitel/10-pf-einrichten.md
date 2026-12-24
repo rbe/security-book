@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   prüfen und laden, ohne dich auszusperren.
 - **Prerequisites:** Kapitel 2, 8 und 9. Du brauchst die Regelmatrix und die Nachweistabelle
   aus Abschnitt 9.5.
-- **Length:** about 3,800 words
 
 ## Opening scene
 Jonas changes a rule at home over SSH and the cursor stops. The new file lacks the line

@@ -7,7 +7,6 @@ Read Part A and step 3 of `../buch.md` first.
   finden, die ihn aufhält.
 - **Prerequisites:** Kapitel 1, 4 und 5. Für Teil B der Übung brauchst du die Labormaschinen
   `admin` und `fw` aus Kapitel 2.
-- **Length:** about 5,200 words
 
 ## Opening scene
 A large customer sends a questionnaire: "Are you protected against these attacks?" Eleven

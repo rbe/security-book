@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen
   und die Trennung nachweisen.
 - **Prerequisites:** Kapitel 1 und 9 bis 14.
-- **Length:** about 4,200 words
 
 ## Opening scene
 Six days in February 2024: how the attackers at the Berliner Hochschule für Technik

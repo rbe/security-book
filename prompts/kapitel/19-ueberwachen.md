@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   Alarmregel anlegen, die nachweislich auslöst und im Alltag ruhig bleibt.
 - **Prerequisites:** Kapitel 7, 8, 11 und 16. Kläre außerhalb des Labors vorab die Fragen
   aus Abschnitt 2.5, denn Überwachung betrifft immer auch Menschen.
-- **Length:** about 3,400 words
 
 ## Opening scene
 On the first day of the attack in chapter 15 the antivirus raised an alarm on the screen

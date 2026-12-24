@@ -201,8 +201,8 @@ diagrams yet.
 
 1. For each of the 24 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
-   count (1 page = about 300 words; for information, not a limit). Take them from the
-   chapter files and from step 4.
+   count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
+   rest from the chapter files and from step 4.
 2. A table: required item -> chapter.
 3. The decisions, one line each.
 4. The glossary terms per chapter with their English equivalent, and the tools (group,
@@ -389,7 +389,7 @@ Run the commands while you write, and mark what you could not run.
   because several writers in one file get in each other's way.
 
 ## How to read a chapter file
-- **Learning goal** and **Prerequisites** are printed as they are. **Length** is a guide.
+- **Learning goal** and **Prerequisites** are printed as they are.
 - **Opening scene** is the scene for section N.1.
 - **Outline and content**: the first line of an entry is the printed heading. The text below
   it says what the section must cover. An entry without text explains itself.

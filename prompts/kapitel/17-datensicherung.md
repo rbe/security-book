@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   Einbrecher auf dem Server nicht löschen kann, und beweisen, dass sich daraus alles
   wiederherstellen lässt.
 - **Prerequisites:** Kapitel 2, 5, 10 und 16.
-- **Length:** about 3,900 words
 
 ## Opening scene
 The office moved its file server, and the backup kept saving the old folder, now empty. Every

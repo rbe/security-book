@@ -5,7 +5,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du Regeln im laufenden Betrieb ändern,
   Fehler anhand der Protokolle finden und den alten Stand wiederherstellen.
 - **Prerequisites:** Kapitel 7, 8 und 10. Das Regelwerk aus Kapitel 10 läuft auf `fw`.
-- **Length:** about 2,800 words
 
 ## Opening scene
 Friday, 16:00. A colleague cannot reach the map service, "since yesterday". Jonas

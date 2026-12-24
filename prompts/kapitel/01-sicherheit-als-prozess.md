@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   benennen, bewerten und nach Dringlichkeit ordnen.
 - **Prerequisites:** keine. Du brauchst nur etwas zu schreiben und etwa eine Stunde für die
   Übung.
-- **Length:** about 5,100 words
 
 ## Opening scene
 An office with twelve staff buys a good firewall. Four months later all project files

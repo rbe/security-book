@@ -7,7 +7,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Prerequisites:** Kapitel 2, 8, 11, 16, 19 und 20. Alle Prüfungen finden im Labor aus
   Kapitel 2 statt. Für jedes andere Netz brauchst du zuerst die schriftliche Erlaubnis aus
   Abschnitt 2.4.
-- **Length:** about 2,800 words
 
 ## Opening scene
 The boss asks what happens if somebody comes in through the web server. Jonas explains.

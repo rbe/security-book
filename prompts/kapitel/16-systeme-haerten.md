@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen,
   Windows-Arbeitsplätze absichern und dein Büro gegen betrügerische E-Mails wappnen.
 - **Prerequisites:** Kapitel 4, 5 und 14.
-- **Length:** about 6,300 words
 
 ## Opening scene
 In the case from chapter 15, three servers had the same old local administrator account

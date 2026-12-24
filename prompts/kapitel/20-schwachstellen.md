@@ -5,7 +5,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du eine Warnmeldung lesen und begründet
   entscheiden, ob du sofort, später oder gar nicht handelst.
 - **Prerequisites:** Kapitel 1, 8 und 16.
-- **Length:** about 3,000 words
 
 ## Opening scene
 Jonas subscribes to a newsletter with security warnings. He reads all of them on day

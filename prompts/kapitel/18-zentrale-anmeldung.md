@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz
   öffnet, und beides nachweisen.
 - **Prerequisites:** Kapitel 2, 5, 16 und 17.
-- **Length:** about 3,500 words
 
 ## Opening scene
 Day three of the case from chapter 15: from the memory of one server the attackers probably

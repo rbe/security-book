@@ -9,7 +9,6 @@ Read Part A and step 3 of `../buch.md` first.
   Analyse behandeln und mit dem Standard-Datenschutzmodell aus einem Ziel eine prüfbare
   Maßnahme machen.
 - **Prerequisites:** Kapitel 1 und 2. Für die Übung brauchst du nur etwas zu schreiben.
-- **Length:** about 11,000 words
 
 ## Opening scene
 After the incident Jonas records every web access, forever. Half a year later the

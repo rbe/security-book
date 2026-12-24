@@ -5,7 +5,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD
   Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
 - **Prerequisites:** Kapitel 2. Du brauchst das Labor und deinen eigenen Rechner.
-- **Length:** about 3,500 words
 
 ## Opening scene
 Jonas sets up a printer and looks at the small office server. He expects two services
