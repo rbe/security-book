@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
 
-**Voraussetzungen:** Kapitel 2, 5, 8 und 10. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt. Funk lässt sich im virtuellen Labor nicht nachbilden.
+**Voraussetzungen:** Kapitel 2, 5, 8 und 10. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt (access point, AP). Funk lässt sich im virtuellen Labor nicht nachbilden.
 
 ## 13.1 Das Passwort an der Pinnwand
 
@@ -19,16 +19,18 @@ Ein WLAN ist wie ein Netzwerkkabel, das durch die Wand auf die Straße reicht. D
 | Verfahren | Einschätzung |
 |---|---|
 | Offen, ohne Passwort | Jeder kann mitlesen, was nicht anderweitig verschlüsselt ist |
-| WEP | Seit vielen Jahren gebrochen, wie offen behandeln |
-| WPA, TKIP | Veraltet, abschalten |
+| WEP (Wired Equivalent Privacy) | Seit vielen Jahren gebrochen, wie offen behandeln |
+| WPA (Wi-Fi Protected Access) mit TKIP | Veraltet, abschalten |
 | **WPA2** mit AES (CCMP) | Ausreichend, wenn das Passwort lang ist |
 | **WPA3** | Vorziehen, wo alle Geräte es beherrschen |
 
+TKIP und CCMP heißen die Verschlüsselungsverfahren in diesen Standards. Du begegnest den Namen in den Einstellungen des Zugangspunkts.
+
 Der Unterschied zwischen WPA2 und WPA3 liegt vor allem im Umgang mit Passwörtern. Bei WPA2 kann ein Angreifer eine einzige Anmeldung aufzeichnen und danach zu Hause beliebig viele Passwörter durchprobieren, ohne dass du etwas merkst. Dagegen hilft nur ein Passwort, das sich nicht erraten lässt. Das BSI empfiehlt mindestens 20 Zeichen [1].
 
-WPA3 benutzt stattdessen **SAE** (Simultaneous Authentication of Equals). Jeder Versuch muss dabei mit dem Zugangspunkt selbst ausgehandelt werden. Durchprobieren im Stillen geht nicht mehr. Außerdem lässt sich aufgezeichneter Verkehr nachträglich nicht entschlüsseln, selbst wenn das Passwort später bekannt wird.
+WPA3 benutzt stattdessen **SAE** (Simultaneous Authentication of Equals). Jeder Versuch muss dabei mit dem Zugangspunkt selbst ausgehandelt werden. Durchprobieren im Stillen geht nicht mehr. Außerdem lässt sich aufgezeichneter Verkehr nachträglich nicht entschlüsseln, selbst wenn das Passwort später bekannt wird (forward secrecy).
 
-Viele Geräte bieten einen Mischbetrieb aus WPA2 und WPA3 an. Er ist ein vernünftiger Übergang, bietet für das Netz insgesamt aber nur den Schutz von WPA2. Behalte also das lange Passwort.
+Viele Geräte bieten einen Mischbetrieb aus WPA2 und WPA3 an (transition mode). Er ist ein vernünftiger Übergang, bietet für das Netz insgesamt aber nur den Schutz von WPA2. Behalte also das lange Passwort.
 
 ### Geschützte Verwaltungsrahmen
 
@@ -36,7 +38,7 @@ WLAN-Geräte tauschen neben den Daten auch Verwaltungsnachrichten aus, etwa „I
 
 ### Was du abschalten solltest
 
-- **WPS,** die Anmeldung per Tastendruck oder PIN. Besonders die PIN ist angreifbar.
+- **WPS** (Wi-Fi Protected Setup), die Anmeldung per Tastendruck oder PIN. Besonders die PIN ist angreifbar.
 - **Verwaltung über WLAN,** soweit möglich. Die Oberfläche des Zugangspunkts gehört in die Verwaltungszone.
 - **Fernzugriff aus dem Internet** auf den Zugangspunkt.
 - **Veraltete Betriebsarten,** die nur für Geräte da sind, die niemand mehr hat.
@@ -49,11 +51,11 @@ WLAN-Geräte tauschen neben den Daten auch Verwaltungsnachrichten aus, etwa „I
 
 ## 13.3 Ein Passwort für alle oder eine Anmeldung je Person?
 
-Ein gemeinsames Passwort hat einen Konstruktionsfehler: Man kann es niemandem wieder wegnehmen. Geht eine Person, müsste es auf allen Geräten geändert werden. Deshalb passiert es nie.
+Ein gemeinsames Passwort (pre-shared key, PSK) hat einen Konstruktionsfehler: Man kann es niemandem wieder wegnehmen. Geht eine Person, müsste es auf allen Geräten geändert werden. Deshalb passiert es nie.
 
-Die Alternative heißt **802.1X**. Jede Person meldet sich mit eigenen Zugangsdaten oder einem Zertifikat an. Der Zugangspunkt fragt einen zentralen Server, ob die Anmeldung stimmt, und kann das Gerät je nach Person sogar in verschiedene Netze stecken. An Hochschulen kennst du das vielleicht als **eduroam**: Mit den Zugangsdaten der eigenen Einrichtung kommt man weltweit in das WLAN der teilnehmenden Hochschulen.
+Die Alternative heißt **802.1X**, nach der Nummer des Standards von IEEE. In den Einstellungen steht dafür *WPA2-Enterprise* oder *WPA3-Enterprise*, für das gemeinsame Passwort *Personal*. Jede Person meldet sich mit eigenen Zugangsdaten oder einem Zertifikat an. Der Zugangspunkt fragt einen zentralen Server, meist über das Protokoll **RADIUS** (Remote Authentication Dial-In User Service), ob die Anmeldung stimmt, und kann das Gerät je nach Person sogar in verschiedene Netze stecken. An Hochschulen kennst du das vielleicht als **eduroam**: Mit den Zugangsdaten der eigenen Einrichtung kommt man weltweit in das WLAN der teilnehmenden Hochschulen.
 
-Am stärksten ist die Anmeldung mit einem Client-Zertifikat, wie du es aus Abschnitt 5.3 kennst. Das Verfahren heißt EAP-TLS. Es gibt dann kein Passwort mehr, das ein falscher Zugangspunkt einsammeln könnte. Dafür muss auf jedes Gerät ein eigenes Zertifikat.
+Am stärksten ist die Anmeldung mit einem Client-Zertifikat, wie du es aus Abschnitt 5.3 kennst. Das Verfahren heißt EAP-TLS (Extensible Authentication Protocol). Es gibt dann kein Passwort mehr, das ein falscher Zugangspunkt einsammeln könnte. Dafür muss auf jedes Gerät ein eigenes Zertifikat.
 
 | | Gemeinsames Passwort | 802.1X |
 |---|---|---|
@@ -76,12 +78,12 @@ Drei Angriffe solltest du kennen. Es geht hier darum, wie du sie bemerkst und ve
 
 Ein **falscher Zugangspunkt** (evil twin) sendet unter demselben Namen wie dein WLAN. Geräte verbinden sich mit dem stärkeren Signal, und das kann das des Angreifers sein.
 
-- **Erkennen:** Dein Netzname taucht mit einer Hardwareadresse auf, die nicht zu deinen Zugangspunkten gehört. Bessere Geräte melden das als „Rogue AP“. Auch unerwartete Zertifikatswarnungen sind ein Zeichen.
+- **Erkennen:** Dein Netzname (**SSID**, service set identifier) taucht mit einer Hardwareadresse auf, die nicht zu deinen Zugangspunkten gehört. Bessere Geräte melden das als „Rogue AP“. Auch unerwartete Zertifikatswarnungen sind ein Zeichen.
 - **Abwehren:** WPA3, bei 802.1X eine erzwungene Zertifikatsprüfung und durchgehend HTTPS oder VPN. Dann nützt dem Angreifer die Verbindung wenig.
 
 ### Die erzwungene Abmeldung
 
-Gefälschte Abmeldenachrichten werfen Geräte aus dem WLAN, entweder als Störung oder um sie zu einem falschen Zugangspunkt zu treiben.
+Gefälschte Abmeldenachrichten (deauthentication) werfen Geräte aus dem WLAN, entweder als Störung oder um sie zu einem falschen Zugangspunkt zu treiben.
 
 - **Erkennen:** Viele Geräte verlieren gleichzeitig und wiederholt die Verbindung. Die Protokolle des Zugangspunkts zeigen auffällig viele Abmeldungen.
 - **Abwehren:** Geschützte Verwaltungsrahmen.
@@ -108,7 +110,7 @@ inet 10.10.20.1 255.255.255.0
 
 In `pf.conf` behandelst du `vlan20` wie jede andere Schnittstelle. Mehr über VLANs steht in Kapitel 15.
 
-Für das Gastnetz genügen wenige Regeln:
+Für das Gastnetz (guest network) genügen wenige Regeln:
 
 ```text
 gast  = "vlan20"
@@ -219,7 +221,7 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 
 ### Neue Begriffe
 
-Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, Falscher Zugangspunkt, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, RADIUS, SSID, Falscher Zugangspunkt, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

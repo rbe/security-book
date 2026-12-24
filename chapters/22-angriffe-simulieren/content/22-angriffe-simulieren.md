@@ -131,7 +131,7 @@ Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken
 
 ### Szenario 3: Bewegung zwischen den Zonen
 
-**Worum es geht:** Vom ersten Rechner aus sucht der Angreifer den nächsten (T1046, T1021). Ohne diese laterale Bewegung aus Kapitel 14 bleibt ein Einbruch ein kleiner Vorfall.
+**Worum es geht:** Vom ersten Rechner aus sucht der Angreifer den nächsten (T1046, T1021). Ohne diese laterale Bewegung (lateral movement) aus Kapitel 14 bleibt ein Einbruch ein kleiner Vorfall.
 
 **Woran du es merkst:** an Verbindungen, die laut Regelmatrix nicht vorkommen können. Das ist der dankbarste Alarm überhaupt, weil er fast nie falsch ist.
 

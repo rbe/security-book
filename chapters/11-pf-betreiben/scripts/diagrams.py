@@ -12,7 +12,7 @@ pic.box(30, 447, 380, 42, "Netz in Ordnung: Anwendung prüfen", "green", 0)
 pic.save("fehlersuche.svg")
 
 pic = Drawing(880, 380, "Zwei Firewalls mit CARP und pfsync", "Das LAN benutzt die gemeinsame Adresse 10.10.10.1. Firewall A ist aktiv, Firewall B steht bereit. Beide gleichen über pfsync die Zustände ab.")
-pic.box(20, 145, 170, 90, ["LAN", "Gateway 10.10.10.1"], "blue"); pic.box(350, 30, 200, 100, ["Firewall A", "aktiv"], "green"); pic.box(350, 250, 200, 100, ["Firewall B", "in Reserve"], "gray", dashed=True); pic.box(700, 145, 160, 90, ["Andere Netze", "DMZ, Internet"], "yellow")
+pic.box(20, 145, 170, 90, ["LAN", "Gateway 10.10.10.1"], "blue"); pic.box(350, 30, 200, 100, ["Firewall A", "aktiv (master)"], "green"); pic.box(350, 250, 200, 100, ["Firewall B", "in Reserve (backup)"], "gray", dashed=True); pic.box(700, 145, 160, 90, ["Andere Netze", "DMZ, Internet"], "yellow")
 pic.line((190, 175), (270, 175), (270, 80), (346, 80), color="green"); pic.line((550, 80), (780, 80), (780, 141), color="green")
 pic.line((190, 210), (270, 210), (270, 300), (346, 300), dashed=True); pic.line((550, 300), (780, 300), (780, 239), dashed=True)
 pic.line((450, 134), (450, 246), both=True); pic.text(465, 186, "pfsync:", 15, True, "start"); pic.text(465, 206, "Zustände abgleichen", anchor="start")

@@ -20,7 +20,7 @@ Eine Firewall steht zwischen Netzen und entscheidet für jedes Paket: durchlasse
 
 **Zustandsverfolgung** (stateful inspection). Der Paketfilter merkt sich, welche Verbindungen erlaubt aufgebaut wurden. Antworten auf eine erlaubte Anfrage dürfen ohne eigene Regel zurück. Alle heutigen Paketfilter arbeiten so, auch pf.
 
-**Application-Layer-Firewall.** Sie versteht einzelne Anwendungsprotokolle und kann entscheiden: Diese Webadresse ja, jene nein. Dafür muss sie den Inhalt sehen. Bei verschlüsseltem Verkehr geht das nur, wenn sie ihn unterwegs entschlüsselt, und das ist ein tiefer Eingriff mit eigenen Risiken.
+**Application-Layer-Firewall** (auch Layer-7-Firewall, siehe Abschnitt 4.2). Sie versteht einzelne Anwendungsprotokolle und kann entscheiden: Diese Webadresse ja, jene nein. Dafür muss sie den Inhalt sehen. Bei verschlüsseltem Verkehr geht das nur, wenn sie ihn unterwegs entschlüsselt, und das ist ein tiefer Eingriff mit eigenen Risiken.
 
 ![Zustandstabelle: Die Anfrage erzeugt einen Eintrag, die Antwort passt dazu, eine fremde Anfrage nicht](../images/zustandstabelle.svg)
 
@@ -72,7 +72,7 @@ Eine Regel ohne Begründung kann niemand mehr löschen. Notiere zu jeder: *Wozu?
 
 ## 9.4 Zwei verbreitete Irrtümer
 
-**„Wir haben NAT, also sind wir geschützt.“** Bei der Adressübersetzung, kurz **NAT**, treten alle internen Rechner nach außen unter einer gemeinsamen Adresse auf. Als Nebenwirkung kommen unaufgeforderte Verbindungen von außen meist nicht an, weil der Router nicht weiß, für wen sie bestimmt sind. Das ist aber eine Folge knapper Adressen und kein Schutzkonzept. Es regelt nicht, wer nach außen darf, es unterscheidet keine Zonen, und eine **Portweiterleitung** (port forwarding) durchbricht es gezielt. Bei IPv6 gibt es in der Regel kein NAT. Wer sich darauf verlassen hat, steht dort plötzlich offen da.
+**„Wir haben NAT, also sind wir geschützt.“** Bei der Adressübersetzung (network address translation), kurz **NAT**, treten alle internen Rechner nach außen unter einer gemeinsamen Adresse auf. Als Nebenwirkung kommen unaufgeforderte Verbindungen von außen meist nicht an, weil der Router nicht weiß, für wen sie bestimmt sind. Das ist aber eine Folge knapper Adressen und kein Schutzkonzept. Es regelt nicht, wer nach außen darf, es unterscheidet keine Zonen, und eine **Portweiterleitung** (port forwarding) durchbricht es gezielt. Bei IPv6 gibt es in der Regel kein NAT. Wer sich darauf verlassen hat, steht dort plötzlich offen da.
 
 **„IPv6 benutzen wir nicht.“** Deine Geräte benutzen es wahrscheinlich doch, denn heutige Betriebssysteme schalten es von selbst ein. Plane IPv6 entweder richtig mit, also mit denselben Regeln wie für IPv4, oder sperre es ausdrücklich. Ignorieren ist die einzige falsche Antwort.
 
@@ -155,7 +155,7 @@ Wird ein Paket gesperrt, gibt es zwei Möglichkeiten:
 
 | | Verwerfen (drop) | Ablehnen (return) |
 |---|---|---|
-| Absender erfährt | nichts, wartet bis zum Zeitablauf | sofort, dass es nicht geht |
+| Absender erfährt | nichts, wartet bis zum Zeitablauf (timeout) | sofort, dass es nicht geht |
 | nmap meldet bei TCP | `filtered` | `closed` |
 | Fehlersuche | mühsam, alles hängt | einfach |
 | Nach außen | erschwert Scans, verlangsamt sie | gibt Auskunft |

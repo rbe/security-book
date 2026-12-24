@@ -9,13 +9,13 @@
 <rect x="30" y="40" width="190" height="80" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="125" y="74.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Echtes WLAN</text>
 <text x="125" y="95.75" font-size="15" text-anchor="middle" fill="#0f172a">Name: „Buero“</text>
-<rect x="680" y="40" width="190" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="775" y="74.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Falsches WLAN</text>
-<text x="775" y="95.75" font-size="15" text-anchor="middle" fill="#0f172a">Name: „Buero“</text>
+<rect x="655" y="40" width="235" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="772.5" y="74.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Falsches WLAN (evil twin)</text>
+<text x="772.5" y="95.75" font-size="15" text-anchor="middle" fill="#0f172a">Name: „Buero“</text>
 <polyline points="366,150 224,90" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <text x="290" y="98" font-size="15" text-anchor="start" fill="#0f172a">schwach</text>
-<polyline points="534,150 676,90" fill="none" stroke="#9b2c1f" stroke-width="5" marker-end="url(#r)"/>
-<text x="610" y="98" font-size="15" text-anchor="end" fill="#9b2c1f">stark</text>
+<polyline points="534,150 651,90" fill="none" stroke="#9b2c1f" stroke-width="5" marker-end="url(#r)"/>
+<text x="596" y="98" font-size="15" text-anchor="end" fill="#9b2c1f">stark</text>
 <rect x="680" y="215" width="190" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
 <text x="775" y="249.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
 <text x="775" y="270.75" font-size="15" text-anchor="middle" fill="#0f172a">sitzt in der Mitte</text>

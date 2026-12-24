@@ -14,22 +14,22 @@ Niemand kann 160 neue Schwachstellen pro Tag beurteilen, so viele zählte das BS
 
 ### CVE: ein Name für jede Lücke
 
-Eine **CVE**-Nummer wie `CVE-2024-6387` benennt genau eine Schwachstelle, damit Hersteller, Medien und Werkzeuge vom selben sprechen. Die erste Zahl ist das Jahr, die zweite fortlaufend. Mehr als ein Name ist sie nicht. Über die Gefährlichkeit sagt sie nichts.
+Eine **CVE**-Nummer (Common Vulnerabilities and Exposures) wie `CVE-2024-6387` benennt genau eine Schwachstelle, damit Hersteller, Medien und Werkzeuge vom selben sprechen. Die erste Zahl ist das Jahr, die zweite fortlaufend. Mehr als ein Name ist sie nicht. Über die Gefährlichkeit sagt sie nichts.
 
-Beschreibungen und Bewertungen dazu sammeln Datenbanken. Lange war die amerikanische NVD die wichtigste. Seit April 2026 bearbeitet sie nur noch einen ausgewählten Teil der Einträge ausführlich [1]. Die europäische Datenbank **EUVD** der Behörde ENISA ist seit 2025 in Betrieb und verwendet dieselben CVE-Nummern [2]. Für dich folgt daraus: Verlass dich nicht darauf, dass *eine* Datenbank vollständig ist. Die beste Quelle ist meist der Hersteller deines Systems.
+Beschreibungen und Bewertungen dazu sammeln Datenbanken. Lange war die amerikanische NVD (National Vulnerability Database) die wichtigste. Seit April 2026 bearbeitet sie nur noch einen ausgewählten Teil der Einträge ausführlich [1]. Die europäische Datenbank **EUVD** (European Vulnerability Database) der Behörde ENISA ist seit 2025 in Betrieb und verwendet dieselben CVE-Nummern [2]. Für dich folgt daraus: Verlass dich nicht darauf, dass *eine* Datenbank vollständig ist. Die beste Quelle ist meist der Hersteller deines Systems.
 
 ### CVSS: Schwere, nicht Risiko
 
-**CVSS** bewertet eine Schwachstelle mit einer Zahl von 0 bis 10:
+**CVSS** (Common Vulnerability Scoring System) bewertet eine Schwachstelle mit einer Zahl von 0 bis 10:
 
 | Wert | Stufe |
 |---|---|
-| 0,1 bis 3,9 | niedrig |
-| 4,0 bis 6,9 | mittel |
-| 7,0 bis 8,9 | hoch |
-| 9,0 bis 10,0 | kritisch |
+| 0,1 bis 3,9 | niedrig (low) |
+| 4,0 bis 6,9 | mittel (medium) |
+| 7,0 bis 8,9 | hoch (high) |
+| 9,0 bis 10,0 | kritisch (critical) |
 
-Der veröffentlichte Wert ist fast immer der *Grundwert*. Er beschreibt den schlimmsten vernünftigen Fall auf einem ungeschützten System und kennt deine Umgebung nicht. Die Organisation FIRST, die CVSS herausgibt, sagt ausdrücklich, dass er allein nicht zur Reihenfolge der Updates taugt [3].
+Der veröffentlichte Wert ist fast immer der *Grundwert* (base score). Er beschreibt den schlimmsten vernünftigen Fall auf einem ungeschützten System und kennt deine Umgebung nicht. Die Organisation FIRST, die CVSS herausgibt, sagt ausdrücklich, dass er allein nicht zur Reihenfolge der Updates taugt [3].
 
 Erinnere dich an Kapitel 1. Schwachstelle und Risiko sind verschiedene Dinge. CVSS misst das Erste. Zum Risiko fehlen zwei Angaben, die nur du kennst: *Kommt jemand heran?* Und: *Was hängt daran?*
 
@@ -37,8 +37,8 @@ Erinnere dich an Kapitel 1. Schwachstelle und Risiko sind verschiedene Dinge. CV
 
 Die wichtigste Zusatzfrage beantworten zwei freie Quellen:
 
-- **KEV**, ein Katalog der amerikanischen Behörde CISA, listet Schwachstellen, die *nachweislich* ausgenutzt werden. Auch die EUVD führt eine solche Ansicht.
-- **EPSS** schätzt die Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. Für die große Mehrheit ist sie gering: Im März 2022 lagen 88 Prozent aller bewerteten Schwachstellen unter zehn Prozent [10].
+- **KEV** (Known Exploited Vulnerabilities), ein Katalog der amerikanischen Behörde CISA (Cybersecurity and Infrastructure Security Agency), listet Schwachstellen, die *nachweislich* ausgenutzt werden. Auch die EUVD führt eine solche Ansicht.
+- **EPSS** (Exploit Prediction Scoring System) schätzt die Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. Für die große Mehrheit ist sie gering: Im März 2022 lagen 88 Prozent aller bewerteten Schwachstellen unter zehn Prozent [10].
 
 Eine „mittlere“ Lücke im KEV-Katalog ist dringender als eine „kritische“, die bisher nur in einem Fachaufsatz vorkommt.
 
@@ -117,7 +117,7 @@ Das Wort *SECURITY* unterscheidet die Meldung von *RELIABILITY*, einer Korrektur
 
 nmap meldet auf einem Debian-12-Server `OpenSSH 9.2p1`. In der Warnmeldung zu `CVE-2024-6387` steht: „Betroffen sind Versionen vor 9.8“. Alarm?
 
-Nicht unbedingt. Debian ändert während der Lebenszeit einer Version die Hauptnummern nicht, sondern überträgt die *Korrektur* in die vorhandene Fassung. Ob sie enthalten ist, verrät der hintere Teil der Nummer:
+Nicht unbedingt. Debian ändert während der Lebenszeit einer Version die Hauptnummern nicht, sondern überträgt die *Korrektur* in die vorhandene Fassung. Das heißt **Backport**. Ob sie enthalten ist, verrät der hintere Teil der Nummer:
 
 ```console
 $ dpkg-query -W openssh-server
@@ -157,7 +157,7 @@ Vier Möglichkeiten, von stark nach schwach:
 3. Die betroffene Funktion abschalten, wenn der Hersteller das als Abhilfe nennt.
 4. Die Überwachung verschärfen und abwarten.
 
-Notiere, welche du gewählt hast und wann du wieder nachsiehst. Übergangslösungen neigen dazu, ewig zu halten.
+Notiere, welche du gewählt hast und wann du wieder nachsiehst. Übergangslösungen (workarounds) neigen dazu, ewig zu halten.
 
 ### War schon jemand da?
 
@@ -171,8 +171,8 @@ Greenbone läuft im Labor als Gruppe von Containern in einer eigenen Maschine mi
 
 ### Zwei Blickwinkel
 
-- **Ohne Anmeldung** sieht der Scanner, was ein Angreifer von außen sieht. Er rät Versionen aus Antworten und liegt öfter falsch.
-- **Mit Anmeldung** bekommt er ein Konto auf dem Ziel und liest die installierten Pakete aus. Das ist viel genauer. Richte dafür ein eigenes Konto mit geringen Rechten ein und behandle dessen Zugangsdaten wie die eines Administrators, denn sie öffnen viele Türen.
+- **Ohne Anmeldung** (unauthenticated scan) sieht der Scanner, was ein Angreifer von außen sieht. Er rät Versionen aus Antworten und liegt öfter falsch.
+- **Mit Anmeldung** (authenticated scan) bekommt er ein Konto auf dem Ziel und liest die installierten Pakete aus. Das ist viel genauer. Richte dafür ein eigenes Konto mit geringen Rechten ein und behandle dessen Zugangsdaten wie die eines Administrators, denn sie öffnen viele Türen.
 
 ### Der Bericht ist der Anfang
 
@@ -276,7 +276,7 @@ Teste Updates auf einem weniger wichtigen System zuerst. Aber lass den Test nich
 
 ### Neue Begriffe
 
-CVE, EUVD, CVSS, KEV, EPSS, Warnmeldung, Errata, CERT, Schwachstellenscan, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+CVE, EUVD, CVSS, KEV, EPSS, Warnmeldung, Errata, CERT, Schwachstellenscan, Backport, Updateplan. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

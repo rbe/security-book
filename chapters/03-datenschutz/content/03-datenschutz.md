@@ -43,17 +43,17 @@ An Jonas' Fall siehst du, wie weit die beiden Leitfragen auseinanderliegen. Jona
 
 ### Sieben Ziele statt drei
 
-Aus Kapitel 1 kennst du Vertraulichkeit, Integrität und Verfügbarkeit. Der Datenschutz übernimmt sie und fügt vier hinzu. Das **Standard-Datenschutzmodell** (SDM) der deutschen Aufsichtsbehörden nennt alle sieben **Gewährleistungsziele** [1]. Hier lernst du sie kennen, in Abschnitt 3.8 arbeitest du damit:
+Aus Kapitel 1 kennst du Vertraulichkeit, Integrität und Verfügbarkeit. Der Datenschutz übernimmt sie und fügt vier hinzu. Das **Standard-Datenschutzmodell** (Standard Data Protection Model, SDM) der deutschen Aufsichtsbehörden nennt alle sieben **Gewährleistungsziele** (protection goals) [1]. Hier lernst du sie kennen, in Abschnitt 3.8 arbeitest du damit:
 
 | Gewährleistungsziel | Frage | Bei der Sammelstelle |
 |---|---|---|
 | **Vertraulichkeit** | Wer darf es sehen? | Nur zwei Personen haben Zugriff |
 | **Integrität** | Ist es unverändert und richtig? | Einträge lassen sich nicht nachträglich ändern |
 | **Verfügbarkeit** | Ist es da, wenn man es braucht? | Die Protokolle überstehen den Ausfall eines Servers |
-| **Datenminimierung** | Brauchen wir das alles? | Name der Website ja, vollständige Adresse nein |
-| **Nichtverkettung** | Bleiben Zwecke getrennt? | Kein Abgleich mit Arbeitszeiten oder Personalakten |
-| **Transparenz** | Können Betroffene und Prüfer verstehen, was geschieht? | Die Beschäftigten wissen, was aufgezeichnet wird |
-| **Intervenierbarkeit** | Können Betroffene ihre Rechte durchsetzen? | Auskunft und Löschung sind technisch möglich |
+| **Datenminimierung** (data minimisation) | Brauchen wir das alles? | Name der Website ja, vollständige Adresse nein |
+| **Nichtverkettung** (unlinkability) | Bleiben Zwecke getrennt? | Kein Abgleich mit Arbeitszeiten oder Personalakten |
+| **Transparenz** (transparency) | Können Betroffene und Prüfer verstehen, was geschieht? | Die Beschäftigten wissen, was aufgezeichnet wird |
+| **Intervenierbarkeit** (intervenability) | Können Betroffene ihre Rechte durchsetzen? | Auskunft und Löschung sind technisch möglich |
 
 ### Wo sich beide in die Quere kommen
 
@@ -74,14 +74,14 @@ Stufe deshalb zweimal ein, einmal für die Organisation und einmal für die Mens
 
 ## 3.3 Die Regeln: DSGVO, BDSG und Landesrecht
 
-Datenschutz ist ein Grundrecht. Artikel 8 der EU-Grundrechtecharta schützt personenbezogene Daten ausdrücklich. In Deutschland leitete das Bundesverfassungsgericht 1983 im Volkszählungsurteil aus dem Grundgesetz das Recht auf **informationelle Selbstbestimmung** ab: Grundsätzlich entscheidet jeder selbst, wer seine Daten bekommt und wofür [14]. Daraus folgt die Grundregel, die alles Weitere erklärt: Personenbezogene Daten zu verarbeiten ist verboten, solange es keine Erlaubnis gibt.
+Datenschutz ist ein Grundrecht. Artikel 8 der EU-Grundrechtecharta schützt personenbezogene Daten ausdrücklich. In Deutschland leitete das Bundesverfassungsgericht 1983 im Volkszählungsurteil aus dem Grundgesetz das Recht auf **informationelle Selbstbestimmung** (informational self-determination) ab: Grundsätzlich entscheidet jeder selbst, wer seine Daten bekommt und wofür [14]. Daraus folgt die Grundregel, die alles Weitere erklärt: Personenbezogene Daten zu verarbeiten ist verboten, solange es keine Erlaubnis gibt.
 
 Drei Ebenen füllen das aus:
 
 | Regelwerk | Gilt für | Was steht darin? |
 |---|---|---|
-| **DSGVO** (Datenschutz-Grundverordnung) | Alle Organisationen in der EU, unmittelbar | Grundsätze, Rechte der Betroffenen, Pflichten, Bußgelder |
-| **BDSG** (Bundesdatenschutzgesetz) | Bundesbehörden und private Stellen in Deutschland | Ergänzungen, wo die DSGVO Spielraum lässt: Beschäftigte, Datenschutzbeauftragte, Aufsicht |
+| **DSGVO** (Datenschutz-Grundverordnung, englisch General Data Protection Regulation, GDPR) | Alle Organisationen in der EU, unmittelbar | Grundsätze, Rechte der Betroffenen, Pflichten, Bußgelder |
+| **BDSG** (Bundesdatenschutzgesetz, Federal Data Protection Act) | Bundesbehörden und private Stellen in Deutschland | Ergänzungen, wo die DSGVO Spielraum lässt: Beschäftigte, Datenschutzbeauftragte, Aufsicht |
 | **Landesdatenschutzgesetze** | Behörden und Einrichtungen der Länder, darunter staatliche Hochschulen | Dasselbe für den öffentlichen Bereich des Landes |
 
 Die DSGVO geht vor. Wo sie unmittelbar gilt, ist für das BDSG kein Platz [2]. Arbeitest du an einer staatlichen Hochschule, schlage im Datenschutzgesetz *deines Landes* nach und nicht im BDSG. Für Telekommunikation kommt das TDDDG hinzu, das du aus Abschnitt 2.5 kennst.
@@ -97,9 +97,9 @@ Die DSGVO geht vor. Wo sie unmittelbar gilt, ist für das BDSG kein Platz [2]. A
 
 ### Pseudonym oder anonym?
 
-Einen Namen durch eine Nummer zu ersetzen und die Zuordnung getrennt und geschützt aufzubewahren, heißt **Pseudonymisierung**. Das senkt das Risiko. Solange du die Liste hast, die Nummern und Namen verbindet, bleiben die Daten für dich aber personenbezogen. Gibst du sie *ohne* die Liste weiter, kommt es darauf an, ob der Empfänger die Personen mit vertretbaren Mitteln wiedererkennen kann. Kann er das nicht, sind sie für ihn nicht personenbezogen, für dich schon. So hat es der Europäische Gerichtshof 2025 entschieden [15].
+Einen Namen durch eine Nummer zu ersetzen und die Zuordnung getrennt und geschützt aufzubewahren, heißt **Pseudonymisierung** (pseudonymisation). Das senkt das Risiko. Solange du die Liste hast, die Nummern und Namen verbindet, bleiben die Daten für dich aber personenbezogen. Gibst du sie *ohne* die Liste weiter, kommt es darauf an, ob der Empfänger die Personen mit vertretbaren Mitteln wiedererkennen kann. Kann er das nicht, sind sie für ihn nicht personenbezogen, für dich schon. So hat es der Europäische Gerichtshof 2025 entschieden [15].
 
-Bei der **Anonymisierung** kann niemand den Bezug mit vertretbarem Aufwand wiederherstellen. Dann gilt die DSGVO nicht mehr. Diese Schwelle liegt höher, als sie aussieht:
+Bei der **Anonymisierung** (anonymisation) kann niemand den Bezug mit vertretbarem Aufwand wiederherstellen. Dann gilt die DSGVO nicht mehr. Diese Schwelle liegt höher, als sie aussieht:
 
 | Verfahren im Protokoll | Ergebnis |
 |---|---|
@@ -143,12 +143,12 @@ Art. 5 DSGVO nennt die Grundsätze. Für jeden gibt es etwas, das du einstellen 
 | Grundsatz | Was er für dein Netz heißt |
 |---|---|
 | Rechtmäßigkeit, Fairness, Transparenz | Rechtsgrundlage benennen, Betroffene vorher informieren |
-| Zweckbindung | Den Zweck aufschreiben, *bevor* du sammelst. Zwecke, die damit nicht vereinbar sind, sind ausgeschlossen |
+| Zweckbindung (purpose limitation) | Den Zweck aufschreiben, *bevor* du sammelst. Zwecke, die damit nicht vereinbar sind, sind ausgeschlossen |
 | Datenminimierung | Felder weglassen, die du für den Zweck nicht brauchst |
 | Richtigkeit | Zeitabgleich, eindeutige Zuordnung von Geräten |
-| Speicherbegrenzung | Löschfrist, die ein Programm durchsetzt, nicht das Gedächtnis |
+| Speicherbegrenzung (storage limitation) | Löschfrist, die ein Programm durchsetzt, nicht das Gedächtnis |
 | Integrität und Vertraulichkeit | Alles aus den Kapiteln 5 bis 20 |
-| Rechenschaftspflicht | Du musst *belegen* können, dass du dich daran hältst |
+| Rechenschaftspflicht (accountability) | Du musst *belegen* können, dass du dich daran hältst |
 
 Der letzte Grundsatz macht den Nachweis zu deiner Aufgabe.
 
@@ -171,10 +171,10 @@ Für Verstöße gegen die Grundsätze sieht Art. 83 DSGVO Bußgelder bis zu 20 M
 
 | Rolle | Wer ist das? | Aufgabe |
 |---|---|---|
-| **Verantwortlicher** | Die Organisation, vertreten durch ihre Leitung | Entscheidet über Zweck und Mittel, haftet |
-| **Auftragsverarbeiter** | Ein Dienstleister, der nach Weisung arbeitet: Hoster, Fernwartung, Cloud-Anbieter | Braucht einen Vertrag nach Art. 28 DSGVO |
-| **Datenschutzbeauftragte** | Eine interne oder externe Person mit Fachkunde | Berät und überwacht, entscheidet nicht |
-| **Aufsichtsbehörde** | Meist die Datenschutzbeauftragte des Bundeslandes | Prüft, berät, verhängt Bußgelder |
+| **Verantwortlicher** (controller) | Die Organisation, vertreten durch ihre Leitung | Entscheidet über Zweck und Mittel, haftet |
+| **Auftragsverarbeiter** (processor) | Ein Dienstleister, der nach Weisung arbeitet: Hoster, Fernwartung, Cloud-Anbieter | Braucht einen Vertrag nach Art. 28 DSGVO |
+| **Datenschutzbeauftragte** (data protection officer) | Eine interne oder externe Person mit Fachkunde | Berät und überwacht, entscheidet nicht |
+| **Aufsichtsbehörde** (supervisory authority) | Meist die Datenschutzbeauftragte des Bundeslandes | Prüft, berät, verhängt Bußgelder |
 
 Du als Administrator bist keine dieser vier. Du bist aber oft die einzige Person, die weiß, was ein System *tatsächlich* speichert. Ohne deine Auskunft kann niemand in dieser Tabelle seine Arbeit machen.
 
@@ -186,7 +186,7 @@ Private Stellen in Deutschland müssen sie nach § 38 BDSG benennen, wenn in der
 
 ### Die Datenschutzkonferenz (DSK)
 
-Deutschland hat eine Aufsichtsbehörde des Bundes und mehrere der Länder. Damit sie dieselbe Vorschrift nicht verschieden auslegen, stimmen sie sich in der **Datenschutzkonferenz** (DSK) ab. Ihr gehören die Datenschutzbeauftragten des Bundes und der Länder an, dazu das Bayerische Landesamt für Datenschutzaufsicht [6].
+Deutschland hat eine Aufsichtsbehörde des Bundes und mehrere der Länder. Damit sie dieselbe Vorschrift nicht verschieden auslegen, stimmen sie sich in der **Datenschutzkonferenz** (DSK, German Data Protection Conference) ab. Ihr gehören die Datenschutzbeauftragten des Bundes und der Länder an, dazu das Bayerische Landesamt für Datenschutzaufsicht [6].
 
 Die DSK ist keine Behörde und erlässt keine Gesetze. Ihre Beschlüsse binden nur ihre Mitglieder. Praktisch wiegen sie trotzdem schwer: Wer sich danach richtet, weiß, wie die eigene Aufsicht den Fall voraussichtlich sieht. Diese Veröffentlichungen helfen dir bei der Arbeit:
 
@@ -206,7 +206,7 @@ Du findest alles auf <https://www.datenschutzkonferenz-online.de>.
 
 ### Das Verzeichnis von Verarbeitungstätigkeiten
 
-Art. 30 DSGVO verlangt eine Liste aller Verarbeitungen. Für Organisationen unter 250 Beschäftigten gibt es zwar eine Ausnahme. Sie greift aber nicht, wenn die Verarbeitung mehr als gelegentlich stattfindet [7]. Protokolle, Konten und Gehälter laufen ständig, also braucht fast jeder ein Verzeichnis. Das ändert sich bald: Der Rat hat am 11. Dezember 2026 eine Verordnung beschlossen, nach der das Verzeichnis unter 1000 Beschäftigten meist entfällt [13]. Pflicht bleibt es dort nur für Verarbeitungen mit voraussichtlich hohem Risiko und für solche, die schon nach der DSGVO eine Datenschutzbeauftragte erfordern. Die Verordnung gilt ab dem zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der EU. Mitte Dezember 2026 stand diese noch aus. Sieh nach, bevor du dich auf die alte oder die neue Regel berufst. Nützlich bleibt die Liste auch ohne Pflicht: Ohne sie weißt du nicht, was du schützen, löschen oder beauskunften musst.
+Art. 30 DSGVO verlangt eine Liste aller Verarbeitungen (records of processing activities). Für Organisationen unter 250 Beschäftigten gibt es zwar eine Ausnahme. Sie greift aber nicht, wenn die Verarbeitung mehr als gelegentlich stattfindet [7]. Protokolle, Konten und Gehälter laufen ständig, also braucht fast jeder ein Verzeichnis. Das ändert sich bald: Der Rat hat am 11. Dezember 2026 eine Verordnung beschlossen, nach der das Verzeichnis unter 1000 Beschäftigten meist entfällt [13]. Pflicht bleibt es dort nur für Verarbeitungen mit voraussichtlich hohem Risiko und für solche, die schon nach der DSGVO eine Datenschutzbeauftragte erfordern. Die Verordnung gilt ab dem zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der EU. Mitte Dezember 2026 stand diese noch aus. Sieh nach, bevor du dich auf die alte oder die neue Regel berufst. Nützlich bleibt die Liste auch ohne Pflicht: Ohne sie weißt du nicht, was du schützen, löschen oder beauskunften musst.
 
 So könnte Jonas' Eintrag aussehen, nachdem er die Sammelstelle neu geplant hat:
 
@@ -227,7 +227,7 @@ Vergleiche das mit Abschnitt 3.1. Die Frage des Büroleiters hat jetzt eine kurz
 
 ### Technische und organisatorische Maßnahmen
 
-Art. 32 DSGVO verlangt Sicherheit, die dem Risiko *für die Betroffenen* angemessen ist, und nennt als Beispiele Pseudonymisierung, Verschlüsselung, belastbare Systeme, schnelle Wiederherstellung und regelmäßiges Prüfen der Wirksamkeit [7]. Im Alltag heißen sie **TOM**. Der Rest dieses Buchs liefert sie dir. Die Regelmatrix, der Nachweis der Rücksicherung und der vierteljährliche Scan gehören zu den Unterlagen darüber.
+Art. 32 DSGVO verlangt Sicherheit, die dem Risiko *für die Betroffenen* angemessen ist, und nennt als Beispiele Pseudonymisierung, Verschlüsselung, belastbare Systeme, schnelle Wiederherstellung und regelmäßiges Prüfen der Wirksamkeit [7]. Im Alltag heißen sie **TOM**, technische und organisatorische Maßnahmen (technical and organisational measures). Der Rest dieses Buchs liefert sie dir. Die Regelmatrix, der Nachweis der Rücksicherung und der vierteljährliche Scan gehören zu den Unterlagen darüber.
 
 Wer mit Grundschutz++ arbeitet, findet dieselben Themen im Katalog wieder [19]:
 
@@ -274,7 +274,7 @@ Gute Verschlüsselung lohnt sich noch aus einem anderen Grund. Geht ein Notebook
 
 ### Von Anfang an und ab Werk
 
-Zwei verwandte Pflichten stehen in Art. 25. **Datenschutz durch Technikgestaltung** (privacy by design) heißt, die Grundsätze schon beim Entwurf einzubauen. Datenschutzfreundliche *Voreinstellungen* (privacy by default) heißen: Wer nichts anklickt, gibt nur die Daten her, die der Zweck erfordert. Das gilt für die Menge der Daten, den Umfang der Verarbeitung, die Speicherfrist und den Kreis derer, die sie sehen [16].
+Zwei verwandte Pflichten stehen in Art. 25. **Datenschutz durch Technikgestaltung** (data protection by design, oft auch privacy by design) heißt, die Grundsätze schon beim Entwurf einzubauen. Datenschutzfreundliche *Voreinstellungen* (privacy by default) heißen: Wer nichts anklickt, gibt nur die Daten her, die der Zweck erfordert. Das gilt für die Menge der Daten, den Umfang der Verarbeitung, die Speicherfrist und den Kreis derer, die sie sehen [16].
 
 | Statt | besser |
 |---|---|
@@ -288,7 +288,7 @@ Führst du eine neue Software ein, stell also *vorher* die Frage, was sie von Ha
 
 ### Verträge mit Dienstleistern
 
-Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [7]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel 21. Er ersetzt ihn nicht.
+Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag, data processing agreement). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [7]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel 21. Er ersetzt ihn nicht.
 
 ### KI-Dienste im Büro
 
@@ -334,7 +334,7 @@ Zwei Kräfte ziehen an der Frist. Der Datenschutz sagt: löschen, sobald der Zwe
 
 | Unterlagen | Frist | Grundlage |
 |---|---|---|
-| Bücher, Inventare, Jahresabschlüsse | 10 Jahre | § 257 HGB, § 147 AO |
+| Bücher, Inventare, Jahresabschlüsse | 10 Jahre | § 257 HGB (Handelsgesetzbuch), § 147 AO (Abgabenordnung) |
 | Buchungsbelege, zum Beispiel Rechnungen | 8 Jahre | dieselben |
 | Handels- und Geschäftsbriefe, auch als E-Mail | 6 Jahre | dieselben |
 
@@ -390,7 +390,7 @@ Eine Verletzung des Schutzes personenbezogener Daten ist binnen 72 Stunden zu me
 
 ## 3.6 Die Datenschutz-Folgenabschätzung
 
-Manche Vorhaben sind für die Betroffenen so riskant, dass vorher eine gründliche Prüfung nötig ist. Sie heißt **Datenschutz-Folgenabschätzung** (DSFA, data protection impact assessment) und steht in Art. 35 DSGVO. Im Kern ist sie eine Risikoanalyse wie in Kapitel 1, nur mit umgekehrter Blickrichtung: Es geht um den Schaden für die *Menschen*.
+Manche Vorhaben sind für die Betroffenen so riskant, dass vorher eine gründliche Prüfung nötig ist. Sie heißt **Datenschutz-Folgenabschätzung** (DSFA, data protection impact assessment, DPIA) und steht in Art. 35 DSGVO. Im Kern ist sie eine Risikoanalyse wie in Kapitel 1, nur mit umgekehrter Blickrichtung: Es geht um den Schaden für die *Menschen*.
 
 ### Brauche ich eine?
 
@@ -398,7 +398,7 @@ Manche Vorhaben sind für die Betroffenen so riskant, dass vorher eine gründlic
 
 *Abbildung 3.2: Die Vorprüfung heißt Schwellwertanalyse. Auch ein Nein wird aufgeschrieben.*
 
-Die Vorprüfung, die **Schwellwertanalyse**, hat drei Stufen.
+Die Vorprüfung, die **Schwellwertanalyse** (threshold analysis), hat drei Stufen.
 
 **1. Ist es ein gesetzlicher Regelfall?** Art. 35 Abs. 3 DSGVO nennt drei [8]:
 
@@ -542,7 +542,7 @@ Ja, und fast alle bauen eine Brücke zwischen zwei Verfahren, statt sie zu versc
 | **NIST Privacy Framework 1.1** (Dezember 2026) mit dem Cybersecurity Framework 2.0 | Zeichnet beide Risiken als zwei Kreise, die sich überschneiden. Aufbau und Teile des Inhalts sind abgestimmt [25] | Am klarsten in der Idee. Es kennt die DSGVO nicht und lässt das Annehmen eher zu |
 | **ISO/IEC 27701:2025** mit 27001 | Ein Managementsystem für Datenschutz, das zu dem für Informationssicherheit passt [26] | Für Firmen, die ein Zertifikat brauchen |
 | **ISO/IEC 27557** und **29134** | 27557 ordnet Datenschutzrisiken in das Risikomanagement der Organisation ein, 29134 leitet durch eine Folgenabschätzung [26] | Zum Nachschlagen, kostenpflichtig |
-| **LINDDUN** neben STRIDE | Zwei Fragelisten für Bedrohungen am selben Datenflussbild, eine für Datenschutz, eine für Sicherheit [29] | Für Teams, die selbst Software entwickeln |
+| **LINDDUN** neben STRIDE | Zwei Fragelisten für Bedrohungen am selben Datenflussbild, LINDDUN für Datenschutz, STRIDE für Sicherheit. Beide Namen reihen die Anfangsbuchstaben der englischen Bedrohungsarten aneinander [29] | Für Teams, die selbst Software entwickeln |
 
 Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. In einem Vortrag von 2025 warnt Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Er empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [30]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
 

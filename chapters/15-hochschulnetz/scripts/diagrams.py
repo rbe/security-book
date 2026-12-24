@@ -21,9 +21,9 @@ for i, (n, c) in enumerate((("Verwaltung", "blue"), ("Studierende", "blue"), ("L
     if i < 5: pic.line((220, 74 + i * 80), (346, 74 + i * 80), color="green")
 pic.box(350, 45, 110, 378, ["fw", "Zonen", "und Anker"], "red"); pic.line((220, 474), (405, 474), arrow=False); pic.line((405, 474), (405, 427))
 pic.line((460, 120), (536, 120), color="green"); pic.text(498, 108, "443")
-pic.box(540, 75, 150, 90, ["Webproxy", "Zone Server"], "green"); pic.line((690, 120), (736, 120), color="green"); pic.box(740, 75, 145, 90, ["Datenbanken", "nur vom Proxy"], "green")
+pic.box(540, 75, 150, 90, ["Webproxy", "(reverse proxy)", "Zone Server"], "green"); pic.line((690, 120), (736, 120), color="green"); pic.box(740, 75, 145, 90, ["Datenbanken", "nur vom Proxy"], "green")
 pic.box(540, 225, 150, 80, ["Haustechnik", "keine Nutzer"], "gray"); pic.line((460, 265), (505, 265), color="red", dashed=True); pic.cross(520, 265)
-pic.box(740, 340, 145, 100, ["Technik-", "verwaltung", "Insel"], "red"); pic.box(540, 350, 150, 80, ["Sprungrechner", "zweiter Faktor"], "yellow"); pic.line((460, 390), (536, 390)); pic.line((690, 390), (736, 390))
+pic.box(740, 340, 145, 100, ["Technik-", "verwaltung", "(management)", "Insel"], "red", 2); pic.box(540, 350, 150, 80, ["Sprungrechner", "(jump host)", "zweiter Faktor"], "yellow"); pic.line((460, 390), (536, 390)); pic.line((690, 390), (736, 390))
 pic.text(640, 505, "Gäste kommen nur ins Internet", italic=True)
 pic.save("campus-zonen.svg")
 

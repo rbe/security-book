@@ -76,7 +76,7 @@ State a share of EPSS scores only with its source and the date of the data.
 CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database), CVSS
 (Common Vulnerability Scoring System), KEV (Known Exploited Vulnerabilities), EPSS (Exploit
 Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency
-Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management).
+Response Team), Schwachstellenscan (vulnerability scan), Backport (backport), Updateplan (patch management).
 
 ## Sources
 - Help Net Security: NIST will enrich only highest-risk CVEs going forward, 16. April 2026, <https://www.helpnetsecurity.com/2026/04/16/nist-national-vulnerability-database-nvd-enrichment/>

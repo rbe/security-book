@@ -38,17 +38,17 @@ Die technischen Angriffe lassen sich auch nach den Schichten aus Abschnitt 4.2 o
 
 | OSI-Schicht | Angriffe | Was dort hilft |
 |---|---|---|
-| 7 bis 5: **Anwendung** | Injection, XSS, DNS-Spoofing, Brute Force, teure Anfragen | Updates, geprüfte Eingaben, zweiter Faktor, Webproxy |
-| 4: **Transport** | halb geöffnete Verbindungen (DoS) | Paketfilter mit Verbindungsgrenzen |
-| 3: **Vermittlung** | gefälschte Absenderadressen, volle Leitung (DDoS) | Paketfilter, Anbieter |
-| 2: **Sicherung** | ARP-Spoofing, falsches WLAN | VLANs, Schutzfunktionen im Switch, 802.1X |
-| 1: **Bitübertragung** | gezogenes Kabel, gestörter Funk | verschlossener Schrank, zweite Leitung |
+| 7 bis 5: **Application**, Presentation, Session (Anwendung, Darstellung, Sitzung) | Injection, XSS, DNS-Spoofing, Brute Force, teure Anfragen | Updates, geprüfte Eingaben, zweiter Faktor, Webproxy |
+| 4: **Transport** (Transport) | halb geöffnete Verbindungen (SYN flood, eine Form von DoS) | Paketfilter mit Verbindungsgrenzen |
+| 3: **Network** (Vermittlung) | gefälschte Absenderadressen, volle Leitung (DDoS) | Paketfilter, Anbieter |
+| 2: **Data Link** (Sicherung) | ARP-Spoofing, falsches WLAN | getrennte Netze am selben Switch (VLAN, Kapitel 15), Schutzfunktionen im Switch, Anmeldung am Netz (802.1X, Kapitel 13) |
+| 1: **Physical** (Bitübertragung) | gezogenes Kabel, gestörter Funk | verschlossener Schrank, zweite Leitung |
 
 Eine Zuordnung ist nicht immer eindeutig. Ein Pufferüberlauf kann in jedem Programm stecken, das Daten aus dem Netz verarbeitet, auch in dem Teil des Betriebssystems, der TCP oder WLAN spricht. Und Phishing fehlt in der Tabelle, weil es den Menschen trifft. Für ihn hat das Modell keine Schicht.
 
 ### Welche Stelle gibt am häufigsten nach?
 
-Welche Stelle am häufigsten nachgibt, ändert sich. Der Jahresbericht DBIR von Verizon führte 2026 zum ersten Mal ausgenutzte Schwachstellen als häufigsten Einstieg, mit 31 Prozent der untersuchten Einbrüche. In den Jahren davor lagen gestohlene Zugangsdaten vorn [1, 3]. Aus solchen Zahlen kannst du nicht ablesen, was *dein* Netz trifft. Sie zeigen aber, dass du dich nicht auf eine der fünf Stellen beschränken kannst.
+Welche Stelle am häufigsten nachgibt, ändert sich. Der Jahresbericht DBIR (Data Breach Investigations Report) von Verizon führte 2026 zum ersten Mal ausgenutzte Schwachstellen als häufigsten Einstieg, mit 31 Prozent der untersuchten Einbrüche. In den Jahren davor lagen gestohlene Zugangsdaten vorn [1, 3]. Aus solchen Zahlen kannst du nicht ablesen, was *dein* Netz trifft. Sie zeigen aber, dass du dich nicht auf eine der fünf Stellen beschränken kannst.
 
 ## 6.3 Angriffe auf Menschen
 
@@ -71,7 +71,7 @@ Der Kanal wechselt, die Masche bleibt:
 | Smishing | SMS oder Messenger | „Ihr Paket konnte nicht zugestellt werden“ |
 | Vishing | Anruf | „Hier ist die IT, wir brauchen kurz Ihren Code“ |
 | Quishing | QR-Code auf Brief, Aushang oder Parkautomat | Der Code führt auf eine falsche Seite, und das Telefon zeigt kaum etwas von der Adresse |
-| Chef-Betrug | E-Mail oder Anruf im Namen der Leitung | „Bitte heute noch überweisen, vertraulich“ |
+| Chef-Betrug (CEO fraud) | E-Mail oder Anruf im Namen der Leitung | „Bitte heute noch überweisen, vertraulich“ |
 
 **Woran du es merkst:** Die Adresse in der Adresszeile ist eine andere. Der Passwortmanager bietet kein Passwort an, weil er den Namen der Seite vergleicht und sich von Logos nicht beeindrucken lässt. Auf der Gegenseite fallen Anmeldungen aus ungewohnten Ländern auf.
 
@@ -148,7 +148,7 @@ $ ip neigh show 10.10.10.1
 10.10.10.1 dev ens18 lladdr 1e:63:61:80:b9:ef REACHABLE
 ```
 
-**Was schützt:** Verschlüsselung mit geprüfter Gegenseite macht den Platz in der Mitte wertlos. Zonen halten Fremde aus dem Netz der Arbeitsplätze heraus (Kapitel 9 und 13). Größere Switches können falsche Antworten verwerfen. Die Funktionen heißen *DHCP Snooping* und *Dynamic ARP Inspection* [6].
+**Was schützt:** Verschlüsselung mit geprüfter Gegenseite macht den Platz in der Mitte wertlos. Zonen halten Fremde aus dem Netz der Arbeitsplätze heraus (Kapitel 9 und 13). Größere Switches können falsche Antworten verwerfen. Die Funktionen heißen *DHCP Snooping* und *Dynamic ARP Inspection* [6]. DHCP (Dynamic Host Configuration Protocol) verteilt in vielen Netzen die Adressen und nennt jedem Rechner sein Gateway. Auch diese Antworten lassen sich fälschen.
 
 ### DNS-Spoofing: das falsche Telefonbuch
 
@@ -164,11 +164,11 @@ DNS übersetzt Namen in Adressen. Beim **DNS-Spoofing** bekommt der Rechner eine
 
 **Woran du es merkst:** an einer Zertifikatswarnung auf einer Seite, die gestern noch in Ordnung war. Zwei verschiedene Namensserver geben unterschiedliche Antworten. Das allein beweist noch nichts, denn große Anbieter verteilen ihre Besucher absichtlich.
 
-**Was schützt:** Das Zertifikat deckt den Schwindel auf, denn für den richtigen Namen bekommt der Angreifer in den ersten beiden Fällen normalerweise keines. Im dritten Fall schon: Wer die Domain beherrscht, kann sich ein gültiges ausstellen lassen. Dagegen hilft ein zweiter Faktor für das Domainkonto. **DNSSEC** ergänzt DNS um digitale Signaturen, sodass ein prüfender Namensserver die Fälschung unterwegs erkennt. Beide Seiten müssen es eingerichtet haben.
+**Was schützt:** Das Zertifikat deckt den Schwindel auf, denn für den richtigen Namen bekommt der Angreifer in den ersten beiden Fällen normalerweise keines. Im dritten Fall schon: Wer die Domain beherrscht, kann sich ein gültiges ausstellen lassen. Dagegen hilft ein zweiter Faktor für das Domainkonto. **DNSSEC** (DNS Security Extensions) ergänzt DNS um digitale Signaturen, sodass ein prüfender Namensserver die Fälschung unterwegs erkennt. Beide Seiten müssen es eingerichtet haben.
 
 ### Der falsche Zugangspunkt
 
-Im Funk ist es am einfachsten. Der Angreifer spannt ein WLAN mit einem bekannten Namen auf, und Geräte verbinden sich oft von selbst.
+Im Funk ist es am einfachsten. Der Angreifer spannt ein WLAN mit einem bekannten Namen auf (evil twin), und Geräte verbinden sich oft von selbst.
 
 ![Zwei WLANs mit demselben Namen, der Laptop wählt das stärkere Signal des Angreifers](../images/falsches-wlan.svg)
 
@@ -201,7 +201,7 @@ strcpy(name, eingabe);                         /* falsch: kopiert ohne Grenze */
 snprintf(name, sizeof name, "%s", eingabe);    /* richtig: hoert rechtzeitig auf */
 ```
 
-Heutige Compiler legen einen zufälligen Schutzwert hinter den Puffer und prüfen ihn vor dem Rücksprung. Ist er verändert, beendet sich das Programm lieber, als dem Angreifer zu gehorchen. Ein Versuch mit dem falschen Code und einem zu langen Namen endet so:
+Heutige Compiler legen einen zufälligen Schutzwert (stack canary) hinter den Puffer und prüfen ihn vor dem Rücksprung (return). Ist er verändert, beendet sich das Programm lieber, als dem Angreifer zu gehorchen. Ein Versuch mit dem falschen Code und einem zu langen Namen endet so:
 
 ```console
 $ ./begruessung Jonas
@@ -214,7 +214,7 @@ Der Fehler ist damit noch da, aber statt eines Einbruchs gibt es nur einen Abstu
 
 **Woran du es merkst:** Ein Dienst stürzt wiederholt ab oder startet eine Kommandozeile, was er sonst nie tut. In Warnmeldungen steht „buffer overflow“, „out-of-bounds write“ oder „memory corruption“.
 
-**Was schützt:** Du reparierst den Fehler nicht selbst, das tut der Hersteller. Deine Mittel sind Updates (Kapitel 20), wenige erreichbare Dienste und Dienste ohne Administratorrechte (Kapitel 16). Auch die Wahl des Systems zählt: OpenBSD schaltet Schutzwerte, zufällige Speicheradressen und die Trennung von beschreibbarem und ausführbarem Speicher ab Werk ein [9].
+**Was schützt:** Du reparierst den Fehler nicht selbst, das tut der Hersteller. Deine Mittel sind Updates (Kapitel 20), wenige erreichbare Dienste und Dienste ohne Administratorrechte (Kapitel 16). Auch die Wahl des Systems zählt: OpenBSD schaltet Schutzwerte, zufällige Speicheradressen (address space layout randomization, ASLR) und die Trennung von beschreibbarem und ausführbarem Speicher (W^X, „write xor execute“) ab Werk ein [9].
 
 ### Eingaben, die zu Befehlen werden
 
@@ -224,7 +224,7 @@ Webanwendungen setzen aus Eingaben Befehle zusammen. Trennt das Programm beides 
 
 *Abbildung 6.10: Derselbe Fehler, zwei Opfer. Links gehorcht die Datenbank des Betreibers, rechts der Browser eines Besuchers.*
 
-- Bei der *Injection* gibt jemand in ein Suchfeld ein Stück Datenbankbefehl ein, und die Datenbank führt es aus. So lassen sich fremde Daten lesen oder ändern.
+- Bei der *Injection* gibt jemand in ein Suchfeld ein Stück Datenbankbefehl ein, meist in SQL (Structured Query Language), der Sprache vieler Datenbanken, und die Datenbank führt es aus. So lassen sich fremde Daten lesen oder ändern.
 - Beim *Cross-Site-Scripting* (XSS) hinterlässt jemand Programmcode, etwa in einem Kommentar. Er läuft im Browser aller, die die Seite später öffnen, und handelt dort in ihrem Namen.
 
 Beide führen die eben genannte Liste an, XSS auf Platz 1 und SQL-Injection auf Platz 2 [8].
@@ -235,7 +235,7 @@ Beide führen die eben genannte Liste an, XSS auf Platz 1 und SQL-Injection auf 
 
 ### Zero-Day: die Lücke ohne Korrektur
 
-Eine **Zero-Day-Lücke** (zero-day) wird ausgenutzt, bevor es eine Korrektur gibt. Der Hersteller hatte null Tage Zeit. Der Name beschreibt also einen Zeitpunkt. Dahinter kann jeder Fehler stecken, auch ein Pufferüberlauf.
+Eine **Zero-Day-Lücke** (zero-day) wird ausgenutzt, bevor es eine Korrektur (patch) gibt. Der Hersteller hatte null Tage Zeit. Der Name beschreibt also einen Zeitpunkt. Dahinter kann jeder Fehler stecken, auch ein Pufferüberlauf.
 
 ![Zeitachse: Lücke entsteht, wird ausgenutzt, Korrektur erscheint, Korrektur wird eingespielt. Vor der Korrektur Zero-Day, danach hausgemachte Lücke](../images/zero-day.svg)
 
@@ -249,7 +249,7 @@ Zero-Day klingt nach dem Schlimmsten, was passieren kann. In den meisten Netzen 
 
 ### Der Umweg über den Lieferanten
 
-Statt hundert Firmen anzugreifen, genügt es, das Programm zu verändern, das alle hundert benutzen. Bei einem Angriff auf die *Lieferkette* kommt der Schadcode mit einem Update, einem Programmbaustein oder über den Fernzugang eines Dienstleisters.
+Statt hundert Firmen anzugreifen, genügt es, das Programm zu verändern, das alle hundert benutzen. Bei einem Angriff auf die *Lieferkette* (supply chain attack) kommt der Schadcode mit einem Update, einem Programmbaustein oder über den Fernzugang eines Dienstleisters.
 
 ![Ein veränderter Baustein gelangt über den Hersteller und das normale Update zu vielen Kunden](../images/lieferkette.svg)
 
@@ -275,7 +275,7 @@ Bei einem **Denial of Service** (DoS, wörtlich „Dienstverweigerung“) will n
 | Firewall oder Betriebssystem | sehr viele halb geöffnete Verbindungen | du, mit Verbindungsgrenzen und aktueller Software |
 | Die Anwendung | wenige, aber teure Anfragen, etwa eine Suche über alles | du, mit Zwischenspeicher und Grenzen je Besucher |
 
-Eine Spielart nutzt fremde Server als Verstärker. Der Angreifer schickt kleine Anfragen mit *deiner* Absenderadresse an offene DNS-Server, und deren viel größere Antworten treffen dich. Das geht mit UDP, weil es keinen Verbindungsaufbau kennt. Sorge deshalb auch dafür, dass dein eigener Namensserver nur dem eigenen Netz antwortet und deine Firewall keine gefälschten Absender hinauslässt (Kapitel 10). Damit bist du wenigstens nicht Teil des Problems.
+Eine Spielart nutzt fremde Server als Verstärker (amplification attack). Der Angreifer schickt kleine Anfragen mit *deiner* Absenderadresse an offene DNS-Server, und deren viel größere Antworten treffen dich. Das geht mit UDP, weil es keinen Verbindungsaufbau kennt. Sorge deshalb auch dafür, dass dein eigener Namensserver nur dem eigenen Netz antwortet und deine Firewall keine gefälschten Absender hinauslässt (Kapitel 10). Damit bist du wenigstens nicht Teil des Problems.
 
 **Woran du es merkst:** Von außen ist nichts erreichbar, die Leitung ist voll, der Server selbst langweilt sich vielleicht. Prüfe zuerst die harmlosen Gründe: ein Bagger, ein Fehler beim Anbieter, eine Erwähnung im Fernsehen.
 

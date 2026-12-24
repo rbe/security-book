@@ -31,8 +31,9 @@
 <polyline points="460,120 536,120" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="498" y="108" font-size="15" text-anchor="middle" fill="#0f172a">443</text>
 <rect x="540" y="75" width="150" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="615" y="114.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Webproxy</text>
-<text x="615" y="135.75" font-size="15" text-anchor="middle" fill="#0f172a">Zone Server</text>
+<text x="615" y="104.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Webproxy</text>
+<text x="615" y="125.25" font-size="15" text-anchor="middle" fill="#0f172a">(reverse proxy)</text>
+<text x="615" y="146.25" font-size="15" text-anchor="middle" fill="#0f172a">Zone Server</text>
 <polyline points="690,120 736,120" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <rect x="740" y="75" width="145" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="812.5" y="114.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Datenbanken</text>
@@ -43,12 +44,14 @@
 <polyline points="460,265 505,265" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
 <path d="M509 254 L531 276 M531 254 L509 276" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
 <rect x="740" y="340" width="145" height="100" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="812.5" y="374.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Technik-</text>
-<text x="812.5" y="395.25" font-size="15" text-anchor="middle" fill="#0f172a">verwaltung</text>
-<text x="812.5" y="416.25" font-size="15" text-anchor="middle" fill="#0f172a">Insel</text>
+<text x="812.5" y="363.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Technik-</text>
+<text x="812.5" y="384.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">verwaltung</text>
+<text x="812.5" y="405.75" font-size="15" text-anchor="middle" fill="#0f172a">(management)</text>
+<text x="812.5" y="426.75" font-size="15" text-anchor="middle" fill="#0f172a">Insel</text>
 <rect x="540" y="350" width="150" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="615" y="384.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sprungrechner</text>
-<text x="615" y="405.75" font-size="15" text-anchor="middle" fill="#0f172a">zweiter Faktor</text>
+<text x="615" y="374.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Sprungrechner</text>
+<text x="615" y="395.25" font-size="15" text-anchor="middle" fill="#0f172a">(jump host)</text>
+<text x="615" y="416.25" font-size="15" text-anchor="middle" fill="#0f172a">zweiter Faktor</text>
 <polyline points="460,390 536,390" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <polyline points="690,390 736,390" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <text x="640" y="505" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Gäste kommen nur ins Internet</text>

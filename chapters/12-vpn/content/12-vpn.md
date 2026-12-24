@@ -8,7 +8,7 @@
 
 ## 12.1 Der bequeme Fernzugang
 
-Die Geschichte spielt vor Kapitel 9, als noch der Dienstleister die Firewall betreute. Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
+Die Geschichte spielt vor Kapitel 9, als noch der Dienstleister die Firewall betreute. Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows (Remote Desktop, RDP) und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
 
 Der Schnee schmilzt, die Weiterleitung bleibt. Jeder im Internet kann nun Passwörter an diesen drei Rechnern ausprobieren, Tag und Nacht. Im Protokoll stehen nach einer Woche vierzigtausend Fehlversuche. Zum Glück sieht Jonas irgendwann nach.
 
@@ -52,6 +52,8 @@ Am gefährlichsten ist der Satz: „Wer im VPN ist, ist drin.“ Ein VPN beantwo
 | Geräte anderer Hersteller | Zunehmend | Fast alle |
 | Auf OpenBSD | `wg(4)`, Teil des Systems | `iked(8)`, Teil des Systems |
 | Stärke | Einfach zu verstehen, daher schwer falsch zu machen | Passt sich an fast jede Gegenstelle an |
+
+IPsec steht für Internet Protocol Security, IKEv2 für Internet Key Exchange version 2. Über IKEv2 weisen sich beide Seiten aus und handeln die Schlüssel aus, IPsec verschlüsselt danach die Pakete.
 
 Faustregel: WireGuard, wenn du beide Enden bestimmst. IPsec, wenn die Gegenseite ein fremdes Gerät oder eine Vorgabe mitbringt.
 
@@ -234,7 +236,7 @@ ikev2 "zweigstelle" active esp \
 # ipsecctl -sa
 ```
 
-`iked -n` prüft nur die Datei. `ipsecctl -sa` zeigt, ob die Verbindung besteht. Bleibt sie aus, startest du den Dienst mit `iked -dv` im Vordergrund und liest mit. In pf brauchst du auf beiden Seiten UDP 500 und 4500 sowie das Protokoll ESP. Den entschlüsselten Verkehr filterst du an der Schnittstelle `enc0`.
+`iked -n` prüft nur die Datei. `ipsecctl -sa` zeigt, ob die Verbindung besteht. Bleibt sie aus, startest du den Dienst mit `iked -dv` im Vordergrund und liest mit. In pf brauchst du auf beiden Seiten UDP 500 und 4500 sowie das Protokoll ESP (Encapsulating Security Payload), in dem die verschlüsselten Pakete stecken. Den entschlüsselten Verkehr filterst du an der Schnittstelle `enc0`.
 
 ### Wie viel Vertrauen?
 
@@ -264,7 +266,7 @@ Entferne danach auch die Zeile aus `/etc/hostname.wg0`, sonst ist der Schlüssel
 
 ### Wenn der Tunnel steht, aber Seiten hängen
 
-Kleine Anfragen gehen, große Dateien oder manche Websites bleiben stehen. Meist passen die Pakete nicht mehr, weil die Verpackung Platz braucht. Abhilfe schafft eine Begrenzung der Paketgröße in pf:
+Kleine Anfragen gehen, große Dateien oder manche Websites bleiben stehen. Meist passen die Pakete nicht mehr, weil die Verpackung Platz braucht. Die größte erlaubte Paketgröße heißt MTU (maximum transmission unit). Abhilfe schafft eine Begrenzung in pf. `max-mss` gilt für den Inhalt eines TCP-Segments (maximum segment size):
 
 ```text
 match on wg0 scrub (max-mss 1360)

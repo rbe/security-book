@@ -48,7 +48,7 @@ not help.
 
 ## Figures
 - `anfrageweg.svg`: Eine Webanfrage vom Browser über Webproxy
-  und Anwendung zur Datenbank mit den zehn Risiken. Caption: „Wo auf dem Weg
+  und Anwendung zur Datenbank mit den zehn Risiken, jedes mit englischem Namen und deutscher Erklärung. Caption: „Wo auf dem Weg
   einer Anfrage welches der zehn Risiken entsteht.“
 
 ## Exercise
@@ -70,7 +70,7 @@ between editions.
 ## New terms
 OWASP (Open Worldwide Application Security Project), Zugriffskontrolle (access control),
 Injection (injection), Cross-Site-Scripting (cross-site scripting, XSS), Fehlkonfiguration
-(security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer
+(security misconfiguration), Software-Lieferkette (software supply chain), SBOM (software bill of materials), Unsicherer
 Entwurf (insecure design), Sitzung (session), Web Application Firewall (web application
 firewall, WAF), ASVS (Application Security Verification Standard), IS-Webcheck (web security
 check), C5 (Cloud Computing Compliance Criteria Catalogue).

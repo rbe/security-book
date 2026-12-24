@@ -39,7 +39,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]
 - Voraussetzungen: Kapitel 2
 - Übung: Alle lauschenden Dienste des eigenen Rechners und einer Labormaschine auflisten und jeden Dienst als nötig oder unnötig einstufen
-- Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-modell.svg stellt die sieben OSI-Schichten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
+- Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-modell.svg stellt die sieben OSI-Schichten mit englischen Namen und Dateneinheiten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
 - Umfang: 20 Seiten
 
 ### Kapitel 5: Kryptografie verstehen und anwenden
@@ -301,7 +301,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - **Kapitel 22:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
 - **Kapitel 23:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation), NIS-2 (NIS 2 Directive)
 
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 21). Die gepflegte Liste ist `chapters/24-glossar/scripts/glossary.txt`.
+- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel 4), SNI (Kapitel 5), RADIUS und SSID (Kapitel 13), Gruppenrichtlinie (Kapitel 14), RPO und RTO (Kapitel 17), Backport (Kapitel 20), SBOM (Kapitel 21), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 21). Die gepflegte Liste ist `chapters/24-glossar/scripts/glossary.txt`.
 
 ## 5. Werkzeuge
 

@@ -1,53 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
 <title id="t">Das OSI-Modell und die vier Schichten</title>
-<desc id="d">Links die sieben OSI-Schichten von 7 Anwendung bis 1 Bitübertragung. In der Mitte die vier Schichten: Anwendung umfasst 7 bis 5, Transport 4, Internet 3, Netzzugang 2 und 1. Rechts Beispiele.</desc>
+<desc id="d">Links die sieben OSI-Schichten: 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical. Daneben die Dateneinheit: Daten, Segment oder Datagramm, Paket, Frame, Bit. Dann die vier Schichten: Anwendung umfasst 7 bis 5, Transport 4, Internet 3, Netzzugang 2 und 1. Rechts Beispiele.</desc>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
 <rect width="860" height="470" fill="#ffffff"/>
-<text x="135" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">OSI: sieben Schichten</text>
-<text x="400" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet: vier Schichten</text>
-<text x="690" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Beispiele</text>
-<rect x="15" y="48" width="240" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="135" y="76.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">7  Anwendung</text>
-<rect x="540" y="48" width="300" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="690" y="76.25" font-size="15" text-anchor="middle" fill="#0f172a">HTTP, DNS, SSH</text>
-<rect x="15" y="102" width="240" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="135" y="130.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6  Darstellung</text>
-<rect x="540" y="102" width="300" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="690" y="130.25" font-size="15" text-anchor="middle" fill="#0f172a">Zeichensatz, Datenformat</text>
-<rect x="15" y="156" width="240" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="135" y="184.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5  Sitzung</text>
-<rect x="540" y="156" width="300" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="690" y="184.25" font-size="15" text-anchor="middle" fill="#0f172a">Gespräch beginnen und beenden</text>
-<rect x="15" y="210" width="240" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="135" y="238.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4  Transport</text>
-<rect x="540" y="210" width="300" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="690" y="238.25" font-size="15" text-anchor="middle" fill="#0f172a">TCP, UDP, Port 443</text>
-<rect x="15" y="264" width="240" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="135" y="292.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3  Vermittlung</text>
-<rect x="540" y="264" width="300" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="690" y="292.25" font-size="15" text-anchor="middle" fill="#0f172a">IP-Adresse 10.10.30.10, Router</text>
-<rect x="15" y="318" width="240" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="135" y="346.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2  Sicherung</text>
-<rect x="540" y="318" width="300" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="690" y="346.25" font-size="15" text-anchor="middle" fill="#0f172a">Hardwareadresse, Switch, WLAN</text>
-<rect x="15" y="372" width="240" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="135" y="400.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1  Bitübertragung</text>
-<rect x="540" y="372" width="300" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="690" y="400.25" font-size="15" text-anchor="middle" fill="#0f172a">Kabel, Glasfaser, Funk</text>
-<rect x="300" y="48" width="200" height="154" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="400" y="130.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
-<polyline points="255,71 300,71" fill="none" stroke="#334155" stroke-width="1.5"/>
-<polyline points="255,125 300,125" fill="none" stroke="#334155" stroke-width="1.5"/>
-<polyline points="255,179 300,179" fill="none" stroke="#334155" stroke-width="1.5"/>
-<rect x="300" y="210" width="200" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="400" y="238.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Transport</text>
-<polyline points="255,233 300,233" fill="none" stroke="#334155" stroke-width="1.5"/>
-<rect x="300" y="264" width="200" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="400" y="292.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
-<polyline points="255,287 300,287" fill="none" stroke="#334155" stroke-width="1.5"/>
-<rect x="300" y="318" width="200" height="100" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="400" y="373.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Netzzugang</text>
-<polyline points="255,341 300,341" fill="none" stroke="#334155" stroke-width="1.5"/>
-<polyline points="255,395 300,395" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="115" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">OSI: sieben Schichten</text>
+<text x="296" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Dateneinheit</text>
+<text x="485" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet: vier Schichten</text>
+<text x="725" y="30" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Beispiele</text>
+<rect x="15" y="48" width="200" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="115" y="65.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">7  Application</text>
+<text x="115" y="86.75" font-size="15" text-anchor="middle" fill="#0f172a">Anwendung</text>
+<rect x="605" y="48" width="240" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="725" y="76.25" font-size="15" text-anchor="middle" fill="#0f172a">HTTP, DNS, SMTP, SSH</text>
+<polyline points="371,71 400,71" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="15" y="102" width="200" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="115" y="119.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6  Presentation</text>
+<text x="115" y="140.75" font-size="15" text-anchor="middle" fill="#0f172a">Darstellung</text>
+<rect x="605" y="102" width="240" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="725" y="130.25" font-size="15" text-anchor="middle" fill="#0f172a">Zeichensatz, MIME, JPEG, TLS</text>
+<polyline points="371,125 400,125" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="15" y="156" width="200" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="115" y="173.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5  Session</text>
+<text x="115" y="194.75" font-size="15" text-anchor="middle" fill="#0f172a">Sitzung</text>
+<rect x="605" y="156" width="240" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="725" y="184.25" font-size="15" text-anchor="middle" fill="#0f172a">NetBIOS, RPC</text>
+<polyline points="371,179 400,179" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="15" y="210" width="200" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="115" y="227.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4  Transport</text>
+<text x="115" y="248.75" font-size="15" text-anchor="middle" fill="#0f172a">Transport</text>
+<rect x="605" y="210" width="240" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="238.25" font-size="15" text-anchor="middle" fill="#0f172a">TCP, UDP, Ports</text>
+<polyline points="371,233 400,233" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="15" y="264" width="200" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="115" y="281.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3  Network</text>
+<text x="115" y="302.75" font-size="15" text-anchor="middle" fill="#0f172a">Vermittlung</text>
+<rect x="605" y="264" width="240" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="725" y="292.25" font-size="15" text-anchor="middle" fill="#0f172a">IP-Adressen, ICMP, Router</text>
+<polyline points="371,287 400,287" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="15" y="318" width="200" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="115" y="335.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2  Data Link</text>
+<text x="115" y="356.75" font-size="15" text-anchor="middle" fill="#0f172a">Sicherung</text>
+<rect x="605" y="318" width="240" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="725" y="346.25" font-size="15" text-anchor="middle" fill="#0f172a">MAC-Adressen, WLAN, Switch</text>
+<polyline points="371,341 400,341" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="15" y="372" width="200" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="115" y="389.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1  Physical</text>
+<text x="115" y="410.75" font-size="15" text-anchor="middle" fill="#0f172a">Bitübertragung</text>
+<rect x="605" y="372" width="240" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="725" y="400.25" font-size="15" text-anchor="middle" fill="#0f172a">Kupfer, Glasfaser, Funk</text>
+<polyline points="371,395 400,395" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="221" y="48" width="150" height="154" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="296" y="130.25" font-size="15" text-anchor="middle" fill="#0f172a">Daten</text>
+<rect x="221" y="210" width="150" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="296" y="227.75" font-size="15" text-anchor="middle" fill="#0f172a">Segment (TCP)</text>
+<text x="296" y="248.75" font-size="15" text-anchor="middle" fill="#0f172a">Datagramm (UDP)</text>
+<rect x="221" y="264" width="150" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="296" y="292.25" font-size="15" text-anchor="middle" fill="#0f172a">Paket</text>
+<rect x="221" y="318" width="150" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="296" y="346.25" font-size="15" text-anchor="middle" fill="#0f172a">Frame</text>
+<rect x="221" y="372" width="150" height="46" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="296" y="400.25" font-size="15" text-anchor="middle" fill="#0f172a">Bit, Symbol</text>
+<rect x="400" y="48" width="170" height="154" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="485" y="119.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
+<text x="485" y="140.75" font-size="15" text-anchor="middle" fill="#0f172a">(application)</text>
+<rect x="400" y="210" width="170" height="46" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="485" y="238.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Transport</text>
+<rect x="400" y="264" width="170" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="485" y="292.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<rect x="400" y="318" width="170" height="100" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="485" y="362.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Netzzugang</text>
+<text x="485" y="383.75" font-size="15" text-anchor="middle" fill="#0f172a">(link)</text>
 <text x="430" y="455" font-size="15" text-anchor="middle" fill="#334155" font-style="italic">Je höher die Schicht, desto näher am Menschen</text>
 </svg>

@@ -26,7 +26,7 @@ Die Erkennung hatte funktioniert. Es fehlte der Weg von der Meldung zu einem Men
 | Firewall | Gesperrtes zwischen internen Zonen | Jemand sucht Wege |
 | Virenschutz | Jede Meldung | Der Fall von oben |
 | Verwaltungsaktionen | Neue Konten, geänderte Rechte, angehaltene Dienste | Ein Angreifer richtet sich ein |
-| DNS-Anfragen | Zusammengefasst | Verbindungen zu fremden Steuerrechnern |
+| DNS-Anfragen | Zusammengefasst | Verbindungen zu fremden Steuerrechnern (command and control, C2) |
 | Datensicherung | Erfolg, Fehler, *Ausbleiben* | Die letzte Schicht bröckelt |
 
 Die Fehlschläge zeichnen fast alle auf. Vergiss die Erfolge nicht: Interessant sind nicht die tausend falschen Passwörter, sondern das eine richtige danach.
@@ -37,7 +37,7 @@ Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet 
 
 ### Die Zeit
 
-Ohne **Zeitabgleich** (time synchronization) lassen sich Ereignisse mehrerer Rechner nicht zu einer Geschichte zusammensetzen. Alle Systeme beziehen ihre Zeit aus derselben Quelle, und Protokolle tragen am besten die Weltzeit UTC. Der Bericht aus der Fallstudie macht das vor.
+Ohne **Zeitabgleich** (time synchronization) lassen sich Ereignisse mehrerer Rechner nicht zu einer Geschichte zusammensetzen. Alle Systeme beziehen ihre Zeit aus derselben Quelle, und Protokolle tragen am besten die Weltzeit UTC (Coordinated Universal Time). Der Bericht aus der Fallstudie macht das vor.
 
 ## 19.3 Wo die Protokolle liegen
 
@@ -70,7 +70,7 @@ Fehlgeschlagene Anmeldungen erkennst du an `Invalid user` und `authentication er
 
 ## 19.4 Zentral sammeln
 
-Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreifer. In der Fallstudie wurden die Aufzeichnungen des VPN mitverschlüsselt. Schicke sie deshalb laufend an eine **Sammelstelle**, die
+Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreifer. In der Fallstudie wurden die Aufzeichnungen des VPN mitverschlüsselt. Schicke sie deshalb laufend an eine **Sammelstelle** (log server), die
 
 - in der Technikverwaltung steht,
 - Protokolle annimmt, aber von den Absendern aus nicht verwaltet werden kann,
@@ -162,7 +162,7 @@ Eine Zeile für hundert Anfragen, genau so war es gedacht. Und jetzt derselbe Sc
 
 In unserem Versuch blieb das Protokoll **leer**. Der Scan hat dasselbe herausgefunden, nur unbemerkt.
 
-Das ist kein Fehler der Regel, sondern eine Grenze jeder Schwelle. Senkst du sie auf fünf Anfragen in zehn Minuten, erwischst du den langsamen Scan, aber auch jeden Browser. Du kannst sie nicht abschaffen, nur bewusst wählen. Und du kannst eine zweite Regel danebenstellen, die anders hinsieht: In der DMZ hat ein *Arbeitsplatz* an Port 113 nie etwas zu suchen, auch nicht einmal pro Woche. Solche Regeln auf Unmögliches brauchen keine Schwelle.
+Das ist kein Fehler der Regel, sondern eine Grenze jeder Schwelle (threshold). Senkst du sie auf fünf Anfragen in zehn Minuten, erwischst du den langsamen Scan, aber auch jeden Browser. Du kannst sie nicht abschaffen, nur bewusst wählen. Und du kannst eine zweite Regel danebenstellen, die anders hinsieht: In der DMZ hat ein *Arbeitsplatz* an Port 113 nie etwas zu suchen, auch nicht einmal pro Woche. Solche Regeln auf Unmögliches brauchen keine Schwelle.
 
 ## 19.6 Fehlalarme und Normalzustand
 

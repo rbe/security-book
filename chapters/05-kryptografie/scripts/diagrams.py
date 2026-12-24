@@ -2,8 +2,8 @@
 from svg import Drawing
 
 pic = Drawing(820, 400, "Die Vertrauenskette", "Die Wurzelstelle unterschreibt das Zertifikat der Zwischenstelle, diese das Serverzertifikat. Der Browser vertraut der Wurzelstelle, weil sie in seiner Liste steht.")
-pic.box(40, 20, 330, 85, ["Wurzelstelle", "unterschreibt sich selbst"], "yellow")
-pic.box(40, 155, 330, 85, ["Zwischenstelle", "beauftragt von der Wurzel"], "blue")
+pic.box(40, 20, 330, 85, ["Wurzelstelle (root CA)", "unterschreibt sich selbst"], "yellow")
+pic.box(40, 155, 330, 85, ["Zwischenstelle (intermediate CA)", "beauftragt von der Wurzel"], "blue")
 pic.box(40, 290, 330, 85, ["Server www.example.org", "Name, Schlüssel, Gültigkeit"], "green")
 pic.line((130, 105), (130, 151)); pic.line((130, 240), (130, 286))
 pic.text(145, 134, "unterschreibt", anchor="start"); pic.text(145, 269, "unterschreibt", anchor="start")
@@ -21,7 +21,7 @@ pic.text(35, 97, "lesbar", 15, True, "start", "red")
 def message(y, r, t, g=False):
     a, c = (115, 705) if r else (705, 115)
     pic.line((a, y), (c, y), color="green" if g else "dark"); pic.text(410, y - 9, t)
-message(135, 1, "Hallo, ich möchte zu www.example.org, mein Schlüsselanteil"); message(192, 0, "Hallo, mein Schlüsselanteil")
+message(135, 1, "Client Hello: www.example.org (SNI), mein Schlüsselanteil"); message(192, 0, "Server Hello: mein Schlüsselanteil")
 pic.text(410, 243, "ab hier verschlüsselt", 15, True, color="green")
 message(285, 0, "Zertifikat und Nachweis des privaten Schlüssels", True); message(340, 1, "Anfrage: Startseite bitte", True); message(395, 0, "Antwort: Inhalt der Seite", True)
 pic.save("tls-ablauf.svg")

@@ -20,11 +20,11 @@
     <rect x="20" y="218" width="200" height="84" rx="8" fill="#f9e1de" stroke="#9b2c1f"/>
   </g>
   <g text-anchor="middle" fill="#0f172a">
-    <g font-size="20" font-weight="bold">
-      <text x="360" y="54">1. Planen</text>
-      <text x="600" y="252">2. Schützen</text>
-      <text x="360" y="450">3. Erkennen</text>
-      <text x="120" y="252">4. Reagieren</text>
+    <g font-size="16" font-weight="bold">
+      <text x="360" y="54">1. Planen (Plan)</text>
+      <text x="600" y="252">2. Schützen (Protect)</text>
+      <text x="360" y="450">3. Erkennen (Detect)</text>
+      <text x="120" y="252">4. Reagieren (Respond)</text>
     </g>
     <g font-size="15">
       <text x="360" y="82">Risiken bewerten</text>

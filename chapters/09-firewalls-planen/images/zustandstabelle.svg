@@ -13,8 +13,9 @@
 <text x="440" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Regel</text>
 <text x="440" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">LAN darf zu Port 3000</text>
 <rect x="340" y="165" width="200" height="90" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="440" y="204.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zustandstabelle</text>
-<text x="440" y="225.75" font-size="15" text-anchor="middle" fill="#0f172a">Verbindung gemerkt</text>
+<text x="440" y="194.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zustandstabelle</text>
+<text x="440" y="215.25" font-size="15" text-anchor="middle" fill="#0f172a">(state table)</text>
+<text x="440" y="236.25" font-size="15" text-anchor="middle" fill="#0f172a">Verbindung gemerkt</text>
 <polyline points="170,85 336,85" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <polyline points="540,85 706,85" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="253" y="72" font-size="15" text-anchor="middle" fill="#0f172a">1. Anfrage</text>

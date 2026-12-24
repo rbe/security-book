@@ -109,7 +109,7 @@ $ ssh -J sprung.hochschule.example admin@10.20.190.20
 
 ### VLANs auf OpenBSD
 
-Ein **VLAN** (virtual LAN) ist ein getrenntes Netz, das sich ein Kabel mit anderen teilt. Jedes Paket trägt die Nummer seines VLANs. So genügt der Firewall ein schneller Anschluss für alle Zonen. Für jede gibt es eine Datei, hier `/etc/hostname.vlan130`:
+Ein **VLAN** (virtual LAN) ist ein getrenntes Netz, das sich ein Kabel mit anderen teilt. Jedes Paket trägt die Nummer seines VLANs. Diese Markierung (tag) regelt der Standard IEEE 802.1Q. Ein Anschluss für mehrere VLANs heißt am Switch *Trunk*, einer für ein einzelnes *Access Port*. So genügt der Firewall ein schneller Anschluss für alle Zonen. Für jede gibt es eine Datei, hier `/etc/hostname.vlan130`:
 
 ```text
 parent vio0 vnetid 130 description "Labor Physik"
@@ -256,7 +256,7 @@ Bewährt hat sich ein Aufbau mit dem Namen **Science DMZ**, den das amerikanisch
 
 - Der Übertragungsrechner steht *außerhalb* der allgemeinen Firewall in einem eigenen, schnellen Netz nahe am Internetanschluss.
 - Er tut *nur* das: große Daten übertragen. Keine E-Mail, kein Browser, keine Benutzerkonten für alle.
-- Geschützt wird er durch einfache Filterlisten im Router (nur bekannte Partner, nur bestimmte Ports), durch Härtung und durch Überwachung.
+- Geschützt wird er durch einfache Filterlisten im Router (access control list, ACL; nur bekannte Partner, nur bestimmte Ports), durch Härtung und durch Überwachung.
 - Ins Institut gelangen die Daten von dort wie aus jeder fremden Quelle, also durch die Firewall.
 
 Auch das ist eine Zone mit eigenen Regeln und gehört in den Plan.

@@ -177,7 +177,7 @@ Die Datei liegt üblicherweise unter `%SystemRoot%\System32\LogFiles\Firewall\pf
 
 ### Was auf jedem Windows-Arbeitsplatz lohnt
 
-Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen* ihnen die Ports für Dateifreigabe (445), Fernsteuerung (3389) und Fernverwaltung (5985, 5986), nimmst du dem Angreifer aus Abschnitt 14.1 die wichtigsten Wege. Erlaubt bleiben sie nur aus der Verwaltungszone. In einer Domäne verteilst du das zentral über Gruppenrichtlinien.
+Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen* ihnen die Ports für Dateifreigabe (SMB, 445), Fernsteuerung (Remote Desktop, 3389) und Fernverwaltung (WinRM, 5985 und 5986), nimmst du dem Angreifer aus Abschnitt 14.1 die wichtigsten Wege. Erlaubt bleiben sie nur aus der Verwaltungszone. In einer Domäne, dem gemeinsam verwalteten Verbund von Windows-Rechnern aus Kapitel 18, verteilst du das zentral über eine **Gruppenrichtlinie** (Group Policy).
 
 Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktioniert weiterhin:
 
@@ -224,7 +224,7 @@ pass out all keep state
 
 Unter macOS 26 nimmt `pfctl -nf` diese Datei an. Geladen und gemessen wurde sie dort nicht.
 
-Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung und die Application Firewall. Berichte über Fehlverhalten von pf nach Systemaktualisierungen [4] sprechen dagegen, darauf dauerhaft zu bauen.
+Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung (mobile device management, MDM) und die Application Firewall. Berichte über Fehlverhalten von pf nach Systemaktualisierungen [4] sprechen dagegen, darauf dauerhaft zu bauen.
 
 ## 14.6 pf ist nicht gleich pf
 
@@ -308,7 +308,7 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 
 ### Neue Begriffe
 
-Host-Firewall, nftables, Profil, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+Host-Firewall, nftables, Profil, Gruppenrichtlinie, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

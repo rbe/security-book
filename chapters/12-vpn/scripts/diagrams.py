@@ -9,7 +9,7 @@ pic.text(330, 215, "Lauscher sieht nur UDP an Port 51820", italic=True); pic.tex
 pic.save("tunnel.svg")
 
 pic = Drawing(900, 360, "Fernzugang und Standortkopplung", "Links verbinden sich zwei einzelne Geräte mit der Firewall des Büros. Rechts verbinden zwei Firewalls ihre Netze dauerhaft.")
-pic.text(215, 28, "Fernzugang", 17, True); pic.text(675, 28, "Standortkopplung", 17, True)
+pic.text(215, 28, "Fernzugang (remote access)", 17, True); pic.text(675, 28, "Standortkopplung (site-to-site)", 17, True)
 pic.box(20, 60, 140, 70, ["Laptop", "unterwegs"], "blue"); pic.box(20, 230, 140, 70, ["Telefon", "zu Hause"], "blue"); pic.box(290, 60, 130, 240, ["Firewall", "Büro"], "red")
 pic.line((160, 95), (286, 95), color="green"); pic.line((160, 265), (286, 265), color="green"); pic.text(223, 82, "Tunnel"); pic.text(223, 252, "Tunnel")
 pic.box(480, 60, 160, 70, ["Netz Büro", "10.10.10.0/24"], "blue"); pic.box(480, 230, 160, 70, ["Firewall", "Büro"], "red"); pic.box(720, 60, 160, 70, ["Netz Zweigstelle", "10.20.10.0/24"], "blue"); pic.box(720, 230, 160, 70, ["Firewall", "Zweigstelle"], "red")

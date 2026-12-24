@@ -61,7 +61,8 @@ Radio cannot be built in the virtual lab. No instructions for carrying out the a
 ## New terms
 Zugangspunkt (access point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access
 3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected
-management frames), 802.1X (IEEE 802.1X), Falscher Zugangspunkt (evil twin), Gastnetz (guest
+management frames), 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User
+Service), SSID (service set identifier), Falscher Zugangspunkt (evil twin), Gastnetz (guest
 network).
 
 ## Sources

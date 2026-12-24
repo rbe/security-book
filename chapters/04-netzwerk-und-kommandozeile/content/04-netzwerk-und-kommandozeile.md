@@ -22,10 +22,10 @@ Eine Nachricht im Netz ist verpackt wie ein Brief in mehreren Umschlägen. Jeder
 
 | Schicht | Frage | Beispiel |
 |---|---|---|
-| **Anwendung** | Was wird gesagt? | „Schick mir die Startseite“ (HTTP) |
-| **Transport** | An welches Programm? | TCP, Port 443 |
-| **Internet** | An welchen Rechner? | `10.10.30.10` |
-| **Netzzugang** | An welche Karte im selben Netz? | Die Hardwareadresse der Netzwerkkarte |
+| **Anwendung** (application) | Was wird gesagt? | „Schick mir die Startseite“ (HTTP, Hypertext Transfer Protocol) |
+| **Transport** (transport) | An welches Programm? | TCP, Port 443 |
+| **Internet** (internet) | An welchen Rechner? | `10.10.30.10` |
+| **Netzzugang** (link) | An welche Karte im selben Netz? | Die Hardwareadresse der Netzwerkkarte, kurz **MAC-Adresse** (media access control) |
 
 Bei einer Störung fragst du dich von unten nach oben durch: Ist das Kabel dran? Hat der Rechner eine Adresse? Ist der andere Rechner erreichbar? Lauscht dort ein Programm? Antwortet es sinnvoll? Wer oben anfängt, sucht den Fehler im Webserver, obwohl der Stecker gezogen ist.
 
@@ -35,23 +35,40 @@ Auch Schutzmaßnahmen wirken auf bestimmten Schichten. Ein Paketfilter wie pf li
 
 In Handbüchern, Angeboten und Prüfungen begegnet dir eine feinere Einteilung. Das **OSI-Modell** (Open Systems Interconnection) der Normungsorganisation ISO teilt dieselbe Strecke in sieben Schichten, von 1 am Kabel bis 7 an der Anwendung [4].
 
-![Links die sieben OSI-Schichten, rechts daneben die vier Schichten aus Abbildung 4.1, dazu je ein Beispiel](../images/osi-modell.svg)
+![Links die sieben OSI-Schichten, rechts daneben die vier Schichten aus Abbildung 4.1, dazu Dateneinheiten und Beispiele](../images/osi-modell.svg)
 
 *Abbildung 4.2: Die vier Schichten fassen die sieben zusammen: oben drei zu einer, unten zwei zu einer.*
 
-| Nr. | Schicht | Aufgabe |
+| Nr. | Schicht | Aufgabe | Dateneinheit | Beispiele |
+|---|---|---|---|---|
+| 7 | **Application** (Anwendung) | Programmen Zugang zu den Diensten im Netz geben | Daten | HTTP, DNS, SMTP, SSH, Webproxy |
+| 6 | **Presentation** (Darstellung) | Daten übersetzen, komprimieren und verschlüsseln, damit beide Seiten dasselbe verstehen | Daten | Zeichensätze, MIME, JPEG, TLS (siehe unten) |
+| 5 | **Session** (Sitzung) | Ein Gespräch zwischen Programmen beginnen, ordnen und beenden | Daten | NetBIOS, RPC |
+| 4 | **Transport** (Transport) | Daten von Ende zu Ende an das richtige Programm bringen, bei TCP vollständig und in der richtigen Reihenfolge | Segment (TCP), Datagramm (UDP) | TCP, UDP, SCTP |
+| 3 | **Network** (Vermittlung) | Mit logischen Adressen den Weg durch mehrere Netze finden | Paket (packet) | IP, ICMP, OSPF, Router |
+| 2 | **Data Link** (Sicherung) | Daten im selben Netz von Karte zu Karte bringen und Übertragungsfehler erkennen | Frame (Rahmen) | Ethernet, WLAN, Switch |
+| 1 | **Physical** (Bitübertragung) | Bits als Strom, Licht oder Funkwellen übertragen | Bit, Symbol | Kupfer, Glasfaser, Funk, Hub, Repeater |
+
+Die englischen Namen stehen vorn, weil Fachleute auch auf Deutsch vom „Network Layer“ oder von „Layer 3“ sprechen. *Sicherung* führt außerdem in die Irre: Schicht 2 schützt die Daten vor Übertragungsfehlern. Gegen einen Angreifer hilft das nicht.
+
+Auf dem Weg nach unten bekommt jede Nachricht einen Umschlag nach dem anderen. Das heißt **Kapselung** (encapsulation). Ein TCP-Segment steckt in einem IP-Paket und dieses in einem Ethernet-Frame. Der Oberbegriff für alle diese Einheiten ist **PDU** (protocol data unit). Segment, Paket und Frame benutzt auch der Internetstandard in diesem Sinn [5]. Im Alltag heißt oft alles „Paket“, auch in diesem Buch.
+
+Einige Kürzel aus der Tabelle begegnen dir später wieder, andere nur in Handbüchern:
+
+| Kürzel | Ausgeschrieben | Wozu es dient |
 |---|---|---|
-| 7 | **Anwendung** (application) | Dienste für Programme: Webseite, E-Mail, Namensauflösung |
-| 6 | **Darstellung** (presentation) | Zeichensatz und Datenformat, damit beide Seiten dasselbe verstehen |
-| 5 | **Sitzung** (session) | Ein Gespräch beginnen, ordnen und beenden |
-| 4 | **Transport** (transport) | Daten an das richtige Programm bringen |
-| 3 | **Vermittlung** (network) | Den Weg durch mehrere Netze finden |
-| 2 | **Sicherung** (data link) | Daten im selben Netz von Karte zu Karte bringen |
-| 1 | **Bitübertragung** (physical) | Strom, Licht oder Funk |
+| SMTP | Simple Mail Transfer Protocol | E-Mails an den nächsten Mailserver geben |
+| MIME | Multipurpose Internet Mail Extensions | Angeben, was eine Mail oder Webseite enthält: Text, Bild, Anhang |
+| TLS | Transport Layer Security | Verbindungen verschlüsseln, siehe Kapitel 5 |
+| NetBIOS | Network Basic Input/Output System | Ältere Schnittstelle für Namen und Sitzungen in Windows-Netzen |
+| RPC | remote procedure call | Eine Funktion auf einem anderen Rechner aufrufen |
+| SCTP | Stream Control Transmission Protocol | Seltener Verwandter von TCP, vor allem in Telefonnetzen |
+| ICMP | Internet Control Message Protocol | Meldungen des Netzes, zum Beispiel für `ping` |
+| OSPF | Open Shortest Path First | Damit teilen Router einander ihre Wege mit |
 
-Das Wort *Sicherung* führt in die Irre. Schicht 2 schützt die Daten vor Übertragungsfehlern. Gegen einen Angreifer hilft das nicht.
+Ein Hub oder Repeater frischt nur das Signal auf und gibt es an alle weiter. Ein Switch dagegen liest die Zieladresse im Frame.
 
-Das OSI-Modell beschreibt, welche Aufgaben es gibt. Es ist kein Bauplan für Programme. Das Internet folgt dem einfacheren Modell mit vier Schichten [5], und deshalb passen manche Protokolle nicht genau in ein OSI-Fach. TLS zum Beispiel sitzt zwischen Transport und Anwendung und wird je nach Lehrbuch der Schicht 5 oder 6 zugeordnet. Darüber zu streiten lohnt sich nur in der Prüfung.
+Das OSI-Modell beschreibt, welche Aufgaben es gibt. Es ist kein Bauplan für Programme. Das Internet folgt dem einfacheren Modell mit vier Schichten [5], und deshalb passen manche Protokolle nicht genau in ein OSI-Fach. TLS zum Beispiel sitzt zwischen Transport und Anwendung und wird je nach Lehrbuch der Schicht 5 oder 6 zugeordnet. Hier steht es bei 6, weil Verschlüsseln dort zu den Aufgaben zählt. Darüber zu streiten lohnt sich nur in der Prüfung.
 
 Im Alltag brauchst du vor allem die Nummern:
 
@@ -75,17 +92,17 @@ Drei Bereiche sind für private Netze reserviert und werden im Internet nicht we
 | `172.16.0.0` bis `172.31.255.255` | `172.16.0.0/12` | Firmen, Container |
 | `192.168.0.0` bis `192.168.255.255` | `192.168.0.0/16` | Router für zu Hause |
 
-**IPv6**-Adressen sind viel länger, zum Beispiel `2001:db8::10`. Für dieses Kapitel musst du dir zwei Dinge merken. Erstens sind die meisten Geräte heute über IPv4 *und* IPv6 erreichbar. Wer nur das eine absichert, lässt eine Tür offen. Zweitens vergibt sich jedes Gerät von selbst eine Adresse, die mit `fe80::` beginnt und nur im eigenen Netz gilt. Deshalb mussten wir IPv6 auf den Laborbrücken ausdrücklich abschalten.
+Der Nachfolger von IPv4 heißt **IPv6** (Internet Protocol version 6). Seine Adressen sind viel länger, zum Beispiel `2001:db8::10`. Für dieses Kapitel musst du dir zwei Dinge merken. Erstens sind die meisten Geräte heute über IPv4 *und* IPv6 erreichbar. Wer nur das eine absichert, lässt eine Tür offen. Zweitens vergibt sich jedes Gerät von selbst eine Adresse, die mit `fe80::` beginnt und nur im eigenen Netz gilt. Deshalb mussten wir IPv6 auf den Laborbrücken ausdrücklich abschalten.
 
 Die Adresse `127.0.0.1` (bei IPv6 `::1`) heißt **Loopback**. Sie bezeichnet immer den eigenen Rechner. Ein Programm, das nur dort lauscht, ist von außen nicht erreichbar.
 
 ### Routen
 
-Will ein Rechner jemanden außerhalb des eigenen Netzes erreichen, schickt er das Paket an einen Vermittler. Welcher das ist, steht in der **Routingtabelle**. Meist gibt es darin eine Standardroute, die für alles gilt, was nicht genauer geregelt ist. In unserem Labor zeigt sie auf `fw`.
+Will ein Rechner jemanden außerhalb des eigenen Netzes erreichen, schickt er das Paket an einen Vermittler, das **Gateway**. Welches das ist, steht in der **Routingtabelle** (routing table). Meist gibt es darin eine Standardroute (default route), die für alles gilt, was nicht genauer geregelt ist. In unserem Labor zeigt sie auf `fw`. Handbücher nennen dieses Gateway *default gateway*.
 
 ### Ports
 
-Auf einem Rechner laufen viele Programme gleichzeitig. Damit eine Nachricht beim richtigen ankommt, trägt sie eine **Portnummer** zwischen 0 und 65535. Ein Webserver wartet üblicherweise an Port 443, ein SSH-Server an Port 22. Man sagt, das Programm **lauscht** an diesem Port.
+Auf einem Rechner laufen viele Programme gleichzeitig. Damit eine Nachricht beim richtigen ankommt, trägt sie eine **Portnummer** zwischen 0 und 65535. Ein Webserver wartet üblicherweise an Port 443, ein SSH-Server (Secure Shell, Fernzugang zur Kommandozeile) an Port 22. Man sagt, das Programm **lauscht** (listening) an diesem Port.
 
 Die Zuordnung ist eine Verabredung, kein Zwang. Ein Webserver kann auch an Port 2222 lauschen. Verlass dich deshalb nie allein auf die Nummer.
 
@@ -93,7 +110,7 @@ Die Zuordnung ist eine Verabredung, kein Zwang. Ein Webserver kann auch an Port 
 
 Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat und eine Postkarte.
 
-**TCP** baut zuerst eine Verbindung auf. Das geschieht in drei Schritten, dem **TCP-Handshake**: Der eine fragt an (SYN), der andere bestätigt und fragt zurück (SYN-ACK), der erste bestätigt (ACK). Danach sorgt TCP dafür, dass alles vollständig und in der richtigen Reihenfolge ankommt.
+**TCP** (Transmission Control Protocol) baut zuerst eine Verbindung auf. Das geschieht in drei Schritten, dem **TCP-Handshake**: Der eine fragt an (SYN, synchronize), der andere bestätigt und fragt zurück (SYN-ACK), der erste bestätigt (ACK, acknowledge). Danach sorgt TCP dafür, dass alles vollständig und in der richtigen Reihenfolge ankommt.
 
 ![Der TCP-Handshake in drei Schritten sowie die Antworten bei geschlossenem und gefiltertem Port](../images/tcp-handshake.svg)
 
@@ -102,14 +119,14 @@ Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat 
 Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 7 bis 11 baut darauf auf:
 
 - **Jemand lauscht:** Es kommt ein SYN-ACK zurück.
-- **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST). Der Rechner ist also da.
+- **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST, reset). Der Rechner ist also da.
 - **Eine Firewall verwirft das Paket:** Es kommt nichts zurück. Der Absender wartet und versucht es mehrmals.
 
-**UDP** verschickt einzelne Nachrichten ohne Verbindungsaufbau und ohne Bestätigung. Das ist schnell und genügt für DNS-Anfragen, Sprache oder Video. Es macht UDP aber schwieriger zu prüfen: Bleibt eine Antwort aus, kann das vieles bedeuten.
+**UDP** (User Datagram Protocol) verschickt einzelne Nachrichten ohne Verbindungsaufbau und ohne Bestätigung. Das ist schnell und genügt für DNS-Anfragen, Sprache oder Video. Es macht UDP aber schwieriger zu prüfen: Bleibt eine Antwort aus, kann das vieles bedeuten.
 
 ### DNS
 
-Menschen merken sich Namen, Rechner brauchen Adressen. **DNS** übersetzt zwischen beiden. Fällt DNS aus, scheint oft „das Internet kaputt“ zu sein, obwohl nur die Übersetzung fehlt. Für die Sicherheit ist DNS aus zwei Gründen interessant: Wer die Antworten fälscht, lenkt Menschen auf falsche Server. Und wer die Anfragen mitliest, weiß, wohin jemand will, selbst wenn die eigentliche Verbindung verschlüsselt ist.
+Menschen merken sich Namen, Rechner brauchen Adressen. **DNS** (Domain Name System) übersetzt zwischen beiden. Fällt DNS aus, scheint oft „das Internet kaputt“ zu sein, obwohl nur die Übersetzung fehlt. Für die Sicherheit ist DNS aus zwei Gründen interessant: Wer die Antworten fälscht, lenkt Menschen auf falsche Server. Und wer die Anfragen mitliest, weiß, wohin jemand will, selbst wenn die eigentliche Verbindung verschlüsselt ist.
 
 ## 4.3 Keine Angst vor der Kommandozeile
 
@@ -382,7 +399,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 ### Neue Begriffe
 
-OSI-Modell, Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+OSI-Modell, Kapselung, PDU, MAC-Adresse, Gateway, Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 
@@ -394,6 +411,6 @@ Du weißt jetzt, welche Türen es gibt. Kapitel 5 beschäftigt sich mit den Schl
 2. OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
 3. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 4. ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
-5. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitt 1.1.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
+5. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitte 1.1.3 und 1.3.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
 
 Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Labornetzes und können bei dir in Einzelheiten abweichen.

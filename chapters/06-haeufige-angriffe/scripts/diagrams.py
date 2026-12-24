@@ -89,9 +89,9 @@ pic.text(15, 252, "Fälschung", 16, True, "start", "red"); pic.text(15, 355, "Ab
 pic.save("dns-spoofing.svg")
 
 pic = Drawing(900, 330, "Der falsche Zugangspunkt", "Zwei Zugangspunkte senden denselben Namen. Der Laptop verbindet sich mit dem stärkeren Signal, das vom Angreifer kommt.")
-pic.box(370, 125, 160, 80, ["Laptop", "sucht „Buero“"], "blue"); pic.box(30, 40, 190, 80, ["Echtes WLAN", "Name: „Buero“"], "green"); pic.box(680, 40, 190, 80, ["Falsches WLAN", "Name: „Buero“"], "red")
+pic.box(370, 125, 160, 80, ["Laptop", "sucht „Buero“"], "blue"); pic.box(30, 40, 190, 80, ["Echtes WLAN", "Name: „Buero“"], "green"); pic.box(655, 40, 235, 80, ["Falsches WLAN (evil twin)", "Name: „Buero“"], "red")
 pic.line((366, 150), (224, 90), dashed=True, arrow=False); pic.text(290, 98, "schwach", anchor="start")
-pic.line((534, 150), (676, 90), color="red", width=5); pic.text(610, 98, "stark", anchor="end", color="red")
+pic.line((534, 150), (651, 90), color="red", width=5); pic.text(596, 98, "stark", anchor="end", color="red")
 pic.box(680, 215, 190, 80, ["Angreifer", "sitzt in der Mitte"], "red"); pic.line((775, 120), (775, 211), color="red")
 pic.box(30, 225, 500, 60, ["Abwehr: Zertifikat des WLANs prüfen, WPA3, HTTPS, VPN"], "green", 0)
 pic.save("falsches-wlan.svg")
@@ -101,7 +101,7 @@ def memory(y, letters, guard, target, bad):
     for i in range(8):
         pic.box(40 + i * 52, y, 48, 56, letters[i] if i < len(letters) else "", "blue", 0, 17)
     pic.box(466, y, 170, 56, guard, "red" if bad else "yellow", 0); pic.box(646, y, 220, 56, target, "red" if bad else "green", 0)
-pic.text(246, 75, "Puffer: Platz für 8 Zeichen", 15, True); pic.text(551, 75, "Schutzwert", 15, True); pic.text(756, 75, "Wo geht es weiter?", 15, True)
+pic.text(246, 75, "Puffer: Platz für 8 Zeichen", 15, True); pic.text(551, 57, "Schutzwert", 15, True); pic.text(551, 77, "(stack canary)"); pic.text(756, 57, "Rücksprungadresse", 15, True); pic.text(756, 77, "(return address)")
 pic.text(40, 35, "Eingabe „Jonas“ passt", 17, True, "start", "green"); memory(90, "Jonas", "unverändert", "zurück ins Programm", False)
 pic.text(40, 205, "Eingabe „Jonas-aus-dem-Planungsbuero“ läuft über", 17, True, "start", "red"); memory(225, "Jonas-au", "s-dem-Pl", "anungsbuero", True)
 pic.line((246, 300), (860, 300), color="red"); pic.text(553, 323, "schreibt einfach weiter", color="red")
@@ -121,7 +121,7 @@ pic.save("einschleusen.svg")
 pic = Drawing(900, 330, "Lebenslauf einer Lücke", "Zeitachse mit vier Ereignissen: Lücke entsteht, Angreifer nutzt sie aus, Korrektur erscheint, du spielst sie ein. Zwischen Ausnutzung und Korrektur liegt der Zero-Day, danach die Zeit bis zum Update.")
 for x, width, text, color in ((60, 200, ["unbekannt"], "gray"), (264, 230, ["Zero-Day", "keine Korrektur"], "yellow"), (498, 230, ["bekannt und offen", "Update fehlt"], "red"), (732, 130, ["geschlossen"], "green")):
     pic.box(x, 110, width, 70, text, color)
-for x, lines in ((60, ["Lücke", "entsteht"]), (262, ["Angreifer", "nutzt sie aus"]), (496, ["Korrektur", "erscheint"]), (730, ["Du spielst", "sie ein"])):
+for x, lines in ((60, ["Lücke", "entsteht"]), (262, ["Angreifer", "nutzt sie aus"]), (496, ["Korrektur (Patch)", "erscheint"]), (730, ["Du spielst", "sie ein"])):
     pic.text(x, 45, lines[0], 15, True); pic.text(x, 65, lines[1], 15, True); pic.line((x, 74), (x, 106))
 pic.text(379, 215, "Hier helfen Zonen,"); pic.text(379, 236, "wenige Dienste, Alarme"); pic.text(613, 215, "Hier hilft das Update:"); pic.text(613, 236, "Du bestimmst die Länge", 15, True, color="red")
 pic.line((60, 275), (862, 275)); pic.text(460, 302, "Zeit")

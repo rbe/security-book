@@ -76,7 +76,7 @@ Zum Schutz gehört das Ende: Was geschieht mit dem Ausdruck, der Festplatte, dem
 | **2** | hohen Schutzbedarf, vertrauliche Daten | Personalakten, Gehälter, Angebote, Steuerunterlagen | 3 bis 5 |
 | **3** | sehr hohen Schutzbedarf, geheime Daten | Gesundheitsdaten von Patienten, geheime Forschung | 4 bis 7 |
 
-Die **Sicherheitsstufe** beschreibt das Ergebnis: Je höher die Zahl, desto kleiner die Teilchen. Ein Buchstabe davor nennt das Material, zum Beispiel `P` für Papier, `H` für Festplatten mit Magnetscheiben und `E` für elektronische Speicher wie SSDs und USB-Sticks. Auf einem Aktenvernichter für Personalunterlagen sollte also mindestens `P-3` stehen, besser `P-4`. Bei personenbezogenen Daten beginnt die Auswahl nicht unter Stufe 3 [9].
+Die **Sicherheitsstufe** (security level) beschreibt das Ergebnis: Je höher die Zahl, desto kleiner die Teilchen. Ein Buchstabe davor nennt das Material, zum Beispiel `P` für Papier, `H` für Festplatten mit Magnetscheiben und `E` für elektronische Speicher wie SSDs und USB-Sticks. Auf einem Aktenvernichter für Personalunterlagen sollte also mindestens `P-3` stehen, besser `P-4`. Bei personenbezogenen Daten beginnt die Auswahl nicht unter Stufe 3 [9].
 
 Bei SSDs ist sicheres Überschreiben kaum nachweisbar, weil das Gerät selbst entscheidet, wohin es schreibt. Verschlüssele solche Laufwerke deshalb vom ersten Tag an. Beim Ausmustern genügt es dann im Wesentlichen, den Schlüssel zu vernichten.
 
@@ -128,7 +128,7 @@ Schutz muss zum Angreifer passen. Ein Türschloss hält Gelegenheitsdiebe auf, a
 |---|---|---|---|
 | **Automatische Suche** | Jedes angreifbare System | Programme prüfen ständig das ganze Internet auf bekannte Lücken | Trifft jeden, ohne Ansehen der Person |
 | **Organisierte Kriminalität** | Geld | Erpressung, Betrug, Verkauf von Zugängen | Die größte Gefahr für Unternehmen |
-| **Innentäter** | Rache, Vorteil, oft schlicht Versehen | Nutzen vorhandene Rechte | Wird leicht übersehen, weil kein Einbruch nötig ist |
+| **Innentäter** (insider threat) | Rache, Vorteil, oft schlicht Versehen | Nutzen vorhandene Rechte | Wird leicht übersehen, weil kein Einbruch nötig ist |
 | **Neugierige** | Können zeigen, ausprobieren | Fertige Werkzeuge, wenig Ausdauer | An Hochschulen häufiger als im Büro |
 | **Staatliche Stellen** | Wissen, Einfluss, Sabotage | Viel Zeit, Geld und eigene Lücken | Relevant vor allem für Forschung, Politik und Zulieferer |
 
@@ -211,10 +211,10 @@ Die Einteilung ist eine Vereinbarung, kein Naturgesetz. Der Standard erlaubt aus
 
 Für jedes Risiko gibt es vier Möglichkeiten. Die Reihenfolge entspricht der, in der man sie prüfen sollte.
 
-1. **Vermeiden.** Die Ursache fällt weg. Das Büro sammelt keine Ausweiskopien von Bewerbern mehr, also können auch keine gestohlen werden. Diese Möglichkeit ist oft die billigste.
-2. **Verringern.** Eine Maßnahme senkt Häufigkeit oder Schaden. Darum geht es in den meisten Kapiteln dieses Buchs.
-3. **Übertragen.** Jemand anderes trägt einen Teil, etwa eine Versicherung oder ein Dienstleister. Geld lässt sich so ersetzen, Vertrauen nicht. Auch die Verantwortung gegenüber Kunden bleibt in der Regel bei dir.
-4. **Annehmen.** Du kennst das Risiko und lebst damit, weil Abhilfe teurer wäre als der erwartete Schaden.
+1. **Vermeiden** (avoid). Die Ursache fällt weg. Das Büro sammelt keine Ausweiskopien von Bewerbern mehr, also können auch keine gestohlen werden. Diese Möglichkeit ist oft die billigste.
+2. **Verringern** (mitigate). Eine Maßnahme senkt Häufigkeit oder Schaden. Darum geht es in den meisten Kapiteln dieses Buchs.
+3. **Übertragen** (transfer). Jemand anderes trägt einen Teil, etwa eine Versicherung oder ein Dienstleister. Geld lässt sich so ersetzen, Vertrauen nicht. Auch die Verantwortung gegenüber Kunden bleibt in der Regel bei dir.
+4. **Annehmen** (accept). Du kennst das Risiko und lebst damit, weil Abhilfe teurer wäre als der erwartete Schaden.
 
 Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule gehört diese Entscheidung zur Leitung, nicht zur Administration. Annehmen kann sie nur Risiken, die sie selbst trägt. Trifft der Schaden andere Menschen, etwa weil ihre Daten offenliegen, gelten strengere Regeln. Sie stehen in Abschnitt 3.7.
 
@@ -279,7 +279,7 @@ So verteilen sich die Phasen auf dieses Buch:
 | Erkennen | 7, 8 und 19 bis 22 |
 | Reagieren | 23 |
 
-Größere Organisationen arbeiten häufig mit dem Cybersecurity Framework des amerikanischen Instituts NIST. Dessen Version 2.0 kennt sechs Funktionen: Steuern, Identifizieren, Schützen, Erkennen, Reagieren und Wiederherstellen [4]. Der Gedanke ist derselbe. Unser Planen fasst die ersten beiden zusammen, unser Reagieren die letzten beiden.
+Größere Organisationen arbeiten häufig mit dem Cybersecurity Framework des amerikanischen Instituts NIST (National Institute of Standards and Technology). Dessen Version 2.0 kennt sechs Funktionen: Steuern (Govern), Identifizieren (Identify), Schützen (Protect), Erkennen (Detect), Reagieren (Respond) und Wiederherstellen (Recover) [4]. Der Gedanke ist derselbe. Unser Planen fasst die ersten beiden zusammen, unser Reagieren die letzten beiden.
 
 ### Wie oft dreht sich der Kreis?
 
@@ -329,7 +329,7 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | 21 |
 | Vorfälle | REA Sicherheitsvorfallsbehandlung | 23 |
 
-Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL, die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
+Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL (Open Security Controls Assessment Language), die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
 
 ```console
 $ curl -o katalog.json 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/main/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json'

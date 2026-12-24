@@ -61,7 +61,7 @@ Run Windows and macOS commands on real systems or mark them. State that the effe
 measured from a second machine if it was not.
 
 ## New terms
-Host-Firewall (host-based firewall), nftables, Profil (firewall profile), Laterale Bewegung
+Host-Firewall (host-based firewall), nftables, Profil (firewall profile), Gruppenrichtlinie (Group Policy), Laterale Bewegung
 (lateral movement).
 
 ## Sources

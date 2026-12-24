@@ -31,13 +31,13 @@ Ein Hash beweist, *dass* sich etwas geändert hat, wenn du den richtigen Wert au
 
 ### Symmetrische Verschlüsselung: ein Schlüssel für beide
 
-Bei der **symmetrischen Verschlüsselung** (symmetric encryption) benutzen Absender und Empfänger denselben Schlüssel. Das gängige Verfahren heißt AES. Es ist sehr schnell und eignet sich für große Datenmengen, etwa ganze Festplatten.
+Bei der **symmetrischen Verschlüsselung** (symmetric encryption) benutzen Absender und Empfänger denselben Schlüssel. Das gängige Verfahren heißt AES (Advanced Encryption Standard). Es ist sehr schnell und eignet sich für große Datenmengen, etwa ganze Festplatten.
 
 Der Haken liegt im Austausch: Wie bekommt der andere den Schlüssel, ohne dass ihn jemand mitliest? Bei zwei Personen trifft man sich. Bei Millionen Kunden eines Webshops geht das nicht.
 
 ### Asymmetrische Verschlüsselung: zwei Schlüssel, die zusammengehören
 
-Die **asymmetrische Verschlüsselung** (asymmetric encryption) löst dieses Problem mit einem Schlüsselpaar. Der **öffentliche** Schlüssel darf jedem bekannt sein. Der **private** bleibt geheim. Was mit dem einen verschlossen wird, öffnet nur der andere.
+Die **asymmetrische Verschlüsselung** (asymmetric encryption) löst dieses Problem mit einem Schlüsselpaar. Der **öffentliche** Schlüssel (public key) darf jedem bekannt sein. Der **private** (private key) bleibt geheim. Was mit dem einen verschlossen wird, öffnet nur der andere.
 
 Stell dir ein Vorhängeschloss vor, das du offen verschickst. Jeder kann es zuschnappen lassen, aber nur du hast den Schlüssel. Verfahren dieser Art heißen RSA oder arbeiten mit elliptischen Kurven, zum Beispiel Ed25519. Sie sind langsam. In der Praxis verbindet man deshalb beides: Asymmetrische Verfahren handeln einen gemeinsamen Schlüssel aus, und mit diesem wird dann symmetrisch weitergearbeitet.
 
@@ -85,7 +85,7 @@ Bleibt eine Frage: Woher weißt du, dass der *Schlüssel* echt ist? Darauf gibt 
 
 ### Und Quantencomputer?
 
-Ausreichend große Quantencomputer könnten die heutigen asymmetrischen Verfahren brechen. Noch gibt es sie nicht. Ein Angreifer kann aber heute verschlüsselten Verkehr aufzeichnen und später entschlüsseln. Deshalb werden die Protokolle bereits umgestellt. OpenSSH handelt Schlüssel seit Version 10.0 standardmäßig mit einem Verfahren aus, das ein klassisches und ein quantensicheres kombiniert, und warnt seit Version 10.1, wenn die Gegenseite das nicht beherrscht [1]. Für dich heißt das vor allem: Halte die Programme aktuell, dann kommt die Umstellung mit den Updates.
+Ausreichend große Quantencomputer könnten die heutigen asymmetrischen Verfahren brechen. Noch gibt es sie nicht. Ein Angreifer kann aber heute verschlüsselten Verkehr aufzeichnen und später entschlüsseln. Deshalb werden die Protokolle bereits umgestellt. OpenSSH handelt Schlüssel seit Version 10.0 standardmäßig mit einem Verfahren aus, das ein klassisches und ein quantensicheres (post-quantum) kombiniert, und warnt seit Version 10.1, wenn die Gegenseite das nicht beherrscht [1]. Für dich heißt das vor allem: Halte die Programme aktuell, dann kommt die Umstellung mit den Updates.
 
 Das BSI veröffentlicht jährlich in der Richtlinie TR-02102, welche Verfahren und Schlüssellängen es empfiehlt [2]. Wer Vorgaben begründen muss, findet dort die passende Quelle.
 
@@ -93,13 +93,13 @@ Das BSI veröffentlicht jährlich in der Richtlinie TR-02102, welche Verfahren u
 
 Eine verschlüsselte Verbindung nützt wenig, wenn am anderen Ende der Falsche sitzt. Setzt sich jemand in die Mitte und gibt sich gegenüber beiden Seiten als die jeweils andere aus, spricht man von einem **Man-in-the-Middle-Angriff**. Beide Verbindungen wären sauber verschlüsselt, nur eben mit dem Angreifer.
 
-**TLS** ist das Protokoll hinter HTTPS und schützt auch E-Mail und viele andere Dienste. Es löst das Problem mit Zertifikaten.
+**TLS** (Transport Layer Security) ist das Protokoll hinter HTTPS und schützt auch E-Mail und viele andere Dienste. Es löst das Problem mit Zertifikaten.
 
 ### Das Zertifikat
 
-Ein **Zertifikat** (certificate) ist eine Art Ausweis. Darin steht: Dieser öffentliche Schlüssel gehört zu diesem Namen, und zwar von diesem bis zu jenem Tag. Unterschrieben ist es von einer **Zertifizierungsstelle** (certificate authority).
+Ein **Zertifikat** (certificate) ist eine Art Ausweis. Darin steht: Dieser öffentliche Schlüssel gehört zu diesem Namen, und zwar von diesem bis zu jenem Tag. Unterschrieben ist es von einer **Zertifizierungsstelle** (certificate authority, CA).
 
-Dein Betriebssystem oder Browser bringt eine Liste von Stellen mit, denen er vertraut. Diese Wurzelstellen unterschreiben selten selbst. Meist beauftragen sie Zwischenstellen. So entsteht eine **Vertrauenskette** (chain of trust).
+Dein Betriebssystem oder Browser bringt eine Liste von Stellen mit, denen er vertraut. Diese Wurzelstellen (root CA) unterschreiben selten selbst. Meist beauftragen sie Zwischenstellen (intermediate CA). So entsteht eine **Vertrauenskette** (chain of trust).
 
 ![Vertrauenskette vom Serverzertifikat über die Zwischenstelle zur Wurzelstelle](../images/vertrauenskette.svg)
 
@@ -120,7 +120,7 @@ Das Schloss-Symbol sagt damit nur: Du sprichst verschlüsselt mit dem Inhaber *d
 
 *Abbildung 5.2: Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles verschlüsselt. Lesbar bleibt meist der Name der Website.*
 
-Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel 7 siehst du das mit eigenen Augen.
+Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht, dem *Client Hello*, den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Diese Angabe heißt **SNI** (Server Name Indication). Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel 7 siehst du das mit eigenen Augen.
 
 Erlaubt sein sollten nur TLS 1.2 und 1.3. Ältere Versionen und alle Fassungen des Vorgängers SSL sind überholt.
 
@@ -158,7 +158,7 @@ Wer sich angewöhnt, Zertifikatswarnungen wegzuklicken, hat keinen Schutz vor ei
 |---|---|---|
 | Abgelaufen | Erneuerung vergessen | Betreiber informieren, nicht umgehen |
 | Name stimmt nicht überein | Falsche Adresse, Umzug oder Angriff | Adresse prüfen, nicht umgehen |
-| Selbst signiert | Neues Gerät, Labor oder Angriff | Fingerabdruck auf anderem Weg vergleichen |
+| Selbst signiert (self-signed) | Neues Gerät, Labor oder Angriff | Fingerabdruck auf anderem Weg vergleichen |
 | Unbekannter Aussteller | Fehlende Zwischenstelle, firmeneigene Stelle oder Angriff | Beim Betreiber nachfragen |
 
 Programme bieten Schalter an, um die Prüfung abzustellen, bei `curl` etwa `-k`. Im Labor ist das in Ordnung. In einem Skript, das im Alltag läuft, macht dieser eine Buchstabe die ganze Verschlüsselung gegenüber einem Angreifer in der Mitte wertlos. Der richtige Weg ist, dem Programm das passende Zertifikat ausdrücklich zu nennen:
@@ -375,7 +375,7 @@ In Unternehmen und Behörden ist deshalb **S/MIME** verbreitet. Es leistet dasse
 | Eine Datei an eine bekannte Person geben | GPG |
 | Software-Herkunft prüfen | was das Projekt anbietet: GPG oder `signify` |
 | Nur signieren, möglichst einfach | `signify` |
-| Einen Kanal für vertrauliche Gespräche | ein Messenger mit Ende-zu-Ende-Verschlüsselung, nicht E-Mail |
+| Einen Kanal für vertrauliche Gespräche | ein Messenger mit Ende-zu-Ende-Verschlüsselung (end-to-end encryption, nur die beiden Endgeräte haben die Schlüssel), nicht E-Mail |
 
 Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre die geänderte Kontonummer aufgefallen. Ein Rückruf unter der bekannten Nummer hätte allerdings ebenso geholfen und keine Technik gebraucht.
 
@@ -385,7 +385,7 @@ Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre di
 
 Alle Schlüssel dieses Kapitels sind bisher Dateien, und das ist ihre gemeinsame Schwäche. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
 
-Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel liegt in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, bei der Anmeldung mit FIDO2 auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys.
+Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel liegt in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, bei der Anmeldung mit FIDO2 (Fast Identity Online) auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys.
 
 > **Zum Stand:** Die Befehle in diesem Abschnitt wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt. Probiere sie zuerst mit einem leeren Schlüssel aus.
 
@@ -408,9 +408,9 @@ Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede
 | Anwendung | Wofür | PIN ab Werk |
 |---|---|---|
 | **FIDO2** | Anmeldung im Web, Passkeys, SSH | keine, du legst sie fest |
-| **PIV** | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt 5.3, Windows-Anmeldung | `123456`, zum Entsperren (PUK) `12345678` |
+| **PIV** (Personal Identity Verification) | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt 5.3, Windows-Anmeldung | `123456`, zum Entsperren (PUK, PIN unblocking key) `12345678` |
 | **OpenPGP** | private GPG-Schlüssel aus Abschnitt 5.5 | `123456`, für Verwaltung `12345678` |
-| **OATH** | Einmalcodes wie in einer Authenticator-App | keine |
+| **OATH** (Initiative for Open Authentication) | Einmalcodes (one-time passwords, OTP) wie in einer Authenticator-App | keine |
 
 Ändere die voreingestellten PINs, bevor du eine Funktion benutzt. Das Programm `ykman` erledigt das:
 
@@ -472,7 +472,7 @@ Fang mit den Konten an, die alle anderen öffnen: dem Postfach, dem Passwortmana
 
 Du wirst vermutlich keine eigene Benutzerverwaltung schreiben. Du solltest aber beurteilen können, ob eine Anwendung mit Passwörtern ordentlich umgeht.
 
-Passwörter gehören nicht im Klartext gespeichert und auch nicht *verschlüsselt*, denn wer den Schlüssel findet, hat alle auf einmal. Gespeichert wird nur ein Hash. Bei der Anmeldung wird das eingegebene Passwort erneut gehasht und verglichen.
+Passwörter gehören nicht im Klartext (plaintext) gespeichert und auch nicht *verschlüsselt*, denn wer den Schlüssel findet, hat alle auf einmal. Gespeichert wird nur ein Hash. Bei der Anmeldung wird das eingegebene Passwort erneut gehasht und verglichen.
 
 Ein gewöhnlicher Hash wie SHA-256 ist dafür allerdings ungeeignet, gerade weil er so schnell ist. Ein Angreifer mit einer gestohlenen Datenbank probiert damit Milliarden Passwörter pro Sekunde durch. Gute Verfahren haben deshalb zwei Eigenschaften:
 
@@ -616,7 +616,7 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 
 ### Neue Begriffe
 
-Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2, Passkey. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, SNI, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2, Passkey. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

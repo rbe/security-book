@@ -23,7 +23,7 @@ Die bekannte **3-2-1-Regel** (3-2-1 rule) hat inzwischen eine vierte Zahl bekomm
 - **eine** davon an einem anderen Ort,
 - und **null** Fehler bei der letzten Rücksicherung.
 
-Seit es Erpressungssoftware gibt, kommt eine Forderung hinzu: Mindestens eine Kopie darf vom laufenden System aus **nicht veränderbar** sein. Ein Angreifer mit Administratorrechten löscht sonst zuerst die Sicherung.
+Seit es Erpressungssoftware gibt, kommt eine Forderung hinzu: Mindestens eine Kopie darf vom laufenden System aus **nicht veränderbar** (immutable) sein. Ein Angreifer mit Administratorrechten löscht sonst zuerst die Sicherung.
 
 Geh die Fälle einzeln durch, dann siehst du, wofür jede Kopie da ist:
 
@@ -35,11 +35,11 @@ Geh die Fälle einzeln durch, dann siehst du, wofür jede Kopie da ist:
 | Erpresser übernehmen auch den Sicherungsrechner | verloren | verloren | hilft |
 | Das Haus brennt | verloren | verloren | hilft |
 
-Zwei Zahlen legst du fest, bevor du etwas einrichtest. **Wie viel Arbeit darf verloren gehen?** Bei einer Sicherung pro Nacht ist es schlimmstenfalls ein ganzer Tag. **Wie lange darf das Zurückholen dauern?** Diese Zahl kennst du erst, wenn du es ausprobiert und die Zeit gestoppt hast. Beide sind Entscheidungen der Leitung, denn beide kosten Geld.
+Zwei Zahlen legst du fest, bevor du etwas einrichtest. **Wie viel Arbeit darf verloren gehen?** Das ist der **RPO** (recovery point objective). Bei einer Sicherung pro Nacht ist es schlimmstenfalls ein ganzer Tag. **Wie lange darf das Zurückholen dauern?** Das ist der **RTO** (recovery time objective). Diese Zahl kennst du erst, wenn du es ausprobiert und die Zeit gestoppt hast. Beide sind Entscheidungen der Leitung, denn beide kosten Geld.
 
 ## 17.3 Holen statt bringen
 
-Üblich ist, dass der Server seine Daten zum Sicherungsspeicher *schickt*. Dafür braucht er dessen Zugangsdaten, und die hat dann auch der Einbrecher. Besser ist die umgekehrte Richtung: Der Sicherungsrechner meldet sich beim Server an und *holt* die Daten. Der Server besitzt keinen Schlüssel und keinen erlaubten Weg zurück.
+Üblich ist, dass der Server seine Daten zum Sicherungsspeicher *schickt*. Dafür braucht er dessen Zugangsdaten, und die hat dann auch der Einbrecher. Besser ist die umgekehrte Richtung: Der Sicherungsrechner meldet sich beim Server an und *holt* die Daten. Handbücher nennen das eine *push* und das andere *pull*. Der Server besitzt keinen Schlüssel und keinen erlaubten Weg zurück.
 
 ![Der Rechner tresor holt Daten von web und schickt neue Versionen an fern, das nur Hinzufügen erlaubt](../images/sicherungsweg.svg)
 
@@ -364,7 +364,7 @@ Die dritte Übung fördert oft Überraschendes zutage: Die Zugangsdaten zur Date
 
 ## 17.7 Datenbanken und ganze Maschinen
 
-**Datenbanken** ändern ihre Dateien ständig. Wer sie im laufenden Betrieb kopiert, bekommt den Anfang von vorhin und das Ende von jetzt. Lass die Datenbank deshalb vorher selbst einen Auszug schreiben, mit `pg_dump` bei PostgreSQL oder `mariadb-dump` bei MariaDB. Lege ihn unter `/srv` ab, eine halbe Stunde vor der Sicherung, und sie nimmt ihn mit. Auch hier zählt das Ausbleiben: Ist der Auszug von gestern, stimmt etwas nicht.
+**Datenbanken** ändern ihre Dateien ständig. Wer sie im laufenden Betrieb kopiert, bekommt den Anfang von vorhin und das Ende von jetzt. Lass die Datenbank deshalb vorher selbst einen Auszug (dump) schreiben, mit `pg_dump` bei PostgreSQL oder `mariadb-dump` bei MariaDB. Lege ihn unter `/srv` ab, eine halbe Stunde vor der Sicherung, und sie nimmt ihn mit. Auch hier zählt das Ausbleiben: Ist der Auszug von gestern, stimmt etwas nicht.
 
 **Ganze Maschinen** sichert Proxmox selbst. Das ersetzt die Sicherung der Daten nicht, spart aber bei einem Plattenschaden das Neuaufsetzen. Lege die Kopien auf ein Laufwerk, das nicht im selben Server steckt, hier unter `/mnt/sicherung` eingebunden:
 
@@ -479,7 +479,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 
 ### Neue Begriffe
 
-3-2-1-Regel, Deduplizierung, Nur-Hinzufügen, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+3-2-1-Regel, RPO, RTO, Deduplizierung, Nur-Hinzufügen, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

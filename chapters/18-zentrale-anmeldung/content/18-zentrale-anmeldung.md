@@ -29,7 +29,7 @@ Diese Namen begegnen dir dabei:
 
 | Name | Was es ist |
 |---|---|
-| LDAP | Sprache, in der man ein Verzeichnis befragt |
+| LDAP (Lightweight Directory Access Protocol) | Sprache, in der man ein Verzeichnis befragt |
 | **Kerberos** | Verfahren zur Anmeldung. Du bekommst einmal am Tag ein Ticket und zeigst es bei jedem Dienst vor. Dein Passwort geht dabei nicht über das Netz |
 | **Active Directory** (AD) | Das Produkt von Microsoft: Verzeichnis, Kerberos, DNS und Richtlinien für Windows-Rechner. Die Gesamtheit aus Konten und Rechnern heißt **Domäne** (domain) |
 | **Domänencontroller** (domain controller) | Der Server, auf dem das läuft |
@@ -42,9 +42,9 @@ Brauchst du das? Ein Büro mit fünf Leuten, die ohnehin alles in Microsoft 365 
 
 Teile alle Rechner danach ein, was geschieht, wenn jemand sie übernimmt:
 
-- **Ebene 0:** Wer das hat, hat alles. Der Domänencontroller, der Proxmox-Host, der Sicherungsrechner.
-- **Ebene 1:** Server mit Daten und Anwendungen.
-- **Ebene 2:** Arbeitsplätze. Hier werden Anhänge geöffnet.
+- **Ebene 0** (tier 0): Wer das hat, hat alles. Der Domänencontroller, der Proxmox-Host, der Sicherungsrechner.
+- **Ebene 1** (tier 1): Server mit Daten und Anwendungen.
+- **Ebene 2** (tier 2): Arbeitsplätze. Hier werden Anhänge geöffnet.
 
 ![Jede Ebene hat ein eigenes Konto; Anmeldungen auf einer Ebene darunter sind gesperrt](../images/ebenen.svg)
 
@@ -152,7 +152,7 @@ konten# samba-tool group addmembers buero mira
 konten# samba-tool group addmembers server-verwaltung jonas-adm
 ```
 
-Das Verwaltungskonto kommt zusätzlich in die Gruppe **Protected Users**. Der Domänencontroller nimmt von ihren Mitgliedern das alte Verfahren NTLM nicht mehr an, dessen Hashes sich nach einem Diebstahl direkt weiterbenutzen lassen, und auf Windows-Rechnern bleibt weniger von ihnen im Speicher zurück [3]:
+Das Verwaltungskonto kommt zusätzlich in die Gruppe **Protected Users**. Der Domänencontroller nimmt von ihren Mitgliedern das alte Verfahren NTLM (NT LAN Manager) nicht mehr an, dessen Hashes sich nach einem Diebstahl direkt weiterbenutzen lassen (pass the hash), und auf Windows-Rechnern bleibt weniger von ihnen im Speicher zurück [3]:
 
 ```console
 konten# samba-tool group addmembers "Protected Users" jonas-adm
@@ -345,7 +345,7 @@ Wie aus so einer Zeile eine Nachricht auf deinem Telefon wird, zeigt Kapitel 19.
 
 ## 18.8 Dasselbe mit Windows, Entra und Proxmox
 
-**Active Directory mit Windows-Rechnern.** Die Regeln sind dieselben, die Werkzeuge heißen anders. Eine Gruppenrichtlinie für alle Arbeitsplätze und Server verbietet der Gruppe *Domain Admins* dort die Anmeldung. Microsoft nennt fünf Rechte, die du dafür setzt [2]: *Deny access to this computer from the network*, *Deny log on as a batch job*, *Deny log on as a service*, *Deny log on locally* und *Deny log on through Remote Desktop Services*. Auf die Domänencontroller selbst darf diese Richtlinie nicht wirken, sonst sperrst du dich aus. Lokale Administratorpasswörter verteilt LAPS.
+**Active Directory mit Windows-Rechnern.** Die Regeln sind dieselben, die Werkzeuge heißen anders. Eine Gruppenrichtlinie (Group Policy) für alle Arbeitsplätze und Server verbietet der Gruppe *Domain Admins* dort die Anmeldung. Microsoft nennt fünf Rechte, die du dafür setzt [2]: *Deny access to this computer from the network*, *Deny log on as a batch job*, *Deny log on as a service*, *Deny log on locally* und *Deny log on through Remote Desktop Services*. Auf die Domänencontroller selbst darf diese Richtlinie nicht wirken, sonst sperrst du dich aus. Lokale Administratorpasswörter verteilt LAPS.
 
 **Microsoft Entra ID.** Auch hier bekommt Jonas zwei Konten, und die Rolle *Global Administrator* liegt beim zweiten. Halte ein Notfallkonto bereit, das nicht an einem einzelnen Telefon hängt. Auch solche Konten müssen einen zweiten Faktor haben. Microsoft empfiehlt dafür einen Sicherheitsschlüssel oder ein Zertifikat [4]. Lege den Schlüssel in den Tresor, am besten zwei Stück an zwei Orten.
 

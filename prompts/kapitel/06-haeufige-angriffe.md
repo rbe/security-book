@@ -23,7 +23,7 @@ them.
   Human, account, path, program, availability. The DBIR figure on the first way in, with its
   limits.
   - Dieselben Angriffe im OSI-Modell
-    A table: layer, attacks, what helps there. Phishing has no layer.
+    A table: layer, attacks, what helps there. The layers have the names of section 4.2. Phishing has no layer.
   - Welche Stelle gibt am häufigsten nach?
 - 6.3 Angriffe auf Menschen
   - Phishing

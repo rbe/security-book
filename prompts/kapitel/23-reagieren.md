@@ -64,7 +64,7 @@ things: switch off, update, delete, hope.
 
 ## Figures
 - `ablauf.svg`: Fünf Schritte vom Erkennen bis zum Auswerten
-  mit den Aufgaben von Technik und Leitung. Caption: „Technik und Leitung
+  mit den Aufgaben von Technik und Leitung, die Schritte auch auf Englisch. Caption: „Technik und Leitung
   arbeiten gleichzeitig. Jeder Schritt hat auf beiden Seiten eine Aufgabe.“
 
 ## Exercise
