@@ -350,7 +350,7 @@ web# tar --numeric-owner -xpf projekte.tar -C /srv/projekte nord
 
 Gib beim Auspacken den Projektordner `nord` an und sichere im Schritt davor den Ordner *darüber*. Sonst kommen zwar die Dateien zurück, aber der Ordner selbst verliert seine Gruppe und das Setgid aus Abschnitt 15.6.
 
-Nach einem Einbruch spielst du nichts auf den alten Server zurück. Du setzt ihn neu auf und holst nur die Daten. Welche Schritte davor liegen, steht in Kapitel 21.
+Nach einem Einbruch spielst du nichts auf den alten Server zurück. Du setzt ihn neu auf und holst nur die Daten. Welche Schritte davor liegen, steht in Kapitel 22.
 
 ### Übung in drei Stufen
 
@@ -479,11 +479,11 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 
 ### Neue Begriffe
 
-3-2-1-Regel, Deduplizierung, Nur-Hinzufügen, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+3-2-1-Regel, Deduplizierung, Nur-Hinzufügen, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 
-Die Sicherung schreibt jetzt jede Nacht auf, ob sie gelungen ist. Noch liest das niemand. Kapitel 17 bringt solche Meldungen zu einem Menschen, auch dann, wenn sie *ausbleiben*.
+Die Sicherung schreibt jetzt jede Nacht auf, ob sie gelungen ist. Noch liest das niemand. Das ändert Kapitel 18, auch für Meldungen, die *ausbleiben*. Vorher geht es um das Konto, mit dem ein Einbrecher am meisten anrichten könnte: deines. Kapitel 17 teilt Administratorkonten so auf, dass ein übernommener Arbeitsplatz nicht das ganze Netz öffnet.
 
 ## Quellen
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Drei Ebenen, drei Konten</title>
+<desc id="d">Oben der Anmeldeserver, in der Mitte die Server, unten die Arbeitsplätze. Zu jeder Ebene gehört ein eigenes Konto. Die Anmeldung eines Administratorkontos auf einer Ebene darunter ist durchgestrichen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="330" y="35" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Konto</text>
+<text x="710" y="35" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">darf sich nur hier anmelden</text>
+<text x="35" y="100" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">Ebene 0</text>
+<rect x="200" y="55" width="260" height="75" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="330" y="87.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Administrator</text>
+<text x="330" y="108.25" font-size="15" text-anchor="middle" fill="#0f172a">selten, aus dem Umschlag</text>
+<rect x="580" y="55" width="260" height="75" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="710" y="87.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anmeldeserver</text>
+<text x="710" y="108.25" font-size="15" text-anchor="middle" fill="#0f172a">Sicherung, Proxmox</text>
+<polyline points="460,92 576,92" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="440,132 576,195" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M497 152 L519 174 M519 152 L497 174" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="35" y="225" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">Ebene 1</text>
+<rect x="200" y="180" width="260" height="75" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="330" y="212.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">jonas-adm</text>
+<text x="330" y="233.25" font-size="15" text-anchor="middle" fill="#0f172a">verwaltet Server</text>
+<rect x="580" y="180" width="260" height="75" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="710" y="212.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<text x="710" y="233.25" font-size="15" text-anchor="middle" fill="#0f172a">Dateien, Anwendungen</text>
+<polyline points="460,217 576,217" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="440,257 576,320" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M497 277 L519 299 M519 277 L497 299" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="35" y="350" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">Ebene 2</text>
+<rect x="200" y="305" width="260" height="75" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="330" y="337.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">mira, jonas</text>
+<text x="330" y="358.25" font-size="15" text-anchor="middle" fill="#0f172a">tägliche Arbeit</text>
+<rect x="580" y="305" width="260" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="710" y="337.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Arbeitsplätze</text>
+<text x="710" y="358.25" font-size="15" text-anchor="middle" fill="#0f172a">Post, Browser, Büro</text>
+<polyline points="460,342 576,342" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="450" y="415" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Wer einen Arbeitsplatz übernimmt, findet dort kein Konto für die Ebenen darüber.</text>
+</svg>

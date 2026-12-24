@@ -308,7 +308,7 @@ Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche habe
 
 ### Neue Begriffe
 
-Host-Firewall, nftables, Profil, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Host-Firewall, nftables, Profil, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

@@ -246,7 +246,7 @@ Zonen werden dadurch nicht überflüssig. Sie fangen auf, was bei der Prüfung d
 
 ### Wo pf an Grenzen stößt
 
-pf entscheidet nach Adressen, Ports und Verbindungen. Es erkennt nicht, ob hinter Port 443 die Lernplattform oder eine Tauschbörse steckt, und kennt keine Benutzernamen, außer mit `authpf`. Brauchst du das, ergänzt du pf durch den Webproxy, durch Angriffserkennung (Kapitel 17) oder durch ein Produkt mit Anwendungserkennung. Bedenke dabei: Solche Geräte müssen verschlüsselten Verkehr aufbrechen, sind selbst Angriffsziel und an einer Hochschule ein Thema für Datenschutz und Personalrat.
+pf entscheidet nach Adressen, Ports und Verbindungen. Es erkennt nicht, ob hinter Port 443 die Lernplattform oder eine Tauschbörse steckt, und kennt keine Benutzernamen, außer mit `authpf`. Brauchst du das, ergänzt du pf durch den Webproxy, durch Angriffserkennung (Kapitel 18) oder durch ein Produkt mit Anwendungserkennung. Bedenke dabei: Solche Geräte müssen verschlüsselten Verkehr aufbrechen, sind selbst Angriffsziel und an einer Hochschule ein Thema für Datenschutz und Personalrat.
 
 ## 14.7 Forschungsdaten: der Sonderweg
 
@@ -373,7 +373,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann die Zugangsdaten der Anwendung zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 19, um die Spuren in Kapitel 17.
+**Teil C:** Direkt gibt es keinen Weg. Der kürzeste führt über drei Hindernisse: eine Schwachstelle in der Webanwendung, dann den Ausbruch aus der Anwendung auf den Server, dann die Zugangsdaten der Anwendung zur Datenbank. Jede Station hinterlässt Spuren. Um die erste geht es in Kapitel 20, um die Spuren in Kapitel 18.
 
 **Teil D:** Es gelingt nicht. Pakete der Studierenden an die Labore werden schon beim Eingang an `vlan120` gesperrt, denn Regel 12 nennt dieses Netz nicht. Der Anker der Physik wird für sie nie gelesen.
 
@@ -418,7 +418,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 
 ### Neue Begriffe
 
-VLAN, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+VLAN, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

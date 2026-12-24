@@ -158,8 +158,17 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - Diagramme: sicherungsweg.svg zeigt, wer sich bei wem anmeldet und welche Wege es nicht gibt
 - Umfang: 14 Seiten
 
-### Kapitel 17: Überwachen und erkennen
-- Datei: chapters/17-ueberwachen/content/17-ueberwachen.md
+### Kapitel 17: Zentrale Anmeldung und Administratorkonten
+- Datei: chapters/17-zentrale-anmeldung/content/17-zentrale-anmeldung.md
+- Lernziel: Der Leser kann Konten zentral verwalten und Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz öffnet.
+- Inhalte: Verzeichnisdienst, LDAP, Kerberos, Active Directory, Entra ID; Ebenenmodell; Domäne mit Samba, Beitritt mit eigenem Konto, Anmeldung nach Gruppen; SSH-Schlüssel als Lücke; Notfallkonto, Sicherung der Domäne, Alarme; Proxmox mit persönlichen Konten
+- Voraussetzungen: Kapitel 2, 5, 15, 16
+- Übung: Domäne mit zwei Rechnern aufbauen, falsche Anmeldungen nachweislich ablehnen, ein Konto trotz SSH-Schlüssel wirksam sperren, den Ausfall überstehen
+- Diagramme: ebenen.svg zeigt, welches Konto sich auf welcher Ebene anmelden darf
+- Umfang: 14 Seiten
+
+### Kapitel 18: Überwachen und erkennen
+- Datei: chapters/18-ueberwachen/content/18-ueberwachen.md
 - Lernziel: Der Leser kann Protokolle zentral sammeln und eine Alarmregel anlegen, die nachweislich auslöst.
 - Inhalte: Was sich zu protokollieren lohnt, `syslogd`, Ereignisanzeige, einheitliches Protokoll von macOS [PRÜFEN]; Angriffserkennung im Netz (Suricata, Zeek) und auf Hosts (Wazuh); Normalzustand, Fehlalarme, Zeitabgleich, Aufbewahrung
 - Voraussetzungen: Kapitel 6, 7, 10, 15
@@ -167,8 +176,8 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - Diagramme: protokollwege.svg zeigt den Weg vom Gerät zum Alarm; sensorplatz.svg vergleicht Sensoren vor und hinter der Firewall
 - Umfang: 24 Seiten
 
-### Kapitel 18: Schwachstellen und Warnmeldungen
-- Datei: chapters/18-schwachstellen/content/18-schwachstellen.md
+### Kapitel 19: Schwachstellen und Warnmeldungen
+- Datei: chapters/19-schwachstellen/content/19-schwachstellen.md
 - Lernziel: Der Leser kann eine Warnmeldung lesen und begründet entscheiden, ob er sofort, später oder nicht handelt.
 - Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Nachrichtenquellen, Datenbanken für Schwachstellen und Vorfälle, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [PRÜFEN]
 - Voraussetzungen: Kapitel 1, 7, 15
@@ -176,36 +185,36 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - Diagramme: entscheidung.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
 - Umfang: 16 Seiten
 
-### Kapitel 19: Webanwendungen und OWASP
-- Datei: chapters/19-owasp/content/19-owasp.md
+### Kapitel 20: Webanwendungen und OWASP
+- Datei: chapters/20-owasp/content/20-owasp.md
 - Lernziel: Der Leser kann eine Webanwendung den zehn OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
 - Inhalte: Was OWASP ist; alle zehn Kategorien der Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); Vorbeugung mit den Cheat Sheets; Testen mit dem Web Security Testing Guide 4.2; Anforderungen aus ASVS 5.0.0; ZAP
-- Voraussetzungen: Kapitel 2, 5, 6, 17
+- Voraussetzungen: Kapitel 2, 5, 6, 18
 - Übung: Die absichtlich verwundbare Anwendung OWASP Juice Shop als Podman-Container im Labor mit ZAP prüfen, zwei Funde einer Kategorie zuordnen und ihre Spuren im Protokoll suchen
 - Diagramme: anfrageweg.svg zeigt eine Webanfrage vom Browser bis zur Datenbank und wo jedes der zehn Risiken entsteht
 - Umfang: 24 Seiten
 
-### Kapitel 20: Angriffe im Labor simulieren
+### Kapitel 21: Angriffe im Labor simulieren
 - Status: geschrieben ohne Anleitungen zum Eindringen
-- Datei: chapters/20-angriffe-simulieren/content/20-angriffe-simulieren.md
+- Datei: chapters/21-angriffe-simulieren/content/21-angriffe-simulieren.md
 - Lernziel: Der Leser kann einen Test planen, seine Grenzen festlegen und belegen, ob Schutz und Erkennung wirken.
 - Inhalte: Penetrationstest und Angriffssimulation, Testplan, Umfang und Abbruchkriterien, MITRE ATT&CK als Landkarte; vier Szenarien mit Erkennung, Abwehr und Nachweis: Passwortraten, bekannte Schwachstelle, Bewegung zwischen Zonen, Datenabfluss; Testbericht
-- Voraussetzungen: Kapitel 2, 7, 10, 15, 17, 18
+- Voraussetzungen: Kapitel 2, 7, 10, 15, 18, 19
 - Übung: Prüfen, ob ein Verbindungsversuch aus der DMZ ins LAN gesperrt und gemeldet wird, das erste fehlende Glied beheben und nachprüfen
 - Diagramme: angriffskette.svg ordnet jedem Angriffsschritt Erkennung und Abwehr zu, weil so Lücken sofort auffallen
 - Umfang: 24 Seiten
 
-### Kapitel 21: Reagieren und verbessern
-- Datei: chapters/21-reagieren/content/21-reagieren.md
+### Kapitel 22: Reagieren und verbessern
+- Datei: chapters/22-reagieren/content/22-reagieren.md
 - Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
 - Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; wiederkehrende Prüfungen
-- Voraussetzungen: Kapitel 1, 10, 15, 17
+- Voraussetzungen: Kapitel 1, 10, 15, 18
 - Übung: Einen Vorfall am Tisch durchspielen und daraus eine einseitige Notfallkarte erstellen
 - Diagramme: ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
 - Umfang: 12 Seiten
 
-### Kapitel 22: Glossar
-- Datei: chapters/22-glossar/content/22-glossar.md
+### Kapitel 23: Glossar
+- Datei: chapters/23-glossar/content/23-glossar.md
 - Lernziel: Der Leser kann jeden Begriff in einem Satz erklären und die Fundstelle im Buch finden.
 - Inhalte: alle Begriffe aus Abschnitt 4 mit englischer Entsprechung, Erklärung und Kapitelverweis
 - Voraussetzungen: keine
@@ -220,35 +229,36 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 | Pflichtinhalt | Kapitel |
 |---|---|
 | Wichtige Begriffe im Text | 1, 4, 5, 8 (Grundlagen), sonst bei erster Verwendung |
-| Glossar | 22 |
-| Werkzeuge: Analyse | 6, 7, 18 |
-| Werkzeuge: Überwachung | 10, 17 |
-| Werkzeuge: Angriffssimulation | 19 |
-| nmap | 7; Anwendung in 8 bis 14 und 17 |
+| Glossar | 23 |
+| Werkzeuge: Analyse | 6, 7, 19 |
+| Werkzeuge: Überwachung | 10, 18 |
+| Werkzeuge: Angriffssimulation | 20 |
+| nmap | 7; Anwendung in 8 bis 14 und 18 |
 | Firewall von außen prüfen | 9, 10, 13, 14 |
-| OWASP | 19 |
+| OWASP | 20 |
 | Schutzziele, Schutzbedarf, Schutzklassen | 1, 14 |
 | Grundschutz++ | 1 |
-| Datenschutz: DSGVO, BDSG, DSK, DSFA | 3; Meldepflichten in 21 |
+| Datenschutz: DSGVO, BDSG, DSK, DSFA | 3; Meldepflichten in 22 |
 | TLS-Client-Zertifikate, GPG, YubiKey | 5 |
 | Firewall: Konzepte und Planung | 8, 14 |
 | Firewall: Einrichtung | 9, 14 |
 | Firewall: Betrieb | 10, 14 |
 | Firewall: Kommandozeile | 9, 10, 14 (OpenBSD), 13 (Linux, Windows, macOS) |
 | Datensicherung | 16 |
+| Zentrale Anmeldung | 17 |
 | VPN | 11, 14 |
 | WLAN | 12, 14 |
 | Komplexe Netze (Hochschule) | 14 |
 | Kommandozeile Linux, Windows, macOS | 4, 13, 15 |
-| SVG-Diagramme | 1 bis 21 |
+| SVG-Diagramme | 1 bis 22 |
 
 ## 3. Getroffene Entscheidungen
 
 1. **Umfang:** kein Seitenlimit. Kapitel 1 bis 10 entstehen zuerst, weil sie allein schon ein nutzbares Buch ergeben.
-2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel 18.
+2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel 19.
 3. **pf auf macOS:** nur im Vergleich, `socketfilterfw` steht im Vordergrund.
 4. **Laborplattform:** Proxmox VE für virtuelle Maschinen, Podman für Container.
-5. **Grenzen des Themas:** Kapitel 21 (Reagieren), VPN und WLAN gehören dazu. Cloud und Mobilgeräte bleiben außen vor.
+5. **Grenzen des Themas:** Kapitel 22 (Reagieren), VPN und WLAN gehören dazu. Cloud und Mobilgeräte bleiben außen vor.
 6. **Reihenfolge:** erst Prozess, Recht und Labor (1 bis 3), dann Technik (ab 4).
 7. **Große Netze:** eigenes Kapitel 14 statt einer Erweiterung von Kapitel 13.
 8. **Anrede:** du.
@@ -259,7 +269,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 
 - **Kapitel 1:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
 - **Kapitel 2:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
-- **Kapitel 3:** siehe `chapters/22-glossar/scripts/glossary.txt`
+- **Kapitel 3:** siehe `chapters/23-glossar/scripts/glossary.txt`
 - **Kapitel 4:** Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
 - **Kapitel 5:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority), Vertrauenskette (chain of trust), TLS (TLS), SSH-Schlüssel (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack)
 - **Kapitel 6:** Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter (display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata)
@@ -273,13 +283,14 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - **Kapitel 14:** VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ (Science DMZ), Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
 - **Kapitel 15:** Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation)
 - **Kapitel 16:** 3-2-1-Regel (3-2-1 rule), Deduplizierung (deduplication), Nur-Hinzufügen (append-only), Rücksicherung (restore)
-- **Kapitel 17:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
-- **Kapitel 18:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
-- **Kapitel 19:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
-- **Kapitel 20:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
-- **Kapitel 21:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
+- **Kapitel 17:** Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory), Kerberos (Kerberos), Ebenenmodell (tier model), Notfallkonto (break-glass account)
+- **Kapitel 18:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
+- **Kapitel 19:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
+- **Kapitel 20:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
+- **Kapitel 21:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
+- **Kapitel 22:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
 
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 19). Die gepflegte Liste ist `chapters/22-glossar/scripts/glossary.txt`.
+- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 20). Die gepflegte Liste ist `chapters/23-glossar/scripts/glossary.txt`.
 
 ## 5. Werkzeuge
 
@@ -291,18 +302,19 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | tcpdump | Analyse | Mitschnitt auf der Kommandozeile | Linux, macOS, OpenBSD | BSD | 6 |
 | Wireshark, tshark | Analyse | Mitschnitte auswerten | Linux, Windows, macOS | GPL | 6 |
 | Lynis | Analyse | Systemhärtung prüfen | Linux, macOS, OpenBSD [PRÜFEN] | GPL | 15 |
-| Greenbone Community Edition | Analyse | Schwachstellen suchen | Linux [PRÜFEN] | [PRÜFEN] | 18 |
+| Greenbone Community Edition | Analyse | Schwachstellen suchen | Linux [PRÜFEN] | [PRÜFEN] | 19 |
 | OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [PRÜFEN] | [PRÜFEN] | 5 |
 | GnuPG (gpg) | Kryptografie | Dateien und E-Mails verschlüsseln und signieren | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | 5 |
 | ykman | Kryptografie | YubiKey einrichten | [PRÜFEN] | [PRÜFEN] | 5 |
 | restic, rest-server | Datensicherung | Verschlüsselte Versionen, zweite Kopie nur zum Hinzufügen | Linux, Windows, macOS, OpenBSD; hier Debian | BSD | 16 |
+| Samba | Anmeldung | Domänencontroller, Freigaben | Linux | GPL | 15, 17 |
 | pflog, pflogd | Überwachung | Entscheidungen von pf aufzeichnen | OpenBSD | [PRÜFEN] | 10 |
-| syslogd | Überwachung | Protokolle sammeln | OpenBSD; Linux mit Varianten [PRÜFEN] | [PRÜFEN] | 17 |
-| Suricata | Überwachung | Angriffe im Netzverkehr erkennen | [PRÜFEN] | [PRÜFEN] | 17 |
-| Zeek | Überwachung | Netzverkehr als Ereignisse protokollieren | [PRÜFEN] | BSD | 17 |
-| Wazuh | Überwachung | Hosts überwachen, Alarme auswerten | Agenten: Linux, Windows, macOS [PRÜFEN] | GPLv2 [PRÜFEN] | 17 |
-| ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [PRÜFEN] | Apache 2.0 [PRÜFEN] | 19 |
-| OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [PRÜFEN] | [PRÜFEN] | 19 |
+| syslogd | Überwachung | Protokolle sammeln | OpenBSD; Linux mit Varianten [PRÜFEN] | [PRÜFEN] | 18 |
+| Suricata | Überwachung | Angriffe im Netzverkehr erkennen | [PRÜFEN] | [PRÜFEN] | 18 |
+| Zeek | Überwachung | Netzverkehr als Ereignisse protokollieren | [PRÜFEN] | BSD | 18 |
+| Wazuh | Überwachung | Hosts überwachen, Alarme auswerten | Agenten: Linux, Windows, macOS [PRÜFEN] | GPLv2 [PRÜFEN] | 18 |
+| ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [PRÜFEN] | Apache 2.0 [PRÜFEN] | 20 |
+| OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [PRÜFEN] | [PRÜFEN] | 20 |
 | pf, pfctl | Firewall | Paketfilter, Hauptbeispiel | OpenBSD; abweichend FreeBSD, macOS | [PRÜFEN] | 9, 10 |
 | nft, ufw, firewall-cmd | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | 13 |
 | New-NetFirewallRule, netsh advfirewall | Firewall | Windows-Firewall steuern | Windows | Teil von Windows | 13 |
@@ -310,7 +322,7 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | wg, ifconfig | VPN | WireGuard-Tunnel | OpenBSD; Clients für Linux, Windows, macOS [PRÜFEN] | [PRÜFEN] | 11 |
 | iked, ikectl | VPN | IPsec mit IKEv2 | OpenBSD | [PRÜFEN] | 11 |
 | Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [PRÜFEN] | 2 |
-| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [PRÜFEN] | 2, 19 |
+| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [PRÜFEN] | 2, 20 |
 
 ## 6. Zusätzliche Quellen für Kapitel 14
 

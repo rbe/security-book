@@ -115,7 +115,7 @@ Die Verschlüsselung schützt ein ausgeschaltetes Gerät. Läuft es und ist jema
 
 ### Schritt 7: Aufzeichnen und Zeit
 
-Sorge dafür, dass die Uhr stimmt (`timedatectl` auf Linux, `ntpctl -s status` auf OpenBSD) und dass die Protokolle den Rechner *verlassen*. Wer einen Server übernimmt, löscht als Erstes dort die Spuren. Wie das geht, zeigt Kapitel 17.
+Sorge dafür, dass die Uhr stimmt (`timedatectl` auf Linux, `ntpctl -s status` auf OpenBSD) und dass die Protokolle den Rechner *verlassen*. Wer einen Server übernimmt, löscht als Erstes dort die Spuren. Wie das geht, zeigt Kapitel 18.
 
 ## 15.4 Messen mit Lynis
 
@@ -342,7 +342,7 @@ Einmal im halben Jahr probt ihr die Regel. Bitte die Chefin, eine passende Mail 
 
 ### Wenn doch jemand geklickt hat
 
-Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder nach sechs Tagen. Nenne allen eine Telefonnummer für diesen Fall und bedanke dich bei jedem Anruf. Danach: Rechner vom Netz trennen, aber *nicht* ausschalten, Passwort von einem sauberen Gerät aus ändern, laufende Sitzungen beenden. Wie es weitergeht, steht in Kapitel 21.
+Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder nach sechs Tagen. Nenne allen eine Telefonnummer für diesen Fall und bedanke dich bei jedem Anruf. Danach: Rechner vom Netz trennen, aber *nicht* ausschalten, Passwort von einem sauberen Gerät aus ändern, laufende Sitzungen beenden. Wie es weitergeht, steht in Kapitel 22.
 
 ## 15.8 Einmal richtig, dann immer gleich
 
@@ -417,7 +417,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 
 ### Neue Begriffe
 
-Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Setgid, Phishing, Chef-Betrug, SPF, DKIM, DMARC. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Setgid, Phishing, Chef-Betrug, SPF, DKIM, DMARC. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 
