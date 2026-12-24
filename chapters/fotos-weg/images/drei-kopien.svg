@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Drei Kopien an zwei Orten</title>
+<desc id="d">Zu Hause liegen das Original und eine Festplatte in der Schublade. Eine dritte Kopie liegt außer Haus, bei Verwandten oder in einem Onlinespeicher.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<rect x="10" y="40" width="470" height="270" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="245" y="180.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="245" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Zu Hause</text>
+<rect x="35" y="125" width="170" height="100" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="120" y="159.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Original</text>
+<text x="120" y="180.25" font-size="15" text-anchor="middle" fill="#0f172a">auf Telefon</text>
+<text x="120" y="201.25" font-size="15" text-anchor="middle" fill="#0f172a">oder Rechner</text>
+<rect x="290" y="125" width="170" height="100" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="375" y="159.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Festplatte</text>
+<text x="375" y="180.25" font-size="15" text-anchor="middle" fill="#0f172a">abgezogen, in</text>
+<text x="375" y="201.25" font-size="15" text-anchor="middle" fill="#0f172a">der Schublade</text>
+<rect x="540" y="40" width="210" height="270" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="645" y="180.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="645" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Außer Haus</text>
+<rect x="560" y="125" width="170" height="100" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="645" y="159.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Kopie</text>
+<text x="645" y="180.25" font-size="15" text-anchor="middle" fill="#0f172a">bei Verwandten</text>
+<text x="645" y="201.25" font-size="15" text-anchor="middle" fill="#0f172a">oder online</text>
+<polyline points="205,175 286,175" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="120,225 120,270 645,270 645,229" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+</svg>

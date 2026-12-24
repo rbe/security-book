@@ -49,7 +49,10 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `nichts-zu-holen` | Bei mir ist doch nichts zu holen |
 | `ein-passwort` | Ein Passwort für alles |
 | `eilige-mail` | Die Mail, die es eilig hat |
+| `dein-rechner` | Dein Rechner |
+| `dein-telefon` | Dein Telefon |
 | `pinnwand` | Das Passwort an der Pinnwand |
+| `fotos-weg` | Der Tag, an dem die Fotos weg sind |
 | | **Teil II: Das kleine Büro** |
 | `sicherheit-als-prozess` | Sicherheit als Prozess |
 | `recht-und-labor` | Recht, Erlaubnis und Labor |
@@ -146,7 +149,8 @@ counter-check (*Gegenprobe*) that should succeed.
 - No command line, no lab, and no technical term that the reader does not need to find a menu.
   English names appear only for such terms.
 - The story is seen through Mira, a colleague in the planning office who is not responsible for
-  IT. Jonas appears only at the edge.
+  IT. Jonas appears only at the edge. Mira's family: Tante Helga, 74, and the niece Lena, 14. The
+  chapters tell one story in reading order, and each "Ausblick" leads to the next scene.
 - One idea per section, everyday comparisons, dry humour.
 - No long menu paths, because every maker names its menus differently. Give the words to look for.
 - A chapter is short: one evening, exercise included.
@@ -252,7 +256,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 28 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 31 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -301,7 +305,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 28 chapters in order, each with all eight details.
+1. The plan has all 31 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -363,7 +367,7 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `check` | finds missing images, broken SVG files and chapters missing in `order.txt` |
 | `open-marks` | lists open `[PRÜFEN` marks |
-| `parts` | one PDF for each part that has chapters, with the glossary and the numbers of the whole book |
+| `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
 | `glossary` | rebuilds chapter @glossar and checks its terms |
 | `release` | `check`, then stops at open marks, then `all` |
@@ -387,8 +391,13 @@ are relative to the chapter file.
 - `<details>` and `<summary>` fold in HTML. In the other formats the summary becomes a bold
   line and the content stays visible.
 - Labels become numbers, as described in Part A. Headings get "Kapitel N:" and "N.M" in front.
-- Each part gets a heading. With `-M part=2`, only this part and the glossary remain, and the
-  title of the part becomes the subtitle. Numbers stay those of the whole book.
+- Each part gets a heading. With `-M part=2`, only this part remains, and the title of the part
+  becomes the subtitle. Numbers stay those of the whole book.
+- A single part ends with an unnumbered "Glossar": a short introduction and only the terms that the
+  part explains or uses, without the self-test. A term from another part names it ("Kapitel 20 in
+  Teil III"). The filter searches the text for the terms and allows German endings. Words with an
+  everyday meaning ("Paket", "Tabelle") are listed in the filter: before the part that explains
+  them, they count only in bold. In the text, "Glossar (Kapitel @glossar)" becomes "Glossar am Ende".
 - An italic line "Abbildung: ..." directly after an image becomes the caption.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
@@ -563,7 +572,8 @@ it, and the text says openly what was not checked.
 Expect faults like these from the first edition: an order of options that the system refuses,
 missing pass rules, a disk too small for the installer, an option that silently does nothing.
 
-Look at these again before every new edition, because they were moving in December 2026: the
+Look at these again before every new edition, because they were moving in December 2026: the end
+of the updates for Windows 10 (chapter @dein-rechner), the
 reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
 § 257 HGB and § 147 AO, Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
 figures of the Verizon DBIR, the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and

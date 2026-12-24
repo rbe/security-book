@@ -194,7 +194,7 @@ Phishing, Schockanruf, Codewort, Sperr-Notruf. Kurze Erklärungen stehen im Glos
 
 ### Ausblick
 
-Miras Bank hat die Karte gesperrt, eine neue kommt per Post. Das echte Paket ist auch da. Im Büro erzählt Mira die Geschichte am Montag in der Küche, und alle sind sehr aufmerksam. Bis jemand fragt, wem die Strickanleitung im Drucker gehört.
+Miras Bank hat die Karte gesperrt, eine neue kommt per Post. Das echte Paket ist auch da. Darin liegt ein neues Mikrofasertuch für das Notebook. Das zeigt gerade wieder das Fenster, das Mira seit März wegklickt.
 
 Wie ein Büro dieselbe Regel für Überweisungen aufschreibt, steht in Abschnitt @e-mail-technik-und-eine-regel-für-menschen.
 

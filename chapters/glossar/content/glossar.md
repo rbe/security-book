@@ -18,7 +18,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abbruchkriterium** (stop criterion). Vorher festgelegtes Ereignis, bei dem ein Test sofort endet. *Kapitel @angriffe-simulieren*
 
+**Abgleich** (synchronization). Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall. *Kapitel @fotos-weg*
+
 **Active Directory** (Active Directory, AD). Verzeichnisdienst von Microsoft für Windows-Netze. *Kapitel @zentrale-anmeldung*
+
+**Administratorkonto** (administrator account). Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf. *Kapitel @dein-rechner*
 
 **Adressfälschung** (spoofing). Versenden von Paketen mit falscher Absenderadresse. *Kapitel @pf-einrichten*
 
@@ -66,6 +70,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen? *Kapitel @sicherheit-als-prozess*
 
+**Berechtigung** (permission). Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen. *Kapitel @dein-telefon*
+
 **Berechtigungskonzept** (authorization concept). Festlegung, welche Rolle welche Daten lesen oder ändern darf. *Kapitel @datenschutz*
 
 **Besondere Kategorien personenbezogener Daten** (special categories of personal data). Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift. *Kapitel @datenschutz*
@@ -75,6 +81,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Betriebssystemerkennung** (OS detection). Schätzung des Betriebssystems aus Eigenheiten der Netzantworten. *Kapitel @nmap*
 
 **Beweissicherung** (evidence preservation). Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien. *Kapitel @reagieren*
+
+**Bildschirmsperre** (screen lock). Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen. *Kapitel @dein-telefon*
 
 **Botnetz** (botnet). Viele übernommene Geräte, die ein Angreifer gemeinsam steuert. *Kapitel @haeufige-angriffe*
 
@@ -121,6 +129,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Datenschutz-Folgenabschätzung** (data protection impact assessment, DPIA). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Kapitel @datenschutz*
 
 **Datenschutzkonferenz** (German Data Protection Conference, DSK). Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder. *Kapitel @datenschutz*
+
+**Datensicherung** (backup). Zweite Fassung von Daten, die den Verlust der ersten übersteht. *Kapitel @fotos-weg*
 
 **DDoS** (distributed denial of service). Überlastung eines Dienstes von vielen Rechnern zugleich. *Kapitel @haeufige-angriffe*
 
@@ -194,6 +204,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel @kryptografie*
 
+**Geräteverschlüsselung** (device encryption). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Kapitel @dein-rechner*
+
 **Geschützte Verwaltungsrahmen** (protected management frames). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Kapitel @wlan*
 
 **Gestaffelte Verteidigung** (defense in depth). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Kapitel @sicherheit-als-prozess*
@@ -225,6 +237,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### I
 
 **IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Kapitel @vpn*
+
+**IMEI** (International Mobile Equipment Identity). Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl. *Kapitel @dein-telefon*
 
 **Informationelle Selbstbestimmung** (informational self-determination). Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet. *Kapitel @datenschutz*
 
@@ -309,6 +323,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Nur-Hinzufügen** (append-only). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Kapitel @datensicherung*
 
 ### O
+
+**Onlinespeicher** (cloud storage). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Kapitel @fotos-weg*
 
 **OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel @kryptografie*
 
@@ -490,6 +506,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Unsicherer Entwurf** (insecure design). Fehler im Plan, den auch sauberes Programmieren nicht behebt. *Kapitel @owasp*
 
+**Update** (update). Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken. *Kapitel @dein-rechner*
+
 **Updateplan** (patch management). Fester Ablauf mit Fristen für das Einspielen von Korrekturen. *Kapitel @schwachstellen*
 
 **uRPF** (unicast reverse path forwarding). Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt. *Kapitel @pf-einrichten*
@@ -512,6 +530,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verzeichnisdienst** (directory service). Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle. *Kapitel @zentrale-anmeldung*
 
+**Virenschutz** (antivirus). Programm, das bekannte Schadsoftware erkennt und aufhält. *Kapitel @dein-rechner*
+
 **Virtuelle Maschine** (virtual machine). Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel. *Kapitel @recht-und-labor*
 
 **VLAN** (virtual LAN). Logisch getrenntes Netz auf gemeinsamer Hardware. *Kapitel @hochschulnetz*
@@ -527,6 +547,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Web Application Firewall** (web application firewall, WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Kapitel @owasp*
 
 **Widerrufszertifikat** (revocation certificate). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Kapitel @kryptografie*
+
+**Wiederherstellungsschlüssel** (recovery key). Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht. *Kapitel @dein-rechner*
 
 **WireGuard**. Schlankes VPN-Protokoll mit festen, modernen Verfahren. *Kapitel @vpn*
 
@@ -557,6 +579,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zugangspunkt** (access point). Gerät, das WLAN-Clients mit dem Kabelnetz verbindet. *Kapitel @wlan*
 
 **Zugriffskontrolle** (access control). Prüfung, ob eine angemeldete Person etwas darf. *Kapitel @owasp*
+
+**Zurücksetzen** (factory reset). Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten. *Kapitel @dein-telefon*
 
 **Zustandstabelle** (state table). Verzeichnis der Verbindungen, die pf gerade erlaubt hat. *Kapitel @pf-einrichten*
 
@@ -608,4 +632,4 @@ Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Un
 
 ## Wie es weitergeht
 
-Fang klein an. Eine einzige umgesetzte Maßnahme ist mehr wert als vierundzwanzig gelesene Kapitel. Wenn du nicht weißt, womit: Spiele heute eine Datei aus deiner Datensicherung zurück. Danach weißt du etwas Wichtiges über dein Netz, das du vorher nur gehofft hast.
+Fang klein an. Eine einzige umgesetzte Maßnahme ist mehr wert als ein ganzes gelesenes Buch. Wenn du nicht weißt, womit: Spiele heute eine Datei aus deiner Datensicherung zurück. Danach weißt du etwas Wichtiges über dein Netz, das du vorher nur gehofft hast.

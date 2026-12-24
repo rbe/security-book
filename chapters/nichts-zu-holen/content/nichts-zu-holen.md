@@ -60,7 +60,7 @@ Wer in dein Postfach kommt, braucht die anderen Passwörter also gar nicht. Er l
 
 Ein Telefon fällt in den Baggersee. Eine Festplatte macht nach sechs Jahren ein klickendes Geräusch und danach keines mehr. Ein Kind räumt den Ordner „Urlaub“ auf, und zwar gründlich.
 
-Niemand hat dich angegriffen, und die Bilder sind trotzdem weg. Wenn du überlegst, was du schützen willst, denk an diese Fälle mit. Sie sind langweiliger als ein Hacker im Kapuzenpullover, aber für deine Fotos macht das keinen Unterschied. Gegen beides hilft eine zweite Kopie an einem anderen Ort.
+Niemand hat dich angegriffen, und die Bilder sind trotzdem weg. Wenn du überlegst, was du schützen willst, denk an diese Fälle mit. Sie sind langweiliger als ein Hacker im Kapuzenpullover, aber für deine Fotos macht das keinen Unterschied. Gegen beides hilft eine zweite Kopie an einem anderen Ort (Kapitel @fotos-weg).
 
 ## Was zuerst?
 
@@ -72,14 +72,15 @@ Alles gleich gut zu schützen, gelingt niemandem, und wer es versucht, gibt nach
 
 Wo du zweimal „ja“ sagst, fängst du an. Beim Postfach sagst du fast immer dreimal „ja“.
 
-Und wie gut ist gut genug? Denk an ein Fahrradschloss. Mit genug Zeit und Werkzeug bekommt es jemand auf. Trotzdem schließt du ab, weil dein Rad dann nicht das bequemste in der Reihe ist. Für den Alltag reichen vier Gewohnheiten erstaunlich weit:
+Und wie gut ist gut genug? Denk an ein Fahrradschloss. Mit genug Zeit und Werkzeug bekommt es jemand auf. Trotzdem schließt du ab, weil dein Rad dann nicht das bequemste in der Reihe ist. Für den Alltag reichen fünf Gewohnheiten erstaunlich weit:
 
 | Gewohnheit | Wogegen sie hilft | Mehr dazu |
 |---|---|---|
 | Für jedes Konto ein eigenes Passwort, für die wichtigen ein zweiter Nachweis | gestohlene Passwörter | Kapitel @ein-passwort |
 | Nicht über den Link antworten, sondern selbst hingehen | falsche Nachrichten und Anrufe | Kapitel @eilige-mail |
 | Besuch ins Gastnetz | fremde Geräte neben deinen | Kapitel @pinnwand |
-| Updates von selbst einspielen lassen, Wichtiges zweimal aufheben | bekannte Lücken, Baggersee | Schalte sie heute noch ein |
+| Updates von selbst einspielen lassen und den Bildschirm sperren | bekannte Lücken, neugierige Finder | Kapitel @dein-rechner und @dein-telefon |
+| Wichtiges dreimal aufheben | Baggersee, Erpresser, Aufräumlust | Kapitel @fotos-weg |
 
 ## Übung: Deine Liste
 

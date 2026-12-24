@@ -193,9 +193,9 @@ Router, WLAN, Heimnetz, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 
 
 ### Ausblick
 
-Mira hat ihren Zettel weggeworfen. Auf dem Laufwerk im Flur liegen jetzt die Fotos aus neun Jahren, gut geschützt vor dem Tablet des Nachbarn. Dann fällt ihr ein, dass es davon genau eine Kopie gibt.
+Mira hat ihren Zettel weggeworfen. Auf dem Laufwerk im Flur liegen jetzt die Fotos aus neun Jahren, gut geschützt vor dem Tablet des Nachbarn. Dann fällt ihr ein, dass es davon genau eine Kopie gibt. Mehr dazu in Kapitel @fotos-weg.
 
-Willst du wissen, wie Jonas das im Büro mit vielen Geräten löst, lies später Kapitel @wlan. Wie ein Büro seine Daten sichert, steht in Kapitel @datensicherung.
+Willst du wissen, wie Jonas das im Büro mit vielen Geräten löst, lies später Kapitel @wlan.
 
 ## Quellen {-}
 

@@ -32,7 +32,7 @@ html: $(OUT)/$(NAME).html     ## One HTML file with embedded images
 docx: $(OUT)/$(NAME).docx     ## Word
 odt:  $(OUT)/$(NAME).odt      ## LibreOffice
 pdf:  $(OUT)/$(NAME).pdf      ## PDF through LaTeX
-parts: $(PARTS:%=$(OUT)/$(NAME)-teil-%.pdf) ## One PDF per part, each with the glossary
+parts: $(PARTS:%=$(OUT)/$(NAME)-teil-%.pdf) ## One PDF per part, each with a glossary of its terms
 
 image:                        ## Build the container image with the tools, if it is missing
 ifneq ($(RUN),)

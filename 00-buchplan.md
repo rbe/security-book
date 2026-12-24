@@ -35,6 +35,24 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: selbst-hingehen.svg zeigt den Weg des Absenders und den eigenen, weil sich daraus die Regel ergibt
 - Umfang: 8 Seiten
 
+### Dein Rechner
+- Datei: chapters/dein-rechner/content/dein-rechner.md
+- Lernziel: Der Leser hat einen Rechner, der sich selbst aktuell hält, Installationen nur mit Passwort zulässt und bei Diebstahl nichts preisgibt.
+- Inhalte: Updates, Ende der Unterstützung (Windows 10), Alltagskonto und Administratorkonto, Quellen für Programme, eingebauter Virenschutz, Geräteverschlüsselung und Wiederherstellungsschlüssel
+- Voraussetzungen: Kapitel @ein-passwort
+- Übung: Konten aufteilen und prüfen, dass eine Installation im Alltagskonto nach dem Verwaltungspasswort fragt
+- Diagramme: zwei-konten.svg zeigt, wo die Passwortabfrage zwischen Alltag und Verwaltung sitzt
+- Umfang: 8 Seiten
+
+### Dein Telefon
+- Datei: chapters/dein-telefon/content/dein-telefon.md
+- Lernziel: Der Leser hat ein Telefon, das einem Finder nichts verrät, und kann es aus der Ferne klingeln lassen und sperren.
+- Inhalte: Bildschirmsperre und Vorschau, SIM-PIN, Updates, Apps und Berechtigungen, Reihenfolge bei Verlust, Umzug auf ein neues Telefon
+- Voraussetzungen: Kapitel @ein-passwort
+- Übung: Das Telefon von einem anderen Gerät aus klingeln lassen, ohne es zu Hilfe zu nehmen
+- Diagramme: telefon-weg.svg zeigt die Reihenfolge der Schritte, weil eine gesperrte SIM-Karte den Sperrbefehl verhindern kann
+- Umfang: 8 Seiten
+
 ### Das Passwort an der Pinnwand
 - Datei: chapters/pinnwand/content/pinnwand.md
 - Lernziel: Der Leser kann sein WLAN so einrichten, dass Besuch ins Internet kommt, aber nicht an seine Geräte, und das beweisen.
@@ -42,6 +60,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Voraussetzungen: keine
 - Übung: Gastnetz einrichten und die Trennung mit zwei Telefonen nachweisen
 - Diagramme: zwei-netze.svg zeigt, welche Wege aus Heimnetz und Gastnetz offen sind
+- Umfang: 8 Seiten
+
+### Der Tag, an dem die Fotos weg sind
+- Datei: chapters/fotos-weg/content/fotos-weg.md
+- Lernziel: Der Leser hat von allem Unersetzlichen drei Kopien an zwei Orten und hat eine Datei zurückgeholt.
+- Inhalte: Unfälle und Orte für Kopien, Abgleich ist keine Sicherung, was gesichert werden muss, Festplatte und Kopie außer Haus, Zurückholen, alte Geräte löschen
+- Voraussetzungen: Kapitel @nichts-zu-holen
+- Übung: Eine Probedatei sichern, löschen und zurückholen
+- Diagramme: drei-kopien.svg zeigt, wo die drei Kopien liegen
 - Umfang: 8 Seiten
 
 ### Sicherheit als Prozess
@@ -269,7 +296,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 470 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 494 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -277,7 +304,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 |---|---|
 | Wichtige Begriffe im Text | @sicherheit-als-prozess, @netzwerk-und-kommandozeile, @kryptografie, @firewalls-planen (Grundlagen), sonst bei erster Verwendung |
 | Glossar | @glossar |
-| Grundwissen für den Alltag | @nichts-zu-holen, @ein-passwort, @eilige-mail, @pinnwand |
+| Grundwissen für den Alltag | @nichts-zu-holen, @ein-passwort, @eilige-mail, @dein-rechner, @dein-telefon, @pinnwand, @fotos-weg |
 | Häufige Angriffe | @haeufige-angriffe; Abwehr in den dort genannten Kapiteln |
 | Werkzeuge: Analyse | @netzverkehr-analysieren, @nmap, @schwachstellen |
 | Werkzeuge: Überwachung | @pf-betreiben, @ueberwachen |
@@ -293,7 +320,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | Firewall: Einrichtung | @pf-einrichten, @hochschulnetz |
 | Firewall: Betrieb | @pf-betreiben, @hochschulnetz |
 | Firewall: Kommandozeile | @pf-einrichten, @pf-betreiben, @hochschulnetz (OpenBSD), @host-firewalls (Linux, Windows, macOS) |
-| Datensicherung | @datensicherung |
+| Datensicherung | @fotos-weg (zu Hause), @datensicherung |
 | Zentrale Anmeldung | @zentrale-anmeldung |
 | VPN | @vpn, @hochschulnetz |
 | WLAN | @pinnwand (zu Hause), @wlan, @hochschulnetz |
@@ -319,6 +346,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 
 - **Kapitel @ein-passwort:** Datenleck (data breach), Passwortmanager (password manager), Masterpasswort (master password), Zwei-Faktor-Anmeldung (two-factor authentication), Ersatzcode (recovery code), Passkey (passkey)
 - **Kapitel @eilige-mail:** Phishing (phishing), Schockanruf (shock call), Codewort (code word), Sperr-Notruf (card blocking hotline)
+- **Kapitel @dein-rechner:** Update (update), Administratorkonto (administrator account), Virenschutz (antivirus), Geräteverschlüsselung (device encryption), Wiederherstellungsschlüssel (recovery key)
+- **Kapitel @dein-telefon:** Bildschirmsperre (screen lock), Berechtigung (permission), IMEI (International Mobile Equipment Identity), Zurücksetzen (factory reset)
+- **Kapitel @fotos-weg:** Datensicherung (backup), Abgleich (synchronization), Onlinespeicher (cloud storage)
 - **Kapitel @pinnwand:** Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
 - **Kapitel @sicherheit-als-prozess:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
 - **Kapitel @recht-und-labor:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
