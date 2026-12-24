@@ -207,7 +207,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 ### Kapitel 22: Reagieren und verbessern
 - Datei: chapters/22-reagieren/content/22-reagieren.md
 - Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
-- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; Notbetrieb; wiederkehrende Prüfungen
+- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; Notbetrieb; Einstieg in ein gewachsenes Netz; wiederkehrende Prüfungen
 - Voraussetzungen: Kapitel 1, 10, 15, 18
 - Übung: Einen Vorfall am Tisch durchspielen und daraus eine einseitige Notfallkarte erstellen
 - Diagramme: ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
