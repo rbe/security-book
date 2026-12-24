@@ -2,7 +2,10 @@
 nichts-zu-holen
 ein-passwort
 eilige-mail
+dein-rechner
+dein-telefon
 pinnwand
+fotos-weg
 
 # Teil II: Das kleine Büro
 sicherheit-als-prozess

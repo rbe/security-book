@@ -1,3 +1,15 @@
+dein-rechner|Update|update|Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken.
+dein-rechner|Administratorkonto|administrator account|Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf.
+dein-rechner|Virenschutz|antivirus|Programm, das bekannte Schadsoftware erkennt und aufhält.
+dein-rechner|Geräteverschlüsselung|device encryption|Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut.
+dein-rechner|Wiederherstellungsschlüssel|recovery key|Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht.
+dein-telefon|Bildschirmsperre|screen lock|Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen.
+dein-telefon|Berechtigung|permission|Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen.
+dein-telefon|IMEI|International Mobile Equipment Identity|Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl.
+dein-telefon|Zurücksetzen|factory reset|Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten.
+fotos-weg|Datensicherung|backup|Zweite Fassung von Daten, die den Verlust der ersten übersteht.
+fotos-weg|Abgleich|synchronization|Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall.
+fotos-weg|Onlinespeicher|cloud storage|Speicherplatz bei einem Anbieter, erreichbar über das Internet.
 ein-passwort|Datenleck|data breach|Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern.
 ein-passwort|Passwortmanager|password manager|Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt.
 ein-passwort|Masterpasswort|master password|Das eine Passwort, das den Passwortmanager öffnet.

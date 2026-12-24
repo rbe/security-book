@@ -56,7 +56,7 @@ Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
 are named only as words to recognise; chapter @wlan explains them.
 
 ## Outlook
-Mira's photos exist only once. How the office does it: chapters @wlan and @datensicherung.
+Mira's photos exist only once: chapter @fotos-weg. How the office does it: chapter @wlan.
 
 ## Sources
 - BSI: Sicherheitstipps für privates und öffentliches WLAN; Wegweiser kompakt, 8 Tipps für

@@ -25,8 +25,8 @@ was taken over. "Wer soll denn mein Postfach haben wollen?" The cousin has alrea
   Phone in the lake, broken disk, a child that tidies up.
 - Was zuerst?
   Three questions: what can't be replaced, what costs money, what is nobody's business. A bicycle
-  lock is good enough. Table of four habits with the chapters @ein-passwort, @eilige-mail and
-  @pinnwand; updates and a second copy have no chapter in part I yet.
+  lock is good enough. Table of five habits with the chapters @ein-passwort, @eilige-mail,
+  @pinnwand, @dein-rechner, @dein-telefon and @fotos-weg.
 
 ## Figures
 - `generalschluessel.svg`: whoever has the mail password gets into four other accounts. Caption:

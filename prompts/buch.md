@@ -49,7 +49,10 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `nichts-zu-holen` | Bei mir ist doch nichts zu holen |
 | `ein-passwort` | Ein Passwort für alles |
 | `eilige-mail` | Die Mail, die es eilig hat |
+| `dein-rechner` | Dein Rechner |
+| `dein-telefon` | Dein Telefon |
 | `pinnwand` | Das Passwort an der Pinnwand |
+| `fotos-weg` | Der Tag, an dem die Fotos weg sind |
 | | **Teil II: Das kleine Büro** |
 | `sicherheit-als-prozess` | Sicherheit als Prozess |
 | `recht-und-labor` | Recht, Erlaubnis und Labor |
@@ -146,7 +149,8 @@ counter-check (*Gegenprobe*) that should succeed.
 - No command line, no lab, and no technical term that the reader does not need to find a menu.
   English names appear only for such terms.
 - The story is seen through Mira, a colleague in the planning office who is not responsible for
-  IT. Jonas appears only at the edge.
+  IT. Jonas appears only at the edge. Mira's family: Tante Helga, 74, and the niece Lena, 14. The
+  chapters tell one story in reading order, and each "Ausblick" leads to the next scene.
 - One idea per section, everyday comparisons, dry humour.
 - No long menu paths, because every maker names its menus differently. Give the words to look for.
 - A chapter is short: one evening, exercise included.
@@ -252,7 +256,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 28 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 31 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -301,7 +305,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 28 chapters in order, each with all eight details.
+1. The plan has all 31 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -563,7 +567,8 @@ it, and the text says openly what was not checked.
 Expect faults like these from the first edition: an order of options that the system refuses,
 missing pass rules, a disk too small for the installer, an option that silently does nothing.
 
-Look at these again before every new edition, because they were moving in December 2026: the
+Look at these again before every new edition, because they were moving in December 2026: the end
+of the updates for Windows 10 (chapter @dein-rechner), the
 reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
 § 257 HGB and § 147 AO, Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
 figures of the Verizon DBIR, the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
