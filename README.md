@@ -25,7 +25,7 @@ Der erste Aufruf baut das Image. Das dauert einige Minuten und belegt rund 1 GB.
 ```console
 $ make            # HTML, Word, LibreOffice und PDF nach build/, dazu ein PDF je Teil
 $ make pdf        # nur ein Format
-$ make parts      # ein PDF je Teil, jeweils mit dem Glossar
+$ make parts      # ein PDF je Teil, jeweils mit einem Glossar seiner Begriffe
 $ make check      # Bilder und Kapitelliste prüfen
 $ make open-marks # offene Prüfstellen anzeigen
 $ make diagrams   # Diagramme neu zeichnen

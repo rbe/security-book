@@ -410,7 +410,7 @@ Sicherheitsvorfall, Eindämmung, Beweissicherung, NIS-2, Nachbereitung, Notbetri
 
 ### Ausblick
 
-Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste aus Kapitel @sicherheit-als-prozess zur Hand und bewerte sie neu. Einige Zeilen sind kleiner geworden, vielleicht ist eine neue dazugekommen. Kapitel @glossar begleitet dich dabei als Nachschlagewerk.
+Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste aus Kapitel @sicherheit-als-prozess zur Hand und bewerte sie neu. Einige Zeilen sind kleiner geworden, vielleicht ist eine neue dazugekommen. Das Glossar (Kapitel @glossar) begleitet dich dabei als Nachschlagewerk.
 
 ## Quellen {-}
 

@@ -7,7 +7,8 @@ local str   = pandoc.utils.stringify
 -- chapters/order.txt gives the order of the chapters and the parts they belong to.
 -- "@wlan" becomes the number of the chapter in chapters/wlan, "@some-heading" the number of the
 -- section with this heading, and "@zonen" the number of the figure images/zonen.svg.
--- With "-M part=2", only this part and the glossary remain, with the numbers of the whole book.
+-- With "-M part=2", only this part remains, with the numbers of the whole book and a glossary of
+-- its own terms.
 local function read_order()
   local chapters, parts = {}, {}
   for line in io.lines('chapters/order.txt') do
@@ -21,6 +22,54 @@ end
 local function caption(b, prev)
   return b.t == 'Para' and #b.content == 1 and b.content[1].t == 'Emph'
          and str(b):match('^Abbildung:') and prev and prev.t == 'Figure'
+end
+
+-- Does the text use the term? German endings are allowed, so that "Digitale Signatur" also finds
+-- "digitalen Signaturen".
+local function uses(text, term)
+  local words = {}
+  for w in term:gmatch('%S+') do
+    w = w:gsub('e$', ''):gsub('%p', '%%%0')
+    if #words == 0 and term:find(' ') then
+      w = w:gsub('^%a', function(a) return '[' .. a:upper() .. a:lower() .. ']' end)
+    end
+    words[#words + 1] = w .. '%l?%l?'
+  end
+  return text:find('%f[%w\128-\255%-]' .. table.concat(words, '%s') .. '%f[^%w\128-\255%-]') ~= nil
+end
+
+-- These terms are also everyday words ("ein Paket vom Zoll"), or look like one ("Router"). Before
+-- the part that explains them, they count only when the text names them in bold.
+local everyday = {}
+for w in ('Fingerabdruck Makro Paket Profil Regelwerk Risiko Route Signatur Sitzung Tabelle Tunnel')
+         :gmatch('%S+') do everyday[w] = true end
+
+-- The glossary of a single part: an unnumbered chapter with the terms that this part explains or uses.
+local function part_glossary(blocks, text, bold, chapters, only)
+  local out, letter = pandoc.Blocks{}, nil
+  out:insert(pandoc.Header(1, 'Glossar', pandoc.Attr('glossar', {'unnumbered'})))
+  out:insert(pandoc.Para(pandoc.Inlines(
+    'Hier stehen die Begriffe, die in diesem Teil vorkommen, mit der englischen Bezeichnung und dem ' ..
+    'Kapitel, das sie erklärt. Die Kapitelnummern gelten für das ganze Buch.')))
+  for _, b in ipairs(blocks) do
+    if b.t == 'Header' then letter = b.level == 3 and b or nil end
+    local first = b.t == 'Para' and b.content[1]
+    local source = b.t == 'Para' and b.content[#b.content]
+    local n = first and first.t == 'Strong' and source.t == 'Emph'
+              and tonumber(str(source):match('^Kapitel (%d+)$'))
+    if n then
+      local part, term = chapters[n].part, str(first)
+      local guess = part > only and everyday[term]
+      if part == only or bold[term] or not guess and uses(text, term) then
+        if part ~= only then
+          source.content:extend(pandoc.Inlines(' in Teil ' .. ('I'):rep(part)))
+        end
+        if letter then out:insert(letter); letter = nil end
+        out:insert(b)
+      end
+    end
+  end
+  return out
 end
 
 local function number(doc)
@@ -70,6 +119,20 @@ local function number(doc)
     end)
     return el
   end
+  local only = doc.meta.part and tonumber(str(doc.meta.part))
+  if only then
+    -- "im Glossar (Kapitel @glossar)." becomes "im Glossar am Ende."
+    doc.blocks = doc.blocks:walk{Inlines = function(list)
+      for i = #list - 3, 1, -1 do
+        if str(list[i]) == '(Kapitel' and list[i + 2].t == 'Cite'
+           and list[i + 2].citations[1].id == 'glossar' then
+          list[i] = pandoc.Str('am Ende' .. str(list[i + 3]):gsub('^%)', ''))
+          for _ = 1, 3 do list:remove(i + 1) end
+        end
+      end
+      return list
+    end}
+  end
   local blocks = doc.blocks:walk{
     Cite = function(cite)
       local label = cite.citations[1].id
@@ -83,11 +146,20 @@ local function number(doc)
   if #errors > 0 then error('\n' .. table.concat(errors, '\n')) end
 
   -- Add the part headings, and keep only the wanted part
-  local only = doc.meta.part and tonumber(str(doc.meta.part))
   local out, part, last = pandoc.Blocks{}, nil, nil
+  local glossary, text, bold = pandoc.Blocks{}, {}, {}
   for i, b in ipairs(blocks) do
     local n = chapter_of[i]
     local wanted = not only or chapters[n].part == only
+    if only and chapters[n].label == 'glossar' then
+      glossary:insert(b)
+      wanted = false
+    elseif only and wanted then
+      -- Paragraph by paragraph: str() of a whole table joins its cells without a space.
+      local function add(el) text[#text + 1] = str(el) end
+      pandoc.Blocks{b}:walk{Header = add, Para = add, Plain = add, CodeBlock = add,
+                            Strong = function(s) bold[str(s)] = true end}
+    end
     if wanted and chapters[n].part ~= part then
       part = chapters[n].part
       if latex then
@@ -97,7 +169,7 @@ local function number(doc)
         out:insert(pandoc.Header(1, parts[part], pandoc.Attr('teil-' .. part, {'part'})))
       end
     end
-    if wanted or chapters[n].label == 'glossar' then
+    if wanted then
       if latex and n ~= last then
         out:insert(pandoc.RawBlock('latex', ('\\setcounter{chapter}{%d}'):format(n - 1)))
       end
@@ -105,8 +177,12 @@ local function number(doc)
       out:insert(b)
     end
   end
+  if only then
+    text = table.concat(text, ' '):gsub('\u{201E}', ' '):gsub('\u{201C}', ' ')
+    out:extend(part_glossary(glossary, text, bold, chapters, only))
+    doc.meta.subtitle = parts[only]
+  end
   doc.blocks = out
-  if only then doc.meta.subtitle = parts[only] end
   return doc
 end
 

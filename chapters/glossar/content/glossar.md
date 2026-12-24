@@ -632,4 +632,4 @@ Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Un
 
 ## Wie es weitergeht
 
-Fang klein an. Eine einzige umgesetzte Maßnahme ist mehr wert als vierundzwanzig gelesene Kapitel. Wenn du nicht weißt, womit: Spiele heute eine Datei aus deiner Datensicherung zurück. Danach weißt du etwas Wichtiges über dein Netz, das du vorher nur gehofft hast.
+Fang klein an. Eine einzige umgesetzte Maßnahme ist mehr wert als ein ganzes gelesenes Buch. Wenn du nicht weißt, womit: Spiele heute eine Datei aus deiner Datensicherung zurück. Danach weißt du etwas Wichtiges über dein Netz, das du vorher nur gehofft hast.

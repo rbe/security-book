@@ -367,7 +367,7 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `check` | finds missing images, broken SVG files and chapters missing in `order.txt` |
 | `open-marks` | lists open `[PRÜFEN` marks |
-| `parts` | one PDF for each part that has chapters, with the glossary and the numbers of the whole book |
+| `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
 | `glossary` | rebuilds chapter @glossar and checks its terms |
 | `release` | `check`, then stops at open marks, then `all` |
@@ -391,8 +391,13 @@ are relative to the chapter file.
 - `<details>` and `<summary>` fold in HTML. In the other formats the summary becomes a bold
   line and the content stays visible.
 - Labels become numbers, as described in Part A. Headings get "Kapitel N:" and "N.M" in front.
-- Each part gets a heading. With `-M part=2`, only this part and the glossary remain, and the
-  title of the part becomes the subtitle. Numbers stay those of the whole book.
+- Each part gets a heading. With `-M part=2`, only this part remains, and the title of the part
+  becomes the subtitle. Numbers stay those of the whole book.
+- A single part ends with an unnumbered "Glossar": a short introduction and only the terms that the
+  part explains or uses, without the self-test. A term from another part names it ("Kapitel 20 in
+  Teil III"). The filter searches the text for the terms and allows German endings. Words with an
+  everyday meaning ("Paket", "Tabelle") are listed in the filter: before the part that explains
+  them, they count only in bold. In the text, "Glossar (Kapitel @glossar)" becomes "Glossar am Ende".
 - An italic line "Abbildung: ..." directly after an image becomes the caption.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
