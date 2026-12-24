@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Weg der Datensicherung</title>
+<desc id="d">Der Sicherungsrechner tresor holt die Daten lesend vom Server web und legt Versionen ab. Danach schickt er neue Versionen an den Rechner fern an einem anderen Ort, der nur das Hinzufügen erlaubt. Der Server web hat keinen Weg zu tresor.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="390" fill="#ffffff"/>
+<rect x="30" y="90" width="210" height="120" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="135" y="134.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">web</text>
+<text x="135" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">Projektdaten</text>
+<text x="135" y="176.25" font-size="15" text-anchor="middle" fill="#0f172a">unter /srv</text>
+<rect x="345" y="90" width="210" height="120" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="450" y="134.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">tresor</text>
+<text x="450" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">Abbild und</text>
+<text x="450" y="176.25" font-size="15" text-anchor="middle" fill="#0f172a">Versionen, 90 Tage</text>
+<rect x="660" y="90" width="210" height="120" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="765" y="134.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fern</text>
+<text x="765" y="155.25" font-size="15" text-anchor="middle" fill="#0f172a">zweite Kopie</text>
+<text x="765" y="176.25" font-size="15" text-anchor="middle" fill="#0f172a">an anderem Ort</text>
+<polyline points="345,125 244,125" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="294" y="112" font-size="13" text-anchor="middle" fill="#0f172a">meldet sich an</text>
+<polyline points="240,175 341,175" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="292" y="197" font-size="13" text-anchor="middle" fill="#2f6b3a">nur lesen</text>
+<polyline points="555,150 656,150" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="606" y="137" font-size="13" text-anchor="middle" fill="#2f6b3a">neue Versionen</text>
+<text x="606" y="172" font-size="13" text-anchor="middle" fill="#2f6b3a">nur hinzufügen</text>
+<polyline points="135,210 135,270 450,270 450,214" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M281 259 L303 281 M303 259 L281 281" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="292" y="305" font-size="14" text-anchor="middle" fill="#9b2c1f">kein Weg vom Server zur Sicherung</text>
+<polyline points="520,210 520,270 765,270 765,214" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M631 259 L653 281 M653 259 L631 281" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="642" y="305" font-size="14" text-anchor="middle" fill="#9b2c1f">löschen wird verweigert</text>
+<text x="135" y="60" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">DMZ</text>
+<text x="450" y="60" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Technikverwaltung</text>
+<text x="765" y="60" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Zweigstelle</text>
+<text x="450" y="360" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Wer web übernimmt, erreicht keine Kopie. Wer tresor übernimmt, kann die auf fern nicht löschen.</text>
+</svg>

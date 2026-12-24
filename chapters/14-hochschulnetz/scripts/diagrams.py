@@ -11,7 +11,7 @@ for i, s in enumerate(stations):
         pic.line((x + 145, 92), (x + 176, 92), color="red"); xx = x + 162
         pic.line((xx, 226), (xx, 112), color="green"); pic.box(xx - 78, 230, 156, 72, list(measures[i]), "green", 0)
 pic.text(450, 345, "Jede grüne Maßnahme unterbricht den Weg an ihrer Stelle", 16, True, color="green")
-pic.box(150, 370, 600, 50, "Überwachung (Kapitel 16) hätte die sechs Tage sichtbar gemacht", "yellow", 0)
+pic.box(150, 370, 600, 50, "Überwachung (Kapitel 17) hätte die sechs Tage sichtbar gemacht", "yellow", 0)
 pic.save("angriffsweg.svg")
 
 pic = Drawing(900, 560, "Zonen einer Hochschule", "Links die Nutzernetze, in der Mitte die Firewall und der Webproxy, rechts Datenbanken und Technikverwaltung. Nutzer erreichen nur den Webproxy, dieser die Datenbank. Die Technikverwaltung ist nur über den Sprungrechner erreichbar.")

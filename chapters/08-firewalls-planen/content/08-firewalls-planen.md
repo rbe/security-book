@@ -244,7 +244,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 ### Neue Begriffe
 
-Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone, DMZ, Netzsegmentierung, NAT, Portweiterleitung, Regelmatrix. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone, DMZ, Netzsegmentierung, NAT, Portweiterleitung, Regelmatrix. Kurze Erklärungen stehen im Glossar (Kapitel 22).
 
 ### Ausblick
 

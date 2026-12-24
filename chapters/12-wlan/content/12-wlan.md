@@ -219,7 +219,7 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 
 ### Neue Begriffe
 
-Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, Falscher Zugangspunkt, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, Falscher Zugangspunkt, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 22).
 
 ### Ausblick
 

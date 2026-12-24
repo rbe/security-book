@@ -3,10 +3,10 @@
 Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten,
-  die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen, eine
-  Datensicherung wirklich zurückspielen und dein Büro gegen betrügerische E-Mails wappnen.
+  die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen und dein
+  Büro gegen betrügerische E-Mails wappnen.
 - **Prerequisites:** Kapitel 4, 5 und 13.
-- **Length:** about 2,300 words
+- **Length:** about 2,000 words
 
 ## Opening scene
 In the case from chapter 14, three servers had the same old local administrator account
@@ -42,13 +42,7 @@ with the same weak password. Whoever had it on the first had the other two for f
   - Projekte schließen
     `chown` and `chmod` (both are needed). What all this does not stop: copying,
     administrators.
-- 15.7 Datensicherung: die letzte Schicht
-  - Drei, zwei, eins, null
-    3-2-1-0, one copy that cannot be changed.
-  - Holen statt bringen
-  - Rücksicherung üben
-    A table with three drills.
-- 15.8 E-Mail: Technik und eine Regel für Menschen
+- 15.7 E-Mail: Technik und eine Regel für Menschen
   Three tricks (attachment, phishing, CEO fraud) and what helps against each.
   - Anhänge entschärfen
     Attachment filters and macros.
@@ -57,9 +51,9 @@ with the same weak password. Whoever had it on the first had the other two for f
   - Die Rückrufregel
     Signed, on half a page.
   - Wenn doch jemand geklickt hat
-- 15.9 Einmal richtig, dann immer gleich
+- 15.8 Einmal richtig, dann immer gleich
   Configuration as text, Ansible as an outlook.
-- 15.10 Übung: Vorher und nachher
+- 15.9 Übung: Vorher und nachher
 
 ## Figures
 - `angriffsflaeche.svg`: Vor und nach der Härtung: Aus vielen
@@ -67,19 +61,15 @@ with the same weak password. Whoever had it on the first had the other two for f
   Kein einzelner Schritt ist groß, die Summe schon.“
 
 ## Exercise
-Part D restores a deleted directory and proves it with checksums.
-
 - Teil A: Messen (20 Minuten)
 - Teil B: Härten (60 Minuten)
 - Teil C: Noch einmal messen (15 Minuten)
-- Teil D: Rücksichern (45 Minuten)
-- Teil E: Die eigene Post (30 Minuten)
-- Teil F: Das gemeinsame Laufwerk (45 Minuten)
+- Teil D: Die eigene Post (30 Minuten)
+- Teil E: Das gemeinsame Laufwerk (45 Minuten)
 
 ## New terms
 Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege),
-Rechteausweitung (privilege escalation), Setgid (setgid), Rücksicherung (restore), Phishing
-(phishing), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework),
+Rechteausweitung (privilege escalation), Setgid (setgid), Phishing (phishing), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework),
 DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and
 Conformance).
 
