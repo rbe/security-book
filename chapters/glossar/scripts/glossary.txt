@@ -1,3 +1,17 @@
+ein-passwort|Datenleck|data breach|Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern.
+ein-passwort|Passwortmanager|password manager|Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt.
+ein-passwort|Masterpasswort|master password|Das eine Passwort, das den Passwortmanager öffnet.
+ein-passwort|Zwei-Faktor-Anmeldung|two-factor authentication|Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon.
+ein-passwort|Ersatzcode|recovery code|Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist.
+ein-passwort|Passkey|passkey|Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert.
+eilige-mail|Phishing|phishing|Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen.
+eilige-mail|Schockanruf|shock call|Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt.
+eilige-mail|Codewort|code word|Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen.
+eilige-mail|Sperr-Notruf|card blocking hotline|Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen.
+pinnwand|Router|router|Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet.
+pinnwand|WLAN|Wi-Fi|Funknetz, über das sich Geräte ohne Kabel verbinden.
+pinnwand|Heimnetz|home network|Netz für die Geräte der Menschen, die in einer Wohnung leben.
+pinnwand|Gastnetz|guest network|Eigenes Netz für Besucher, das nur ins Internet führt.
 sicherheit-als-prozess|Schutzziel|security objective|Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit.
 sicherheit-als-prozess|Vertraulichkeit|confidentiality|Nur Berechtigte können Informationen lesen.
 sicherheit-als-prozess|Integrität|integrity|Daten sind vollständig und unverändert, oder eine Änderung fällt auf.
@@ -98,7 +112,6 @@ wlan|802.1X|IEEE 802.1X|Anmeldung am Netz mit persönlichem Konto oder Zertifika
 wlan|RADIUS|Remote Authentication Dial-In User Service|Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt.
 wlan|SSID|service set identifier|Name, unter dem ein WLAN sichtbar ist.
 wlan|Falscher Zugangspunkt|evil twin|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
-wlan|Gastnetz|guest network|Eigene Zone für Besucher, die nur ins Internet dürfen.
 host-firewalls|Host-Firewall|host-based firewall|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
 host-firewalls|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
 host-firewalls|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.
@@ -117,7 +130,6 @@ systeme-haerten|Angriffsfläche|attack surface|Alle Stellen, an denen ein Angrif
 systeme-haerten|Minimale Rechte|least privilege|Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind.
 systeme-haerten|Rechteausweitung|privilege escalation|Jemand verschafft sich mehr Rechte, als ihm zustehen.
 systeme-haerten|Setgid|setgid|Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen.
-haeufige-angriffe|Phishing|phishing|Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten zu kommen.
 systeme-haerten|Chef-Betrug|CEO fraud|Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung.
 systeme-haerten|SPF|Sender Policy Framework|DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
 systeme-haerten|DKIM|DomainKeys Identified Mail|Digitale Signatur der absendenden Domain in einer E-Mail.
@@ -226,7 +238,6 @@ kryptografie|S/MIME|S/MIME|Standard für signierte und verschlüsselte E-Mails m
 kryptografie|Sicherheitsschlüssel|security key|Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt.
 kryptografie|YubiKey|YubiKey|Verbreiteter Sicherheitsschlüssel von Yubico für FIDO2, Zertifikate, OpenPGP und Einmalcodes.
 kryptografie|FIDO2|FIDO2|Offener Standard zur Anmeldung mit Schlüsselpaaren. Die Unterschrift gilt nur für die echte Website und widersteht so dem Phishing.
-kryptografie|Passkey|passkey|FIDO2-Zugang, der ein Passwort ersetzt, gespeichert auf einem Sicherheitsschlüssel, Telefon oder Rechner.
 haeufige-angriffe|Social Engineering|social engineering|Menschen durch Täuschung dazu bringen, etwas preiszugeben oder zu tun.
 haeufige-angriffe|Schadsoftware|malware|Programm, das gegen den Willen des Besitzers arbeitet.
 haeufige-angriffe|Erpressungssoftware|ransomware|Schadsoftware, die Daten verschlüsselt und Geld für den Schlüssel verlangt.

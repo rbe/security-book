@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Ein Passwort für alles und eigene Passwörter</title>
+<desc id="d">Oben gilt das gestohlene Passwort auch beim Händler und im Postfach. Unten hat jedes Konto ein eigenes Passwort, und nur der Gartenversand ist betroffen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="430" fill="#ffffff"/>
+<text x="20" y="36" font-size="17" text-anchor="start" fill="#0f172a" font-weight="bold">Überall dasselbe Passwort</text>
+<rect x="20" y="80" width="190" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="115" y="109.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Gartenversand</text>
+<text x="115" y="130.25" font-size="15" text-anchor="middle" fill="#0f172a">Tulpe2019!</text>
+<text x="115" y="151.25" font-size="15" text-anchor="middle" fill="#0f172a">gestohlen</text>
+<rect x="330" y="80" width="180" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="420" y="119.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Großer Händler</text>
+<text x="420" y="140.75" font-size="15" text-anchor="middle" fill="#0f172a">Tulpe2019!</text>
+<rect x="560" y="80" width="180" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="650" y="119.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Postfach</text>
+<text x="650" y="140.75" font-size="15" text-anchor="middle" fill="#0f172a">Tulpe2019!</text>
+<polyline points="210,110 326,110" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="115,170 115,195 650,195 650,174" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="20" y="246" font-size="17" text-anchor="start" fill="#0f172a" font-weight="bold">Für jedes Konto ein eigenes</text>
+<rect x="20" y="290" width="190" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="115" y="319.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Gartenversand</text>
+<text x="115" y="340.25" font-size="15" text-anchor="middle" fill="#0f172a">Passwort A</text>
+<text x="115" y="361.25" font-size="15" text-anchor="middle" fill="#0f172a">gestohlen</text>
+<rect x="330" y="290" width="180" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="420" y="329.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Großer Händler</text>
+<text x="420" y="350.75" font-size="15" text-anchor="middle" fill="#0f172a">Passwort B</text>
+<rect x="560" y="290" width="180" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="650" y="329.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Postfach</text>
+<text x="650" y="350.75" font-size="15" text-anchor="middle" fill="#0f172a">Passwort C</text>
+<polyline points="210,335 326,335" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<path d="M257 324 L279 346 M279 324 L257 346" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+</svg>

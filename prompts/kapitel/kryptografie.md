@@ -109,8 +109,7 @@ authority, CA), Vertrauenskette (chain of trust), SNI (Server Name Indication), 
 (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack), Client-Zertifikat (client
 certificate), Gegenseitiges TLS (mutual TLS, mTLS), Sperrliste (certificate revocation list,
 CRL), GPG (GNU Privacy Guard), OpenPGP, Fingerabdruck (fingerprint), Widerrufszertifikat
-(revocation certificate), S/MIME, Sicherheitsschlüssel (security key), YubiKey, FIDO2,
-Passkey (passkey).
+(revocation certificate), S/MIME, Sicherheitsschlüssel (security key), YubiKey, FIDO2.
 
 ## Sources
 - OpenSSH: Post-Quantum Cryptography, <https://www.openssh.org/pq.html>

@@ -1,12 +1,11 @@
 # Prompts
 
-Mit diesen Prompts lässt sich das Buch neu erstellen. Es gibt drei Arten:
+Mit diesen Prompts lässt sich das Buch neu erstellen. Es gibt zwei Arten:
 
 | Datei | Inhalt |
 |---|---|
 | [`buch.md`](buch.md) | Der Prompt für das ganze Buch: Teil A mit Entscheidungen, Regeln, Labor und festen Begriffen, danach die Schritte 1 bis 6 vom Buchplan bis zum Lektorat |
 | [`kapitel/NAME.md`](kapitel/) | Je ein Prompt für jedes Kapitel außer dem Glossar: Lernziel, Gliederung mit Inhalt, Abbildungen, Übung, Begriffe und Quellen |
-| [`drafts/NN-name.md`](drafts/) | Prompts für Kapitelentwürfe in `drafts/`, die noch nicht im Buch sind |
 
 Hier liegt von jedem Prompt nur die aktuelle Fassung. Ältere stehen in der Git-Geschichte.
 

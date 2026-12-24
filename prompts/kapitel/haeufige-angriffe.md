@@ -112,7 +112,7 @@ and date; empty fields go to the list of risks from chapter @sicherheit-als-proz
   run again for this chapter; say so.
 
 ## New terms
-Social Engineering (social engineering), Phishing (phishing), Schadsoftware (malware),
+Social Engineering (social engineering), Schadsoftware (malware),
 Erpressungssoftware (ransomware), ClickFix (ClickFix), Brute Force (brute force), Password
 Spraying (password spraying), Credential Stuffing (credential stuffing), ARP (Address
 Resolution Protocol), ARP-Spoofing (ARP spoofing, ARP cache poisoning), DNS-Spoofing (DNS

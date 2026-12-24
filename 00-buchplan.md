@@ -4,9 +4,45 @@ Stand: 24. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Win
 
 Der Weg durch das Buch: erst verstehen, dann sehen, dann schützen, dann überwachen, testen und reagieren.
 
-Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `chapters/wlan/`. Reihenfolge und Teile stehen in `chapters/order.txt`: I „Sicher im Alltag“ (noch ohne Kapitel), II „Das kleine Büro“ und III „Netze und Server“.
+Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `chapters/wlan/`. Reihenfolge und Teile stehen in `chapters/order.txt`: I „Sicher im Alltag“ (noch unvollständig), II „Das kleine Büro“ und III „Netze und Server“.
 
 ## 1. Kapitelplan
+
+### Bei mir ist doch nichts zu holen
+- Datei: chapters/nichts-zu-holen/content/nichts-zu-holen.md
+- Lernziel: Der Leser weiß, was bei ihm zu holen ist, und kann sagen, was er zuerst schützt.
+- Inhalte: Angriffe ohne Ansehen der Person, Zahlen aus der Befragung von BSI und Polizei, was sich zu Geld machen lässt, das Postfach als Generalschlüssel, Schäden ohne Täter, drei Fragen zum Sortieren
+- Voraussetzungen: keine
+- Übung: Eigene Liste schreiben und an einem harmlosen Konto mit „Passwort vergessen“ prüfen, dass der Weg über das Postfach führt
+- Diagramme: generalschluessel.svg zeigt, welche Konten am Postfach hängen, weil das im Alltag niemand sieht
+- Umfang: 6 Seiten
+
+### Ein Passwort für alles
+- Datei: chapters/ein-passwort/content/ein-passwort.md
+- Lernziel: Der Leser hat sein wichtigstes Konto mit eigenem Passwort und zweitem Nachweis gesichert und das geprüft.
+- Inhalte: Datenleck, Passwortmanager und Masterpasswort, zweiter Nachweis, Ersatzcodes, Passkeys, Reihenfolge der Konten
+- Voraussetzungen: Kapitel @nichts-zu-holen
+- Übung: Das Postfach umstellen und in einem privaten Fenster prüfen, dass altes Passwort und fehlender Code abgelehnt werden
+- Diagramme: ein-schluessel.svg vergleicht dasselbe Passwort überall mit eigenen Passwörtern
+- Umfang: 8 Seiten
+
+### Die Mail, die es eilig hat
+- Datei: chapters/eilige-mail/content/eilige-mail.md
+- Lernziel: Der Leser hat eine Regel, mit der er falsche Nachrichten und Anrufe abwehrt, ohne sie erkennen zu müssen.
+- Inhalte: Eile als Trick, selbst hingehen, Adressen lesen, Schockanruf und falsche Bank, geänderte Kontonummer, Empfängerprüfung, falsche Shops, erste Schritte nach einem Klick, Sperr-Notruf
+- Voraussetzungen: Kapitel @ein-passwort
+- Übung: Fünf Nachrichten beurteilen, ein Codewort vereinbaren und sich eine eilige Nachricht bestellen
+- Diagramme: selbst-hingehen.svg zeigt den Weg des Absenders und den eigenen, weil sich daraus die Regel ergibt
+- Umfang: 8 Seiten
+
+### Das Passwort an der Pinnwand
+- Datei: chapters/pinnwand/content/pinnwand.md
+- Lernziel: Der Leser kann sein WLAN so einrichten, dass Besuch ins Internet kommt, aber nicht an seine Geräte, und das beweisen.
+- Inhalte: Router-Passwort und WLAN-Passwort, vier Einstellungen am Router, Gastnetz, smarte Geräte, Weitergeben des Passworts, fremde Netze unterwegs
+- Voraussetzungen: keine
+- Übung: Gastnetz einrichten und die Trennung mit zwei Telefonen nachweisen
+- Diagramme: zwei-netze.svg zeigt, welche Wege aus Heimnetz und Gastnetz offen sind
+- Umfang: 8 Seiten
 
 ### Sicherheit als Prozess
 - Datei: chapters/sicherheit-als-prozess/content/sicherheit-als-prozess.md
@@ -233,7 +269,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 440 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 470 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -241,6 +277,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 |---|---|
 | Wichtige Begriffe im Text | @sicherheit-als-prozess, @netzwerk-und-kommandozeile, @kryptografie, @firewalls-planen (Grundlagen), sonst bei erster Verwendung |
 | Glossar | @glossar |
+| Grundwissen für den Alltag | @nichts-zu-holen, @ein-passwort, @eilige-mail, @pinnwand |
 | Häufige Angriffe | @haeufige-angriffe; Abwehr in den dort genannten Kapiteln |
 | Werkzeuge: Analyse | @netzverkehr-analysieren, @nmap, @schwachstellen |
 | Werkzeuge: Überwachung | @pf-betreiben, @ueberwachen |
@@ -259,10 +296,10 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | Datensicherung | @datensicherung |
 | Zentrale Anmeldung | @zentrale-anmeldung |
 | VPN | @vpn, @hochschulnetz |
-| WLAN | @wlan, @hochschulnetz |
+| WLAN | @pinnwand (zu Hause), @wlan, @hochschulnetz |
 | Komplexe Netze (Hochschule) | @hochschulnetz |
 | Kommandozeile Linux, Windows, macOS | @netzwerk-und-kommandozeile, @host-firewalls, @systeme-haerten |
-| SVG-Diagramme | @sicherheit-als-prozess bis @reagieren |
+| SVG-Diagramme | @nichts-zu-holen bis @reagieren |
 
 ## 3. Getroffene Entscheidungen
 
@@ -280,19 +317,22 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 
 ## 4. Glossarbegriffe
 
+- **Kapitel @ein-passwort:** Datenleck (data breach), Passwortmanager (password manager), Masterpasswort (master password), Zwei-Faktor-Anmeldung (two-factor authentication), Ersatzcode (recovery code), Passkey (passkey)
+- **Kapitel @eilige-mail:** Phishing (phishing), Schockanruf (shock call), Codewort (code word), Sperr-Notruf (card blocking hotline)
+- **Kapitel @pinnwand:** Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
 - **Kapitel @sicherheit-als-prozess:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
 - **Kapitel @recht-und-labor:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
 - **Kapitel @datenschutz:** siehe `chapters/glossar/scripts/glossary.txt`
 - **Kapitel @netzwerk-und-kommandozeile:** OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
 - **Kapitel @kryptografie:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority), Vertrauenskette (chain of trust), TLS (TLS), SSH-Schlüssel (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack)
-- **Kapitel @haeufige-angriffe:** Social Engineering (social engineering), Phishing (phishing), Schadsoftware (malware), Erpressungssoftware (ransomware), ClickFix (ClickFix), Brute Force (brute force), Password Spraying (password spraying), Credential Stuffing (credential stuffing), ARP (Address Resolution Protocol), ARP-Spoofing (ARP spoofing), DNS-Spoofing (DNS spoofing), DNSSEC (DNS Security Extensions), Pufferüberlauf (buffer overflow), Zero-Day-Lücke (zero-day), Denial of Service (DoS), DDoS (distributed denial of service), Botnetz (botnet)
+- **Kapitel @haeufige-angriffe:** Social Engineering (social engineering), Schadsoftware (malware), Erpressungssoftware (ransomware), ClickFix (ClickFix), Brute Force (brute force), Password Spraying (password spraying), Credential Stuffing (credential stuffing), ARP (Address Resolution Protocol), ARP-Spoofing (ARP spoofing), DNS-Spoofing (DNS spoofing), DNSSEC (DNS Security Extensions), Pufferüberlauf (buffer overflow), Zero-Day-Lücke (zero-day), Denial of Service (DoS), DDoS (distributed denial of service), Botnetz (botnet)
 - **Kapitel @netzverkehr-analysieren:** Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter (display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata)
 - **Kapitel @nmap:** Hosterkennung (host discovery), Portscan (port scan), SYN-Scan (SYN scan), Versionserkennung (version detection), Betriebssystemerkennung (OS detection), Nmap Scripting Engine (NSE), Gefilterter Port (filtered port), Bestandsverzeichnis (asset inventory)
 - **Kapitel @firewalls-planen:** Paketfilter (packet filter), Zustandsverfolgung (stateful inspection), Application-Layer-Firewall (application-layer firewall), Default Deny (default deny), Zone (zone), DMZ (demilitarized zone), Netzsegmentierung (network segmentation), NAT (network address translation), Portweiterleitung (port forwarding), Regelmatrix (rule matrix)
 - **Kapitel @pf-einrichten:** Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table), Antispoofing (antispoofing), Adressfälschung (spoofing), uRPF (unicast reverse path forwarding), Paketweiterleitung (IP forwarding)
 - **Kapitel @pf-betreiben:** Anker (anchor), pflog (pflog), Verbindungsgrenze (connection limit), Rückfallplan (rollback plan), CARP (Common Address Redundancy Protocol), pfsync (pfsync)
 - **Kapitel @vpn:** VPN (virtual private network), Tunnel (tunnel), WireGuard (WireGuard), IPsec (IPsec), IKEv2 (Internet Key Exchange), Fernzugang (remote access), Standortkopplung (site-to-site VPN), Geteilter Tunnel (split tunneling), Mehr-Faktor-Authentisierung (multi-factor authentication)
-- **Kapitel @wlan:** Zugangspunkt (access point), WPA2 (WPA2), WPA3 (WPA3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), 802.1X (802.1X), Falscher Zugangspunkt (evil twin), Gastnetz (guest network)
+- **Kapitel @wlan:** Zugangspunkt (access point), WPA2 (WPA2), WPA3 (WPA3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), 802.1X (802.1X), Falscher Zugangspunkt (evil twin)
 - **Kapitel @host-firewalls:** Host-Firewall (host-based firewall), nftables (nftables), Profil (firewall profile), Laterale Bewegung (lateral movement)
 - **Kapitel @hochschulnetz:** VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ (Science DMZ), Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
 - **Kapitel @systeme-haerten:** Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), LAPS (Local Administrator Password Solution)

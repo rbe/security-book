@@ -62,8 +62,7 @@ Radio cannot be built in the virtual lab. No instructions for carrying out the a
 Zugangspunkt (access point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access
 3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected
 management frames), 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User
-Service), SSID (service set identifier), Falscher Zugangspunkt (evil twin), Gastnetz (guest
-network).
+Service), SSID (service set identifier), Falscher Zugangspunkt (evil twin).
 
 ## Sources
 - BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>

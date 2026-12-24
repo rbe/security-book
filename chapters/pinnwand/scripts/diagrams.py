@@ -1,4 +1,4 @@
-"""Draws the diagram of the draft chapter 6. Run with: PYTHONPATH=tools python3 drafts/06-passwort-an-der-pinnwand/scripts/diagrams.py"""
+"""Draws the diagram of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 400, "Heimnetz und Gastnetz", "Ein Router spannt zwei WLANs auf. Aus dem Heimnetz geht es ins Internet und zu Drucker und Fotos. Aus dem Gastnetz geht es nur ins Internet.")
