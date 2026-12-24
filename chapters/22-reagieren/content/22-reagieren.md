@@ -267,7 +267,45 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 
 Für ein Büro mit zwölf Leuten sind das nach der Einrichtung einige Stunden im Monat. Trage sie als feste Termine ein, mit Namen. Was nur in einem Dokument steht, findet nicht statt.
 
-## 22.9 Übung: Der Vorfall am Tisch
+## 22.9 Wo anfangen?
+
+Das Labor hat bei null begonnen. Dein echtes Netz läuft seit Jahren, niemand hat es geplant, und du sollst es nebenbei sicherer machen. Der Jahresplan setzt voraus, dass alles eingerichtet ist. Diese Liste bringt dich dorthin. Sie ist für ein kleines Büro gedacht und nach Nutzen je Stunde sortiert.
+
+**Vorher:** Hol dir den Auftrag schriftlich (Abschnitt 2.4), auch im eigenen Haus. Wer eine Regel einführt, die andere stört, braucht jemanden im Rücken.
+
+### Die erste Woche
+
+| Tag | Was | Fertig, wenn | Kapitel |
+|---|---|---|---|
+| 1 | Eine Datei aus der Datensicherung zurückholen | die Datei sich öffnen lässt, oder du weißt, dass es keine Sicherung gibt | 16 |
+| 2 | Eine Kopie der Daten vom Netz trennen, notfalls auf eine USB-Platte | die Platte im Schrank eines anderen Hauses liegt | 16 |
+| 3 | Zweiter Faktor für Postfächer, Domain und alle Administratoren | du dich ohne ihn nicht mehr anmelden kannst | 5, 15 |
+| 4 | Automatische Updates überall einschalten | die Liste der Geräte ohne Automatik geschrieben ist | 15, 19 |
+| 5 | Rückrufregel unterschreiben lassen, Notfallkarte aufhängen | jede Nummer auf der Karte einmal angerufen wurde | 15, 22 |
+
+Eine Firewallregel steht nicht darauf. Nach dieser Woche überlebt das Büro einen schlechten Tag, und das ist mehr wert als jede Zone.
+
+### Der erste Monat
+
+| Woche | Was | Fertig, wenn | Kapitel |
+|---|---|---|---|
+| 2 | Bestandsaufnahme: alle Geräte, alle offenen Ports, alle Konten | zu jeder Zeile ein Name gehört | 7, 15 |
+| 3 | Aufräumen: Konten Ausgeschiedener, unbekannte Portweiterleitungen, Administratorrechte im Alltag | jede übrig gebliebene Ausnahme begründet ist | 9, 15, 17 |
+| 4 | Gäste und Geräte ohne Updates in ein eigenes Netz | ein Test aus dem Gastnetz das Büro nicht mehr findet | 12 |
+| 5 | Risikoliste schreiben und mit der Leitung bewerten | drei Maßnahmen beschlossen sind, mit Datum | 1 |
+
+### Das erste Vierteljahr
+
+Jetzt lohnt sich das Größere, in dieser Reihenfolge: die Sicherung, die der Server nicht löschen kann (Kapitel 16), Rechte auf dem gemeinsamen Laufwerk (Abschnitt 15.6), Matrix und Zonen (Kapitel 8 und 9), Alarme zu einem Menschen (Kapitel 18). Danach beginnt der Jahresplan aus dem vorigen Abschnitt.
+
+### Damit niemand flucht
+
+- **Eine Änderung auf einmal,** angekündigt, mit einem Weg zurück. Nie am Freitag.
+- **Erst aufzeichnen, dann sperren.** Lass eine neue Regel zwei Wochen lang nur mitschreiben, was sie verbieten würde. So findest du die Buchhaltungssoftware, die niemand erwähnt hat.
+- **Erledigt ist, was geprüft ist.** Die dritte Spalte in den Tabellen ist die eigentliche Liste.
+- **Schreib auf, was du *nicht* tust,** und lass die Leitung es abnicken. Ein bewusst getragenes Risiko ist in Ordnung (Abschnitt 1.7). Eines, das nur du kennst, wird im Ernstfall deines.
+
+## 22.10 Übung: Der Vorfall am Tisch
 
 Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jemand von der Leitung. Eine Person leitet und liest vor.
 
@@ -286,7 +324,7 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 
 **Teil D: Ein Tag ohne Server (45 Minuten).** Füllt die Tabelle aus Abschnitt 22.7 für die fünf wichtigsten Dienste eurer Organisation aus. Probiert dann einen Ersatz wirklich aus, am besten die Rufumleitung.
 
-**Teil E: Jahresplan (30 Minuten).** Übertrage den Plan aus Abschnitt 22.8 in deinen Kalender. Streiche, was nicht passt, und begründe es.
+**Teil E: Jahresplan (30 Minuten).** Steht bei dir noch wenig, trage zuerst die Woche aus Abschnitt 22.9 ein. Übertrage dann den Plan aus Abschnitt 22.8 in deinen Kalender. Streiche, was nicht passt, und begründe es.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -311,7 +349,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Für fünf Dienste gibt es einen Ersatz, und einer davon wurde ausprobiert.
 - Der nächste Termin für diese Übung steht im Kalender.
 
-## 22.10 Zusammenfassung
+## 22.11 Zusammenfassung
 
 - Entscheidungen für den Ernstfall triffst du vorher.
 - Zuerst Protokoll beginnen und den Kanal wechseln, dann handeln.
@@ -320,6 +358,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Neu aufbauen statt reinigen, und erst, wenn der Weg hinein bekannt ist.
 - Für jeden wichtigen Dienst steht fest, wie lange er fehlen darf und was ihn so lange ersetzt.
 - Meldefristen laufen ab Kenntnis, auch am Wochenende.
+- In einem gewachsenen Netz beginnst du mit Rücksicherung, zweitem Faktor und Updates, nicht mit Zonen.
 - Ein Jahresplan mit Terminen und Namen hält alles am Leben, was du in diesem Buch gebaut hast.
 
 ### Kontrollfragen

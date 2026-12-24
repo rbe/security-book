@@ -44,7 +44,11 @@ things: switch off, update, delete, hope.
     UPS, tested once a year.
 - 22.8 Der Jahresplan
   Collects every recurring check that the earlier chapters ask for, with its chapter number.
-- 22.9 Übung: Der Vorfall am Tisch
+- 22.9 Wo anfangen?
+  A real network that has grown for years: first week by day, first month by week, first
+  quarter. Each row with "Fertig, wenn" and the chapter. How to change things without
+  stopping the work.
+- 22.10 Übung: Der Vorfall am Tisch
 
 ## Figures
 - `ablauf.svg`: Fünf Schritte vom Erkennen bis zum Auswerten
