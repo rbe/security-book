@@ -113,6 +113,7 @@
 15|SPF|Sender Policy Framework|DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
 15|DKIM|DomainKeys Identified Mail|Digitale Signatur der absendenden Domain in einer E-Mail.
 15|DMARC|Domain-based Message Authentication, Reporting and Conformance|DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
+15|LAPS|Local Administrator Password Solution|Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
 16|3-2-1-Regel|3-2-1 rule|Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
 16|Deduplizierung|deduplication|Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
 16|Nur-Hinzufügen|append-only|Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert.

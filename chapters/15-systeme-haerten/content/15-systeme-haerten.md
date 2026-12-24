@@ -1,6 +1,6 @@
 # Kapitel 15: Systeme härten
 
-**Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen und dein Büro gegen betrügerische E-Mails wappnen.
+**Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen, Windows-Arbeitsplätze absichern und dein Büro gegen betrügerische E-Mails wappnen.
 
 **Voraussetzungen:** Kapitel 4, 5 und 13.
 
@@ -61,7 +61,7 @@ Du kennst das Vorgehen aus Kapitel 4: lauschende Dienste auflisten, fünf Fragen
 
   Denke auch an die SSH-Schlüssel. Ein gesperrtes Passwort allein verhindert die Anmeldung mit Schlüssel nicht. Deshalb steht hier zusätzlich das Ablaufdatum.
 - **SSH nur mit Schlüssel,** wie in Kapitel 5.
-- **Kein Passwort zweimal.** Lokale Administratorkonten brauchen auf jedem Rechner ein eigenes, zufälliges Passwort. In Windows-Netzen erledigt das die kostenlose Funktion LAPS, die auch die Hochschule aus der Fallstudie danach eingeführt hat. Sonst hilft ein Passwortmanager für das Team.
+- **Kein Passwort zweimal.** Lokale Administratorkonten brauchen auf jedem Rechner ein eigenes, zufälliges Passwort. In Windows-Netzen erledigt das die kostenlose Funktion LAPS (Abschnitt 15.9), die auch die Hochschule aus der Fallstudie danach eingeführt hat. Sonst hilft ein Passwortmanager für das Team.
 - **Zweiter Faktor** für alles, was aus dem Internet erreichbar ist, und für alle Administratoren. Am besten widersteht ein Sicherheitsschlüssel dem Phishing (Abschnitt 5.6).
 
 Nützlich ist eine eigene Datei für die SSH-Einstellungen. Auf Debian liest `sshd` alles aus `/etc/ssh/sshd_config.d/`:
@@ -153,7 +153,7 @@ Ausführlichere Vorgaben findest du in den CIS Benchmarks für viele Systeme und
 |---|---|
 | **OpenBSD** | Schon sparsam eingerichtet. Wenig hinzuinstallieren, `rcctl ls on` durchsehen |
 | **Linux** | Vorhandene Schutzsysteme (AppArmor, SELinux) eingeschaltet *lassen*. „SELinux ausschalten“ ist der schlechteste Rat vieler Anleitungen |
-| **Windows** | Benutzer ohne Administratorrechte, Makros aus dem Internet sperren, SMBv1 entfernen, Virenschutz mit zentraler Meldung |
+| **Windows** | Benutzer ohne Administratorrechte, Makros aus dem Internet sperren, SMBv1 entfernen, Virenschutz mit zentraler Meldung (Abschnitt 15.9) |
 | **macOS** | FileVault, automatische Updates, Freigaben aus, Programme nur aus geprüften Quellen |
 | **Netzgeräte** | Standardpasswort ändern, Verwaltung nur aus der Technikverwaltung, Ende der Herstellerunterstützung notieren |
 
@@ -277,7 +277,7 @@ Betreibt ein Hoster dein Postfach, sind das Fragen an ihn. Betreibst du den Mail
 
 - **Gefährliche Dateiarten abweisen.** Programme und Skripte (`.exe`, `.js`, `.vbs`, `.lnk`), Datenträgerabbilder (`.iso`) und Office-Dateien mit Makros (`.docm`, `.xlsm`) schickt fast niemand aus gutem Grund. Gibt es doch einen, nutzt ihr einen anderen Weg, zum Beispiel eine Dateiablage.
 - **Verschlüsselte Archive anhalten.** Der Filter kann nicht hineinsehen. Genau deshalb sind sie beliebt. Ein Mensch gibt sie nach Rückfrage frei.
-- **Makros aus dem Internet sperren.** Office unter Windows tut das von sich aus bei Dateien, die Windows als „aus dem Internet“ kennzeichnet [5]. Mach daraus mit der Gruppenrichtlinie *Block macros from running in Office files from the Internet* eine feste Vorgabe, sonst hebt jemand die Sperre mit zwei Klicks auf. Verlass dich nicht allein darauf: Die Kennzeichnung geht zum Beispiel auf Datenträgern verloren, die nicht mit NTFS formatiert sind.
+- **Makros aus dem Internet sperren.** Office unter Windows tut das von sich aus bei Dateien, die Windows als „aus dem Internet“ kennzeichnet [5]. Mach daraus mit der Gruppenrichtlinie *Block macros from running in Office files from the Internet* eine feste Vorgabe, sonst hebt jemand die Sperre mit zwei Klicks auf. Beachten müssen solche Vorgaben nur die Enterprise-Ausgaben von Microsoft 365. Wer eine Business-Ausgabe hat, nimmt die Regel aus Abschnitt 15.9. Verlass dich nicht allein darauf: Die Kennzeichnung geht zum Beispiel auf Datenträgern verloren, die nicht mit NTFS formatiert sind.
 
 Kommt trotzdem etwas durch, entscheidet der Rest dieses Kapitels über die Größe des Schadens: wenige Rechte, eine unabhängige Datensicherung.
 
@@ -388,13 +388,149 @@ Geh jede Zeile mit fünf Fragen durch:
 
 > **Praxistipp:** Trage das Ablaufdatum deiner Domains in den Kalender ein und bezahle für mehrere Jahre im Voraus. Eine Domain, die wegen einer geplatzten Lastschrift frei wird, kann jeder kaufen, samt aller Post, die noch an sie geschickt wird.
 
-## 15.9 Einmal richtig, dann immer gleich
+## 15.9 Windows-Arbeitsplätze
+
+Die meisten Schritte bisher galten Servern. Gearbeitet wird im Planungsbüro an zwölf Windows-Rechnern, und dort kommt auch die Post an. Vier Dinge zählen auf jedem davon: Wer hat Administratorrechte? Arbeitet der Virenschutz? Ist die Platte verschlüsselt? Und gilt das lokale Administratorpasswort nur hier?
+
+### Vorher messen
+
+Öffne die PowerShell als Administrator und halte den Stand fest. Die Gruppe der Administratoren heißt je nach Sprache anders, ihre Nummer `S-1-5-32-544` ist überall gleich:
+
+```console
+PS> Get-LocalGroupMember -SID S-1-5-32-544
+PS> Get-MpComputerStatus | Format-List AMRunningMode,RealTimeProtectionEnabled,
+      IsTamperProtected,AntivirusSignatureAge
+PS> Get-BitLockerVolume | Format-Table MountPoint,VolumeStatus,ProtectionStatus
+PS> Get-NetFirewallProfile | Format-Table Name,Enabled
+PS> net accounts
+```
+
+| Prüfpunkt | Gut ist |
+|---|---|
+| Mitglieder der Administratoren | Nur Verwaltungskonten. Niemand, der dort täglich arbeitet |
+| `RealTimeProtectionEnabled`, `IsTamperProtected` | beide `True` |
+| `AntivirusSignatureAge` | 0 oder 1, das sind Tage |
+| `ProtectionStatus` bei `C:` | `On`. Das Wort `FullyEncrypted` allein genügt nicht |
+| Firewall | alle drei Profile `True` |
+| Mindestlänge des Passworts | 12 oder mehr. Ab Werk steht dort 0 |
+
+Die Mindestlänge setzt `net accounts /minpwlen:12`. Mit `/maxpwage:unlimited` schaffst du gleich den Zwang ab, das Passwort alle 42 Tage zu ändern. Er bringt nur `Sommer2026!` und danach `Herbst2026!` hervor. In einer Domäne gibt der Domänencontroller diese Werte vor (Kapitel 17).
+
+### Ohne Administratorrechte arbeiten
+
+Ein Schadprogramm darf, was der angemeldete Mensch darf. Das erste Konto, das Windows bei der Einrichtung anlegt, ist ein Administrator, und meist bleibt es dabei. Lege zuerst ein zweites Konto für die Verwaltung an und probiere es aus. Nimm erst dann dem Alltagskonto die Rechte:
+
+```console
+PS> $pw = Read-Host -AsSecureString
+PS> New-LocalUser verwaltung -Password $pw
+PS> Add-LocalGroupMember -SID S-1-5-32-544 -Member verwaltung
+PS> Remove-LocalGroupMember -SID S-1-5-32-544 -Member mira
+```
+
+Mira meldet sich ab und wieder an. Will ein Programm danach etwas am System ändern, fragt Windows nach Namen und Passwort von `verwaltung`. Kommt diese Frage, ohne dass Mira gerade etwas installiert, ruft sie an.
+
+Rechne mit einem Programm, das angeblich Administratorrechte braucht. Oft will es nur in seinen eigenen Ordner schreiben. Gib dem Benutzer Rechte auf diesen einen Ordner, statt ihm den ganzen Rechner zu überlassen.
+
+> **Neu seit August 2026:** Muss jemand Administrator bleiben, hilft der *Administratorschutz* (administrator protection) in Windows 11. Er gibt die hohen Rechte nur für die einzelne Aufgabe und verlangt dafür jedes Mal eine Bestätigung [11]. Schalte ihn zuerst auf einem einzelnen Rechner ein, denn manche ältere Software verträgt ihn nicht.
+
+### Den Virenschutz prüfen, statt ihm zu glauben
+
+Windows bringt mit Defender einen brauchbaren Virenschutz mit. Ob er wirklich eingreift, zeigt eine harmlose Testdatei. Ihr Inhalt ist zwischen den Herstellern vereinbart, und fast alle Programme schlagen darauf an [12]. Hier steht er in zwei Teilen, sonst würde womöglich dieses Buch gemeldet:
+
+```console
+PS> $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' +
+         '-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
+PS> New-Item -ItemType Directory C:\pruefung
+PS> Set-Content C:\pruefung\test.txt $e
+PS> Get-Content C:\pruefung\test.txt
+Get-Content : Operation did not complete successfully because the file
+contains a virus or potentially unwanted software.
+PS> Get-MpThreat | Format-List ThreatName
+ThreatName : Virus:DOS/EICAR_Test_File
+```
+
+So soll es aussehen. Beim ersten Versuch für dieses Kapitel sah es anders aus: Der Testrechner meldete Virenschutz und Echtzeitschutz als eingeschaltet, und die Datei ließ sich trotzdem in Ruhe lesen. Die Erklärung stand in einer anderen Liste:
+
+```console
+PS> (Get-MpPreference).ExclusionPath
+C:\
+D:\
+```
+
+Jemand hatte beide Laufwerke von der Prüfung *ausgenommen*. Beim Betreiber dieser Testrechner war das Absicht. In einem Büro stammt so ein Eintrag von einer Software, die „mit Virenschutz nicht läuft“, oder von einem Angreifer, der sich Ruhe verschafft. Entferne ihn mit `Remove-MpPreference -ExclusionPath 'C:\'` und wiederhole den Test. Danach kam die Meldung von oben.
+
+Jeder Fund steht im Ereignisprotokoll `Microsoft-Windows-Windows Defender/Operational` unter der Nummer 1116. Ein Fund, den nur Mira sieht, hilft dir wenig. Diese Zeilen gehören in die Sammlung aus Kapitel 18.
+
+### Was Office nicht darf
+
+Ein Makro ist erst gefährlich, wenn es etwas *startet*. Genau das verbietet eine Regel in Defender, unabhängig von der Ausgabe von Windows und Office [13]. Setze sie zuerst auf Beobachten:
+
+```console
+PS> $regel = 'd4f940ab-401b-4efc-aadc-ad5f3c50688a'
+PS> Add-MpPreference -AttackSurfaceReductionRules_Ids $regel `
+      -AttackSurfaceReductionRules_Actions AuditMode
+PS> Get-MpPreference | Format-List AttackSurfaceReductionRules_*
+```
+
+Beim Beobachten schreibt Defender nur ins Protokoll, was er verhindert *hätte*. Findest du dort nach zwei Wochen kein Programm, das ihr braucht, ersetze `AuditMode` durch `Enabled`. Die Regel greift nur, wenn Office im üblichen Programmordner liegt und Defender der aktive Virenschutz ist.
+
+### BitLocker und der Schlüssel, der woanders liegt
+
+Einschalten lässt sich BitLocker ab der Ausgabe *Pro*. *Home* kennt die einfachere Geräteverschlüsselung. Sie springt von selbst an, wenn sich jemand mit einem Microsoft-Konto anmeldet, und legt den Schlüssel in *dieses* Konto [14]. Prüfe beides:
+
+- Wer nur ein lokales Konto benutzt, kann eine verschlüsselte Platte ohne Schutz haben: Der Schlüssel liegt dann offen daneben [15]. Daran erkennst du es: `VolumeStatus` meldet `FullyEncrypted`, `ProtectionStatus` aber `Off`.
+- Hat der frühere Praktikant den Rechner eingerichtet, liegt der Schlüssel womöglich in *seinem* privaten Konto. Microsoft kann einen verlorenen Schlüssel nicht wiederherstellen [16].
+
+Den Wiederherstellungsschlüssel zeigt `manage-bde`:
+
+```console
+PS> manage-bde -protectors -get C:
+    Numerical Password:
+      ID: {9FE963EA-620B-41E7-9558-62A604CF570D}
+      Password:
+        257807-098197-641036-702944-538175-181500-379698-128854
+```
+
+Speichere ihn im Passwortmanager des Büros, zusammen mit dem Namen des Rechners und den ersten acht Zeichen der ID. Nach denen fragt der blaue Bildschirm, wenn es so weit ist. Meist ist es nach einem Update des BIOS so weit, am Montagmorgen.
+
+Ob du mit so einem Schlüssel umgehen kannst, probierst du an einem leeren USB-Stick aus, hier `T:`. Verschlüssele ihn, sperre ihn und öffne ihn *nur* mit dem Wiederherstellungsschlüssel:
+
+```console
+PS> Enable-BitLocker T: -UsedSpaceOnly -PasswordProtector -Password $pw
+PS> Set-Content T:\plan.txt hallo
+PS> Add-BitLockerKeyProtector T: -RecoveryPasswordProtector
+PS> Lock-BitLocker T: -ForceDismount
+PS> Test-Path T:\plan.txt
+False
+PS> Unlock-BitLocker T: -RecoveryPassword 257807-098197-...
+PS> Get-Content T:\plan.txt
+hallo
+```
+
+### LAPS: Kein Administratorpasswort zweimal
+
+Bei zwölf Rechnern ohne Domäne genügt der Passwortmanager: zwölf Einträge, zwölf Zufallspasswörter. In einer Domäne übernimmt das **LAPS** (Local Administrator Password Solution). Jeder Rechner denkt sich sein Passwort selbst aus, hinterlegt es im Verzeichnis und wechselt es regelmäßig. LAPS steckt in allen gepflegten Fassungen von Windows 11 und braucht Active Directory oder Entra ID als Ablage [17]. Mit Active Directory sind es vier Schritte [18]:
+
+```console
+PS> Update-LapsADSchema
+PS> Set-LapsADComputerSelfPermission -Identity Arbeitsplaetze
+PS> Set-LapsADReadPasswordPermission -Identity Arbeitsplaetze `
+      -AllowedPrincipals 'BUERO\Arbeitsplatz-Admins'
+```
+
+Der vierte ist eine Gruppenrichtlinie für die Arbeitsplätze mit dem Ablageort *Active Directory*. Danach liest ein Berechtigter das Passwort mit `Get-LapsADPassword -Identity PC7 -AsPlainText`. Auch hier folgt die Gegenprobe: Mit Miras Konto darf derselbe Befehl kein Passwort liefern. Verschlüsselt liegt es im Verzeichnis erst, wenn die Domäne auf der Funktionsebene 2016 oder höher läuft. Darunter schützen es nur die Leserechte.
+
+### Nachher messen
+
+Wiederhole die Befehle vom Anfang und lege die zweite Liste neben die erste. Trage je Rechner fünf Werte ein: Administratoren, Virenschutz, Ausnahmen, `ProtectionStatus`, Ablageort des Schlüssels. Bei zwölf Rechnern ist das eine halbe Seite, und mindestens ein Feld wird dich überraschen.
+
+## 15.10 Einmal richtig, dann immer gleich
 
 Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen sich Unterschiede ein. Halte die Schritte deshalb in einem Skript oder in einem Werkzeug wie **Ansible** fest. Das hat drei Vorteile: Alle Systeme sind gleich, die Änderungen liegen in der Versionsverwaltung, und nach einem Vorfall baust du neu auf, statt zu reparieren. Die Hochschule in der Fallstudie nennt genau das als einen Grund, warum manches schnell wieder lief.
 
 Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
-## 15.10 Übung: Vorher und nachher
+## 15.11 Übung: Vorher und nachher
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
@@ -415,6 +551,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 
 **Teil F: Das gemeinsame Laufwerk (45 Minuten).** Richte auf `web` die Freigabe aus Abschnitt 15.6 ein. Damit sie nur auf der Maschine selbst erreichbar ist, ergänze im Abschnitt `[global]` die Zeilen `interfaces = lo` und `bind interfaces only = yes`. Führe den Beweis als Mira. Schließe dann das Projekt Nord und zeige, dass auch Jonas dort nichts mehr ändern kann. Entferne Samba am Ende wieder.
 
+**Teil G: Ein Windows-Arbeitsplatz (30 Minuten).** Miss einen Rechner mit den Befehlen aus Abschnitt 15.9. Lege die Testdatei an und lies die Liste der Ausnahmen. Finde dann den Wiederherstellungsschlüssel dieses Rechners, *ohne* den Rechner zu benutzen. Lösche am Ende den Ordner `C:\pruefung`.
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -423,6 +561,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 **Teil E:** Ein häufiger Fund: Das Konto der Domain gehört einer Person, die ihr nicht mehr erreicht. Dann beginnt der Umzug des Vertrags heute, denn er kann Wochen dauern.
 
 **Teil F:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `buero` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projekte` und `userdel -r mira`.
+
+**Teil G:** Bleibt die Testdatei lesbar, sieh zuerst nach den Ausnahmen und dann nach `AMRunningMode`. Steht dort nicht `Normal`, ist ein anderer Virenschutz zuständig, und du prüfst dessen Meldung. Findest du den Schlüssel nicht, zeigt ihn `manage-bde`, solange der Rechner noch läuft. Das ist der richtige Tag, ihn aufzuschreiben.
 
 </details>
 
@@ -433,9 +573,10 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 - Ein Neustart ändert nichts am Ergebnis.
 - Du weißt, wem deine Domain gehört und wie du ohne Passwort an ihr Konto kommst.
 - Du kennst die DMARC-Stufe deiner Domain, und die Rückrufregel hängt unterschrieben dort, wo überwiesen wird.
+- Der Virenschutz hat die Testdatei gemeldet, und der Wiederherstellungsschlüssel liegt an einem zweiten Ort.
 - Mira kann in einem fremden Projekt lesen, aber nichts ändern, umbenennen oder löschen.
 
-## 15.11 Zusammenfassung
+## 15.12 Zusammenfassung
 
 - Härten heißt weglassen, was nicht gebraucht wird, und begrenzen, was bleibt.
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
@@ -443,6 +584,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 - Rechte nur so weit, wie die Aufgabe reicht.
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
+- An Windows-Arbeitsplätzen zählen vier Dinge: keine Administratorrechte im Alltag, ein *geprüfter* Virenschutz, eine verschlüsselte Platte mit Schlüssel an anderem Ort, kein lokales Passwort zweimal.
 - Die Konten für Domain, Post und Anschluss gehören dem Büro, haben einen zweiten Faktor und einen geprüften Weg zurück.
 - Geübt wird kurz und oft, mit echten Fällen. Mehr Meldungen sind ein gutes Zeichen.
 - SPF, DKIM und DMARC schützen den eigenen Namen, die Rückrufregel schützt das Geld.
@@ -455,6 +597,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 4. Ein Lieferant teilt per Mail eine neue Bankverbindung mit. Absender und DMARC stimmen. Was tust du?
 5. Warum ist das Konto beim Verwalter der Domain wertvoller als das Passwort des Webservers?
 6. Warum bekommt auch die Chefin nicht überall Schreibrechte?
+7. Ein Rechner meldet den Echtzeitschutz als eingeschaltet. Was fehlt noch zum Beweis?
 
 <details>
 <summary>Antworten</summary>
@@ -465,12 +608,13 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 4. Zurückrufen, unter der Nummer aus dem eigenen Adressbuch. DMARC belegt nur, dass die Mail aus dem Postfach des Lieferanten kommt. Ob dort noch der Lieferant sitzt, belegt es nicht.
 5. Wer die Domain umleitet, bekommt die Post und kann damit Passwörter bei anderen Diensten zurücksetzen. Vom Webserver aus kommt man nicht so weit.
 6. Ein Schadprogramm in ihrem Konto dürfte sonst alles ändern. Rechte richten sich nach der Aufgabe, nicht nach dem Rang.
+7. Eine Testdatei, die er auch meldet. Ausnahmen für ganze Laufwerke ändern an der Statusanzeige nichts.
 
 </details>
 
 ### Neue Begriffe
 
-Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Setgid, Phishing, Chef-Betrug, SPF, DKIM, DMARC. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Setgid, Phishing, Chef-Betrug, SPF, DKIM, DMARC, LAPS. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 
@@ -488,5 +632,13 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn 
 8. Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 9. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
 10. BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
+11. Microsoft: Administrator protection, <https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection>
+12. EICAR: Anti-Malware Testfile, <https://www.eicar.org/download-anti-malware-testfile/>
+13. Microsoft: Attack surface reduction rules reference, <https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference>
+14. Microsoft: Device Encryption in Windows, <https://support.microsoft.com/help/4502379/windows-10-device-encryption>
+15. Microsoft: BitLocker overview, <https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/>
+16. Microsoft: Find your BitLocker recovery key, <https://support.microsoft.com/help/4530477/windows-10-finding-your-bitlocker-recovery-key>
+17. Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
+18. Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
 
-Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Die DNS-Einträge in Abschnitt 15.7 sind Beispiele und wurden nicht mit einem Mailserver ausprobiert. Freigabe und Rechte aus Abschnitt 15.6 wurden mit Samba 4.22 auf Debian 13 geprüft, die Angaben zu Windows und NAS nicht.
+Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Die DNS-Einträge in Abschnitt 15.7 sind Beispiele und wurden nicht mit einem Mailserver ausprobiert. Freigabe und Rechte aus Abschnitt 15.6 wurden mit Samba 4.22 auf Debian 13 geprüft, die Angaben zu Windows und NAS nicht. Die Befehle aus Abschnitt 15.9 für Konten, Virenschutz und Messung liefen auf Windows 11 Enterprise (Build 26200), die für BitLocker dort auf einer virtuellen Platte anstelle des USB-Sticks. Nicht ausprobiert sind die Geräteverschlüsselung in Windows Home, der Administratorschutz, LAPS mit einem Verzeichnis (auch nicht mit der Samba-Domäne aus Kapitel 17) und die Office-Regel mit einem echten Makro. Diese Teile folgen der Dokumentation von Microsoft.
