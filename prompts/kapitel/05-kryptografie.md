@@ -56,7 +56,7 @@ the problem; integrity and authenticity were.
     What it does not hide.
 - 5.6 YubiKey: Schlüssel zum Anfassen
   The same note as in 5.5, but the introduction and the part on phishing stay required,
-  because chapter 15 refers to them.
+  because chapter 16 refers to them.
   - Warum Phishing daran scheitert
     FIDO2 and passkeys.
   - Ein Gerät, mehrere Funktionen

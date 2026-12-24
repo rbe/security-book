@@ -31,6 +31,38 @@ Bei einer Störung fragst du dich von unten nach oben durch: Ist das Kabel dran?
 
 Auch Schutzmaßnahmen wirken auf bestimmten Schichten. Ein Paketfilter wie pf liest vor allem Internet- und Transportschicht. Er sieht, *dass* jemand mit Port 443 spricht, aber nicht, *worüber*.
 
+### Das OSI-Modell mit sieben Schichten
+
+In Handbüchern, Angeboten und Prüfungen begegnet dir eine feinere Einteilung. Das **OSI-Modell** (Open Systems Interconnection) der Normungsorganisation ISO teilt dieselbe Strecke in sieben Schichten, von 1 am Kabel bis 7 an der Anwendung [4].
+
+![Links die sieben OSI-Schichten, rechts daneben die vier Schichten aus Abbildung 4.1, dazu je ein Beispiel](../images/osi-modell.svg)
+
+*Abbildung 4.2: Die vier Schichten fassen die sieben zusammen: oben drei zu einer, unten zwei zu einer.*
+
+| Nr. | Schicht | Aufgabe |
+|---|---|---|
+| 7 | **Anwendung** (application) | Dienste für Programme: Webseite, E-Mail, Namensauflösung |
+| 6 | **Darstellung** (presentation) | Zeichensatz und Datenformat, damit beide Seiten dasselbe verstehen |
+| 5 | **Sitzung** (session) | Ein Gespräch beginnen, ordnen und beenden |
+| 4 | **Transport** (transport) | Daten an das richtige Programm bringen |
+| 3 | **Vermittlung** (network) | Den Weg durch mehrere Netze finden |
+| 2 | **Sicherung** (data link) | Daten im selben Netz von Karte zu Karte bringen |
+| 1 | **Bitübertragung** (physical) | Strom, Licht oder Funk |
+
+Das Wort *Sicherung* führt in die Irre. Schicht 2 schützt die Daten vor Übertragungsfehlern. Gegen einen Angreifer hilft das nicht.
+
+Das OSI-Modell beschreibt, welche Aufgaben es gibt. Es ist kein Bauplan für Programme. Das Internet folgt dem einfacheren Modell mit vier Schichten [5], und deshalb passen manche Protokolle nicht genau in ein OSI-Fach. TLS zum Beispiel sitzt zwischen Transport und Anwendung und wird je nach Lehrbuch der Schicht 5 oder 6 zugeordnet. Darüber zu streiten lohnt sich nur in der Prüfung.
+
+Im Alltag brauchst du vor allem die Nummern:
+
+- Ein **Layer-2-Switch** kennt nur Hardwareadressen. Ein **Layer-3-Switch** kann zusätzlich zwischen Netzen vermitteln wie ein Router.
+- Eine **Layer-3/4-Firewall** entscheidet nach Adresse und Port, so wie pf.
+- Eine **Layer-7-Firewall** liest mit, was in der Anfrage steht. Bei verschlüsselten Verbindungen kann sie das nur, wenn sie die Verschlüsselung selbst aufmacht.
+
+Sagt jemand, der Fehler liege auf „Schicht 8“, ist der Mensch vor dem Bildschirm gemeint. In der Norm steht sie nicht.
+
+Dieses Buch rechnet weiter mit vier Schichten und nennt die OSI-Nummer, wo sie üblich ist. In Kapitel 6 siehst du, auf welcher Schicht welcher Angriff ansetzt.
+
 ### Adressen und Netze
 
 Eine **IPv4-Adresse** besteht aus vier Zahlen zwischen 0 und 255. Der Zusatz hinter dem Schrägstrich sagt, wie viele Bits davon das Netz bezeichnen. Bei `10.10.10.10/24` gehören die ersten 24 Bits, also die ersten drei Zahlen, zum Netz. Alle Adressen von `10.10.10.0` bis `10.10.10.255` liegen im selben Netz und erreichen einander direkt.
@@ -65,9 +97,9 @@ Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat 
 
 ![Der TCP-Handshake in drei Schritten sowie die Antworten bei geschlossenem und gefiltertem Port](../images/tcp-handshake.svg)
 
-*Abbildung 4.2: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
+*Abbildung 4.3: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
 
-Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 6 bis 10 baut darauf auf:
+Präge dir die drei Verläufe ein. Fast alles in den Kapiteln 7 bis 11 baut darauf auf:
 
 - **Jemand lauscht:** Es kommt ein SYN-ACK zurück.
 - **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST). Der Rechner ist also da.
@@ -91,7 +123,7 @@ Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lasse
 | `#` | Administrator (`root`) auf diesen Systemen |
 | `PS>` | PowerShell auf Windows |
 
-Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt 15.3. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
+Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt 16.3. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
 
 ### Vier Werkzeuge für jede Gelegenheit
 
@@ -308,7 +340,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Zu Schritt 4:** Von `web` selbst gelingt die Verbindung. Von `admin` aus läuft sie in die Wartezeit, weil `fw` noch keine Pakete zwischen den Netzen weiterleitet. Der Dienst lauscht also, ist aber von dort nicht erreichbar. Beides sind verschiedene Aussagen.
 
-**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 13.
+**Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel 14.
 
 </details>
 
@@ -321,6 +353,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 ## 4.8 Zusammenfassung
 
 - Das Netz arbeitet in Schichten. Suche Fehler von unten nach oben.
+- Das OSI-Modell zählt sieben Schichten, das Internet kommt mit vier aus. Die Nummern 2, 3, 4 und 7 begegnen dir ständig.
 - Eine Adresse führt zum Rechner, ein Port zum Programm.
 - Ein Verbindungsversuch kennt drei Verläufe: angenommen, abgelehnt oder keine Antwort.
 - Auf jedem System stellst du dieselben vier Fragen: Adressen, Routen, lauschende Dienste, bestehende Verbindungen.
@@ -334,6 +367,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 2. Eine Datenbank lauscht auf `127.0.0.1:5432`. Kann ein Kollege vom Nachbarrechner aus zugreifen?
 3. Warum genügt es nicht, einen Rechner nur für IPv4 abzusichern?
 4. Du findest einen Dienst an Port 443. Ist es sicher ein Webserver?
+5. Ein Händler bietet dir eine „Layer-7-Firewall“ an. Was sieht sie, das ein Paketfilter nicht sieht?
 
 <details>
 <summary>Antworten</summary>
@@ -341,13 +375,14 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 1. Ja, in aller Regel. Die Ablehnung hat jemand gesendet, meist der Rechner selbst. Manche Firewalls lehnen allerdings stellvertretend ab.
 2. Nein. Diese Adresse ist nur vom selben Rechner aus erreichbar.
 3. Viele Geräte sind zusätzlich über IPv6 erreichbar. Eine Regel, die nur IPv4 kennt, wirkt dort nicht.
-4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 7.
+4. Nein. Die Zuordnung von Port und Dienst ist nur eine Verabredung. Wie man den tatsächlichen Dienst bestimmt, zeigt Kapitel 8.
+5. Den Inhalt der Anfrage, zum Beispiel die aufgerufene Seite. Der Paketfilter sieht nur Adressen und Ports. Bei HTTPS sieht aber auch die Layer-7-Firewall nur dann hinein, wenn sie die Verschlüsselung selbst aufmacht.
 
 </details>
 
 ### Neue Begriffe
 
-Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+OSI-Modell, Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 
@@ -358,5 +393,7 @@ Du weißt jetzt, welche Türen es gibt. Kapitel 5 beschäftigt sich mit den Schl
 1. Microsoft: Get-NetTCPConnection, <https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection>
 2. OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
 3. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
+4. ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
+5. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitt 1.1.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
 
 Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Labornetzes und können bei dir in Einzelheiten abweichen.

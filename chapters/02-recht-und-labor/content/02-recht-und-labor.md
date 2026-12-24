@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 1. Für das Labor brauchst du einen Rechner, auf dem Proxmox VE bereits läuft, und Zugang zu dessen Kommandozeile. Netzwerkbegriffe erklärt Kapitel 4 genauer. Hier genügt es, den Schritten zu folgen.
 
-> **Zum Stand:** Der rechtliche Teil beschreibt das deutsche Recht im Dezember 2026 und ersetzt keine Rechtsberatung. In Österreich und der Schweiz gelten andere Vorschriften. Die Befehle für das Labor wurden mit Proxmox VE 9.3, OpenBSD 8.0 und Debian 13 ausgeführt, allerdings in virtuellen Maschinen und nicht auf einem eigenen Server. Der Arbeitsplatz mit Browser wurde ohne Proxmox ausprobiert, mit Debian 13, 2 GB Arbeitsspeicher und der Firewall aus Kapitel 9 davor. OpenBSD und Debian wurden dabei neben Proxmox installiert und dann übernommen, die Trennung mit Ersatzgeräten an den Brücken gemessen. Die Bedienung der Weboberfläche wurde nicht geprüft.
+> **Zum Stand:** Der rechtliche Teil beschreibt das deutsche Recht im Dezember 2026 und ersetzt keine Rechtsberatung. In Österreich und der Schweiz gelten andere Vorschriften. Die Befehle für das Labor wurden mit Proxmox VE 9.3, OpenBSD 8.0 und Debian 13 ausgeführt, allerdings in virtuellen Maschinen und nicht auf einem eigenen Server. Der Arbeitsplatz mit Browser wurde ohne Proxmox ausprobiert, mit Debian 13, 2 GB Arbeitsspeicher und der Firewall aus Kapitel 10 davor. OpenBSD und Debian wurden dabei neben Proxmox installiert und dann übernommen, die Trennung mit Ersatzgeräten an den Brücken gemessen. Die Bedienung der Weboberfläche wurde nicht geprüft.
 
 ## 2.1 Gut gemeint und trotzdem verboten
 
@@ -152,7 +152,7 @@ Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür ein
 | Was bekomme ich? | Eine Zusammenfassung für die Leitung und einen technischen Teil mit Funden, Einstufung und Empfehlungen |
 | Wie oft? | Alle zwei bis drei Jahre, möglichst mit wechselnden Prüfern |
 
-Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel 7 bis 19 ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
+Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel 8 bis 20 ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
 
 ## 2.5 Daten, die du nebenbei siehst
 
@@ -194,16 +194,16 @@ Unser Labor bildet das Planungsbüro im Kleinen nach. Es hat drei Netze und vier
 
 | Maschine | System | Netz | Adresse | Aufgabe |
 |---|---|---|---|---|
-| `fw` | OpenBSD 8.0 | alle drei | jeweils `.1` | Firewall, ab Kapitel 9 im Einsatz |
+| `fw` | OpenBSD 8.0 | alle drei | jeweils `.1` | Firewall, ab Kapitel 10 im Einsatz |
 | `admin` | Debian 13 | LAN, `10.10.10.0/24` | `10.10.10.10` | Dein Arbeitsplatz mit den Werkzeugen |
 | `gast` | Debian 13 | Gastnetz, `10.10.20.0/24` | `10.10.20.10` | Spielt den Besucher |
 | `web` | Debian 13 mit Podman | DMZ, `10.10.30.0/24` | `10.10.30.10` | Betreibt verwundbare Übungsanwendungen |
 
-Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen. Warum man sie abtrennt, erklärt Kapitel 8.
+Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen. Warum man sie abtrennt, erklärt Kapitel 9.
 
-**Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Ab Kapitel 18 kommen eine Sammelstelle für Protokolle und ein Arbeitsplatz mit Browser hinzu. Plane dafür weitere 4 GB Arbeitsspeicher ein. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
+**Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Ab Kapitel 19 kommen eine Sammelstelle für Protokolle und ein Arbeitsplatz mit Browser hinzu. Plane dafür weitere 4 GB Arbeitsspeicher ein. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
 
-**Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 12 braucht echte Funkhardware. Eine Windows-Maschine kannst du für Kapitel 13 ergänzen, notwendig ist sie nicht.
+**Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 13 braucht echte Funkhardware. Eine Windows-Maschine kannst du für Kapitel 14 ergänzen, notwendig ist sie nicht.
 
 ### Virtuelle Maschine oder Container?
 
@@ -321,7 +321,7 @@ Nimm die Platte nicht kleiner. OpenBSD teilt sie selbst in viele Bereiche auf, u
 | Ohne Prüfung fortfahren (`SHA256.sig` fehlt) | `yes`, du hast das Abbild vorher selbst geprüft |
 | Zeitzone | `Europe/Berlin` oder deine eigene |
 
-Dass keine Internetverbindung besteht, stört nicht. Starte nach der Installation neu und melde dich an. Die Adressen stehen in drei kleinen Dateien, die du dir ansehen solltest, weil du ihnen in Kapitel 9 wieder begegnest:
+Dass keine Internetverbindung besteht, stört nicht. Starte nach der Installation neu und melde dich an. Die Adressen stehen in drei kleinen Dateien, die du dir ansehen solltest, weil du ihnen in Kapitel 10 wieder begegnest:
 
 ```console
 # cat /etc/hostname.vio0
@@ -420,7 +420,7 @@ $ curl -sI http://10.10.30.10:3000 | head -1
 HTTP/1.1 200 OK
 ```
 
-Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. Mehr machen wir damit vorerst nicht. In Kapitel 20 wird sie zur Hauptperson.
+Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. Mehr machen wir damit vorerst nicht. In Kapitel 21 wird sie zur Hauptperson.
 
 ### Schritt 6: Der Weg zurück
 
@@ -439,9 +439,9 @@ Zurück geht es so:
 
 Alles, was seit dem Sicherungspunkt geschah, ist danach verschwunden. Zwei Hinweise dazu: Nicht jeder Speichertyp von Proxmox beherrscht Sicherungspunkte. Meldet der Befehl einen Fehler, liegt es vermutlich daran. Geeignet sind LVM-thin, ZFS, BTRFS und Ceph RBD. Auf Verzeichnissen, NFS und CIFS geht es nur, wenn die Festplatte der Maschine im Format `qcow2` vorliegt. Gewöhnliches LVM kann es erst seit Proxmox VE 9 und nur mit der Einstellung für verkettete Sicherungspunkte (volume chain) [14]. Und ein Sicherungspunkt ist **keine Datensicherung**. Er liegt auf derselben Platte und geht mit ihr verloren.
 
-### Ab Kapitel 17: ein Arbeitsplatz mit Browser
+### Ab Kapitel 18: ein Arbeitsplatz mit Browser
 
-Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln 18 und 20 brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. In Kapitel 17 spielt dieselbe Maschine einen Arbeitsplatz. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
+Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln 19 und 21 brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. In Kapitel 18 spielt dieselbe Maschine einen Arbeitsplatz. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
 
 Die Kopie bleibt zunächst an `vmbr0`, weil sie Programme laden muss. Starte auf ihr nie die Übungsanwendung:
 
@@ -508,8 +508,8 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 1. Keine Maschine mit einer verwundbaren Anwendung kommt je an `vmbr0`. Brauchst du Updates, setze sie auf „sauber“ zurück und spiele die Updates in der Vorlage ein.
 2. Keine echten Daten und keine echten Passwörter im Labor.
 3. Keine gemeinsamen Ordner und keine Zwischenablage zwischen Labor und Arbeitsplatz.
-4. Vor jeder Übung ein Sicherungspunkt. Ist etwas schiefgegangen oder hast du etwas absichtlich beschädigt, gehst du dorthin zurück. Was spätere Kapitel brauchen, etwa das Regelwerk aus Kapitel 9, behältst du und hältst es mit einem neuen Sicherungspunkt fest.
-5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen zwei Laborbereiche hinzu: `10.10.40.0/24` für das VPN (Kapitel 11) und `10.20.0.0/16` für das Hochschulnetz (Kapitel 14). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
+4. Vor jeder Übung ein Sicherungspunkt. Ist etwas schiefgegangen oder hast du etwas absichtlich beschädigt, gehst du dorthin zurück. Was spätere Kapitel brauchen, etwa das Regelwerk aus Kapitel 10, behältst du und hältst es mit einem neuen Sicherungspunkt fest.
+5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen zwei Laborbereiche hinzu: `10.10.40.0/24` für das VPN (Kapitel 12) und `10.20.0.0/16` für das Hochschulnetz (Kapitel 15). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
 
 ## 2.9 Übung: Labor und Erlaubnis
 
@@ -578,7 +578,7 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 
 ### Neue Begriffe
 
-Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container, IS-Penetrationstest. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container, IS-Penetrationstest. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

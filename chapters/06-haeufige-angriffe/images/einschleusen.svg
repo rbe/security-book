@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Eingaben, die zu Befehlen werden</title>
+<desc id="d">Links Injection: Die Eingabe wird Teil des Datenbankbefehls. Rechts Cross-Site-Scripting: Ein Kommentar wird im Browser anderer Besucher als Programm ausgeführt.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="225" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Injection</text>
+<rect x="20" y="50" width="175" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="107.5" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Suchfeld</text>
+<text x="107.5" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">Eingabe mit</text>
+<text x="107.5" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">Befehlsteil</text>
+<rect x="255" y="50" width="175" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="342.5" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
+<text x="342.5" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">setzt sie in</text>
+<text x="342.5" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">den Befehl ein</text>
+<rect x="255" y="200" width="175" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="342.5" y="234.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Datenbank</text>
+<text x="342.5" y="255.75" font-size="15" text-anchor="middle" fill="#0f172a">führt ihn aus</text>
+<polyline points="195,97 251,97" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="342,145 342,196" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="125" y="235" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Opfer:</text>
+<text x="125" y="256" font-size="15" text-anchor="middle" fill="#0f172a">die Daten im System</text>
+<text x="675" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Cross-Site-Scripting</text>
+<rect x="470" y="50" width="175" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="557.5" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Kommentarfeld</text>
+<text x="557.5" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">Text mit</text>
+<text x="557.5" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">Programmcode</text>
+<rect x="705" y="50" width="175" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="792.5" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
+<text x="792.5" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">zeigt ihn</text>
+<text x="792.5" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">unverändert an</text>
+<rect x="705" y="200" width="175" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="792.5" y="234.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Browser</text>
+<text x="792.5" y="255.75" font-size="15" text-anchor="middle" fill="#0f172a">führt ihn aus</text>
+<polyline points="645,97 701,97" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="792,145 792,196" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="575" y="235" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Opfer:</text>
+<text x="575" y="256" font-size="15" text-anchor="middle" fill="#0f172a">andere Besucher</text>
+<rect x="20" y="320" width="410" height="55" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="225" y="352.75" font-size="15" text-anchor="middle" fill="#0f172a">Abwehr: Befehl und Daten getrennt übergeben</text>
+<rect x="470" y="320" width="410" height="55" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="675" y="352.75" font-size="15" text-anchor="middle" fill="#0f172a">Abwehr: bei der Ausgabe zu Text machen</text>
+</svg>

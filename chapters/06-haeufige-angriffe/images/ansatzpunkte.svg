@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Fünf Ansatzpunkte für Angriffe</title>
+<desc id="d">Von links nach rechts: Mensch, Konto, Weg, Programm, Erreichbarkeit. Unter jeder Station stehen die Angriffe, die dort ansetzen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<rect x="12" y="50" width="160" height="95" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="92" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Mensch</text>
+<text x="92" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">liest, klickt,</text>
+<text x="92" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">entscheidet</text>
+<polyline points="172,97 188,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="12" y="200" width="160" height="130" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="92" y="238.75" font-size="15" text-anchor="middle" fill="#0f172a">Phishing</text>
+<text x="92" y="259.75" font-size="15" text-anchor="middle" fill="#0f172a">Chef-Betrug</text>
+<text x="92" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">ClickFix</text>
+<text x="92" y="301.75" font-size="15" text-anchor="middle" fill="#0f172a">verseuchter Anhang</text>
+<polyline points="92,200 92,149" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="190" y="50" width="160" height="95" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="270" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Konto</text>
+<text x="270" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">Name und</text>
+<text x="270" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">Passwort</text>
+<polyline points="350,97 366,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="190" y="200" width="160" height="130" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="270" y="249.25" font-size="15" text-anchor="middle" fill="#0f172a">Brute Force</text>
+<text x="270" y="270.25" font-size="15" text-anchor="middle" fill="#0f172a">Password Spraying</text>
+<text x="270" y="291.25" font-size="15" text-anchor="middle" fill="#0f172a">Credential Stuffing</text>
+<polyline points="270,200 270,149" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="368" y="50" width="160" height="95" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="448" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Weg</text>
+<text x="448" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">Leitung, Funk,</text>
+<text x="448" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">Namen</text>
+<polyline points="528,97 544,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="368" y="200" width="160" height="130" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="448" y="238.75" font-size="15" text-anchor="middle" fill="#0f172a">Man-in-the-Middle</text>
+<text x="448" y="259.75" font-size="15" text-anchor="middle" fill="#0f172a">ARP-Spoofing</text>
+<text x="448" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">DNS-Spoofing</text>
+<text x="448" y="301.75" font-size="15" text-anchor="middle" fill="#0f172a">falsches WLAN</text>
+<polyline points="448,200 448,149" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="546" y="50" width="160" height="95" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="626" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Programm</text>
+<text x="626" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">verarbeitet</text>
+<text x="626" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">Eingaben</text>
+<polyline points="706,97 722,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="546" y="200" width="160" height="130" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="626" y="238.75" font-size="15" text-anchor="middle" fill="#0f172a">Pufferüberlauf</text>
+<text x="626" y="259.75" font-size="15" text-anchor="middle" fill="#0f172a">Injection, XSS</text>
+<text x="626" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">Zero-Day</text>
+<text x="626" y="301.75" font-size="15" text-anchor="middle" fill="#0f172a">Lieferkette</text>
+<polyline points="626,200 626,149" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="724" y="50" width="160" height="95" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="804" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Erreichbarkeit</text>
+<text x="804" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">Leitung und</text>
+<text x="804" y="123.75" font-size="15" text-anchor="middle" fill="#0f172a">Leistung</text>
+<rect x="724" y="200" width="160" height="130" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="804" y="259.75" font-size="15" text-anchor="middle" fill="#0f172a">DoS</text>
+<text x="804" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">DDoS</text>
+<polyline points="804,200 804,149" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="450" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">So arbeitet jemand mit einem Dienst</text>
+<text x="450" y="368" font-size="16" text-anchor="middle" fill="#9b2c1f" font-weight="bold">Hier setzen die Angriffe an</text>
+</svg>

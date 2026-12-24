@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Der Angreifer in der Mitte</title>
+<desc id="d">Oben die gedachte Verbindung zwischen Laptop und Bank. Unten läuft sie über den Angreifer. Ohne Prüfung liest er mit, mit geprüftem Zertifikat bricht die Verbindung ab.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<rect x="30" y="40" width="170" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="115" y="80.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Laptop</text>
+<rect x="700" y="40" width="170" height="70" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="785" y="80.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Bank</text>
+<polyline points="200,75 696,75" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)" marker-start="url(#g)"/>
+<text x="450" y="62" font-size="15" text-anchor="middle" fill="#0f172a">So sieht es für beide aus</text>
+<rect x="30" y="190" width="170" height="80" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="115" y="224.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Laptop</text>
+<text x="115" y="245.75" font-size="15" text-anchor="middle" fill="#0f172a">„Du bist die Bank“</text>
+<rect x="365" y="190" width="170" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="450" y="224.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
+<text x="450" y="245.75" font-size="15" text-anchor="middle" fill="#0f172a">liest und ändert</text>
+<rect x="700" y="190" width="170" height="80" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="785" y="224.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Bank</text>
+<text x="785" y="245.75" font-size="15" text-anchor="middle" fill="#0f172a">„Du bist der Laptop“</text>
+<polyline points="200,230 361,230" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)" marker-start="url(#r)"/>
+<polyline points="535,230 696,230" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)" marker-start="url(#r)"/>
+<text x="450" y="172" font-size="15" text-anchor="middle" fill="#9b2c1f" font-weight="bold">So läuft es wirklich</text>
+<rect x="30" y="320" width="405" height="75" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="232.5" y="352.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zertifikat nicht geprüft oder weggeklickt</text>
+<text x="232.5" y="373.25" font-size="15" text-anchor="middle" fill="#0f172a">Der Angreifer liest alles mit</text>
+<rect x="465" y="320" width="405" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="667.5" y="352.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zertifikat geprüft</text>
+<text x="667.5" y="373.25" font-size="15" text-anchor="middle" fill="#0f172a">Warnung, die Verbindung kommt nicht zustande</text>
+</svg>

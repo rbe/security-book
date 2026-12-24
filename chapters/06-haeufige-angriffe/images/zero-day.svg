@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Lebenslauf einer Lücke</title>
+<desc id="d">Zeitachse mit vier Ereignissen: Lücke entsteht, Angreifer nutzt sie aus, Korrektur erscheint, du spielst sie ein. Zwischen Ausnutzung und Korrektur liegt der Zero-Day, danach die Zeit bis zum Update.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<rect x="60" y="110" width="200" height="70" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="160" y="150.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">unbekannt</text>
+<rect x="264" y="110" width="230" height="70" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="379" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zero-Day</text>
+<text x="379" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">keine Korrektur</text>
+<rect x="498" y="110" width="230" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="613" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">bekannt und offen</text>
+<text x="613" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">Update fehlt</text>
+<rect x="732" y="110" width="130" height="70" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="797" y="150.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">geschlossen</text>
+<text x="60" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Lücke</text>
+<text x="60" y="65" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">entsteht</text>
+<polyline points="60,74 60,106" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="262" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
+<text x="262" y="65" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nutzt sie aus</text>
+<polyline points="262,74 262,106" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="496" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Korrektur</text>
+<text x="496" y="65" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">erscheint</text>
+<polyline points="496,74 496,106" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="730" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Du spielst</text>
+<text x="730" y="65" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">sie ein</text>
+<polyline points="730,74 730,106" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="379" y="215" font-size="15" text-anchor="middle" fill="#0f172a">Hier helfen Zonen,</text>
+<text x="379" y="236" font-size="15" text-anchor="middle" fill="#0f172a">wenige Dienste, Alarme</text>
+<text x="613" y="215" font-size="15" text-anchor="middle" fill="#0f172a">Hier hilft das Update:</text>
+<text x="613" y="236" font-size="15" text-anchor="middle" fill="#9b2c1f" font-weight="bold">Du bestimmst die Länge</text>
+<polyline points="60,275 862,275" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="460" y="302" font-size="15" text-anchor="middle" fill="#0f172a">Zeit</text>
+</svg>

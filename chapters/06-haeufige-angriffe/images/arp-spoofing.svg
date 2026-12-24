@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">ARP-Spoofing</title>
+<desc id="d">Links fragt der Rechner nach der Hardwareadresse des Gateways und bekommt die richtige. Rechts antwortet der Angreifer mit seiner eigenen, und der Verkehr nimmt den Umweg über ihn.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="225" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Normal</text>
+<text x="675" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Mit gefälschter Antwort</text>
+<rect x="20" y="50" width="410" height="48" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="225" y="79.25" font-size="15" text-anchor="middle" fill="#0f172a">„Wer hat 10.10.10.1?“</text>
+<rect x="20" y="200" width="130" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="85" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">admin</text>
+<text x="85" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.10.10</text>
+<rect x="300" y="200" width="130" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="365" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw, Gateway</text>
+<text x="365" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …b9:ef</text>
+<rect x="470" y="50" width="410" height="48" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="675" y="79.25" font-size="15" text-anchor="middle" fill="#0f172a">„Wer hat 10.10.10.1?“</text>
+<rect x="470" y="200" width="130" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="535" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">admin</text>
+<text x="535" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.10.10</text>
+<rect x="750" y="200" width="130" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="815" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw, Gateway</text>
+<text x="815" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …b9:ef</text>
+<polyline points="300,150 85,150 85,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="312" y="155" font-size="15" text-anchor="start" fill="#0f172a">„Ich, …b9:ef“</text>
+<polyline points="150,245 296,245" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="223" y="232" font-size="15" text-anchor="middle" fill="#0f172a">Verkehr</text>
+<rect x="610" y="330" width="130" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="675" y="364.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
+<text x="675" y="385.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …66:0a</text>
+<polyline points="750,150 535,150 535,196" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="762" y="155" font-size="15" text-anchor="start" fill="#9b2c1f">„Ich, …66:0a“</text>
+<polyline points="535,290 535,370 606,370" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="740,370 815,370 815,294" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="600,245 655,245" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M664 234 L686 256 M686 234 L664 256" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<polyline points="695,245 746,245" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="225" y="370" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Die Antwort trägt keine Unterschrift.</text>
+<text x="225" y="392" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">Der Rechner merkt sie sich trotzdem.</text>
+</svg>

@@ -4,7 +4,7 @@ OUT      := build
 CHAPTERS := $(sort $(wildcard chapters/*/content/*.md))
 IMAGES   := $(sort $(wildcard chapters/*/images/*.svg))
 DIAGRAMS := $(sort $(wildcard chapters/*/scripts/diagrams.py))
-GLOSSARY := chapters/23-glossar/scripts/glossary.py
+GLOSSARY := chapters/24-glossar/scripts/glossary.py
 
 # Every tool runs in a container. The tag follows the content of the Containerfile,
 # so a change there builds a new image. "make RUN=" uses the tools of this machine instead.

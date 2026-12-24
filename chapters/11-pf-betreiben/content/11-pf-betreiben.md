@@ -1,0 +1,358 @@
+# Kapitel 11: pf betreiben
+
+**Lernziel:** Nach diesem Kapitel kannst du Regeln im laufenden Betrieb ändern, Fehler anhand der Protokolle finden und den alten Stand wiederherstellen.
+
+**Voraussetzungen:** Kapitel 7, 8 und 10. Das Regelwerk aus Kapitel 10 läuft auf `fw`.
+
+> **Zum Stand:** Befehle und Syntax folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0. Alle Beispiele gelten für pf auf **OpenBSD**. Protokoll, Tabellen, Verbindungsgrenze, Fehlersuche und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt, `authpf` und die Systemaktualisierung nicht.
+
+## 11.1 „Seit gestern geht nichts mehr“
+
+Freitag, 16 Uhr. Die Kollegin mit den Lageplänen erreicht den Kartendienst nicht mehr. „Seit gestern“, sagt sie. Gestern hat Jonas eine Regel geändert. Oder war das vorgestern? Und was genau stand vorher da?
+
+Eine Firewall einzurichten, dauert einen Tag. Betrieben wird sie zehn Jahre. In dieser Zeit entscheidet sich, ob das Regelwerk ein Plan bleibt oder zu den 140 Regeln aus Kapitel 9 verkommt. Dafür brauchst du drei Fähigkeiten: sehen, was geschieht, nachvollziehbar ändern und schnell zurückkönnen.
+
+## 11.2 Sehen: das Protokoll von pf
+
+Regeln mit dem Wort `log` zeichnen auf. In unserem Regelwerk ist das vor allem `block log all`. pf schickt eine Kopie der Kopfdaten an die Schnittstelle `pflog0`. Der Dienst `pflogd` schreibt sie nach `/var/log/pflog`.
+
+Die Datei ist nicht als Text lesbar. Du benutzt dafür ein Werkzeug, das du schon kennst:
+
+```console
+# tcpdump -n -e -ttt -i pflog0
+# tcpdump -n -e -ttt -r /var/log/pflog
+```
+
+Der erste Befehl zeigt live, was gerade geschieht, der zweite liest die gespeicherte Datei. Eine Zeile sieht sinngemäß so aus:
+
+```text
+Dec 22 15:06:20.891268 rule 0/(match) block in on vio1: 10.10.20.10.42392 > 10.10.10.10.22: S ...
+```
+
+| Teil | Bedeutung |
+|---|---|
+| `rule 0/(match)` | Regel Nummer 0 hat entschieden |
+| `block in on vio1` | Gesperrt, beim Eingang, an der Schnittstelle zum Gastnetz |
+| `10.10.20.10.42392 > 10.10.10.10.22` | `gast` wollte zu `admin`, Port 22 |
+
+Welche Regel die Nummer 0 trägt, verrät `pfctl -vvsr`. Die Zahl hinter dem `@` ist die Nummer. Sie gilt nur für das aktuell geladene Regelwerk und verschiebt sich, wenn du Zeilen einfügst.
+
+### Das Protokoll filtern
+
+Zu den Filtern aus Kapitel 7 kommen einige besondere hinzu:
+
+```console
+# tcpdump -n -e -ttt -i pflog0 action block and on vio1
+# tcpdump -n -e -ttt -r /var/log/pflog host 10.10.20.10 and port 22
+```
+
+### Was soll man aufzeichnen?
+
+Zu wenig hilft nicht, zu viel auch nicht. Ein brauchbarer Anfang:
+
+| Verkehr | Aufzeichnen? | Warum? |
+|---|---|---|
+| Gesperrtes zwischen internen Zonen | ja | Selten und fast immer bedeutsam |
+| Gesperrtes aus dem Internet | mit Bedacht | Dauerrauschen, füllt die Platte |
+| Erlaubte Verwaltungszugriffe (SSH) | ja | Wer war wann auf der Firewall? |
+| Erlaubter Alltagsverkehr | nein | Viel Menge, heikel beim Datenschutz |
+
+Erwartetes Rauschen filterst du mit einer eigenen Regel ohne `log` heraus, zum Beispiel die ständigen Rundrufe von Windows-Rechnern. Bei Regeln, die einen Zustand anlegen, wird nur das erste Paket aufgezeichnet. Das reicht: Du siehst jede Verbindung einmal.
+
+Das Protokoll enthält Adressen und damit personenbezogene Daten. Beschränke den Zugang und lege fest, wie lange du es behältst. OpenBSD räumt die Datei mit `newsyslog` regelmäßig um, die Zahl der aufgehobenen Fassungen steht in `/etc/newsyslog.conf`.
+
+## 11.3 Sehen: Zustände und Zähler
+
+| Frage | Befehl |
+|---|---|
+| Wer spricht gerade mit wem? | `pfctl -ss` |
+| Hat `gast` offene Verbindungen? | `pfctl -ss` und mit `grep 10.10.20.10` filtern |
+| Welche Regeln werden benutzt? | `pfctl -vsr` |
+| Wie voll ist die Zustandstabelle? | `pfctl -si` |
+| Eine Übersicht wie bei `top`? | `systat states` |
+
+Willst du einem Rechner sofort alle Verbindungen nehmen, etwa weil er sich verdächtig verhält, brauchst du zwei Schritte in dieser Reihenfolge:
+
+```console
+# pfctl -t gesperrt -T add 10.10.20.10
+# pfctl -k 10.10.20.10
+```
+
+Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von dieser Adresse ausgehen. Verbindungen *zu* ihr beendest du mit `pfctl -k 0.0.0.0/0 -k 10.10.20.10`.
+
+## 11.4 Handeln: Tabellen und Grenzen
+
+### Adressen ohne Neuladen sperren
+
+Die Tabelle `<gesperrt>` aus Kapitel 10 ist dein Schnellschalter:
+
+```console
+# pfctl -t gesperrt -T add 203.0.113.7
+# pfctl -t gesperrt -T show
+# pfctl -t gesperrt -T delete 203.0.113.7
+```
+
+Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine Datei, die du beim Anlegen der Tabelle mit `file` angibst.
+
+### Übermäßige Verbindungen automatisch sperren
+
+Wer hundertmal pro Minute SSH-Anmeldungen versucht, hat sich nicht vertippt. pf kann neue Verbindungen je Absender zählen und Übertreiber in eine Tabelle stecken. Diese Technik nennt man **Verbindungsgrenze** (connection limit):
+
+```text
+table <rateversuche> persist
+block in log quick from <rateversuche>
+
+pass in log on egress inet proto tcp to (egress) port 22 \
+    keep state (max-src-conn 10, max-src-conn-rate 5/60, \
+                overload <rateversuche> flush global)
+```
+
+Gelesen: höchstens 10 gleichzeitige Verbindungen je Absender, höchstens 5 neue in 60 Sekunden. Wer mehr versucht, landet in der Tabelle, und `flush global` beendet alle seine Verbindungen.
+
+Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeile in der `crontab` von `root` entfernt stündlich alles, was länger als einen Tag nicht aufgefallen ist:
+
+```text
+0 * * * * /sbin/pfctl -t rateversuche -T expire 86400
+```
+
+> **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel 5).
+
+## 11.5 Ordnen: Anker
+
+Ein **Anker** (anchor) ist ein Regelwerk im Regelwerk. An seiner Stelle liest pf eine eigene, getrennt verwaltete Regelsammlung:
+
+```text
+anchor "gastnetz" on $gast
+load anchor "gastnetz" from "/etc/pf.gastnetz"
+```
+
+Anker helfen dir auf mehrere Arten:
+
+- **Teile getrennt ändern.** Der Inhalt lässt sich allein neu laden, ohne den Rest zu berühren:
+
+  ```console
+  # pfctl -a gastnetz -nf /etc/pf.gastnetz
+  # pfctl -a gastnetz -f /etc/pf.gastnetz
+  # pfctl -a gastnetz -sr
+  ```
+
+- **Befristete Regeln.** Für eine Veranstaltung lädst du Regeln in einen Anker und leerst ihn danach mit `pfctl -a veranstaltung -Fr`.
+- **Zuständigkeiten.** Verschiedene Personen pflegen verschiedene Anker. Das wird in Kapitel 15 wichtig.
+
+Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du musst sie dort erneut festlegen. Auch in Ankern gilt „die letzte passende Regel entscheidet“. Eine spätere Regel im Hauptregelwerk kann den Anker also überstimmen, wenn dort kein `quick` steht.
+
+### authpf: Regeln für angemeldete Personen
+
+Manchmal soll nicht eine Adresse, sondern ein *Mensch* etwas dürfen. `authpf` ist eine besondere Anmeldeumgebung für SSH. Solange die Sitzung offen ist, lädt sie für die Adresse dieser Person zusätzliche Regeln in den Anker `authpf/*`. Endet die Sitzung, verschwinden die Regeln und die Verbindungen. So lässt sich etwa ein Servicetechniker für zwei Stunden zulassen, ohne danach aufräumen zu müssen.
+
+## 11.6 Ändern ohne Angst
+
+### Der Ablauf
+
+Jede Änderung geht denselben Weg, auch die kleine am Freitagnachmittag:
+
+1. **Anlass notieren.** Wer möchte was, wozu, bis wann?
+2. **Plan ändern.** Matrix und Nachweistabelle zuerst.
+3. **Datei ändern** und mit `pfctl -nf` prüfen.
+4. **Laden mit Rettungsleine** aus Abschnitt 10.4.
+5. **Nachweisen.** Das Neue geht, *und* das bisher Gesperrte ist es noch.
+6. **Festhalten.** Was wurde wann von wem geändert?
+
+Kürze Schritt 5 nicht ab. Wer nur prüft, ob das Gewünschte jetzt funktioniert, übersieht, was er *zusätzlich* geöffnet hat.
+
+### Alte Stände aufheben
+
+OpenBSD hilft dir von Haus aus. Dateien, die in `/etc/changelist` stehen, werden täglich verglichen. Bei einer Änderung bekommt `root` die Unterschiede per Mail, und unter `/var/backups` liegt die vorige Fassung.
+
+Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung. Mit `git` genügt für den Anfang ein Verzeichnis:
+
+```console
+# pkg_add git
+# mkdir -m 700 /root/firewall && cd /root/firewall && git init
+# cp /etc/pf.conf . && git add pf.conf && git commit -m "Stand nach Kapitel 10"
+```
+
+Im Labor hat `fw` kein Internet, `pkg_add` scheitert dort also. Führe das Verzeichnis dann auf `admin`, wo `git` aus der Vorlage schon vorhanden ist. Stelle die Datei auf `fw` für dein Konto bereit, hier `jonas`, und hole sie von `admin` aus ab:
+
+```console
+# install -o jonas -m 600 /etc/pf.conf /home/jonas/
+```
+
+```console
+$ scp jonas@10.10.10.1:pf.conf .
+```
+
+Ab jetzt kopierst du nach jeder erfolgreichen Änderung die Datei und schreibst eine Zeile dazu, *warum*. Die Frage „Was hat sich seit Mittwoch geändert?“ beantwortet dann `git log -p`.
+
+Nimm auch die anderen Dateien auf, die zur Firewall gehören: `/etc/sysctl.conf`, `/etc/hostname.*`, `/etc/dhcpd.conf` und den Plan. Und bewahre eine Kopie außerhalb der Firewall auf.
+
+### Der Rückfallplan
+
+Ein **Rückfallplan** (rollback plan) beantwortet *vor* der Änderung drei Fragen: Woran merke ich, dass es schiefgegangen ist? Bis wann entscheide ich das? Mit welchem Befehl komme ich zurück? Für pf lautet der Befehl:
+
+```console
+# pfctl -f /etc/pf.conf.gut
+```
+
+### Aufräumen gehört dazu
+
+Setze dir zweimal im Jahr einen Termin:
+
+- Welche Regeln haben laut `pfctl -vsr` seit dem letzten Laden nie gegriffen?
+- Welche Befristung ist abgelaufen?
+- Welche Zuständigen gibt es nicht mehr?
+- Stimmt die Nachweistabelle noch? Einmal komplett durchlaufen lassen.
+
+Die Zähler beginnen bei jedem Laden von vorn. Notiere ihren Stand, bevor du etwas änderst. Und lösche eine unbenutzte Regel nicht sofort, sondern schalte sie mit einem `#` und dem Datum ab. Beschwert sich vier Wochen niemand, kommt sie weg.
+
+## 11.7 Fehlersuche mit System
+
+Zurück zu der Kollegin mit den Lageplänen. Statt zu raten, gehst du den Weg des Pakets entlang:
+
+![Entscheidungsbaum für die Fehlersuche an pf](../images/fehlersuche.svg)
+
+*Abbildung 11.1: Von der Beschwerde zur Ursache mit höchstens vier Fragen.*
+
+1. **Genau beschreiben lassen.** Welcher Rechner, welches Ziel, welche Uhrzeit? „Geht nicht“ ist keine Beschreibung.
+2. **Kommt das Paket an der Firewall an?** Mitschnitt an der Eingangsschnittstelle, während der Fehler ausgelöst wird.
+3. **Sperrt pf es?** Gleichzeitig `pflog0` beobachten. Erscheint dort eine Zeile, nennt sie dir die schuldige Regel.
+4. **Geht es wieder hinaus?** Mitschnitt an der Ausgangsschnittstelle.
+5. **Kommt eine Antwort?** Wenn das Paket hinausgeht, aber nichts zurückkommt, liegt es hinter der Firewall: am Ziel oder an dessen Rückweg.
+
+Ist im Protokoll nichts zu sehen, obwohl gesperrt wird, fehlt an der entscheidenden Regel das `log`. Deshalb steht es bei uns gleich an der Grundregel.
+
+## 11.8 Wenn die Firewall ausfällt
+
+Eine einzelne Firewall ist auch ein einzelner Punkt, an dem alles hängt. OpenBSD kann zwei Geräte zu einem Paar verbinden.
+
+![Zwei Firewalls teilen sich eine Adresse, pfsync überträgt die Zustände](../images/carp.svg)
+
+*Abbildung 11.2: Beide Firewalls teilen sich eine Adresse. Fällt die aktive aus, übernimmt die andere.*
+
+- **CARP** gibt beiden eine gemeinsame Adresse. Die aktive meldet sich regelmäßig. Bleibt die Meldung aus, übernimmt die andere. Für die übrigen Rechner ändert sich nichts.
+- **pfsync** überträgt laufend die Zustandstabelle. Dadurch überleben bestehende Verbindungen den Wechsel.
+
+Einen Ausschnitt der Einrichtung zeigt dieses Beispiel für die gemeinsame Adresse `10.10.10.1`:
+
+```console
+# ifconfig carp0 create
+# ifconfig carp0 vhid 1 pass GEHEIMNIS carpdev vio0 advskew 0 10.10.10.1 netmask 255.255.255.0
+```
+
+Auf dem zweiten Gerät steht derselbe Befehl mit `advskew 100`. Der höhere Wert macht es zur Reserve. Die Firewallregeln müssen beide Protokolle erlauben:
+
+```text
+pass on $lan inet proto carp
+pass on $sync proto pfsync
+```
+
+Beachte dazu den PF User’s Guide: Regeln beziehen sich auf die *echte* Schnittstelle (`vio0`), nicht auf `carp0`. Und pfsync ist von sich aus nicht geschützt: Verbinde die beiden Geräte dafür über ein eigenes Kabel oder sichere die Strecke mit IPsec.
+
+Für ein kleines Büro ist ein Paar oft übertrieben. Eine zweite, vorbereitete Maschine im Schrank und eine aktuelle Kopie der Konfiguration bringen dich in einer halben Stunde zurück. Wichtig ist, dass du diese halbe Stunde einmal geübt hast. In Kapitel 15 baust du das Paar im Labor auf.
+
+## 11.9 Die Firewall selbst pflegen
+
+Auch die Firewall ist ein Computer mit Software.
+
+- **Updates:** `syspatch` spielt Fehlerbehebungen für die laufende Version ein, `sysupgrade` wechselt zur nächsten. OpenBSD erscheint etwa alle sechs Monate neu, und nur die beiden jüngsten Versionen werden versorgt. Plane den Wechsel also fest ein.
+- **Zusatzprogramme** hältst du mit `pkg_add -u` aktuell. Je weniger installiert ist, desto weniger ist zu pflegen.
+- **Zugang** nur aus der Verwaltungszone, nur mit Schlüssel, nur mit persönlichen Konten.
+- **Uhrzeit** über `ntpd`. Ohne richtige Zeit sind Protokolle kaum etwas wert.
+- **Keine weiteren Aufgaben.** Eine Firewall, die nebenbei Dateien verteilt, ist keine gute Firewall.
+
+## 11.10 Übung: Drei Fehler
+
+Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
+
+```text
+lan  = "vio0"
+gast = "vio1"
+dmz  = "vio2"
+web  = "10.10.30.10"
+
+table <gesperrt> persist { 10.10.20.0/24 }
+
+set block-policy drop
+set skip on lo
+
+block log all
+antispoof log quick for { $lan $gast $dmz }
+block in log quick from <gesperrt>
+
+pass in on $lan inet proto tcp from $lan:network to ($lan) port 22
+pass in inet proto icmp to self icmp-type echoreq
+pass in on $gast inet proto tcp from $gast:network to $web port 3000
+pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 }
+block in on $lan proto tcp to port 3000
+pass out inet proto tcp from any to any port 22
+```
+
+Es liegen drei Beschwerden vor:
+
+1. „Als Gast erreiche ich die Anwendung nicht.“
+2. „Aus dem LAN erreiche ich die Anwendung auch nicht, SSH zu `web` geht aber.“
+3. „Seit der Praktikant Beschwerde 1 und 2 behoben hat, geht die Anwendung immer noch nicht.“
+
+**Aufgabe (60 Minuten):** Finde die Ursachen *anhand von pflog und Mitschnitten*, nicht durch bloßes Lesen der Datei. Halte zu jeder fest: Beobachtung, schuldige Regel, Korrektur, Nachweis. Arbeite danach die vollständige Nachweistabelle ab.
+
+<details>
+<summary>Lösungshinweise</summary>
+
+**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<gesperrt>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Einen bestehenden Zustand, der die Pakete durchließe, gibt es nicht, weil keine Verbindung zustande kommt. Korrektur: den Eintrag aus der Tabelle entfernen.
+
+**Fehler 2:** Die Zeile `block in on $lan proto tcp to port 3000` steht hinter der Erlaubnis und ist damit die letzte passende Regel. pflog zeigt *nichts*, denn dieser Zeile fehlt das `log`. Genau das ist der Hinweis: Im Mitschnitt kommt das Paket an `vio0` an, an `vio2` nicht hinaus, und im Protokoll steht nichts. `pfctl -vsr` verrät die Regel am steigenden Zähler. Korrektur: Zeile löschen.
+
+**Fehler 3:** `pass out` erlaubt nur noch Port 22. Pakete an Port 3000 dürfen zwar hinein, aber an `vio2` nicht hinaus. pflog zeigt `block out on vio2`. Das Wort `out` ist der entscheidende Hinweis. Korrektur: `pass out inet`.
+
+Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typisch: Nach jeder Korrektur neu messen, statt anzunehmen, dass es nur eine Ursache gab.
+
+</details>
+
+### So prüfst du deine Lösung
+
+- Zu jedem Fehler gibt es eine Zeile aus einem Protokoll oder Mitschnitt als Beleg.
+- Die vollständige Nachweistabelle stimmt wieder, auch die gesperrten Felder.
+- Die korrigierte Fassung liegt mit einer Begründung in der Versionsverwaltung.
+
+## 11.11 Zusammenfassung
+
+- `block log all` macht Sperren sichtbar, `tcpdump` an `pflog0` zeigt sie live mit Regelnummer.
+- Aufgezeichnet wird, was selten und bedeutsam ist.
+- Tabellen ändern das Verhalten sofort, ohne neues Regelwerk.
+- Verbindungsgrenzen bremsen Rateversuche. Einträge sollen wieder verfallen.
+- Anker teilen ein Regelwerk in getrennt gepflegte Teile.
+- Jede Änderung hat Anlass, Plan, Prüfung, Rettungsleine und Nachweis.
+- Zur Fehlersuche folgst du dem Paket: Eingang, Protokoll, Ausgang, Antwort.
+- Auch ein Ausfall will geübt sein.
+
+### Kontrollfragen
+
+1. Du sperrst einen Rechner über die Tabelle, aber sein Download läuft weiter. Was fehlt?
+2. Im Mitschnitt kommt ein Paket an `vio0` an und an `vio2` nicht hinaus, pflog ist leer. Nenne zwei mögliche Ursachen.
+3. Warum ist `max-src-conn-rate 5/60` für einen Webserver ungeeignet?
+4. Eine Regel hat laut Zähler nie gegriffen. Darfst du sie sofort löschen?
+
+<details>
+<summary>Antworten</summary>
+
+1. Das Beenden der bestehenden Zustände mit `pfctl -k`.
+2. Eine `block`-Regel ohne `log`, oder die Weiterleitung ist ausgeschaltet. Auch eine fehlende Route kommt infrage.
+3. Ein Browser öffnet für eine einzige Seite oft mehrere Verbindungen. Normale Besucher würden sofort gesperrt.
+4. Nein. Der Zähler beginnt bei jedem Laden neu, und manche Regeln werden nur einmal im Jahr gebraucht, etwa für den Jahresabschluss. Abschalten, Datum notieren, warten.
+
+</details>
+
+### Neue Begriffe
+
+Anker, pflog, Verbindungsgrenze, Rückfallplan, CARP, pfsync. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+
+### Ausblick
+
+Damit ist der Kern des Buchs abgeschlossen: Du kannst ein Netz erfassen, planen, schützen und betreiben. In Kapitel 12 öffnest du es kontrolliert wieder, und zwar für Menschen, die von unterwegs arbeiten.
+
+## Quellen
+
+1. OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, Abschnitte „Logging“, „Anchors“, „Tables“, „authpf“ und „Firewall Redundancy with CARP and pfsync“
+2. OpenBSD-Handbuchseiten pfctl(8), pflogd(8), changelist(5), <https://man.openbsd.org>
+
+Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
