@@ -217,7 +217,7 @@ Das kann die Technik nicht allein planen, denn sie weiß nicht, welche Arbeit wa
 | E-Mail | 1 Tag | Notfallpostfach bei einem anderen Anbieter, Adresse steht auf der Karte | 2. |
 | Projektdaten | 2 Tage | Pläne der laufenden Wettbewerbe liegen als PDF auf einem verschlüsselten Datenträger im Tresor, jeden Freitag erneuert | 3. |
 | Zeichenprogramm | 3 Tage | Zwei Notebooks mit eigener Lizenz, die nicht im Netz hängen | 4. |
-| Gehälter | bis zum 27. des Monats | Die Bank wiederholt die Zahlung des Vormonats, abgerechnet wird später | 5. |
+| Gehälter | bis zum 27. des Monats | Mit Bank und Steuerbüro vorab vereinbart: Zahlung wie im Vormonat, abgerechnet wird später | 5. |
 | Website | 2 Wochen | Eine Seite beim Hoster mit Telefonnummer | 6. |
 
 Drei Dinge fallen beim Ausfüllen fast immer auf:
@@ -255,6 +255,7 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | | Unbenutzte VPN-Schlüssel entfernen | 11 |
 | | Notfallkonto ausprobieren | 17 |
 | | Rückrufregel proben, SPF und DMARC nachsehen | 15 |
+| | Konten außerhalb des Hauses durchgehen: Vertrag, zweiter Faktor, Weg zurück | 15 |
 | | Bestandene Angriffssimulationen wiederholen | 21 |
 | | Einen ganzen Server zurücksichern, Zeit messen | 16 |
 | **jährlich** | Risikoliste neu bewerten, mit der Leitung | 1 |

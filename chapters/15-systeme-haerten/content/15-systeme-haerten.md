@@ -344,13 +344,40 @@ Einmal im halben Jahr probt ihr die Regel. Bitte die Chefin, eine passende Mail 
 
 Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder nach sechs Tagen. Nenne allen eine Telefonnummer für diesen Fall und bedanke dich bei jedem Anruf. Danach: Rechner vom Netz trennen, aber *nicht* ausschalten, Passwort von einem sauberen Gerät aus ändern, laufende Sitzungen beenden. Wie es weitergeht, steht in Kapitel 22.
 
-## 15.8 Einmal richtig, dann immer gleich
+## 15.8 Konten außerhalb des Hauses
+
+Manche der wichtigsten Schlüssel liegen bei Firmen, deren Namen im Büro kaum jemand kennt. Wer das Konto beim Verwalter deiner Domain übernimmt, ändert einen einzigen DNS-Eintrag und bekommt ab dann eure Post. Damit lässt er sich bei fast jedem anderen Dienst ein neues Passwort schicken. Deine Firewall sieht davon nichts.
+
+Lege eine Liste an. Beim Planungsbüro hat sie sechs Zeilen:
+
+| Dienst | Wer ihn hat, kann | Vertragspartner | Verwalten dürfen | Zweiter Faktor | Weg zurück |
+|---|---|---|---|---|---|
+| Domain und DNS | Post und Website umleiten | das Büro | Chefin, Jonas | Sicherheitsschlüssel | Kundennummer und PIN im Umschlag |
+| Postfächer | alles lesen, überall Passwörter zurücksetzen | das Büro | Jonas | Sicherheitsschlüssel | zweiter Schlüssel im Tresor |
+| Internetanschluss, Telefon | Rufnummern umleiten | das Büro | Chefin | Kundenkennwort | Vertrag im Ordner |
+| Website beim Hoster | Besucher angreifen | das Büro, früher die Agentur | Jonas, Agentur | App | Wiederherstellungscodes im Umschlag |
+| Bank | Geld bewegen | das Büro | Chefin, Buchhaltung | Gerät der Bank | Filiale |
+| Passwortmanager | alles darüber | das Büro | alle, je eigenes Konto | Sicherheitsschlüssel | Notfallblatt im Umschlag |
+
+Geh jede Zeile mit fünf Fragen durch:
+
+1. **Wem gehört der Vertrag?** Auffallend oft steht dort eine Agentur oder jemand, der „das damals schnell eingerichtet hat“. Trennt ihr euch im Streit, gehört ihm eure Domain. Lass den Vertrag umschreiben.
+2. **An welche E-Mail-Adresse gehen die Meldungen?** Hängt das Konto der Domain an einer Adresse *unter* dieser Domain, sperrst du dich im Ernstfall doppelt aus. Nimm eine Adresse bei einem anderen Anbieter.
+3. **Wie kommt man ohne Passwort hinein?** Der Weg für „Passwort vergessen“ ist auch ein Weg für Angreifer. Eine SMS an eine Nummer, die sich beim Anbieter umleiten lässt, ist schwächer als ein Sicherheitsschlüssel. Frage auch, was die Hotline am Telefon verlangt.
+4. **Gibt es eine zweite Person?** Liegt Jonas im Krankenhaus, muss jemand anderes handeln können, mit einem *eigenen* Konto.
+5. **Lässt sich die Domain sperren?** Viele Verwalter bieten eine Sperre gegen Umzug und Änderung an. Schalte sie ein.
+
+**Beim Ausscheiden** arbeitest du dieselbe Liste ab. Konten außerhalb des Hauses kennt keine zentrale Anmeldung, und niemand sperrt sie automatisch. Entziehe den Zugang, beende laufende Sitzungen, ändere gemeinsam benutzte Passwörter und prüfe, ob Weiterleitungen im Postfach eingerichtet sind. Eine vergessene Weiterleitung schickt noch jahrelang Kopien nach draußen.
+
+> **Praxistipp:** Trage das Ablaufdatum deiner Domains in den Kalender ein und bezahle für mehrere Jahre im Voraus. Eine Domain, die wegen einer geplatzten Lastschrift frei wird, kann jeder kaufen, samt aller Post, die noch an sie geschickt wird.
+
+## 15.9 Einmal richtig, dann immer gleich
 
 Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen sich Unterschiede ein. Halte die Schritte deshalb in einem Skript oder in einem Werkzeug wie **Ansible** fest. Das hat drei Vorteile: Alle Systeme sind gleich, die Änderungen liegen in der Versionsverwaltung, und nach einem Vorfall baust du neu auf, statt zu reparieren. Die Hochschule in der Fallstudie nennt genau das als einen Grund, warum manches schnell wieder lief.
 
 Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
-## 15.9 Übung: Vorher und nachher
+## 15.10 Übung: Vorher und nachher
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
@@ -367,14 +394,18 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 
 **Teil D: Die eigene Post (30 Minuten).** Frage von deinem eigenen Rechner aus SPF und DMARC für deine Domain und für zwei Geschäftspartner ab. Schreibe dann die Rückrufregel für dein Büro oder deinen Verein und lass sie unterschreiben.
 
-**Teil E: Das gemeinsame Laufwerk (45 Minuten).** Richte auf `web` die Freigabe aus Abschnitt 15.6 ein. Damit sie nur auf der Maschine selbst erreichbar ist, ergänze im Abschnitt `[global]` die Zeilen `interfaces = lo` und `bind interfaces only = yes`. Führe den Beweis als Mira. Schließe dann das Projekt Nord und zeige, dass auch Jonas dort nichts mehr ändern kann. Entferne Samba am Ende wieder.
+**Teil E: Die Konten draußen (30 Minuten).** Fülle die Tabelle aus Abschnitt 15.8 für deine eigene Domain und dein wichtigstes Postfach aus. Probiere bei einem der beiden den Weg zurück wirklich aus.
+
+**Teil F: Das gemeinsame Laufwerk (45 Minuten).** Richte auf `web` die Freigabe aus Abschnitt 15.6 ein. Damit sie nur auf der Maschine selbst erreichbar ist, ergänze im Abschnitt `[global]` die Zeilen `interfaces = lo` und `bind interfaces only = yes`. Führe den Beweis als Mira. Schließe dann das Projekt Nord und zeige, dass auch Jonas dort nichts mehr ändern kann. Entferne Samba am Ende wieder.
 
 <details>
 <summary>Lösungshinweise</summary>
 
 **Teil D:** Antwortet `dig` bei `_dmarc` gar nicht, gibt es keinen Eintrag, und jeder kann den Namen missbrauchen. Steht dort `p=none`, wird bisher nur beobachtet. Das ist ein guter Anfang, aber noch kein Schutz. Ein `~all` im SPF-Eintrag stuft fremde Server als verdächtig ein, ein `-all` als unzulässig.
 
-**Teil E:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `buero` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projekte` und `userdel -r mira`.
+**Teil E:** Ein häufiger Fund: Das Konto der Domain gehört einer Person, die ihr nicht mehr erreicht. Dann beginnt der Umzug des Vertrags heute, denn er kann Wochen dauern.
+
+**Teil F:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `buero` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projekte` und `userdel -r mira`.
 
 </details>
 
@@ -383,10 +414,11 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 - Vorher und Nachher stehen in Zahlen nebeneinander.
 - Du kannst dich nach der Härtung noch anmelden, ein Konto außerhalb der Gruppe `ssh-nutzer` nicht.
 - Ein Neustart ändert nichts am Ergebnis.
+- Du weißt, wem deine Domain gehört und wie du ohne Passwort an ihr Konto kommst.
 - Du kennst die DMARC-Stufe deiner Domain, und die Rückrufregel hängt unterschrieben dort, wo überwiesen wird.
 - Mira kann in einem fremden Projekt lesen, aber nichts ändern, umbenennen oder löschen.
 
-## 15.10 Zusammenfassung
+## 15.11 Zusammenfassung
 
 - Härten heißt weglassen, was nicht gebraucht wird, und begrenzen, was bleibt.
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
@@ -394,6 +426,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 - Rechte nur so weit, wie die Aufgabe reicht.
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
+- Die Konten für Domain, Post und Anschluss gehören dem Büro, haben einen zweiten Faktor und einen geprüften Weg zurück.
 - SPF, DKIM und DMARC schützen den eigenen Namen, die Rückrufregel schützt das Geld.
 
 ### Kontrollfragen
@@ -402,7 +435,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 2. Ein Kollege geht. Du sperrst sein Passwort mit `passwd -l`. Reicht das?
 3. Was ist gefährlicher: ein Server mit Lynis-Index 60 oder einer, der noch nie gemessen wurde?
 4. Ein Lieferant teilt per Mail eine neue Bankverbindung mit. Absender und DMARC stimmen. Was tust du?
-5. Warum bekommt auch die Chefin nicht überall Schreibrechte?
+5. Warum ist das Konto beim Verwalter der Domain wertvoller als das Passwort des Webservers?
+6. Warum bekommt auch die Chefin nicht überall Schreibrechte?
 
 <details>
 <summary>Antworten</summary>
@@ -411,7 +445,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 2. Nein. Mit einem SSH-Schlüssel kann er sich womöglich weiterhin anmelden. Zusätzlich braucht es ein Ablaufdatum für das Konto oder das Entfernen des Schlüssels, dazu das Ende laufender Sitzungen und Zugänge bei anderen Diensten.
 3. Das lässt sich nicht sagen, denn vom zweiten weißt du nichts. Der Wert der Messung liegt im Wissen, nicht in der Zahl.
 4. Zurückrufen, unter der Nummer aus dem eigenen Adressbuch. DMARC belegt nur, dass die Mail aus dem Postfach des Lieferanten kommt. Ob dort noch der Lieferant sitzt, belegt es nicht.
-5. Ein Schadprogramm in ihrem Konto dürfte sonst alles ändern. Rechte richten sich nach der Aufgabe, nicht nach dem Rang.
+5. Wer die Domain umleitet, bekommt die Post und kann damit Passwörter bei anderen Diensten zurücksetzen. Vom Webserver aus kommt man nicht so weit.
+6. Ein Schadprogramm in ihrem Konto dürfte sonst alles ändern. Rechte richten sich nach der Aufgabe, nicht nach dem Rang.
 
 </details>
 
