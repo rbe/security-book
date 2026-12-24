@@ -1,4 +1,4 @@
-# Kapitel 6: Das Passwort an der Pinnwand
+# Das Passwort an der Pinnwand
 
 **Lernziel:** Nach diesem Kapitel kannst du dein WLAN so einrichten, dass Besuch ins Internet kommt, aber nicht an deine Geräte. Und du kannst es mit zwei Telefonen beweisen.
 
@@ -6,7 +6,7 @@
 
 > **Zum Stand:** Die Schritte folgen den Empfehlungen des Bundesamts für Sicherheit in der Informationstechnik (BSI) und einer Anleitung für die FRITZ!Box, abgerufen am 24. Dezember 2026. An einem echten Router wurden sie für dieses Kapitel nicht ausprobiert. Bei deinem Gerät können die Menüs anders heißen.
 
-## 6.1 Die Strickanleitung
+## Die Strickanleitung
 
 Am Montagmorgen liegt im Drucker des Planungsbüros eine Strickanleitung. Zopfmuster, Größe 38, vier Seiten. Mira fragt herum. Niemand strickt.
 
@@ -16,7 +16,7 @@ Alle lachen, bis Mira fragt: „Was hat es denn noch gefunden?“ Im selben Netz
 
 Abends steht Mira in ihrer eigenen Küche vor dem Kühlschrank. Dort hängt auch ein Zettel.
 
-## 6.2 Was so ein Passwort öffnet
+## Was so ein Passwort öffnet
 
 Der **Router** (router) ist der Kasten, der deine Wohnung mit dem Internet verbindet. Meist steht er im Flur und blinkt. Er spannt auch das **WLAN** (Wi-Fi) auf, das Funknetz, in dem sich deine Geräte treffen.
 
@@ -35,7 +35,7 @@ Durch die Wand geht so ein Funknetz übrigens auch. Der Nachbar muss nicht einma
 
 **Probier es aus:** Zähle, wem du dein Passwort in den letzten Jahren gegeben hast. Fang bei den Handwerkern an. Mira kommt auf elf und hört dann auf.
 
-## 6.3 Zwei Passwörter, die ständig verwechselt werden
+## Zwei Passwörter, die ständig verwechselt werden
 
 Zu deinem Router gehören zwei Passwörter. Beide stehen oft auf demselben Aufkleber auf der Rückseite, und das macht es nicht leichter.
 
@@ -62,7 +62,7 @@ Vier Dinge stellst du dort ein. Suche in den Menüs nach den Wörtern in der rec
 
 **WPA2** und **WPA3** (Wi-Fi Protected Access) sind die Namen der Verfahren. Mehr musst du darüber hier nicht wissen, nur wiedererkennen. Steht beides gemeinsam zur Auswahl, nimm das. Dann kommen auch ältere Geräte noch hinein.
 
-> **Praxistipp:** Schreib das neue Router-Passwort sofort in deinen Passwortmanager (Kapitel 2). Du brauchst es vielleicht erst in zwei Jahren wieder, und dann an einem Abend, an dem das Internet nicht geht.
+> **Praxistipp:** Schreib das neue Router-Passwort sofort in deinen Passwortmanager (Kapitel @ein-passwort). Du brauchst es vielleicht erst in zwei Jahren wieder, und dann an einem Abend, an dem das Internet nicht geht.
 
 ### Und das WLAN-Passwort selbst?
 
@@ -70,17 +70,17 @@ Hier zählt die Länge. Das BSI empfiehlt mindestens 20 Zeichen ohne Zusammenhan
 
 Ein neues Passwort heißt: Jedes Gerät muss es einmal neu bekommen, auch der Drucker, die Waage und der Lautsprecher im Bad. Das ist lästig, und deshalb schieben es alle auf. Mit dem nächsten Abschnitt musst du es nur noch ein einziges Mal tun.
 
-## 6.4 Ein eigenes Netz für den Besuch
+## Ein eigenes Netz für den Besuch
 
 Fast jeder neuere Router kann zwei WLANs gleichzeitig aufspannen. Das eine ist dein **Heimnetz** (home network). Das andere heißt **Gastnetz** (guest network), im Menü oft *Gastzugang*. Es führt ins Internet und sonst nirgendwohin.
 
 ![Aus dem Heimnetz führen Wege zu den eigenen Geräten und ins Internet, aus dem Gastnetz nur ins Internet](../images/zwei-netze.svg)
 
-*Abbildung 6.1: Ein Router, zwei Netze. Der Besuch kommt ins Internet, aber nicht zu deinem Drucker.*
+*Abbildung: Ein Router, zwei Netze. Der Besuch kommt ins Internet, aber nicht zu deinem Drucker.*
 
 So richtest du es ein [3]:
 
-1. Öffne die Einstellungen des Routers wie in Abschnitt 6.3.
+1. Öffne die Einstellungen des Routers wie in Abschnitt @zwei-passwörter-die-ständig-verwechselt-werden.
 2. Suche unter *WLAN* nach *Gastzugang* oder *Gastnetz* und schalte ihn ein.
 3. Gib ihm einen Namen, an dem du ihn erkennst, der aber nicht verrät, wer hier wohnt. „Gast bei Familie Krause, 2. Stock links“ ist freundlich, aber zu viel.
 4. Vergib ein eigenes langes Passwort. Es darf nicht das vom Heimnetz sein.
@@ -101,7 +101,7 @@ Bei den smarten Geräten gibt es einen Haken. Steckst du sie ins Gastnetz, sind 
 
 Probier es zuerst mit einem einzigen Gerät. Manche Haushaltsgeräte lassen sich nur bedienen, wenn dein Telefon im selben Netz ist.
 
-## 6.5 Weitergeben ohne Pinnwand
+## Weitergeben ohne Pinnwand
 
 Zwanzig zufällige Zeichen diktiert niemand gern über den Kaffeetisch. Es geht einfacher:
 
@@ -113,7 +113,7 @@ Und der Zettel an der Wand? Das BSI rät davon ab, Zugangsdaten irgendwo auszuh�
 
 > **Merksatz:** Das Passwort vom Heimnetz bekommt, wer bei dir wohnt. Alle anderen bekommen das vom Gastnetz.
 
-## 6.6 Im Netz der anderen
+## Im Netz der anderen
 
 Unterwegs bist *du* der Gast: im Café, im Hotel, im Zug. Du weißt nicht, wer das WLAN betreibt und wer noch darin sitzt. Auch der Name beweist nichts, denn jeder kann sein eigenes Netz „Hotel-WLAN“ nennen [6].
 
@@ -124,11 +124,11 @@ Vier Gewohnheiten genügen für den Alltag:
 3. **Warnt der Browser vor der Seite, brich ab.** Klick die Warnung nicht weg, auch wenn der Zug gleich in den Tunnel fährt.
 4. **Vergiss fremde Netze wieder.** In den WLAN-Einstellungen heißt das *Netz vergessen* oder *Netzwerk ignorieren*. Sonst verbindet sich dein Telefon beim nächsten Mal von selbst, auch mit einem fremden Netz, das nur genauso heißt.
 
-## 6.7 Übung: Der Beweis mit zwei Telefonen
+## Übung: Der Beweis mit zwei Telefonen
 
 Dass das Gastnetz eingeschaltet ist, weißt du. Ob es wirklich trennt, weißt du noch nicht. Das prüfst du jetzt.
 
-**Schritt 1: Einrichten (30 Minuten).** Stelle die vier Dinge aus Abschnitt 6.3 ein und richte das Gastnetz aus Abschnitt 6.4 ein.
+**Schritt 1: Einrichten (30 Minuten).** Stelle die vier Dinge aus Abschnitt @zwei-passwörter-die-ständig-verwechselt-werden ein und richte das Gastnetz aus Abschnitt @ein-eigenes-netz-für-den-besuch ein.
 
 **Schritt 2: Vorhersagen (2 Minuten).** Lege zwei Telefone nebeneinander, deines im Heimnetz und ein zweites im Gastnetz. Schalte am zweiten den Mobilfunk und Bluetooth aus, sonst mogelt es: Es käme an deinem WLAN vorbei ins Internet oder zum Lautsprecher. Decke in der Tabelle die beiden rechten Spalten ab und schreib auf, was du erwartest.
 
@@ -161,7 +161,7 @@ Hast du keinen Drucker im WLAN, nimm für Versuch 2 einen Lautsprecher oder Fern
 - Du kommst mit dem neuen Router-Passwort in die Einstellungen, und es steht im Passwortmanager.
 - Du kannst sagen, wer das Passwort für das Heimnetz kennt, und die Liste ist kurz.
 
-## 6.8 Zusammenfassung
+## Zusammenfassung
 
 - Wer dein WLAN-Passwort hat, steht in deinem Flur.
 - Router-Passwort und WLAN-Passwort sind zwei verschiedene Schlüssel.
@@ -189,15 +189,15 @@ Hast du keinen Drucker im WLAN, nimm für Versuch 2 einen Lautsprecher oder Fern
 
 ### Neue Begriffe
 
-Router, WLAN, WPA2, WPA3, Heimnetz, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel 40).
+Router, WLAN, Heimnetz, Gastnetz. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
-Mira hat ihren Zettel weggeworfen. Auf dem Laufwerk im Flur liegen jetzt die Fotos aus neun Jahren, gut geschützt vor dem Tablet des Nachbarn. Dann fällt ihr ein, dass es davon genau eine Kopie gibt. Darum geht es in Kapitel 7.
+Mira hat ihren Zettel weggeworfen. Auf dem Laufwerk im Flur liegen jetzt die Fotos aus neun Jahren, gut geschützt vor dem Tablet des Nachbarn. Dann fällt ihr ein, dass es davon genau eine Kopie gibt.
 
-Willst du wissen, wie Jonas das im Büro mit vielen Geräten löst, lies später Kapitel 17.
+Willst du wissen, wie Jonas das im Büro mit vielen Geräten löst, lies später Kapitel @wlan. Wie ein Büro seine Daten sichert, steht in Kapitel @datensicherung.
 
-## Quellen
+## Quellen {-}
 
 1. BSI: Sicherheitstipps für privates und öffentliches WLAN, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Router-WLAN-VPN/Sicherheitstipps-fuer-privates-und-oeffentliches-WLAN/sicherheitstipps-fuer-privates-und-oeffentliches-wlan_node.html>
 2. BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>

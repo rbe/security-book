@@ -94,6 +94,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @kryptografie*
 
+**Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
+
 **Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @recht-und-labor*
 
 **Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @haeufige-angriffe*
@@ -107,6 +109,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### D
 
 **Datenabfluss** (exfiltration). Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz. *Kapitel @angriffe-simulieren*
+
+**Datenleck** (data breach). Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern. *Kapitel @ein-passwort*
 
 **Datenminimierung** (data minimisation). Nur so viele Daten verarbeiten, wie der Zweck verlangt. *Kapitel @datenschutz*
 
@@ -160,6 +164,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Errata** (errata). Nummerierte Korrekturen zu einer OpenBSD-Version. *Kapitel @schwachstellen*
 
+**Ersatzcode** (recovery code). Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist. *Kapitel @ein-passwort*
+
 **EUVD** (European Vulnerability Database). Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA. *Kapitel @schwachstellen*
 
 **Exploit** (exploit). Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt. *Kapitel @angriffe-simulieren*
@@ -180,7 +186,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### G
 
-**Gastnetz** (guest network). Eigene Zone für Besucher, die nur ins Internet dürfen. *Kapitel @wlan*
+**Gastnetz** (guest network). Eigenes Netz für Besucher, das nur ins Internet führt. *Kapitel @pinnwand*
 
 **Gateway** (gateway). Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll. *Kapitel @netzwerk-und-kommandozeile*
 
@@ -207,6 +213,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Härtung** (hardening). Entfernen und Einschränken von allem, was ein System nicht braucht. *Kapitel @systeme-haerten*
 
 **Hashfunktion** (hash function). Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt. *Kapitel @kryptografie*
+
+**Heimnetz** (home network). Netz für die Geräte der Menschen, die in einer Wohnung leben. *Kapitel @pinnwand*
 
 **Host-Firewall** (host-based firewall). Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone. *Kapitel @host-firewalls*
 
@@ -264,6 +272,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Man-in-the-Middle-Angriff** (man-in-the-middle attack). Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung. *Kapitel @kryptografie*
 
+**Masterpasswort** (master password). Das eine Passwort, das den Passwortmanager öffnet. *Kapitel @ein-passwort*
+
 **Mehr-Faktor-Authentisierung** (multi-factor authentication). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Kapitel @vpn*
 
 **Metadaten** (metadata). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Kapitel @netzverkehr-analysieren*
@@ -314,9 +324,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Paketweiterleitung** (IP forwarding). Einstellung, die einen Rechner zum Router macht. *Kapitel @pf-einrichten*
 
-**Passkey** (passkey). FIDO2-Zugang, der ein Passwort ersetzt, gespeichert auf einem Sicherheitsschlüssel, Telefon oder Rechner. *Kapitel @kryptografie*
+**Passkey** (passkey). Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert. *Kapitel @ein-passwort*
 
 **Password Spraying** (password spraying). Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift. *Kapitel @haeufige-angriffe*
+
+**Passwortmanager** (password manager). Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt. *Kapitel @ein-passwort*
 
 **Passwortraten** (password guessing). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Kapitel @angriffe-simulieren*
 
@@ -330,7 +342,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Kapitel @pf-betreiben*
 
-**Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten zu kommen. *Kapitel @haeufige-angriffe*
+**Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Kapitel @eilige-mail*
 
 **Port** (port). Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet. *Kapitel @netzwerk-und-kommandozeile*
 
@@ -368,6 +380,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Route** (route). Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Kapitel @netzwerk-und-kommandozeile*
 
+**Router** (router). Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet. *Kapitel @pinnwand*
+
 **RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Kapitel @datensicherung*
 
 **RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Kapitel @datensicherung*
@@ -387,6 +401,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Kapitel @owasp*
 
 **Schadsoftware** (malware). Programm, das gegen den Willen des Besitzers arbeitet. *Kapitel @haeufige-angriffe*
+
+**Schockanruf** (shock call). Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt. *Kapitel @eilige-mail*
 
 **Schutzbedarf** (protection requirement). Einstufung, wie schwer eine Verletzung der Schutzziele wöge. *Kapitel @sicherheit-als-prozess*
 
@@ -427,6 +443,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Software-Lieferkette** (software supply chain). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Kapitel @owasp*
 
 **Sollwert** (target value). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Kapitel @datenschutz*
+
+**Sperr-Notruf** (card blocking hotline). Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen. *Kapitel @eilige-mail*
 
 **Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel @kryptografie*
 
@@ -512,6 +530,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **WireGuard**. Schlankes VPN-Protokoll mit festen, modernen Verfahren. *Kapitel @vpn*
 
+**WLAN** (Wi-Fi). Funknetz, über das sich Geräte ohne Kabel verbinden. *Kapitel @pinnwand*
+
 **WPA2** (Wi-Fi Protected Access 2). Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen. *Kapitel @wlan*
 
 **WPA3** (Wi-Fi Protected Access 3). Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen. *Kapitel @wlan*
@@ -543,6 +563,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zustandsverfolgung** (stateful inspection). Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch. *Kapitel @firewalls-planen*
 
 **Zweckbindung** (purpose limitation). Daten werden nur für den Zweck benutzt, der vor dem Sammeln festgelegt wurde. *Kapitel @datenschutz*
+
+**Zwei-Faktor-Anmeldung** (two-factor authentication). Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon. *Kapitel @ein-passwort*
 
 ## Selbsttest: Zwölf Paare zum Verwechseln
 

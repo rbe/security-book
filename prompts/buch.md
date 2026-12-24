@@ -7,7 +7,7 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 |---|---|
 | 1 | `00-buchplan.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures and glossary |
-| 3 | chapters @sicherheit-als-prozess to @reagieren, each from `kapitel/LABEL.md` |
+| 3 | chapters @nichts-zu-holen to @reagieren, each from `kapitel/LABEL.md` |
 | 4 | chapter @glossar, the glossary |
 | 5 | checked commands and sources, no open marks |
 | 6 | a book read from start to end, and a list of larger changes |
@@ -15,9 +15,10 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 # Part A: for every step
 
 ## Goal
-The book teaches IT security in German. Its readers are administrators and technically
-skilled people in universities, small companies and home labs. They know basic
-networking (IP address, port, router) but have no security training. After reading it,
+The book teaches IT security in German. Part I is for everybody who uses a computer, a phone and
+Wi-Fi. The readers of parts II and III are administrators and technically skilled people in
+universities, small companies and home labs. They know basic networking (IP address, port,
+router) but have no security training. After reading it,
 they can plan, secure and test their own network. Each chapter brings them to a goal
 they can test: they can do something new, and they can prove that it works.
 
@@ -44,7 +45,11 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 ## Chapters
 | Label | Title |
 |---|---|
-| | **Teil I: Sicher im Alltag** (no chapters yet) |
+| | **Teil I: Sicher im Alltag** (more chapters are planned) |
+| `nichts-zu-holen` | Bei mir ist doch nichts zu holen |
+| `ein-passwort` | Ein Passwort für alles |
+| `eilige-mail` | Die Mail, die es eilig hat |
+| `pinnwand` | Das Passwort an der Pinnwand |
 | | **Teil II: Das kleine Büro** |
 | `sicherheit-als-prozess` | Sicherheit als Prozess |
 | `recht-und-labor` | Recht, Erlaubnis und Labor |
@@ -72,7 +77,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `reagieren` | Reagieren und verbessern |
 | `glossar` | Glossar |
 
-The way through the book: understand (up to `haeufige-angriffe`), see (`netzverkehr-analysieren`
+Part I stands on its own. The way through parts II and III: understand (up to `haeufige-angriffe`), see (`netzverkehr-analysieren`
 and `nmap`), protect (`firewalls-planen` to `zentrale-anmeldung`), then monitor, test and
 respond. The label is also the name of the chapter's file in `kapitel/` and of its folder: the
 text is `chapters/LABEL/content/LABEL.md`.
@@ -136,6 +141,19 @@ A measure without proof is a hope. Every measure ends with a proof (*Nachweis*),
 expected result is written down before the test, and every test that should fail has a
 counter-check (*Gegenprobe*) that should succeed.
 
+## Rules for part I
+- The reader uses a computer, a phone and Wi-Fi at home and has never opened a command line.
+- No command line, no lab, and no technical term that the reader does not need to find a menu.
+  English names appear only for such terms.
+- The story is seen through Mira, a colleague in the planning office who is not responsible for
+  IT. Jonas appears only at the edge.
+- One idea per section, everyday comparisons, dry humour.
+- No long menu paths, because every maker names its menus differently. Give the words to look for.
+- A chapter is short: one evening, exercise included.
+- The proof needs only what a household has: a second phone, a private window, a relative.
+- Every step that can lock the reader out comes with a way back.
+- Take advice from the BSI, the police and the Verbraucherzentrale.
+
 ## People and places
 - An invented planning office (*Planungsbüro*) with twelve staff. Jonas looks after its IT
   on the side. *Die Chefin* decides and pays. An external service provider looked after
@@ -143,7 +161,7 @@ counter-check (*Gegenprobe*) that should succeed.
 - The case study is the Akira attack on the Berliner Hochschule für Technik in February
   2024, from its public post-mortem report:
   <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter @hochschulnetz
-  and used again in 6, 16, 18, 19 and 22.
+  and used again in @haeufige-angriffe, @systeme-haerten, @zentrale-anmeldung, @ueberwachen and @angriffe-simulieren.
 
 ## The lab (built in chapter @recht-und-labor, used everywhere)
 | Machine | Role | Address |
@@ -175,7 +193,7 @@ counter-check (*Gegenprobe*) that should succeed.
 | Windows | 11 (25H2) and Server 2025 | GitHub's test machines. A temporary workflow is allowed; remove it afterwards |
 | macOS | 26 | the same |
 
-## The rule matrix (planned in 9, built in 10, extended later)
+## The rule matrix (planned in @firewalls-planen, built in @pf-einrichten, extended later)
 | No. | From | To | Allowed |
 |---|---|---|---|
 | 1 | LAN | firewall | SSH |
@@ -234,7 +252,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 24 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 28 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -283,7 +301,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 24 chapters in order, each with all eight details.
+1. The plan has all 28 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -441,7 +459,7 @@ Run the commands while you write, and mark what you could not run.
 - **Sources** are those of the first edition.
 
 ## House style
-Every chapter has this shape:
+Every chapter has this shape. In part I, a chapter without new terms leaves out that list:
 
 1. `# Titel`, then `**Lernziel:** Nach diesem Kapitel kannst du ...` and
    `**Voraussetzungen:** ...`.

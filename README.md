@@ -1,10 +1,12 @@
 # IT-Sicherheit für das eigene Netz
 
-Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in Hochschulen, kleinen Firmen und Heimlaboren. Das Hauptbeispiel ist pf auf OpenBSD, dazu kommen Linux, Windows und macOS.
+Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die Rechner, Telefon und WLAN benutzen, „Das kleine Büro“ und „Netze und Server“ für Administratoren und technisch versierte Leser in Hochschulen, kleinen Firmen und Heimlaboren. Das Hauptbeispiel ist pf auf OpenBSD, dazu kommen Linux, Windows und macOS.
 
 ## Stand
 
-- Alle 24 Kapitel sind geschrieben. Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
+- 28 Kapitel sind geschrieben, 40 sind geplant. Teil I hat vier Kapitel, weitere folgen. Die Kapitel der Teile II und III werden noch nach Lesern aufgeteilt.
+- Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit einem echten Router und mit Konten bestimmter Anbieter sind sie nicht ausprobiert.
+- Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
@@ -55,7 +57,6 @@ chapters/pf-einrichten/
 | `chapters/order.txt` | Reihenfolge der Kapitel und die Teile des Buchs |
 | `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
-| `drafts/` | Entwürfe für neue Kapitel. Sie sind noch nicht Teil des gebauten Buchs |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt |
 | `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
 

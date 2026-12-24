@@ -402,7 +402,7 @@ Wiederhole das zu Hause oder im Büro mit deinem eigenen Rechner und deinem Rout
 
 ### Neue Begriffe
 
-Social Engineering, Phishing, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, Password Spraying, Credential Stuffing, ARP, ARP-Spoofing, DNS-Spoofing, DNSSEC, Pufferüberlauf, Zero-Day-Lücke, Denial of Service, DDoS, Botnetz. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Social Engineering, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, Password Spraying, Credential Stuffing, ARP, ARP-Spoofing, DNS-Spoofing, DNSSEC, Pufferüberlauf, Zero-Day-Lücke, Denial of Service, DDoS, Botnetz. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
