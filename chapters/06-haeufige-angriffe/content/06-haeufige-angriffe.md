@@ -32,6 +32,22 @@ Die vielen Namen lassen sich nach einer einzigen Frage ordnen: *Was wird überli
 
 Eine Firewall arbeitet vor allem beim Weg. Sie entscheidet, wer überhaupt mit wem sprechen darf. Eine erlaubte Verbindung lässt sie durch, auch wenn am anderen Ende ein gestohlenes Passwort eingetippt wird.
 
+### Dieselben Angriffe im OSI-Modell
+
+Die technischen Angriffe lassen sich auch nach den Schichten aus Abschnitt 4.2 ordnen. Das hilft bei der Auswahl der Abwehr, denn eine Maßnahme sieht nur ihre eigene Schicht und die darunter.
+
+| OSI-Schicht | Angriffe | Was dort hilft |
+|---|---|---|
+| 7 bis 5: **Anwendung** | Injection, XSS, DNS-Spoofing, Brute Force, teure Anfragen | Updates, geprüfte Eingaben, zweiter Faktor, Webproxy |
+| 4: **Transport** | halb geöffnete Verbindungen (DoS) | Paketfilter mit Verbindungsgrenzen |
+| 3: **Vermittlung** | gefälschte Absenderadressen, volle Leitung (DDoS) | Paketfilter, Anbieter |
+| 2: **Sicherung** | ARP-Spoofing, falsches WLAN | VLANs, Schutzfunktionen im Switch, 802.1X |
+| 1: **Bitübertragung** | gezogenes Kabel, gestörter Funk | verschlossener Schrank, zweite Leitung |
+
+Eine Zuordnung ist nicht immer eindeutig. Ein Pufferüberlauf kann in jedem Programm stecken, das Daten aus dem Netz verarbeitet, auch in dem Teil des Betriebssystems, der TCP oder WLAN spricht. Und Phishing fehlt in der Tabelle, weil es den Menschen trifft. Für ihn hat das Modell keine Schicht.
+
+### Welche Stelle gibt am häufigsten nach?
+
 Welche Stelle am häufigsten nachgibt, ändert sich. Der Jahresbericht DBIR von Verizon führte 2026 zum ersten Mal ausgenutzte Schwachstellen als häufigsten Einstieg, mit 31 Prozent der untersuchten Einbrüche. In den Jahren davor lagen gestohlene Zugangsdaten vorn [1, 3]. Aus solchen Zahlen kannst du nicht ablesen, was *dein* Netz trifft. Sie zeigen aber, dass du dich nicht auf eine der fünf Stellen beschränken kannst.
 
 ## 6.3 Angriffe auf Menschen

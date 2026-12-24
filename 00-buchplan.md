@@ -36,10 +36,10 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 ### Kapitel 4: Netzwerk und Kommandozeile
 - Datei: chapters/04-netzwerk-und-kommandozeile/content/04-netzwerk-und-kommandozeile.md
 - Lernziel: Der Leser kann auf jedem der vier Systeme Adressen, Routen, offene Ports und zugehörige Prozesse anzeigen.
-- Inhalte: Schichtenmodell, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]
+- Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]
 - Voraussetzungen: Kapitel 2
 - Übung: Alle lauschenden Dienste des eigenen Rechners und einer Labormaschine auflisten und jeden Dienst als nötig oder unnötig einstufen
-- Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
+- Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-modell.svg stellt die sieben OSI-Schichten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
 - Umfang: 20 Seiten
 
 ### Kapitel 5: Kryptografie verstehen und anwenden
@@ -54,7 +54,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 ### Kapitel 6: Häufige Angriffe verstehen
 - Datei: chapters/06-haeufige-angriffe/content/06-haeufige-angriffe.md
 - Lernziel: Der Leser kann die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und die passende Maßnahme finden.
-- Inhalte: fünf Ansatzpunkte; Phishing und seine Varianten, Schadsoftware, Erpressung, ClickFix; Brute Force, Password Spraying, Credential Stuffing; Man-in-the-Middle durch ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte; Pufferüberlauf, Injection und XSS, Zero-Day, Lieferkette; DoS und DDoS; je Angriff Ablauf, Anzeichen, Schutz und Verweis auf das Kapitel mit der Abwehr, ohne Anleitungen zum Durchführen
+- Inhalte: fünf Ansatzpunkte, Zuordnung zu den OSI-Schichten; Phishing und seine Varianten, Schadsoftware, Erpressung, ClickFix; Brute Force, Password Spraying, Credential Stuffing; Man-in-the-Middle durch ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte; Pufferüberlauf, Injection und XSS, Zero-Day, Lieferkette; DoS und DDoS; je Angriff Ablauf, Anzeichen, Schutz und Verweis auf das Kapitel mit der Abwehr, ohne Anleitungen zum Durchführen
 - Voraussetzungen: Kapitel 1, 4, 5
 - Übung: Sechs Fälle einem Angriff zuordnen, die Hardwareadresse des Gateways als Normalzustand festhalten, eine Angriffsliste für das eigene Netz mit Nachweisen ausfüllen
 - Diagramme: ansatzpunkte.svg ordnet die Angriffe den fünf Stellen zu; je ein Diagramm zeigt den Ablauf von phishing, erpressung, passwortangriffe, mitm, arp-spoofing, dns-spoofing, falsches-wlan, pufferueberlauf, einschleusen, zero-day, lieferkette und ddos, weil Wege und Reihenfolgen als Text schwer zu verfolgen sind
@@ -280,7 +280,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - **Kapitel 1:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
 - **Kapitel 2:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
 - **Kapitel 3:** siehe `chapters/24-glossar/scripts/glossary.txt`
-- **Kapitel 4:** Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
+- **Kapitel 4:** OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
 - **Kapitel 5:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority), Vertrauenskette (chain of trust), TLS (TLS), SSH-Schlüssel (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack)
 - **Kapitel 6:** Social Engineering (social engineering), Phishing (phishing), Schadsoftware (malware), Erpressungssoftware (ransomware), ClickFix (ClickFix), Brute Force (brute force), Password Spraying (password spraying), Credential Stuffing (credential stuffing), ARP (Address Resolution Protocol), ARP-Spoofing (ARP spoofing), DNS-Spoofing (DNS spoofing), DNSSEC (DNS Security Extensions), Pufferüberlauf (buffer overflow), Zero-Day-Lücke (zero-day), Denial of Service (DoS), DDoS (distributed denial of service), Botnetz (botnet)
 - **Kapitel 7:** Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter (display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata)

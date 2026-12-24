@@ -16,6 +16,7 @@
 2|Sicherungspunkt|snapshot|Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung.
 2|Hypervisor|hypervisor|Software, die virtuelle Maschinen betreibt und voneinander trennt.
 2|Container|container|Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen.
+4|OSI-Modell|OSI model|Einteilung der Aufgaben im Netz in sieben Schichten, von der Bitübertragung (1) bis zur Anwendung (7).
 4|Port|port|Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet.
 4|Protokoll|protocol|Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung.
 4|TCP-Handshake|TCP handshake|Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.

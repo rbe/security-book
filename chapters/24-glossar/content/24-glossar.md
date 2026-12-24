@@ -292,6 +292,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel 5*
 
+**OSI-Modell** (OSI model). Einteilung der Aufgaben im Netz in sieben Schichten, von der Bitübertragung (1) bis zur Anwendung (7). *Kapitel 4*
+
 **OWASP** (Open Worldwide Application Security Project). Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10. *Kapitel 21*
 
 ### P

@@ -23,6 +23,9 @@ them.
 - 6.2 Fünf Stellen, an denen Angriffe ansetzen
   Human, account, path, program, availability. The DBIR figure on the first way in, with its
   limits.
+  - Dieselben Angriffe im OSI-Modell
+    A table: layer, attacks, what helps there. Phishing has no layer.
+  - Welche Stelle gibt am häufigsten nach?
 - 6.3 Angriffe auf Menschen
   - Phishing
     The false page passes the input on at once. A table of variants: spear phishing, smishing,
