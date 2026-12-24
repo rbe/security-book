@@ -3,10 +3,10 @@
 Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten,
-  die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen und dein
-  Büro gegen betrügerische E-Mails wappnen.
+  die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen,
+  Windows-Arbeitsplätze absichern und dein Büro gegen betrügerische E-Mails wappnen.
 - **Prerequisites:** Kapitel 4, 5 und 13.
-- **Length:** about 2,000 words
+- **Length:** about 5,500 words
 
 ## Opening scene
 In the case from chapter 14, three servers had the same old local administrator account
@@ -58,9 +58,25 @@ with the same weak password. Whoever had it on the first had the other two for f
   Domain, mail, line, website, bank, password manager: a table with owner, administrators,
   second factor and way back. Five questions, and the list for leaving staff. Setting up
   cloud services is out of scope.
-- 15.9 Einmal richtig, dann immer gleich
+- 15.9 Windows-Arbeitsplätze
+  Measure, harden, measure again. Group SIDs instead of localised names.
+  - Vorher messen
+    Five commands and a table of good values.
+  - Ohne Administratorrechte arbeiten
+    Second account first, then take the rights away.
+  - Den Virenschutz prüfen, statt ihm zu glauben
+    EICAR test file (split in two strings). The status says "on" although an exclusion
+    covers the whole drive.
+  - Was Office nicht darf
+    One ASR rule, audit first. Office policies need the Enterprise editions of Microsoft 365.
+  - BitLocker und der Schlüssel, der woanders liegt
+    `FullyEncrypted` with `ProtectionStatus` off is no protection. Practise the recovery key
+    on a USB stick.
+  - LAPS: Kein Administratorpasswort zweimal
+  - Nachher messen
+- 15.10 Einmal richtig, dann immer gleich
   Configuration as text, Ansible as an outlook.
-- 15.10 Übung: Vorher und nachher
+- 15.11 Übung: Vorher und nachher
 
 ## Figures
 - `angriffsflaeche.svg`: Vor und nach der Härtung: Aus vielen
@@ -74,12 +90,13 @@ with the same weak password. Whoever had it on the first had the other two for f
 - Teil D: Die eigene Post (30 Minuten)
 - Teil E: Die Konten draußen (30 Minuten)
 - Teil F: Das gemeinsame Laufwerk (45 Minuten)
+- Teil G: Ein Windows-Arbeitsplatz (30 Minuten)
 
 ## New terms
 Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege),
 Rechteausweitung (privilege escalation), Setgid (setgid), Phishing (phishing), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework),
 DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and
-Conformance).
+Conformance), LAPS (Local Administrator Password Solution).
 
 ## Sources
 - Lynis, <https://cisofy.com/lynis/>
@@ -92,3 +109,11 @@ Conformance).
 - Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 - Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
 - BSI: Deepfakes, Gefahren und Gegenmaßnahmen, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
+- Microsoft: Administrator protection, <https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection>
+- EICAR: Anti-Malware Testfile, <https://www.eicar.org/download-anti-malware-testfile/>
+- Microsoft: Attack surface reduction rules reference, <https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference>
+- Microsoft: Device Encryption in Windows, <https://support.microsoft.com/help/4502379/windows-10-device-encryption>
+- Microsoft: BitLocker overview, <https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/>
+- Microsoft: Find your BitLocker recovery key, <https://support.microsoft.com/help/4530477/windows-10-finding-your-bitlocker-recovery-key>
+- Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
+- Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>

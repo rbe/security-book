@@ -216,6 +216,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### L
 
+**LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Kapitel 15*
+
 **Laterale Bewegung** (lateral movement). Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor. *Kapitel 13*
 
 **Lauschender Dienst** (listening service). Programm, das auf einem Port auf Verbindungen wartet. *Kapitel 4*

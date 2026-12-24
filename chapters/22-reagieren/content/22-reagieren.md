@@ -268,6 +268,7 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | | Abgelaufene Ausnahmen und Konten Ausgeschiedener entfernen | 14, 15 |
 | **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | 7 |
 | | Schwachstellenscan | 19 |
+| | Testdatei auf einem Arbeitsplatz: Schlägt der Virenschutz an? | 15 |
 | | Mappe für den Notbetrieb erneuern | 22 |
 | | Löschfristen prüfen: Wie alt ist der älteste Eintrag? | 3 |
 | | Jeden Alarm einmal absichtlich auslösen | 18 |
