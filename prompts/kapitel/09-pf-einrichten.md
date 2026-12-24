@@ -45,6 +45,11 @@ that allows remote access, and the office is forty minutes away.
     Also uRPF.
   - Adressen vergeben und Namen auflösen
     `dhcpd` and `unbound`.
+  - Der Weg vom Büro ins Internet
+    Rules 21 to 25 for DNS, time, web and mail, with `! <intern>`. For two weeks rule 20
+    allows and logs the rest; it stands first, so it only matches what no other rule covers.
+    Servers reach only DNS and their update sources, through a table. Say that port 443 stays
+    open.
   - Was bei IPv6 anders ist
     With the rules.
 - 9.7 Häufige Fehler
@@ -71,7 +76,7 @@ of rule order.
 ## Take care
 Run the rule set on the current OpenBSD release and test it from every zone. Mark what was
 only checked for syntax: in the first edition NAT and the other examples for a real internet
-line in 9.6, except the IPv6 rules.
+line in 9.6, except the IPv6 rules and rules 20 to 27.
 
 ## New terms
 Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table),

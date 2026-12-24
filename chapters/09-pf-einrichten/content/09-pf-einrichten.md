@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel 2, 7 und 8. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt 8.5.
 
-> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel 13. Das Regelwerk aus Abschnitt 9.4 und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt 9.6. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
+> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel 13. Das Regelwerk aus Abschnitt 9.4 und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt 9.6. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
 
 ## 9.1 Fünf Sekunden Stille
 
@@ -317,6 +317,69 @@ subnet 10.10.10.0 netmask 255.255.255.0 {
 ```
 
 Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel 8), erlaubst du Port 53 aus dem LAN nur zur Firewall und nicht ins Internet.
+
+### Der Weg vom Büro ins Internet
+
+Im Labor hat das LAN kein Ziel außerhalb. Im Büro steht an dieser Stelle fast überall eine Zeile, die alles hinauslässt. Auch der Anhang aus Kapitel 1 nahm diesen Weg. Grundsatz 3 aus Kapitel 8 verlangt mehr, und es sind überraschend wenige Regeln:
+
+```text
+post = "198.51.100.1"        # Mailserver deines Anbieters
+table <intern> const { 10/8, 172.16/12, 192.168/16 }
+
+# --- LAN ins Internet ---
+pass in on $lan inet proto { tcp udp } from $lan:network to ($lan) port 53     # (21)
+pass in on $lan inet proto udp from $lan:network to ($lan) port 123            # (22)
+pass in on $lan inet proto tcp from $lan:network to ! <intern> port { 80 443 } # (23)
+pass in on $lan inet proto udp from $lan:network to ! <intern> port 443        # (24)
+pass in on $lan inet proto tcp from $lan:network to $post port { 465 993 }     # (25)
+```
+
+Namen und Uhrzeit liefert die Firewall selbst (21, 22). Für die Uhrzeit braucht `ntpd` eine Zeile `listen on 10.10.10.1` in `/etc/ntpd.conf`. Das Web ist offen (23, 24), Post geht nur zum eigenen Anbieter (25). Das Ausrufezeichen heißt „alles außer“. Ohne `! <intern>` hättest du nebenbei das Gastnetz und jeden Webdienst in der DMZ für das LAN geöffnet, denn auch die sind „irgendwohin, Port 80“.
+
+Alles andere fällt auf `block log all`. Das trifft den Drucker, der beim Hersteller anruft, und das Schadprogramm, das auf Port 25 Werbung verschickt.
+
+**Und wenn dabei etwas kaputtgeht?** Das wird es. Irgendwo läuft ein Programm für Zeiterfassung, das Port 8443 braucht. Finde es, *bevor* du sperrst. Setze dafür zwei Wochen lang eine Zeile vor die anderen:
+
+```text
+pass in log on $lan inet from $lan:network to ! <intern>                       # (20)
+```
+
+Sie erlaubt alles und schreibt mit. Weil in pf die letzte passende Regel gewinnt, greift sie nur dort, wo keine der Regeln 21 bis 25 passt. Im Protokoll steht deshalb genau das, was du später sperren würdest:
+
+```console
+# tcpdump -n -e -ttt -r /var/log/pflog
+Dec 24 09:35:12.609919 rule 10/(match) pass in on vio0: 10.10.10.10.40076 > 198.51.100.1.25: S ...
+Dec 24 09:35:12.844835 rule 10/(match) pass in on vio0: 10.10.10.10.16483 > 198.51.100.1.8443: S ...
+```
+
+Zu jeder Zeile gibt es drei mögliche Antworten: eine neue Regel mit genau diesem Ziel, ein Programm, das niemand mehr braucht, oder ein Rechner, den du dir ansehen solltest. Danach löschst du Zeile 20, trägst die übrigen Nummern in die Matrix ein und prüfst:
+
+| Von | Nach | Port | Erwartet |
+|---|---|---|---|
+| `admin` | ein Server im Internet | 443 | open |
+| `admin` | der Mailserver des Anbieters | 993 | open |
+| `admin` | derselbe Mailserver | 25 | filtered |
+| `admin` | ein fremder DNS-Server | 53 | filtered |
+| `admin` | `web` | 80 | filtered |
+
+Verbindungen, die beim Laden schon bestanden, laufen weiter. In unserem Test blieb eine auf Port 8443 offen, obwohl die Regel dafür weg war. Beende sie mit `pfctl -F states`, wenn niemand gerade eine große Datei überträgt.
+
+**Server bekommen noch weniger.** `web` braucht Namen und seine Updates, sonst nichts. Wer dort einbricht, kann dann weder Werkzeuge nachladen noch Daten abliefern:
+
+```text
+table <updates> persist
+
+pass in on $dmz inet proto { tcp udp } from $web to ($dmz) port 53             # (26)
+pass in on $dmz inet proto tcp from $web to <updates> port { 80 443 }          # (27)
+```
+
+Die Tabelle füllst du nach dem Laden, und `cron` wiederholt es stündlich, weil sich Adressen ändern:
+
+```console
+# pfctl -t updates -T replace deb.debian.org security.debian.org
+```
+
+> **Vorsicht:** Port 443 bleibt offen, und dort versteckt sich moderne Schadsoftware am liebsten. Auch Browser können Namen verschlüsselt über Port 443 auflösen und umgehen so deinen DNS-Server. Diese Regeln machen es einem Angreifer schwerer und machen ihn sichtbarer. Aufhalten werden sie nicht jeden.
 
 ### Was bei IPv6 anders ist
 
