@@ -331,7 +331,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 ### Neue Begriffe
 
-VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

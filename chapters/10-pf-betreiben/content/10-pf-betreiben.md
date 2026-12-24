@@ -344,7 +344,7 @@ Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typi
 
 ### Neue Begriffe
 
-Anker, pflog, Verbindungsgrenze, Rückfallplan, CARP, pfsync. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Anker, pflog, Verbindungsgrenze, Rückfallplan, CARP, pfsync. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

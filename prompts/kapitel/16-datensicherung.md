@@ -72,7 +72,7 @@ with checksums and timed.
   a missing restic password and for an empty source.
 - Do not hide the exit code of `restic backup` behind a pipe.
 - `restic forget` with a single ID returns 0 although the server refuses. Compare the lists.
-- Chapter 17 brings the messages of the backup to a person. Chapter 21 has the restores in
+- Chapter 18 brings the messages of the backup to a person. Chapter 22 has the restores in
   its yearly plan.
 
 ## New terms

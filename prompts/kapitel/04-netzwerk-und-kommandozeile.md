@@ -59,7 +59,7 @@ The result is a rated list of the listening services on the reader's computer an
 - Schritt 6: Aufheben
 
 ## Take care
-Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapters 7 and 18
+Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapters 7 and 19
 build on it.
 
 ## New terms

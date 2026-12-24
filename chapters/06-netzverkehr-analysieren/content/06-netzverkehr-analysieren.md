@@ -10,7 +10,7 @@ Im Planungsbüro lädt die Projektsoftware seit Montag nicht mehr. Der Herstelle
 
 Am Mittwoch schneidet Jonas zehn Sekunden lang mit, was der Arbeitsplatzrechner sendet. Er sieht: Der Rechner fragt nach einem Verbindungsaufbau, und der Server lehnt sofort ab. Das Paket kommt also an, damit sind Kabel und Firewall aus dem Spiel. Auf dem Server wartet niemand mehr am richtigen Port. Ein Update hatte den Dienst abgeschaltet. Nach fünf Minuten läuft alles wieder.
 
-Ein **Mitschnitt** (packet capture) beendet Diskussionen, weil er zeigt, was wirklich über die Leitung geht. In diesem Kapitel lernst du, ihn anzufertigen und zu lesen. In Kapitel 10 suchst du damit Fehler in Firewallregeln, in Kapitel 17 Spuren von Angriffen.
+Ein **Mitschnitt** (packet capture) beendet Diskussionen, weil er zeigt, was wirklich über die Leitung geht. In diesem Kapitel lernst du, ihn anzufertigen und zu lesen. In Kapitel 10 suchst du damit Fehler in Firewallregeln, in Kapitel 18 Spuren von Angriffen.
 
 ## 6.2 Wo man messen muss
 
@@ -27,7 +27,7 @@ In einem modernen Netz schickt ein Switch jedes Paket nur an den Anschluss, für
 | Auf dem Client | Was er sendet und was ihn erreicht | „Kommt eine Antwort zurück?“ |
 | Auf der Firewall, je Schnittstelle | Allen Verkehr zwischen den Netzen | „Kommt es an, geht es wieder hinaus?“ |
 | Auf dem Server | Was ihn wirklich erreicht | „Liegt es am Netz oder am Dienst?“ |
-| An einem Spiegelanschluss des Switches | Kopie des Verkehrs anderer Anschlüsse | Dauerhafte Überwachung, Kapitel 17 |
+| An einem Spiegelanschluss des Switches | Kopie des Verkehrs anderer Anschlüsse | Dauerhafte Überwachung, Kapitel 18 |
 
 Aus dem Vergleich ergibt sich die Diagnose. Verlässt die Anfrage den Client, erscheint auf der inneren Seite der Firewall, aber nicht auf der äußeren, dann hat die Firewall sie verworfen.
 
@@ -304,7 +304,7 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 ### Neue Begriffe
 
-Paket, Mitschnitt, Mitschnittfilter, Anzeigefilter, Promiscuous Mode, Metadaten. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Paket, Mitschnitt, Mitschnittfilter, Anzeigefilter, Promiscuous Mode, Metadaten. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

@@ -147,7 +147,7 @@ Art. 5 DSGVO nennt die Grundsätze. Für jeden gibt es etwas, das du einstellen 
 | Datenminimierung | Felder weglassen, die du für den Zweck nicht brauchst |
 | Richtigkeit | Zeitabgleich, eindeutige Zuordnung von Geräten |
 | Speicherbegrenzung | Löschfrist, die ein Programm durchsetzt, nicht das Gedächtnis |
-| Integrität und Vertraulichkeit | Alles aus den Kapiteln 5 bis 18 |
+| Integrität und Vertraulichkeit | Alles aus den Kapiteln 5 bis 19 |
 | Rechenschaftspflicht | Du musst *belegen* können, dass du dich daran hältst |
 
 Der letzte Grundsatz macht den Nachweis zu deiner Aufgabe.
@@ -238,7 +238,7 @@ Wer mit Grundschutz++ arbeitet, findet dieselben Themen im Katalog wieder [19]:
 | Verschlüsselte Speicherung | 5.5, 15.3 und 16.4 | KONF.3.2, KONF.11.8, NOT.4.8 |
 | Pseudonymisieren, anonymisieren | 3.3 | ASST.3.7, ASST.3.8 |
 | Löschen | unten und 1.2 | ASST.7 |
-| Protokolle beschränken | 3.2 und 17.2 | DET.3.5 |
+| Protokolle beschränken | 3.2 und 18.2 | DET.3.5 |
 
 ### Wer darf was? Das Berechtigungskonzept
 
@@ -288,7 +288,7 @@ Führst du eine neue Software ein, stell also *vorher* die Frage, was sie von Ha
 
 ### Verträge mit Dienstleistern
 
-Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [7]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel 19. Er ersetzt ihn nicht.
+Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [7]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel 20. Er ersetzt ihn nicht.
 
 ### Das Löschkonzept
 
@@ -350,7 +350,7 @@ Spiele das einmal mit deinem eigenen Namen durch. Am Tag der ersten echten Anfra
 
 ### Wenn etwas passiert
 
-Eine Verletzung des Schutzes personenbezogener Daten ist binnen 72 Stunden zu melden, außer sie führt voraussichtlich nicht zu einem Risiko für die Betroffenen. Was dann zu tun ist, steht in Kapitel 21.
+Eine Verletzung des Schutzes personenbezogener Daten ist binnen 72 Stunden zu melden, außer sie führt voraussichtlich nicht zu einem Risiko für die Betroffenen. Was dann zu tun ist, steht in Kapitel 22.
 
 ## 3.6 Die Datenschutz-Folgenabschätzung
 
@@ -409,7 +409,7 @@ Die Datenschutzbeauftragte wird dabei um Rat gefragt, sofern es eine gibt. Wo es
 
 Bleibt das Risiko trotz aller Maßnahmen *hoch*, muss die Organisation *vor* dem Start die Aufsichtsbehörde fragen (Art. 36 DSGVO). Das ist ein Warnsignal. Meist ist es besser, das Vorhaben zu ändern.
 
-Eine DSFA ist nicht für die Ablage. Ändert sich das System oder die Bedrohung, prüfst du sie erneut. Der Jahresplan aus Kapitel 21 ist ein guter Ort für den Termin.
+Eine DSFA ist nicht für die Ablage. Ändert sich das System oder die Bedrohung, prüfst du sie erneut. Der Jahresplan aus Kapitel 22 ist ein guter Ort für den Termin.
 
 ### Ein Ausschnitt als Beispiel
 
@@ -759,7 +759,7 @@ Istwert: den ältesten Eintrag im Controller suchen *und* in den Ordnern für St
 
 ### Neue Begriffe
 
-Datenschutz, Informationelle Selbstbestimmung, Personenbezogene Daten, Besondere Kategorien personenbezogener Daten, Pseudonymisierung, Anonymisierung, DSGVO, BDSG, Zweckbindung, Datenminimierung, Gewährleistungsziel, Standard-Datenschutzmodell, SDM-Würfel, Referenzmaßnahmen-Katalog, Sollwert, Verzeichnis von Verarbeitungstätigkeiten, TOM, Berechtigungskonzept, Transportverschlüsselung, Verschlüsselung ruhender Daten, Datenschutz durch Technikgestaltung, Löschkonzept, Auftragsverarbeitung, Datenschutzkonferenz, Datenschutz-Folgenabschätzung, Schwellwertanalyse. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Datenschutz, Informationelle Selbstbestimmung, Personenbezogene Daten, Besondere Kategorien personenbezogener Daten, Pseudonymisierung, Anonymisierung, DSGVO, BDSG, Zweckbindung, Datenminimierung, Gewährleistungsziel, Standard-Datenschutzmodell, SDM-Würfel, Referenzmaßnahmen-Katalog, Sollwert, Verzeichnis von Verarbeitungstätigkeiten, TOM, Berechtigungskonzept, Transportverschlüsselung, Verschlüsselung ruhender Daten, Datenschutz durch Technikgestaltung, Löschkonzept, Auftragsverarbeitung, Datenschutzkonferenz, Datenschutz-Folgenabschätzung, Schwellwertanalyse. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

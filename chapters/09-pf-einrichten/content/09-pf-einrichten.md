@@ -412,7 +412,7 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 
 ### Neue Begriffe
 
-Regelwerk, Makro, Tabelle, Zustandstabelle, Antispoofing, Adressfälschung, uRPF, Paketweiterleitung. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Regelwerk, Makro, Tabelle, Zustandstabelle, Antispoofing, Adressfälschung, uRPF, Paketweiterleitung. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 

@@ -59,7 +59,7 @@ circumstances, not one mistake. The firewall worked without a fault.
   Phase liefert der nächsten etwas: Prioritäten, Restrisiko, Alarm, Lehren.“
 
 ## Exercise
-The reader ends with five rated risks for their own network. Chapters 8 and 21 use the list
+The reader ends with five rated risks for their own network. Chapters 8 and 22 use the list
 again.
 
 - Schritt 1: Bestände (10 Minuten)
@@ -70,7 +70,7 @@ again.
 
 ## Take care
 Take figures on attacks from the BSI situation report and name the report. The number 160
-for new gaps a day also appears in chapter 18; take it from the same report.
+for new gaps a day also appears in chapter 19; take it from the same report.
 
 ## New terms
 Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity),

@@ -616,7 +616,7 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 
 ### Neue Begriffe
 
-Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2, Passkey. Kurze Erklärungen stehen im Glossar (Kapitel 22).
+Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2, Passkey. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 
