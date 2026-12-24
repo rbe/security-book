@@ -347,7 +347,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 ### Neue Begriffe
 
-Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Port, Protokoll, TCP-Handshake, UDP, Lauschender Dienst, Route, DNS, IPv6, Loopback. Kurze Erklärungen stehen im Glossar (Kapitel 22).
 
 ### Ausblick
 

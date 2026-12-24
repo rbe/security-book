@@ -106,7 +106,7 @@ Ein Vergleich aus dem Haus: Der Einbrecher ist die Bedrohung, das gekippte Fenst
 
 ### Was das für die Praxis heißt
 
-Ein Schwachstellenscanner, wie ihn Kapitel 17 vorstellt, liefert schnell eine Liste mit 200 Funden. Diese Liste nennt Schwachstellen, keine Risiken. Eine als „kritisch“ bewertete Lücke in einem Drucker, der nur aus einem abgetrennten Netz erreichbar ist, kann warten. Eine „mittlere“ Lücke im öffentlich erreichbaren Mailserver vielleicht nicht. Die Übersetzung vom Fund zum Risiko nimmt dir kein Werkzeug ab, denn dafür muss man wissen, was das System für den Betrieb bedeutet.
+Ein Schwachstellenscanner, wie ihn Kapitel 18 vorstellt, liefert schnell eine Liste mit 200 Funden. Diese Liste nennt Schwachstellen, keine Risiken. Eine als „kritisch“ bewertete Lücke in einem Drucker, der nur aus einem abgetrennten Netz erreichbar ist, kann warten. Eine „mittlere“ Lücke im öffentlich erreichbaren Mailserver vielleicht nicht. Die Übersetzung vom Fund zum Risiko nimmt dir kein Werkzeug ab, denn dafür muss man wissen, was das System für den Betrieb bedeutet.
 
 Eine brauchbare Risikobeschreibung nennt immer alle Teile. Diese Satzform hilft:
 
@@ -232,8 +232,8 @@ Der Vorfall aus Abschnitt 1.1 sieht mit Schichten anders aus:
 | Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | 15 |
 | Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | 8 bis 10 |
 | Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | 15 |
-| Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | 16 |
-| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | 15, 20 |
+| Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | 17 |
+| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | 16, 21 |
 
 Entscheidend ist das Wort *unabhängig*. Zwei Schichten, die am selben Passwort hängen, sind in Wahrheit eine. Die Datensicherung auf demselben Netzlaufwerk war keine zweite Schicht, sondern eine zweite Kopie im selben brennenden Haus.
 
@@ -276,8 +276,8 @@ So verteilen sich die Phasen auf dieses Buch:
 |---|---|
 | Planen | 1 bis 3 und 8; für große Netze 14; Grundlagen dafür in 4 |
 | Schützen | 5 und 9 bis 15 |
-| Erkennen | 6, 7 und 16 bis 19 |
-| Reagieren | 20 |
+| Erkennen | 6, 7 und 17 bis 20 |
+| Reagieren | 21 |
 
 Größere Organisationen arbeiten häufig mit dem Cybersecurity Framework des amerikanischen Instituts NIST. Dessen Version 2.0 kennt sechs Funktionen: Steuern, Identifizieren, Schützen, Erkennen, Reagieren und Wiederherstellen [4]. Der Gedanke ist derselbe. Unser Planen fasst die ersten beiden zusammen, unser Reagieren die letzten beiden.
 
@@ -323,11 +323,11 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | WLAN | ARCH.3 Wireless LAN | 12 |
 | Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | 13, 15 |
 | Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | 15 |
-| Datensicherung | NOT.4 Datensicherung | 15 |
-| Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | 16 |
-| Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | 17 |
-| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | 18 |
-| Vorfälle | REA Sicherheitsvorfallsbehandlung | 20 |
+| Datensicherung | NOT.4 Datensicherung | 16 |
+| Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | 17 |
+| Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | 18 |
+| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | 19 |
+| Vorfälle | REA Sicherheitsvorfallsbehandlung | 21 |
 
 Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL, die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
 
@@ -348,7 +348,7 @@ Wer lieber blättert, benutzt den Viewer unter <https://bsi-community.github.io/
 
 ## 1.11 Übung: Deine Risikoliste
 
-**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel 8 leitest du daraus Firewallregeln ab, und in Kapitel 20 bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
+**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel 8 leitest du daraus Firewallregeln ab, und in Kapitel 21 bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
 
 **Schritt 1: Bestände (10 Minuten).** Notiere fünf bis zehn Dinge, deren Verlust, Veröffentlichung oder Verfälschung weh täte. Schreib das führende Schutzziel dazu.
 
@@ -421,7 +421,7 @@ Keines der beiden höchsten Risiken lässt sich mit einer Firewall lösen, die n
 
 ### Neue Begriffe
 
-Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, Grundschutz++, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, Grundschutz++, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel 22).
 
 ### Ausblick
 

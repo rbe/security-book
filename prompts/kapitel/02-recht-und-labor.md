@@ -52,7 +52,7 @@ He crossed three borders without noticing.
     Juice Shop with Podman.
   - Schritt 6: Der Weg zurück
     Snapshots.
-  - Ab Kapitel 16: ein Arbeitsplatz mit Browser
+  - Ab Kapitel 17: ein Arbeitsplatz mit Browser
     The optional fifth machine `buero`. It is installed on `vmbr0` and then moved to the
     LAN.
 - 2.8 Die Trennung nachweisen

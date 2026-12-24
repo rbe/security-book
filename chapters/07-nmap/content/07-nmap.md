@@ -122,7 +122,7 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http SimpleHTTPServer 0.6 (Python 3.13.18)
 ```
 
-Aus „irgendetwas an Port 80“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Mit dieser Angabe kannst du nach bekannten Schwachstellen suchen. Wie das geht, zeigt Kapitel 17.
+Aus „irgendetwas an Port 80“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Mit dieser Angabe kannst du nach bekannten Schwachstellen suchen. Wie das geht, zeigt Kapitel 18.
 
 Vertraue der Version nicht blind. Linux-Distributionen übernehmen Fehlerbehebungen oft in ältere Versionen, ohne die Hauptnummer zu ändern. Ein OpenSSH 9.6 mit dem Zusatz `3ubuntu13.20` kann also Korrekturen enthalten, die nach der Nummer 9.6 fehlen müssten.
 
@@ -192,7 +192,7 @@ In unserem Nachbau kamen so rund 100 Anfragen in Sekundenbruchteilen an. Drei Me
 2. **Immer derselbe Quellport,** hier `40896`. Normale Verbindungen benutzen jedes Mal einen neuen.
 3. **Eine ungewöhnliche Fenstergröße.** `win 1024` ist typisch für den SYN-Scan von nmap, normale Verbindungen beginnen meist mit deutlich größeren Werten.
 
-Merkmal 1 ist das verlässlichste, weil sich die anderen leicht ändern lassen. Es hat aber eine Schwäche: Wer langsam scannt, etwa einen Port pro Minute, fällt darunter nicht auf. In Kapitel 16 baust du daraus eine Alarmregel und triffst diese Abwägung selbst.
+Merkmal 1 ist das verlässlichste, weil sich die anderen leicht ändern lassen. Es hat aber eine Schwäche: Wer langsam scannt, etwa einen Port pro Minute, fällt darunter nicht auf. In Kapitel 17 baust du daraus eine Alarmregel und triffst diese Abwägung selbst.
 
 Und was tut man gegen Scans aus dem Internet? Wenig, denn sie gehören zum Grundrauschen. Sorge dafür, dass sie nichts finden, und verwende die Energie auf das, was tatsächlich offen ist.
 
@@ -280,7 +280,7 @@ Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel 6.
 
 ### Neue Begriffe
 
-Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, Nmap Scripting Engine, Gefilterter Port, Bestandsverzeichnis. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, Nmap Scripting Engine, Gefilterter Port, Bestandsverzeichnis. Kurze Erklärungen stehen im Glossar (Kapitel 22).
 
 ### Ausblick
 

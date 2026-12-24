@@ -152,7 +152,7 @@ Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür ein
 | Was bekomme ich? | Eine Zusammenfassung für die Leitung und einen technischen Teil mit Funden, Einstufung und Empfehlungen |
 | Wie oft? | Alle zwei bis drei Jahre, möglichst mit wechselnden Prüfern |
 
-Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel 7 bis 17 ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
+Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel 7 bis 18 ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
 
 ## 2.5 Daten, die du nebenbei siehst
 
@@ -201,7 +201,7 @@ Unser Labor bildet das Planungsbüro im Kleinen nach. Es hat drei Netze und vier
 
 Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen. Warum man sie abtrennt, erklärt Kapitel 8.
 
-**Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Ab Kapitel 16 kommen eine Sammelstelle für Protokolle und ein Arbeitsplatz mit Browser hinzu. Plane dafür weitere 4 GB Arbeitsspeicher ein. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
+**Was du an Hardware brauchst:** Für diese vier Maschinen sind etwa 8 GB freier Arbeitsspeicher und 80 GB Plattenplatz ein brauchbarer Richtwert. Ab Kapitel 17 kommen eine Sammelstelle für Protokolle und ein Arbeitsplatz mit Browser hinzu. Plane dafür weitere 4 GB Arbeitsspeicher ein. Ein ausgemusterter Bürorechner mit 16 GB reicht für den Anfang.
 
 **Was nicht ins virtuelle Labor passt:** macOS läuft auf einem echten Mac, und das WLAN aus Kapitel 12 braucht echte Funkhardware. Eine Windows-Maschine kannst du für Kapitel 13 ergänzen, notwendig ist sie nicht.
 
@@ -352,7 +352,8 @@ Wähle bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge
 ```console
 # apt update && apt full-upgrade
 # apt install nmap ndiff tcpdump tshark podman curl netcat-openbsd openssl \
-    gnupg signify-openbsd git wireguard-tools rsync rsyslog
+    gnupg signify-openbsd git wireguard-tools rsync rsyslog \
+    sudo lynis
 ```
 
 Das sind mehr Programme, als du in diesem Kapitel brauchst. Die Labormaschinen haben später kein Internet, deshalb kommt alles in die Vorlage, was spätere Kapitel auf ihnen benutzen.
@@ -419,7 +420,7 @@ $ curl -sI http://10.10.30.10:3000 | head -1
 HTTP/1.1 200 OK
 ```
 
-Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. Mehr machen wir damit vorerst nicht. In Kapitel 18 wird sie zur Hauptperson.
+Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. Mehr machen wir damit vorerst nicht. In Kapitel 19 wird sie zur Hauptperson.
 
 ### Schritt 6: Der Weg zurück
 
@@ -438,9 +439,9 @@ Zurück geht es so:
 
 Alles, was seit dem Sicherungspunkt geschah, ist danach verschwunden. Zwei Hinweise dazu: Nicht jeder Speichertyp von Proxmox beherrscht Sicherungspunkte. Meldet der Befehl einen Fehler, liegt es vermutlich daran. Geeignet sind LVM-thin, ZFS, BTRFS und Ceph RBD. Auf Verzeichnissen, NFS und CIFS geht es nur, wenn die Festplatte der Maschine im Format `qcow2` vorliegt. Gewöhnliches LVM kann es erst seit Proxmox VE 9 und nur mit der Einstellung für verkettete Sicherungspunkte (volume chain) [14]. Und ein Sicherungspunkt ist **keine Datensicherung**. Er liegt auf derselben Platte und geht mit ihr verloren.
 
-### Ab Kapitel 16: ein Arbeitsplatz mit Browser
+### Ab Kapitel 17: ein Arbeitsplatz mit Browser
 
-Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln 16 und 18 brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
+Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln 17 und 19 brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
 
 Die Kopie bleibt zunächst an `vmbr0`, weil sie Programme laden muss. Starte auf ihr nie die Übungsanwendung:
 
@@ -577,7 +578,7 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 
 ### Neue Begriffe
 
-Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container, IS-Penetrationstest. Kurze Erklärungen stehen im Glossar (Kapitel 21).
+Testerlaubnis, Testumfang, Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container, IS-Penetrationstest. Kurze Erklärungen stehen im Glossar (Kapitel 22).
 
 ### Ausblick
 
