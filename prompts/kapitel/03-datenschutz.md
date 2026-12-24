@@ -59,6 +59,10 @@ data, no end date.
   - Von Anfang an und ab Werk
     Privacy by design and by default (Art. 25), as pairs "Statt / besser".
   - Verträge mit Dienstleistern
+  - KI-Dienste im Büro
+    A colleague pastes client letters into a chat service with a private account. Closed
+    system, business account, no training, a person checks. A rule on half a page. Assistants
+    see what their account sees. AI literacy under Art. 4 of the AI Act as amended in 2026.
   - Das Löschkonzept
     Data type, start, period, action; the retention periods of HGB and AO (10, 8 and 6
     years, from the end of the calendar year; § 257 HGB binds merchants only, § 147 AO
@@ -208,3 +212,5 @@ Datenschutz-Folgenabschätzung (data protection impact assessment, DPIA), Schwel
 - MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
 - Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
 - Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie beim SDM oben.
+- Datenschutzkonferenz: Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0, 6. Mai 2024, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
+- Verordnung (EU) 2024/1689, Art. 4 in der Fassung der Verordnung (EU) 2026/1744, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu>

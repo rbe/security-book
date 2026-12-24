@@ -336,7 +336,9 @@ Zusage:    Niemand bekommt Ärger, weil er zurückgerufen hat.
 Unterschrift der Chefin
 ```
 
-Die Zusage ist der wichtigste Satz. Betrüger spielen mit der Angst, die Chefin zu stören. Hat die Chefin selbst unterschrieben, dass sie gestört werden *will*, ist der Hebel weg. Auch die Polizei rät, ungewöhnliche Zahlungen per Rückruf zu prüfen [8]. Ruf dabei immer selbst an. Ein eingehender Anruf beweist nichts, denn Rufnummern und inzwischen auch Stimmen lassen sich fälschen.
+Die Zusage ist der wichtigste Satz. Betrüger spielen mit der Angst, die Chefin zu stören. Hat die Chefin selbst unterschrieben, dass sie gestört werden *will*, ist der Hebel weg. Auch die Polizei rät, ungewöhnliche Zahlungen per Rückruf zu prüfen [8]. Ruf dabei immer selbst an. Ein eingehender Anruf beweist nichts, denn Rufnummern lassen sich fälschen und Stimmen auch.
+
+Was man früher als Erkennungszeichen lernte, gilt nicht mehr. Schlechtes Deutsch und seltsame Anreden verschwinden, seit Betrüger ihre Texte von einer KI schreiben lassen. Aus Aufnahmen einer Stimme lässt sich eine Fälschung herstellen, die laut BSI für Menschen und für automatische Erkennung wie die echte Person klingt, und auch Gesichter in Videos lassen sich austauschen [10]. Eine Chefin mit Vorträgen im Netz liefert das Material frei Haus. Bringe deshalb niemandem bei, Fälschungen zu *hören*. Die Regel fragt nicht, ob der Anruf echt klingt. Sie verlangt, aufzulegen und die bekannte Nummer zu wählen, auch nach einer Videokonferenz.
 
 Einmal im halben Jahr probt ihr die Regel. Bitte die Chefin, eine passende Mail zu schreiben, und schau, ob das Telefon klingelt. Kündige *an, dass* es solche Proben gibt, aber nicht wann. Werte aus, ob die Regel funktioniert, und nicht, wer hereingefallen ist. Gibt es einen Betriebsrat oder einen Datenschutzbeauftragten, sprich vorher mit ihnen.
 
@@ -469,5 +471,6 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn 
 7. IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 8. Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 9. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
+10. BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
 
 Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Die DNS-Einträge in Abschnitt 15.7 sind Beispiele und wurden nicht mit einem Mailserver ausprobiert. Freigabe und Rechte aus Abschnitt 15.6 wurden mit Samba 4.22 auf Debian 13 geprüft, die Angaben zu Windows und NAS nicht.
