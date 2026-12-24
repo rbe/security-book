@@ -99,8 +99,7 @@ monitor, test and respond (19 to 23). `NN-name` is the name of the chapter's fil
   protected by copyright. Name the licence where you use an open catalogue.
 - Name the operating system for every pf example, because pf on OpenBSD differs from pf on
   FreeBSD and macOS.
-- Use the common German term and give the English one at first mention, because tools and
-  documentation are mostly in English.
+- Names of technical terms follow the next section.
 
 **Files**
 - Everything of a chapter (content, images, scripts) lies in its folder.
@@ -179,6 +178,21 @@ Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
 `block log all`, `antispoof`, the table `<gesperrt>` (later also `<rateversuche>`), rule
 numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section 10.6. New
 rules are loaded with a lifeline that restores `pf.conf.gut` after 120 seconds.
+
+## Names of technical terms
+Readers meet the English names in tools, manuals and talks with colleagues, so they must be
+able to match both.
+- At first mention in the text, give the German term with the English name in brackets:
+  "Zustandstabelle (state table)". After that, the German term alone is enough.
+- Where professionals use the English name in German too, lead with it and put the German one
+  in brackets. This holds for the seven OSI layers (Application, Presentation, Session,
+  Transport, Network, Data Link, Physical) and the ten OWASP categories.
+- Spell out an abbreviation at first mention, or say in a few words what it stands for. If a
+  later chapter explains the term, add half a sentence and the chapter number.
+- A figure that names a technical term shows the English name too, under the German one or in
+  brackets. Figures are often read without the text.
+- Ordinary words (Büro, Anfrage, Leitung) get no English name.
+- The English name in the text is the one in `glossary.txt`.
 
 ## Terms that must not vary
 Passwort (not Kennwort), Host (not Gastgeber), Technikverwaltung (not Technikzone),
@@ -423,8 +437,8 @@ Every chapter has this shape:
 9. `## Quellen`: a numbered list, cited in the text as [1], [2].
 
 Language: "du" in lower case. Short sentences, everyday comparisons, dry humour now and then,
-no marketing words. Many small tables. A new term is **bold** at first mention, with the
-English word in brackets, and is explained at once. Refer to other sections by number, and
+no marketing words. Many small tables. A new term is **bold** at first mention, named as
+in Part A, and is explained at once. Refer to other sections by number, and
 only backwards for knowledge the reader needs now.
 
 Avoid these habits, because they make the text sound generated:

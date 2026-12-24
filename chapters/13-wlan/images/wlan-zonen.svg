@@ -10,8 +10,9 @@
 <text x="95" y="264.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Besucher</text>
 <text x="95" y="285.75" font-size="15" text-anchor="middle" fill="#0f172a">WLAN Gast</text>
 <rect x="250" y="50" width="130" height="260" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="315" y="174.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zugangspunkt</text>
-<text x="315" y="195.75" font-size="15" text-anchor="middle" fill="#0f172a">zwei Netze</text>
+<text x="315" y="164.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Zugangspunkt</text>
+<text x="315" y="185.25" font-size="15" text-anchor="middle" fill="#0f172a">(access point)</text>
+<text x="315" y="206.25" font-size="15" text-anchor="middle" fill="#0f172a">zwei Netze</text>
 <rect x="520" y="50" width="130" height="260" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
 <text x="585" y="174.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw</text>
 <text x="585" y="195.75" font-size="15" text-anchor="middle" fill="#0f172a">pf</text>

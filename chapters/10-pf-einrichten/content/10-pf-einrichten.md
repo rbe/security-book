@@ -57,7 +57,7 @@ block in quick from <gesperrt>
 
 *Abbildung 10.1: Ohne `quick` entscheidet die letzte passende Regel, mit `quick` die erste.*
 
-Verwende `quick` sparsam und nur für Regeln, die in jedem Fall gelten sollen, etwa Sperrlisten. Ein Regelwerk, in dem beide Arten bunt gemischt sind, versteht nach einem halben Jahr niemand mehr.
+Verwende `quick` sparsam und nur für Regeln, die in jedem Fall gelten sollen, etwa Sperrlisten. Ein **Regelwerk** (ruleset), in dem beide Arten bunt gemischt sind, versteht nach einem halben Jahr niemand mehr.
 
 ### Zustände gibt es geschenkt
 
@@ -111,7 +111,7 @@ Jetzt übersetzen wir die Matrix aus Kapitel 9. Melde dich auf `fw` an und werde
 
 ### Schritt 1: Weiterleitung dauerhaft einschalten
 
-In den Kapiteln 7 und 8 hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
+Die **Paketweiterleitung** (IP forwarding) macht aus dem Rechner einen Router. In den Kapiteln 7 und 8 hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
 
 ```console
 # echo 'net.inet.ip.forwarding=1' >> /etc/sysctl.conf
@@ -223,7 +223,7 @@ Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
 |---|---|
 | `pfctl -sr` | Die geladenen Regeln |
 | `pfctl -vsr` | Dazu Zähler, wie oft jede Regel gegriffen hat |
-| `pfctl -ss` | Die Zustandstabelle, also bestehende Verbindungen |
+| `pfctl -ss` | Die **Zustandstabelle** (state table), also bestehende Verbindungen |
 | `pfctl -si` | Allgemeine Zahlen und ob pf eingeschaltet ist |
 | `pfctl -t gesperrt -T show` | Den Inhalt einer Tabelle |
 
@@ -295,7 +295,7 @@ block return out quick on egress to <privat>
 
 Vorsicht: Hängt deine Firewall hinter einem anderen Router, etwa der Box des Internetanbieters, ist ihre äußere Adresse selbst privat. Dann musst du die Tabelle anpassen.
 
-Eine allgemeinere Prüfung bietet `block in quick from urpf-failed`. pf sieht dabei in der Routingtabelle nach, ob ein Paket überhaupt an dieser Schnittstelle ankommen *dürfte*. Das Verfahren heißt **uRPF** und setzt voraus, dass Hin- und Rückweg gleich sind.
+Eine allgemeinere Prüfung bietet `block in quick from urpf-failed`. pf sieht dabei in der Routingtabelle nach, ob ein Paket überhaupt an dieser Schnittstelle ankommen *dürfte*. Das Verfahren heißt **uRPF** (unicast reverse path forwarding) und setzt voraus, dass Hin- und Rückweg gleich sind.
 
 ### Adressen vergeben und Namen auflösen
 
@@ -379,7 +379,7 @@ Die Tabelle füllst du nach dem Laden, und `cron` wiederholt es stündlich, weil
 # pfctl -t updates -T replace deb.debian.org security.debian.org
 ```
 
-> **Vorsicht:** Port 443 bleibt offen, und dort versteckt sich moderne Schadsoftware am liebsten. Auch Browser können Namen verschlüsselt über Port 443 auflösen und umgehen so deinen DNS-Server. Diese Regeln machen es einem Angreifer schwerer und machen ihn sichtbarer. Aufhalten werden sie nicht jeden.
+> **Vorsicht:** Port 443 bleibt offen, und dort versteckt sich moderne Schadsoftware am liebsten. Auch Browser können Namen verschlüsselt über Port 443 auflösen (DNS over HTTPS, DoH) und umgehen so deinen DNS-Server. Diese Regeln machen es einem Angreifer schwerer und machen ihn sichtbarer. Aufhalten werden sie nicht jeden.
 
 ### Was bei IPv6 anders ist
 
@@ -400,7 +400,7 @@ pass in on $gast inet6 proto tcp from $gast:network to $web6 port 3000         #
 pass out inet6
 ```
 
-Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwarding=1`, dauerhaft in `/etc/sysctl.conf`. Danach gehst du die Nachweistabelle noch einmal mit `nmap -6` durch. Das Beispiel setzt feste Adressen voraus. Sollen die Rechner ihre Adressen selbst bilden, brauchst du zusätzlich Router-Ankündigungen, siehe rad(8).
+Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwarding=1`, dauerhaft in `/etc/sysctl.conf`. Danach gehst du die Nachweistabelle noch einmal mit `nmap -6` durch. Das Beispiel setzt feste Adressen voraus. Sollen die Rechner ihre Adressen selbst bilden, brauchst du zusätzlich Router-Ankündigungen (router advertisements), siehe rad(8).
 
 ## 10.7 Häufige Fehler
 

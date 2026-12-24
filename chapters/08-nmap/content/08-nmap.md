@@ -14,7 +14,7 @@ Was man nicht kennt, kann man nicht schützen. Ein **Bestandsverzeichnis** (asse
 
 ## 8.2 Was ein Portscan tut
 
-Du kennst das Prinzip aus Kapitel 4. Eine Verbindungsanfrage hat drei mögliche Verläufe. nmap macht daraus **Portzustände**:
+Ein **Portscan** (port scan) fragt der Reihe nach viele Ports eines Rechners ab. Du kennst das Prinzip aus Kapitel 4. Eine Verbindungsanfrage hat drei mögliche Verläufe. nmap macht daraus **Portzustände**:
 
 ![Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert](../images/portzustaende.svg)
 
@@ -33,7 +33,7 @@ Zwei Punkte werden oft missverstanden:
 
 **Die Zustände beschreiben die Sicht von hier und jetzt.** Derselbe Port kann von `admin` aus offen und von `gast` aus gefiltert sein. Schreibe zu jedem Scan dazu, *von wo* er kam.
 
-**„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ steht jemand davor. Diesen Unterschied brauchst du in den Kapiteln 9 und 10, um die Wirkung deiner Firewall zu belegen.
+**„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ (filtered) steht jemand davor. Diesen Unterschied brauchst du in den Kapiteln 9 und 10, um die Wirkung deiner Firewall zu belegen.
 
 ## 8.3 Erster Schritt: Wer ist da?
 
@@ -108,7 +108,7 @@ PORT    STATE  SERVICE REASON
 161/udp closed snmp    port-unreach ttl 63
 ```
 
-Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Ports nicht erreichbar sind. Bleibt die Meldung aus, steht dort `open|filtered`. UDP-Scans dauern außerdem lange, weil viele Systeme solche Meldungen nur in begrenzter Zahl verschicken. Beschränke dich auf wenige wichtige Ports, etwa 53 (DNS), 123 (Zeit), 161 (Verwaltung von Netzgeräten) und 1194 oder 51820 (VPN).
+Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Ports nicht erreichbar sind. Bleibt die Meldung aus, steht dort `open|filtered`. UDP-Scans dauern außerdem lange, weil viele Systeme solche Meldungen nur in begrenzter Zahl verschicken. Beschränke dich auf wenige wichtige Ports, etwa 53 (DNS), 123 (Zeit, NTP), 161 (Verwaltung von Netzgeräten, SNMP) und 1194 oder 51820 (VPN).
 
 ## 8.5 Dritter Schritt: Was steckt dahinter?
 
@@ -126,7 +126,7 @@ Aus „irgendetwas an Port 80“ ist ein bestimmtes Programm in einer bestimmten
 
 Vertraue der Version nicht blind. Linux-Distributionen übernehmen Fehlerbehebungen oft in ältere Versionen, ohne die Hauptnummer zu ändern. Ein OpenSSH 9.6 mit dem Zusatz `3ubuntu13.20` kann also Korrekturen enthalten, die nach der Nummer 9.6 fehlen müssten.
 
-Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen. Das Ergebnis ist eine Schätzung und bei Geräten hinter einer Firewall oft falsch.
+Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen (OS detection). Das Ergebnis ist eine Schätzung und bei Geräten hinter einer Firewall oft falsch.
 
 ## 8.6 Vierter Schritt: genauer nachfragen mit Skripten
 

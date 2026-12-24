@@ -74,7 +74,7 @@ Dieses Buch hält es einfach: **Gescannt wird nur, was dir gehört oder wofür d
 | Institut an der Hochschule | Institut **und** Rechenzentrum, weil das Netz gemeinsam genutzt wird |
 | System eines Kunden | Der Kunde, dazu eventuell dessen Dienstleister |
 
-An Hochschulen wird die Zuständigkeit besonders häufig unterschätzt. Eine Professorin kann den Test ihrer Laborrechner erlauben. Über die Netzkomponenten dazwischen und über die Rechner des Nachbarinstituts entscheidet sie nicht. Das Hochschulnetz ist außerdem an das Wissenschaftsnetz angeschlossen und unterliegt dessen Bedingungen. Die Benutzungsordnung des DFN-Vereins zählt „ungesichertes Experimentieren im Netz“ ausdrücklich zum Missbrauch, etwa Versuche zum Knacken von Passwörtern, ebenso eine nicht angekündigte massive Belastung des Netzes [12]. Einen größeren Scan meldest du deshalb vorher beim Rechenzentrum an.
+An Hochschulen wird die Zuständigkeit besonders häufig unterschätzt. Eine Professorin kann den Test ihrer Laborrechner erlauben. Über die Netzkomponenten dazwischen und über die Rechner des Nachbarinstituts entscheidet sie nicht. Das Hochschulnetz ist außerdem an das Wissenschaftsnetz angeschlossen und unterliegt dessen Bedingungen. Die Benutzungsordnung des DFN-Vereins (Deutsches Forschungsnetz) zählt „ungesichertes Experimentieren im Netz“ ausdrücklich zum Missbrauch, etwa Versuche zum Knacken von Passwörtern, ebenso eine nicht angekündigte massive Belastung des Netzes [12]. Einen größeren Scan meldest du deshalb vorher beim Rechenzentrum an.
 
 ### Vier Fragen vor jedem Test
 
@@ -140,7 +140,7 @@ Für das eigene Heimnetz brauchst du das Formular nicht. Für den ersten Test in
 
 ### Fachleute beauftragen: der IS-Penetrationstest
 
-Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür einen Praxis-Leitfaden für den **IS-Penetrationstest** veröffentlicht [11]. IS steht für Informationssicherheit. Er richtet sich ausdrücklich auch an Auftraggeber. Diese Punkte daraus helfen dir beim Einkauf:
+Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür einen Praxis-Leitfaden für den **IS-Penetrationstest** (penetration test) veröffentlicht [11]. IS steht für Informationssicherheit. Er richtet sich ausdrücklich auch an Auftraggeber. Diese Punkte daraus helfen dir beim Einkauf:
 
 | Frage | Empfehlung des BSI |
 |---|---|
@@ -158,7 +158,7 @@ Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst
 
 Wer Netzverkehr mitschneidet, sieht mehr als Technik: wer wann welche Seite aufruft, wer mit wem spricht, manchmal auch Inhalte. Zwei Regelwerke setzen hier Grenzen.
 
-**Das Fernmeldegeheimnis** steht in § 3 des Gesetzes mit dem sperrigen Kürzel TDDDG [10]. Es verpflichtet Anbieter von Telekommunikationsdiensten. Sie dürfen sich vom Inhalt und von den Umständen der Kommunikation nur so viel Kenntnis verschaffen, wie für den Betrieb und den Schutz ihrer Technik nötig ist. Geschützt ist schon die Tatsache, dass jemand kommuniziert hat. Ob auch ein Arbeitgeber oder eine Hochschule als Anbieter gilt, ist eine Rechtsfrage, die du vorab klären lassen solltest.
+**Das Fernmeldegeheimnis** steht in § 3 des Gesetzes mit dem sperrigen Kürzel TDDDG (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz) [10]. Es verpflichtet Anbieter von Telekommunikationsdiensten. Sie dürfen sich vom Inhalt und von den Umständen der Kommunikation nur so viel Kenntnis verschaffen, wie für den Betrieb und den Schutz ihrer Technik nötig ist. Geschützt ist schon die Tatsache, dass jemand kommuniziert hat. Ob auch ein Arbeitgeber oder eine Hochschule als Anbieter gilt, ist eine Rechtsfrage, die du vorab klären lassen solltest.
 
 **Der Datenschutz** gilt, sobald sich Daten einer Person zuordnen lassen. Bei IP-Adressen im Firmennetz ist das meist der Fall. Du brauchst dann einen Zweck, eine Rechtsgrundlage und eine Löschfrist. In Betrieben und Behörden redet häufig auch die Personalvertretung mit. Wie du damit arbeitest, zeigt Kapitel 3.
 
@@ -184,7 +184,7 @@ Jonas wäre nach Schritt 1 fein heraus gewesen. Kritisch wurde es erst mit der A
 
 ## 2.6 Das Labor: Plan
 
-Ein Labor löst alle bisherigen Fragen auf einmal. Die Systeme gehören dir, niemand sonst nutzt sie, und wenn etwas kaputtgeht, setzt du es in einer Minute zurück. Damit das stimmt, muss es zwei Bedingungen erfüllen: Es darf dein echtes Netz nicht erreichen, und es muss sich zurücksetzen lassen.
+Ein eigenes, vom übrigen Netz getrenntes Labor (isolated lab) löst alle bisherigen Fragen auf einmal. Die Systeme gehören dir, niemand sonst nutzt sie, und wenn etwas kaputtgeht, setzt du es in einer Minute zurück. Damit das stimmt, muss es zwei Bedingungen erfüllen: Es darf dein echtes Netz nicht erreichen, und es muss sich zurücksetzen lassen.
 
 Unser Labor bildet das Planungsbüro im Kleinen nach. Es hat drei Netze und vier Maschinen:
 
@@ -195,7 +195,7 @@ Unser Labor bildet das Planungsbüro im Kleinen nach. Es hat drei Netze und vier
 | Maschine | System | Netz | Adresse | Aufgabe |
 |---|---|---|---|---|
 | `fw` | OpenBSD 8.0 | alle drei | jeweils `.1` | Firewall, ab Kapitel 10 im Einsatz |
-| `admin` | Debian 13 | LAN, `10.10.10.0/24` | `10.10.10.10` | Dein Arbeitsplatz mit den Werkzeugen |
+| `admin` | Debian 13 | LAN (local area network), `10.10.10.0/24` | `10.10.10.10` | Dein Arbeitsplatz mit den Werkzeugen |
 | `gast` | Debian 13 | Gastnetz, `10.10.20.0/24` | `10.10.20.10` | Spielt den Besucher |
 | `web` | Debian 13 mit Podman | DMZ, `10.10.30.0/24` | `10.10.30.10` | Betreibt verwundbare Übungsanwendungen |
 
@@ -391,7 +391,7 @@ iface ens18 inet static
         gateway 10.10.10.1
 ```
 
-Heißt die Netzwerkkarte bei dir anders, zeigt `ip -br link` den richtigen Namen. Für `gast` verwendest du `10.10.20.10/24` mit dem Gateway `10.10.20.1`, für `web` `10.10.30.10/24` mit `10.10.30.1`.
+Heißt die Netzwerkkarte bei dir anders, zeigt `ip -br link` den richtigen Namen. Für `gast` verwendest du `10.10.20.10/24` mit dem Gateway `10.10.20.1`, also `fw` als Weg in andere Netze, für `web` `10.10.30.10/24` mit `10.10.30.1`.
 
 Kopien haben einen Haken: Alle drei besitzen denselben Namen und dieselben SSH-Schlüssel. Ein Angreifer mit dem Schlüssel einer Maschine könnte sich so als jede andere ausgeben. Behebe das auf jeder Kopie, hier am Beispiel `admin`:
 

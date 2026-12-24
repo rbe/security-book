@@ -8,7 +8,8 @@
 <text x="535" y="32" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Protokolle</text>
 <text x="745" y="32" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Werkzeuge</text>
 <rect x="15" y="50" width="160" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="95" y="86.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
+<text x="95" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anwendung</text>
+<text x="95" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">(application)</text>
 <rect x="195" y="50" width="240" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="315" y="86.25" font-size="15" text-anchor="middle" fill="#0f172a">Was wird gesagt?</text>
 <rect x="455" y="50" width="170" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
@@ -16,7 +17,8 @@
 <rect x="645" y="50" width="200" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="745" y="86.25" font-size="15" text-anchor="middle" fill="#0f172a">curl, dig, openssl</text>
 <rect x="15" y="128" width="160" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="95" y="164.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Transport</text>
+<text x="95" y="153.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Transport</text>
+<text x="95" y="174.75" font-size="15" text-anchor="middle" fill="#0f172a">(transport)</text>
 <rect x="195" y="128" width="240" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="315" y="164.25" font-size="15" text-anchor="middle" fill="#0f172a">An welches Programm?</text>
 <rect x="455" y="128" width="170" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
@@ -24,7 +26,8 @@
 <rect x="645" y="128" width="200" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="745" y="164.25" font-size="15" text-anchor="middle" fill="#0f172a">ss, netstat, nc, nmap</text>
 <rect x="15" y="206" width="160" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="95" y="242.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<text x="95" y="231.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<text x="95" y="252.75" font-size="15" text-anchor="middle" fill="#0f172a">(internet)</text>
 <rect x="195" y="206" width="240" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
 <text x="315" y="242.25" font-size="15" text-anchor="middle" fill="#0f172a">An welchen Rechner?</text>
 <rect x="455" y="206" width="170" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
@@ -32,7 +35,8 @@
 <rect x="645" y="206" width="200" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
 <text x="745" y="242.25" font-size="15" text-anchor="middle" fill="#0f172a">ip, ping, traceroute</text>
 <rect x="15" y="284" width="160" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="95" y="320.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Netzzugang</text>
+<text x="95" y="309.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Netzzugang</text>
+<text x="95" y="330.75" font-size="15" text-anchor="middle" fill="#0f172a">(link)</text>
 <rect x="195" y="284" width="240" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
 <text x="315" y="320.25" font-size="15" text-anchor="middle" fill="#0f172a">An welche Karte?</text>
 <rect x="455" y="284" width="170" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>

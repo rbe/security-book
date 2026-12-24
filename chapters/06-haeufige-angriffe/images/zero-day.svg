@@ -19,7 +19,7 @@
 <text x="262" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Angreifer</text>
 <text x="262" y="65" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nutzt sie aus</text>
 <polyline points="262,74 262,106" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
-<text x="496" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Korrektur</text>
+<text x="496" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Korrektur (Patch)</text>
 <text x="496" y="65" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">erscheint</text>
 <polyline points="496,74 496,106" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <text x="730" y="45" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Du spielst</text>

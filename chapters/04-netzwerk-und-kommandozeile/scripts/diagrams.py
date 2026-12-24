@@ -3,27 +3,28 @@ from svg import Drawing
 
 pic = Drawing(860, 400, "Die vier Netzwerkschichten", "Vier Schichten übereinander: Anwendung, Transport, Internet, Netzzugang. Zu jeder stehen Frage, Protokolle und Werkzeuge.")
 for x, t in ((95, "Schicht"), (315, "Frage"), (535, "Protokolle"), (745, "Werkzeuge")): pic.text(x, 32, t, 16, True)
-for i, (n, f, p, w, c) in enumerate((("Anwendung", "Was wird gesagt?", "HTTP, DNS, SSH", "curl, dig, openssl", "green"),
-    ("Transport", "An welches Programm?", "TCP, UDP", "ss, netstat, nc, nmap", "yellow"),
-    ("Internet", "An welchen Rechner?", "IPv4, IPv6, ICMP", "ip, ping, traceroute", "blue"),
-    ("Netzzugang", "An welche Karte?", "Ethernet, WLAN", "ip link, ifconfig", "gray"))):
+for i, (n, f, p, w, c) in enumerate(((["Anwendung", "(application)"], "Was wird gesagt?", "HTTP, DNS, SSH", "curl, dig, openssl", "green"),
+    (["Transport", "(transport)"], "An welches Programm?", "TCP, UDP", "ss, netstat, nc, nmap", "yellow"),
+    (["Internet", "(internet)"], "An welchen Rechner?", "IPv4, IPv6, ICMP", "ip, ping, traceroute", "blue"),
+    (["Netzzugang", "(link)"], "An welche Karte?", "Ethernet, WLAN", "ip link, ifconfig", "gray"))):
     y = 50 + i * 78
     pic.box(15, y, 160, 62, n, c); pic.box(195, y, 240, 62, f, c, 0); pic.box(455, y, 170, 62, p, c, 0); pic.box(645, y, 200, 62, w, c, 0)
 pic.text(430, 388, "Fehlersuche von unten nach oben", 16, True, color="red")
 pic.save("schichten.svg")
 
-pic = Drawing(860, 470, "Das OSI-Modell und die vier Schichten", "Links die sieben OSI-Schichten von 7 Anwendung bis 1 Bitübertragung. In der Mitte die vier Schichten: Anwendung umfasst 7 bis 5, Transport 4, Internet 3, Netzzugang 2 und 1. Rechts Beispiele.")
-for x, t in ((135, "OSI: sieben Schichten"), (400, "Internet: vier Schichten"), (690, "Beispiele")): pic.text(x, 30, t, 16, True)
-layers = (("7  Anwendung", "HTTP, DNS, SSH", "green"), ("6  Darstellung", "Zeichensatz, Datenformat", "green"), ("5  Sitzung", "Gespräch beginnen und beenden", "green"),
-          ("4  Transport", "TCP, UDP, Port 443", "yellow"), ("3  Vermittlung", "IP-Adresse 10.10.30.10, Router", "blue"),
-          ("2  Sicherung", "Hardwareadresse, Switch, WLAN", "gray"), ("1  Bitübertragung", "Kabel, Glasfaser, Funk", "gray"))
-for i, (name, example, color) in enumerate(layers):
+pic = Drawing(860, 470, "Das OSI-Modell und die vier Schichten", "Links die sieben OSI-Schichten: 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical. Daneben die Dateneinheit: Daten, Segment oder Datagramm, Paket, Frame, Bit. Dann die vier Schichten: Anwendung umfasst 7 bis 5, Transport 4, Internet 3, Netzzugang 2 und 1. Rechts Beispiele.")
+for x, t in ((115, "OSI: sieben Schichten"), (296, "Dateneinheit"), (485, "Internet: vier Schichten"), (725, "Beispiele")): pic.text(x, 30, t, 16, True)
+layers = (("7  Application", "Anwendung", "HTTP, DNS, SMTP, SSH", "green"), ("6  Presentation", "Darstellung", "Zeichensatz, MIME, JPEG, TLS", "green"), ("5  Session", "Sitzung", "NetBIOS, RPC", "green"),
+          ("4  Transport", "Transport", "TCP, UDP, Ports", "yellow"), ("3  Network", "Vermittlung", "IP-Adressen, ICMP, Router", "blue"),
+          ("2  Data Link", "Sicherung", "MAC-Adressen, WLAN, Switch", "gray"), ("1  Physical", "Bitübertragung", "Kupfer, Glasfaser, Funk", "gray"))
+for i, (name, german, example, color) in enumerate(layers):
     y = 48 + i * 54
-    pic.box(15, y, 240, 46, name, color); pic.box(540, y, 300, 46, example, color, 0)
-for name, first, count, color in (("Anwendung", 0, 3, "green"), ("Transport", 3, 1, "yellow"), ("Internet", 4, 1, "blue"), ("Netzzugang", 5, 2, "gray")):
-    y, h = 48 + first * 54, count * 54 - 8
-    pic.box(300, y, 200, h, name, color)
-    for i in range(first, first + count): pic.line((255, 71 + i * 54), (300, 71 + i * 54), arrow=False, width=1.5)
+    pic.box(15, y, 200, 46, [name, german], color); pic.box(605, y, 240, 46, example, color, 0)
+    pic.line((371, y + 23), (400, y + 23), arrow=False, width=1.5)
+for unit, first, count, color in ((["Daten"], 0, 3, "green"), (["Segment (TCP)", "Datagramm (UDP)"], 3, 1, "yellow"), (["Paket"], 4, 1, "blue"), (["Frame"], 5, 1, "gray"), (["Bit, Symbol"], 6, 1, "gray")):
+    pic.box(221, 48 + first * 54, 150, count * 54 - 8, unit, color, 0)
+for name, first, count, color in ((["Anwendung", "(application)"], 0, 3, "green"), (["Transport"], 3, 1, "yellow"), (["Internet"], 4, 1, "blue"), (["Netzzugang", "(link)"], 5, 2, "gray")):
+    pic.box(400, 48 + first * 54, 170, count * 54 - 8, name, color)
 pic.text(430, 455, "Je höher die Schicht, desto näher am Menschen", 15, color="dark", italic=True)
 pic.save("osi-modell.svg")
 

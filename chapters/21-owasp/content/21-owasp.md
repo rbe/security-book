@@ -55,7 +55,7 @@ Du kennst das Prinzip: Es ist Default Deny aus Kapitel 9, nur eine Schicht höhe
 
 ### A02: Security Misconfiguration (Fehlkonfiguration)
 
-**Was es ist:** Standardpasswörter, eingeschaltete Testfunktionen, Fehlermeldungen mit Innenleben, offene Verwaltungsoberflächen, zu weite Rechte in der Cloud. Eine **Fehlkonfiguration** steckt nicht im Programm, sondern in seiner Einrichtung.
+**Was es ist:** Standardpasswörter, eingeschaltete Testfunktionen, Fehlermeldungen mit Innenleben, offene Verwaltungsoberflächen, zu weite Rechte in der Cloud. Eine **Fehlkonfiguration** (security misconfiguration) steckt nicht im Programm, sondern in seiner Einrichtung.
 
 **Woran man es erkennt:** Rufe eine Seite auf, die es nicht gibt. Verrät die Fehlermeldung Pfade, Versionen oder Datenbankabfragen?
 
@@ -65,7 +65,7 @@ Du kennst das Prinzip: Es ist Default Deny aus Kapitel 9, nur eine Schicht höhe
 
 **Was es ist:** Eine heutige Anwendung besteht zum größten Teil aus fremden Bausteinen. Diese **Software-Lieferkette** (software supply chain) umfasst Bibliotheken, Container-Abbilder, Entwicklungswerkzeuge und den Weg der Updates. Ein veralteter oder unterwanderter Baustein macht die ganze Anwendung angreifbar.
 
-**Woran man es erkennt:** Frage den Hersteller nach einer Liste der verwendeten Bestandteile (SBOM). Kann er sie nicht liefern, weiß er es selbst nicht.
+**Woran man es erkennt:** Frage den Hersteller nach einer Liste der verwendeten Bestandteile, der **SBOM** (software bill of materials). Kann er sie nicht liefern, weiß er es selbst nicht.
 
 **Was hilft:** Bestandteile automatisch auf bekannte Lücken prüfen, Versionen festschreiben, nur aus vertrauenswürdigen Quellen beziehen, Unbenutztes entfernen.
 
@@ -110,7 +110,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Gib in jedes Feld einen einzelnen Apostroph ein. Eine Datenbankfehlermeldung ist ein deutliches Zeichen.
 
-**Was hilft:** Abfragen mit Platzhaltern, automatische Umwandlung bei der Ausgabe, strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten.
+**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten.
 
 ### A06: Insecure Design (unsicherer Entwurf)
 
@@ -194,7 +194,7 @@ $ podman run --rm -v ./bericht:/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable \
     zap-baseline.py -t http://10.10.30.10:3000 -r bericht.html
 ```
 
-Die Kurzprüfung folgt etwa eine Minute lang allen Links und schreibt einen Bericht [3]. Bei unserem Lauf gegen Juice Shop blieben 59 Prüfungen ohne Befund, drei ergaben eine Warnung, darunter eine fehlende Content Security Policy. Endet der Befehl mit dem Rückgabewert 2, ist nichts kaputt: Es gab Warnungen.
+Die Kurzprüfung folgt etwa eine Minute lang allen Links und schreibt einen Bericht [3]. Bei unserem Lauf gegen Juice Shop blieben 59 Prüfungen ohne Befund, drei ergaben eine Warnung, darunter eine fehlende *Content Security Policy*. Mit dieser Angabe schreibt eine Website dem Browser vor, woher er Programmcode laden darf. Endet der Befehl mit dem Rückgabewert 2, ist nichts kaputt: Es gab Warnungen.
 
 ### Was ein Scanner nicht findet
 
@@ -219,7 +219,7 @@ Wer auf Frage 1 mit „Das macht der Login“ antwortet, hat sie nicht verstande
 
 ### Prüfen lassen: der IS-Webcheck
 
-Für Webanwendungen beschreibt das BSI eine eigene, schlankere Prüfung, den **IS-Webcheck** [7]. Er läuft über das Internet, größtenteils automatisch, und die Funde werden von Hand bestätigt. Geprüft werden unter anderem Eingaben und Ausgaben, Sitzungen, Zugriffskontrolle, Verschlüsselung, Fehlerbehandlung und hochgeladene Dateien. Du erkennst darin die Top 10 wieder.
+Für Webanwendungen beschreibt das BSI eine eigene, schlankere Prüfung, den **IS-Webcheck** (web security check) [7]. Er läuft über das Internet, größtenteils automatisch, und die Funde werden von Hand bestätigt. Geprüft werden unter anderem Eingaben und Ausgaben, Sitzungen, Zugriffskontrolle, Verschlüsselung, Fehlerbehandlung und hochgeladene Dateien. Du erkennst darin die Top 10 wieder.
 
 Nicht enthalten ist die Härtung der Server dahinter. Sie gehört in einen IS-Penetrationstest, den Abschnitt 2.4 beschreibt. Für ein vollständiges Bild empfiehlt das BSI beides. Vor dem Test stellst du bereit:
 
@@ -250,7 +250,7 @@ Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du
 
 ### Schutz davor: der Webproxy
 
-Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel 15. Er kann Anmeldung und zweiten Faktor davorsetzen, die Zahl der Anfragen begrenzen und Verwaltungsseiten nur internen Adressen zeigen. Eine **Web Application Firewall** erkennt zusätzlich typische Angriffsmuster. Sie ist ein Sicherheitsnetz, keine Reparatur. Den Fall der Kundin mit der Rechnung hätte sie nicht bemerkt, denn die Anfrage sah völlig normal aus.
+Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel 15. Er kann Anmeldung und zweiten Faktor davorsetzen, die Zahl der Anfragen begrenzen und Verwaltungsseiten nur internen Adressen zeigen. Eine **Web Application Firewall** (WAF) erkennt zusätzlich typische Angriffsmuster. Sie ist ein Sicherheitsnetz, keine Reparatur. Den Fall der Kundin mit der Rechnung hätte sie nicht bemerkt, denn die Anfrage sah völlig normal aus.
 
 ## 21.7 Übung: Juice Shop
 
@@ -314,7 +314,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 ### Neue Begriffe
 
-OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck, C5. Kurze Erklärungen stehen im Glossar (Kapitel 24).
+OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, SBOM, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck, C5. Kurze Erklärungen stehen im Glossar (Kapitel 24).
 
 ### Ausblick
 

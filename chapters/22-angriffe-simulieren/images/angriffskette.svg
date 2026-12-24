@@ -7,7 +7,8 @@
 <text x="12" y="200" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">Erkennung</text>
 <text x="12" y="330" font-size="16" text-anchor="start" fill="#0f172a" font-weight="bold">Abwehr</text>
 <rect x="115" y="30" width="172" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="201" y="75.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Passwortraten</text>
+<text x="201" y="64.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Passwortraten</text>
+<text x="201" y="85.75" font-size="15" text-anchor="middle" fill="#0f172a">(password guessing)</text>
 <rect x="115" y="145" width="172" height="105" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="201" y="181.75" font-size="15" text-anchor="middle" fill="#0f172a">Fehlversuche,</text>
 <text x="201" y="202.75" font-size="15" text-anchor="middle" fill="#0f172a">dann ein Erfolg</text>
@@ -20,8 +21,9 @@
 <polyline points="201,250 201,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="287,70 307,70" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <rect x="311" y="30" width="172" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="397" y="64.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Schwachstelle</text>
-<text x="397" y="85.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">ausnutzen</text>
+<text x="397" y="54.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Schwachstelle</text>
+<text x="397" y="75.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">ausnutzen</text>
+<text x="397" y="96.25" font-size="15" text-anchor="middle" fill="#0f172a">(exploitation)</text>
 <rect x="311" y="145" width="172" height="105" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="397" y="171.25" font-size="15" text-anchor="middle" fill="#0f172a">ungewohntes</text>
 <text x="397" y="192.25" font-size="15" text-anchor="middle" fill="#0f172a">Verhalten des</text>
@@ -35,8 +37,9 @@
 <polyline points="397,250 397,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="483,70 503,70" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <rect x="507" y="30" width="172" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="593" y="64.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Bewegung</text>
-<text x="593" y="85.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">zwischen Zonen</text>
+<text x="593" y="54.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Bewegung</text>
+<text x="593" y="75.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">zwischen Zonen</text>
+<text x="593" y="96.25" font-size="15" text-anchor="middle" fill="#0f172a">(lateral movement)</text>
 <rect x="507" y="145" width="172" height="105" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="593" y="171.25" font-size="15" text-anchor="middle" fill="#0f172a">laut Matrix</text>
 <text x="593" y="192.25" font-size="15" text-anchor="middle" fill="#0f172a">unmögliche</text>
@@ -50,7 +53,8 @@
 <polyline points="593,250 593,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="679,70 699,70" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <rect x="703" y="30" width="172" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="789" y="75.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Datenabfluss</text>
+<text x="789" y="64.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Datenabfluss</text>
+<text x="789" y="85.75" font-size="15" text-anchor="middle" fill="#0f172a">(exfiltration)</text>
 <rect x="703" y="145" width="172" height="105" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="789" y="181.75" font-size="15" text-anchor="middle" fill="#0f172a">Menge, Ziel</text>
 <text x="789" y="202.75" font-size="15" text-anchor="middle" fill="#0f172a">und Uhrzeit</text>

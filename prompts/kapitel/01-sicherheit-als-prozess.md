@@ -55,7 +55,7 @@ circumstances, not one mistake. The firewall worked without a fault.
 
 ## Figures
 - `kreislauf.svg`: Kreislauf mit den vier Phasen Planen,
-  Schützen, Erkennen und Reagieren. Caption: „Sicherheit als Kreislauf. Jede
+  Schützen, Erkennen und Reagieren (Plan, Protect, Detect, Respond). Caption: „Sicherheit als Kreislauf. Jede
   Phase liefert der nächsten etwas: Prioritäten, Restrisiko, Alarm, Lehren.“
 
 ## Exercise

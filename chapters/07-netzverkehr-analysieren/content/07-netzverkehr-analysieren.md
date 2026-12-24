@@ -20,14 +20,14 @@ Vor dem ersten Befehl steht eine Überlegung: *An welcher Stelle* kommt der Verk
 
 *Abbildung 7.1: Derselbe Verbindungsversuch, drei Messpunkte. Erst der Vergleich zeigt, wo ein Paket verloren geht.*
 
-In einem modernen Netz schickt ein Switch jedes Paket nur an den Anschluss, für den es bestimmt ist. Auf deinem Rechner siehst du deshalb deinen eigenen Verkehr und Rundrufe an alle, aber nicht die Gespräche der Nachbarn. Daran ändert auch der **Promiscuous Mode** nichts. In dieser Betriebsart nimmt die Netzwerkkarte alles an, was bei ihr ankommt, auch wenn es an andere gerichtet ist. Was der Switch nicht liefert, kann sie aber nicht annehmen. Fremden Verkehr bekommt nur, wer ihn wie beim ARP-Spoofing (Abschnitt 6.5) zu sich umleitet.
+In einem modernen Netz schickt ein Switch jedes Paket nur an den Anschluss, für den es bestimmt ist. Auf deinem Rechner siehst du deshalb deinen eigenen Verkehr und Rundrufe an alle (broadcast), aber nicht die Gespräche der Nachbarn. Daran ändert auch der **Promiscuous Mode** nichts. In dieser Betriebsart nimmt die Netzwerkkarte alles an, was bei ihr ankommt, auch wenn es an andere gerichtet ist. Was der Switch nicht liefert, kann sie aber nicht annehmen. Fremden Verkehr bekommt nur, wer ihn wie beim ARP-Spoofing (Abschnitt 6.5) zu sich umleitet.
 
 | Messpunkt | Du siehst | Gut geeignet für |
 |---|---|---|
 | Auf dem Client | Was er sendet und was ihn erreicht | „Kommt eine Antwort zurück?“ |
 | Auf der Firewall, je Schnittstelle | Allen Verkehr zwischen den Netzen | „Kommt es an, geht es wieder hinaus?“ |
 | Auf dem Server | Was ihn wirklich erreicht | „Liegt es am Netz oder am Dienst?“ |
-| An einem Spiegelanschluss des Switches | Kopie des Verkehrs anderer Anschlüsse | Dauerhafte Überwachung, Kapitel 19 |
+| An einem Spiegelanschluss des Switches (mirror port, auch SPAN) | Kopie des Verkehrs anderer Anschlüsse | Dauerhafte Überwachung, Kapitel 19 |
 
 Aus dem Vergleich ergibt sich die Diagnose. Verlässt die Anfrage den Client, erscheint auf der inneren Seite der Firewall, aber nicht auf der äußeren, dann hat die Firewall sie verworfen.
 
@@ -68,7 +68,7 @@ Mit `and`, `or` und `not` lassen sie sich verbinden. Den letzten Filter brauchst
 | `-c 20` | Nach 20 Paketen aufhören |
 | `-w datei.pcap` | In eine Datei schreiben statt anzeigen |
 | `-r datei.pcap` | Aus einer Datei lesen |
-| `-s 96` | Nur die ersten 96 Bytes je Paket aufheben, also fast nur Kopfdaten |
+| `-s 96` | Nur die ersten 96 Bytes je Paket aufheben, also fast nur Kopfdaten (header) |
 | `-A` | Den Inhalt als Text zeigen |
 | `-e` | Auch die Hardwareadressen zeigen |
 
@@ -185,7 +185,7 @@ $ tshark -r tls.pcap -Y tls
    11   0.011194  10.10.30.10 → 10.10.10.10  TLSv1.3 581 Application Data, Application Data, Application Data
 ```
 
-Zeile 4 nennt hinter `SNI` den Namen der Website im Klartext. Auch die Größe und der Zeitpunkt der Pakete bleiben sichtbar.
+Zeile 4 nennt hinter `SNI` (Abschnitt 5.3) den Namen der Website im Klartext. Auch die Größe und der Zeitpunkt der Pakete bleiben sichtbar.
 
 | | HTTP | HTTPS |
 |---|---|---|

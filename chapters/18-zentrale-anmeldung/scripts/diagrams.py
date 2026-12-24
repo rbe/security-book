@@ -8,7 +8,7 @@ rows = (("Ebene 0", ["Anmeldeserver", "Sicherung, Proxmox"], "red", ["Administra
 pic.text(330, 35, "Konto", 16, True); pic.text(710, 35, "darf sich nur hier anmelden", 16, True)
 for i, (level, machines, color, account) in enumerate(rows):
     y = 55 + i * 125
-    pic.text(35, y + 45, level, 16, True, anchor="start")
+    pic.text(35, y + 35, level, 16, True, anchor="start"); pic.text(35, y + 56, f"(tier {i})", anchor="start")
     pic.box(200, y, 260, 75, account, "white"); pic.box(580, y, 260, 75, machines, color)
     pic.line((460, y + 37), (576, y + 37), color="green")
     if i < 2:

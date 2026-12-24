@@ -34,7 +34,7 @@ Dazu gehört eine Zusage, die von der Leitung kommen muss: Wer etwas meldet, bek
 
 *Abbildung 23.1: Technik und Leitung arbeiten gleichzeitig. Jeder Schritt hat auf beiden Seiten eine Aufgabe.*
 
-Der Ablauf ist kein strenges Nacheinander. Oft findest du beim Aufräumen eine weitere Maschine und beginnst dort von vorn. Auch die amerikanische Behörde NIST beschreibt die Reaktion auf Vorfälle inzwischen als Teil des laufenden Risikomanagements und nicht mehr als einmaligen Ablauf [1].
+In englischen Anleitungen heißen die Schritte *detection*, *containment*, *evidence preservation*, *recovery* und *lessons learned*, das Ganze *incident response*. Der Ablauf ist kein strenges Nacheinander. Oft findest du beim Aufräumen eine weitere Maschine und beginnst dort von vorn. Auch die amerikanische Behörde NIST beschreibt die Reaktion auf Vorfälle inzwischen als Teil des laufenden Risikomanagements und nicht mehr als einmaligen Ablauf [1].
 
 ### Schritt 1: Erkennen und bestätigen
 
@@ -243,7 +243,7 @@ Das kann die Technik nicht allein planen, denn sie weiß nicht, welche Arbeit wa
 
 Drei Dinge fallen beim Ausfüllen fast immer auf:
 
-- **Die zweite Spalte ist kürzer als die Zeit für die Rücksicherung.** Aus der Übung in Kapitel 17 weißt du, wie lange sie dauert. Passt das nicht zusammen, brauchst du einen besseren Ersatz oder eine schnellere Sicherung. Die Leitung entscheidet, wofür sie bezahlt.
+- **Die zweite Spalte** (maximum tolerable downtime, MTD) **ist kürzer als die Zeit für die Rücksicherung.** Aus der Übung in Kapitel 17 weißt du, wie lange sie dauert. Passt das nicht zusammen, brauchst du einen besseren Ersatz oder eine schnellere Sicherung. Die Leitung entscheidet, wofür sie bezahlt.
 - **Dienste hängen aneinander.** Das Zeichenprogramm fragt beim Start einen Lizenzserver, der Lizenzserver braucht die zentrale Anmeldung und die den DNS. Schreibe hinter jeden Dienst, was er zum Leben braucht. Daraus ergibt sich die Reihenfolge in Schritt 4 aus Abschnitt 23.3.
 - **Der Ersatz ist selbst nicht vorbereitet.** Eine Rufumleitung, für die man sich am abgeschalteten Server anmelden muss, ist keine.
 
@@ -253,7 +253,7 @@ Was im Notbetrieb entsteht, muss später zurück in die Systeme. Sammelt deshalb
 
 ### Wenn nur der Strom weg ist
 
-Der häufigste Ausfall hat mit Angreifern nichts zu tun. Eine unterbrechungsfreie Stromversorgung (USV) überbrückt Minuten. Sie reicht, um Server geordnet herunterzufahren, wenn ihnen jemand Bescheid gibt. Richte das ein und zieh einmal im Jahr zur Probe den Stecker *der USV*, nach Feierabend und mit frischer Datensicherung. Eine alte Batterie fällt sonst erst auf, wenn sie gebraucht wird. An die USV gehören auch die Firewall und die Box des Anbieters, sonst laufen die Server für niemanden.
+Der häufigste Ausfall hat mit Angreifern nichts zu tun. Eine unterbrechungsfreie Stromversorgung (USV, englisch UPS) überbrückt Minuten. Sie reicht, um Server geordnet herunterzufahren, wenn ihnen jemand Bescheid gibt. Richte das ein und zieh einmal im Jahr zur Probe den Stecker *der USV*, nach Feierabend und mit frischer Datensicherung. Eine alte Batterie fällt sonst erst auf, wenn sie gebraucht wird. An die USV gehören auch die Firewall und die Box des Anbieters, sonst laufen die Server für niemanden.
 
 ## 23.8 Der Jahresplan
 

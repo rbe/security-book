@@ -105,7 +105,7 @@ The YubiKey commands were checked only against the manuals, not with a device. S
 Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung
 (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur
 (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate
-authority), Vertrauenskette (chain of trust), TLS (Transport Layer Security), SSH-Schlüssel
+authority, CA), Vertrauenskette (chain of trust), SNI (Server Name Indication), TLS (Transport Layer Security), SSH-Schlüssel
 (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack), Client-Zertifikat (client
 certificate), Gegenseitiges TLS (mutual TLS, mTLS), Sperrliste (certificate revocation list,
 CRL), GPG (GNU Privacy Guard), OpenPGP, Fingerabdruck (fingerprint), Widerrufszertifikat

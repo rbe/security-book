@@ -10,7 +10,8 @@
 <text x="179" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">beginnen,</text>
 <text x="179" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">bestätigen</text>
 <rect x="110" y="175" width="138" height="60" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="179" y="210.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Erkennen</text>
+<text x="179" y="199.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Erkennen</text>
+<text x="179" y="220.75" font-size="15" text-anchor="middle" fill="#0f172a">(detection)</text>
 <rect x="110" y="275" width="138" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="179" y="306.75" font-size="15" text-anchor="middle" fill="#0f172a">erreichbar</text>
 <text x="179" y="327.75" font-size="15" text-anchor="middle" fill="#0f172a">sein, Stufe</text>
@@ -23,7 +24,8 @@
 <text x="336" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">nicht</text>
 <text x="336" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">ausschalten</text>
 <rect x="267" y="175" width="138" height="60" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="336" y="210.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Eindämmen</text>
+<text x="336" y="199.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Eindämmen</text>
+<text x="336" y="220.75" font-size="15" text-anchor="middle" fill="#0f172a">(containment)</text>
 <rect x="267" y="275" width="138" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="336" y="317.25" font-size="15" text-anchor="middle" fill="#0f172a">Abschaltung</text>
 <text x="336" y="338.25" font-size="15" text-anchor="middle" fill="#0f172a">anordnen</text>
@@ -35,7 +37,8 @@
 <text x="493" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">Protokolle,</text>
 <text x="493" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">Platten</text>
 <rect x="424" y="175" width="138" height="60" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="493" y="210.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Sichern</text>
+<text x="493" y="199.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Spuren</text>
+<text x="493" y="220.75" font-size="15" text-anchor="middle" fill="#0f172a">(evidence)</text>
 <rect x="424" y="275" width="138" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="493" y="306.75" font-size="15" text-anchor="middle" fill="#0f172a">Meldungen,</text>
 <text x="493" y="327.75" font-size="15" text-anchor="middle" fill="#0f172a">Anzeige,</text>
@@ -47,7 +50,8 @@
 <text x="650" y="82.25" font-size="15" text-anchor="middle" fill="#0f172a">neu aufbauen,</text>
 <text x="650" y="103.25" font-size="15" text-anchor="middle" fill="#0f172a">Daten zurück</text>
 <rect x="581" y="175" width="138" height="60" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="650" y="210.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Herstellen</text>
+<text x="650" y="199.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Herstellen</text>
+<text x="650" y="220.75" font-size="15" text-anchor="middle" fill="#0f172a">(recovery)</text>
 <rect x="581" y="275" width="138" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="650" y="306.75" font-size="15" text-anchor="middle" fill="#0f172a">Reihenfolge</text>
 <text x="650" y="327.75" font-size="15" text-anchor="middle" fill="#0f172a">festlegen,</text>
@@ -59,7 +63,8 @@
 <text x="807" y="82.25" font-size="15" text-anchor="middle" fill="#0f172a">Ursache und</text>
 <text x="807" y="103.25" font-size="15" text-anchor="middle" fill="#0f172a">Lücken</text>
 <rect x="738" y="175" width="138" height="60" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="807" y="210.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5. Auswerten</text>
+<text x="807" y="199.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5. Auswerten</text>
+<text x="807" y="220.75" font-size="15" text-anchor="middle" fill="#0f172a">(lessons learned)</text>
 <rect x="738" y="275" width="138" height="95" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="807" y="306.75" font-size="15" text-anchor="middle" fill="#0f172a">Geld und</text>
 <text x="807" y="327.75" font-size="15" text-anchor="middle" fill="#0f172a">Termine</text>

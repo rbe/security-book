@@ -16,7 +16,11 @@
 2|Sicherungspunkt|snapshot|Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung.
 2|Hypervisor|hypervisor|Software, die virtuelle Maschinen betreibt und voneinander trennt.
 2|Container|container|Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen.
-4|OSI-Modell|OSI model|Einteilung der Aufgaben im Netz in sieben Schichten, von der Bitübertragung (1) bis zur Anwendung (7).
+4|OSI-Modell|OSI model|Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7).
+4|Kapselung|encapsulation|Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag.
+4|PDU|protocol data unit|Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2).
+4|MAC-Adresse|media access control address|Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz.
+4|Gateway|gateway|Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll.
 4|Port|port|Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet.
 4|Protokoll|protocol|Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung.
 4|TCP-Handshake|TCP handshake|Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.
@@ -32,8 +36,9 @@
 5|Salt|salt|Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben.
 5|Digitale Signatur|digital signature|Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten.
 5|Zertifikat|certificate|Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört.
-5|Zertifizierungsstelle|certificate authority|Stelle, die Zertifikate ausstellt und signiert.
+5|Zertifizierungsstelle|certificate authority, CA|Stelle, die Zertifikate ausstellt und signiert.
 5|Vertrauenskette|chain of trust|Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel.
+5|SNI|Server Name Indication|Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar.
 5|TLS|Transport Layer Security|Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS.
 5|SSH-Schlüssel|SSH key|Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts.
 5|Man-in-the-Middle-Angriff|man-in-the-middle attack|Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung.
@@ -90,11 +95,14 @@
 13|SAE|Simultaneous Authentication of Equals|Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt.
 13|Geschützte Verwaltungsrahmen|protected management frames|Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen.
 13|802.1X|IEEE 802.1X|Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort.
+13|RADIUS|Remote Authentication Dial-In User Service|Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt.
+13|SSID|service set identifier|Name, unter dem ein WLAN sichtbar ist.
 13|Falscher Zugangspunkt|evil twin|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
 13|Gastnetz|guest network|Eigene Zone für Besucher, die nur ins Internet dürfen.
 14|Host-Firewall|host-based firewall|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
 14|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
 14|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.
+14|Gruppenrichtlinie|Group Policy|Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt.
 14|Laterale Bewegung|lateral movement|Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
 15|VLAN|virtual LAN|Logisch getrenntes Netz auf gemeinsamer Hardware.
 1|Schutzbedarf|protection requirement|Einstufung, wie schwer eine Verletzung der Schutzziele wöge.
@@ -116,6 +124,8 @@
 16|DMARC|Domain-based Message Authentication, Reporting and Conformance|DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
 16|LAPS|Local Administrator Password Solution|Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
 17|3-2-1-Regel|3-2-1 rule|Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
+17|RPO|recovery point objective|Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung.
+17|RTO|recovery time objective|Wie lange die Wiederherstellung höchstens dauern darf.
 17|Deduplizierung|deduplication|Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
 17|Nur-Hinzufügen|append-only|Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert.
 17|Rücksicherung|restore|Wiederherstellen von Daten aus einer Datensicherung.
@@ -145,6 +155,7 @@
 6|Zero-Day-Lücke|zero-day|Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
 20|CERT|Computer Emergency Response Team|Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI.
 20|Schwachstellenscan|vulnerability scan|Automatischer Vergleich von Systemen mit bekannten Schwachstellen.
+20|Backport|backport|Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich.
 20|Updateplan|patch management|Fester Ablauf mit Fristen für das Einspielen von Korrekturen.
 21|OWASP|Open Worldwide Application Security Project|Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10.
 21|Zugriffskontrolle|access control|Prüfung, ob eine angemeldete Person etwas darf.
@@ -152,6 +163,7 @@
 21|Cross-Site-Scripting|cross-site scripting, XSS|Eingeschleuster Programmcode läuft im Browser anderer Besucher.
 21|Fehlkonfiguration|security misconfiguration|Unsichere Einrichtung eines an sich brauchbaren Systems.
 21|Software-Lieferkette|software supply chain|Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht.
+21|SBOM|software bill of materials|Liste aller Bestandteile einer Software.
 21|Unsicherer Entwurf|insecure design|Fehler im Plan, den auch sauberes Programmieren nicht behebt.
 21|Sitzung|session|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.
 21|Web Application Firewall|web application firewall, WAF|Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht.

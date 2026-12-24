@@ -12,9 +12,9 @@
 <polyline points="705,59 705,420" fill="none" stroke="#334155" stroke-width="1.5"/>
 <text x="35" y="97" font-size="15" text-anchor="start" fill="#9b2c1f" font-weight="bold">lesbar</text>
 <polyline points="115,135 705,135" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
-<text x="410" y="126" font-size="15" text-anchor="middle" fill="#0f172a">Hallo, ich möchte zu www.example.org, mein Schlüsselanteil</text>
+<text x="410" y="126" font-size="15" text-anchor="middle" fill="#0f172a">Client Hello: www.example.org (SNI), mein Schlüsselanteil</text>
 <polyline points="705,192 115,192" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
-<text x="410" y="183" font-size="15" text-anchor="middle" fill="#0f172a">Hallo, mein Schlüsselanteil</text>
+<text x="410" y="183" font-size="15" text-anchor="middle" fill="#0f172a">Server Hello: mein Schlüsselanteil</text>
 <text x="410" y="243" font-size="15" text-anchor="middle" fill="#2f6b3a" font-weight="bold">ab hier verschlüsselt</text>
 <polyline points="705,285 115,285" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="410" y="276" font-size="15" text-anchor="middle" fill="#0f172a">Zertifikat und Nachweis des privaten Schlüssels</text>

@@ -17,8 +17,9 @@ ago.
   Only what the later chapters need.
   - Vier Schichten
   - Das OSI-Modell mit sieben Schichten
-    A table with number, name and task. How the seven map to the four, that the model is no
-    building plan, and what "Layer 2", "Layer 3/4" and "Layer 7" mean on a product. The book
+    A table with number, English name (German in brackets), task, data unit and examples.
+    Encapsulation and PDU. A second table spells out the abbreviations. How the seven map to
+    the four, that the model is no building plan, why TLS fits no layer exactly, and what "Layer 2", "Layer 3/4" and "Layer 7" mean on a product. The book
     keeps counting in four layers.
   - Adressen und Netze
   - Routen
@@ -46,7 +47,8 @@ ago.
 - `schichten.svg`: Vier Schichten vom Kabel bis zur Anwendung
   mit Protokollen und Werkzeugen. Caption: „Vier Schichten, ihre Fragen und die
   Werkzeuge, mit denen man sie untersucht.“
-- `osi-modell.svg`: seven OSI layers, the four layers beside them, one example each. Caption:
+- `osi-modell.svg`: seven OSI layers with their data units, the four layers beside them,
+  examples for each. Caption:
   „Die vier Schichten fassen die sieben zusammen: oben drei zu einer, unten zwei zu einer.“
 - `tcp-handshake.svg`: Der TCP-Handshake in drei Schritten sowie
   die Antworten bei geschlossenem und gefiltertem Port. Caption: „Drei mögliche
@@ -68,7 +70,8 @@ Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapte
 build on it.
 
 ## New terms
-OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP
+OSI-Modell (OSI model), Kapselung (encapsulation), PDU (protocol data unit), MAC-Adresse
+(media access control address), Gateway (gateway), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP
 (User Datagram Protocol), Lauschender Dienst (listening service), Route (route), DNS (Domain
 Name System), IPv6 (Internet Protocol version 6), Loopback (loopback).
 
@@ -77,4 +80,4 @@ Name System), IPv6 (Internet Protocol version 6), Loopback (loopback).
 - OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
 - OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 - ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
-- IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitt 1.1.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
+- IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitte 1.1.3 und 1.3.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>

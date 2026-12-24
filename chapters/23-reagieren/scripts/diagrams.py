@@ -2,7 +2,7 @@
 from svg import Drawing
 
 pic = Drawing(900, 400, "Ablauf bei einem Sicherheitsvorfall", "Fünf Schritte: erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten. Oben die Aufgaben der Technik, unten die der Leitung.")
-s = (("1. Erkennen", ["Protokoll", "beginnen,", "bestätigen"], ["erreichbar", "sein, Stufe", "festlegen"]), ("2. Eindämmen", ["trennen,", "nicht", "ausschalten"], ["Abschaltung", "anordnen"]), ("3. Sichern", ["Speicher,", "Protokolle,", "Platten"], ["Meldungen,", "Anzeige,", "Fachleute"]), ("4. Herstellen", ["neu aufbauen,", "Daten zurück"], ["Reihenfolge", "festlegen,", "informieren"]), ("5. Auswerten", ["Ursache und", "Lücken"], ["Geld und", "Termine", "zusagen"]))
+s = ((["1. Erkennen", "(detection)"], ["Protokoll", "beginnen,", "bestätigen"], ["erreichbar", "sein, Stufe", "festlegen"]), (["2. Eindämmen", "(containment)"], ["trennen,", "nicht", "ausschalten"], ["Abschaltung", "anordnen"]), (["3. Spuren", "(evidence)"], ["Speicher,", "Protokolle,", "Platten"], ["Meldungen,", "Anzeige,", "Fachleute"]), (["4. Herstellen", "(recovery)"], ["neu aufbauen,", "Daten zurück"], ["Reihenfolge", "festlegen,", "informieren"]), (["5. Auswerten", "(lessons learned)"], ["Ursache und", "Lücken"], ["Geld und", "Termine", "zusagen"]))
 pic.text(28, 95, "Technik", 16, True, anchor="start"); pic.text(28, 330, "Leitung", 16, True, anchor="start")
 for i, (t, o, u) in enumerate(s):
     x = 110 + i * 157

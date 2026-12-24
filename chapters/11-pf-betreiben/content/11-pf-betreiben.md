@@ -164,7 +164,7 @@ Kürze Schritt 5 nicht ab. Wer nur prüft, ob das Gewünschte jetzt funktioniert
 
 OpenBSD hilft dir von Haus aus. Dateien, die in `/etc/changelist` stehen, werden täglich verglichen. Bei einer Änderung bekommt `root` die Unterschiede per Mail, und unter `/var/backups` liegt die vorige Fassung.
 
-Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung. Mit `git` genügt für den Anfang ein Verzeichnis:
+Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung (version control). Mit `git` genügt für den Anfang ein Verzeichnis:
 
 ```console
 # pkg_add git
@@ -229,7 +229,7 @@ Eine einzelne Firewall ist auch ein einzelner Punkt, an dem alles hängt. OpenBS
 
 *Abbildung 11.2: Beide Firewalls teilen sich eine Adresse. Fällt die aktive aus, übernimmt die andere.*
 
-- **CARP** gibt beiden eine gemeinsame Adresse. Die aktive meldet sich regelmäßig. Bleibt die Meldung aus, übernimmt die andere. Für die übrigen Rechner ändert sich nichts.
+- **CARP** (Common Address Redundancy Protocol) gibt beiden eine gemeinsame Adresse. Die aktive meldet sich regelmäßig. Bleibt die Meldung aus, übernimmt die andere. Für die übrigen Rechner ändert sich nichts.
 - **pfsync** überträgt laufend die Zustandstabelle. Dadurch überleben bestehende Verbindungen den Wechsel.
 
 Einen Ausschnitt der Einrichtung zeigt dieses Beispiel für die gemeinsame Adresse `10.10.10.1`:

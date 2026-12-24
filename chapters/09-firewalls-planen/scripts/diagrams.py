@@ -3,7 +3,7 @@ from svg import Drawing
 
 pic = Drawing(880, 390, "Zustandsverfolgung", "Der Client beginnt eine Verbindung, die Regel erlaubt sie und ein Zustand entsteht. Die Antwort passt zum Zustand. Eine fremde Anfrage von außen hat weder Regel noch Zustand und wird gesperrt.")
 pic.box(20, 40, 150, 320, ["Client", "10.10.10.10"], "blue"); pic.box(710, 40, 150, 320, ["Server", "10.10.30.10"], "green")
-pic.box(340, 40, 200, 90, ["Regel", "LAN darf zu Port 3000"], "white"); pic.box(340, 165, 200, 90, ["Zustandstabelle", "Verbindung gemerkt"], "yellow")
+pic.box(340, 40, 200, 90, ["Regel", "LAN darf zu Port 3000"], "white"); pic.box(340, 165, 200, 90, ["Zustandstabelle", "(state table)", "Verbindung gemerkt"], "yellow")
 pic.line((170, 85), (336, 85), color="green"); pic.line((540, 85), (706, 85), color="green"); pic.text(253, 72, "1. Anfrage"); pic.line((440, 130), (440, 161))
 pic.line((706, 210), (544, 210), color="green"); pic.line((336, 210), (174, 210), color="green"); pic.text(623, 197, "2. Antwort")
 pic.line((706, 320), (460, 320), color="red"); pic.cross(440, 320); pic.text(600, 306, "3. eigene Anfrage"); pic.text(300, 326, "keine Regel, kein Zustand", italic=True)

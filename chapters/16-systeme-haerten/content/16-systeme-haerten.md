@@ -145,15 +145,15 @@ Geh die Vorschläge durch und entscheide bei jedem: umsetzen, begründet ablehne
 skip-test=DEB-0280
 ```
 
-Ausführlichere Vorgaben findest du in den CIS Benchmarks für viele Systeme und in den Bausteinen des BSI. Sie sind umfangreich. Übernimm sie nicht blind, sondern lies sie als Ideensammlung.
+Ausführlichere Vorgaben findest du in den CIS Benchmarks (Center for Internet Security) für viele Systeme und in den Bausteinen des BSI. Sie sind umfangreich. Übernimm sie nicht blind, sondern lies sie als Ideensammlung.
 
 ## 16.5 Besonderheiten der Systeme
 
 | System | Lohnt sich besonders |
 |---|---|
 | **OpenBSD** | Schon sparsam eingerichtet. Wenig hinzuinstallieren, `rcctl ls on` durchsehen |
-| **Linux** | Vorhandene Schutzsysteme (AppArmor, SELinux) eingeschaltet *lassen*. „SELinux ausschalten“ ist der schlechteste Rat vieler Anleitungen |
-| **Windows** | Benutzer ohne Administratorrechte, Makros aus dem Internet sperren, SMBv1 entfernen, Virenschutz mit zentraler Meldung (Abschnitt 16.9) |
+| **Linux** | Vorhandene Schutzsysteme (AppArmor, SELinux) eingeschaltet *lassen*. Sie begrenzen, was ein Programm darf, selbst wenn es als root läuft. „SELinux ausschalten“ ist der schlechteste Rat vieler Anleitungen |
+| **Windows** | Benutzer ohne Administratorrechte, Makros aus dem Internet sperren, die veraltete Fassung 1 der Dateifreigabe entfernen (SMBv1, Server Message Block), Virenschutz mit zentraler Meldung (Abschnitt 16.9) |
 | **macOS** | FileVault, automatische Updates, Freigaben aus, Programme nur aus geprüften Quellen |
 | **Netzgeräte** | Standardpasswort ändern, Verwaltung nur aus der Technikverwaltung, Ende der Herstellerunterstützung notieren |
 
@@ -257,7 +257,7 @@ Beide Zeilen sind nötig. Mit `chmod` allein dürfte jeder die Dateien weiter ä
 
 Was bleibt, sind zwei Lücken. Eine Erpressungssoftware, die Projektdaten nicht zerstört, sondern *kopiert* und mit Veröffentlichung droht, braucht nur Leserechte. Beschränke deshalb bei vertraulichen Projekten auch das Lesen. Und wer Administrator des Servers wird, für den gelten all diese Rechte nicht. Dagegen hilft nur eine Datensicherung, an die auch dieser Administrator nicht herankommt. Die baust du in Kapitel 17.
 
-> **Unter Windows** heißt das Prinzip genauso: Gruppen anlegen, die Freigabe öffnen, im Dateisystem (NTFS) genau festlegen, wer schreiben darf. Auch dort gilt die strengere von beiden Angaben. Auf einem fertigen Speichergerät (NAS) findest du Gruppen und Ordnerrechte in der Weboberfläche.
+> **Unter Windows** heißt das Prinzip genauso: Gruppen anlegen, die Freigabe öffnen, im Dateisystem (NTFS) genau festlegen, wer schreiben darf. Auch dort gilt die strengere von beiden Angaben. Auf einem fertigen Speichergerät (network attached storage, NAS) findest du Gruppen und Ordnerrechte in der Weboberfläche.
 
 ## 16.7 E-Mail: Technik und eine Regel für Menschen
 
@@ -363,7 +363,7 @@ Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder 
 
 ## 16.8 Konten außerhalb des Hauses
 
-Manche der wichtigsten Schlüssel liegen bei Firmen, deren Namen im Büro kaum jemand kennt. Wer das Konto beim Verwalter deiner Domain übernimmt, ändert einen einzigen DNS-Eintrag und bekommt ab dann eure Post. Damit lässt er sich bei fast jedem anderen Dienst ein neues Passwort schicken. Deine Firewall sieht davon nichts.
+Manche der wichtigsten Schlüssel liegen bei Firmen, deren Namen im Büro kaum jemand kennt. Wer das Konto beim Verwalter deiner Domain (registrar) übernimmt, ändert einen einzigen DNS-Eintrag und bekommt ab dann eure Post. Damit lässt er sich bei fast jedem anderen Dienst ein neues Passwort schicken. Deine Firewall sieht davon nichts.
 
 Lege eine Liste an. Beim Planungsbüro hat sie sechs Zeilen:
 
@@ -382,7 +382,7 @@ Geh jede Zeile mit fünf Fragen durch:
 2. **An welche E-Mail-Adresse gehen die Meldungen?** Hängt das Konto der Domain an einer Adresse *unter* dieser Domain, sperrst du dich im Ernstfall doppelt aus. Nimm eine Adresse bei einem anderen Anbieter.
 3. **Wie kommt man ohne Passwort hinein?** Der Weg für „Passwort vergessen“ ist auch ein Weg für Angreifer. Eine SMS an eine Nummer, die sich beim Anbieter umleiten lässt, ist schwächer als ein Sicherheitsschlüssel. Frage auch, was die Hotline am Telefon verlangt.
 4. **Gibt es eine zweite Person?** Liegt Jonas im Krankenhaus, muss jemand anderes handeln können, mit einem *eigenen* Konto.
-5. **Lässt sich die Domain sperren?** Viele Verwalter bieten eine Sperre gegen Umzug und Änderung an. Schalte sie ein.
+5. **Lässt sich die Domain sperren?** Viele Verwalter bieten eine Sperre gegen Umzug und Änderung an (transfer lock). Schalte sie ein.
 
 **Beim Ausscheiden** arbeitest du dieselbe Liste ab. Konten außerhalb des Hauses kennt keine zentrale Anmeldung, und niemand sperrt sie automatisch. Entziehe den Zugang, beende laufende Sitzungen, ändere gemeinsam benutzte Passwörter und prüfe, ob Weiterleitungen im Postfach eingerichtet sind. Eine vergessene Weiterleitung schickt noch jahrelang Kopien nach draußen.
 
@@ -435,7 +435,7 @@ Rechne mit einem Programm, das angeblich Administratorrechte braucht. Oft will e
 
 ### Den Virenschutz prüfen, statt ihm zu glauben
 
-Windows bringt mit Defender einen brauchbaren Virenschutz mit. Ob er wirklich eingreift, zeigt eine harmlose Testdatei. Ihr Inhalt ist zwischen den Herstellern vereinbart, und fast alle Programme schlagen darauf an [12]. Hier steht er in zwei Teilen, sonst würde womöglich dieses Buch gemeldet:
+Windows bringt mit Defender einen brauchbaren Virenschutz mit. Ob er wirklich eingreift, zeigt eine harmlose Testdatei, die EICAR-Datei. Ihr Inhalt ist zwischen den Herstellern vereinbart, und fast alle Programme schlagen darauf an [12]. Hier steht er in zwei Teilen, sonst würde womöglich dieses Buch gemeldet:
 
 ```console
 PS> $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' +
@@ -463,7 +463,7 @@ Jeder Fund steht im Ereignisprotokoll `Microsoft-Windows-Windows Defender/Operat
 
 ### Was Office nicht darf
 
-Ein Makro ist erst gefährlich, wenn es etwas *startet*. Genau das verbietet eine Regel in Defender, unabhängig von der Ausgabe von Windows und Office [13]. Setze sie zuerst auf Beobachten:
+Ein Makro ist erst gefährlich, wenn es etwas *startet*. Genau das verbietet eine Regel in Defender aus der Gruppe *Attack Surface Reduction* (ASR), unabhängig von der Ausgabe von Windows und Office [13]. Setze sie zuerst auf Beobachten:
 
 ```console
 PS> $regel = 'd4f940ab-401b-4efc-aadc-ad5f3c50688a'

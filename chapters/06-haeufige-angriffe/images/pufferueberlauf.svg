@@ -4,8 +4,10 @@
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
 <rect width="900" height="440" fill="#ffffff"/>
 <text x="246" y="75" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Puffer: Platz für 8 Zeichen</text>
-<text x="551" y="75" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Schutzwert</text>
-<text x="756" y="75" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Wo geht es weiter?</text>
+<text x="551" y="57" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Schutzwert</text>
+<text x="551" y="77" font-size="15" text-anchor="middle" fill="#0f172a">(stack canary)</text>
+<text x="756" y="57" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Rücksprungadresse</text>
+<text x="756" y="77" font-size="15" text-anchor="middle" fill="#0f172a">(return address)</text>
 <text x="40" y="35" font-size="17" text-anchor="start" fill="#2f6b3a" font-weight="bold">Eingabe „Jonas“ passt</text>
 <rect x="40" y="90" width="48" height="56" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
 <text x="64" y="123.95" font-size="17" text-anchor="middle" fill="#0f172a">J</text>

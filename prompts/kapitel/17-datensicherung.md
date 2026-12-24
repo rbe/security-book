@@ -80,7 +80,7 @@ with checksums and timed.
   its yearly plan.
 
 ## New terms
-3-2-1-Regel (3-2-1 rule), Deduplizierung (deduplication), Nur-Hinzufügen (append-only),
+3-2-1-Regel (3-2-1 rule), RPO (recovery point objective), RTO (recovery time objective), Deduplizierung (deduplication), Nur-Hinzufügen (append-only),
 Rücksicherung (restore).
 
 ## Sources

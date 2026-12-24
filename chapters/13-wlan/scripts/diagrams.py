@@ -2,7 +2,7 @@
 from svg import Drawing
 
 pic = Drawing(900, 360, "Zwei Funknetze, zwei Zonen", "Ein Zugangspunkt strahlt Büro-WLAN und Gast-WLAN aus. Über ein Kabel mit zwei VLANs gelangen sie getrennt zur Firewall. Gäste erreichen nur das Internet.")
-pic.box(20, 50, 150, 80, ["Notebook", "WLAN Büro"], "blue"); pic.box(20, 230, 150, 80, ["Besucher", "WLAN Gast"], "gray"); pic.box(250, 50, 130, 260, ["Zugangspunkt", "zwei Netze"], "yellow"); pic.box(520, 50, 130, 260, ["fw", "pf"], "red")
+pic.box(20, 50, 150, 80, ["Notebook", "WLAN Büro"], "blue"); pic.box(20, 230, 150, 80, ["Besucher", "WLAN Gast"], "gray"); pic.box(250, 50, 130, 260, ["Zugangspunkt", "(access point)", "zwei Netze"], "yellow"); pic.box(520, 50, 130, 260, ["fw", "pf"], "red")
 pic.box(740, 50, 140, 80, ["LAN", "Server, Drucker"], "green"); pic.box(740, 230, 140, 80, ["Internet"], "gray")
 pic.line((170, 90), (246, 90), dashed=True); pic.line((170, 270), (246, 270), dashed=True)
 pic.line((380, 90), (516, 90)); pic.line((380, 270), (516, 270)); pic.text(448, 78, "VLAN 10"); pic.text(448, 258, "VLAN 20")

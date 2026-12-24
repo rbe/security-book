@@ -58,6 +58,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### B
 
+**Backport** (backport). Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich. *Kapitel 20*
+
 **BDSG** (Federal Data Protection Act). Bundesdatenschutzgesetz. Es ergänzt die DSGVO für Bundesbehörden und private Stellen in Deutschland. *Kapitel 3*
 
 **Bedrohung** (threat). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Kapitel 1*
@@ -180,6 +182,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gastnetz** (guest network). Eigene Zone für Besucher, die nur ins Internet dürfen. *Kapitel 13*
 
+**Gateway** (gateway). Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll. *Kapitel 4*
+
 **Gefilterter Port** (filtered port). Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall. *Kapitel 8*
 
 **Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel 5*
@@ -195,6 +199,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **GPG** (GNU Privacy Guard). Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP. *Kapitel 5*
 
 **Grundschutz++**. Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen. *Kapitel 1*
+
+**Gruppenrichtlinie** (Group Policy). Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt. *Kapitel 14*
 
 ### H
 
@@ -232,6 +238,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### K
 
+**Kapselung** (encapsulation). Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag. *Kapitel 4*
+
 **Kerberos**. Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht. *Kapitel 18*
 
 **KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel 20*
@@ -249,6 +257,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Löschkonzept** (deletion concept). Legt für jede Datenart fest, ab wann welche Frist läuft und wie danach gelöscht wird. *Kapitel 3*
 
 ### M
+
+**MAC-Adresse** (media access control address). Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz. *Kapitel 4*
 
 **Makro** (macro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Kapitel 10*
 
@@ -292,7 +302,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel 5*
 
-**OSI-Modell** (OSI model). Einteilung der Aufgaben im Netz in sieben Schichten, von der Bitübertragung (1) bis zur Anwendung (7). *Kapitel 4*
+**OSI-Modell** (OSI model). Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7). *Kapitel 4*
 
 **OWASP** (Open Worldwide Application Security Project). Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10. *Kapitel 21*
 
@@ -309,6 +319,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Password Spraying** (password spraying). Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift. *Kapitel 6*
 
 **Passwortraten** (password guessing). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Kapitel 22*
+
+**PDU** (protocol data unit). Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2). *Kapitel 4*
 
 **Penetrationstest** (penetration test). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Kapitel 22*
 
@@ -340,6 +352,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### R
 
+**RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel 13*
+
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel 16*
 
 **Referenzmaßnahmen-Katalog** (catalogue of reference measures). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Kapitel 3*
@@ -354,6 +368,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Route** (route). Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Kapitel 4*
 
+**RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Kapitel 17*
+
+**RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Kapitel 17*
+
 **Rückfallplan** (rollback plan). Vorbereiteter Weg zurück zum letzten funktionierenden Zustand. *Kapitel 11*
 
 **Rücksicherung** (restore). Wiederherstellen von Daten aus einer Datensicherung. *Kapitel 17*
@@ -365,6 +383,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **SAE** (Simultaneous Authentication of Equals). Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt. *Kapitel 13*
 
 **Salt** (salt). Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. *Kapitel 5*
+
+**SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Kapitel 21*
 
 **Schadsoftware** (malware). Programm, das gegen den Willen des Besitzers arbeitet. *Kapitel 6*
 
@@ -400,6 +420,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Sitzung** (session). Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden. *Kapitel 21*
 
+**SNI** (Server Name Indication). Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar. *Kapitel 5*
+
 **Social Engineering** (social engineering). Menschen durch Täuschung dazu bringen, etwas preiszugeben oder zu tun. *Kapitel 6*
 
 **Software-Lieferkette** (software supply chain). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Kapitel 21*
@@ -413,6 +435,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Sprungrechner** (jump host). Einziger, streng gesicherter Weg in die Technikverwaltung. *Kapitel 15*
 
 **SSH-Schlüssel** (SSH key). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Kapitel 5*
+
+**SSID** (service set identifier). Name, unter dem ein WLAN sichtbar ist. *Kapitel 13*
 
 **Standard-Datenschutzmodell** (Standard Data Protection Model, SDM). Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten. *Kapitel 3*
 
@@ -506,7 +530,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Zertifikat** (certificate). Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört. *Kapitel 5*
 
-**Zertifizierungsstelle** (certificate authority). Stelle, die Zertifikate ausstellt und signiert. *Kapitel 5*
+**Zertifizierungsstelle** (certificate authority, CA). Stelle, die Zertifikate ausstellt und signiert. *Kapitel 5*
 
 **Zone** (zone). Netzbereich, dessen Systeme denselben Schutz brauchen. *Kapitel 9*
 
