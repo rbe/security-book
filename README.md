@@ -4,12 +4,13 @@ Ein deutschsprachiges Buch für Administratoren und technisch versierte Leser in
 
 ## Stand
 
-- Alle 24 Kapitel sind geschrieben. Kapitel 22 behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel 6 erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel 22 Übung ist noch nicht im Labor durchgespielt.
+- Alle 24 Kapitel sind geschrieben. Kapitel 22 behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel 6 erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel 22 ist noch nicht im Labor durchgespielt.
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
 - Die Befehle für den YubiKey (Kapitel 5) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
-- Die Befehle für Windows (Kapitel 4, 14 und 19) liefen auf Windows 11 und Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub.
+- Die Befehle für Windows (Kapitel 4, 14, 16 und 19) liefen auf Windows 11 und Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. Kapitel 16 lief nur auf Windows 11. Was dort nicht ausprobiert ist, steht am Ende des Kapitels.
+- Datensicherung und zentrale Anmeldung (Kapitel 17 und 18) liefen in Containern, nicht im Labor auf Proxmox VE.
 - Die rechtlichen Abschnitte (Kapitel 2, 3 und 23) sind nicht juristisch geprüft.
 - Vor jeder Veröffentlichung neu nachsehen: Reform von § 202a StGB (Kapitel 2) und drei Vorhaben in Kapitel 3: Digital Omnibus zur DSGVO, Omnibus IV (Verzeichnis der Verarbeitungstätigkeiten) und Streichung von § 38 BDSG. Keines war im Dezember 2026 in Kraft.
 
@@ -49,7 +50,7 @@ chapters/10-pf-einrichten/
 
 | Pfad | Inhalt |
 |---|---|
-| `chapters/01-*` bis `chapters/22-*` | Die Kapitel. Das Buch folgt der Nummer am Anfang des Namens |
+| `chapters/01-*` bis `chapters/24-*` | Die Kapitel. Das Buch folgt der Nummer am Anfang des Namens |
 | `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
 | `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt |

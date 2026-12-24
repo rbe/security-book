@@ -71,11 +71,13 @@ use the domain.
 - Changes that root makes directly on the controller do not reach the audit log. Changes
   through LDAP do.
 - Explain credential theft only as far as the defence needs it, without tools or steps.
-- Windows and Entra come from Microsoft's documentation; say that they were not tried.
+- The first edition ran the domain, the logins and all counter-checks with Samba 4.22 on Debian
+  13, three machines in containers. Windows and Entra come from Microsoft's documentation; say
+  that they were not tried.
 
 ## New terms
 Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain
-controller), Active Directory (AD), Kerberos (Kerberos), Ebenenmodell (tier model),
+controller), Active Directory (Active Directory, AD), Kerberos (Kerberos), Ebenenmodell (tier model),
 Notfallkonto (break-glass account).
 
 ## Sources
@@ -83,4 +85,4 @@ Notfallkonto (break-glass account).
 - Microsoft: Appendix F, Securing Domain Admins Groups in Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-f--securing-domain-admins-groups-in-active-directory>
 - Microsoft: Protected Users security group, <https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group>
 - Microsoft: Plan for mandatory Microsoft Entra multifactor authentication, <https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication>
-- Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/>
+- Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), Version 4.22, <https://www.samba.org/samba/docs/current/man-html/>

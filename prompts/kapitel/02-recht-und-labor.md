@@ -7,7 +7,7 @@ Read Part A and step 3 of `../buch.md` first.
 - **Prerequisites:** Kapitel 1. Für das Labor brauchst du einen Rechner, auf dem Proxmox VE
   bereits läuft, und Zugang zu dessen Kommandozeile. Netzwerkbegriffe erklärt Kapitel 4
   genauer. Hier genügt es, den Schritten zu folgen.
-- **Length:** about 5,200 words
+- **Length:** about 5,400 words
 
 ## Opening scene
 On a Friday Jonas scans the network of the whole building, which two other companies

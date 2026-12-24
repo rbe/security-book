@@ -6,7 +6,7 @@ Read Part A and step 3 of `../buch.md` first.
   richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den
   Notbetrieb und einen Jahresplan.
 - **Prerequisites:** Kapitel 1, 11, 16 und 19.
-- **Length:** about 2,800 words
+- **Length:** about 4,400 words
 
 ## Opening scene
 Friday, 16:40. The alarm from chapter 19 appears on Jonas's phone: a connection from the
@@ -40,6 +40,8 @@ things: switch off, update, delete, hope.
 - 23.5 Reden
   One person speaks, a draft for the first day.
 - 23.6 Die Notfallkarte
+  One printed page: start a log, whom to call, disconnect but do not switch off, delete nothing
+  and pay nothing, who helps, deadlines, where the sealed envelope with the passwords lies.
 - 23.7 Arbeiten, während die IT steht
   A table per service: longest bearable outage, substitute until then, order of restoring.
   Dependencies between services, a paper folder.
@@ -48,9 +50,17 @@ things: switch off, update, delete, hope.
 - 23.8 Der Jahresplan
   Collects every recurring check that the earlier chapters ask for, with its chapter number.
 - 23.9 Wo anfangen?
-  A real network that has grown for years: first week by day, first month by week, first
-  quarter. Each row with "Fertig, wenn" and the chapter. How to change things without
-  stopping the work.
+  A real network that has grown for years. The rows of the first two tables have "Fertig, wenn"
+  and the chapter.
+  - Die erste Woche
+    By day: restore a file, a copy off the network, second factor, updates, call-back rule and
+    emergency card. No firewall rule yet.
+  - Der erste Monat
+    By week: inventory, tidying up, a network for guests and old devices, the list of risks.
+  - Das erste Vierteljahr
+    The larger things in order: backup, shared drives, zones, alarms.
+  - Damit niemand flucht
+    How to change things without stopping the work.
 - 23.10 Übung: Der Vorfall am Tisch
 
 ## Figures
@@ -59,7 +69,8 @@ things: switch off, update, delete, hope.
   arbeiten gleichzeitig. Jeder Schritt hat auf beiden Seiten eine Aufgabe.“
 
 ## Exercise
-Part C writes the one-page card from what part A and B showed.
+Part A reads six situations aloud. Part C writes the one-page card from what part A and B
+showed. Part D tries one substitute for real. Part E starts with the first week from 23.9.
 
 - Teil A: Durchspielen (60 Minuten)
 - Teil B: Lücken notieren (15 Minuten)
@@ -68,7 +79,8 @@ Part C writes the one-page card from what part A and B showed.
 - Teil E: Jahresplan (30 Minuten)
 
 ## Take care
-Check deadlines against the text of the laws.
+Check deadlines against the text of the laws. The box "Zum Stand" says that they hold for
+Germany and are no legal advice.
 
 ## New terms
 Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence
@@ -83,4 +95,5 @@ NIS-2 (NIS 2 Directive).
 - BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
 - BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
 - BSI-Gesetz, § 28 Besonders wichtige Einrichtungen und wichtige Einrichtungen, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
-- BSI-Gesetz, § 30 und § 38, <https://www.gesetze-im-internet.de/bsig_2025/__30.html>, <https://www.gesetze-im-internet.de/bsig_2025/__38.html>
+- BSI-Gesetz, § 30 Risikomanagementmaßnahmen, <https://www.gesetze-im-internet.de/bsig_2025/__30.html>
+- BSI-Gesetz, § 38 Pflichten der Geschäftsleitung, <https://www.gesetze-im-internet.de/bsig_2025/__38.html>

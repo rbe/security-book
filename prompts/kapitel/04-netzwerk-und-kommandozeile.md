@@ -69,13 +69,13 @@ Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapte
 build on it.
 
 ## New terms
-OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (User Datagram
-Protocol), Lauschender Dienst (listening service), Route (route), DNS (Domain Name System),
-IPv6 (Internet Protocol version 6), Loopback (loopback).
+OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP
+(User Datagram Protocol), Lauschender Dienst (listening service), Route (route), DNS (Domain
+Name System), IPv6 (Internet Protocol version 6), Loopback (loopback).
 
 ## Sources
 - Microsoft: Get-NetTCPConnection, <https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection>
 - OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
 - OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
-- ITU-T: Empfehlung X.200, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
+- ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
 - IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitt 1.1.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>

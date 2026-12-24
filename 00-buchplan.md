@@ -1,6 +1,6 @@
 # Buchplan: IT-Sicherheit für das eigene Netz
 
-Stand: 22. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[PRÜFEN]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
+Stand: 24. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[PRÜFEN]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
 
 Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schützen (9–18), dann überwachen, testen und reagieren (19–23).
 
@@ -30,7 +30,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Pseudonymisierung und Anonymisierung, besondere Kategorien und Straftaten (Art. 9 und 10), Verzeichnis, technische und organisatorische Maßnahmen mit Berechtigungskonzept, Verschlüsselung und Voreinstellungen, Auftragsverarbeitung, Löschkonzept mit Aufbewahrungsfristen, Rechte der Betroffenen, Schwellwertanalyse und Folgenabschätzung (DSFA), gemeinsame Risikoanalyse von Datenschutz und IT-Sicherheit, Arbeiten mit dem Standard-Datenschutzmodell (SDM) Schritt für Schritt
 - Voraussetzungen: Kapitel 1, 2
 - Übung: Für ein eigenes System Verzeichniseintrag, Schwellwertanalyse und eine kleine gemeinsame Risikoanalyse schreiben
-- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; dsfa.svg führt durch die Schwellwertanalyse; gemeinsame-analyse.svg zeigt, was gemeinsam geschieht und was getrennt bleibt
+- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; dsfa.svg führt durch die Schwellwertanalyse; gemeinsame-analyse.svg zeigt, was gemeinsam geschieht und was getrennt bleibt; sdm-ablauf.svg zeigt die sechs Schritte mit dem SDM
 - Umfang: 28 Seiten
 
 ### Kapitel 4: Netzwerk und Kommandozeile
@@ -48,7 +48,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - Inhalte: symmetrische und asymmetrische Verfahren, Hash, Signatur, Zertifikat und Vertrauenskette, TLS, Client-Zertifikate mit eigener Zertifizierungsstelle, SSH, GPG, YubiKey und FIDO2, Passwortspeicherung, Grenzen der Kryptografie
 - Voraussetzungen: Kapitel 2, 4
 - Übung: SSH-Schlüssel erzeugen, Passwortanmeldung im Labor abschalten und beides durch Anmeldeversuche nachweisen
-- Diagramme: vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind
+- Diagramme: vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind; client-zertifikat.svg zeigt, wie sich beide Seiten ausweisen; fido2.svg zeigt, warum sich eine FIDO2-Unterschrift nicht weiterreichen lässt
 - Umfang: 16 Seiten
 
 ### Kapitel 6: Häufige Angriffe verstehen
@@ -227,7 +227,7 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - Lernziel: Der Leser kann jeden Begriff in einem Satz erklären und die Fundstelle im Buch finden.
 - Inhalte: alle Begriffe aus Abschnitt 4 mit englischer Entsprechung, Erklärung und Kapitelverweis
 - Voraussetzungen: keine
-- Übung: Selbsttest mit zehn leicht verwechselbaren Begriffspaaren, etwa Schwachstelle und Bedrohung
+- Übung: Selbsttest mit zwölf leicht verwechselbaren Begriffspaaren, etwa Schwachstelle und Risiko
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
@@ -292,11 +292,11 @@ Der Weg durch das Buch: erst verstehen (1–6), dann sehen (7–8), dann schütz
 - **Kapitel 13:** Zugangspunkt (access point), WPA2 (WPA2), WPA3 (WPA3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), 802.1X (802.1X), Falscher Zugangspunkt (evil twin), Gastnetz (guest network)
 - **Kapitel 14:** Host-Firewall (host-based firewall), nftables (nftables), Profil (firewall profile), Laterale Bewegung (lateral movement)
 - **Kapitel 15:** VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ (Science DMZ), Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
-- **Kapitel 16:** Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation)
+- **Kapitel 16:** Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), LAPS (Local Administrator Password Solution)
 - **Kapitel 17:** 3-2-1-Regel (3-2-1 rule), Deduplizierung (deduplication), Nur-Hinzufügen (append-only), Rücksicherung (restore)
 - **Kapitel 18:** Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory), Kerberos (Kerberos), Ebenenmodell (tier model), Notfallkonto (break-glass account)
 - **Kapitel 19:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
-- **Kapitel 20:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
+- **Kapitel 20:** CVE (CVE), EUVD (European Vulnerability Database), CVSS (CVSS), KEV (Known Exploited Vulnerabilities), EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel 21:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
 - **Kapitel 22:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
 - **Kapitel 23:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation), NIS-2 (NIS 2 Directive)
