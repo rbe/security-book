@@ -1,4 +1,5 @@
 """Small helpers that draw the book's diagrams in one style. Used by chapters/*/scripts/diagrams.py."""
+import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -9,6 +10,13 @@ COLORS = dict(blue=("#e0ecf8", "#1d4e89"), green=("#e3f1e5", "#2f6b3a"),
 # Colors of lines and text; the ones in MARKERS (color: id of the arrowhead) also work for lines
 INKS = dict(black="#0f172a", dark="#334155", red=COLORS["red"][1], green=COLORS["green"][1])
 MARKERS = dict(dark="p", red="r", green="g")
+
+
+def with_numbers(text):
+    """Replace "@label" by the number of the chapter: its position in chapters/order.txt."""
+    lines = Path("chapters/order.txt").read_text(encoding="utf-8").split("\n")
+    labels = [line for line in lines if line and line[0] != "#"]
+    return re.sub(r"@([\w-]+)", lambda match: str(labels.index(match[1]) + 1), text)
 
 
 class Drawing:
@@ -24,7 +32,7 @@ class Drawing:
         fill, stroke = COLORS[color]
         dash = ' stroke-dasharray="7 5"' if dashed else ""
         self.raw(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{fill}" stroke="{stroke}" stroke-width="2"{dash}/>')
-        lines = [lines] if isinstance(lines, str) else lines
+        lines = [with_numbers(line) for line in ([lines] if isinstance(lines, str) else lines)]
         line_height = size + 6
         y0 = y + h / 2 - (len(lines) - 1) * line_height / 2 + size * 0.35
         for i, line in enumerate(lines):
@@ -36,7 +44,7 @@ class Drawing:
 
     def text(self, x, y, text, size=15, bold=False, anchor="middle", color="black", italic=False):
         style = (' font-weight="bold"' if bold else "") + (' font-style="italic"' if italic else "")
-        self.raw(f'<text x="{x:g}" y="{y:g}" font-size="{size}" text-anchor="{anchor}" fill="{INKS[color]}"{style}>{escape(text)}</text>')
+        self.raw(f'<text x="{x:g}" y="{y:g}" font-size="{size}" text-anchor="{anchor}" fill="{INKS[color]}"{style}>{escape(with_numbers(text))}</text>')
 
     def line(self, *points, arrow=True, color="dark", dashed=False, width=2.5, both=False):
         """Line through all points; `arrow` adds a head at the end, `both` one at the start too."""

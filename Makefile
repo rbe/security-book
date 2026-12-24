@@ -1,10 +1,13 @@
 # Build the book: make help
 NAME     := it-sicherheit
 OUT      := build
-CHAPTERS := $(sort $(wildcard chapters/*/content/*.md))
+# Order of the chapters, and the numbers of the parts that already have chapters
+LABELS   := $(shell awk '/^[a-z]/' chapters/order.txt)
+PARTS    := $(shell awk '/^[^a-z]/ {n++} /^[a-z]/ && !seen[n]++ {print n}' chapters/order.txt)
+CHAPTERS := $(foreach label,$(LABELS),chapters/$(label)/content/$(label).md)
 IMAGES   := $(sort $(wildcard chapters/*/images/*.svg))
 DIAGRAMS := $(sort $(wildcard chapters/*/scripts/diagrams.py))
-GLOSSARY := chapters/24-glossar/scripts/glossary.py
+GLOSSARY := chapters/glossar/scripts/glossary.py
 
 # Every tool runs in a container. The tag follows the content of the Containerfile,
 # so a change there builds a new image. "make RUN=" uses the tools of this machine instead.
@@ -15,20 +18,21 @@ RUN      := podman run --rm --network=none --security-opt label=disable -v "$(CU
 COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_paths \
             --metadata-file=metadata.yaml --lua-filter=tools/book.lua \
             --standalone
-DEPS     := $(CHAPTERS) $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
+DEPS     := $(CHAPTERS) chapters/order.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
 
 # Style templates: open them in Word or LibreOffice and change the styles
 REFDOCX  := tools/reference.docx
 REFODT   := tools/reference.odt
 
-.PHONY: all image html docx odt pdf check open-marks diagrams glossary release clean help
+.PHONY: all image html docx odt pdf parts check open-marks diagrams glossary release clean help
 .DELETE_ON_ERROR:
 
-all: html docx odt pdf        ## Build all four formats
+all: html docx odt pdf parts  ## Build all four formats, and one PDF per part
 html: $(OUT)/$(NAME).html     ## One HTML file with embedded images
 docx: $(OUT)/$(NAME).docx     ## Word
 odt:  $(OUT)/$(NAME).odt      ## LibreOffice
 pdf:  $(OUT)/$(NAME).pdf      ## PDF through LaTeX
+parts: $(PARTS:%=$(OUT)/$(NAME)-teil-%.pdf) ## One PDF per part, each with the glossary
 
 image:                        ## Build the container image with the tools, if it is missing
 ifneq ($(RUN),)
@@ -50,8 +54,13 @@ $(OUT)/$(NAME).odt: $(DEPS) $(REFODT) | $(OUT) image
 $(OUT)/$(NAME).pdf: $(DEPS) tools/pdf.tex | $(OUT) image
 	$(RUN) pandoc $(COMMON) --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.tex -o $@ $(CHAPTERS)
 
+$(OUT)/$(NAME)-teil-%.pdf: $(DEPS) tools/pdf.tex | $(OUT) image
+	$(RUN) pandoc $(COMMON) --number-sections -M toc-depth=1 -M part=$* --pdf-engine=xelatex -H tools/pdf.tex -o $@ $(CHAPTERS)
+
 check: image                  ## Find missing images and broken SVG files
 	@fail=0; \
+	for dir in chapters/*/; do \
+	  grep -qx "$$(basename "$$dir")" chapters/order.txt || { echo "Not in chapters/order.txt: $$dir"; fail=1; }; done; \
 	for md in $(CHAPTERS); do \
 	  for img in $$(grep -oE '\]\([^)]+\.svg\)' "$$md" | sed 's/^](//; s/)$$//' | sort -u); do \
 	    [ -f "$$(dirname "$$md")/$$img" ] || { echo "Missing image: $$img in $$md"; fail=1; }; done; done; \
