@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
 - **Prerequisites:** Kapitel 2, 5, 8 und 10. Für die Übung brauchst du einen **eigenen**
   WLAN-Zugangspunkt. Funk lässt sich im virtuellen Labor nicht nachbilden.
-- **Length:** about 2,100 words
 
 ## Opening scene
 A note in the meeting room shows the Wi-Fi name and a password that is six years old.

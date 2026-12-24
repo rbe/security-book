@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   erstellen und jeden von nmap gemeldeten Portzustand deuten.
 - **Prerequisites:** Kapitel 2, 4 und 7. Gescannt wird nur, was dir gehört oder wofür du
   eine schriftliche Erlaubnis hast.
-- **Length:** about 2,400 words
 
 ## Opening scene
 For the insurance Jonas writes down sixteen devices. A scan, this time only of the own

@@ -5,7 +5,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du auf jedem dieser Systeme per
   Kommandozeile eingehenden Verkehr sperren, eine Ausnahme anlegen und beides nachweisen.
 - **Prerequisites:** Kapitel 4, 9 und 10.
-- **Length:** about 2,500 words
 
 ## Opening scene
 Malware runs on one office computer. The network firewall does its duty between the

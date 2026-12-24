@@ -8,7 +8,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Prerequisites:** Kapitel 2 und 4. Für die Übungen brauchst du die Labormaschinen
   `admin`, `fw` und `web`. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder
   einen anderen FIDO2-Schlüssel. Er ist freiwillig.
-- **Length:** about 5,900 words
 
 ## Opening scene
 The office pays an invoice that looks as always, only the account number is new.

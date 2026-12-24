@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
 - **Prerequisites:** Kapitel 2, 5, 7 und 19. Geübt wird ausschließlich an der absichtlich
   verwundbaren Anwendung Juice Shop im Labor.
-- **Length:** about 3,200 words
 
 ## Opening scene
 A customer sees `.../rechnung?nr=1041` in the address bar, tries 1040 out of curiosity

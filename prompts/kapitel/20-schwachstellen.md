@@ -5,7 +5,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du eine Warnmeldung lesen und begründet
   entscheiden, ob du sofort, später oder gar nicht handelst.
 - **Prerequisites:** Kapitel 1, 8 und 16.
-- **Length:** about 2,300 words
 
 ## Opening scene
 Jonas subscribes to a newsletter with security warnings. He reads all of them on day
@@ -41,7 +40,7 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
 - 20.4 Entscheiden in fünf Minuten
   Four questions that lead to a deadline: immediately, 3 days, 2 weeks, next regular update.
   - Wenn es noch keine Korrektur gibt
-    Zero-day gaps.
+    For the zero-day gap point to 6.6. The layers of the earlier chapters help here.
   - War schon jemand da?
 - 20.5 Suchen lassen: der Schwachstellenscan
   Greenbone.
@@ -76,9 +75,8 @@ State a share of EPSS scores only with its source and the date of the data.
 ## New terms
 CVE (Common Vulnerabilities and Exposures), EUVD (European Vulnerability Database), CVSS
 (Common Vulnerability Scoring System), KEV (Known Exploited Vulnerabilities), EPSS (Exploit
-Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT
-(Computer Emergency Response Team), Schwachstellenscan (vulnerability
-scan), Updateplan (patch management).
+Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency
+Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management).
 
 ## Sources
 - Help Net Security: NIST will enrich only highest-risk CVEs going forward, 16. April 2026, <https://www.helpnetsecurity.com/2026/04/16/nist-national-vulnerability-database-nvd-enrichment/>

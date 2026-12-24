@@ -5,7 +5,6 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du einen Fernzugang und eine
   Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
 - **Prerequisites:** Kapitel 5, 7, 10 und 11.
-- **Length:** about 2,700 words
 
 ## Opening scene
 In a snowstorm everybody must work from home. The service provider forwards remote

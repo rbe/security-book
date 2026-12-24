@@ -542,9 +542,9 @@ Ja, und fast alle bauen eine Brücke zwischen zwei Verfahren, statt sie zu versc
 | **NIST Privacy Framework 1.1** (Dezember 2026) mit dem Cybersecurity Framework 2.0 | Zeichnet beide Risiken als zwei Kreise, die sich überschneiden. Aufbau und Teile des Inhalts sind abgestimmt [25] | Am klarsten in der Idee. Es kennt die DSGVO nicht und lässt das Annehmen eher zu |
 | **ISO/IEC 27701:2025** mit 27001 | Ein Managementsystem für Datenschutz, das zu dem für Informationssicherheit passt [26] | Für Firmen, die ein Zertifikat brauchen |
 | **ISO/IEC 27557** und **29134** | 27557 ordnet Datenschutzrisiken in das Risikomanagement der Organisation ein, 29134 leitet durch eine Folgenabschätzung [26] | Zum Nachschlagen, kostenpflichtig |
-| **LINDDUN** neben STRIDE | Zwei Fragelisten für Bedrohungen am selben Datenflussbild, eine für Datenschutz, eine für Sicherheit [27] | Für Teams, die selbst Software entwickeln |
+| **LINDDUN** neben STRIDE | Zwei Fragelisten für Bedrohungen am selben Datenflussbild, eine für Datenschutz, eine für Sicherheit [29] | Für Teams, die selbst Software entwickeln |
 
-Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. In einem Vortrag von 2025 warnt Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Er empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [28]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
+Die Fachleute sind sich nicht einig, wie weit man zusammenlegen soll. In einem Vortrag von 2025 warnt Martin Rost von der Datenschutzaufsicht in Schleswig-Holstein davor, Datenschutz als eine Art IT-Grundschutz mit Zugabe zu behandeln. Er empfiehlt getrennte Verfahren mit klaren Schnittstellen und nennt die Stellen, an denen es klemmt: bei Datensicherung, Protokollierung und Verschlüsselung [30]. Der Weg in diesem Abschnitt folgt dem. Zusammengelegt werden Beschreibung, Szenarien und Maßnahmen, nicht das Urteil.
 
 Für ein kleines Projekt genügt eine Tabelle mit den Spalten von oben. Benutze die sieben Ziele des Standard-Datenschutzmodells zum Fragen und das Risikoregister zum Nachhalten. Wie aus den Zielen Maßnahmen werden, zeigt der nächste Abschnitt. Das ist unser Vorschlag und keine zertifizierte Methode. Ist eine Folgenabschätzung Pflicht, muss die Tabelle zusätzlich alle vier Bestandteile aus Abschnitt 3.6 abdecken.
 
@@ -622,7 +622,7 @@ Manche Ziele ziehen in verschiedene Richtungen. Das Änderungsprotokoll dient de
 
 ### Schritt 5: Maßnahmen wählen, mit Bausteinen
 
-Für jeden Sollwert suchst du nun Maßnahmen, und zwar getrennt für Daten, Systeme und Prozesse. Das Kapitel D1 des SDM listet zu jedem Ziel typische auf. Ausführlicher sind die **Bausteine**, zusammen der *Referenzmaßnahmen-Katalog* (catalogue of reference measures). Im Dezember 2026 gibt es neun [29]:
+Für jeden Sollwert suchst du nun Maßnahmen, und zwar getrennt für Daten, Systeme und Prozesse. Das Kapitel D1 des SDM listet zu jedem Ziel typische auf. Ausführlicher sind die **Bausteine**, zusammen der *Referenzmaßnahmen-Katalog* (catalogue of reference measures). Im Dezember 2026 gibt es neun [31]:
 
 | Nr. | Baustein | Hilft bei |
 |---|---|---|
@@ -831,6 +831,6 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 26. ISO/IEC 27701:2025, <https://www.iso.org/standard/27701>; ISO/IEC 27557:2022, <https://www.iso.org/standard/71675.html>; ISO/IEC 29134:2023, <https://www.iso.org/standard/86012.html>. Ausgewertet wurden nur die Beschreibungen der ISO, nicht die Normtexte.
 27. Datenschutzkonferenz: Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0, 6. Mai 2024, Abschnitte 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 und 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
 28. Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 4 in der Fassung der Verordnung (EU) 2026/1744 vom 8. Juli 2026, Art. 1 Nr. 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu>
-27. MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
-28. Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
-29. Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie bei Quelle 1.
+29. MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
+30. Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
+31. Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie bei Quelle 1.

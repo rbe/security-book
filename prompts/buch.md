@@ -139,8 +139,9 @@ counter-check (*Gegenprobe*) that should succeed.
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
-  the Debian template (900, `debian-vorlage`) beforehand. A chapter that needs another
-  tool adds it to the template in section 2.7.
+  the Debian template (900, `debian-vorlage`) beforehand. A tool for the machines of chapter 2
+  goes into the template in section 2.7. A machine that a later chapter adds gets its own
+  packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
 - WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch office is
   10.20.10.0/24. Chapter 15 has its own bridge and addresses.
@@ -159,7 +160,7 @@ counter-check (*Gegenprobe*) that should succeed.
 |---|---|---|---|
 | 1 | LAN | firewall | SSH |
 | 2 | all | firewall | ping |
-| 3 | LAN | `web` | SSH |
+| 3 | LAN | `web` | SSH, also the backup of chapter 17 |
 | 4 | LAN | `web` | 3000 |
 | 5 | guests | `web` | 3000 |
 | 6 | LAN | `gast` | SSH (exercise 9.9) |
@@ -167,6 +168,12 @@ counter-check (*Gegenprobe*) that should succeed.
 | 8 | tunnel | `web` | SSH (chapter 12) |
 | 10 to 13 | university zones | | chapter 15 |
 | none | guests, `web` | `wacht` | TCP 514 (chapter 19) |
+| 20 | LAN | internet | everything, logged, for two weeks (section 10.6) |
+| 21, 22 | LAN | firewall | DNS, time (section 10.6) |
+| 23 to 25 | LAN | internet | web, mail at the provider (section 10.6) |
+| 26, 27 | `web` | firewall, internet | DNS, update sources (section 10.6) |
+
+Rules 20 to 27 are for a real internet line and are not part of the lab.
 
 Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
 `block log all`, `antispoof`, the table `<gesperrt>` (later also `<rateversuche>`), rule
@@ -194,8 +201,8 @@ diagrams yet.
 
 1. For each of the 24 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
-   count (1 page = about 300 words; for information, not a limit). Take them from the
-   chapter files and from step 4.
+   count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
+   rest from the chapter files and from step 4.
 2. A table: required item -> chapter.
 3. The decisions, one line each.
 4. The glossary terms per chapter with their English equivalent, and the tools (group,
@@ -215,6 +222,14 @@ Required items:
 - data protection: DSGVO, BDSG, DSK, DSFA, TOM, deletion concept, rights of the data
   subjects, and one risk analysis for both views
 - TLS client certificates, GPG and YubiKey
+- the OSI model
+- central login, administrator accounts and Windows workplaces
+- shared drives, fraudulent email and accounts outside the house
+- outgoing traffic from the office to the internet
+- backup and restore, proven by a restore
+- AI services in the office
+- NIS-2, staff training, working while the IT is down, and where to start in a network that has
+  grown for years
 - command line for Linux, Windows and macOS
 - SVG diagrams that support understanding
 
@@ -364,8 +379,9 @@ Run the commands while you write, and mark what you could not run.
 - Write chapter 1 yourself first and show it to me. After my approval, it is the model for
   style and depth, because separate agents otherwise drift apart.
 - Write a chapter after the chapters named in its prerequisites are finished. 16, 18, 19 and
-  22 also come after 15, and 23 comes last. Finish and test the rule set of chapter 10 before you
-  start a chapter that builds on it.
+  22 also come after 15, and 23 comes last. Chapter 6 uses the case of chapter 15 and points to
+  many later sections; check these references again when all chapters are finished. Finish and
+  test the rule set of chapter 10 before you start a chapter that builds on it.
 - Then use one subagent per chapter, at most 4 at the same time, because each one adds cost.
 - Give each subagent Part A, step 3, its chapter file, chapter 1, and the terms and reports
   of the finished chapters, because it does not know this conversation.
@@ -373,7 +389,7 @@ Run the commands while you write, and mark what you could not run.
   because several writers in one file get in each other's way.
 
 ## How to read a chapter file
-- **Learning goal** and **Prerequisites** are printed as they are. **Length** is a guide.
+- **Learning goal** and **Prerequisites** are printed as they are.
 - **Opening scene** is the scene for section N.1.
 - **Outline and content**: the first line of an entry is the printed heading. The text below
   it says what the section must cover. An entry without text explains itself.
@@ -492,7 +508,9 @@ missing pass rules, a disk too small for the installer, an option that silently 
 
 Look at these again before every new edition, because they were moving in December 2026: the
 reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
-§ 257 HGB and § 147 AO, the versions of OpenBSD, Proxmox VE, Wazuh and ATT&CK, and BSI C5.
+§ 257 HGB and § 147 AO, Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
+figures of the Verizon DBIR, the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+ATT&CK, and BSI C5.
 
 **Done when**
 1. `make open-marks` finds nothing, or only marks that I decided to keep.
@@ -548,7 +566,7 @@ consistency shows only to somebody who has seen everything.
 2. Points 1, 2 and 4 of step 3 hold for every chapter, and every reference to a chapter fits
    what stands there. Check the numbers with a script, the meaning by reading.
 3. The yearly plan in chapter 23 holds every recurring check that a chapter asks for.
-4. The matrix, the rule set and the proof tables agree in chapters 9 to 12, 14, 15, 19.
+4. The matrix, the rule set and the proof tables agree in chapters 9 to 12, 14, 15, 17, 19.
 5. `make release` builds all four formats.
 
 If you cannot tell whether something is an error or intended, put it on the list and leave the

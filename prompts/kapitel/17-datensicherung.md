@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   Einbrecher auf dem Server nicht löschen kann, und beweisen, dass sich daraus alles
   wiederherstellen lässt.
 - **Prerequisites:** Kapitel 2, 5, 10 und 16.
-- **Length:** about 3,300 words
 
 ## Opening scene
 The office moved its file server, and the backup kept saving the old folder, now empty. Every
@@ -20,7 +19,9 @@ mistake and finds out what the report was worth.
   survives each. Two numbers for the management: how much work may be lost, how long the
   restore may take.
 - 17.3 Holen statt bringen
-  `tresor` pulls from `web`; rule 3 already allows it. `fern` takes the second copy.
+  `tresor` pulls from `web`; rule 3 already allows it. `fern` takes the second copy. In a real
+  network `tresor` stands in the Technikverwaltung with its own entry in the matrix, and `fern`
+  in another building behind the tunnel of chapter 12.
   - Die beiden Rechner anlegen
     Clones of the template, on `vmbr0` until their packages are installed. `fern` gets its
     own administrator password.
@@ -33,8 +34,9 @@ mistake and finds out what the report was worth.
   - Versionen aufbewahren mit restic
     Why one copy is not enough. The password goes on paper.
   - Das Skript
-    `pull-backup`: stops at the first error, reports `OK` with the number of files or
-    `FAILED`, treats an empty source as an error, deletes after 90 days as in chapter 3.
+    `pull-backup`: stops at the first error, reports `OK` with the number of changed files or
+    `FAILED`, treats an empty source as an error, deletes after 90 days as in chapter 3. An
+    unusually high number of changed files is a cheap alarm for an attack.
 - 17.5 Die zweite Kopie: nur hinzufügen
   `rest-server` with `--append-only` and TLS on `fern`, script `copy-backup`.
   - Der Beweis: als Einbrecher löschen
@@ -69,7 +71,9 @@ with checksums and timed.
 
 ## Take care
 - Run everything between three Debian machines. The script must fail for an unknown host, for
-  a missing restic password and for an empty source.
+  a missing restic password and for an empty source. The first edition used Debian 13, restic
+  0.18.0, rest-server 0.13.0 and rsync 3.5.0 in containers without the firewall between them;
+  the commands for whole machines ran on Proxmox VE 9.3 with a test disk. Say so.
 - Do not hide the exit code of `restic backup` behind a pipe.
 - `restic forget` with a single ID returns 0 although the server refuses. Compare the lists.
 - Chapter 19 brings the messages of the backup to a person. Chapter 23 has the restores in
@@ -81,6 +85,6 @@ Rücksicherung (restore).
 
 ## Sources
 - Handbuchseite rrsync(1), rsync 3.5.0, <https://download.samba.org/pub/rsync/rrsync.1>
-- restic: rest-server 0.13.0, README, <https://github.com/restic/rest-server/blob/v0.13.0/README.md>
-- restic: Handbuch 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
+- restic: rest-server, Version 0.13.0, Beschreibung der Optionen, <https://github.com/restic/rest-server/blob/v0.13.0/README.md>
+- restic: Handbuch, Version 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
 - Proxmox VE: Handbuchseite vzdump(1), Version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>

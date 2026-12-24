@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   erklären, warum sie gelingt oder scheitert.
 - **Prerequisites:** Kapitel 2, 4 und 5. Du arbeitest nur im Labor. Außerhalb gelten die
   Regeln aus Abschnitt 2.5.
-- **Length:** about 2,600 words
 
 ## Opening scene
 The project software has not loaded since Monday. The vendor blames the firewall, the

@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   benennen, bewerten und nach Dringlichkeit ordnen.
 - **Prerequisites:** keine. Du brauchst nur etwas zu schreiben und etwa eine Stunde für die
   Übung.
-- **Length:** about 5,100 words
 
 ## Opening scene
 An office with twelve staff buys a good firewall. Four months later all project files
@@ -36,9 +35,7 @@ circumstances, not one mistake. The firewall worked without a fault.
   - Grenzen ziehen
 - 1.6 Risiken bewerten
   The four levels of frequency and damage and the matrix from BSI-Standard 200-3; a column
-  "Einstufung" and a column "Nachweis". Then a worked solution: the five risks of the
-  planning office. Number 5 is the visitor who reaches the file share over the shared Wi-Fi;
-  rule 5 in chapter 9 refers to it.
+  "Einstufung" and a column "Nachweis".
   - Typische Fehler beim Bewerten
 - 1.7 Vier Arten, mit einem Risiko umzugehen
   Management can accept only risks it carries itself; for harm to other people point to
@@ -52,6 +49,9 @@ circumstances, not one mistake. The firewall worked without a fault.
     small mapping table to the chapters of this book, and a box on how long the old
     Kompendium still counts. Count the numbers in the catalogue file yourself.
 - 1.11 Übung: Deine Risikoliste
+  - Beispiellösung für das Planungsbüro
+    The five risks of the planning office. Number 5 is the visitor who reaches the file share
+    over the shared Wi-Fi; rule 5 in chapter 9 refers to it.
 
 ## Figures
 - `kreislauf.svg`: Kreislauf mit den vier Phasen Planen,

@@ -6,7 +6,6 @@ Read Part A and step 3 of `../buch.md` first.
   Regelmatrix erstellen und jede Regel begründen.
 - **Prerequisites:** Kapitel 1, 4 und 8. Lege deine Risikoliste aus Kapitel 1 bereit. Einen
   Rechner brauchst du diesmal kaum.
-- **Length:** about 2,600 words
 
 ## Opening scene
 The service provider retires and Jonas gets the old firewall: 140 rules, named "temp",

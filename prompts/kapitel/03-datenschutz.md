@@ -9,7 +9,6 @@ Read Part A and step 3 of `../buch.md` first.
   Analyse behandeln und mit dem Standard-Datenschutzmodell aus einem Ziel eine prüfbare
   Maßnahme machen.
 - **Prerequisites:** Kapitel 1 und 2. Für die Übung brauchst du nur etwas zu schreiben.
-- **Length:** about 10,500 words
 
 ## Opening scene
 After the incident Jonas records every web access, forever. Half a year later the
@@ -61,8 +60,10 @@ data, no end date.
   - Verträge mit Dienstleistern
   - KI-Dienste im Büro
     A colleague pastes client letters into a chat service with a private account. Closed
-    system, business account, no training, a person checks. A rule on half a page. Assistants
-    see what their account sees. AI literacy under Art. 4 of the AI Act as amended in 2026.
+    system, business account, no training, a person checks. Deleting the names is rarely
+    enough. Ranking people, such as applicants, needs a DSFA and touches Art. 22 DSGVO. A rule
+    on half a page. Assistants see what their account sees. AI literacy under Art. 4 of the AI
+    Act as amended in 2026.
   - Das Löschkonzept
     Data type, start, period, action; the retention periods of HGB and AO (10, 8 and 6
     years, from the end of the calendar year; § 257 HGB binds merchants only, § 147 AO
@@ -209,8 +210,8 @@ Datenschutz-Folgenabschätzung (data protection impact assessment, DPIA), Schwel
 - Bayerischer Landesbeauftragter für den Datenschutz: Risikoanalyse und Datenschutz-Folgenabschätzung, Version 1.0, 1. Mai 2022, Kapitel IV.5, <https://www.datenschutz-bayern.de/dsfa/OH_Risiko.pdf>. Zu Schäden und Risikostufen auch: Datenschutzkonferenz, Kurzpapier Nr. 18, 26. April 2018, <https://lfd.niedersachsen.de/download/130405>
 - NIST: Privacy Framework 1.1 (CSWP 40), 8. Dezember 2026, Abschnitt 1.2, <https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf>
 - ISO/IEC 27701:2025, <https://www.iso.org/standard/27701>; ISO/IEC 27557:2022, <https://www.iso.org/standard/71675.html>; ISO/IEC 29134:2023, <https://www.iso.org/standard/86012.html>. Ausgewertet wurden nur die Beschreibungen der ISO, nicht die Normtexte.
+- Datenschutzkonferenz: Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0, 6. Mai 2024, Abschnitte 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 und 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
+- Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 4 in der Fassung der Verordnung (EU) 2026/1744 vom 8. Juli 2026, Art. 1 Nr. 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu>
 - MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
 - Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
 - Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie beim SDM oben.
-- Datenschutzkonferenz: Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0, 6. Mai 2024, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
-- Verordnung (EU) 2024/1689, Art. 4 in der Fassung der Verordnung (EU) 2026/1744, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu>
