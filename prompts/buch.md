@@ -7,8 +7,8 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 |---|---|
 | 1 | `00-buchplan.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures and glossary |
-| 3 | chapters 1 to 23, each from `kapitel/NN-name.md` |
-| 4 | chapter 24, the glossary |
+| 3 | chapters @sicherheit-als-prozess to @reagieren, each from `kapitel/LABEL.md` |
+| 4 | chapter @glossar, the glossary |
 | 5 | checked commands and sources, no open marks |
 | 6 | a book read from start to end, and a list of larger changes |
 
@@ -33,44 +33,65 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 3. Process, law and data protection come before technology.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
-6. Cloud setup and mobile devices stay out.
+6. Three parts for three readers: beginners, people who look after a small office on the side, and
+   administrators. The chapters are being split step by step; 40 are planned. Cloud services and
+   phones come in with the new chapters.
 7. "BSI IT-Grundschutz" means Grundschutz++. The old Kompendium appears only as
    context, and as the source of rules that name its module numbers.
 8. DSK means Datenschutzkonferenz.
 9. The book contains no step-by-step instructions for breaking in.
 
 ## Chapters
-| No. | Title |
+| Label | Title |
 |---|---|
-| 1 | Sicherheit als Prozess |
-| 2 | Recht, Erlaubnis und Labor |
-| 3 | Datenschutz und IT-Sicherheit |
-| 4 | Netzwerk und Kommandozeile |
-| 5 | Kryptografie verstehen und anwenden |
-| 6 | Häufige Angriffe verstehen |
-| 7 | Netzverkehr analysieren |
-| 8 | Das eigene Netz mit nmap prüfen |
-| 9 | Firewalls verstehen und planen |
-| 10 | pf auf OpenBSD einrichten |
-| 11 | pf betreiben |
-| 12 | VPN einrichten und betreiben |
-| 13 | WLAN absichern |
-| 14 | Firewalls auf Linux, Windows und macOS |
-| 15 | Große Netze absichern am Beispiel einer Hochschule |
-| 16 | Systeme härten |
-| 17 | Datensicherung und Rücksicherung |
-| 18 | Zentrale Anmeldung und Administratorkonten |
-| 19 | Überwachen und erkennen |
-| 20 | Schwachstellen und Warnmeldungen |
-| 21 | Webanwendungen und OWASP |
-| 22 | Angriffe im Labor simulieren |
-| 23 | Reagieren und verbessern |
-| 24 | Glossar |
+| | **Teil I: Sicher im Alltag** (no chapters yet) |
+| | **Teil II: Das kleine Büro** |
+| `sicherheit-als-prozess` | Sicherheit als Prozess |
+| `recht-und-labor` | Recht, Erlaubnis und Labor |
+| `datenschutz` | Datenschutz und IT-Sicherheit |
+| `netzwerk-und-kommandozeile` | Netzwerk und Kommandozeile |
+| `kryptografie` | Kryptografie verstehen und anwenden |
+| `haeufige-angriffe` | Häufige Angriffe verstehen |
+| `netzverkehr-analysieren` | Netzverkehr analysieren |
+| `nmap` | Das eigene Netz mit nmap prüfen |
+| | **Teil III: Netze und Server** |
+| `firewalls-planen` | Firewalls verstehen und planen |
+| `pf-einrichten` | pf auf OpenBSD einrichten |
+| `pf-betreiben` | pf betreiben |
+| `vpn` | VPN einrichten und betreiben |
+| `wlan` | WLAN absichern |
+| `host-firewalls` | Firewalls auf Linux, Windows und macOS |
+| `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
+| `systeme-haerten` | Systeme härten |
+| `datensicherung` | Datensicherung und Rücksicherung |
+| `zentrale-anmeldung` | Zentrale Anmeldung und Administratorkonten |
+| `ueberwachen` | Überwachen und erkennen |
+| `schwachstellen` | Schwachstellen und Warnmeldungen |
+| `owasp` | Webanwendungen und OWASP |
+| `angriffe-simulieren` | Angriffe im Labor simulieren |
+| `reagieren` | Reagieren und verbessern |
+| `glossar` | Glossar |
 
-The way through the book: understand (1 to 6), see (7 and 8), protect (9 to 18), then
-monitor, test and respond (19 to 23). `NN-name` is the name of the chapter's file in
-`kapitel/`; chapter 24 is `24-glossar`. The text of a chapter is
-`chapters/NN-name/content/NN-name.md`.
+The way through the book: understand (up to `haeufige-angriffe`), see (`netzverkehr-analysieren`
+and `nmap`), protect (`firewalls-planen` to `zentrale-anmeldung`), then monitor, test and
+respond. The label is also the name of the chapter's file in `kapitel/` and of its folder: the
+text is `chapters/LABEL/content/LABEL.md`.
+
+## Numbers are labels
+No file holds the number of a chapter, section or figure. The build counts them.
+- `chapters/order.txt` lists the labels in reading order. A line that starts with `#` opens a
+  part, for example `# Teil II: Das kleine Büro`. To move a chapter, move its line. Afterwards
+  run `make diagrams`, because two figures show chapter numbers.
+- "Kapitel @wlan" becomes "Kapitel 13". The label of a chapter is the name of its folder.
+- "Abschnitt @dahinter-trennen" becomes "Abschnitt 13.5". The label of a section is its heading
+  in lower case with hyphens. If two headings have the same text, give one its own label:
+  `## Der Ablauf {#ablauf-bei-vorfaellen}`.
+- "Abbildung @wlan-zonen" becomes the number of the figure `wlan-zonen.svg`.
+- In tables with a column "Kapitel" or "Abschnitt", the label stands alone: `@wlan`.
+- The build stops at a label that does not exist or fits several places.
+- Chapter and section numbers in other people's documents stay as they are.
+
+The files in `prompts/` and `00-buchplan.md` use the same labels.
 
 ## Rules for the whole book
 **Evidence**
@@ -105,7 +126,7 @@ monitor, test and respond (19 to 23). `NN-name` is the name of the chapter's fil
 - Everything of a chapter (content, images, scripts) lies in its folder.
 - File names, folders, comments and messages in scripts and in the Makefile are in
   English, except that chapter names, figure names and the book's own words stay German.
-- Change generated files at their source: figures in `diagrams.py`, chapter 24 in
+- Change generated files at their source: figures in `diagrams.py`, chapter @glossar in
   `glossary.txt`, `intro.md` or `self-test.md`.
 - Change a term everywhere: text, figures, glossary, plan.
 - Keep keys, addresses of real systems and test workflows out of the repository.
@@ -118,32 +139,32 @@ counter-check (*Gegenprobe*) that should succeed.
 ## People and places
 - An invented planning office (*Planungsbüro*) with twelve staff. Jonas looks after its IT
   on the side. *Die Chefin* decides and pays. An external service provider looked after
-  the firewall until the opening scene of chapter 9.
+  the firewall until the opening scene of chapter @firewalls-planen.
 - The case study is the Akira attack on the Berliner Hochschule für Technik in February
   2024, from its public post-mortem report:
-  <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter 15
+  <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter @hochschulnetz
   and used again in 6, 16, 18, 19 and 22.
 
-## The lab (built in chapter 2, used everywhere)
+## The lab (built in chapter @recht-und-labor, used everywhere)
 | Machine | Role | Address |
 |---|---|---|
 | `fw` (VM 201) | OpenBSD, 1 GB RAM, 32 GB disk | `vio0` 10.10.10.1, `vio1` 10.10.20.1, `vio2` 10.10.30.1 |
 | `admin` (211) | Debian, administration, in the LAN | 10.10.10.10 |
 | `gast` (221) | Debian, guest network | 10.10.20.10 |
 | `web` (231) | Debian with Podman, Juice Shop on port 3000, DMZ | 10.10.30.10 |
-| `buero` (212) | Debian with Xfce and Firefox, in the LAN, from chapter 18 | 10.10.10.30 |
-| `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter 17 | 10.10.10.40, .41 |
-| `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter 18 | 10.10.10.5 |
-| `wacht` | log collector with rsyslog and OpenSMTPD, from chapter 19 | 10.10.10.20 |
+| `buero` (212) | Debian with Xfce and Firefox, in the LAN, from chapter @zentrale-anmeldung | 10.10.10.30 |
+| `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter @datensicherung | 10.10.10.40, .41 |
+| `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter @zentrale-anmeldung | 10.10.10.5 |
+| `wacht` | log collector with rsyslog and OpenSMTPD, from chapter @ueberwachen | 10.10.10.20 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
-  the Debian template (900, `debian-vorlage`) beforehand. A tool for the machines of chapter 2
-  goes into the template in section 2.7. A machine that a later chapter adds gets its own
+  the Debian template (900, `debian-vorlage`) beforehand. A tool for the machines of chapter @recht-und-labor
+  goes into the template in section @das-labor-aufbau. A machine that a later chapter adds gets its own
   packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
 - WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch office is
-  10.20.10.0/24. Chapter 15 has its own bridge and addresses.
+  10.20.10.0/24. Chapter @hochschulnetz has its own bridge and addresses.
 
 ### Reference versions and how to test
 | System | Version (December 2026) | Tests |
@@ -159,24 +180,24 @@ counter-check (*Gegenprobe*) that should succeed.
 |---|---|---|---|
 | 1 | LAN | firewall | SSH |
 | 2 | all | firewall | ping |
-| 3 | LAN | `web` | SSH, also the backup of chapter 17 |
+| 3 | LAN | `web` | SSH, also the backup of chapter @datensicherung |
 | 4 | LAN | `web` | 3000 |
 | 5 | guests | `web` | 3000 |
-| 6 | LAN | `gast` | SSH (exercise 9.9) |
-| 7 | guests | firewall | UDP 51820 (chapter 12) |
-| 8 | tunnel | `web` | SSH (chapter 12) |
-| 10 to 13 | university zones | | chapter 15 |
-| none | guests, `web` | `wacht` | TCP 514 (chapter 19) |
-| 20 | LAN | internet | everything, logged, for two weeks (section 10.6) |
-| 21, 22 | LAN | firewall | DNS, time (section 10.6) |
-| 23 to 25 | LAN | internet | web, mail at the provider (section 10.6) |
-| 26, 27 | `web` | firewall, internet | DNS, update sources (section 10.6) |
+| 6 | LAN | `gast` | SSH (exercise @übung-deine-regelmatrix) |
+| 7 | guests | firewall | UDP 51820 (chapter @vpn) |
+| 8 | tunnel | `web` | SSH (chapter @vpn) |
+| 10 to 13 | university zones | | chapter @hochschulnetz |
+| none | guests, `web` | `wacht` | TCP 514 (chapter @ueberwachen) |
+| 20 | LAN | internet | everything, logged, for two weeks (section @vom-labor-zum-echten-anschluss) |
+| 21, 22 | LAN | firewall | DNS, time (section @vom-labor-zum-echten-anschluss) |
+| 23 to 25 | LAN | internet | web, mail at the provider (section @vom-labor-zum-echten-anschluss) |
+| 26, 27 | `web` | firewall, internet | DNS, update sources (section @vom-labor-zum-echten-anschluss) |
 
 Rules 20 to 27 are for a real internet line and are not part of the lab.
 
 Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
 `block log all`, `antispoof`, the table `<gesperrt>` (later also `<rateversuche>`), rule
-numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section 10.6. New
+numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section @vom-labor-zum-echten-anschluss. New
 rules are loaded with a lifeline that restores `pf.conf.gut` after 120 seconds.
 
 ## Names of technical terms
@@ -188,7 +209,7 @@ able to match both.
   in brackets. This holds for the seven OSI layers (Application, Presentation, Session,
   Transport, Network, Data Link, Physical) and the ten OWASP categories.
 - Spell out an abbreviation at first mention, or say in a few words what it stands for. If a
-  later chapter explains the term, add half a sentence and the chapter number.
+  later chapter explains the term, add half a sentence and the label of the chapter.
 - A figure that names a technical term shows the English name too, under the German one or in
   brackets. Figures are often read without the text.
 - Ordinary words (Büro, Anfrage, Leitung) get no English name.
@@ -198,7 +219,7 @@ able to match both.
 Passwort (not Kennwort), Host (not Gastgeber), Technikverwaltung (not Technikzone),
 Sicherungspunkt for snapshot, Einstufung for the result of a risk rating, Zone,
 Regelmatrix, Nachweistabelle, Gegenprobe, ZAP (not OWASP ZAP).
-Risk levels in the DSFA example and the joint risk analysis of chapter 3 are gering,
+Risk levels in the DSFA example and the joint risk analysis of chapter @datenschutz are gering,
 mittel, hoch.
 
 ## Questions and report
@@ -290,11 +311,12 @@ Test the build with a short sample chapter that has a table, a code block, a fig
 Containerfile           image with all tools for the build
 Makefile
 metadata.yaml           title and settings for pandoc
-chapters/NN-name/
-  content/NN-name.md    the text
+chapters/order.txt      parts and chapters in reading order
+chapters/LABEL/
+  content/LABEL.md      the text
   images/*.svg          the figures
   scripts/diagrams.py   draws the figures of this chapter
-chapters/24-glossar/scripts/
+chapters/glossar/scripts/
   glossary.txt, glossary.py, intro.md, self-test.md
 tools/                  shared: svg.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
@@ -317,20 +339,21 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 ## Makefile targets
 | Target | What it does |
 |---|---|
-| `all` | all four formats, as `build/it-sicherheit.*` |
+| `all` | all four formats, as `build/it-sicherheit.*`, and `parts` |
 | `html` | one file with embedded images and `tools/book.css` |
 | `docx`, `odt` | with the style templates `tools/reference.*` |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
-| `check` | finds missing images and broken SVG files |
+| `check` | finds missing images, broken SVG files and chapters missing in `order.txt` |
 | `open-marks` | lists open `[PRÜFEN` marks |
+| `parts` | one PDF for each part that has chapters, with the glossary and the numbers of the whole book |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
-| `glossary` | rebuilds chapter 24 and checks its terms |
+| `glossary` | rebuilds chapter @glossar and checks its terms |
 | `release` | `check`, then stops at open marks, then `all` |
 | `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
 
-Chapters, images and diagram scripts are found by wildcard, so that a new chapter needs no
-change in the Makefile.
+Chapters come from `chapters/order.txt`, images and diagram scripts by wildcard, so that a new
+chapter needs no change in the Makefile.
 
 Every tool runs through one variable, `RUN`: `podman run` without network, with the
 repository mounted at `/book` and SELinux labels off. The image tag is the `cksum` of the
@@ -345,11 +368,14 @@ are relative to the chapter file.
 ## tools/book.lua (pandoc filter)
 - `<details>` and `<summary>` fold in HTML. In the other formats the summary becomes a bold
   line and the content stays visible.
-- An italic line "Abbildung N.M: ..." directly after an image becomes the caption.
+- Labels become numbers, as described in Part A. Headings get "Kapitel N:" and "N.M" in front.
+- Each part gets a heading. With `-M part=2`, only this part and the glossary remain, and the
+  title of the part becomes the subtitle. Numbers stay those of the whole book.
+- An italic line "Abbildung: ..." directly after an image becomes the caption.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
-- For PDF, "Kapitel N:" and "N.M" are removed from the headings, because LaTeX numbers them
-  itself. Headings without a number stay unnumbered.
+- For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
+  `{-}` stay unnumbered.
 
 ## tools/pdf.tex
 Long command lines wrap, figures stay where they are in the text, captions are small,
@@ -359,7 +385,7 @@ italic and without an automatic label.
 A class `Drawing(width, height, title, description)` with `box`, `text`, `line` (arrow,
 dashed, both ends), `cross`, `raw` and `save`. `save("name.svg")` writes to the `images/`
 folder of the chapter whose script is running, and the Makefile sets `PYTHONPATH=tools`, so
-a chapter script needs only `from svg import Drawing`. Boxes have rounded corners and the text sits
+a chapter script needs only `from svg import Drawing`. It turns `@label` into the chapter number. Boxes have rounded corners and the text sits
 in the middle. It prints a warning when a text is wider than its box. Every SVG has
 `<title>` and `<desc>`, a white background and Helvetica.
 Colours (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; yellow
@@ -368,8 +394,8 @@ Colours (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; y
 dark `#334155` (default for lines), and red and green like the box strokes.
 
 ## Glossary generator
-`glossary.txt` has one term per line: `chapter|German|English|explanation`. `glossary.py`
-builds `content/24-glossar.md` from `intro.md`, the sorted terms and `self-test.md`. It
+`glossary.txt` has one term per line: `chapter label|German|English|explanation`. `glossary.py`
+builds `content/glossar.md` from `intro.md`, the sorted terms and `self-test.md`. It
 sorts umlauts like the base letter and stops with an error when a term is missing from the
 list "Neue Begriffe" of its chapter, or the other way round.
 
@@ -384,31 +410,31 @@ list "Neue Begriffe" of its chapter, or the other way round.
 
 # Step 3: the chapters
 
-Write chapter `[NN]` in German from `kapitel/NN-name.md`. Draw its figures with
-`chapters/NN-name/scripts/diagrams.py` and `tools/svg.py`. Add its terms to `glossary.txt`,
+Write chapter `[LABEL]` in German from `kapitel/LABEL.md`. Draw its figures with
+`chapters/LABEL/scripts/diagrams.py` and `tools/svg.py`. Add its terms to `glossary.txt`,
 each with one German sentence that a newcomer understands without the chapter.
 Run the commands while you write, and mark what you could not run.
 
 ## Order and subagents
-- Write chapter 1 yourself first and show it to me. After my approval, it is the model for
+- Write chapter @sicherheit-als-prozess yourself first and show it to me. After my approval, it is the model for
   style and depth, because separate agents otherwise drift apart.
-- Write a chapter after the chapters named in its prerequisites are finished. 16, 18, 19 and
-  22 also come after 15, and 23 comes last. Chapter 6 uses the case of chapter 15 and points to
+- Write a chapter after the chapters named in its prerequisites are finished.
+  `systeme-haerten`, `zentrale-anmeldung`, `ueberwachen` and `angriffe-simulieren` also come
+  after `hochschulnetz`, and `reagieren` comes last. Chapter @haeufige-angriffe uses the case of chapter @hochschulnetz and points to
   many later sections; check these references again when all chapters are finished. Finish and
-  test the rule set of chapter 10 before you start a chapter that builds on it.
+  test the rule set of chapter @pf-einrichten before you start a chapter that builds on it.
 - Then use one subagent per chapter, at most 4 at the same time, because each one adds cost.
-- Give each subagent Part A, step 3, its chapter file, chapter 1, and the terms and reports
+- Give each subagent Part A, step 3, its chapter file, chapter @sicherheit-als-prozess, and the terms and reports
   of the finished chapters, because it does not know this conversation.
 - Subagents return their glossary lines. You add them to `glossary.txt` and run the build,
   because several writers in one file get in each other's way.
 
 ## How to read a chapter file
 - **Learning goal** and **Prerequisites** are printed as they are.
-- **Opening scene** is the scene for section N.1.
+- **Opening scene** is the scene for the first section.
 - **Outline and content**: the first line of an entry is the printed heading. The text below
   it says what the section must cover. An entry without text explains itself.
-- **Figures** are in order, so the first one is Abbildung N.1. The caption is printed as
-  *Abbildung N.M: ...*.
+- **Figures** are in order, and the caption is written as *Abbildung: ...*.
 - **Exercise**: the parts are printed with their titles and minutes. The text above them says
   what the titles do not.
 - **New terms**: the English word is in brackets where it differs from the German one.
@@ -417,28 +443,28 @@ Run the commands while you write, and mark what you could not run.
 ## House style
 Every chapter has this shape:
 
-1. `# Kapitel N: Titel`, then `**Lernziel:** Nach diesem Kapitel kannst du ...` and
+1. `# Titel`, then `**Lernziel:** Nach diesem Kapitel kannst du ...` and
    `**Voraussetzungen:** ...`.
 2. Where it matters, a box `> **Zum Stand:** ...`.
-3. Section N.1 opens with a short scene from everyday work that shows the problem. The
+3. The first section opens with a short scene from everyday work that shows the problem. The
    chapter returns to it later.
-4. Numbered sections `## N.M`, with unnumbered `###` headings below them.
+4. Sections `## Titel`, which the build numbers, with unnumbered `###` headings below them.
 5. Figures: the image with a descriptive alternative text, then an italic line
-   `*Abbildung N.M: ...*` that says what to see in it. Draw one only where it explains paths,
+   `*Abbildung: ...*` that says what to see in it. Draw one only where it explains paths,
    zones, sequences or layers better than text.
 6. Boxes for the few most important points: `> **Merksatz:**`, `> **Praxistipp:**`,
    `> **Vorsicht:**`.
-7. `## N.x Übung: ...` in parts or steps with minutes, a `<details>` block with
+7. `## Übung: ...` in parts or steps with minutes, a `<details>` block with
    `<summary>Lösungshinweise</summary>`, then `### So prüfst du deine Lösung`.
-8. `## N.y Zusammenfassung` with a few bullets, then `### Kontrollfragen` (about five,
+8. `## Zusammenfassung` with a few bullets, then `### Kontrollfragen` (about five,
    answers in `<details>`), `### Neue Begriffe` (a comma-separated list that ends with
-   "Kurze Erklärungen stehen im Glossar (Kapitel 24).") and `### Ausblick` with the bridge to
+   "Kurze Erklärungen stehen im Glossar (Kapitel @glossar).") and `### Ausblick` with the bridge to
    the next chapter.
-9. `## Quellen`: a numbered list, cited in the text as [1], [2].
+9. `## Quellen {-}`: a numbered list, cited in the text as [1], [2].
 
 Language: "du" in lower case. Short sentences, everyday comparisons, dry humour now and then,
 no marketing words. Many small tables. A new term is **bold** at first mention, named as
-in Part A, and is explained at once. Refer to other sections by number, and
+in Part A, and is explained at once. Refer to other sections by label, and
 only backwards for knowledge the reader needs now.
 
 Avoid these habits, because they make the text sound generated:
@@ -463,8 +489,7 @@ umfassend überprüfen lässt."
 1. A reader who knows only the earlier chapters can follow the text and do the exercise in
    the lab as it stands at that point. Tools are installed before they are needed, and
    machines and rules that later chapters need are still there.
-2. Every figure, section and exercise that the text mentions exists, numbers run without
-   gaps, every [n] has an entry under "Quellen", and every entry is used.
+2. Every figure, section and exercise that the text mentions exists, every [n] has an entry under "Quellen", and every entry is used.
 3. Everything in the chapter file is covered.
 4. The terms under "Neue Begriffe" are the terms in `glossary.txt` for the chapter.
 5. `make check glossary html` runs without an error, and you looked at every figure.
@@ -472,7 +497,7 @@ umfassend überprüfen lässt."
 **Report also**
 - which commands you ran on which system, and which you only took from sources
 - the open `[PRÜFEN]` marks and what each one needs
-- what later chapters must know: recurring checks for the yearly plan in chapter 23 (with the
+- what later chapters must know: recurring checks for the yearly plan in chapter @reagieren (with the
   section), changes to the lab or the rules, and added tools
 
 # Step 4: the glossary
@@ -483,9 +508,9 @@ chapter that explains it. A self-test shows which terms they still confuse.
 1. Read all explanations in `glossary.txt` together. One sentence per term, because a glossary
    is for looking up, not for learning.
 2. Write `intro.md`: learning goal, "keine" as prerequisite, how to read an entry, and the
-   heading "24.1 Begriffe von A bis Z".
-3. Write `self-test.md`: section 24.2 with the twelve pairs below and folded answers that name
-   the chapter, "So prüfst du deine Lösung", and 24.3 "Wie es weitergeht", a short end that
+   heading "Begriffe von A bis Z".
+3. Write `self-test.md`: section @selbsttest-zwölf-paare-zum-verwechseln with the twelve pairs below and folded answers that name
+   the chapter, "So prüfst du deine Lösung", and the section "Wie es weitergeht", a short end that
    asks the reader to restore one file from their backup today.
 4. Run `make glossary`.
 
@@ -540,10 +565,10 @@ stays open and what it needs.
 # Step 6: edit
 
 The book reads as if one person had written it in one go. A reader who works through it from
-chapter 1 to 24 never meets a wrong reference, a contradiction, a term with two names or an
+chapter @sicherheit-als-prozess to @glossar never meets a wrong reference, a contradiction, a term with two names or an
 exercise that does not work.
 
-Read all chapters completely and in order, 1 to 23, as an editor. Read them yourself, because
+Read all chapters completely and in order, as an editor. Read them yourself, because
 consistency shows only to somebody who has seen everything.
 
 1. Check consistency, repetition, terms and cross-references, and whether each chapter builds
@@ -553,7 +578,7 @@ consistency shows only to somebody who has seen everything.
    make them.
 
 **A clear error** (fix it):
-- a wrong section, figure, exercise, source or rule number
+- a reference to the wrong section, figure, exercise, source or rule
 - a statement that contradicts another chapter or the rule set
 - an exercise that cannot be done in the lab as it stands at that point
 - a proof that does not take the path it claims to test
@@ -568,7 +593,7 @@ consistency shows only to somebody who has seen everything.
 
 **Deliberate, leave as it is:**
 - the order of the chapters and the house style
-- the notes on what was not tested, that no lawyer reviewed chapter 3, and that chapter 22 has
+- the notes on what was not tested, that no lawyer reviewed chapter @datenschutz, and that chapter @angriffe-simulieren has
   no instructions for breaking in
 - tested commands and outputs: do not reword them for the sake of style, because then they are
   no longer tested
@@ -579,8 +604,8 @@ consistency shows only to somebody who has seen everything.
 1. Every chapter was read completely. Name each one with the number of corrections.
 2. Points 1, 2 and 4 of step 3 hold for every chapter, and every reference to a chapter fits
    what stands there. Check the numbers with a script, the meaning by reading.
-3. The yearly plan in chapter 23 holds every recurring check that a chapter asks for.
-4. The matrix, the rule set and the proof tables agree in chapters 9 to 12, 14, 15, 17, 19.
+3. The yearly plan in chapter @reagieren holds every recurring check that a chapter asks for.
+4. The matrix, the rule set and the proof tables agree in chapters @firewalls-planen to @vpn, @host-firewalls, @hochschulnetz, @datensicherung, @ueberwachen.
 5. `make release` builds all four formats.
 
 If you cannot tell whether something is an error or intended, put it on the list and leave the
