@@ -342,6 +342,21 @@ Was man früher als Erkennungszeichen lernte, gilt nicht mehr. Schlechtes Deutsc
 
 Einmal im halben Jahr probt ihr die Regel. Bitte die Chefin, eine passende Mail zu schreiben, und schau, ob das Telefon klingelt. Kündige *an, dass* es solche Proben gibt, aber nicht wann. Werte aus, ob die Regel funktioniert, und nicht, wer hereingefallen ist. Gibt es einen Betriebsrat oder einen Datenschutzbeauftragten, sprich vorher mit ihnen.
 
+### Üben statt belehren
+
+Einmal im Jahr müssen alle eine Stunde lang Folien ansehen und unterschreiben. Danach ist die Unterschrift da. Damit sich im Alltag etwas ändert, braucht eine Schulung etwas zum Tun:
+
+| Wann | Wer | Was | Dauer |
+|---|---|---|---|
+| Am ersten Arbeitstag | neue Leute | Passwortmanager und zweiter Faktor *gemeinsam einrichten*, Rückrufregel lesen, Notfallnummer ins Telefon speichern | 45 Minuten |
+| Alle drei Monate | alle | Ein echter Fall aus dem Büro oder aus den Nachrichten: Woran hätten wir es gemerkt? Was hätten wir getan? | 15 Minuten in der Teamrunde |
+| Halbjährlich | alle, die überweisen | Probe der Rückrufregel | nebenbei |
+| Jährlich | Leitung | Risikoliste, Vorfall am Tisch (Kapitel 22) | ein halber Tag |
+
+Drei Sätze sollen am Ende sitzen: *Ich rufe zurück. Ich melde sofort. Ich bekomme dafür keinen Ärger.* Mehr behält ohnehin niemand.
+
+Führe eine Liste mit Datum, Thema und Namen. Wer unter das BSI-Gesetz fällt, braucht sie als Nachweis (Abschnitt 22.4). Miss den Erfolg an der Zahl der Meldungen und nicht daran, wie wenige bei einer Probe klicken. Steigt sie nach einer Schulung, hat sie gewirkt.
+
 ### Wenn doch jemand geklickt hat
 
 Es wird passieren. Entscheidend ist, ob du es nach fünf Minuten erfährst oder nach sechs Tagen. Nenne allen eine Telefonnummer für diesen Fall und bedanke dich bei jedem Anruf. Danach: Rechner vom Netz trennen, aber *nicht* ausschalten, Passwort von einem sauberen Gerät aus ändern, laufende Sitzungen beenden. Wie es weitergeht, steht in Kapitel 22.
@@ -429,6 +444,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel 2. Härtest du die *Vorlage*, sin
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
 - Die Konten für Domain, Post und Anschluss gehören dem Büro, haben einen zweiten Faktor und einen geprüften Weg zurück.
+- Geübt wird kurz und oft, mit echten Fällen. Mehr Meldungen sind ein gutes Zeichen.
 - SPF, DKIM und DMARC schützen den eigenen Namen, die Rückrufregel schützt das Geld.
 
 ### Kontrollfragen

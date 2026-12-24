@@ -50,6 +50,9 @@ with the same weak password. Whoever had it on the first had the other two for f
     Example records, the way from `none` to `reject`, and what they do not prevent.
   - Die Rückrufregel
     Signed, on half a page. Voices, faces and good German prove nothing any more.
+  - Üben statt belehren
+    A table: first day, every three months, twice a year, yearly for the management. Count
+    reports, not clicks.
   - Wenn doch jemand geklickt hat
 - 15.8 Konten außerhalb des Hauses
   Domain, mail, line, website, bank, password manager: a table with owner, administrators,

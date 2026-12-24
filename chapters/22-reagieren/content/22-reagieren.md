@@ -148,6 +148,27 @@ Auch eine Verschlüsselung durch Erpresser ist eine Datenschutzverletzung, selbs
 
 Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. Als Faustregel nach § 28 BSIG: Erfasst sind Unternehmen aus den im Gesetz genannten Branchen ab 50 Beschäftigten oder ab mehr als 10 Millionen Euro Umsatz und Bilanzsumme, einzelne Arten von Diensten auch darunter [7]. Bildungseinrichtungen gelten im Sinne des Gesetzes nicht als Forschungseinrichtungen (§ 2 BSIG). Eine Hochschule ist damit nicht automatisch außen vor: Sie kann mit einzelnen Tätigkeiten unter das Gesetz fallen, und das Landesrecht kann eigene Meldepflichten enthalten. Lass das juristisch klären.
 
+### NIS-2: mehr als melden
+
+Das BSI-Gesetz setzt die europäische Richtlinie **NIS-2** um. Unter diesem Namen steht sie in den Angeboten, die du bekommst. Fällst du darunter, ist die Meldung nur ein Teil. § 30 BSIG verlangt Maßnahmen, die geeignet, verhältnismäßig und wirksam sind, und dass du sie dokumentierst [8]. Die Mindestliste hat zehn Punkte. Das meiste davon kennst du:
+
+| § 30 Abs. 2 verlangt, gekürzt | In diesem Buch |
+|---|---|
+| 1. Risikoanalyse und Sicherheitskonzept | 1, 3.7 |
+| 2. Bewältigung von Vorfällen | 22 |
+| 3. Aufrechterhaltung des Betriebs, Sicherung, Wiederherstellung, Krisenmanagement | 16, 22.7 |
+| 4. Sicherheit der Lieferkette, also deiner Dienstleister | nur teilweise: 3.5, 15.8 |
+| 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | 19, 20 |
+| 6. Prüfen, ob die Maßnahmen wirken | 7, 21, jede Gegenprobe |
+| 7. Grundlegende Schulungen und Sensibilisierung | 15.7 |
+| 8. Kryptografie | 5 |
+| 9. Personal, Zugriffskontrolle, Verwaltung der Systeme | 15, 17 |
+| 10. Mehrfaktor-Anmeldung, gesicherte Kommunikation, auch im Notfall | 5.6, 17, 22.3 |
+
+Die Leitung kann das nicht an die Technik abgeben. Nach § 38 BSIG muss die Geschäftsleitung die Maßnahmen umsetzen und überwachen und selbst regelmäßig an Schulungen teilnehmen. Verletzt sie das schuldhaft, haftet sie ihrer Einrichtung für den Schaden [9].
+
+**Und wenn du nicht darunterfällst?** Dann trifft es dich womöglich über Punkt 4. Größere Auftraggeber müssen auf ihre Lieferanten achten und schicken Fragebögen. Antworte ehrlich und mit Nachweisen: Das Datum der letzten Rücksicherung überzeugt mehr als ein Kreuz bei „ja“. Die Tabelle taugt auch ohne Pflicht als Prüfliste, ob in deinem Netz ein ganzes Thema fehlt.
+
 ### Anzeige
 
 Die Polizeien der Länder und des Bundes haben **Zentrale Ansprechstellen Cybercrime** (ZAC) für Unternehmen und Einrichtungen [3]. Ruf früh an. Die Fachleute dort beraten auch dabei, welche Spuren zu sichern sind.
@@ -261,6 +282,7 @@ Damit schließt sich der Kreislauf aus Kapitel 1. Sicherheit entsteht durch Wied
 | **jährlich** | Risikoliste neu bewerten, mit der Leitung | 1 |
 | | Verzeichnis der Verarbeitungen und Folgenabschätzungen durchsehen | 3 |
 | | Vorfall am Tisch durchspielen, Notfallkarte erneuern | 22 |
+| | Schulung der Leitung, Liste der Teilnahmen prüfen | 15 |
 | | Mehrere Systeme in der richtigen Reihenfolge wiederherstellen | 16 |
 | | Geräte ohne künftige Updates ersetzen | 15 |
 | | Stecker der USV ziehen, Batterie prüfen | 22 |
@@ -357,6 +379,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Flüchtige Spuren zuerst sichern, danach nur mit Kopien arbeiten.
 - Neu aufbauen statt reinigen, und erst, wenn der Weg hinein bekannt ist.
 - Für jeden wichtigen Dienst steht fest, wie lange er fehlen darf und was ihn so lange ersetzt.
+- Fällt deine Organisation unter NIS-2, gehören zehn Bereiche von Maßnahmen dazu, und die Leitung steht dafür ein.
 - Meldefristen laufen ab Kenntnis, auch am Wochenende.
 - In einem gewachsenen Netz beginnst du mit Rücksicherung, zweitem Faktor und Updates, nicht mit Zonen.
 - Ein Jahresplan mit Terminen und Namen hält alles am Leben, was du in diesem Buch gebaut hast.
@@ -382,7 +405,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 
 ### Neue Begriffe
 
-Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung, Notbetrieb. Kurze Erklärungen stehen im Glossar (Kapitel 23).
+Sicherheitsvorfall, Eindämmung, Beweissicherung, NIS-2, Nachbereitung, Notbetrieb. Kurze Erklärungen stehen im Glossar (Kapitel 23).
 
 ### Ausblick
 
@@ -397,3 +420,5 @@ Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste au
 5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
 6. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
 7. BSI-Gesetz, § 28 Besonders wichtige Einrichtungen und wichtige Einrichtungen, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
+8. BSI-Gesetz, § 30 Risikomanagementmaßnahmen, <https://www.gesetze-im-internet.de/bsig_2025/__30.html>
+9. BSI-Gesetz, § 38 Pflichten der Geschäftsleitung, <https://www.gesetze-im-internet.de/bsig_2025/__38.html>

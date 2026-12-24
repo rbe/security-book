@@ -207,7 +207,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 ### Kapitel 22: Reagieren und verbessern
 - Datei: chapters/22-reagieren/content/22-reagieren.md
 - Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
-- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; Notbetrieb; Einstieg in ein gewachsenes Netz; wiederkehrende Prüfungen
+- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; NIS-2 (§§ 30 und 38 BSIG); Notfallkontakte; Notbetrieb; Einstieg in ein gewachsenes Netz; wiederkehrende Prüfungen
 - Voraussetzungen: Kapitel 1, 10, 15, 18
 - Übung: Einen Vorfall am Tisch durchspielen und daraus eine einseitige Notfallkarte erstellen
 - Diagramme: ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
@@ -288,7 +288,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 - **Kapitel 19:** CVE (CVE), CVSS (CVSS), Warnmeldung (advisory), Errata (errata), Zero-Day-Lücke (zero-day), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel 20:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
 - **Kapitel 21:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
-- **Kapitel 22:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation)
+- **Kapitel 22:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation), NIS-2 (NIS 2 Directive)
 
 - **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel 1), Begriffe zum Datenschutz (Kapitel 3), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel 5), IS-Penetrationstest (Kapitel 2), IS-Webcheck und C5 (Kapitel 20). Die gepflegte Liste ist `chapters/23-glossar/scripts/glossary.txt`.
 
