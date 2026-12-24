@@ -49,7 +49,7 @@ with the same weak password. Whoever had it on the first had the other two for f
   - Den Absender prüfen: SPF, DKIM und DMARC
     Example records, the way from `none` to `reject`, and what they do not prevent.
   - Die Rückrufregel
-    Signed, on half a page.
+    Signed, on half a page. Voices, faces and good German prove nothing any more.
   - Wenn doch jemand geklickt hat
 - 15.8 Konten außerhalb des Hauses
   Domain, mail, line, website, bank, password manager: a table with owner, administrators,
@@ -88,3 +88,4 @@ Conformance).
 - IETF: RFC 9989, DMARC, Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 - Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 - Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
+- BSI: Deepfakes, Gefahren und Gegenmaßnahmen, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>

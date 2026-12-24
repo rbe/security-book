@@ -290,6 +290,42 @@ Führst du eine neue Software ein, stell also *vorher* die Frage, was sie von Ha
 
 Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [7]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel 20. Er ersetzt ihn nicht.
 
+### KI-Dienste im Büro
+
+Eine Kollegin lässt sich von einem Chatdienst einen Brief an einen Bauherrn umformulieren. Dafür kopiert sie den ganzen Schriftwechsel hinein, mit Namen, Anschrift und der Zahlungsschwierigkeit vom Mai. Sie benutzt ihr privates Konto, denn ein dienstliches gibt es nicht. Datenschutzrechtlich hat das Büro soeben Kundendaten an einen Anbieter übermittelt, mit dem es keinen Vertrag hat.
+
+Ein Verbot hilft wenig, solange der Dienst nützlich ist und auf jedem Telefon läuft. Die Datenschutzkonferenz beschreibt genau diese Lage: Ohne klare Regeln wird KI eigenmächtig und unkontrolliert benutzt [27]. Aus ihren Empfehlungen ergeben sich vier Entscheidungen:
+
+| Frage | Empfehlung |
+|---|---|
+| Welcher Dienst? | Ein *geschlossenes* System: abgegrenzter Nutzerkreis, und die Eingaben dienen dem Anbieter nicht zum Training. Dazu ein AV-Vertrag wie bei jedem anderen Dienstleister |
+| Mit welchem Konto? | Mit einem dienstlichen. Private Konten bleiben draußen |
+| Wie eingestellt? | Training mit Eingaben aus, gespeicherter Verlauf aus, soweit niemand ihn braucht |
+| Wer prüft das Ergebnis? | Ein Mensch, bevor es verwendet wird. Solche Systeme formulieren auch Falsches überzeugend |
+
+Der verbreitete Trick, einfach die Namen zu löschen, genügt meist nicht. „Der Zahnarzt, der in Musterdorf neben der Kirche baut“ ist auch ohne Namen zu erkennen (Abschnitt 3.3). Und nicht alles Schützenswerte sind Personendaten: Ein Angebot, ein Vertragsentwurf oder ein Passwort in einer Konfigurationsdatei gehören ebenso wenig in ein fremdes Eingabefeld.
+
+Für das Büro passt die Regel auf eine halbe Seite:
+
+```text
+KI-Regel des Planungsbüros
+
+Erlaubt:   Dienst X mit dem Bürokonto. Allgemeine Fragen, eigene Texte
+           ohne Personen, veröffentlichte Unterlagen.
+Nur nach   Kundendaten und Projektdaten, wenn die Leitung den
+Freigabe:  Zweck eingetragen hat (Verzeichnis, Abschnitt 3.5).
+Verboten:  Private Konten für Büroarbeit. Personalakten,
+           Gesundheitsdaten, Passwörter, Schlüssel.
+Immer:     Ergebnis selbst prüfen. Wer es verschickt, steht dafür ein.
+Fehler:    Etwas Falsches eingegeben? Sofort melden, kein Ärger.
+```
+
+Liest ein Assistent eure Postfächer oder Ordner mit, stellt sich noch eine technische Frage: Er sieht, was das Konto sieht, mit dem er läuft. Ein großzügiges Leserecht fiel bisher kaum auf, weil niemand alle Ordner durchsucht. Der Assistent tut es in Sekunden. Räum also zuerst die Rechte auf (Abschnitt 15.6).
+
+Setzt eine KI Menschen in eine Reihenfolge, etwa Bewerbungen, reicht diese halbe Seite nicht. Dann prüfst du die Folgenabschätzung aus Abschnitt 3.6 und Art. 22 DSGVO, der automatisierte Einzelentscheidungen begrenzt.
+
+Auch die KI-Verordnung der EU betrifft kleine Betriebe. Wer KI-Systeme beruflich einsetzt, muss Maßnahmen ergreifen, die den Aufbau von KI-Kompetenz beim Personal unterstützen. Ein bestimmtes Niveau muss er seit der Änderung vom Juli 2026 für niemanden garantieren [28]. Eine Stunde mit echten Beispielen aus dem Büro und eine Teilnahmeliste sind ein guter Anfang.
+
 ### Das Löschkonzept
 
 „Wir löschen, was wir nicht mehr brauchen“ ist ein Vorsatz. Ein **Löschkonzept** (deletion concept) nennt für jede Datenart eine Frist, ein Ereignis, mit dem sie beginnt, und einen Weg, wie gelöscht wird. Eine Anleitung dafür gibt die Norm DIN EN ISO/IEC 27555, die 2025 die bekannte DIN 66398 abgelöst hat [20].
@@ -793,6 +829,8 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 24. Bayerischer Landesbeauftragter für den Datenschutz: Risikoanalyse und Datenschutz-Folgenabschätzung, Version 1.0, 1. Mai 2022, Kapitel IV.5, <https://www.datenschutz-bayern.de/dsfa/OH_Risiko.pdf>. Zu Schäden und Risikostufen auch: Datenschutzkonferenz, Kurzpapier Nr. 18, 26. April 2018, <https://lfd.niedersachsen.de/download/130405>
 25. NIST: Privacy Framework 1.1 (CSWP 40), 8. Dezember 2026, Abschnitt 1.2, <https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf>
 26. ISO/IEC 27701:2025, <https://www.iso.org/standard/27701>; ISO/IEC 27557:2022, <https://www.iso.org/standard/71675.html>; ISO/IEC 29134:2023, <https://www.iso.org/standard/86012.html>. Ausgewertet wurden nur die Beschreibungen der ISO, nicht die Normtexte.
+27. Datenschutzkonferenz: Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0, 6. Mai 2024, Abschnitte 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 und 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
+28. Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 4 in der Fassung der Verordnung (EU) 2026/1744 vom 8. Juli 2026, Art. 1 Nr. 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu>
 27. MDN Web Docs: Threat modeling frameworks, <https://developer.mozilla.org/en-US/docs/Web/Security/Threat_modeling/Frameworks>
 28. Martin Rost, Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein: Wie viel IT-Grundschutz steckt im SDM?, Vortrag vom 8. September 2025, <https://www.datenschutzzentrum.de/uploads/sommerakademie/2025/SAK2025_IB09_SDMITGS.pdf>
 29. Datenschutzkonferenz: Bausteine zum Standard-Datenschutzmodell, abgerufen am 23. Dezember 2026, <https://www.datenschutz-mv.de/datenschutz/datenschutzmodell/>. Im Text verwendet: Baustein 60 „Löschen und Vernichten“, Version 1.0a vom 2. September 2020. Lizenz und Veränderungshinweis wie bei Quelle 1.
