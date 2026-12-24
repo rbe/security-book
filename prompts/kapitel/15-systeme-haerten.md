@@ -51,9 +51,13 @@ with the same weak password. Whoever had it on the first had the other two for f
   - Die Rückrufregel
     Signed, on half a page.
   - Wenn doch jemand geklickt hat
-- 15.8 Einmal richtig, dann immer gleich
+- 15.8 Konten außerhalb des Hauses
+  Domain, mail, line, website, bank, password manager: a table with owner, administrators,
+  second factor and way back. Five questions, and the list for leaving staff. Setting up
+  cloud services is out of scope.
+- 15.9 Einmal richtig, dann immer gleich
   Configuration as text, Ansible as an outlook.
-- 15.9 Übung: Vorher und nachher
+- 15.10 Übung: Vorher und nachher
 
 ## Figures
 - `angriffsflaeche.svg`: Vor und nach der Härtung: Aus vielen
@@ -65,7 +69,8 @@ with the same weak password. Whoever had it on the first had the other two for f
 - Teil B: Härten (60 Minuten)
 - Teil C: Noch einmal messen (15 Minuten)
 - Teil D: Die eigene Post (30 Minuten)
-- Teil E: Das gemeinsame Laufwerk (45 Minuten)
+- Teil E: Die Konten draußen (30 Minuten)
+- Teil F: Das gemeinsame Laufwerk (45 Minuten)
 
 ## New terms
 Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege),

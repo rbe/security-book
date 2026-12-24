@@ -143,7 +143,7 @@ Der Weg durch das Buch: erst verstehen (1–5), dann sehen (6–7), dann schütz
 ### Kapitel 15: Systeme härten
 - Datei: chapters/15-systeme-haerten/content/15-systeme-haerten.md
 - Lernziel: Der Leser kann ein System nach einer Checkliste härten und die Verbesserung messen.
-- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Prüfung mit Lynis, Besonderheiten je System [PRÜFEN]
+- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Konten bei Domain- und Mailanbietern, Prüfung mit Lynis, Besonderheiten je System [PRÜFEN]
 - Voraussetzungen: Kapitel 4, 5, 13
 - Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen
 - Diagramme: angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
