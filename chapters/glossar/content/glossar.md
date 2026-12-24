@@ -56,6 +56,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Auftragsverarbeitung** (processing on behalf of a controller). Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig. *Kapitel @datenschutz*
 
+**Auskunft** (right of access). Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat. *Kapitel @andere-wissen*
+
 **Ausnahme mit Ablaufdatum** (time-limited exception). Sonderregel, die ohne erneute Begründung von selbst endet. *Kapitel @hochschulnetz*
 
 **Authentizität** (authenticity). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Kapitel @sicherheit-als-prozess*
@@ -105,6 +107,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
 
 **Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @recht-und-labor*
+
+**Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @andere-wissen*
 
 **Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @haeufige-angriffe*
 
@@ -236,6 +240,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### I
 
+**Identitätsdiebstahl** (identity theft). Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen. *Kapitel @ist-passiert*
+
 **IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Kapitel @vpn*
 
 **IMEI** (International Mobile Equipment Identity). Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl. *Kapitel @dein-telefon*
@@ -282,6 +288,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **MAC-Adresse** (media access control address). Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz. *Kapitel @netzwerk-und-kommandozeile*
 
+**Mail-Weiterleitung** (mail forwarding). Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt. *Kapitel @ist-passiert*
+
 **Makro** (macro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Kapitel @pf-einrichten*
 
 **Man-in-the-Middle-Angriff** (man-in-the-middle attack). Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung. *Kapitel @kryptografie*
@@ -317,6 +325,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Normalzustand** (baseline). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Kapitel @ueberwachen*
 
 **Notbetrieb** (fallback operation). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Kapitel @reagieren*
+
+**Notfallkarte** (emergency card). Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall. *Kapitel @ist-passiert*
 
 **Notfallkonto** (break-glass account). Von der zentralen Anmeldung unabhängiges Konto für den Fall, dass sie ausfällt. *Kapitel @zentrale-anmeldung*
 
@@ -401,6 +411,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Kapitel @datensicherung*
 
 **RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Kapitel @datensicherung*
+
+**Rückbuchung** (chargeback). Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt. *Kapitel @ist-passiert*
 
 **Rückfallplan** (rollback plan). Vorbereiteter Weg zurück zum letzten funktionierenden Zustand. *Kapitel @pf-betreiben*
 
@@ -545,6 +557,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Warnmeldung** (advisory). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Kapitel @schwachstellen*
 
 **Web Application Firewall** (web application firewall, WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Kapitel @owasp*
+
+**Werbe-ID** (advertising ID). Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen. *Kapitel @andere-wissen*
 
 **Widerrufszertifikat** (revocation certificate). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Kapitel @kryptografie*
 

@@ -10,6 +10,13 @@ dein-telefon|Zurücksetzen|factory reset|Versetzt ein Gerät in den Zustand der 
 fotos-weg|Datensicherung|backup|Zweite Fassung von Daten, die den Verlust der ersten übersteht.
 fotos-weg|Abgleich|synchronization|Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall.
 fotos-weg|Onlinespeicher|cloud storage|Speicherplatz bei einem Anbieter, erreichbar über das Internet.
+andere-wissen|Cookie|cookie|Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen.
+andere-wissen|Werbe-ID|advertising ID|Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen.
+andere-wissen|Auskunft|right of access|Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat.
+ist-passiert|Rückbuchung|chargeback|Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt.
+ist-passiert|Mail-Weiterleitung|mail forwarding|Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt.
+ist-passiert|Identitätsdiebstahl|identity theft|Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen.
+ist-passiert|Notfallkarte|emergency card|Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall.
 ein-passwort|Datenleck|data breach|Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern.
 ein-passwort|Passwortmanager|password manager|Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt.
 ein-passwort|Masterpasswort|master password|Das eine Passwort, das den Passwortmanager öffnet.

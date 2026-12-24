@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Drei Quellen, ein Bild von dir</title>
+<desc id="d">Was du selbst teilst, was andere über dich teilen und was nebenbei entsteht, ergibt zusammen ein Bild von dir. Werbung, Firmen, Betrüger und Bekannte benutzen es.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="300" fill="#ffffff"/>
+<rect x="10" y="15" width="240" height="76" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="130" y="47.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Du selbst</text>
+<text x="130" y="68.75" font-size="15" text-anchor="middle" fill="#0f172a">Fotos, Beiträge, KI-Chat</text>
+<polyline points="250,53 316,118" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="10" y="110" width="240" height="76" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="130" y="142.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Andere</text>
+<text x="130" y="163.75" font-size="15" text-anchor="middle" fill="#0f172a">Familie, Verein, Bekannte</text>
+<polyline points="250,148 316,150" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="10" y="205" width="240" height="76" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="130" y="237.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Nebenbei</text>
+<text x="130" y="258.75" font-size="15" text-anchor="middle" fill="#0f172a">Cookies, Werbe-ID, Standort</text>
+<polyline points="250,243 316,182" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="320" y="95" width="150" height="110" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="395" y="144.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Ein Bild</text>
+<text x="395" y="165.75" font-size="15" text-anchor="middle" fill="#0f172a">von dir</text>
+<polyline points="470,150 536,150" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="540" y="75" width="210" height="150" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="645" y="123.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Wer es benutzt</text>
+<text x="645" y="144.75" font-size="15" text-anchor="middle" fill="#0f172a">Werbung, Firmen,</text>
+<text x="645" y="165.75" font-size="15" text-anchor="middle" fill="#0f172a">Betrüger,</text>
+<text x="645" y="186.75" font-size="15" text-anchor="middle" fill="#0f172a">Frau Brandt</text>
+</svg>
