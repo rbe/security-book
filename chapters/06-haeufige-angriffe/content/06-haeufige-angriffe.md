@@ -315,15 +315,15 @@ Wiederhole das zu Hause oder im Büro mit deinem eigenen Rechner und deinem Rout
 **Teil D: Deine Liste (45 Minuten).** Fülle für dein Netz diese Tabelle aus. Eine Maßnahme zählt nur mit einem Nachweis und einem Datum:
 
 ```markdown
-| Angriff           | Trifft uns wo? | Was hält ihn auf? | Nachweis, Datum | Anzeichen |
-|-------------------|----------------|-------------------|-----------------|-----------|
-| Phishing          |                |                   |                 |           |
-| Erpressung        |                |                   |                 |           |
-| Passwortangriffe  |                |                   |                 |           |
-| Man-in-the-Middle |                |                   |                 |           |
-| Schwachstellen    |                |                   |                 |           |
-| Lieferkette       |                |                   |                 |           |
-| DDoS              |                |                   |                 |           |
+| Angriff           | Wo bei uns? | Was stoppt ihn? | Nachweis, Datum | Anzeichen |
+|-------------------|-------------|-----------------|-----------------|-----------|
+| Phishing          |             |                 |                 |           |
+| Erpressung        |             |                 |                 |           |
+| Passwortangriffe  |             |                 |                 |           |
+| Man-in-the-Middle |             |                 |                 |           |
+| Schwachstellen    |             |                 |                 |           |
+| Lieferkette       |             |                 |                 |           |
+| DDoS              |             |                 |                 |           |
 ```
 
 Übertrage die leeren Felder als Risiken in deine Liste aus Kapitel 1.
