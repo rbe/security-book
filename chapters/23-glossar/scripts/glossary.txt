@@ -166,6 +166,7 @@
 22|Eindämmung|containment|Maßnahmen, damit ein Vorfall sich nicht ausbreitet.
 22|Beweissicherung|evidence preservation|Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.
 22|Nachbereitung|lessons learned|Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen.
+22|Notbetrieb|fallback operation|Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt.
 1|IT-Grundschutz|IT-Grundschutz|Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst.
 2|IS-Penetrationstest|penetration test|Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
 20|IS-Webcheck|web security check|Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
