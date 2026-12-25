@@ -16,18 +16,19 @@ datenschutz
 netzwerk-und-kommandozeile
 kryptografie
 haeufige-angriffe
-netzverkehr-analysieren
 nmap
+wlan
+host-firewalls
 
 # Teil III: Netze und Server
 vorgaben
 labor
+schluessel-und-zertifikate
+netzverkehr-analysieren
 firewalls-planen
 pf-einrichten
 pf-betreiben
 vpn
-wlan
-host-firewalls
 hochschulnetz
 systeme-haerten
 datensicherung

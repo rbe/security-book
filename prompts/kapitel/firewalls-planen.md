@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du für ein Netz mit drei Zonen eine
   Regelmatrix erstellen und jede Regel begründen.
-- **Prerequisites:** Kapitel @risiken, @netzwerk-und-kommandozeile und @nmap. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen
+- **Prerequisites:** Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap und @netzverkehr-analysieren. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen
   Rechner brauchst du diesmal kaum.
 
 ## Opening scene

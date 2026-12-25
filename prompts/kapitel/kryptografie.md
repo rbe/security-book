@@ -2,12 +2,12 @@
 
 Read Part A and step 3 of `../buch.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du ein TLS-Zertifikat prüfen, einen
-  SSH-Zugang auf Schlüssel umstellen, ohne dich auszusperren, und entscheiden, wann
-  Client-Zertifikate, GPG oder ein Sicherheitsschlüssel die richtige Wahl sind.
-- **Prerequisites:** Kapitel @netzwerk-und-kommandozeile. Für die Übungen brauchst du die Labormaschinen
-  `admin`, `fw` und `web` aus Kapitel @labor, am Anfang von Teil III. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder
-  einen anderen FIDO2-Schlüssel. Er ist freiwillig.
+- **Learning goal:** Nach diesem Kapitel kannst du die Herkunft einer Datei prüfen, ein
+  Zertifikat und eine Zertifikatswarnung beurteilen und entscheiden, wann GPG oder ein
+  Sicherheitsschlüssel die richtige Wahl ist.
+- **Prerequisites:** Kapitel @netzwerk-und-kommandozeile. Für die Übungen genügt dein eigener
+  Rechner. Teil C braucht das Programm GPG, Teil D ein Konto, das Passkeys oder
+  Sicherheitsschlüssel annimmt.
 
 ## Opening scene
 The office pays an invoice that looks as always, only the account number is new.
@@ -18,10 +18,11 @@ the problem; integrity and authenticity were.
 - Die geänderte Kontonummer
 - Die Bausteine
   - Hashfunktion: der Fingerabdruck
+    With the command for each system.
   - Symmetrische Verschlüsselung: ein Schlüssel für beide
   - Asymmetrische Verschlüsselung: zwei Schlüssel, die zusammengehören
   - Digitale Signatur: Herkunft und Unversehrtheit
-    With `signify`.
+    With `signify`. Updates of the operating system work the same way.
   - Welcher Baustein für welche Aufgabe?
     A table.
   - Und Quantencomputer?
@@ -34,18 +35,10 @@ the problem; integrity and authenticity were.
   - Ein Zertifikat ansehen
     With `openssl`.
   - Warnungen richtig lesen
-  - Eigene Zertifikate
-  - Client-Zertifikate: Auch der Besucher weist sich aus
-    Own CA, `httpd` on OpenBSD, limits and revocation.
-- SSH: Fernzugang mit Schlüssel
-  - Der Server weist sich aus
-    The host key.
-  - Du weist dich aus
-    Keys instead of passwords without locking yourself out. Leave a second session open.
-  - Schlüssel verwalten
+    Including the self-signed certificate of the own router.
 - GPG: Dateien und E-Mails schützen
-  A short note under the heading marks the section as skippable on a first reading and names
-  the exercise part belonging to it.
+  A short note under the heading marks the section as skippable on a first reading and names the
+  exercise part belonging to it.
   - Ein Schlüsselpaar anlegen
   - Der schwierige Teil: Wem gehört dieser Schlüssel?
     The fingerprint.
@@ -54,70 +47,55 @@ the problem; integrity and authenticity were.
   - Was GPG bei E-Mails nicht leistet
     What it does not hide.
 - YubiKey: Schlüssel zum Anfassen
-  The same note as in 5.5, but the introduction and the part on phishing stay required,
-  because chapter @systeme-haerten refers to them.
+  Only what everybody needs: why a device beats a file. Web sign-in needs FIDO2 only.
   - Warum Phishing daran scheitert
     FIDO2 and passkeys.
-  - Ein Gerät, mehrere Funktionen
-    The applications and their factory PINs.
-  - SSH mit Sicherheitsschlüssel
-    `ed25519-sk`.
-  - GPG-Schlüssel auf dem YubiKey
   - Regeln für den Alltag
-    Always two devices.
+    Always two devices. Points to chapter @schluessel-und-zertifikate for the rest.
 - Passwörter aufbewahren
   Argon2id, salt.
+- Wo dir die Bausteine wieder begegnen
+  A table: SSH, VPN, Wi-Fi, disk encryption, client certificates, each with its section. Three
+  questions to ask about every key.
 - Was Kryptografie nicht kann
-- Übung: Schlüssel statt Passwort, Ausweis statt Vertrauen
+- Übung: Echt oder nicht?
 
 ## Figures
-- `vertrauenskette.svg`: Vertrauenskette vom Serverzertifikat
-  über die Zwischenstelle zur Wurzelstelle. Caption: „Der Browser prüft die
-  Unterschriften von unten nach oben, bis er bei einer Stelle ankommt, der er
-  schon vertraut.“
-- `tls-ablauf.svg`: Ablauf einer TLS-Verbindung mit der Grenze
-  zwischen lesbarem und verschlüsseltem Teil. Caption: „Ablauf bei TLS 1.3. Ab
-  der Antwort des Servers ist fast alles verschlüsselt. Lesbar bleibt meist der
-  Name der Website.“
-- `client-zertifikat.svg`: Gegenseitiges TLS: Server und Client
-  zeigen jeweils ihr Zertifikat, bevor die Anwendung erreichbar ist. Caption:
-  „Ohne gültiges Client-Zertifikat kommt es gar nicht erst zu einer Anfrage an
-  die Anwendung.“
-- `fido2.svg`: Links wird ein Einmalcode von einer
-  Phishing-Seite weitergereicht, rechts verweigert der Sicherheitsschlüssel die
-  Unterschrift für den falschen Namen. Caption: „Ein Code lässt sich
-  weiterreichen. Eine FIDO2-Unterschrift gilt nur für den echten Namen.“
+- `vertrauenskette.svg`: Vertrauenskette vom Serverzertifikat über die Zwischenstelle zur
+  Wurzelstelle. Caption: „Der Browser prüft die Unterschriften von unten nach oben, bis er bei
+  einer Stelle ankommt, der er schon vertraut.“
+- `tls-ablauf.svg`: Ablauf einer TLS-Verbindung mit der Grenze zwischen lesbarem und
+  verschlüsseltem Teil. Caption: „Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles
+  verschlüsselt. Lesbar bleibt meist der Name der Website.“
+- `fido2.svg`: Links wird ein Einmalcode von einer Phishing-Seite weitergereicht, rechts
+  verweigert der Sicherheitsschlüssel die Unterschrift für den falschen Namen. Caption: „Ein
+  Code lässt sich weiterreichen. Eine FIDO2-Unterschrift gilt nur für den echten Namen.“
 
 ## Exercise
-Part D tests the client certificate against a forged one.
+Runs on the reader's own computer. Part C plays two people with two GPG folders (`--homedir`).
 
-- Teil A: SSH umstellen (30 Minuten)
-- Teil B: Zertifikat erzeugen und prüfen (20 Minuten)
-- Teil C: Ein echtes Zertifikat (10 Minuten)
-- Teil D: Beide Seiten weisen sich aus (30 Minuten)
-- Teil E: Signieren und fälschen (20 Minuten, zu Abschnitt @gpg-dateien-und-e-mails-schützen)
-- Teil F: Mit YubiKey (freiwillig, 20 Minuten)
+- Teil A: Ein Download auf dem Prüfstand (15 Minuten)
+- Teil B: Zwei Zertifikate (15 Minuten)
+- Teil C: Signieren und fälschen (25 Minuten, zu Abschnitt @gpg-dateien-und-e-mails-schützen)
+- Teil D: Ein Konto ohne Phishing (20 Minuten)
 
 ## Take care
-The YubiKey commands were checked only against the manuals, not with a device. Say so.
+No SSH, no own CA and no client certificates here; they are in chapter
+@schluessel-und-zertifikate. The sign-in with a security key was checked only against documents,
+not with a device. Say so.
 
 ## New terms
-Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung
-(asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur
-(digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate
-authority, CA), Vertrauenskette (chain of trust), SNI (Server Name Indication), TLS (Transport Layer Security), SSH-Schlüssel
-(SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack), Client-Zertifikat (client
-certificate), Gegenseitiges TLS (mutual TLS, mTLS), Sperrliste (certificate revocation list,
-CRL), GPG (GNU Privacy Guard), OpenPGP, Fingerabdruck (fingerprint), Widerrufszertifikat
-(revocation certificate), S/MIME, Sicherheitsschlüssel (security key), YubiKey, FIDO2.
+Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric
+encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature),
+Zertifikat (certificate), Zertifizierungsstelle (certificate authority, CA), Vertrauenskette
+(chain of trust), SNI (Server Name Indication), TLS (Transport Layer Security),
+Man-in-the-Middle-Angriff (man-in-the-middle attack), GPG (GNU Privacy Guard), OpenPGP,
+Fingerabdruck (fingerprint), Widerrufszertifikat (revocation certificate), S/MIME,
+Sicherheitsschlüssel (security key), YubiKey, FIDO2.
 
 ## Sources
+- OpenBSD-Handbuchseite signify(1), <https://man.openbsd.org/signify.1>
 - OpenSSH: Post-Quantum Cryptography, <https://www.openssh.org/pq.html>
 - BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen, Version 2026-01, <https://www.bsi.bund.de>
-- OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
-- OpenBSD-Handbuchseite signify(1), <https://man.openbsd.org/signify.1>
-- OpenBSD-Handbuchseite httpd.conf(5), <https://man.openbsd.org/httpd.conf>
-- Yubico: YubiKey Technical Manual, Protocols and Applications, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps.html>
-- Yubico: Securing SSH Authentication with FIDO2 Security Keys, <https://developers.yubico.com/SSH/Securing_SSH_with_FIDO2.html>
 - Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
-- Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
+- OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>

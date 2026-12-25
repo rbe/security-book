@@ -42,7 +42,7 @@ Wer erfasst ist, muss erhebliche Vorfälle binnen 24 Stunden melden (Abschnitt @
 | 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | @schwachstellen, @owasp |
 | 6. Prüfen, ob die Maßnahmen wirken | @nmap, @angriffe-simulieren, jede Gegenprobe |
 | 7. Grundlegende Schulungen und Sensibilisierung | @e-mail-technik-und-eine-regel-für-menschen |
-| 8. Kryptografie | @kryptografie |
+| 8. Kryptografie | @kryptografie, @schluessel-und-zertifikate |
 | 9. Personal, Zugriffskontrolle, Verwaltung der Systeme | @systeme-haerten, @zentrale-anmeldung |
 | 10. Mehrfaktor-Anmeldung, gesicherte Kommunikation, auch im Notfall | @yubikey-schlüssel-zum-anfassen, @zentrale-anmeldung, @ablauf-bei-vorfaellen |
 
@@ -80,7 +80,7 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | Pseudonymisieren, anonymisieren | ASST.3.7, ASST.3.8 | @datenschutz |
 | Verschlüsselt übertragen | KONF.14.1, ASST.4.2 | @kryptografie, @vpn |
 | Verschlüsselt speichern | KONF.3.2, KONF.11.8, NOT.4.8 | @kryptografie, @systeme-haerten, @datensicherung |
-| Schlüssel und Zertifikate | BER.7 Schlüsselmanagement | @kryptografie |
+| Schlüssel und Zertifikate | BER.7 Schlüsselmanagement | @schluessel-und-zertifikate |
 | Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | @kryptografie, @vpn |
 | Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | @firewalls-planen bis @pf-betreiben, @hochschulnetz |
 | VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | @vpn |

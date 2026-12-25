@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen, Windows-Arbeitsplätze absichern und dein Büro gegen betrügerische E-Mails wappnen.
 
-**Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile, @kryptografie und @host-firewalls.
+**Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @host-firewalls und @pf-einrichten.
 
 ## Dreimal dasselbe Passwort
 
@@ -60,7 +60,7 @@ Du kennst das Vorgehen aus Kapitel @netzwerk-und-kommandozeile: lauschende Diens
   ```
 
   Denke auch an die SSH-Schlüssel. Ein gesperrtes Passwort allein verhindert die Anmeldung mit Schlüssel nicht. Deshalb steht hier zusätzlich das Ablaufdatum.
-- **SSH nur mit Schlüssel,** wie in Kapitel @kryptografie.
+- **SSH nur mit Schlüssel,** wie in Kapitel @schluessel-und-zertifikate.
 - **Kein Passwort zweimal.** Lokale Administratorkonten brauchen auf jedem Rechner ein eigenes, zufälliges Passwort. In Windows-Netzen erledigt das die kostenlose Funktion LAPS (Abschnitt @windows-arbeitsplätze), die auch die Hochschule aus der Fallstudie danach eingeführt hat. Sonst hilft ein Passwortmanager für das Team.
 - **Zweiter Faktor** für alles, was aus dem Internet erreichbar ist, und für alle Administratoren. Am besten widersteht ein Sicherheitsschlüssel dem Phishing (Abschnitt @yubikey-schlüssel-zum-anfassen).
 
@@ -105,7 +105,7 @@ Auch Dienste brauchen keine Administratorrechte. Unter Linux zeigt `systemd-anal
 
 ### Schritt 5: Host-Firewall
 
-Eingehend alles sperren, Nötiges erlauben, wie in Kapitel @host-firewalls. Das fängt auf, was in Schritt 2 übersehen wurde.
+Eingehend alles sperren, Nötiges erlauben, wie in Kapitel @host-firewalls. Das fängt auf, was in Schritt 2 übersehen wurde. Für Server zeigt Abschnitt @die-host-firewall-auf-servern den genaueren Weg.
 
 ### Schritt 6: Daten auf dem Datenträger
 
@@ -158,6 +158,94 @@ Ausführlichere Vorgaben findest du in den CIS Benchmarks (Center for Internet S
 | **Netzgeräte** | Standardpasswort ändern, Verwaltung nur aus der Technikverwaltung, Ende der Herstellerunterstützung notieren |
 
 Der letzte Punkt gilt für alles: Notiere bei der Anschaffung, *bis wann* es Updates gibt. Danach ist ein Gerät kein Schnäppchen mehr, sondern ein Fall für eine eigene Zone wie die der Haustechnik in Abschnitt @die-zonen oder für den Wertstoffhof.
+
+## Die Host-Firewall auf Servern
+
+Für Arbeitsplätze genügen `ufw`, die Windows-Firewall und die von macOS aus Kapitel @host-firewalls. Auf einem Linux-Server willst du genauer steuern und die Regeln in einer Datei haben, die sich aufheben und vergleichen lässt.
+
+Der Paketfilter im Linux-Kernel heißt **nftables**. Der ältere Befehl `iptables` arbeitet auf heutigen Systemen meist als Übersetzer davor, und auch `ufw` und `firewalld` bedienen am Ende denselben Filter. Entscheide dich je Rechner für **einen** Weg. Die Aufgabe lautet auf beiden: Eingehend ist alles gesperrt, erlaubt ist nur SSH aus dem Netz `10.10.10.0/24`, und `ping` wird beantwortet.
+
+### Der Weg mit Zonen: firewalld
+
+Fedora und Red Hat setzen auf `firewalld`. Es ordnet Netzwerkkarten Zonen zu:
+
+```console
+# firewall-cmd --permanent --new-zone=verwaltung
+# firewall-cmd --permanent --zone=verwaltung --add-source=10.10.10.0/24
+# firewall-cmd --permanent --zone=verwaltung --add-service=ssh
+# firewall-cmd --permanent --zone=public --remove-service=ssh
+# firewall-cmd --reload
+# firewall-cmd --list-all-zones
+```
+
+Achte auf `--permanent`. Ohne diesen Zusatz gilt eine Änderung sofort, ist aber nach einem Neustart verschwunden. Mit ihm gilt sie erst nach `--reload`.
+
+### Der direkte Weg: nft
+
+Meist lohnt es sich, nftables unmittelbar zu benutzen. Die ganze Konfiguration steht in einer lesbaren Datei, `/etc/nftables.conf`:
+
+```text
+#!/usr/sbin/nft -f
+flush ruleset
+
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iif "lo" accept
+    ct state invalid drop
+    ip protocol icmp accept
+    meta l4proto ipv6-icmp accept
+    ip saddr 10.10.10.0/24 tcp dport 22 accept
+    limit rate 5/minute log prefix "gesperrt: "
+  }
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+  }
+  chain output {
+    type filter hook output priority 0; policy accept;
+  }
+}
+```
+
+Vieles kennst du von pf, nur in anderer Schreibweise:
+
+- Es entscheidet die *erste* passende Regel und nicht die letzte wie bei pf.
+- `policy drop` ist das Gegenstück zu `block all`. Es gilt, wenn *keine* Regel gepasst hat.
+- `ct state established,related accept` musst du selbst schreiben. nftables merkt sich Verbindungen, lässt Antworten aber nicht von allein durch. Fehlt diese Zeile, geht gar nichts mehr.
+- `table inet` gilt für IPv4 *und* IPv6. Eine `table ip` wäre für IPv6 blind.
+- Die letzte Zeile der Kette `input` protokolliert Gesperrtes, höchstens fünfmal pro Minute.
+
+Prüfen, laden, dauerhaft einschalten:
+
+```console
+# nft -c -f /etc/nftables.conf
+# (sleep 120; nft flush ruleset) &
+# nft -f /etc/nftables.conf
+# systemctl enable nftables
+```
+
+Die Rettungsleine leert hier nach zwei Minuten das gesamte Regelwerk. Im Labor ist das in Ordnung. Auf einem echten Server lädst du stattdessen die vorige Datei. Brich sie mit `kill %1` ab, sobald die neue Anmeldung gelingt.
+
+In unserem Nachbau ergab dieses Regelwerk auf `gast` genau das geplante Ergebnis:
+
+| Von | Port 22 | Port 3000 |
+|---|---|---|
+| `admin` (10.10.10.10) | open | filtered |
+| `web` (10.10.30.10) | filtered | filtered |
+
+> **Container umgehen die Host-Firewall.** Docker und in manchen Betriebsarten auch Podman legen eigene Regeln an, die *vor* deinen greifen. Ein Container mit veröffentlichtem Port kann erreichbar sein, obwohl `ufw` ihn angeblich sperrt. Verlass dich nicht auf `ufw status`, sondern miss mit nmap von außen. Binde Ports gezielt an eine Adresse, so wie in Kapitel @labor mit `-p 10.10.30.10:3000:3000`.
+
+### pf und nft nebeneinander
+
+| Aufgabe | OpenBSD (pf) | Linux (nft) |
+|---|---|---|
+| Regeln anzeigen | `pfctl -sr` | `nft list ruleset` |
+| Datei prüfen | `pfctl -nf DATEI` | `nft -c -f DATEI` |
+| Laden | `pfctl -f DATEI` | `nft -f DATEI` |
+| Verbindungen anzeigen | `pfctl -ss` | `conntrack -L` |
+| Protokoll lesen | `tcpdump -i pflog0` | `journalctl -k` |
+| Regeln sichern | Datei kopieren | Datei kopieren |
 
 ## Gemeinsame Laufwerke: ein Projekt, nicht alle
 
@@ -553,6 +641,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 
 **Teil G: Ein Windows-Arbeitsplatz (30 Minuten).** Miss einen Rechner mit den Befehlen aus Abschnitt @windows-arbeitsplätze. Lege die Testdatei an und lies die Liste der Ausnahmen. Finde dann den Wiederherstellungsschlüssel dieses Rechners, *ohne* den Rechner zu benutzen. Lösche am Ende den Ordner `C:\pruefung`.
 
+**Teil H: Die Host-Firewall (60 Minuten).** Setze die Aufgabe aus Abschnitt @die-host-firewall-auf-servern auf `gast` mit nftables um. Damit du die Wirkung der Host-Firewall siehst, musst du auf `fw` vorübergehend den Weg freigeben: von LAN und DMZ zum Gastnetz, Port 22. Führe die Nachweise von `admin` und von `web`. Setze danach in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung @übung-von-der-matrix-zum-bestandenen-test, Teil D. Ergänze zum Schluss deine Regelmatrix aus Kapitel @firewalls-planen um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -564,6 +654,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 
 **Teil G:** Bleibt die Testdatei lesbar, sieh zuerst nach den Ausnahmen und dann nach `AMRunningMode`. Steht dort nicht `Normal`, ist ein anderer Virenschutz zuständig, und du prüfst dessen Meldung. Findest du den Schlüssel nicht, zeigt ihn `manage-bde`, solange der Rechner noch läuft. Das ist der richtige Tag, ihn aufzuschreiben.
 
+**Teil H:** Vergiss nicht, die vorübergehende Regel auf `fw` wieder zu entfernen und die Nachweistabelle aus Kapitel @pf-einrichten noch einmal zu prüfen. Steht die Sperre vor der Erlaubnis, ist SSH gesperrt, denn die erste passende Regel entscheidet. Dahinter hat sie für die Verwaltung keine Wirkung. Bei pf war es genau umgekehrt. Was Geräte derselben Zone voneinander müssen, lautet bei Arbeitsplätzen meist „nichts“. Bei Servern können es Datenbankverbindungen oder Datensicherungen sein, und zwar benannte zwischen bestimmten Rechnern.
+
 </details>
 
 ### So prüfst du deine Lösung
@@ -571,6 +663,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 - Vorher und Nachher stehen in Zahlen nebeneinander.
 - Du kannst dich nach der Härtung noch anmelden, ein Konto außerhalb der Gruppe `ssh-nutzer` nicht.
 - Ein Neustart ändert nichts am Ergebnis.
+- `admin` erreicht auf `gast` Port 22, `web` nicht. Auch nach einem Neustart.
 - Du weißt, wem deine Domain gehört und wie du ohne Passwort an ihr Konto kommst.
 - Du kennst die DMARC-Stufe deiner Domain, und die Rückrufregel hängt unterschrieben dort, wo überwiesen wird.
 - Der Virenschutz hat die Testdatei gemeldet, und der Wiederherstellungsschlüssel liegt an einem zweiten Ort.
@@ -582,6 +675,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
 - Persönliche Konten, kein Passwort zweimal, Ausgeschiedene sofort sperren.
 - Rechte nur so weit, wie die Aufgabe reicht.
+- Auf Linux-Servern steht die Host-Firewall in einer nftables-Datei: `inet` für beide IP-Versionen, bestehende Verbindungen ausdrücklich erlaubt. Container können sie umgehen, also wird von außen gemessen.
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
 - An Windows-Arbeitsplätzen zählen vier Dinge: keine Administratorrechte im Alltag, ein *geprüfter* Virenschutz, eine verschlüsselte Platte mit Schlüssel an anderem Ort, kein lokales Passwort zweimal.
@@ -598,6 +692,8 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 5. Warum ist das Konto beim Verwalter der Domain wertvoller als das Passwort des Webservers?
 6. Warum bekommt auch die Chefin nicht überall Schreibrechte?
 7. Ein Rechner meldet den Echtzeitschutz als eingeschaltet. Was fehlt noch zum Beweis?
+8. Warum steht in der nft-Datei `table inet` und nicht `table ip`?
+9. `ufw status` zeigt Port 3000 als gesperrt, nmap meldet ihn als offen. Wie kann das sein?
 
 <details>
 <summary>Antworten</summary>
@@ -609,12 +705,14 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 5. Wer die Domain umleitet, bekommt die Post und kann damit Passwörter bei anderen Diensten zurücksetzen. Vom Webserver aus kommt man nicht so weit.
 6. Ein Schadprogramm in ihrem Konto dürfte sonst alles ändern. Rechte richten sich nach der Aufgabe, nicht nach dem Rang.
 7. Eine Testdatei, die er auch meldet. Ausnahmen für ganze Laufwerke ändern an der Statusanzeige nichts.
+8. Damit dieselben Regeln auch für IPv6 gelten.
+9. Wahrscheinlich veröffentlicht ein Container den Port, und dessen Regeln greifen vor denen von `ufw`.
 
 </details>
 
 ### Neue Begriffe
 
-Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, Setgid, Chef-Betrug, SPF, DKIM, DMARC, LAPS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, nftables, Setgid, Chef-Betrug, SPF, DKIM, DMARC, LAPS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 

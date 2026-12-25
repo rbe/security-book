@@ -2,10 +2,10 @@
 
 Read Part A and step 3 of `../buch.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten,
-  die Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen,
-  Windows-Arbeitsplätze absichern und dein Büro gegen betrügerische E-Mails wappnen.
-- **Prerequisites:** Kapitel @netzwerk-und-kommandozeile, @kryptografie und @host-firewalls.
+- **Learning goal:** Nach diesem Kapitel kannst du ein System nach einer Checkliste härten, die
+  Verbesserung messen, Schreibrechte auf gemeinsamen Laufwerken aufteilen, Windows-Arbeitsplätze
+  absichern und dein Büro gegen betrügerische E-Mails wappnen.
+- **Prerequisites:** Kapitel @schluessel-und-zertifikate, @host-firewalls und @pf-einrichten.
 
 ## Opening scene
 In the case from chapter @hochschulnetz, three servers had the same old local administrator account
@@ -23,13 +23,20 @@ with the same weak password. Whoever had it on the first had the other two for f
     `doas`, `sudo`.
   - Schritt 5: Host-Firewall
   - Schritt 6: Daten auf dem Datenträger
-    And why disk encryption does not protect a running server, with a pointer to the table
-    in 3.5.
+    And why disk encryption does not protect a running server, with a pointer to the table in
+    chapter @datenschutz.
   - Schritt 7: Aufzeichnen und Zeit
 - Messen mit Lynis
   Why the index is not a grade.
 - Besonderheiten der Systeme
   What is worth it on each system.
+- Die Host-Firewall auf Servern
+  nftables as the filter behind everything. SSH only from 10.10.10.0/24.
+  - Der Weg mit Zonen: firewalld
+  - Der direkte Weg: nft
+    One complete file. The first matching rule wins. Containers can bypass the filter.
+  - pf und nft nebeneinander
+    One table.
 - Gemeinsame Laufwerke: ein Projekt, nicht alle
   Who must write here, and who must read.
   - Ordner und Gruppen anlegen
@@ -66,13 +73,13 @@ with the same weak password. Whoever had it on the first had the other two for f
     Second account first, then take the rights away. A box on *Administratorschutz*, new since
     August 2026.
   - Den Virenschutz prüfen, statt ihm zu glauben
-    EICAR test file (split in two strings). The status says "on" although an exclusion
-    covers the whole drive.
+    EICAR test file (split in two strings). The status says "on" although an exclusion covers
+    the whole drive.
   - Was Office nicht darf
     One ASR rule, audit first.
   - BitLocker und der Schlüssel, der woanders liegt
-    `FullyEncrypted` with `ProtectionStatus` off is no protection. Practise the recovery key
-    on a USB stick.
+    `FullyEncrypted` with `ProtectionStatus` off is no protection. Practise the recovery key on
+    a USB stick.
   - LAPS: Kein Administratorpasswort zweimal
   - Nachher messen
 - Einmal richtig, dann immer gleich
@@ -80,11 +87,13 @@ with the same weak password. Whoever had it on the first had the other two for f
 - Übung: Vorher und nachher
 
 ## Figures
-- `angriffsflaeche.svg`: Vor und nach der Härtung: Aus vielen
-  Zugängen werden wenige. Caption: „Dasselbe System vor und nach der Härtung.
-  Kein einzelner Schritt ist groß, die Summe schon.“
+- `angriffsflaeche.svg`: Vor und nach der Härtung: Aus vielen Zugängen werden wenige. Caption:
+  „Dasselbe System vor und nach der Härtung. Kein einzelner Schritt ist groß, die Summe schon.“
 
 ## Exercise
+Part H uses nftables on `gast` and tests from two zones, predicts the rule order, and fills the
+diagonal of the rule matrix.
+
 - Teil A: Messen (20 Minuten)
 - Teil B: Härten (60 Minuten)
 - Teil C: Noch einmal messen (15 Minuten)
@@ -92,6 +101,7 @@ with the same weak password. Whoever had it on the first had the other two for f
 - Teil E: Die Konten draußen (30 Minuten)
 - Teil F: Das gemeinsame Laufwerk (45 Minuten)
 - Teil G: Ein Windows-Arbeitsplatz (30 Minuten)
+- Teil H: Die Host-Firewall (60 Minuten)
 
 ## Take care
 Say at the end of the chapter what was tested. In the first edition:
@@ -105,9 +115,9 @@ Say at the end of the chapter what was tested. In the first edition:
   domain of chapter @zentrale-anmeldung), and the Office rule with a real macro.
 
 ## New terms
-Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege),
-Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud), SPF (Sender
-Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message
+nftables, Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least
+privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud),
+SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message
 Authentication, Reporting and Conformance), LAPS (Local Administrator Password Solution).
 
 ## Sources

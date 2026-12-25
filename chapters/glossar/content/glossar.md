@@ -12,7 +12,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **3-2-1-Regel** (3-2-1 rule). Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort. *Kapitel @datensicherung*
 
-**802.1X** (IEEE 802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Kapitel @wlan*
+**802.1X** (IEEE 802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Kapitel @hochschulnetz*
 
 ### A
 
@@ -102,7 +102,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **ClickFix**. Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten. *Kapitel @haeufige-angriffe*
 
-**Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @kryptografie*
+**Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @schluessel-und-zertifikate*
 
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
 
@@ -206,7 +206,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gefilterter Port** (filtered port). Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall. *Kapitel @nmap*
 
-**Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel @kryptografie*
+**Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel @schluessel-und-zertifikate*
 
 **Geräteverschlüsselung** (device encryption). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Kapitel @dein-rechner*
 
@@ -316,7 +316,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Netzsegmentierung** (network segmentation). Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird. *Kapitel @firewalls-planen*
 
-**nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Kapitel @host-firewalls*
+**nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Kapitel @systeme-haerten*
 
 **NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Kapitel @vorgaben*
 
@@ -374,7 +374,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Portscan** (port scan). Systematisches Prüfen, welche Ports eines Rechners offen sind. *Kapitel @nmap*
 
-**Portweiterleitung** (port forwarding). Leitet Verbindungen an einen Port der Firewall zu einem internen Rechner weiter. *Kapitel @firewalls-planen*
+**Portweiterleitung** (port forwarding). Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter. *Kapitel @wlan*
 
 **Profil** (firewall profile). Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich. *Kapitel @host-firewalls*
 
@@ -390,7 +390,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### R
 
-**RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel @wlan*
+**RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel @hochschulnetz*
 
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel @systeme-haerten*
 
@@ -474,13 +474,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Sperr-Notruf** (card blocking hotline). Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen. *Kapitel @eilige-mail*
 
-**Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel @kryptografie*
+**Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel @schluessel-und-zertifikate*
 
 **SPF** (Sender Policy Framework). DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen. *Kapitel @systeme-haerten*
 
 **Sprungrechner** (jump host). Einziger, streng gesicherter Weg in die Technikverwaltung. *Kapitel @hochschulnetz*
 
-**SSH-Schlüssel** (SSH key). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Kapitel @kryptografie*
+**SSH-Schlüssel** (SSH key). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Kapitel @schluessel-und-zertifikate*
 
 **SSID** (service set identifier). Name, unter dem ein WLAN sichtbar ist. *Kapitel @wlan*
 
@@ -521,6 +521,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Update** (update). Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken. *Kapitel @dein-rechner*
 
 **Updateplan** (patch management). Fester Ablauf mit Fristen für das Einspielen von Korrekturen. *Kapitel @schwachstellen*
+
+**UPnP** (Universal Plug and Play). Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten. *Kapitel @wlan*
 
 **uRPF** (unicast reverse path forwarding). Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt. *Kapitel @pf-einrichten*
 

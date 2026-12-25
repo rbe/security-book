@@ -1,6 +1,6 @@
 # Buchplan: IT-Sicherheit für das eigene Netz
 
-Stand: 24. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[PRÜFEN]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
+Stand: 25. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[PRÜFEN]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
 
 Der Weg durch das Buch: erst verstehen, dann sehen, dann schützen, dann überwachen, testen und reagieren.
 
@@ -119,47 +119,56 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Netzwerk und Kommandozeile
 - Datei: chapters/netzwerk-und-kommandozeile/content/netzwerk-und-kommandozeile.md
 - Lernziel: Der Leser kann auf jedem der vier Systeme Adressen, Routen, offene Ports und zugehörige Prozesse anzeigen.
-- Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]
-- Voraussetzungen: Kapitel @erlaubnis; Labor aus Kapitel @labor
-- Übung: Alle lauschenden Dienste des eigenen Rechners und einer Labormaschine auflisten und jeden Dienst als nötig oder unnötig einstufen
+- Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]; Adressplan des Büronetzes 192.168.10.0/24, das Teil II benutzt
+- Voraussetzungen: Kapitel @erlaubnis; ein eigener Rechner und ein Telefon
+- Übung: Alle lauschenden Dienste des eigenen Rechners auflisten, selbst einen Port öffnen und ihn vom Telefon aus besuchen, dann jeden Dienst als nötig oder unnötig einstufen
 - Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-modell.svg stellt die sieben OSI-Schichten mit englischen Namen und Dateneinheiten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
 - Umfang: 20 Seiten
 
 ### Kryptografie verstehen und anwenden
 - Datei: chapters/kryptografie/content/kryptografie.md
-- Lernziel: Der Leser kann ein TLS-Zertifikat prüfen und einen SSH-Zugang auf Schlüssel umstellen.
-- Inhalte: symmetrische und asymmetrische Verfahren, Hash, Signatur, Zertifikat und Vertrauenskette, TLS, Client-Zertifikate mit eigener Zertifizierungsstelle, SSH, GPG, YubiKey und FIDO2, Passwortspeicherung, Grenzen der Kryptografie
-- Voraussetzungen: Labor aus Kapitel @labor; Kapitel @netzwerk-und-kommandozeile
-- Übung: SSH-Schlüssel erzeugen, Passwortanmeldung im Labor abschalten und beides durch Anmeldeversuche nachweisen
-- Diagramme: vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind; client-zertifikat.svg zeigt, wie sich beide Seiten ausweisen; fido2.svg zeigt, warum sich eine FIDO2-Unterschrift nicht weiterreichen lässt
-- Umfang: 16 Seiten
+- Lernziel: Der Leser kann ein TLS-Zertifikat und eine Prüfsumme prüfen, eine Datei signieren und sagen, wogegen Verschlüsselung nicht hilft.
+- Inhalte: symmetrische und asymmetrische Verfahren, Hash, Signatur, Zertifikat und Vertrauenskette, TLS, GPG, warum ein YubiKey mehr schützt als eine Datei, FIDO2, Passwortspeicherung, Grenzen der Kryptografie; wo die Bausteine im Buch wiederkehren
+- Voraussetzungen: Kapitel @netzwerk-und-kommandozeile
+- Übung: Einen Download prüfen, zwei Zertifikate vergleichen, mit zwei GPG-Verzeichnissen signieren und eine Fälschung erkennen, ein Konto mit einem Verfahren ohne Phishing schützen
+- Diagramme: vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind; fido2.svg zeigt, warum sich eine FIDO2-Unterschrift nicht weiterreichen lässt
+- Umfang: 13 Seiten
 
 ### Häufige Angriffe verstehen
 - Datei: chapters/haeufige-angriffe/content/haeufige-angriffe.md
 - Lernziel: Der Leser kann die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und die passende Maßnahme finden.
 - Inhalte: fünf Ansatzpunkte, Zuordnung zu den OSI-Schichten; Phishing und seine Varianten, Schadsoftware, Erpressung, ClickFix; Brute Force, Password Spraying, Credential Stuffing; Man-in-the-Middle durch ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte; Pufferüberlauf, Injection und XSS, Zero-Day, Lieferkette; DoS und DDoS; je Angriff Ablauf, Anzeichen, Schutz und Verweis auf das Kapitel mit der Abwehr, ohne Anleitungen zum Durchführen
 - Voraussetzungen: Kapitel @risiken, @netzwerk-und-kommandozeile, @kryptografie
-- Übung: Sechs Fälle einem Angriff zuordnen, die Hardwareadresse des Gateways als Normalzustand festhalten, eine Angriffsliste für das eigene Netz mit Nachweisen ausfüllen
+- Übung: Sechs Fälle einem Angriff zuordnen, die Hardwareadresse des eigenen Routers als Normalzustand festhalten, eine Angriffsliste für das eigene Netz mit Nachweisen ausfüllen
 - Diagramme: ansatzpunkte.svg ordnet die Angriffe den fünf Stellen zu; je ein Diagramm zeigt den Ablauf von phishing, erpressung, passwortangriffe, mitm, arp-spoofing, dns-spoofing, falsches-wlan, pufferueberlauf, einschleusen, zero-day, lieferkette und ddos, weil Wege und Reihenfolgen als Text schwer zu verfolgen sind
 - Umfang: 20 Seiten
 
-### Netzverkehr analysieren
-- Datei: chapters/netzverkehr-analysieren/content/netzverkehr-analysieren.md
-- Lernziel: Der Leser kann eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
-- Inhalte: `tcpdump`, Wireshark, `tshark`, Mitschnitt- und Anzeigefilter, DNS, TCP und TLS im Mitschnitt, sparsamer Umgang mit personenbezogenen Daten
-- Voraussetzungen: Labor aus Kapitel @labor; Kapitel @erlaubnis, @netzwerk-und-kommandozeile, @kryptografie
-- Übung: Einen HTTP- und einen HTTPS-Abruf im Labor mitschneiden und vergleichen, welche Inhalte sichtbar sind
-- Diagramme: messpunkte.svg zeigt, an welcher Stelle im Netz welcher Verkehr sichtbar ist, weil ein falscher Messpunkt der häufigste Denkfehler ist
-- Umfang: 16 Seiten
-
-### Das eigene Netz mit nmap prüfen
+### Was ist in meinem Netz? Bestandsaufnahme mit nmap
 - Datei: chapters/nmap/content/nmap.md
 - Lernziel: Der Leser kann ein Bestandsverzeichnis seines Netzes erstellen und jeden Portzustand deuten.
-- Inhalte: Hosterkennung (`-sn`, `-Pn`), Scanarten (`-sS`, `-sT`, `-sU`), Portauswahl (`-p`), Versionen (`-sV`), Betriebssystem (`-O`), Nmap Scripting Engine (`-sC`, `--script`), Begründung (`--reason`), Ausgabe (`-oA`); Zustände offen, geschlossen, gefiltert; Erkennung von Scans
-- Voraussetzungen: Labor aus Kapitel @labor; Kapitel @erlaubnis, @netzwerk-und-kommandozeile, @netzverkehr-analysieren
-- Übung: Das Labor scannen, den Scan gleichzeitig mit `tcpdump` mitschneiden und die Spuren im Mitschnitt markieren
+- Inhalte: Hosterkennung (`-sn`, `-Pn`), Scanarten (`-sS`, `-sT`, `-sU`), Portauswahl (`-p`), Versionen (`-sV`), Betriebssystem (`-O`), Nmap Scripting Engine (`-sC`, `--script`), Begründung (`--reason`), Ausgabe (`-oA`); Zustände offen, geschlossen, gefiltert; Vergleich zweier Scans mit `ndiff`
+- Voraussetzungen: Kapitel @erlaubnis, @netzwerk-und-kommandozeile
+- Übung: Das eigene Netz scannen, jedes Gerät benennen, unnötige Dienste finden und die Messung mit einer späteren vergleichen
 - Diagramme: portzustaende.svg stellt Anfrage und Antwort je Zustand gegenüber, weil sich die Zustände nur durch die Antwort unterscheiden
 - Umfang: 22 Seiten
+
+### WLAN und Router im Büro
+- Datei: chapters/wlan/content/wlan.md
+- Lernziel: Der Leser kann WLAN und Router eines Büros einrichten, das Gastnetz abtrennen und nachweisen, was von dort und von der Straße aus nicht erreichbar ist.
+- Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, ein Passwort für alle oder eine Anmeldung je Person; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; Gastnetz des Routers; Fernverwaltung, Portweiterleitung, UPnP und IPv6; Zugang von unterwegs über das VPN des Routers; Messung von außen
+- Voraussetzungen: Kapitel @haeufige-angriffe, @nmap
+- Übung: Gastnetz und Router des eigenen Netzes prüfen und mit nmap aus dem Gastnetz und über das Telefon messen
+- Diagramme: wlan-zonen.svg zeigt den Weg von zwei Funknetzen durch den Router, weil die Trennung nicht im Funk, sondern dahinter entsteht
+- Umfang: 10 Seiten
+
+### Die Firewall auf jedem Rechner
+- Datei: chapters/host-firewalls/content/host-firewalls.md
+- Lernziel: Der Leser kann auf jedem System per Kommandozeile eingehenden Verkehr sperren und eine Ausnahme anlegen.
+- Inhalte: Linux mit `ufw`; Windows mit `New-NetFirewallRule` und `netsh advfirewall`; macOS mit `socketfilterfw`; dieselbe Aufgabe auf allen dreien; Vergleichstabelle
+- Voraussetzungen: Kapitel @netzwerk-und-kommandozeile, @nmap
+- Übung: Die Firewall des eigenen Rechners prüfen, einen selbst geöffneten Port von einem zweiten Gerät aus ohne und mit Ausnahme testen
+- Diagramme: netz-und-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
+- Umfang: 7 Seiten
 
 ### Vorgaben für größere Vorhaben
 - Datei: chapters/vorgaben/content/vorgaben.md
@@ -175,15 +184,33 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Lernziel: Der Leser besitzt ein abgeschottetes Labor und kann beweisen, dass es sein echtes Netz nicht erreicht.
 - Inhalte: Virtuelle Maschinen auf Proxmox VE 9.3 (OpenBSD, Debian), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; Laborregeln
 - Voraussetzungen: Kapitel @erlaubnis
-- Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Maschine zerstören und zurücksetzen
+- Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Maschine zerstören und zurücksetzen; den Normalzustand festhalten
 - Diagramme: labornetz.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; vm-und-container.svg vergleicht die Trennung bei beiden Techniken
 - Umfang: 12 Seiten
+
+### Schlüssel und Zertifikate im Betrieb
+- Datei: chapters/schluessel-und-zertifikate/content/schluessel-und-zertifikate.md
+- Lernziel: Der Leser kann einen SSH-Zugang auf Schlüssel umstellen, ohne sich auszusperren, eine eigene Zertifizierungsstelle für Client-Zertifikate betreiben und zu jedem Schlüssel Besitzer und Ablauf nennen.
+- Inhalte: Download von OpenBSD mit `signify` prüfen; SSH mit Schlüsseln, Hostschlüssel; Zertifikate für eigene Dienste und ihre Erneuerung; Client-Zertifikate mit eigener Zertifizierungsstelle und Sperrliste; YubiKey für SSH und GPG; Verzeichnis für Schlüssel und Zertifikate
+- Voraussetzungen: Kapitel @kryptografie, @labor
+- Übung: SSH im Labor auf Schlüssel umstellen, ein Zertifikat erzeugen und prüfen, eine Anmeldung mit echtem und gefälschtem Client-Zertifikat versuchen, alles in ein Verzeichnis eintragen
+- Diagramme: client-zertifikat.svg zeigt, wie sich beide Seiten ausweisen
+- Umfang: 11 Seiten
+
+### Netzverkehr analysieren
+- Datei: chapters/netzverkehr-analysieren/content/netzverkehr-analysieren.md
+- Lernziel: Der Leser kann eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
+- Inhalte: `tcpdump`, Wireshark, `tshark`, Mitschnitt- und Anzeigefilter, DNS, TCP und TLS im Mitschnitt, sparsamer Umgang mit personenbezogenen Daten; Spuren eines Scans
+- Voraussetzungen: Kapitel @erlaubnis, @netzwerk-und-kommandozeile, @kryptografie, @labor, @nmap
+- Übung: Einen HTTP- und einen HTTPS-Abruf im Labor mitschneiden und vergleichen, welche Inhalte sichtbar sind; einen Scan von beiden Seiten beobachten
+- Diagramme: messpunkte.svg zeigt, an welcher Stelle im Netz welcher Verkehr sichtbar ist, weil ein falscher Messpunkt der häufigste Denkfehler ist
+- Umfang: 16 Seiten
 
 ### Firewalls verstehen und planen
 - Datei: chapters/firewalls-planen/content/firewalls-planen.md
 - Lernziel: Der Leser kann für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
 - Inhalte: Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zonen und DMZ, ein- und ausgehender Verkehr, NAT ist kein Schutzkonzept, IPv6, Regelmatrix, Dokumentation
-- Voraussetzungen: Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap
+- Voraussetzungen: Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap, @netzverkehr-analysieren
 - Übung: Regelmatrix für LAN, Gastnetz und DMZ erstellen und für jede Zelle den erwarteten nmap-Zustand eintragen
 - Diagramme: zonen.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; zustandstabelle.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
 - Umfang: 18 Seiten
@@ -200,7 +227,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### pf betreiben
 - Datei: chapters/pf-betreiben/content/pf-betreiben.md
 - Lernziel: Der Leser kann Regeln im laufenden Betrieb ändern, Fehler finden und den alten Stand wiederherstellen.
-- Inhalte: Protokollierung mit `log`, `pflog0` und `/var/log/pflog`; Zustände und Zähler (`pfctl -ss`, `-si`); Anker; Tabellen zur Laufzeit; Verbindungsgrenzen mit `max-src-conn-rate` und `overload`; `authpf`; Versionsverwaltung, Rückfallplan, regelmäßige Regelprüfung; Ausfallsicherheit mit CARP und pfsync im Überblick
+- Inhalte: Protokollierung mit `log`, `pflog0` und `/var/log/pflog`; Zustände und Zähler (`pfctl -ss`, `-si`); Anker; Tabellen zur Laufzeit; Verbindungsgrenzen mit `max-src-conn-rate` und `overload`; `authpf`; Versionsverwaltung, Rückfallplan, regelmäßige Regelprüfung; Ausfallsicherheit mit CARP und pfsync im Überblick; Unterschiede zwischen pf auf OpenBSD, FreeBSD (Grundlage von OPNsense) und macOS
 - Voraussetzungen: Kapitel @netzverkehr-analysieren, @nmap, @pf-einrichten
 - Übung: Drei vorbereitete Fehler im Regelwerk anhand von pflog finden, beheben und mit nmap nachprüfen
 - Diagramme: fehlersuche.svg führt als Entscheidungsbaum vom Symptom zur Ursache; carp.svg zeigt die Übernahme beim Ausfall einer Firewall
@@ -210,28 +237,10 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/vpn/content/vpn.md
 - Lernziel: Der Leser kann einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
 - Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [PRÜFEN]
-- Voraussetzungen: Kapitel @kryptografie, @netzverkehr-analysieren, @pf-einrichten, @pf-betreiben
+- Voraussetzungen: Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten, @pf-betreiben
 - Übung: Einen Laptop per WireGuard mit dem Labor verbinden, nur SSH zu einer Maschine erlauben und mit nmap durch den Tunnel nachweisen, dass alles andere gesperrt ist
 - Diagramme: tunnel.svg zeigt, auf welcher Strecke Daten verschlüsselt sind und wo der Schutz endet; vpn-arten.svg vergleicht Fernzugang und Standortkopplung
 - Umfang: 22 Seiten
-
-### WLAN absichern
-- Datei: chapters/wlan/content/wlan.md
-- Lernziel: Der Leser kann ein WLAN mit getrenntem Gastnetz einrichten und veraltete Verfahren abschalten.
-- Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, gemeinsames Passwort oder Anmeldung je Person mit 802.1X (Hochschulen, eduroam) [PRÜFEN]; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; OpenBSD als Client und Zugangspunkt, Grenzen durch Treiber, externer Zugangspunkt als Alternative; Gastnetz mit pf trennen
-- Voraussetzungen: Kapitel @labor, @kryptografie, @nmap, @pf-einrichten
-- Übung: Ein eigenes Gast-WLAN aufbauen und aus diesem Netz mit nmap prüfen, dass LAN und Firewallverwaltung nicht erreichbar sind; dafür ist echte Funkhardware nötig
-- Diagramme: wlan-zonen.svg zeigt den Weg von zwei Funknetzen durch die Firewall, weil die Trennung nicht im Funk, sondern dahinter entsteht
-- Umfang: 16 Seiten
-
-### Firewalls auf Linux, Windows und macOS
-- Datei: chapters/host-firewalls/content/host-firewalls.md
-- Lernziel: Der Leser kann auf jedem System per Kommandozeile eingehenden Verkehr sperren und eine Ausnahme anlegen.
-- Inhalte: Linux mit `nft`, `ufw` und `firewall-cmd`; Windows mit `New-NetFirewallRule` und `netsh advfirewall`; macOS mit `socketfilterfw` und `pfctl` [PRÜFEN]; Unterschiede zwischen pf auf OpenBSD, FreeBSD (Grundlage von OPNsense) und macOS; Vergleichstabelle gleicher Aufgaben
-- Voraussetzungen: Kapitel @netzwerk-und-kommandozeile, @firewalls-planen, @pf-einrichten
-- Übung: Eine Regel (nur SSH aus dem LAN) auf Linux umsetzen und mit nmap messen, dann die Firewall des eigenen Rechners prüfen
-- Diagramme: netz-und-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
-- Umfang: 20 Seiten
 
 ### Große Netze absichern am Beispiel einer Hochschule
 - Datei: chapters/hochschulnetz/content/hochschulnetz.md
@@ -243,6 +252,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
   - Technik auf OpenBSD: VLANs, ein pf-Anker je Institut, Tabellen je Nutzergruppe, CARP und pfsync für zwei Firewalls
   - Anwendungen veröffentlichen: vorgeschalteter Webproxy, getrennte Datenbankzone, Verwaltung nur über einen Sprungrechner
   - Zugriff nach Rolle statt nach Standort: VPN-Gruppen mit zweitem Faktor, 802.1X, Grundgedanke von Zero Trust
+  - WLAN mit eigener Anmeldung: 802.1X, RADIUS, eduroam; Gast-WLAN mit VLAN und pf; OpenBSD als Client und Zugangspunkt
   - Große Datenmengen: Science DMZ mit eigenen Schutzregeln neben der Firewall
   - Betrieb: Ausnahmen mit Ablaufdatum, Zuständigkeiten, schrittweise Einführung (erst protokollieren, dann sperren), Grenzen von pf
 - Voraussetzungen: Kapitel @risiken, @firewalls-planen, @pf-einrichten, @pf-betreiben, @vpn, @wlan, @host-firewalls
@@ -253,9 +263,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Systeme härten
 - Datei: chapters/systeme-haerten/content/systeme-haerten.md
 - Lernziel: Der Leser kann ein System nach einer Checkliste härten und die Verbesserung messen.
-- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Konten bei Domain- und Mailanbietern, Prüfung mit Lynis, Windows-Arbeitsplätze (Rechte, Virenschutz, BitLocker, LAPS), Besonderheiten je System [PRÜFEN]
-- Voraussetzungen: Kapitel @netzwerk-und-kommandozeile, @kryptografie, @host-firewalls
-- Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen
+- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Konten bei Domain- und Mailanbietern, Prüfung mit Lynis, Host-Firewall auf Servern mit `nft` und `firewall-cmd`, Windows-Arbeitsplätze (Rechte, Virenschutz, BitLocker, LAPS), Besonderheiten je System [PRÜFEN]
+- Voraussetzungen: Kapitel @schluessel-und-zertifikate, @host-firewalls, @pf-einrichten
+- Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen; auf `gast` mit nftables nur SSH aus dem LAN erlauben und aus zwei Zonen messen
 - Diagramme: angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
 - Umfang: 16 Seiten
 
@@ -332,7 +342,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 563 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 552 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -351,11 +361,11 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | Schutzziele, Schutzbedarf, Schutzklassen | @risiken, @hochschulnetz |
 | Grundschutz++, NIS-2 | @vorgaben |
 | Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz, @vorgaben (DSFA); Meldepflichten in @reagieren |
-| TLS-Client-Zertifikate, GPG, YubiKey | @kryptografie |
+| TLS-Client-Zertifikate, GPG, YubiKey | @kryptografie, @schluessel-und-zertifikate |
 | Firewall: Konzepte und Planung | @firewalls-planen, @hochschulnetz |
 | Firewall: Einrichtung | @pf-einrichten, @hochschulnetz |
 | Firewall: Betrieb | @pf-betreiben, @hochschulnetz |
-| Firewall: Kommandozeile | @pf-einrichten, @pf-betreiben, @hochschulnetz (OpenBSD), @host-firewalls (Linux, Windows, macOS) |
+| Firewall: Kommandozeile | @pf-einrichten, @pf-betreiben, @hochschulnetz (OpenBSD), @host-firewalls (Linux, Windows, macOS), @systeme-haerten (Server) |
 | Datensicherung | @fotos-weg (zu Hause), @datensicherung |
 | Zentrale Anmeldung | @zentrale-anmeldung |
 | VPN | @vpn, @hochschulnetz |
@@ -376,7 +386,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 8. **Anrede:** du.
 9. **Grundschutz:** Grundschutz++ ist die Hauptfassung, das alte Kompendium wird nur noch eingeordnet.
 10. **Datenschutz:** eigenes Kapitel @datenschutz vor der Technik, die Folgenabschätzung und das Standard-Datenschutzmodell in Kapitel @vorgaben.
-11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Die heutigen Kapitel werden schrittweise aufgeteilt, 40 sind geplant.
+11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Die heutigen Kapitel werden schrittweise aufgeteilt, 40 sind geplant. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
 
 ## 4. Glossarbegriffe
 
@@ -394,7 +404,8 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @labor:** Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
 - **Kapitel @datenschutz:** siehe `chapters/glossar/scripts/glossary.txt`
 - **Kapitel @netzwerk-und-kommandozeile:** OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
-- **Kapitel @kryptografie:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority), Vertrauenskette (chain of trust), TLS (TLS), SSH-Schlüssel (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack)
+- **Kapitel @kryptografie:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority, CA), Vertrauenskette (chain of trust), SNI (Server Name Indication), TLS (Transport Layer Security), Man-in-the-Middle-Angriff (man-in-the-middle attack), GPG (GNU Privacy Guard), OpenPGP, Fingerabdruck (fingerprint), Widerrufszertifikat (revocation certificate), S/MIME, Sicherheitsschlüssel (security key), YubiKey, FIDO2
+- **Kapitel @schluessel-und-zertifikate:** SSH-Schlüssel (SSH key), Client-Zertifikat (client certificate), Gegenseitiges TLS (mutual TLS, mTLS), Sperrliste (certificate revocation list, CRL)
 - **Kapitel @haeufige-angriffe:** Social Engineering (social engineering), Schadsoftware (malware), Erpressungssoftware (ransomware), ClickFix (ClickFix), Brute Force (brute force), Password Spraying (password spraying), Credential Stuffing (credential stuffing), ARP (Address Resolution Protocol), ARP-Spoofing (ARP spoofing), DNS-Spoofing (DNS spoofing), DNSSEC (DNS Security Extensions), Pufferüberlauf (buffer overflow), Zero-Day-Lücke (zero-day), Denial of Service (DoS), DDoS (distributed denial of service), Botnetz (botnet)
 - **Kapitel @netzverkehr-analysieren:** Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter (display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata)
 - **Kapitel @nmap:** Hosterkennung (host discovery), Portscan (port scan), SYN-Scan (SYN scan), Versionserkennung (version detection), Betriebssystemerkennung (OS detection), Nmap Scripting Engine (NSE), Gefilterter Port (filtered port), Bestandsverzeichnis (asset inventory)
@@ -402,10 +413,10 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @pf-einrichten:** Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table), Antispoofing (antispoofing), Adressfälschung (spoofing), uRPF (unicast reverse path forwarding), Paketweiterleitung (IP forwarding)
 - **Kapitel @pf-betreiben:** Anker (anchor), pflog (pflog), Verbindungsgrenze (connection limit), Rückfallplan (rollback plan), CARP (Common Address Redundancy Protocol), pfsync (pfsync)
 - **Kapitel @vpn:** VPN (virtual private network), Tunnel (tunnel), WireGuard (WireGuard), IPsec (IPsec), IKEv2 (Internet Key Exchange), Fernzugang (remote access), Standortkopplung (site-to-site VPN), Geteilter Tunnel (split tunneling), Mehr-Faktor-Authentisierung (multi-factor authentication)
-- **Kapitel @wlan:** Zugangspunkt (access point), WPA2 (WPA2), WPA3 (WPA3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), 802.1X (802.1X), Falscher Zugangspunkt (evil twin)
-- **Kapitel @host-firewalls:** Host-Firewall (host-based firewall), nftables (nftables), Profil (firewall profile), Laterale Bewegung (lateral movement)
-- **Kapitel @hochschulnetz:** VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ (Science DMZ), Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
-- **Kapitel @systeme-haerten:** Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), LAPS (Local Administrator Password Solution)
+- **Kapitel @wlan:** Portweiterleitung (port forwarding), UPnP (Universal Plug and Play), Zugangspunkt (access point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access 3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), SSID (service set identifier), Falscher Zugangspunkt (evil twin)
+- **Kapitel @host-firewalls:** Host-Firewall (host-based firewall), Profil (firewall profile), Gruppenrichtlinie (Group Policy), Laterale Bewegung (lateral movement)
+- **Kapitel @hochschulnetz:** 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User Service), VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ, Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
+- **Kapitel @systeme-haerten:** nftables, Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), LAPS (Local Administrator Password Solution)
 - **Kapitel @datensicherung:** 3-2-1-Regel (3-2-1 rule), Deduplizierung (deduplication), Nur-Hinzufügen (append-only), Rücksicherung (restore)
 - **Kapitel @zentrale-anmeldung:** Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory), Kerberos (Kerberos), Ebenenmodell (tier model), Notfallkonto (break-glass account)
 - **Kapitel @ueberwachen:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
@@ -414,7 +425,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @angriffe-simulieren:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
 - **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation)
 
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe (Kapitel @risiken), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), RADIUS und SSID (Kapitel @wlan), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @datensicherung), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel @kryptografie), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
+- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe (Kapitel @risiken), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), SSID (Kapitel @wlan), RADIUS (Kapitel @hochschulnetz), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @datensicherung), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu GPG und YubiKey (Kapitel @kryptografie), Begriffe zu Client-Zertifikaten (Kapitel @schluessel-und-zertifikate), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
 
 ## 5. Werkzeuge
 
@@ -427,9 +438,9 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | Wireshark, tshark | Analyse | Mitschnitte auswerten | Linux, Windows, macOS | GPL | @netzverkehr-analysieren |
 | Lynis | Analyse | Systemhärtung prüfen | Linux, macOS, OpenBSD [PRÜFEN] | GPL | @systeme-haerten |
 | Greenbone Community Edition | Analyse | Schwachstellen suchen | Linux [PRÜFEN] | [PRÜFEN] | @schwachstellen |
-| OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [PRÜFEN] | [PRÜFEN] | @kryptografie |
+| OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [PRÜFEN] | [PRÜFEN] | @kryptografie, @schluessel-und-zertifikate |
 | GnuPG (gpg) | Kryptografie | Dateien und E-Mails verschlüsseln und signieren | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | @kryptografie |
-| ykman | Kryptografie | YubiKey einrichten | [PRÜFEN] | [PRÜFEN] | @kryptografie |
+| ykman | Kryptografie | YubiKey einrichten | [PRÜFEN] | [PRÜFEN] | @schluessel-und-zertifikate |
 | restic, rest-server | Datensicherung | Verschlüsselte Versionen, zweite Kopie nur zum Hinzufügen | Linux, Windows, macOS, OpenBSD; hier Debian | BSD | @datensicherung |
 | Samba | Anmeldung | Domänencontroller, Freigaben | Linux | GPL | @systeme-haerten, @zentrale-anmeldung |
 | pflog, pflogd | Überwachung | Entscheidungen von pf aufzeichnen | OpenBSD | [PRÜFEN] | @pf-betreiben |
@@ -440,7 +451,8 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [PRÜFEN] | Apache 2.0 [PRÜFEN] | @owasp |
 | OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [PRÜFEN] | [PRÜFEN] | @owasp |
 | pf, pfctl | Firewall | Paketfilter, Hauptbeispiel | OpenBSD; abweichend FreeBSD, macOS | [PRÜFEN] | @pf-einrichten, @pf-betreiben |
-| nft, ufw, firewall-cmd | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | @host-firewalls |
+| ufw | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | @host-firewalls |
+| nft, firewall-cmd | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | @systeme-haerten |
 | New-NetFirewallRule, netsh advfirewall | Firewall | Windows-Firewall steuern | Windows | Teil von Windows | @host-firewalls |
 | socketfilterfw | Firewall | Application Firewall steuern | macOS | Teil von macOS | @host-firewalls |
 | wg, ifconfig | VPN | WireGuard-Tunnel | OpenBSD; Clients für Linux, Windows, macOS [PRÜFEN] | [PRÜFEN] | @vpn |

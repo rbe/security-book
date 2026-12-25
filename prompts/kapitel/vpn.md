@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du einen Fernzugang und eine
   Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
-- **Prerequisites:** Kapitel @kryptografie, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
+- **Prerequisites:** Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
 
 ## Opening scene
 In a snowstorm everybody must work from home. The service provider forwards remote

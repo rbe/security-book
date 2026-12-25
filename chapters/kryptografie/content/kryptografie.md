@@ -1,8 +1,10 @@
 # Kryptografie verstehen und anwenden
 
-**Lernziel:** Nach diesem Kapitel kannst du ein TLS-Zertifikat prüfen, einen SSH-Zugang auf Schlüssel umstellen, ohne dich auszusperren, und entscheiden, wann Client-Zertifikate, GPG oder ein Sicherheitsschlüssel die richtige Wahl sind.
+**Lernziel:** Nach diesem Kapitel kannst du die Herkunft einer Datei prüfen, ein Zertifikat und eine Zertifikatswarnung beurteilen und entscheiden, wann GPG oder ein Sicherheitsschlüssel die richtige Wahl ist.
 
-**Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile. Für die Übungen brauchst du die Labormaschinen `admin`, `fw` und `web` aus Kapitel @labor, am Anfang von Teil III. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
+**Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile. Für die Übungen genügt dein eigener Rechner. Teil C braucht das Programm GPG, Teil D ein Konto, das Passkeys oder Sicherheitsschlüssel annimmt.
+
+> **Zum Stand:** Die Befehle liefen im Dezember 2026 auf Debian 13. Das Verfahren mit dem Sicherheitsschlüssel wurde mit den Unterlagen von Yubico abgeglichen, aber nicht mit einem echten Gerät ausgeführt.
 
 ## Die geänderte Kontonummer
 
@@ -27,7 +29,16 @@ $ echo 'Rechnung: 900 Euro' | sha256sum
 
 Aus dem Hash lassen sich die Daten nicht zurückrechnen, und es gelingt praktisch nicht, zwei verschiedene Eingaben mit demselben Ergebnis zu finden. Verwende SHA-256 oder neuer. Die älteren Verfahren MD5 und SHA-1 gelten als gebrochen und taugen höchstens noch, um zufällige Übertragungsfehler zu erkennen.
 
-Ein Hash beweist, *dass* sich etwas geändert hat, wenn du den richtigen Wert aus sicherer Quelle kennst. Er beweist nicht, *von wem* etwas stammt. Wer die Rechnung austauscht, kann auch den danebenstehenden Hash austauschen. Genau diese Lücke hatten wir in Kapitel @labor beim Herunterladen von OpenBSD.
+Ein Hash beweist, *dass* sich etwas geändert hat, wenn du den richtigen Wert aus sicherer Quelle kennst. Er beweist nicht, *von wem* etwas stammt. Wer die Rechnung austauscht, kann auch den danebenstehenden Hash austauschen. Um diese Lücke geht es gleich bei der digitalen Signatur.
+
+Das Werkzeug dafür bringt jedes System mit, nur unter anderem Namen:
+
+| System | Prüfsumme einer Datei |
+|---|---|
+| Linux | `sha256sum DATEI` |
+| macOS | `shasum -a 256 DATEI` |
+| Windows | `Get-FileHash DATEI` |
+| OpenBSD | `sha256 DATEI` |
 
 ### Symmetrische Verschlüsselung: ein Schlüssel für beide
 
@@ -45,7 +56,7 @@ Stell dir ein Vorhängeschloss vor, das du offen verschickst. Jeder kann es zusc
 
 Dreht man das Prinzip um, entsteht eine **digitale Signatur** (digital signature): Mit dem *privaten* Schlüssel wird unterschrieben, mit dem *öffentlichen* geprüft. Die Unterschrift passt nur zu genau diesen Daten. Damit sind Integrität und Authentizität zugleich belegt.
 
-OpenBSD liefert dafür das kleine Programm `signify`. Auf Debian heißt es `signify-openbsd` und kommt aus dem gleichnamigen Paket. Es lohnt sich, das einmal selbst auszuprobieren:
+OpenBSD liefert dafür das kleine Programm `signify` [1]. Auf Debian heißt es `signify-openbsd` und kommt aus dem gleichnamigen Paket. Es lohnt sich, das einmal selbst auszuprobieren:
 
 ```console
 $ signify -G -p jonas.pub -s jonas.sec
@@ -63,13 +74,7 @@ signify: signature verification failed
 
 Hätte der Lieferant seine Rechnung signiert und hätte das Büro seinen öffentlichen Schlüssel gekannt, wäre der Betrug aufgefallen.
 
-Jetzt kannst du auch nachholen, was in Kapitel @labor offenblieb. OpenBSD veröffentlicht eine signierte Liste der Prüfsummen. Der öffentliche Schlüssel für Version 8.0 liegt auf jedem OpenBSD-System dieser Version unter `/etc/signify/`:
-
-```console
-$ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig install80.iso
-Signature Verified
-install80.iso: OK
-```
+Updates für dein Betriebssystem sind auf dieselbe Weise geschützt. Dein Rechner prüft die Unterschrift des Herstellers, bevor er etwas einspielt, und du merkst davon nichts. Bei Programmen, die du selbst herunterlädst, bist du auf die Angaben des Projekts angewiesen.
 
 Bleibt eine Frage: Woher weißt du, dass der *Schlüssel* echt ist? Darauf gibt es keine technische Antwort, sondern nur eine praktische. Vergleiche ihn über mehrere unabhängige Wege, zum Beispiel mit einer älteren Installation oder einem gedruckten Buch. Jede Kryptografie braucht einen ersten Punkt, dem du vertraust.
 
@@ -85,9 +90,9 @@ Bleibt eine Frage: Woher weißt du, dass der *Schlüssel* echt ist? Darauf gibt 
 
 ### Und Quantencomputer?
 
-Ausreichend große Quantencomputer könnten die heutigen asymmetrischen Verfahren brechen. Noch gibt es sie nicht. Ein Angreifer kann aber heute verschlüsselten Verkehr aufzeichnen und später entschlüsseln. Deshalb werden die Protokolle bereits umgestellt. OpenSSH handelt Schlüssel seit Version 10.0 standardmäßig mit einem Verfahren aus, das ein klassisches und ein quantensicheres (post-quantum) kombiniert, und warnt seit Version 10.1, wenn die Gegenseite das nicht beherrscht [1]. Für dich heißt das vor allem: Halte die Programme aktuell, dann kommt die Umstellung mit den Updates.
+Ausreichend große Quantencomputer könnten die heutigen asymmetrischen Verfahren brechen. Noch gibt es sie nicht. Ein Angreifer kann aber heute verschlüsselten Verkehr aufzeichnen und später entschlüsseln. Deshalb werden die Protokolle bereits umgestellt. OpenSSH handelt Schlüssel seit Version 10.0 standardmäßig mit einem Verfahren aus, das ein klassisches und ein quantensicheres (post-quantum) kombiniert, und warnt seit Version 10.1, wenn die Gegenseite das nicht beherrscht [2]. Für dich heißt das vor allem: Halte die Programme aktuell, dann kommt die Umstellung mit den Updates.
 
-Das BSI veröffentlicht jährlich in der Richtlinie TR-02102, welche Verfahren und Schlüssellängen es empfiehlt [2]. Wer Vorgaben begründen muss, findet dort die passende Quelle.
+Das BSI veröffentlicht jährlich in der Richtlinie TR-02102, welche Verfahren und Schlüssellängen es empfiehlt [3]. Wer Vorgaben begründen muss, findet dort die passende Quelle.
 
 ## TLS: Woher weiß der Browser, mit wem er spricht?
 
@@ -120,7 +125,7 @@ Das Schloss-Symbol sagt damit nur: Du sprichst verschlüsselt mit dem Inhaber *d
 
 *Abbildung: Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles verschlüsselt. Lesbar bleibt meist der Name der Website.*
 
-Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht, dem *Client Hello*, den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Diese Angabe heißt **SNI** (Server Name Indication). Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel @netzverkehr-analysieren siehst du das mit eigenen Augen.
+Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht, dem *Client Hello*, den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Diese Angabe heißt **SNI** (Server Name Indication). Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel @netzverkehr-analysieren, in Teil III, wird das sichtbar.
 
 Erlaubt sein sollten nur TLS 1.2 und 1.3. Ältere Versionen und alle Fassungen des Vorgängers SSL sind überholt.
 
@@ -133,20 +138,20 @@ $ openssl s_client -connect www.openbsd.org:443 -servername www.openbsd.org </de
     | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
 ```
 
-Der erste Teil baut die Verbindung auf, der zweite zerlegt das Zertifikat. Für ein selbst erstelltes Zertifikat aus dem Labor sieht das Ergebnis so aus:
+Der erste Teil baut die Verbindung auf, der zweite zerlegt das Zertifikat. Wer lieber klickt, findet dieselben Angaben im Browser hinter dem Symbol links neben der Adresse. Viele Geräte im Büro stellen sich ihr Zertifikat selbst aus. Für einen Netzwerkspeicher sieht das Ergebnis dann so aus:
 
 ```console
-subject=CN = web.labor.example
-issuer=CN = web.labor.example
-notBefore=Dec 22 15:03:18 2026 GMT
-notAfter=Jan 21 15:03:18 2027 GMT
+subject=CN=nas.buero.example
+issuer=CN=nas.buero.example
+notBefore=Dec 25 11:02:35 2026 GMT
+notAfter=Dec 25 11:02:35 2027 GMT
 X509v3 Subject Alternative Name:
-    DNS:web.labor.example, IP Address:10.10.30.10
+    DNS:nas.buero.example, IP Address:192.168.10.11
 ```
 
 So liest du die Ausgabe:
 
-- **subject** und **issuer** sind hier gleich. Der Server hat sich seinen Ausweis selbst ausgestellt.
+- **subject** und **issuer** sind hier gleich. Das Gerät hat sich seinen Ausweis selbst ausgestellt.
 - **notAfter** ist das Ablaufdatum. Danach lehnen Programme das Zertifikat ab.
 - **Subject Alternative Name** zählt die Namen auf, für die es gilt. Nur diese Liste zählt für die Prüfung, nicht das Feld `CN`.
 
@@ -158,153 +163,16 @@ Wer sich angewöhnt, Zertifikatswarnungen wegzuklicken, hat keinen Schutz vor ei
 |---|---|---|
 | Abgelaufen | Erneuerung vergessen | Betreiber informieren, nicht umgehen |
 | Name stimmt nicht überein | Falsche Adresse, Umzug oder Angriff | Adresse prüfen, nicht umgehen |
-| Selbst signiert (self-signed) | Neues Gerät, Labor oder Angriff | Fingerabdruck auf anderem Weg vergleichen |
+| Selbst signiert (self-signed) | Router, Drucker, Netzwerkspeicher oder Angriff | Fingerabdruck auf anderem Weg vergleichen |
 | Unbekannter Aussteller | Fehlende Zwischenstelle, firmeneigene Stelle oder Angriff | Beim Betreiber nachfragen |
 
-Programme bieten Schalter an, um die Prüfung abzustellen, bei `curl` etwa `-k`. Im Labor ist das in Ordnung. In einem Skript, das im Alltag läuft, macht dieser eine Buchstabe die ganze Verschlüsselung gegenüber einem Angreifer in der Mitte wertlos. Der richtige Weg ist, dem Programm das passende Zertifikat ausdrücklich zu nennen:
-
-```console
-$ curl --cacert labor-zertifikat.pem https://web.labor.example/
-```
-
-### Eigene Zertifikate
-
-Für öffentlich erreichbare Websites stellt zum Beispiel Let's Encrypt kostenlose Zertifikate aus, die sich automatisch erneuern lassen. OpenBSD bringt dafür das Programm `acme-client` mit. Automatisieren solltest du die Erneuerung in jedem Fall, denn die erlaubten Laufzeiten werden kürzer und vergessene Zertifikate sind eine häufige Ausfallursache.
-
-### Client-Zertifikate: Auch der Besucher weist sich aus
-
-Bisher zeigt nur der Server seinen Ausweis. Wer *du* bist, klärt danach meist ein Passwort. TLS kann es auch andersherum: Der Server verlangt schon beim Verbindungsaufbau ein **Client-Zertifikat** (client certificate). Weisen sich beide Seiten aus, spricht man von **gegenseitigem TLS** (mutual TLS, mTLS).
-
-![Gegenseitiges TLS: Server und Client zeigen jeweils ihr Zertifikat, bevor die Anwendung erreichbar ist](../images/client-zertifikat.svg)
-
-*Abbildung: Ohne gültiges Client-Zertifikat kommt es gar nicht erst zu einer Anfrage an die Anwendung.*
-
-Der Unterschied zum Passwort ist grundsätzlich:
-
-- Der private Schlüssel bleibt beim Client. Auf dem Server liegt nichts, was sich zu stehlen lohnt.
-- Ein Angreifer ohne Zertifikat sieht nicht einmal die Anmeldeseite. Eine Lücke in der Anwendung dahinter erreicht er so nicht.
-- Auf einer Phishing-Seite lässt sich nichts eintippen und damit nichts verraten.
-
-Gut geeignet ist das Verfahren, wo du beide Enden verwaltest: Verwaltungsoberflächen, Verbindungen zwischen Servern, WLAN und VPN auf eigenen Geräten. Für einen Webshop mit fremden Kunden taugt es nicht, denn jedes Gerät braucht sein eigenes Zertifikat.
-
-**Die eigene Zertifizierungsstelle.** Client-Zertifikate stellst du selbst aus. Du brauchst dafür eine kleine eigene Zertifizierungsstelle. Sie entscheidet, wer hineinkommt, deshalb nimmst du hier *keine* öffentliche: Sonst käme jeder herein, dem diese Stelle irgendein passendes Zertifikat ausgestellt hat. Die Befehle dazu stehen in Teil D der Übung.
-
-**Der Server.** In nginx genügen zwei Zeilen im `server`-Block:
-
-```text
-ssl_client_certificate /etc/nginx/labor-ca.pem;
-ssl_verify_client      on;
-```
-
-Der Webserver von OpenBSD kann es ebenfalls. In `/etc/httpd.conf` steht im Abschnitt `tls` [5]:
-
-```text
-tls {
-    certificate "/etc/ssl/web.crt"
-    key         "/etc/ssl/private/web.key"
-    client ca   "/etc/ssl/labor-ca.pem" crl "/etc/ssl/labor-ca.crl"
-}
-```
-
-Auf OpenBSD 8.0 ausprobiert: Ohne Zertifikat, mit einem fremden und mit einem gesperrten Zertifikat bricht der Server die Verbindung ab. Nur mit einem gültigen erscheint die Seite.
-
-**Der Client.** Browser und Betriebssysteme erwarten Zertifikat und Schlüssel gemeinsam in einer Datei mit der Endung `.p12`. Sie ist so wertvoll wie ein Passwort. Vergib beim Erzeugen ein starkes Passwort und lösche die Datei nach dem Einspielen.
-
-**Sperren nicht vergessen.** Geht ein Laptop verloren, ist sein Zertifikat weiter gültig, bis es abläuft. Zwei Mittel helfen, am besten zusammen:
-
-- **Kurze Laufzeiten,** etwa 90 Tage mit automatischer Erneuerung.
-- Eine **Sperrliste** (certificate revocation list, CRL). Die Zertifizierungsstelle unterschreibt eine Liste ungültiger Zertifikate, und der Server prüft sie. In nginx heißt die Einstellung `ssl_crl`. Auch die Liste selbst läuft ab: Erneuerst du sie nicht rechtzeitig, weist der Server *alle* ab.
-
-> **Vorsicht beim Webproxy:** Endet TLS auf einem Proxy, prüft dieser das Zertifikat und reicht den Namen meist in einer Kopfzeile weiter. Die Anwendung dahinter darf diese Zeile nur vom Proxy annehmen. Der Proxy muss eine gleichnamige Zeile, die von außen kommt, entfernen. Sonst schreibt sich ein Angreifer seinen Ausweis selbst.
-
-Ein Client-Zertifikat erkennt zunächst ein *Gerät*. Ob der richtige Mensch davorsitzt, sagt es nicht, solange der Schlüssel als Datei herumliegt. Abschnitt @yubikey-schlüssel-zum-anfassen zeigt, wie du ihn an etwas bindest, das man in der Hand hält.
-
-## SSH: Fernzugang mit Schlüssel
-
-**SSH** ist der übliche Weg, einen Server aus der Ferne zu verwalten. Es verschlüsselt die Verbindung und prüft beide Seiten. Anders als TLS verzichtet es dabei meist auf Zertifizierungsstellen.
-
-### Der Server weist sich aus
-
-Beim ersten Verbinden fragt SSH, ob du den Schlüssel des Servers kennst:
-
-```text
-The authenticity of host '10.10.10.1 (10.10.10.1)' can't be established.
-ED25519 key fingerprint is SHA256:...
-Are you sure you want to continue connecting (yes/no/[fingerprint])?
-```
-
-Fast alle tippen hier gedankenlos „yes“. Dabei ist es der einzige Moment, in dem ein Angreifer in der Mitte auffallen kann. Zeige den Fingerabdruck stattdessen direkt auf dem Server an, also an dessen Konsole:
-
-```console
-# ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-```
-
-Vergleiche beide Werte. Du kannst den richtigen Fingerabdruck auch einfach anstelle von „yes“ einfügen, dann vergleicht SSH für dich. Danach merkt sich dein Rechner den Schlüssel in `~/.ssh/known_hosts`.
-
-Erscheint später die auffällige Warnung `REMOTE HOST IDENTIFICATION HAS CHANGED`, wurde der Server entweder neu installiert, oder du sprichst mit einem anderen. Kläre, was von beidem zutrifft, bevor du den alten Eintrag löschst.
-
-### Du weist dich aus
-
-Passwörter haben bei SSH zwei Schwächen. Sie lassen sich durchprobieren, und Programme im Internet tun das rund um die Uhr. Und wer dich auf einen falschen Server lockt, bekommt das Passwort frei Haus.
-
-Ein **SSH-Schlüssel** (SSH key) hat keine von beiden. Der private Schlüssel verlässt deinen Rechner nie. Er unterschreibt nur eine Aufgabe, die der Server stellt.
-
-**Schritt 1: Schlüssel erzeugen**, als normaler Benutzer auf `admin`:
-
-```console
-$ ssh-keygen -t ed25519 -C "jonas@admin"
-Generating public/private ed25519 key pair.
-Enter passphrase (empty for no passphrase):
-```
-
-Vergib eine Passphrase. Sie schützt den Schlüssel, falls dein Rechner gestohlen wird. Es entstehen zwei Dateien: `id_ed25519` ist der private Schlüssel und bleibt, wo er ist. `id_ed25519.pub` ist der öffentliche und darf überallhin.
-
-**Schritt 2: Öffentlichen Schlüssel auf den Server bringen.** Ziel ist `fw`, Benutzer ist der, den du bei der Installation angelegt hast:
-
-```console
-$ ssh-copy-id -i ~/.ssh/id_ed25519.pub jonas@10.10.10.1
-```
-
-Der Befehl hängt den Schlüssel an die Datei `~/.ssh/authorized_keys` auf dem Server an.
-
-**Schritt 3: Testen.** Melde dich neu an. SSH fragt jetzt nach der *Passphrase des Schlüssels*, nicht mehr nach dem Passwort des Servers:
-
-```console
-$ ssh jonas@10.10.10.1
-```
-
-**Schritt 4: Passwörter abschalten.** Erst wenn Schritt 3 funktioniert! Ändere als `root` auf dem Server die Datei `/etc/ssh/sshd_config`:
-
-```text
-PasswordAuthentication no
-KbdInteractiveAuthentication no
-PermitRootLogin no
-```
-
-Lass die zweite Zeile nicht weg. Ohne sie kann auf manchen Systemen über einen anderen Weg weiterhin nach dem Passwort gefragt werden. Prüfe die Datei auf Tippfehler, bevor du den Dienst neu startest:
-
-```console
-# sshd -t
-# rcctl restart sshd
-```
-
-Auf Debian lautet die zweite Zeile `systemctl restart ssh`.
-
-> **Praxistipp gegen das Aussperren:** Lass die alte Verbindung offen und teste die Anmeldung in einem *zweiten* Fenster. Klappt sie nicht, kannst du im ersten Fenster alles zurücknehmen. Bestehende Verbindungen überleben den Neustart des Dienstes.
-
-### Schlüssel verwalten
-
-Schlüssel sind bequem und werden deshalb gern vergessen. Drei Regeln halten Ordnung:
-
-- **Ein Schlüssel pro Person und Gerät.** Geteilte Schlüssel lassen sich nicht einzeln sperren.
-- **Der Kommentar zählt.** `jonas@admin` sagt in zwei Jahren noch, wem der Eintrag gehört.
-- **Regelmäßig aufräumen.** Sieh dir die Dateien `authorized_keys` durch, wenn jemand geht oder ein Gerät ersetzt wird. Ein verbliebener Schlüssel ist ein Zugang, den keine Passwortänderung schließt.
+Beim eigenen Router oder Netzwerkspeicher wirst du der dritten Zeile oft begegnen. Vergleiche den Fingerabdruck einmal in Ruhe, wenn das Gerät direkt neben dir steht, und speichere die Ausnahme dann. Taucht die Warnung später *noch einmal* auf, hat sich etwas geändert. Dann gehst du der Sache nach.
 
 ## GPG: Dateien und E-Mails schützen
 
-> **Beim ersten Lesen überspringbar.** Kein späteres Kapitel baut auf diesem Abschnitt auf. Komm zurück, wenn du Dateien oder E-Mails verschlüsseln oder signieren willst. Übungsteil E und Kontrollfrage 6 gehören dazu.
+> **Beim ersten Lesen überspringbar.** Kein späteres Kapitel baut auf diesem Abschnitt auf. Komm zurück, wenn du Dateien oder E-Mails verschlüsseln oder signieren willst. Übungsteil C und Kontrollfrage 4 gehören dazu.
 
-TLS und SSH schützen Daten *unterwegs*. Kommt eine Datei an, liegt sie wieder offen da. Soll der Schutz an der Datei selbst haften, brauchst du ein anderes Werkzeug. Das bekannteste ist **GPG** (GNU Privacy Guard, auch GnuPG), die freie Umsetzung des Standards **OpenPGP**.
+TLS schützt Daten *unterwegs*. Kommt eine Datei an, liegt sie wieder offen da. Soll der Schutz an der Datei selbst haften, brauchst du ein anderes Werkzeug. Das bekannteste ist **GPG** (GNU Privacy Guard, auch GnuPG), die freie Umsetzung des Standards **OpenPGP**.
 
 GPG kann beides, was du aus Abschnitt @die-bausteine kennst: verschlüsseln und signieren. In der Praxis begegnen dir diese Aufgaben:
 
@@ -381,13 +249,9 @@ Hätte das Büro vom Anfang des Kapitels signierte Rechnungen verlangt, wäre di
 
 ## YubiKey: Schlüssel zum Anfassen
 
-> **Beim ersten Lesen überspringbar,** bis auf die Einleitung und „Warum Phishing daran scheitert“. Auf diese beiden Teile verweist Kapitel @systeme-haerten. Der Rest lohnt sich, sobald du ein Gerät hast. Übungsteil F gehört dazu.
+Ein Passwort und ein Schlüssel in einer Datei haben dieselbe Schwäche: Man kann sie kopieren. Ein Schadprogramm auf deinem Rechner nimmt die Datei mit und wartet dann nur noch auf die Passphrase.
 
-Alle Schlüssel dieses Kapitels sind bisher Dateien, und das ist ihre gemeinsame Schwäche. Ein Schadprogramm auf deinem Rechner kann sie kopieren und wartet dann nur noch auf die Passphrase.
-
-Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel liegt in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, bei der Anmeldung mit FIDO2 (Fast Identity Online) auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys.
-
-> **Zum Stand:** Die Befehle in diesem Abschnitt wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt. Probiere sie zuerst mit einem leeren Schlüssel aus.
+Ein **Sicherheitsschlüssel** (security key) löst das mit Hardware. Der private Schlüssel liegt in einem kleinen Gerät und verlässt es nicht. Das Gerät unterschreibt nur, bei der Anmeldung mit FIDO2 (Fast Identity Online) auch das erst, wenn du es berührst. Am bekanntesten ist der **YubiKey** von Yubico. Daneben gibt es zum Beispiel Nitrokey und SoloKeys. Für die Anmeldung im Web genügen die günstigen Modelle, die nur FIDO2 können.
 
 ### Warum Phishing daran scheitert
 
@@ -401,72 +265,14 @@ Codes vom Telefon sind besser als gar kein zweiter Faktor, aber man kann sie abt
 
 Ein **Passkey** beruht auf derselben Technik und ersetzt das Passwort ganz. Er kann auf einem Sicherheitsschlüssel liegen oder im Schlüsselbund von Telefon und Betriebssystem. Im zweiten Fall wird er häufig über die Cloud des Herstellers abgeglichen. Das ist bequem, aber der Schlüssel ist dann nicht mehr an ein einziges Gerät gebunden.
 
-### Ein Gerät, mehrere Funktionen
-
-Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede mit eigener PIN [6]. Die günstigere *Security Key Series* beschränkt sich im Wesentlichen auf FIDO.
-
-| Anwendung | Wofür | PIN ab Werk |
-|---|---|---|
-| **FIDO2** | Anmeldung im Web, Passkeys, SSH | keine, du legst sie fest |
-| **PIV** (Personal Identity Verification) | Zertifikate wie auf einer Chipkarte: Client-Zertifikate aus Abschnitt @tls-woher-weiß-der-browser-mit-wem-er-spricht, Windows-Anmeldung | `123456`, zum Entsperren (PUK, PIN unblocking key) `12345678` |
-| **OpenPGP** | private GPG-Schlüssel aus Abschnitt @gpg-dateien-und-e-mails-schützen | `123456`, für Verwaltung `12345678` |
-| **OATH** (Initiative for Open Authentication) | Einmalcodes (one-time passwords, OTP) wie in einer Authenticator-App | keine |
-
-Ändere die voreingestellten PINs, bevor du eine Funktion benutzt. Das Programm `ykman` erledigt das:
-
-```console
-$ ykman info
-$ ykman fido access change-pin
-$ ykman piv access change-pin
-$ ykman piv access change-puk
-$ ykman openpgp access change-pin
-$ ykman openpgp access change-admin-pin
-```
-
-Vergiss die PUK und die Verwaltungs-PIN nicht. Wer sie kennt, kann eine gesperrte PIN neu setzen.
-
-Nach acht falschen Versuchen sperrt sich die FIDO2-Anwendung. Dann hilft nur ein Zurücksetzen, und das löscht alle FIDO2-Einträge.
-
-### SSH mit Sicherheitsschlüssel
-
-OpenSSH unterstützt FIDO2 seit Version 8.2, die PIN-Abfrage im folgenden Beispiel seit 8.4 [7]. Du erzeugst einen Schlüssel mit der Endung `-sk`:
-
-```console
-$ ssh-keygen -t ed25519-sk -O verify-required -C "jonas@yubikey-1"
-$ ssh-copy-id -i ~/.ssh/id_ed25519_sk.pub jonas@10.10.10.1
-```
-
-`verify-required` verlangt bei jeder Anmeldung PIN *und* Berührung. In `~/.ssh` liegt danach zwar eine Datei `id_ed25519_sk`, sie ist aber nur ein Verweis. Ohne das Gerät ist sie wertlos. Mit `-O resident` speichert der YubiKey auch diesen Verweis. Du kannst ihn dann an einem fremden Rechner mit `ssh-keygen -K` zurückholen, ein Dieb mit deiner PIN allerdings auch.
-
-Der Server kann beides erzwingen. Trage dazu in `/etc/ssh/sshd_config` ein:
-
-```text
-PubkeyAuthOptions verify-required
-```
-
-Prüfe vorher, ob alle Schlüssel in `authorized_keys` von einem Sicherheitsschlüssel stammen. Gewöhnliche Schlüssel kennen keine PIN, darum betrifft die Einstellung nur die mit `-sk`. Willst du gewöhnliche ganz ausschließen, entferne sie aus der Datei.
-
-> **macOS:** Das mitgelieferte `ssh` von Apple kann mit diesen Schlüsseln nicht umgehen. Installiere OpenSSH mit `brew install openssh` und achte darauf, dass das Verzeichnis von Homebrew im `PATH` vorne steht. `which ssh-keygen` zeigt, welches Programm du benutzt [7].
-
-### GPG-Schlüssel auf dem YubiKey
-
-Mit `gpg --edit-key jonas@buero.example` und dem Befehl `keytocard` verschiebst du einen privaten Schlüssel auf das Gerät. *Verschiebst* ist wörtlich gemeint: Nach dem Speichern liegt er nicht mehr auf der Festplatte und lässt sich vom YubiKey nicht zurückholen. Sichere ihn vorher mit `gpg --armor --export-secret-keys` auf einen Datenträger, den du verschlossen aufbewahrst. Sonst sind mit dem Gerät auch alle verschlüsselten Dateien verloren.
-
-Anders als FIDO2 verlangt die OpenPGP-Anwendung ab Werk keine Berührung [9]. Solange das Gerät steckt und die PIN eingegeben ist, könnte ein Schadprogramm es unbemerkt benutzen. Schalte die Berührung für Signatur und Entschlüsselung ein:
-
-```console
-$ ykman openpgp keys set-touch sig on
-$ ykman openpgp keys set-touch enc on
-```
-
 ### Regeln für den Alltag
 
 - **Immer zwei.** Registriere bei jedem Dienst einen zweiten Schlüssel und lege ihn an einen anderen Ort. Ein einziger ist ein Aussperren auf Raten.
 - **Verlust melden.** Wer seinen Schlüssel verliert, meldet das sofort. Dann entfernst du ihn aus allen Konten. Führe deshalb eine Liste, welcher Schlüssel wo eingetragen ist.
 - **Den Hintereingang prüfen.** Der beste Schlüssel nützt nichts, wenn der Dienst zum Zurücksetzen eine SMS schickt.
-- **Updates gibt es nicht.** Die Firmware eines YubiKeys lässt sich nicht aktualisieren [8]. Wird darin eine Lücke bekannt, bleibt nur der Austausch. Kaufe beim Hersteller oder einem Händler, dem du vertraust.
+- **Updates gibt es nicht.** Die Firmware eines YubiKeys lässt sich nicht aktualisieren [4]. Wird darin eine Lücke bekannt, bleibt nur der Austausch. Kaufe beim Hersteller oder einem Händler, dem du vertraust.
 
-Fang mit den Konten an, die alle anderen öffnen: dem Postfach, dem Passwortmanager und den Zugängen der Administratoren. Auch Grundschutz++ verlangt für alles, was von außen erreichbar ist, eine gegen Phishing beständige Anmeldung (`BER.5.8`).
+Fang mit den Konten an, die alle anderen öffnen: dem Postfach, dem Passwortmanager und den Zugängen der Administratoren. Ein YubiKey kann noch mehr, etwa SSH-Zugänge und Zertifikate aufbewahren. Das zeigt Abschnitt @der-yubikey-im-betrieb. Auch Grundschutz++ verlangt für alles, was von außen erreichbar ist, eine gegen Phishing beständige Anmeldung (`BER.5.8`).
 
 ## Passwörter aufbewahren
 
@@ -479,9 +285,23 @@ Ein gewöhnlicher Hash wie SHA-256 ist dafür allerdings ungeeignet, gerade weil
 - Sie sind **absichtlich langsam** und brauchen viel Speicher.
 - Sie mischen jedem Passwort einen zufälligen Wert bei, das **Salt**. Gleiche Passwörter ergeben dadurch verschiedene Hashes, und jedes muss einzeln angegriffen werden.
 
-OWASP empfiehlt dafür Argon2id. Wo es fehlt, kommt scrypt infrage, in älteren Systemen bcrypt [3]. Findest du in einer Anwendung MD5- oder SHA-1-Hashes ohne Salt, ist das ein Fall für deine Risikoliste.
+OWASP empfiehlt dafür Argon2id. Wo es fehlt, kommt scrypt infrage, in älteren Systemen bcrypt [5]. Findest du in einer Anwendung MD5- oder SHA-1-Hashes ohne Salt, ist das ein Fall für deine Risikoliste.
 
 Für deine eigenen Passwörter folgt daraus: Länge schlägt Sonderzeichen, und jeder Dienst bekommt ein eigenes. Merken kann sich das niemand. Benutze einen Passwortmanager.
+
+## Wo dir die Bausteine wieder begegnen
+
+Du kennst jetzt alle Teile. Was dir im Büro sonst noch begegnet, ist daraus zusammengesetzt:
+
+| Was | Woraus | Wo im Buch |
+|---|---|---|
+| Fernzugang zu einem Server (SSH) | Schlüsselpaar statt Passwort, Fingerabdruck des Servers | Abschnitt @ssh-fernzugang-mit-schlüssel |
+| Tunnel ins Büro (VPN) | Schlüsselpaare, dann symmetrische Verschlüsselung | Abschnitt @von-draußen-ins-büro, ausführlich in Kapitel @vpn |
+| WLAN | Symmetrische Verschlüsselung, Schlüssel aus dem Passwort | Kapitel @wlan |
+| Verschlüsselte Festplatte | Symmetrische Verschlüsselung | Abschnitt @die-sieben-schritte |
+| Zugang nur für bestimmte Geräte | Zertifikate auf beiden Seiten | Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus |
+
+Drei Fragen helfen dir bei jedem dieser Fälle weiter: Wo liegt der private Schlüssel? Wer hat geprüft, dass der öffentliche echt ist? Und was geschieht, wenn der private verloren geht?
 
 ## Was Kryptografie nicht kann
 
@@ -493,100 +313,54 @@ Kryptografie ist selten das schwächste Glied. Angreifer knacken sie nicht, sie 
 - **Menschen werden überredet.** Das beste Verfahren hilft nicht, wenn jemand sein Passwort am Telefon verrät.
 - **Vertrauen ersetzt sie nicht.** Ein gültiges Zertifikat macht aus einem Betrüger keinen ehrlichen Händler.
 
-## Übung: Schlüssel statt Passwort, Ausweis statt Vertrauen
+## Übung: Echt oder nicht?
 
-**Teil A: SSH umstellen (30 Minuten).** Stelle den Zugang von `admin` zu `fw` nach Abschnitt @ssh-fernzugang-mit-schlüssel auf Schlüssel um. Lege vorher einen Sicherungspunkt an. Führe anschließend diese drei Nachweise:
+**Teil A: Ein Download auf dem Prüfstand (15 Minuten).** Lade ein Programm herunter, das du ohnehin brauchst und dessen Hersteller eine SHA-256-Prüfsumme angibt. Berechne sie mit dem Befehl für dein System und vergleiche. Mach dann die Gegenprobe: Kopiere die Datei, hänge ein Zeichen an und berechne die Prüfsumme der Kopie. Auf Linux und macOS geht das mit `echo x >> KOPIE`, auf Windows mit `Add-Content KOPIE x`. Lösche die Kopie danach. Woher stammte die Prüfsumme, und wogegen schützt sie also?
 
-| Nr. | Versuch | Erwartung |
-|---|---|---|
-| 1 | Anmeldung mit Schlüssel | gelingt |
-| 2 | `ssh -o PubkeyAuthentication=no jonas@10.10.10.1` | wird abgelehnt, ohne nach einem Passwort zu fragen |
-| 3 | `ssh root@10.10.10.1` | wird abgelehnt |
+**Teil B: Zwei Zertifikate (15 Minuten).** Untersuche von deinem eigenen Rechner aus das Zertifikat deiner Bank oder Hochschule, im Browser oder mit `openssl`. Wer hat es ausgestellt, wie lange gilt es noch, für welche Namen? Du rufst dabei nur öffentliche Angaben ab, so wie es jeder Browser tut. Öffne danach die Oberfläche deines Routers oder Druckers mit `https://` und der *Adresse* statt eines Namens. Welche der vier Prüfungen aus Abschnitt @tls-woher-weiß-der-browser-mit-wem-er-spricht scheitern?
 
-Nachweis 1 ist die Gegenprobe. Ohne ihn wüsstest du bei Nachweis 2 nur, dass *niemand* mehr hineinkommt.
-
-**Teil B: Zertifikat erzeugen und prüfen (20 Minuten).** Erzeuge auf `web` ein eigenes Zertifikat und starte damit einen kleinen Testserver:
+**Teil C: Signieren und fälschen (25 Minuten, zu Abschnitt @gpg-dateien-und-e-mails-schützen).** Du brauchst zwei Personen, aber nur einen Rechner. GPG hebt alles, was zu einer Person gehört, in einem Ordner auf. Mit `--homedir` bekommt jede ihren eigenen:
 
 ```console
-$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 \
-    -subj /CN=web.labor.example \
-    -addext "subjectAltName=DNS:web.labor.example,IP:10.10.30.10" \
-    -keyout schluessel.pem -out zertifikat.pem
-$ openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem -www
+$ mkdir -m 700 gpg-jonas gpg-anna
+$ gpg --homedir gpg-jonas --quick-generate-key "Jonas <jonas@buero.example>" default default 1m
+$ gpg --homedir gpg-anna --quick-generate-key "Anna <anna@buero.example>" default default 1m
+$ gpg --homedir gpg-jonas --armor --export > jonas.asc
+$ gpg --homedir gpg-jonas --armor --detach-sign rechnung.txt
+$ gpg --homedir gpg-anna --import jonas.asc
 ```
 
-Öffne auf `web` ein zweites Fenster und trage `10.10.30.10 web.labor.example` in `/etc/hosts` ein. Rufe die Seite dreimal auf und erkläre die Unterschiede:
+Schreibe vorher selbst eine kurze `rechnung.txt`. Prüfe sie dann als Anna mit `gpg --homedir gpg-anna --verify rechnung.txt.asc rechnung.txt` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, nach `--quick-lsign-key` und nachdem du ein Zeichen in der Datei geändert hast. Lösche beide Ordner am Ende.
 
-```console
-$ curl https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem https://localhost:8443/
-```
-
-**Teil C: Ein echtes Zertifikat (10 Minuten).** Untersuche von deinem eigenen Rechner aus das Zertifikat deiner Bank oder Hochschule. Wer hat es ausgestellt, wie lange gilt es noch, für welche Namen? Du rufst dabei nur öffentliche Angaben ab, so wie es jeder Browser tut.
-
-**Teil D: Beide Seiten weisen sich aus (30 Minuten).** Du baust auf `web` eine kleine Zertifizierungsstelle und stellst Jonas ein Client-Zertifikat aus:
-
-```console
-$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 365 \
-    -subj /CN=Labor-CA -keyout ca.key -out ca.pem
-$ openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
-    -subj /CN=jonas -keyout jonas.key -out jonas.csr
-$ printf 'basicConstraints=CA:FALSE\nkeyUsage=digitalSignature\nextendedKeyUsage=clientAuth\n' > client.ext
-$ openssl x509 -req -in jonas.csr -CA ca.pem -CAkey ca.key -CAcreateserial \
-    -days 90 -extfile client.ext -out jonas.pem
-```
-
-Der zweite Befehl erzeugt einen *Antrag* (`.csr`), der vierte unterschreibt ihn. Die Zeile `extendedKeyUsage=clientAuth` legt fest, dass Jonas sich damit als Client ausweisen darf, aber keinen Server betreiben kann. Im echten Betrieb erzeugt Jonas Schlüssel und Antrag auf *seinem* Gerät und schickt dir nur den Antrag. Der Schlüssel der Zertifizierungsstelle bekommt dann eine Passphrase und liegt nicht auf dem Webserver.
-
-Starte den Testserver aus Teil B neu, diesmal mit Pflicht zum Client-Zertifikat:
-
-```console
-$ openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem \
-    -CAfile ca.pem -Verify 1 -verify_return_error -www
-```
-
-Erzeuge als Fälschung noch ein selbst signiertes Zertifikat, das ebenfalls auf `jonas` lautet, und rufe die Seite dreimal auf:
-
-```console
-$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 \
-    -subj /CN=jonas -keyout falsch.key -out falsch.pem
-$ curl --cacert zertifikat.pem https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem --cert jonas.pem  --key jonas.key  https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.labor.example:8443/
-```
-
-**Teil E: Signieren und fälschen (20 Minuten, zu Abschnitt @gpg-dateien-und-e-mails-schützen).** Du brauchst zwei Personen, aber nur eine Maschine. Lege auf `admin` mit `adduser anna` ein zweites Konto an und melde dich damit in einem zweiten Fenster an (`ssh anna@localhost`). Ein Wechsel mit `su` genügt nicht, weil GPG sein Passwortfenster dann oft nicht öffnen kann. Erzeuge in beiden Konten ein GPG-Schlüsselpaar und tausche die öffentlichen Schlüssel über `/tmp` aus (`gpg --armor --export`). Signiere als du selbst eine Datei mit `gpg --armor --detach-sign rechnung.txt`, lege beide Dateien nach `/tmp` und prüfe sie als `anna` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, danach und nachdem du ein Zeichen in der Datei geändert hast.
-
-**Teil F: Mit YubiKey (freiwillig, 20 Minuten).** Lege auf deinem eigenen Rechner einen SSH-Schlüssel nach Abschnitt @yubikey-schlüssel-zum-anfassen an und trage ihn auf `fw` ein. Weise drei Dinge nach: Die Anmeldung gelingt mit Gerät, sie scheitert ohne Gerät, und sie scheitert, wenn du es nicht berührst.
+**Teil D: Ein Konto ohne Phishing (20 Minuten).** Nimm dein wichtigstes Konto, meist das Postfach. Richte einen Passkey oder Sicherheitsschlüssel ein, wenn der Anbieter das erlaubt. Prüfe danach den Hintereingang: Wie käme jemand hinein, der behauptet, das Gerät verloren zu haben? Schreibe es auf.
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil B:** Der erste Aufruf scheitert, weil der Aussteller unbekannt ist. Der zweite gelingt, weil du das Zertifikat ausdrücklich als vertrauenswürdig angegeben hast und der Name passt. Der dritte scheitert, obwohl es *derselbe* Server mit *demselben* Zertifikat ist: `localhost` steht nicht in der Liste der Namen. Genau diese Prüfung verhindert, dass sich ein fremder Server mit einem echten, aber anderen Zertifikat ausweist.
+**Teil A:** Stand die Prüfsumme auf derselben Website wie die Datei, schützt sie vor einem beschädigten Download und nicht vor jemandem, der die Website beherrscht. Schon ein angehängtes Zeichen ergibt einen völlig anderen Wert. Kommt bei der unveränderten Datei ein anderer Wert heraus, lade sie neu und vergleiche auch die Versionsnummer.
 
-**Teil D:** Der erste Aufruf endet mit `certificate required`, der zweite gelingt, der dritte endet mit `unknown ca`. Der *Name* im Zertifikat hilft dem Fälscher nicht. Entscheidend ist, wer unterschrieben hat. Auf der Seite des zweiten Aufrufs findest du die Angaben `Issuer: CN=Labor-CA` und `Subject: CN=jonas`. Zwei Meldungen lohnen den Vergleich: Bei TLS 1.3 erscheint der Fehler erst beim Lesen der Antwort, weil der Client seinen Teil des Verbindungsaufbaus schon für abgeschlossen hält. nginx beendet die Verbindung nicht hart, sondern antwortet mit dem Fehler 400 und dem Hinweis `No required SSL certificate was sent`.
+**Teil B:** Bei Router und Drucker scheitert meist die Kette, denn das Gerät hat selbst unterschrieben. Oft scheitert auch der Name, weil im Zertifikat keine Adresse steht. Verschlüsselt wäre die Verbindung trotzdem. Bietet das Gerät gar kein HTTPS an, reist dein Verwaltungspasswort im Klartext durch das Büronetz. Auch das gehört auf die Risikoliste.
 
-**Teil E:** Die drei Ergebnisse sind `Good signature` mit Warnung und `[unknown]`, `Good signature` mit `[full]` und schließlich `BAD signature`.
+**Teil C:** Die drei Ergebnisse sind `Good signature` mit Warnung und `[unknown]`, `Good signature` mit `[full]` und schließlich `BAD signature`.
+
+**Teil D:** Häufige Hintereingänge sind eine alte Mobilnummer, eine zweite Mailadresse ohne zweiten Faktor und ausgedruckte Ersatzcodes. Alle drei sind in Ordnung, wenn du weißt, wo sie sind und wer herankommt.
 
 </details>
 
 ### So prüfst du deine Lösung
 
-- Alle drei Nachweise aus Teil A haben das erwartete Ergebnis.
-- Dein privater Schlüssel ist durch eine Passphrase geschützt.
-- In Teil D gelingt genau einer der drei Aufrufe, und du kannst begründen, warum.
-- Du kannst für jeden der drei Aufrufe in Teil B sagen, welche der vier Prüfungen aus Abschnitt @tls-woher-weiß-der-browser-mit-wem-er-spricht gelungen oder gescheitert ist.
+- Du kannst sagen, woher die Prüfsumme aus Teil A stammte und was sie beweist.
+- Du kannst für das Zertifikat in Teil B jede der vier Prüfungen einzeln benennen.
+- Annas dritte Prüfung in Teil C schlägt fehl, obwohl sie Jonas' Schlüssel vertraut.
+- Zu deinem wichtigsten Konto steht auf, wie man ohne Gerät hineinkommt.
 
 ## Zusammenfassung
 
-- Kryptografie schützt nicht nur Geheimnisse, sondern auch Unversehrtheit und Herkunft.
+- Kryptografie schützt auch Unversehrtheit und Herkunft. Beim Rechnungsbetrug ging es genau darum.
 - Ein Hash erkennt Veränderungen, eine Signatur beweist zusätzlich die Herkunft.
 - Symmetrische Verfahren sind schnell, asymmetrische lösen das Problem des Schlüsselaustauschs. In der Praxis arbeiten beide zusammen.
 - Ein Zertifikat bindet einen Schlüssel an einen Namen. Über die Ehrlichkeit des Inhabers sagt es nichts.
 - Zertifikatswarnungen werden geklärt, nicht weggeklickt.
-- Mit Client-Zertifikaten weist sich auch der Besucher aus. Sie brauchen eine eigene Zertifizierungsstelle und einen Plan zum Sperren.
-- SSH-Schlüssel ersetzen Passwörter. Vergleiche den Fingerabdruck des Servers beim ersten Mal.
 - GPG schützt die Datei selbst. Der Wert einer Signatur hängt daran, ob du den Fingerabdruck geprüft hast.
 - Ein Sicherheitsschlüssel wie der YubiKey gibt den privaten Schlüssel nicht heraus und unterschreibt nur für die echte Website. Man braucht immer zwei.
 - Passwörter werden mit einem langsamen Verfahren und Salt gespeichert.
@@ -596,10 +370,8 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 1. Neben einem Download steht ein SHA-256-Wert auf derselben Website. Wovor schützt er und wovor nicht?
 2. Warum verwendet TLS sowohl asymmetrische als auch symmetrische Verfahren?
 3. Eine Phishing-Seite zeigt ein geschlossenes Schloss. Ist das ein Fehler des Browsers?
-4. Ein Kollege verlässt das Büro. Alle Passwörter werden geändert. Was wurde womöglich vergessen?
-5. Warum nimmst du für Client-Zertifikate eine eigene Zertifizierungsstelle und nicht Let's Encrypt?
-6. GPG meldet `Good signature` und zugleich eine Warnung. Ist die Rechnung echt?
-7. Warum hilft ein YubiKey gegen eine Phishing-Seite, ein sechsstelliger Code vom Telefon aber nicht?
+4. GPG meldet `Good signature` und zugleich eine Warnung. Ist die Rechnung echt?
+5. Warum hilft ein YubiKey gegen eine Phishing-Seite, ein sechsstelliger Code vom Telefon aber nicht?
 
 <details>
 <summary>Antworten</summary>
@@ -607,16 +379,14 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 1. Er schützt vor Übertragungsfehlern. Wer die Website beherrscht, kann Datei und Wert gemeinsam austauschen. Dagegen hilft eine Signatur.
 2. Asymmetrische Verfahren ermöglichen, mit einem Unbekannten einen Schlüssel auszuhandeln und ihn zu prüfen, sind aber langsam. Für die eigentlichen Daten ist ein symmetrisches Verfahren viel schneller.
 3. Nein. Die Verbindung ist verschlüsselt und führt wirklich zum Inhaber dieses Namens. Der Name ist nur nicht der, für den man ihn halten soll.
-4. Seine SSH-Schlüssel in den Dateien `authorized_keys`. Dazu kommen Zugänge zu Diensten, die nicht am zentralen Passwort hängen. Auch sein Client-Zertifikat und sein Sicherheitsschlüssel müssen gesperrt werden.
-5. Der Server lässt jeden herein, dessen Zertifikat die eingetragene Stelle unterschrieben hat. Bei einer öffentlichen Stelle wären das beliebige Fremde.
-6. Das weißt du noch nicht. Sie ist unverändert und mit diesem Schlüssel unterschrieben. Ob der Schlüssel dem Lieferanten gehört, klärt erst der Vergleich des Fingerabdrucks.
-7. Den Code kann man auf der falschen Seite eintippen, und der Angreifer reicht ihn weiter. Der Sicherheitsschlüssel unterschreibt nur für den Namen, bei dem er registriert wurde.
+4. Das weißt du noch nicht. Sie ist unverändert und mit diesem Schlüssel unterschrieben. Ob der Schlüssel dem Lieferanten gehört, klärt erst der Vergleich des Fingerabdrucks.
+5. Den Code kann man auf der falschen Seite eintippen, und der Angreifer reicht ihn weiter. Der Sicherheitsschlüssel unterschreibt nur für den Namen, bei dem er registriert wurde.
 
 </details>
 
 ### Neue Begriffe
 
-Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, SNI, TLS, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, SSH-Schlüssel, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Symmetrische Verschlüsselung, Asymmetrische Verschlüsselung, Hashfunktion, Salt, Digitale Signatur, Zertifikat, Zertifizierungsstelle, Vertrauenskette, SNI, TLS, Man-in-the-Middle-Angriff, GPG, OpenPGP, Fingerabdruck, Widerrufszertifikat, S/MIME, Sicherheitsschlüssel, YubiKey, FIDO2. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -624,12 +394,8 @@ Phishing-Seite, Angreifer in der Mitte, durchprobierte Passwörter: In diesem Ka
 
 ## Quellen {-}
 
-1. OpenSSH: Post-Quantum Cryptography, <https://www.openssh.org/pq.html>
-2. BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen, Version 2026-01, <https://www.bsi.bund.de>
-3. OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
-4. OpenBSD-Handbuchseite signify(1), <https://man.openbsd.org/signify.1>
-5. OpenBSD-Handbuchseite httpd.conf(5), <https://man.openbsd.org/httpd.conf>
-6. Yubico: YubiKey Technical Manual, Protocols and Applications, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps.html>
-7. Yubico: Securing SSH Authentication with FIDO2 Security Keys, <https://developers.yubico.com/SSH/Securing_SSH_with_FIDO2.html>
-8. Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
-9. Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
+1. OpenBSD-Handbuchseite signify(1), <https://man.openbsd.org/signify.1>
+2. OpenSSH: Post-Quantum Cryptography, <https://www.openssh.org/pq.html>
+3. BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen, Version 2026-01, <https://www.bsi.bund.de>
+4. Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
+5. OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>

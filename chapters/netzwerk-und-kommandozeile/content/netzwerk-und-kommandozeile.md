@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
 
-**Voraussetzungen:** Kapitel @erlaubnis. Du brauchst deinen eigenen Rechner und das Labor, das du in Kapitel @labor aufbaust, am Anfang von Teil III.
+**Voraussetzungen:** Kapitel @erlaubnis. Du brauchst deinen eigenen Rechner, für die Übung dazu ein Telefon oder einen zweiten Rechner im selben Netz.
 
 ## Der Dienst, den niemand bestellt hat
 
@@ -24,7 +24,7 @@ Eine Nachricht im Netz ist verpackt wie ein Brief in mehreren Umschlägen. Jeder
 |---|---|---|
 | **Anwendung** (application) | Was wird gesagt? | „Schick mir die Startseite“ (HTTP, Hypertext Transfer Protocol) |
 | **Transport** (transport) | An welches Programm? | TCP, Port 443 |
-| **Internet** (internet) | An welchen Rechner? | `10.10.30.10` |
+| **Internet** (internet) | An welchen Rechner? | `192.168.10.10` |
 | **Netzzugang** (link) | An welche Karte im selben Netz? | Die Hardwareadresse der Netzwerkkarte, kurz **MAC-Adresse** (media access control) |
 
 Bei einer Störung fragst du dich von unten nach oben durch: Ist das Kabel dran? Hat der Rechner eine Adresse? Ist der andere Rechner erreichbar? Lauscht dort ein Programm? Antwortet es sinnvoll? Wer oben anfängt, sucht den Fehler im Webserver, obwohl der Stecker gezogen ist.
@@ -82,23 +82,33 @@ Dieses Buch rechnet weiter mit vier Schichten und nennt die OSI-Nummer, wo sie �
 
 ### Adressen und Netze
 
-Eine **IPv4-Adresse** besteht aus vier Zahlen zwischen 0 und 255. Der Zusatz hinter dem Schrägstrich sagt, wie viele Bits davon das Netz bezeichnen. Bei `10.10.10.10/24` gehören die ersten 24 Bits, also die ersten drei Zahlen, zum Netz. Alle Adressen von `10.10.10.0` bis `10.10.10.255` liegen im selben Netz und erreichen einander direkt.
+Eine **IPv4-Adresse** besteht aus vier Zahlen zwischen 0 und 255. Der Zusatz hinter dem Schrägstrich sagt, wie viele Bits davon das Netz bezeichnen. Bei `192.168.10.20/24` gehören die ersten 24 Bits, also die ersten drei Zahlen, zum Netz. Alle Adressen von `192.168.10.0` bis `192.168.10.255` liegen im selben Netz und erreichen einander direkt.
 
 Drei Bereiche sind für private Netze reserviert und werden im Internet nicht weitergeleitet:
 
 | Bereich | Schreibweise | Typische Verwendung |
 |---|---|---|
-| `10.0.0.0` bis `10.255.255.255` | `10.0.0.0/8` | Firmen, Hochschulen, unser Labor |
+| `10.0.0.0` bis `10.255.255.255` | `10.0.0.0/8` | Firmen, Hochschulen, das Labor in Teil III |
 | `172.16.0.0` bis `172.31.255.255` | `172.16.0.0/12` | Firmen, Container |
-| `192.168.0.0` bis `192.168.255.255` | `192.168.0.0/16` | Router für zu Hause |
+| `192.168.0.0` bis `192.168.255.255` | `192.168.0.0/16` | Router für zu Hause und kleine Büros |
 
-Der Nachfolger von IPv4 heißt **IPv6** (Internet Protocol version 6). Seine Adressen sind viel länger, zum Beispiel `2001:db8::10`. Für dieses Kapitel musst du dir zwei Dinge merken. Erstens sind die meisten Geräte heute über IPv4 *und* IPv6 erreichbar. Wer nur das eine absichert, lässt eine Tür offen. Zweitens vergibt sich jedes Gerät von selbst eine Adresse, die mit `fe80::` beginnt und nur im eigenen Netz gilt. Deshalb mussten wir IPv6 auf den Laborbrücken ausdrücklich abschalten.
+Das Planungsbüro benutzt `192.168.10.0/24`. Diese Adressen begegnen dir in den Beispielen von Teil II immer wieder. In deinem Netz lauten sie anders:
+
+| Adresse | Gerät |
+|---|---|
+| `192.168.10.1` | Router |
+| `192.168.10.10` | Büroserver mit der Dateifreigabe |
+| `192.168.10.20` | Rechner von Jonas |
+| `192.168.10.21` | Rechner von Mira |
+| `192.168.10.50` | Drucker |
+
+Der Nachfolger von IPv4 heißt **IPv6** (Internet Protocol version 6). Seine Adressen sind viel länger, zum Beispiel `2001:db8::10`. Für dieses Kapitel musst du dir zwei Dinge merken. Erstens sind die meisten Geräte heute über IPv4 *und* IPv6 erreichbar. Wer nur das eine absichert, lässt eine Tür offen. Zweitens vergibt sich jedes Gerät von selbst eine Adresse, die mit `fe80::` beginnt und nur im eigenen Netz gilt.
 
 Die Adresse `127.0.0.1` (bei IPv6 `::1`) heißt **Loopback**. Sie bezeichnet immer den eigenen Rechner. Ein Programm, das nur dort lauscht, ist von außen nicht erreichbar.
 
 ### Routen
 
-Will ein Rechner jemanden außerhalb des eigenen Netzes erreichen, schickt er das Paket an einen Vermittler, das **Gateway**. Welches das ist, steht in der **Routingtabelle** (routing table). Meist gibt es darin eine Standardroute (default route), die für alles gilt, was nicht genauer geregelt ist. In unserem Labor zeigt sie auf `fw`. Handbücher nennen dieses Gateway *default gateway*.
+Will ein Rechner jemanden außerhalb des eigenen Netzes erreichen, schickt er das Paket an einen Vermittler, das **Gateway**. Welches das ist, steht in der **Routingtabelle** (routing table). Meist gibt es darin eine Standardroute (default route), die für alles gilt, was nicht genauer geregelt ist. Zu Hause und im kleinen Büro zeigt sie auf den Router. Handbücher nennen dieses Gateway *default gateway*.
 
 ### Ports
 
@@ -116,7 +126,7 @@ Die beiden wichtigsten Transportprotokolle unterscheiden sich wie ein Telefonat 
 
 *Abbildung: Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand eines Ports.*
 
-Präge dir die drei Verläufe ein. Fast alles in den Kapiteln @netzverkehr-analysieren bis @pf-betreiben baut darauf auf:
+Präge dir die drei Verläufe ein. Alles, was in diesem Buch mit Scans und Firewalls zu tun hat, baut darauf auf:
 
 - **Jemand lauscht:** Es kommt ein SYN-ACK zurück.
 - **Niemand lauscht:** Es kommt sofort eine Ablehnung zurück (RST, reset). Der Rechner ist also da.
@@ -167,12 +177,12 @@ Bei jedem unbekannten Rechner stellen sich dieselben Fragen. Nur die Befehle hei
 | macOS | `ifconfig` |
 | OpenBSD | `ifconfig` |
 
-Auf der Labormaschine `web` sieht das so aus:
+Auf dem Büroserver, einem Linux-Rechner, sieht das so aus:
 
 ```console
 $ ip -br addr
 lo               UNKNOWN        127.0.0.1/8
-ens18            UP             10.10.30.10/24
+ens18            UP             192.168.10.10/24
 ```
 
 `lo` ist die Loopback-Schnittstelle, `ens18` die Netzwerkkarte. `UP` bedeutet eingeschaltet. Das `UNKNOWN` bei `lo` ist normal, denn Loopback hat kein Kabel, dessen Zustand man angeben könnte.
@@ -190,20 +200,22 @@ Findest du mehr Adressen als erwartet, geh der Sache nach. Häufige harmlose Gr�
 
 ```console
 $ ip route
-default via 10.10.30.1 dev ens18
-10.10.30.0/24 dev ens18 proto kernel scope link src 10.10.30.10
+default via 192.168.10.1 dev ens18
+192.168.10.0/24 dev ens18 proto kernel scope link src 192.168.10.10
 ```
 
-Die erste Zeile ist die Standardroute: Alles Unbekannte geht an `10.10.30.1`, also an `fw`. Die zweite sagt, dass das eigene Netz direkt erreichbar ist.
+Die erste Zeile ist die Standardroute: Alles Unbekannte geht an `192.168.10.1`, also an den Router. Die zweite sagt, dass das eigene Netz direkt erreichbar ist.
 
-Auf Linux kannst du auch nach einem bestimmten Ziel fragen. Auf `admin` ergibt das:
+Auf Linux kannst du auch nach einem bestimmten Ziel fragen. Auf dem Rechner von Jonas ergibt das für ein Nachbargerät und für eine Adresse im Internet:
 
 ```console
-$ ip route get 10.10.30.10
-10.10.30.10 via 10.10.10.1 dev ens18 src 10.10.10.10 uid 1000
+$ ip route get 192.168.10.10
+192.168.10.10 dev ens18 src 192.168.10.20 uid 1000
+$ ip route get 192.0.2.10
+192.0.2.10 via 192.168.10.1 dev ens18 src 192.168.10.20 uid 1000
 ```
 
-Der Weg zu `web` führt über `10.10.10.1`. Auf macOS und OpenBSD leistet `route -n get 10.10.30.10` dasselbe.
+Zum Büroserver geht es direkt, ins Internet über (`via`) den Router. Merk dir den Unterschied: Was direkt geht, kommt an keiner Firewall im Router vorbei. Auf macOS und OpenBSD leistet `route -n get 192.0.2.10` dasselbe.
 
 ### Frage 3: Wer lauscht auf meinem Rechner?
 
@@ -216,20 +228,22 @@ Das ist die wichtigste der vier Fragen. Jeder lauschende Dienst ist eine Tür.
 | macOS | `lsof -nP -iTCP -sTCP:LISTEN` als `root` |
 | OpenBSD | `netstat -ln -f inet` und `fstat` |
 
-Bei `ss` stehen die Buchstaben für: `t` TCP, `u` UDP, `l` nur lauschende, `p` Programm anzeigen, `n` Zahlen statt Namen. Ein Webserver mit SSH-Zugang liefert zum Beispiel:
+Bei `ss` stehen die Buchstaben für: `t` TCP, `u` UDP, `l` nur lauschende, `p` Programm anzeigen, `n` Zahlen statt Namen. Der Büroserver liefert, um einige Zeilen gekürzt:
 
 ```console
 # ss -tulpn
 Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
-tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=2302,fd=3))
+tcp   LISTEN 0      200          0.0.0.0:5432      0.0.0.0:*    users:(("postgres",pid=7313,fd=6))
+tcp   LISTEN 0      50           0.0.0.0:445       0.0.0.0:*    users:(("smbd",pid=7304,fd=27))
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=7301,fd=6))
 ```
 
-Entscheidend ist die Spalte *Local Address*. Sie sagt, für wen die Tür offen ist:
+`smbd` ist die Dateifreigabe, `sshd` der Fernzugang und `postgres` die Datenbank des Praktikanten. Entscheidend ist die Spalte *Local Address*. Sie sagt, für wen die Tür offen ist:
 
 | Angabe | Bedeutung |
 |---|---|
 | `127.0.0.1:5432` | Nur vom eigenen Rechner erreichbar |
-| `10.10.30.10:3000` | Nur über diese eine Adresse erreichbar |
+| `192.168.10.10:445` | Nur über diese eine Adresse erreichbar |
 | `0.0.0.0:22` | Über alle IPv4-Adressen des Rechners erreichbar |
 | `[::]:22` oder `*:22` | Über alle Adressen erreichbar, auf den meisten Systemen einschließlich IPv4 |
 
@@ -286,15 +300,15 @@ Bisher hast du *auf* dem Rechner nachgesehen. Ob ein Dienst wirklich erreichbar 
 Das Programm `nc` (Netcat) baut eine Verbindung zu einem Port auf. Mit `-z` schließt es sie sofort wieder, `-v` erklärt das Ergebnis, `-w` begrenzt die Wartezeit in Sekunden. Versucht man es an einem Port, an dem niemand lauscht, kommt die Antwort augenblicklich:
 
 ```console
-$ nc -vz -w 3 10.10.30.10 8080
-nc: connect to 10.10.30.10 port 8080 (tcp) failed: Connection refused
+$ nc -vz -w 3 192.168.10.10 8080
+nc: connect to 192.168.10.10 port 8080 (tcp) failed: Connection refused
 ```
 
 Verwirft unterwegs eine Firewall die Pakete, dauert es bis zum Ablauf der Wartezeit:
 
 ```console
-$ nc -vz -w 3 10.10.30.10 443
-nc: connect to 10.10.30.10 port 443 (tcp) timed out: Operation now in progress
+$ nc -vz -w 3 192.168.10.10 443
+nc: connect to 192.168.10.10 port 443 (tcp) timed out: Operation now in progress
 ```
 
 *Connection refused* heißt: Der Rechner ist erreichbar, aber hinter dieser Tür wohnt niemand. *Timed out* heißt: Jemand hat die Anfrage verschluckt. Schon mit diesen beiden Meldungen kannst du viele Störungen eingrenzen.
@@ -302,7 +316,7 @@ nc: connect to 10.10.30.10 port 443 (tcp) timed out: Operation now in progress
 Auf Windows heißt der Befehl:
 
 ```console
-PS> Test-NetConnection 10.10.30.10 -Port 443
+PS> Test-NetConnection 192.168.10.10 -Port 443
 ```
 
 Achte in der Ausgabe auf die Zeile `TcpTestSucceeded`.
@@ -330,7 +344,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 ## Übung: Bestandsaufnahme
 
-**Ziel:** eine bewertete Liste aller lauschenden Dienste auf deinem eigenen Rechner und auf der Labormaschine `web`.
+**Ziel:** eine bewertete Liste aller lauschenden Dienste auf deinem eigenen Rechner und eine Tür, die du selbst geöffnet und wieder geschlossen hast.
 
 **Schritt 1: Vorhersage (5 Minuten).** Schreibe *vor* dem Nachsehen auf, welche Dienste du auf deinem Rechner erwartest. Vergleiche danach mit der Wirklichkeit.
 
@@ -342,20 +356,42 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 |      |           |         |          |       |        |                    |
 ```
 
-**Schritt 3: Labormaschine (10 Minuten).** Wiederhole das auf `web`. Der Container mit Juice Shop muss laufen. Wie erscheint er in der Liste?
+Betreust du einen Server, auf dem du dich anmelden darfst, wiederhole das dort.
 
-**Schritt 4: Innen und außen (10 Minuten).** Prüfe von `web` selbst und danach von `admin` aus mit `nc -vz -w 3 10.10.30.10 22`. Warum gelingt nur das eine? Denke an die Aufgabe von `fw` und an Test 3 aus Kapitel @labor.
+**Schritt 3: Eine eigene Tür öffnen (15 Minuten).** Finde mit Frage 1 die Adresse deines Rechners heraus. Lass dann `nc` an Port 8000 lauschen, auf Linux und macOS so:
+
+```console
+$ nc -l 8000
+```
+
+Auf Windows übernimmt das PowerShell. Fragt die Firewall dabei nach, erlaube den Zugriff für *private* Netze:
+
+```console
+PS> $tuer = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Any, 8000)
+PS> $tuer.Start()
+PS> $tuer.Pending()
+```
+
+`Pending()` antwortet mit `True`, sobald jemand vor der Tür steht. Suche die neue Tür in einem zweiten Fenster mit dem Befehl aus Frage 3. Tippe danach auf einem Telefon im selben WLAN `http://ADRESSE:8000` in den Browser, mit der Adresse deines Rechners. Eine Seite erscheint nicht, denn niemand antwortet. Was siehst du im Fenster von `nc`?
+
+**Schritt 4: Dieselbe Tür, nur für dich (10 Minuten).** Beende `nc` mit Strg+C und lass es nur auf Loopback lauschen:
+
+```console
+$ nc -l 127.0.0.1 8000
+```
+
+Auf Windows schließt du zuerst mit `$tuer.Stop()` und ersetzt dann `Any` durch `Loopback`. Schreibe auf, was du erwartest. Versuche es dann erneut mit dem Telefon und danach im Browser des Rechners selbst mit `http://127.0.0.1:8000`. Schließe die Tür am Ende.
 
 **Schritt 5: Entscheiden (10 Minuten).** Beantworte die fünf Fragen aus Abschnitt @nötig-oder-unnötig für die drei Dienste, die dich am meisten überrascht haben.
 
-**Schritt 6: Aufheben.** Speichere die Ausgabe mit Datum im Dateinamen, zum Beispiel `ports-2026-12-22.txt`. In einem Monat vergleichst du mit `diff`.
+**Schritt 6: Aufheben.** Speichere die Ausgabe mit Datum im Dateinamen, zum Beispiel `ports-2026-12-22.txt`. In einem Monat vergleichst du mit `diff`, auf Windows mit `Compare-Object`.
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Zu Schritt 3:** Der Container erscheint als Eintrag für `10.10.30.10:3000`. Als Programm siehst du nicht „Juice Shop“, sondern das Hilfsprogramm von Podman, das den Port in den Container weiterreicht. Bei Containern verrät dir erst `podman ps`, was wirklich dahintersteckt.
+**Zu Schritt 3:** Das Telefon stellt sich vor. Im Fenster von `nc` erscheint seine Anfrage, darunter die Zeile `GET / HTTP/1.1` und der Name des Browsers. So wenig braucht es, um einen Dienst im Netz anzubieten. Bleibt das Fenster leer, sind beide Geräte vielleicht nicht im selben Netz, etwa weil das Telefon im Gast-WLAN steckt. Oder die Firewall deines Rechners lässt niemanden herein. Um sie geht es in Kapitel @host-firewalls.
 
-**Zu Schritt 4:** Von `web` selbst gelingt die Verbindung. Von `admin` aus läuft sie in die Wartezeit, weil `fw` noch keine Pakete zwischen den Netzen weiterleitet. Der Dienst lauscht also, ist aber von dort nicht erreichbar. Beides sind verschiedene Aussagen.
+**Zu Schritt 4:** Das Telefon scheitert, der Rechner selbst kommt durch. In der Liste steht jetzt `127.0.0.1:8000` statt `0.0.0.0:8000` oder `*:8000`. Mit `nc -vz` von einem zweiten Rechner aus lautet die Meldung *Connection refused*, als liefe dort gar nichts. Wer nur von außen misst, sieht einen solchen Dienst nicht.
 
 **Zu Schritt 5:** Auf Arbeitsplatzrechnern überraschen oft Dienste zum Auffinden von Geräten im Netz (mDNS an UDP-Port 5353), Druckdienste (Port 631) und Freigaben von Spiel- oder Musikprogrammen. Unter Windows gehören die Ports 135 und 445 zum System. Abschalten solltest du sie nicht unüberlegt, begrenzen kannst du sie mit der Firewall in Kapitel @host-firewalls.
 
@@ -366,6 +402,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 - Jeder Eintrag hat ein benanntes Programm. „Unbekannt“ ist erlaubt, aber nur mit einem Datum, bis wann du es klärst.
 - Du kannst für jeden Dienst sagen, ob er auf allen Adressen oder nur auf Loopback lauscht.
 - Deine Vorhersage aus Schritt 1 steht daneben.
+- An Port 8000 lauscht nichts mehr.
 
 ## Zusammenfassung
 
@@ -413,4 +450,4 @@ Du weißt jetzt, welche Türen es gibt. Kapitel @kryptografie beschäftigt sich 
 4. ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
 5. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitte 1.1.3 und 1.3.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
 
-Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Labornetzes und können bei dir in Einzelheiten abweichen.
+Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Büronetzes und können bei dir in Einzelheiten abweichen.

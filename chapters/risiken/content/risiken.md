@@ -275,7 +275,7 @@ So verteilen sich die Phasen auf dieses Buch:
 | Phase | Kapitel |
 |---|---|
 | Planen | @risiken bis @datenschutz, @vorgaben und @firewalls-planen; für große Netze @hochschulnetz; Grundlagen dafür in @netzwerk-und-kommandozeile und @haeufige-angriffe |
-| Schützen | @kryptografie und @pf-einrichten bis @systeme-haerten |
+| Schützen | @kryptografie, @wlan, @host-firewalls, @schluessel-und-zertifikate und @pf-einrichten bis @systeme-haerten |
 | Erkennen | @netzverkehr-analysieren, @nmap und @ueberwachen bis @angriffe-simulieren |
 | Reagieren | @reagieren |
 

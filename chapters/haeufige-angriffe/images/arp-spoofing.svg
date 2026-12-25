@@ -6,23 +6,23 @@
 <text x="225" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Normal</text>
 <text x="675" y="28" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Mit gefälschter Antwort</text>
 <rect x="20" y="50" width="410" height="48" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="225" y="79.25" font-size="15" text-anchor="middle" fill="#0f172a">„Wer hat 10.10.10.1?“</text>
+<text x="225" y="79.25" font-size="15" text-anchor="middle" fill="#0f172a">„Wer hat 192.168.10.1?“</text>
 <rect x="20" y="200" width="130" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="85" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">admin</text>
-<text x="85" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.10.10</text>
+<text x="85" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rechner</text>
+<text x="85" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">192.168.10.20</text>
 <rect x="300" y="200" width="130" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="365" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw, Gateway</text>
-<text x="365" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …b9:ef</text>
+<text x="365" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Router</text>
+<text x="365" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …0e:91</text>
 <rect x="470" y="50" width="410" height="48" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="675" y="79.25" font-size="15" text-anchor="middle" fill="#0f172a">„Wer hat 10.10.10.1?“</text>
+<text x="675" y="79.25" font-size="15" text-anchor="middle" fill="#0f172a">„Wer hat 192.168.10.1?“</text>
 <rect x="470" y="200" width="130" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="535" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">admin</text>
-<text x="535" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.10.10</text>
+<text x="535" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rechner</text>
+<text x="535" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">192.168.10.20</text>
 <rect x="750" y="200" width="130" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="815" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">fw, Gateway</text>
-<text x="815" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …b9:ef</text>
+<text x="815" y="239.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Router</text>
+<text x="815" y="260.75" font-size="15" text-anchor="middle" fill="#0f172a">Karte …0e:91</text>
 <polyline points="300,150 85,150 85,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
-<text x="312" y="155" font-size="15" text-anchor="start" fill="#0f172a">„Ich, …b9:ef“</text>
+<text x="312" y="155" font-size="15" text-anchor="start" fill="#0f172a">„Ich, …0e:91“</text>
 <polyline points="150,245 296,245" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="223" y="232" font-size="15" text-anchor="middle" fill="#0f172a">Verkehr</text>
 <rect x="610" y="330" width="130" height="80" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>

@@ -1,8 +1,8 @@
 # Netzverkehr analysieren
 
-**Lernziel:** Nach diesem Kapitel kannst du eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
+**Lernziel:** Nach diesem Kapitel kannst du eine Verbindung mitschneiden, erklären, warum sie gelingt oder scheitert, und einen Portscan im Mitschnitt erkennen.
 
-**Voraussetzungen:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @kryptografie. Du arbeitest nur im Labor aus Kapitel @labor, am Anfang von Teil III. Außerhalb gelten die Regeln aus Abschnitt @daten-die-du-nebenbei-siehst.
+**Voraussetzungen:** Kapitel @erlaubnis, @nmap, @labor und @schluessel-und-zertifikate. Du arbeitest nur im Labor. Außerhalb gelten die Regeln aus Abschnitt @daten-die-du-nebenbei-siehst.
 
 ## Drei Meinungen und ein Mitschnitt
 
@@ -242,9 +242,36 @@ Aus den Einzelteilen wird ein Verfahren:
 
 Notiere bei jedem Schritt Uhrzeit, Ort und Ergebnis. Dafür müssen die Uhren der beteiligten Rechner übereinstimmen, sonst passt der Mitschnitt des einen nicht zum Protokoll des anderen.
 
+## So sieht ein Scan von der anderen Seite aus
+
+In Kapitel @nmap hast du selbst gescannt. Jetzt wechselst du die Rolle. Schalte dafür auf `fw` die Weiterleitung ein und schneide auf `web` nur die eingehenden Verbindungsanfragen mit:
+
+```console
+# tcpdump -ni ens18 'tcp[tcpflags] & (tcp-syn|tcp-ack) == tcp-syn'
+```
+
+Scanne dann von `admin` aus mit `nmap -F 10.10.30.10`. Auf `web` erscheinen:
+
+```text
+15:06:25.596167 IP 10.10.10.10.40896 > 10.10.30.10.554: Flags [S], win 1024, length 0
+15:06:25.596180 IP 10.10.10.10.40896 > 10.10.30.10.445: Flags [S], win 1024, length 0
+15:06:25.596182 IP 10.10.10.10.40896 > 10.10.30.10.110: Flags [S], win 1024, length 0
+15:06:25.596184 IP 10.10.10.10.40896 > 10.10.30.10.53: Flags [S], win 1024, length 0
+```
+
+In unserem Nachbau mit nmap 7.94 kamen so rund 100 Anfragen in Sekundenbruchteilen an. Drei Merkmale verraten den Scan:
+
+1. **Eine Quelle, viele Ports, sehr kurze Zeit.** Kein Mensch und kein gewöhnliches Programm verhält sich so.
+2. **Immer derselbe Quellport,** hier `40896`. Normale Verbindungen benutzen jedes Mal einen neuen.
+3. **Eine ungewöhnliche Fenstergröße.** `win 1024` ist typisch für den SYN-Scan von nmap, normale Verbindungen beginnen meist mit deutlich größeren Werten.
+
+Merkmal 1 ist das verlässlichste, weil sich die anderen leicht ändern lassen. Es hat aber eine Schwäche: Wer langsam scannt, etwa einen Port pro Minute, fällt darunter nicht auf. In Kapitel @ueberwachen baust du daraus eine Alarmregel und triffst diese Abwägung selbst.
+
+Und was tut man gegen Scans aus dem Internet? Wenig, denn sie gehören zum Grundrauschen. Sorge dafür, dass sie nichts finden, und verwende die Energie auf das, was tatsächlich offen ist.
+
 ## Übung: Der Vergleich
 
-**Teil A: Klartext und verschlüsselt (30 Minuten).** Rufe von `admin` aus Juice Shop über HTTP an Port 3000 ab und den Testserver aus Kapitel @kryptografie über HTTPS an Port 8443. Schneide beides in getrennte Dateien mit:
+**Teil A: Klartext und verschlüsselt (30 Minuten).** Rufe von `admin` aus Juice Shop über HTTP an Port 3000 ab und den Testserver aus Kapitel @schluessel-und-zertifikate über HTTPS an Port 8443. Schneide beides in getrennte Dateien mit:
 
 ```console
 # tcpdump -ni ens18 -w http.pcap 'host 10.10.30.10 and tcp port 3000'
@@ -261,6 +288,10 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 **Teil C: Der richtige Messpunkt (20 Minuten).** Miss den dritten Fall gleichzeitig auf `admin`, auf `fw` an `vio0` und an `vio2`. An welchen Stellen taucht das Paket auf? Was folgt daraus?
 
+**Teil D: Das Labor erfassen (30 Minuten).** Schalte die Weiterleitung auf `fw` wieder ein. Erstelle von `admin` aus ein Bestandsverzeichnis aller drei Labornetze, so wie du es in Kapitel @nmap mit deinem eigenen Netz getan hast. Vergleiche das Ergebnis für `web` mit der Liste aus Kapitel @labor, die du dort *auf* der Maschine mit `ss` erstellt hast.
+
+**Teil E: Beide Seiten eines Scans (20 Minuten).** Führe auf `web` den Mitschnitt aus Abschnitt @so-sieht-ein-scan-von-der-anderen-seite-aus durch, während du von `admin` aus scannst. Lass dafür den Filter auf `host 10.10.10.10` laufen, damit du auch die Antworten siehst. Markiere je eine Anfrage an einen offenen und an einen geschlossenen Port und dazu die Antworten. Wiederhole den Scan mit `-sT`. Was ist jetzt anders?
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -268,12 +299,17 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 **Teil C:** Das Paket erscheint auf `admin` und auf `fw` an `vio0`, aber nicht an `vio2`. Es ist bei der Firewall angekommen und dort geblieben. Damit sind Client, Kabel und Server entlastet.
 
+**Teil D:** Zu erwarten sind sechs Adressen: dreimal `fw` (je `.1`) sowie `admin`, `gast` und `web`. Auf allen Debian-Maschinen ist SSH offen, auf `web` zusätzlich Port 3000. Auch auf `fw` ist SSH offen, und zwar von *jedem* Netz aus, also auch aus dem Gastnetz. Das ist ein Befund, den du in Kapitel @pf-einrichten behebst. Dienste, die auf `web` nur an `127.0.0.1` lauschen, zeigt `ss`, aber nicht nmap.
+
+**Teil E:** Beim SYN-Scan folgt auf das `[S.]` von `web` ein `[R]` von `admin`, die Verbindung wird abgebrochen. Mit `-sT` kommt der Handshake zustande, erst danach wird getrennt. Außerdem wechseln nun die Quellports.
+
 </details>
 
 ### So prüfst du deine Lösung
 
 - Zu jedem Fall gibt es eine Datei, in der man den Verlauf an den Flags erkennt.
 - Du kannst begründen, warum in Teil C zwei Messpunkte nicht gereicht hätten.
+- Für einen offenen und einen geschlossenen Port kannst du Anfrage und Antwort eines Scans im Mitschnitt zeigen.
 - Die Mitschnitte sind nach der Übung gelöscht. Im Labor wäre das nicht nötig, aber es ist eine gute Gewohnheit.
 
 ## Zusammenfassung
@@ -283,6 +319,7 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 - Die Flags erzählen den Verlauf: `[S]`, `[S.]`, `[.]` heißt gelungen, `[S]`, `[R.]` heißt abgelehnt, wiederholtes `[S]` heißt keine Antwort.
 - Ein leerer Mitschnitt beweist nichts ohne Gegenprobe.
 - HTTPS verbirgt Inhalte, aber nicht, wer mit wem spricht.
+- Ein Scan hinterlässt deutliche Spuren: eine Quelle, viele Ports, kurze Zeit.
 - Zeichne so wenig auf wie möglich und lösche es nach der Klärung.
 
 ### Kontrollfragen
@@ -308,7 +345,7 @@ Paket, Mitschnitt, Mitschnittfilter, Anzeigefilter, Promiscuous Mode, Metadaten.
 
 ### Ausblick
 
-Bisher hast du beobachtet, was ohnehin geschieht. In Kapitel @nmap stellst du selbst Fragen, und zwar Tausende in wenigen Sekunden: Mit nmap erfasst du, was in einem Netz alles antwortet.
+Du kannst jetzt messen, was in einem Netz erreichbar ist und was wirklich darüber läuft. In Kapitel @firewalls-planen legst du fest, was erreichbar sein *soll*. Der Unterschied zwischen beidem ist die Arbeit einer Firewall.
 
 ## Quellen {-}
 

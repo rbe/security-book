@@ -1,12 +1,12 @@
-# Das eigene Netz mit nmap prüfen
+# Was ist in meinem Netz? Bestandsaufnahme mit nmap
 
 Read Part A and step 3 of `../buch.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du ein Bestandsverzeichnis deines Netzes
-  erstellen und jeden von nmap gemeldeten Portzustand deuten.
-- **Prerequisites:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @netzverkehr-analysieren. Gescannt wird nur, was dir gehört oder wofür du
-  eine schriftliche Erlaubnis hast. Geübt wird im Labor, das du in Kapitel @labor aufbaust,
-  am Anfang von Teil III.
+- **Learning goal:** Nach diesem Kapitel kannst du dein eigenes Netz absuchen, daraus ein
+  Bestandsverzeichnis erstellen und jeden von nmap gemeldeten Portzustand deuten.
+- **Prerequisites:** Kapitel @erlaubnis und @netzwerk-und-kommandozeile. Gescannt wird nur, was
+  dir gehört oder wofür du eine schriftliche Erlaubnis hast. Halte deshalb die Geräteliste und
+  die Testerlaubnis aus Kapitel @erlaubnis bereit.
 
 ## Opening scene
 For the insurance Jonas writes down sixteen devices. A scan, this time only of the own
@@ -15,10 +15,11 @@ control, a forgotten repeater and the previous tenant's camera.
 
 ## Outline and content
 - Wie viele Geräte hast du?
+  Also how to install nmap on each system.
 - Was ein Portscan tut
   The states open, closed, filtered and open|filtered.
 - Erster Schritt: Wer ist da?
-  `-sL`, `-sn`.
+  `-sL`, `-sn`. The maker behind the MAC address, and why phones show none.
 - Zweiter Schritt: Welche Türen gibt es?
   `-sS`, `-sT`, `-p`, `-sU`. Use `--reason` and `-oA` along the way.
   - Scanarten
@@ -27,27 +28,27 @@ control, a forgotten repeater and the previous tenant's camera.
 - Dritter Schritt: Was steckt dahinter?
   `-sV`, `-O`.
 - Vierter Schritt: genauer nachfragen mit Skripten
-  The Nmap Scripting Engine.
+  The Nmap Scripting Engine, with `smb-protocols` as the example.
 - Rücksicht nehmen
   Speed, old devices, time of day, announcing it.
-- So sieht ein Scan von der anderen Seite aus
-  In a capture on `web`.
 - Vom Scan zum Bestandsverzeichnis
   A table, and comparing two scans with `ndiff`.
-- Übung: Bestand und Gegenprobe
+- Übung: Dein Netz auf einem Blatt
 
 ## Figures
-- `portzustaende.svg`: Anfrage und Antwort bei den Zuständen
-  offen, geschlossen und gefiltert. Caption: „nmap sieht nur die Antwort. Der
-  Zustand ist eine Schlussfolgerung.“
+- `portzustaende.svg`: Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert.
+  Caption: „nmap sieht nur die Antwort. Der Zustand ist eine Schlussfolgerung.“
 
 ## Exercise
-Part B watches the scan from the other side.
+The reader's own network, at home or in the office, with the permission from chapter @erlaubnis.
 
-- Teil A: Das Labor erfassen (30 Minuten)
-- Teil B: Beide Seiten (20 Minuten)
-- Teil C: Innen und außen vergleichen (15 Minuten)
-- Teil D: Dein eigenes Netz (30 Minuten, freiwillig)
+- Teil A: Schätzen und zählen (20 Minuten)
+- Teil B: Namen finden (30 Minuten)
+- Teil C: Türen zählen (30 Minuten)
+- Teil D: Innen und außen vergleichen (15 Minuten)
+
+## Take care
+The view from the other side (a capture of a scan) is in chapter @netzverkehr-analysieren.
 
 ## New terms
 Hosterkennung (host discovery), Portscan (port scan), SYN-Scan (SYN scan), Versionserkennung

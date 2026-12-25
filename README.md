@@ -4,13 +4,14 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 
 ## Stand
 
-- 35 Kapitel sind geschrieben, 40 sind geplant. Teil I ist mit neun Kapiteln vollständig. Die Kapitel der Teile II und III werden noch nach Lesern aufgeteilt. Bis dahin brauchen fünf Kapitel in Teil II das Labor aus Teil III (Kapitel `labor`).
+- 36 Kapitel sind geschrieben, 40 sind geplant. Teil I ist mit neun Kapiteln vollständig. Die Kapitel der Teile II und III werden noch nach Lesern aufgeteilt. Das Labor (Kapitel `labor`) braucht nur Teil III.
 - Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit echten Telefonen, privaten Rechnern, einem Router und Konten bestimmter Anbieter sind sie nicht ausprobiert.
 - Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
+- Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wlan` sind an keinem echten Router ausprobiert.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
-- Die Befehle für den YubiKey (Kapitel `kryptografie`) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
+- Die Befehle für den YubiKey (Kapitel `kryptografie` und `schluessel-und-zertifikate`) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
 - Die Befehle für Windows (Kapitel `netzwerk-und-kommandozeile`, `host-firewalls`, `systeme-haerten` und `ueberwachen`) liefen auf Windows 11 und Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. Kapitel `systeme-haerten` lief nur auf Windows 11. Was dort nicht ausprobiert ist, steht am Ende des Kapitels.
 - Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in Containern, nicht im Labor auf Proxmox VE.
 - Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `vorgaben` und `reagieren`) sind nicht juristisch geprüft.

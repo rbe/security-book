@@ -4,8 +4,8 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD
   Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
-- **Prerequisites:** Kapitel @erlaubnis. Du brauchst deinen eigenen Rechner und das Labor, das
-  du in Kapitel @labor aufbaust, am Anfang von Teil III.
+- **Prerequisites:** Kapitel @erlaubnis. Du brauchst deinen eigenen Rechner, für die Übung dazu
+  ein Telefon oder einen zweiten Rechner im selben Netz.
 
 ## Opening scene
 Jonas sets up a printer and looks at the small office server. He expects two services
@@ -19,11 +19,14 @@ ago.
   - Vier Schichten
   - Das OSI-Modell mit sieben Schichten
     A table with number, English name (German in brackets), task, data unit and examples.
-    Encapsulation and PDU. A second table spells out the abbreviations. How the seven map to
-    the four, that the model is no building plan, why TLS fits no layer exactly, and what "Layer 2", "Layer 3/4" and "Layer 7" mean on a product. The book
-    keeps counting in four layers.
+    Encapsulation and PDU. A second table spells out the abbreviations. How the seven map to the
+    four, that the model is no building plan, why TLS fits no layer exactly, and what "Layer 2",
+    "Layer 3/4" and "Layer 7" mean on a product. The book keeps counting in four layers.
   - Adressen und Netze
+    A table with the addresses of the office network 192.168.10.0/24. All chapters of part II
+    use it.
   - Routen
+    In the office the default route points to the router.
   - Ports
   - TCP und UDP
   - DNS
@@ -45,24 +48,24 @@ ago.
 - Übung: Bestandsaufnahme
 
 ## Figures
-- `schichten.svg`: Vier Schichten vom Kabel bis zur Anwendung
-  mit Protokollen und Werkzeugen. Caption: „Vier Schichten, ihre Fragen und die
-  Werkzeuge, mit denen man sie untersucht.“
-- `osi-modell.svg`: seven OSI layers with their data units, the four layers beside them,
-  examples for each. Caption:
-  „Die vier Schichten fassen die sieben zusammen: oben drei zu einer, unten zwei zu einer.“
-- `tcp-handshake.svg`: Der TCP-Handshake in drei Schritten sowie
-  die Antworten bei geschlossenem und gefiltertem Port. Caption: „Drei mögliche
-  Verläufe eines Verbindungsaufbaus. An ihnen erkennt nmap später den Zustand
-  eines Ports.“
+- `schichten.svg`: Vier Schichten vom Kabel bis zur Anwendung mit Protokollen und Werkzeugen.
+  Caption: „Vier Schichten, ihre Fragen und die Werkzeuge, mit denen man sie untersucht.“
+- `osi-modell.svg`: Links die sieben OSI-Schichten, rechts daneben die vier Schichten aus
+  Abbildung @schichten, dazu Dateneinheiten und Beispiele. Caption: „Die vier Schichten fassen
+  die sieben zusammen: oben drei zu einer, unten zwei zu einer.“
+- `tcp-handshake.svg`: Der TCP-Handshake in drei Schritten sowie die Antworten bei geschlossenem
+  und gefiltertem Port. Caption: „Drei mögliche Verläufe eines Verbindungsaufbaus. An ihnen
+  erkennt nmap später den Zustand eines Ports.“
 
 ## Exercise
-The result is a rated list of the listening services on the reader's computer and on `web`.
+Works without the lab. The reader opens a port with `nc -l` (PowerShell: a `TcpListener`),
+visits it with a phone, and then binds it to loopback only. From outside that looks like a
+closed port.
 
 - Schritt 1: Vorhersage (5 Minuten)
 - Schritt 2: Eigener Rechner (15 Minuten)
-- Schritt 3: Labormaschine (10 Minuten)
-- Schritt 4: Innen und außen (10 Minuten)
+- Schritt 3: Eine eigene Tür öffnen (15 Minuten)
+- Schritt 4: Dieselbe Tür, nur für dich (10 Minuten)
 - Schritt 5: Entscheiden (10 Minuten)
 - Schritt 6: Aufheben
 
@@ -71,10 +74,10 @@ Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapte
 build on it.
 
 ## New terms
-OSI-Modell (OSI model), Kapselung (encapsulation), PDU (protocol data unit), MAC-Adresse
-(media access control address), Gateway (gateway), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP
-(User Datagram Protocol), Lauschender Dienst (listening service), Route (route), DNS (Domain
-Name System), IPv6 (Internet Protocol version 6), Loopback (loopback).
+OSI-Modell (OSI model), Kapselung (encapsulation), PDU (protocol data unit), MAC-Adresse (media
+access control address), Gateway (gateway), Port (port), Protokoll (protocol), TCP-Handshake
+(TCP handshake), UDP (User Datagram Protocol), Lauschender Dienst (listening service), Route
+(route), DNS (Domain Name System), IPv6 (Internet Protocol version 6), Loopback (loopback).
 
 ## Sources
 - Microsoft: Get-NetTCPConnection, <https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection>
