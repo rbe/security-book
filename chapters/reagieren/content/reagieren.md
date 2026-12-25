@@ -140,7 +140,7 @@ Manche Meldungen sind Pflicht und haben kurze Fristen. Die Uhr läuft ab dem Mom
 |---|---|---|
 | **Datenschutzaufsicht** des Bundeslandes | Personenbezogene Daten sind betroffen, und ein Risiko für die Menschen ist nicht unwahrscheinlich (Art. 33 DSGVO) | unverzüglich, möglichst binnen 72 Stunden |
 | **Betroffene Personen** | Das Risiko für sie ist voraussichtlich hoch (Art. 34 DSGVO) | unverzüglich |
-| **BSI** | Nur wichtige und besonders wichtige Einrichtungen nach dem BSI-Gesetz, bei erheblichen Vorfällen (§ 32 BSIG) | Erstmeldung binnen 24 Stunden, Meldung binnen 72 Stunden, Abschluss spätestens einen Monat danach |
+| **BSI** | Nur wichtige und besonders wichtige Einrichtungen nach dem BSI-Gesetz, bei erheblichen Vorfällen (§ 32 BSIG) [6] | Erstmeldung binnen 24 Stunden, Meldung binnen 72 Stunden, Abschluss spätestens einen Monat danach |
 | **Versicherung** | Wenn eine Cyberversicherung besteht | laut Vertrag, oft sofort |
 | **Vertragspartner** | Wenn deren Daten betroffen sind | laut Vertrag |
 
