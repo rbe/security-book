@@ -1,31 +1,24 @@
-# Datensicherung und Rücksicherung
+# Datensicherung, die niemand löschen kann
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Datensicherung bauen, die ein Einbrecher auf dem Server nicht löschen kann, und beweisen, dass sich daraus alles wiederherstellen lässt.
 
-**Voraussetzungen:** Kapitel @labor, @kryptografie, @pf-einrichten und @systeme-haerten.
+**Voraussetzungen:** Kapitel @labor, @sicherung-buero, @schluessel-und-zertifikate, @pf-einrichten und @systeme-haerten. Aus Kapitel @sicherung-buero brauchst du die 3-2-1-Regel und die beiden Zahlen für Verlust und Dauer.
 
 > **Zum Stand:** Alle Befehle zwischen `web`, `tresor` und `fern` liefen im Dezember 2026 auf Debian 13 mit restic 0.18.0, rest-server 0.13.0 und rsync 3.5.0, allerdings in Containern und ohne die Firewall dazwischen. Die Befehle für ganze Maschinen liefen mit Proxmox VE 9.3 in einem Container, mit einer Testplatte statt eines echten Servers.
 
-## Acht Monate Erfolg
+## Drei Klicks
 
-Das Planungsbüro wechselte im Frühjahr seinen Dateiserver. Die Projektdaten zogen in einen neuen Ordner um, die Datensicherung zog nicht mit. Jede Nacht sicherte sie den alten Ordner, der jetzt leer war, und meldete am Morgen: „Erfolgreich, 0 Fehler.“ Das stimmte sogar.
+Jonas ist stolz auf seine Sicherung. Das NAS holt jede Nacht die Projekte, und freitags geht eine Platte mit der Chefin nach Hause. Er erzählt davon einer Freundin, die beruflich Netze prüft.
 
-Im November löschte Jonas versehentlich ein Projekt und erfuhr, was die Meldung wert war.
+„Schön“, sagt sie. „Dann lösch sie mal.“
 
-Niemand will eine Datensicherung haben. Man will die Daten *zurück*haben. Deshalb beginnt dieses Kapitel mit dem Bauen und endet mit dem Zurückholen, und erst danach gilt die Sicherung als eingerichtet.
+Sie bittet ihn, sich an seinen Rechner zu setzen und so zu tun, als säße dort jemand anderes. Der Server gehört diesem Jemand nach einer Minute, denn Jonas' Schlüssel liegt ja da. Und das NAS? Jonas öffnet den Browser, und der füllt das Passwort freundlicherweise selbst aus. Ein Klick auf den Ordner, ein Klick auf „Versionen“, ein Klick auf „Alle löschen“. Vor dem vierten nimmt er die Hand von der Maus.
 
-## Was eine Sicherung aushalten muss
+Bleibt die Platte bei der Chefin. Sie ist vom Freitag, und heute ist Donnerstag. Zwölf Leute mal vier Tage.
 
-Die bekannte **3-2-1-Regel** (3-2-1 rule) hat inzwischen eine vierte Zahl bekommen:
+## Was der neue Fall verlangt
 
-- **Drei** Kopien der Daten, das Original mitgezählt,
-- auf **zwei** verschiedenen Arten von Speicher,
-- **eine** davon an einem anderen Ort,
-- und **null** Fehler bei der letzten Rücksicherung.
-
-Seit es Erpressungssoftware gibt, kommt eine Forderung hinzu: Mindestens eine Kopie darf vom laufenden System aus **nicht veränderbar** (immutable) sein. Ein Angreifer mit Administratorrechten löscht sonst zuerst die Sicherung.
-
-Geh die Fälle einzeln durch, dann siehst du, wofür jede Kopie da ist:
+Für viele Büros ist eine verlorene Woche ein Ärgernis, das sie überstehen. Betreibst du mehrere Server oder wäre eine Woche zu viel, brauchst du eine Kopie, die *jeden Tag* entsteht und die trotzdem niemand löschen kann, auch du nicht. Sie muss vom laufenden System aus **nicht veränderbar** (immutable) sein.
 
 | Was geschieht | Kopie auf demselben Server | Kopie auf eigenem Rechner im Haus | Kopie an anderem Ort, nur Hinzufügen |
 |---|---|---|---|
@@ -35,7 +28,7 @@ Geh die Fälle einzeln durch, dann siehst du, wofür jede Kopie da ist:
 | Erpresser übernehmen auch den Sicherungsrechner | verloren | verloren | hilft |
 | Das Haus brennt | verloren | verloren | hilft |
 
-Zwei Zahlen legst du fest, bevor du etwas einrichtest. **Wie viel Arbeit darf verloren gehen?** Das ist der **RPO** (recovery point objective). Bei einer Sicherung pro Nacht ist es schlimmstenfalls ein ganzer Tag. **Wie lange darf das Zurückholen dauern?** Das ist der **RTO** (recovery time objective). Diese Zahl kennst du erst, wenn du es ausprobiert und die Zeit gestoppt hast. Beide sind Entscheidungen der Leitung, denn beide kosten Geld.
+Die rechte Spalte ist das Neue in diesem Kapitel. Vorher machst du aus der mittleren mehr, als ein NAS von sich aus bietet: Der eigene Rechner im Haus prüft jede Nacht, was er geholt hat, und meldet auch, wenn nichts da war.
 
 ## Holen statt bringen
 
@@ -152,7 +145,7 @@ Lesen geht, Schreiben nicht, und eine Befehlszeile gibt es auch nicht. Der Pfad 
 
 ### Versionen aufbewahren mit restic
 
-Eine Kopie allein genügt nicht. Verschlüsselt die Erpressungssoftware am Montag die Daten, holt die Sicherung in der Nacht zum Dienstag brav die verschlüsselten. Du brauchst also ältere Stände. `restic` legt bei jedem Lauf eine neue Version an, verschlüsselt sie und speichert gleiche Teile nur einmal. Diese **Deduplizierung** (deduplication) macht neunzig Versionen bezahlbar.
+Eine Kopie allein genügt nicht. Verschlüsselt die Erpressungssoftware am Montag die Daten, holt die Sicherung in der Nacht zum Dienstag brav die verschlüsselten. Du brauchst also ältere Stände. `restic` kennst du von der USB-Platte aus Kapitel @sicherung-buero: Es legt bei jedem Lauf eine neue Version an, verschlüsselt sie und speichert gleiche Teile nur einmal. Hier läuft es auf `tresor`.
 
 ```console
 tresor# mkdir -m 700 /srv/abbild
@@ -189,7 +182,7 @@ logger -s -t backup "OK $host $(echo "$report" | sed -n 's|  *| |g; s|^Files: ||
 
 Drei Entscheidungen stecken darin:
 
-- **Jeder Fehler bricht ab und meldet sich.** `set -e` beendet das Skript beim ersten Fehler, und `trap` schreibt dann `FAILED` ins Protokoll. Die Zeile mit `find` hätte Jonas acht Monate früher Bescheid gegeben.
+- **Jeder Fehler bricht ab und meldet sich.** `set -e` beendet das Skript beim ersten Fehler, und `trap` schreibt dann `FAILED` ins Protokoll. Die Zeile mit `find` hätte Jonas acht Monate früher Bescheid gegeben (Abschnitt @acht-monate-erfolg).
 - **Nach 90 Tagen wird gelöscht.** Diese Frist steht im Löschkonzept aus Abschnitt @was-du-liefern-musst. Eine Sicherung, die nie etwas vergisst, bricht jedes Löschversprechen. Spielst du einen alten Stand zurück, dann lösche anschließend noch einmal, was seitdem gelöscht werden musste.
 - **Bei jedem Lauf wird geprüft.** `restic check` liest fünf Prozent der gespeicherten Daten und vergleicht ihre Prüfsummen. So fällt eine sterbende Platte auf, bevor du sie brauchst.
 
@@ -307,9 +300,9 @@ Damit kann `fern` die Daten auch lesen. Steht er bei Fremden, ist das ein zu hoh
 
 > **Vorsicht:** Nimm hier `--keep-within` und keine Regel, die Stückzahlen behält. Ein Einbrecher auf `tresor` darf ja hinzufügen. Er könnte hundert wertlose Versionen anlegen und warten, bis dein eigenes Aufräumen mit `--keep-last 90` die echten entfernt. Das Handbuch von `restic` warnt genau davor [3].
 
-## Zurückholen
+## Zurück auf den Server
 
-Die **Rücksicherung** (restore) entscheidet, was die Arbeit bis hierher wert ist. Verschaffe dir zuerst einen Überblick. In diesem Beispiel sind seit gestern Dateien beschädigt und eine fehlt:
+Mit denselben Befehlen wie im kleinen Büro suchst du die letzte gute Version. Neu ist der Weg der Daten zurück auf den Server. In diesem Beispiel sind seit gestern Dateien beschädigt, und eine fehlt:
 
 ```console
 tresor# export RESTIC_REPOSITORY=/srv/restic RESTIC_PASSWORD_FILE=/root/restic-passwort
@@ -319,11 +312,6 @@ ID        Time                 Host    Tags    Size
 df6474d4  2026-12-24 09:04:05  tresor  web     976.562 KiB
 91a31b8c  2026-12-24 09:04:10  tresor  web     976.562 KiB
 45872658  2026-12-24 09:04:14  tresor  web     781.250 KiB
-```
-
-Welche Version ist die letzte gute? `restic diff` vergleicht zwei Stände, `restic find` sucht eine Datei in allen:
-
-```console
 tresor# restic diff 91a31b8c 45872658
 M    /srv/abbild/web/projekte/nord/plan1.txt
 M    /srv/abbild/web/projekte/nord/plan2.txt
@@ -348,19 +336,20 @@ Der Schlüssel der Sicherung darf auf `web` nichts schreiben, und dabei bleibt e
 web# tar --numeric-owner -xpf projekte.tar -C /srv/projekte nord
 ```
 
-Gib beim Auspacken den Projektordner `nord` an und sichere im Schritt davor den Ordner *darüber*. Sonst kommen zwar die Dateien zurück, aber der Ordner selbst verliert seine Gruppe und das Setgid aus Abschnitt @gemeinsame-laufwerke-ein-projekt-nicht-alle.
+Gib beim Auspacken den Projektordner `nord` an und sichere im Schritt davor den Ordner *darüber*. Sonst kommen zwar die Dateien zurück, aber der Ordner selbst verliert seine Gruppe und das Setgid aus Abschnitt @eine-freigabe-mit-gruppenrechten.
 
 Nach einem Einbruch spielst du nichts auf den alten Server zurück. Du setzt ihn neu auf und holst nur die Daten. Welche Schritte davor liegen, steht in Kapitel @reagieren.
 
-### Übung in drei Stufen
+### Üben mit Servern
+
+Zu den drei Stufen aus Abschnitt @zurückholen kommen zwei hinzu:
 
 | Übung | Wie oft | Frage |
 |---|---|---|
-| Eine Datei zurückholen | monatlich | Geht es überhaupt? |
 | Einen ganzen Server wiederherstellen | halbjährlich | Wie lange dauert es? |
 | Mehrere Systeme in der richtigen Reihenfolge, einmal davon nur aus der Kopie auf `fern` | jährlich | Was brauchen wir zuerst? |
 
-Die dritte Übung fördert oft Überraschendes zutage: Die Zugangsdaten zur Datensicherung liegen im Passwortmanager, und der läuft auf dem Server, der gerade wiederhergestellt werden soll.
+Bei der zweiten zeigt sich, wer von wem abhängt. Der Dateiserver fragt vielleicht `konten` nach den Benutzern (Kapitel @zentrale-anmeldung), und `konten` ist als Letzter auf der Liste.
 
 ## Datenbanken und ganze Maschinen
 
@@ -393,8 +382,6 @@ Läuft alles, kommt der nächtliche Auftrag dazu, entweder in der Weboberfläche
 ```
 
 > **Vorsicht:** Diese Kopien kann jeder löschen, der den Proxmox-Host übernimmt. Sie sind für den Plattenschaden da. Gegen Erpresser hilft die Kopie auf `fern`. Größere Umgebungen nehmen den Proxmox Backup Server, der eigene Rechte für das Löschen kennt. Er wurde für dieses Buch nicht ausprobiert.
-
-**Und wenn das alles zu groß ist?** Ein Verein mit einem einzigen Rechner kommt mit zwei USB-Platten aus. Eine hängt nur während der Sicherung am Rechner, die andere liegt bei jemandem zu Hause, und am ersten jedes Monats wird getauscht. Eine Platte im Schrank kann niemand über das Netz löschen. Verschlüsselt sein muss sie trotzdem, denn Taschen gehen verloren.
 
 ## Übung: Der Schaden und der Weg zurück
 
@@ -450,17 +437,17 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 
 ## Zusammenfassung
 
-- Drei Kopien, zwei Speicherarten, ein anderer Ort, null Fehler bei der letzten Rücksicherung.
+- Eine Sicherung, die du mit deinen eigenen Passwörtern löschen kannst, kann auch ein Einbrecher löschen.
 - Der Sicherungsrechner holt die Daten. Der Server hat keinen Weg zu ihm.
 - Eine Kopie erlaubt über das Netz nur das Hinzufügen und wird von anderen Zugangsdaten geschützt.
 - Ältere Versionen retten dich, wenn der Schaden schon mitgesichert wurde.
 - Die Sicherung meldet Erfolg, Fehler und die Zahl der geänderten Dateien.
 - Das Passwort der Sicherung liegt auf Papier.
-- Nur eine geübte Rücksicherung ist eine Datensicherung.
+- Auch der Weg zurück auf den Server wird geübt, mit Prüfsummen und Stoppuhr.
 
 ### Kontrollfragen
 
-1. Die Datensicherung liegt auf einem Netzlaufwerk, das am Server dauerhaft eingebunden ist. Was fehlt?
+1. Das NAS im Büro holt die Daten schon selbst ab. Wogegen hilft `fern`, wogegen das NAS nicht hilft?
 2. Warum darf der Schlüssel der Sicherung auf dem Server nicht schreiben, obwohl das die Rücksicherung bequemer machte?
 3. Am Morgen meldet die Sicherung `OK web 12 new, 48000 changed`. Was tust du?
 4. Warum räumt `fern` selbst auf und nicht `tresor`?
@@ -469,7 +456,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 <details>
 <summary>Antworten</summary>
 
-1. Die Unabhängigkeit. Wer den Server beherrscht, erreicht auch die Sicherung. Es fehlt mindestens eine Kopie, die von dort nicht veränderbar ist, und eine an einem anderen Ort.
+1. Gegen jemanden, der auch das NAS oder den Sicherungsrechner verwaltet. Dort kann er alles löschen, auf `fern` über das Netz nur hinzufügen. Steht `fern` in einem anderen Haus, hilft er außerdem gegen das Feuer.
 2. Wer `tresor` übernimmt, könnte sonst mit diesem Schlüssel auch alle Server verändern. Die Rücksicherung ist selten, der Schlüssel liegt jeden Tag dort.
 3. Nachsehen, bevor die nächste Sicherung läuft. Vielleicht hat jemand einen großen Ordner umgezogen. Vielleicht wird gerade verschlüsselt. `restic diff` zeigt, welche Dateien es sind.
 4. Dürfte `tresor` dort löschen, könnte es auch jemand, der `tresor` übernommen hat.
@@ -479,7 +466,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 
 ### Neue Begriffe
 
-3-2-1-Regel, RPO, RTO, Deduplizierung, Nur-Hinzufügen, Rücksicherung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Nur-Hinzufügen. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -492,4 +479,4 @@ Die Sicherung schreibt jetzt jede Nacht auf, ob sie gelungen ist. Noch liest das
 3. restic: Handbuch, Version 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
 4. Proxmox VE: Handbuchseite vzdump(1), Version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>
 
-Nicht ausprobiert wurden die Kopie durch einen echten Tunnel, die Auszüge der Datenbanken, das Tauschen von USB-Platten und eine Rücksicherung auf echter Proxmox-Hardware.
+Nicht ausprobiert wurden die Kopie durch einen echten Tunnel, die Auszüge der Datenbanken und eine Rücksicherung auf echter Proxmox-Hardware.

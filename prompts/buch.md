@@ -65,6 +65,9 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `nmap` | Was ist in meinem Netz? Bestandsaufnahme mit nmap |
 | `wlan` | WLAN und Router im Büro |
 | `host-firewalls` | Die Firewall auf jedem Rechner |
+| `arbeitsplaetze` | Arbeitsplätze, E-Mail und Konten |
+| `sicherung-buero` | Datensicherung im kleinen Büro |
+| `notfall` | Wo anfangen, und was im Notfall |
 | | **Teil III: Netze und Server** |
 | `vorgaben` | Vorgaben für größere Vorhaben |
 | `labor` | Das Labor |
@@ -75,8 +78,8 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `pf-betreiben` | pf betreiben |
 | `vpn` | VPN einrichten und betreiben |
 | `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
-| `systeme-haerten` | Systeme härten |
-| `datensicherung` | Datensicherung und Rücksicherung |
+| `systeme-haerten` | Server härten |
+| `datensicherung` | Datensicherung, die niemand löschen kann |
 | `zentrale-anmeldung` | Zentrale Anmeldung und Administratorkonten |
 | `ueberwachen` | Überwachen und erkennen |
 | `schwachstellen` | Schwachstellen und Warnmeldungen |
@@ -89,7 +92,8 @@ Part I stands on its own. Parts II and III each open with what comes before tech
 permission and data protection in part II, formal requirements and the lab in part III. The lab
 is needed only in part III. Part II works with the reader's own computer, phone and network; its
 examples use the office network below. The way through part II: understand (up to
-`haeufige-angriffe`), see (`nmap`), protect (`wlan` and `host-firewalls`). Part III repeats it
+`haeufige-angriffe`), see (`nmap`), protect (`wlan` to
+`sicherung-buero`), and be ready for the bad day (`notfall`). Part III repeats it
 with the lab: see (`netzverkehr-analysieren`), protect (`firewalls-planen` to
 `zentrale-anmeldung`), then monitor, test and respond.
 
@@ -181,7 +185,7 @@ counter-check (*Gegenprobe*) that should succeed.
 
 ## The office network (used in part II)
 192.168.10.0/24 behind the router `.1`: the office server `.10` (Linux, SSH and Samba), the NAS
-`.11`, Jonas `.20`, Mira `.21`, the printer `.50`. The guest network of the router is
+`.11` (it fetches the backup from the server), Jonas `.20`, Mira `.21`, the printer `.50`. The guest network of the router is
 192.168.20.0/24. Outputs for part II come from a copy of this network in Linux network
 namespaces. Everything a chapter of part II asks of the reader must work at home or in a small
 office, without the lab.
@@ -275,7 +279,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 36 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 39 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -301,8 +305,9 @@ Required items:
 - the OSI model
 - central login, administrator accounts and Windows workplaces
 - shared drives, fraudulent email and accounts outside the house
+- phones used for work, and private phones with office data
 - outgoing traffic from the office to the internet
-- backup and restore, proven by a restore
+- backup and restore, proven by a restore: at home, in the small office, and for servers
 - AI services in the office
 - NIS-2, staff training, working while the IT is down, and where to start in a network that has
   grown for years
@@ -324,7 +329,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 36 chapters in order, each with all eight details.
+1. The plan has all 39 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -466,7 +471,7 @@ Run the commands while you write, and mark what you could not run.
   style and depth, because separate agents otherwise drift apart.
 - Write a chapter after the chapters named in its prerequisites are finished.
   `systeme-haerten`, `zentrale-anmeldung`, `ueberwachen` and `angriffe-simulieren` also come
-  after `hochschulnetz`, and `reagieren` comes last. Chapter @haeufige-angriffe uses the case of chapter @hochschulnetz and points to
+  after `hochschulnetz`, and `reagieren` comes last. In part II, `notfall` comes last. Chapter @haeufige-angriffe uses the case of chapter @hochschulnetz and points to
   many later sections; check these references again when all chapters are finished. Finish and
   test the rule set of chapter @pf-einrichten before you start a chapter that builds on it.
 - Then use one subagent per chapter, at most 4 at the same time, because each one adds cost.
@@ -543,8 +548,9 @@ umfassend überprüfen lässt."
 **Report also**
 - which commands you ran on which system, and which you only took from sources
 - the open `[PRÜFEN]` marks and what each one needs
-- what later chapters must know: recurring checks for the yearly plan in chapter @reagieren (with the
-  section), changes to the lab or the rules, and added tools
+- what later chapters must know: recurring checks for the calendar in chapter @notfall (part II) or the yearly plan in
+  chapter @reagieren (part III), with the
+  section, changes to the lab or the rules, and added tools
 
 # Step 4: the glossary
 
@@ -652,7 +658,8 @@ consistency shows only to somebody who has seen everything.
 1. Every chapter was read completely. Name each one with the number of corrections.
 2. Points 1, 2 and 4 of step 3 hold for every chapter, and every reference to a chapter fits
    what stands there. Check the numbers with a script, the meaning by reading.
-3. The yearly plan in chapter @reagieren holds every recurring check that a chapter asks for.
+3. The calendar in chapter @notfall holds every recurring check that a chapter of part II asks for,
+   and the yearly plan in chapter @reagieren those of part III. No check stands in both.
 4. The matrix, the rule set and the proof tables agree in chapters @firewalls-planen to @vpn, @host-firewalls, @hochschulnetz, @datensicherung, @ueberwachen.
 5. `make release` builds all four formats.
 

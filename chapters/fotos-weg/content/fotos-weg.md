@@ -168,7 +168,7 @@ Datensicherung, Abgleich, Onlinespeicher. Kurze Erklärungen stehen im Glossar (
 
 Mira hat 214 Fotos aus dem Bilderrahmen kopiert und die Familie nach weiteren gefragt. Es sind jetzt über tausend. Das Bild mit der Schultüte war dabei, in Lenas altem Telefon. Zu Weihnachten bekommt Helga eine Festplatte. Sie steht nun hinter den Porzellanhunden. Und weil alle die Bilder sehen wollen, schickt Mira einen Link herum.
 
-Musst du die Daten eines ganzen Büros schützen, auch vor jemandem, der schon im Netz ist, lies später Kapitel @datensicherung.
+Musst du die Daten eines ganzen Büros schützen, auch vor jemandem, der schon im Netz ist, lies später Kapitel @sicherung-buero.
 
 ## Quellen {-}
 

@@ -36,8 +36,8 @@ Wer erfasst ist, muss erhebliche Vorfälle binnen 24 Stunden melden (Abschnitt @
 | § 30 Abs. 2 verlangt, gekürzt | In diesem Buch |
 |---|---|
 | 1. Risikoanalyse und Sicherheitskonzept | @risiken, @eine-risikoanalyse-zwei-fragen |
-| 2. Bewältigung von Vorfällen | @reagieren |
-| 3. Aufrechterhaltung des Betriebs, Sicherung, Wiederherstellung, Krisenmanagement | @datensicherung, @arbeiten-während-die-it-steht |
+| 2. Bewältigung von Vorfällen | @notfall, @reagieren |
+| 3. Aufrechterhaltung des Betriebs, Sicherung, Wiederherstellung, Krisenmanagement | @sicherung-buero, @datensicherung, @arbeiten-während-die-it-steht |
 | 4. Sicherheit der Lieferkette, also deiner Dienstleister | nur teilweise: @was-du-liefern-musst, @konten-außerhalb-des-hauses |
 | 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | @schwachstellen, @owasp |
 | 6. Prüfen, ob die Maßnahmen wirken | @nmap, @angriffe-simulieren, jede Gegenprobe |
@@ -85,14 +85,14 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | @firewalls-planen bis @pf-betreiben, @hochschulnetz |
 | VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | @vpn |
 | WLAN | ARCH.3 Wireless LAN | @wlan |
-| Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | @host-firewalls, @systeme-haerten |
-| Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | @systeme-haerten, @zentrale-anmeldung |
-| Datensicherung | NOT.4 Datensicherung | @datensicherung |
+| Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | @arbeitsplaetze, @host-firewalls, @systeme-haerten |
+| Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | @arbeitsplaetze, @systeme-haerten, @zentrale-anmeldung |
+| Datensicherung | NOT.4 Datensicherung | @sicherung-buero, @datensicherung |
 | Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | @ueberwachen |
 | Protokolle beschränken | DET.3.5 | @datenschutz, @ueberwachen |
 | Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | @schwachstellen |
 | Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | @owasp |
-| Vorfälle | REA Sicherheitsvorfallsbehandlung | @reagieren |
+| Vorfälle | REA Sicherheitsvorfallsbehandlung | @notfall, @reagieren |
 
 Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL (Open Security Controls Assessment Language), die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
 

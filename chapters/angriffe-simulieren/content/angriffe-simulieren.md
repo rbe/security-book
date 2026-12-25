@@ -135,7 +135,7 @@ Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken
 
 **Woran du es merkst:** an Verbindungen, die laut Regelmatrix nicht vorkommen können. Das ist der dankbarste Alarm überhaupt, weil er fast nie falsch ist.
 
-**Was schützt:** Zonen mit Default Deny (Kapitel @firewalls-planen und @pf-einrichten), Host-Firewalls gegen Nachbarn im selben Netz (Kapitel @host-firewalls), eigene Passwörter je Rechner (Kapitel @systeme-haerten).
+**Was schützt:** Zonen mit Default Deny (Kapitel @firewalls-planen und @pf-einrichten), Host-Firewalls gegen Nachbarn im selben Netz (Kapitel @host-firewalls), eigene Passwörter je Rechner (Abschnitt @laps-kein-administratorpasswort-zweimal).
 
 **Was du belegen solltest:** jedes Feld der Matrix, das „gesperrt“ sagt. In Kapitel @hochschulnetz schrumpfte die Sicht des gestohlenen Kontos so von sechs offenen Zonen auf einen Port. Dass die Firewall sperrt, ist aber nur die halbe Behauptung. Die andere Hälfte lautet: Jemand hat es erfahren.
 

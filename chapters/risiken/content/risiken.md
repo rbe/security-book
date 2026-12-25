@@ -228,12 +228,12 @@ Der Vorfall aus Abschnitt @warum-eine-firewall-allein-nicht-reicht sieht mit Sch
 
 | Schicht | Maßnahme | Wirkung im Beispiel | Kapitel |
 |---|---|---|---|
-| Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | @systeme-haerten |
-| Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | @systeme-haerten |
+| Mensch und Mail | Anhänge filtern, Rückfragen ausdrücklich erlauben | Der Anhang kommt vielleicht nicht an | @arbeitsplaetze |
+| Rechner | Updates, eingeschränkte Rechte | Das Programm startet nicht oder darf wenig | @arbeitsplaetze |
 | Netz | Ausgehenden Verkehr begrenzen, Zonen trennen | Die Verbindung nach außen scheitert | @firewalls-planen bis @pf-betreiben |
-| Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | @systeme-haerten |
+| Daten | Schreibrechte nur, wo nötig | Ein Projekt ist betroffen, nicht alle | @arbeitsplaetze |
 | Beobachtung | Auffälligkeiten melden | Der Angriff fällt nach Stunden auf, nicht nach Tagen | @ueberwachen |
-| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | @datensicherung, @reagieren |
+| Wiederherstellung | Getrennt gelagerte, geprüfte Sicherung | Aus der Katastrophe wird ein verlorener Tag | @sicherung-buero, @notfall |
 
 Entscheidend ist das Wort *unabhängig*. Zwei Schichten, die am selben Passwort hängen, sind in Wahrheit eine. Die Datensicherung auf demselben Netzlaufwerk war keine zweite Schicht, sondern eine zweite Kopie im selben brennenden Haus.
 
@@ -275,9 +275,9 @@ So verteilen sich die Phasen auf dieses Buch:
 | Phase | Kapitel |
 |---|---|
 | Planen | @risiken bis @datenschutz, @vorgaben und @firewalls-planen; für große Netze @hochschulnetz; Grundlagen dafür in @netzwerk-und-kommandozeile und @haeufige-angriffe |
-| Schützen | @kryptografie, @wlan, @host-firewalls, @schluessel-und-zertifikate und @pf-einrichten bis @systeme-haerten |
+| Schützen | @kryptografie, @wlan bis @sicherung-buero, @schluessel-und-zertifikate und @pf-einrichten bis @zentrale-anmeldung |
 | Erkennen | @netzverkehr-analysieren, @nmap und @ueberwachen bis @angriffe-simulieren |
-| Reagieren | @reagieren |
+| Reagieren | @notfall und @reagieren |
 
 ### Wie oft dreht sich der Kreis?
 
@@ -291,7 +291,7 @@ Mehr Verfahren braucht ein kleines Büro nicht. Verlangt ein Auftraggeber eine a
 
 ## Übung: Deine Risikoliste
 
-**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel @haeufige-angriffe ergänzt du sie, in Kapitel @firewalls-planen entstehen daraus Firewallregeln, und in Kapitel @reagieren bekommt sie ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
+**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel @haeufige-angriffe ergänzt du sie, in Kapitel @firewalls-planen entstehen daraus Firewallregeln, und in Kapitel @notfall bekommt sie ihren festen Platz im Kalender. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
 
 **Schritt 1: Bestände (10 Minuten).** Notiere fünf bis zehn Dinge, deren Verlust, Veröffentlichung oder Verfälschung weh täte. Schreib das führende Schutzziel dazu.
 

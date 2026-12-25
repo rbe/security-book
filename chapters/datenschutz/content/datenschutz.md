@@ -386,7 +386,7 @@ Spiele das einmal mit deinem eigenen Namen durch. Am Tag der ersten echten Anfra
 
 ### Wenn etwas passiert
 
-Eine Verletzung des Schutzes personenbezogener Daten ist binnen 72 Stunden zu melden, außer sie führt voraussichtlich nicht zu einem Risiko für die Betroffenen. Was dann zu tun ist, steht in Kapitel @reagieren.
+Eine Verletzung des Schutzes personenbezogener Daten ist binnen 72 Stunden zu melden, außer sie führt voraussichtlich nicht zu einem Risiko für die Betroffenen. Was dann zu tun ist, steht in Kapitel @notfall.
 
 > **Zum Stand:** Die EU verhandelt unter dem Namen *Digital Omnibus* über Änderungen der DSGVO. Die Kommission will Pannen nur noch bei voraussichtlich hohem Risiko und binnen 96 statt 72 Stunden melden lassen [19]. Der Rat unterstützt das seit dem 21. Oktober 2026 im Grundsatz [20]. Im Parlament lag im Oktober 2026 erst ein Berichtsentwurf der Ausschüsse vor [21]. Es gilt also das bisherige Recht.
 

@@ -345,7 +345,7 @@ Wie aus so einer Zeile eine Nachricht auf deinem Telefon wird, zeigt Kapitel @ue
 
 ## Dasselbe mit Windows, Entra und Proxmox
 
-**Active Directory mit Windows-Rechnern.** Die Regeln sind dieselben, die Werkzeuge heißen anders. Eine Gruppenrichtlinie (Group Policy) für alle Arbeitsplätze und Server verbietet der Gruppe *Domain Admins* dort die Anmeldung. Microsoft nennt fünf Rechte, die du dafür setzt [2]: *Deny access to this computer from the network*, *Deny log on as a batch job*, *Deny log on as a service*, *Deny log on locally* und *Deny log on through Remote Desktop Services*. Auf die Domänencontroller selbst darf diese Richtlinie nicht wirken, sonst sperrst du dich aus. Lokale Administratorpasswörter verteilt LAPS.
+**Active Directory mit Windows-Rechnern.** Die Regeln sind dieselben, die Werkzeuge heißen anders. Eine Gruppenrichtlinie (Group Policy) für alle Arbeitsplätze und Server verbietet der Gruppe *Domain Admins* dort die Anmeldung. Microsoft nennt fünf Rechte, die du dafür setzt [2]: *Deny access to this computer from the network*, *Deny log on as a batch job*, *Deny log on as a service*, *Deny log on locally* und *Deny log on through Remote Desktop Services*. Auf die Domänencontroller selbst darf diese Richtlinie nicht wirken, sonst sperrst du dich aus. Um die lokalen Administratorpasswörter kümmert sich LAPS (Abschnitt @laps-kein-administratorpasswort-zweimal).
 
 **Microsoft Entra ID.** Auch hier bekommt Jonas zwei Konten, und die Rolle *Global Administrator* liegt beim zweiten. Halte ein Notfallkonto bereit, das nicht an einem einzelnen Telefon hängt. Auch solche Konten müssen einen zweiten Faktor haben. Microsoft empfiehlt dafür einen Sicherheitsschlüssel oder ein Zertifikat [4]. Lege den Schlüssel in den Tresor, am besten zwei Stück an zwei Orten.
 
@@ -359,6 +359,19 @@ Wie aus so einer Zeile eine Nachricht auf deinem Telefon wird, zeigt Kapitel @ue
 ```
 
 Den zweiten Faktor richtet Jonas danach selbst in der Weboberfläche ein, unter *Datacenter, Permissions, Two Factor*. Das Passwort von `root` kommt in den Umschlag.
+
+## LAPS: Kein Administratorpasswort zweimal
+
+Für die Arbeitsplätze auf Ebene 2 gibt es kein Domänenkonto mit Administratorrechten, sondern ein lokales je Rechner. Ohne Domäne stehen die Passwörter im Passwortmanager (Abschnitt @windows-arbeitsplätze). In einer Domäne übernimmt das **LAPS** (Local Administrator Password Solution). Jeder Rechner denkt sich sein Passwort selbst aus, hinterlegt es im Verzeichnis und wechselt es regelmäßig. LAPS steckt in allen gepflegten Fassungen von Windows 11 und braucht Active Directory oder Entra ID als Ablage [5]. Mit Active Directory sind es vier Schritte [6]:
+
+```console
+PS> Update-LapsADSchema
+PS> Set-LapsADComputerSelfPermission -Identity Arbeitsplaetze
+PS> Set-LapsADReadPasswordPermission -Identity Arbeitsplaetze `
+      -AllowedPrincipals 'BUERO\Arbeitsplatz-Admins'
+```
+
+Der vierte ist eine Gruppenrichtlinie für die Arbeitsplätze mit dem Ablageort *Active Directory*. Danach liest ein Berechtigter das Passwort mit `Get-LapsADPassword -Identity PC7 -AsPlainText`. Auch hier folgt die Gegenprobe: Mit Miras Konto darf derselbe Befehl kein Passwort liefern. Verschlüsselt liegt es im Verzeichnis erst, wenn die Domäne auf der Funktionsebene 2016 oder höher läuft. Darunter schützen es nur die Leserechte.
 
 ## Übung: Ein Konto, drei Rechner
 
@@ -437,7 +450,7 @@ Setze `admin` und `buero` am Ende auf ihre Sicherungspunkte zurück und schalte 
 
 ### Neue Begriffe
 
-Verzeichnisdienst, Domäne, Domänencontroller, Active Directory, Kerberos, Ebenenmodell, Notfallkonto. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Verzeichnisdienst, Domäne, Domänencontroller, Active Directory, Kerberos, Ebenenmodell, Notfallkonto, LAPS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -449,6 +462,8 @@ Die Rechner sind gehärtet, die Daten gesichert, die Konten aufgeteilt. Jede die
 2. Microsoft: Appendix F, Securing Domain Admins Groups in Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-f--securing-domain-admins-groups-in-active-directory>
 3. Microsoft: Protected Users security group, <https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group>
 4. Microsoft: Plan for mandatory Microsoft Entra multifactor authentication, <https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication>
-5. Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), Version 4.22, <https://www.samba.org/samba/docs/current/man-html/>
+5. Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
+6. Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
+7. Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), Version 4.22, <https://www.samba.org/samba/docs/current/man-html/>
 
-Die Befehle für Proxmox wurden mit Version 9.3 in einem Container ausgeführt, die Einrichtung des zweiten Faktors in der Weboberfläche nicht. Einzelheiten zu den Befehlen von Samba stehen in den Handbuchseiten [5].
+Die Befehle für Proxmox wurden mit Version 9.3 in einem Container ausgeführt, die Einrichtung des zweiten Faktors in der Weboberfläche nicht. Einzelheiten zu den Befehlen von Samba stehen in den Handbuchseiten [7]. LAPS wurde nicht ausprobiert, auch nicht mit der Samba-Domäne. Der Abschnitt folgt der Dokumentation von Microsoft.

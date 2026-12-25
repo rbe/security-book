@@ -19,6 +19,9 @@ haeufige-angriffe
 nmap
 wlan
 host-firewalls
+arbeitsplaetze
+sicherung-buero
+notfall
 
 # Teil III: Netze und Server
 vorgaben

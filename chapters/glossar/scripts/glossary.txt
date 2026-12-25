@@ -150,17 +150,17 @@ systeme-haerten|Angriffsfläche|attack surface|Alle Stellen, an denen ein Angrif
 systeme-haerten|Minimale Rechte|least privilege|Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind.
 systeme-haerten|Rechteausweitung|privilege escalation|Jemand verschafft sich mehr Rechte, als ihm zustehen.
 systeme-haerten|Setgid|setgid|Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen.
-systeme-haerten|Chef-Betrug|CEO fraud|Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung.
-systeme-haerten|SPF|Sender Policy Framework|DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
-systeme-haerten|DKIM|DomainKeys Identified Mail|Digitale Signatur der absendenden Domain in einer E-Mail.
-systeme-haerten|DMARC|Domain-based Message Authentication, Reporting and Conformance|DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
-systeme-haerten|LAPS|Local Administrator Password Solution|Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
-datensicherung|3-2-1-Regel|3-2-1 rule|Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
-datensicherung|RPO|recovery point objective|Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung.
-datensicherung|RTO|recovery time objective|Wie lange die Wiederherstellung höchstens dauern darf.
-datensicherung|Deduplizierung|deduplication|Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
+arbeitsplaetze|Chef-Betrug|CEO fraud|Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung.
+arbeitsplaetze|SPF|Sender Policy Framework|DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
+arbeitsplaetze|DKIM|DomainKeys Identified Mail|Digitale Signatur der absendenden Domain in einer E-Mail.
+arbeitsplaetze|DMARC|Domain-based Message Authentication, Reporting and Conformance|DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
+zentrale-anmeldung|LAPS|Local Administrator Password Solution|Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
+sicherung-buero|3-2-1-Regel|3-2-1 rule|Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
+sicherung-buero|RPO|recovery point objective|Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung.
+sicherung-buero|RTO|recovery time objective|Wie lange die Wiederherstellung höchstens dauern darf.
+sicherung-buero|Deduplizierung|deduplication|Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
 datensicherung|Nur-Hinzufügen|append-only|Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert.
-datensicherung|Rücksicherung|restore|Wiederherstellen von Daten aus einer Datensicherung.
+sicherung-buero|Rücksicherung|restore|Wiederherstellen von Daten aus einer Datensicherung.
 zentrale-anmeldung|Verzeichnisdienst|directory service|Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle.
 zentrale-anmeldung|Domäne|domain|Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet.
 zentrale-anmeldung|Domänencontroller|domain controller|Server, der die Domäne führt und Anmeldungen prüft.
@@ -212,7 +212,7 @@ reagieren|Sicherheitsvorfall|security incident|Ereignis, bei dem ein Schutzziel 
 reagieren|Eindämmung|containment|Maßnahmen, damit ein Vorfall sich nicht ausbreitet.
 reagieren|Beweissicherung|evidence preservation|Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.
 reagieren|Nachbereitung|lessons learned|Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen.
-reagieren|Notbetrieb|fallback operation|Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt.
+notfall|Notbetrieb|fallback operation|Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt.
 vorgaben|NIS-2|NIS 2 Directive|EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um.
 vorgaben|IT-Grundschutz|IT-Grundschutz|Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst.
 erlaubnis|IS-Penetrationstest|penetration test|Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
@@ -273,3 +273,9 @@ haeufige-angriffe|Pufferüberlauf|buffer overflow|Eine Eingabe ist länger als d
 haeufige-angriffe|Denial of Service|denial of service, DoS|Angriff, der einen Dienst durch Überlastung oder Absturz unerreichbar macht.
 haeufige-angriffe|DDoS|distributed denial of service|Überlastung eines Dienstes von vielen Rechnern zugleich.
 haeufige-angriffe|Botnetz|botnet|Viele übernommene Geräte, die ein Angreifer gemeinsam steuert.
+arbeitsplaetze|BYOD|bring your own device|Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit.
+arbeitsplaetze|Arbeitsprofil|work profile|Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit.
+arbeitsplaetze|Geräteverwaltung|mobile device management (MDM)|Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht.
+sicherung-buero|RAID|redundant array of independent disks|Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung.
+sicherung-buero|NAS|network attached storage|Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt.
+notfall|USV|uninterruptible power supply|Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt.
