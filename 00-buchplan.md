@@ -195,7 +195,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Voraussetzungen: Kapitel @datenschutz, @arbeitsplaetze, @sicherung-buero
 - Übung: Zugriffe und Freigaben am eigenen Konto prüfen, Fristen an einem Fall ausrechnen, einen Mandanten durchsehen
 - Diagramme: wer-macht-was.svg zeigt sieben Schichten und wer sich darum kümmert
-- Umfang: 13 Seiten
+- Umfang: 14 Seiten
 
 ### Wo anfangen, und was im Notfall
 - Datei: chapters/notfall/content/notfall.md
@@ -378,7 +378,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 595 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 596 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
