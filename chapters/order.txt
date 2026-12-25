@@ -10,8 +10,8 @@ andere-wissen
 ist-passiert
 
 # Teil II: Das kleine Büro
-sicherheit-als-prozess
-recht-und-labor
+risiken
+erlaubnis
 datenschutz
 netzwerk-und-kommandozeile
 kryptografie
@@ -20,6 +20,8 @@ netzverkehr-analysieren
 nmap
 
 # Teil III: Netze und Server
+vorgaben
+labor
 firewalls-planen
 pf-einrichten
 pf-betreiben

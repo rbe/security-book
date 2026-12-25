@@ -1,4 +1,4 @@
-# Sicherheit als Prozess
+# Risiken einschätzen
 
 **Lernziel:** Nach diesem Kapitel kannst du für dein Netz die fünf größten Risiken benennen, bewerten und nach Dringlichkeit ordnen.
 
@@ -58,7 +58,7 @@ Die Schutzziele sagen, *was* verletzt werden kann. Der **Schutzbedarf** (protect
 
 Denke beim Schaden nicht nur an Geld. Frage auch nach verletzten Gesetzen und Verträgen, nach Gefahren für Menschen, nach gestörter Arbeit und nach dem Ruf.
 
-Ältere Unterlagen kennen eine dritte Stufe, *sehr hoch*. Der neue BSI-Standard 300-1 kommt mit *normal* und *hoch* aus. Feinere eigene Stufen sind erlaubt, wenn du sie diesen beiden zuordnest [7]. In Kapitel @hochschulnetz nutzen wir das für eine Hochschule.
+Ältere Unterlagen kennen eine dritte Stufe, *sehr hoch*. Der neue BSI-Standard 300-1 kommt mit *normal* und *hoch* aus. Feinere eigene Stufen sind erlaubt, wenn du sie diesen beiden zuordnest [1]. In Kapitel @hochschulnetz nutzen wir das für eine Hochschule.
 
 Technik hat selbst keinen Schutzbedarf, sie *erbt* ihn. Drei Regeln helfen dabei:
 
@@ -68,7 +68,7 @@ Technik hat selbst keinen Schutzbedarf, sie *erbt* ihn. Drei Regeln helfen dabei
 
 ### Schutzklassen: Wie wird vernichtet?
 
-Zum Schutz gehört das Ende: Was geschieht mit dem Ausdruck, der Festplatte, dem alten Telefon? Dafür gibt es die **Schutzklassen** (protection classes) der Norm DIN 66399, international ISO/IEC 21964. Sie teilen Daten danach ein, wie gründlich der Datenträger zerstört werden muss [8]:
+Zum Schutz gehört das Ende: Was geschieht mit dem Ausdruck, der Festplatte, dem alten Telefon? Dafür gibt es die **Schutzklassen** (protection classes) der Norm DIN 66399, international ISO/IEC 21964. Sie teilen Daten danach ein, wie gründlich der Datenträger zerstört werden muss [2]:
 
 | Schutzklasse | Für | Beispiele | Sicherheitsstufen |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Zum Schutz gehört das Ende: Was geschieht mit dem Ausdruck, der Festplatte, dem
 | **2** | hohen Schutzbedarf, vertrauliche Daten | Personalakten, Gehälter, Angebote, Steuerunterlagen | 3 bis 5 |
 | **3** | sehr hohen Schutzbedarf, geheime Daten | Gesundheitsdaten von Patienten, geheime Forschung | 4 bis 7 |
 
-Die **Sicherheitsstufe** (security level) beschreibt das Ergebnis: Je höher die Zahl, desto kleiner die Teilchen. Ein Buchstabe davor nennt das Material, zum Beispiel `P` für Papier, `H` für Festplatten mit Magnetscheiben und `E` für elektronische Speicher wie SSDs und USB-Sticks. Auf einem Aktenvernichter für Personalunterlagen sollte also mindestens `P-3` stehen, besser `P-4`. Bei personenbezogenen Daten beginnt die Auswahl nicht unter Stufe 3 [9].
+Die **Sicherheitsstufe** (security level) beschreibt das Ergebnis: Je höher die Zahl, desto kleiner die Teilchen. Ein Buchstabe davor nennt das Material, zum Beispiel `P` für Papier, `H` für Festplatten mit Magnetscheiben und `E` für elektronische Speicher wie SSDs und USB-Sticks. Auf einem Aktenvernichter für Personalunterlagen sollte also mindestens `P-3` stehen, besser `P-4`. Bei personenbezogenen Daten beginnt die Auswahl nicht unter Stufe 3 [3].
 
 Bei SSDs ist sicheres Überschreiben kaum nachweisbar, weil das Gerät selbst entscheidet, wohin es schreibt. Verschlüssele solche Laufwerke deshalb vom ersten Tag an. Beim Ausmustern genügt es dann im Wesentlichen, den Schlüssel zu vernichten.
 
@@ -136,9 +136,9 @@ Schutz muss zum Angreifer passen. Ein Türschloss hält Gelegenheitsdiebe auf, a
 
 Dieser Satz verwechselt zwei Arten von Angriffen. Beim gezielten Angriff wählt jemand dich aus. Beim ungezielten Angriff wählt ein Programm alle aus, die eine bestimmte Lücke haben, und fragt erst danach, was zu holen ist. Fast immer lässt sich etwas verwerten: Rechenleistung, ein Mailkonto mit gutem Ruf, der Zugang zu einem größeren Kunden oder die Bereitschaft, für die eigenen Daten zu zahlen.
 
-Nach Angaben des Bundesamts für Sicherheit in der Informationstechnik (BSI) vom November 2026 betrafen rund 90 Prozent der angezeigten Erpressungsfälle des Jahres 2025 kleine und mittlere Unternehmen [1]. Diese Zahl sagt nichts darüber, wie wahrscheinlich ein Angriff auf ein einzelnes Unternehmen ist, denn die meisten Unternehmen sind klein. Sie widerlegt aber die Vorstellung, Größe sei eine Voraussetzung.
+Nach Angaben des Bundesamts für Sicherheit in der Informationstechnik (BSI) vom November 2026 betrafen rund 90 Prozent der angezeigten Erpressungsfälle des Jahres 2025 kleine und mittlere Unternehmen [4]. Diese Zahl sagt nichts darüber, wie wahrscheinlich ein Angriff auf ein einzelnes Unternehmen ist, denn die meisten Unternehmen sind klein. Sie widerlegt aber die Vorstellung, Größe sei eine Voraussetzung.
 
-Auch das Tempo hat sich verändert. Das BSI zählte zuletzt 160 neue Schwachstellen pro Tag. Zwischen dem Bekanntwerden einer Lücke und ihrer Ausnutzung lagen im zweiten Quartal 2026 noch 8 Tage; im vorangegangenen Berichtszeitraum waren es 53 [2]. Wer Updates einmal im Quartal einspielt, ist damit regelmäßig zu spät.
+Auch das Tempo hat sich verändert. Das BSI zählte zuletzt 160 neue Schwachstellen pro Tag. Zwischen dem Bekanntwerden einer Lücke und ihrer Ausnutzung lagen im zweiten Quartal 2026 noch 8 Tage; im vorangegangenen Berichtszeitraum waren es 53 [5]. Wer Updates einmal im Quartal einspielt, ist damit regelmäßig zu spät.
 
 ### Versehen zählen mit
 
@@ -168,7 +168,7 @@ Ein Modell, das alles erfassen will, wird nie fertig. Halte deshalb fest, was du
 
 Nach dem Sammeln stehen vielleicht zwanzig Sätze auf dem Papier. Alle gleichzeitig anzugehen, ist unmöglich. Du brauchst eine Reihenfolge.
 
-Das BSI schlägt im Standard 200-3 vor, Häufigkeit und Schaden in je vier Stufen einzuteilen [3]. Stufen genügen, weil genaue Prozentwerte eine Sicherheit vortäuschen, die niemand hat.
+Das BSI schlägt im Standard 200-3 vor, Häufigkeit und Schaden in je vier Stufen einzuteilen [6]. Stufen genügen, weil genaue Prozentwerte eine Sicherheit vortäuschen, die niemand hat.
 
 **Wie oft ist damit zu rechnen?**
 
@@ -216,7 +216,7 @@ Für jedes Risiko gibt es vier Möglichkeiten. Die Reihenfolge entspricht der, i
 3. **Übertragen** (transfer). Jemand anderes trägt einen Teil, etwa eine Versicherung oder ein Dienstleister. Geld lässt sich so ersetzen, Vertrauen nicht. Auch die Verantwortung gegenüber Kunden bleibt in der Regel bei dir.
 4. **Annehmen** (accept). Du kennst das Risiko und lebst damit, weil Abhilfe teurer wäre als der erwartete Schaden.
 
-Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule gehört diese Entscheidung zur Leitung, nicht zur Administration. Annehmen kann sie nur Risiken, die sie selbst trägt. Trifft der Schaden andere Menschen, etwa weil ihre Daten offenliegen, gelten strengere Regeln. Sie stehen in Abschnitt @eine-risikoanalyse-zwei-fragen.
+Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule gehört diese Entscheidung zur Leitung, nicht zur Administration. Annehmen kann sie nur Risiken, die sie selbst trägt. Trifft der Schaden andere Menschen, etwa weil ihre Daten offenliegen, genügt kein Zettel. Dann muss das Büro den Schaden verringern oder das Vorhaben lassen. Die Regeln dafür stehen in Abschnitt @eine-risikoanalyse-zwei-fragen.
 
 > **Praxistipp:** Lass dir angenommene Risiken bestätigen, eine kurze E-Mail genügt. Das schützt dich im Ernstfall. Vor allem führt die Bitte um Bestätigung erstaunlich oft dazu, dass doch noch Geld für eine Maßnahme da ist.
 
@@ -274,12 +274,10 @@ So verteilen sich die Phasen auf dieses Buch:
 
 | Phase | Kapitel |
 |---|---|
-| Planen | @sicherheit-als-prozess bis @datenschutz und @firewalls-planen; für große Netze @hochschulnetz; Grundlagen dafür in @netzwerk-und-kommandozeile und @haeufige-angriffe |
+| Planen | @risiken bis @datenschutz, @vorgaben und @firewalls-planen; für große Netze @hochschulnetz; Grundlagen dafür in @netzwerk-und-kommandozeile und @haeufige-angriffe |
 | Schützen | @kryptografie und @pf-einrichten bis @systeme-haerten |
 | Erkennen | @netzverkehr-analysieren, @nmap und @ueberwachen bis @angriffe-simulieren |
 | Reagieren | @reagieren |
-
-Größere Organisationen arbeiten häufig mit dem Cybersecurity Framework des amerikanischen Instituts NIST (National Institute of Standards and Technology). Dessen Version 2.0 kennt sechs Funktionen: Steuern (Govern), Identifizieren (Identify), Schützen (Protect), Erkennen (Detect), Reagieren (Respond) und Wiederherstellen (Recover) [4]. Der Gedanke ist derselbe. Unser Planen fasst die ersten beiden zusammen, unser Reagieren die letzten beiden.
 
 ### Wie oft dreht sich der Kreis?
 
@@ -289,66 +287,11 @@ Für ein kleines Netz genügt eine feste Durchsicht im Jahr. Dazu kommen drei An
 - Etwas ist passiert, bei dir oder in einem vergleichbaren Betrieb.
 - Eine neue Schwachstelle betrifft ein System, das aus dem Internet erreichbar ist.
 
-### Wenn du es gründlicher brauchst: Grundschutz++
-
-Du musst den Kreislauf nicht selbst erfinden. Das BSI beschreibt mit dem **Grundschutz++** eine ausgearbeitete Methode dafür. Er löst seit Oktober 2026 schrittweise den bisherigen **IT-Grundschutz** ab und besteht aus zwei Teilen:
-
-- **Die Methode** steht im BSI-Standard 300-1. Sie führt in fünf Schritten durch Erhebung und Planung, Anforderungsanalyse, Realisierung, Überwachung und kontinuierliche Verbesserung [7]. Das ist unser Kreislauf mit etwas feinerer Einteilung.
-- **Der Anwenderkatalog** sagt, was zu tun ist. Im Dezember 2026 enthält er 1.014 Anforderungen in 20 Themengebieten, den **Praktiken** [5]. Er wird laufend gepflegt, die Zahl ändert sich also.
-
-Jede Anforderung hat eine Nummer und ist nach demselben Muster gebaut. Ein Beispiel:
-
-> **BER.5.8** Berechtigung für Anwendungen von Externe Netzanschlüssen SOLLTE Phishing-resistente Mehr-Faktor-Authentisierung für alle Schnittstellen, auf die von Extern zugegriffen werden könnte, aktivieren. [5]
-
-Schön klingt das nicht, aber es lässt sich lesen: `BER` ist die Praktik *Berechtigung*. Auf das großgeschriebene Wort kommt es an:
-
-| Wort | Bedeutung | Anzahl |
-|---|---|---|
-| **MUSS** | ohne Ausnahme zu erfüllen | 150 |
-| **SOLLTE** | zu erfüllen; wer dauerhaft abweicht, bewertet und begründet das Risiko | 637 |
-| **KANN** | freiwillig | 227 |
-
-Dazu trägt jede Anforderung ein *Sicherheitsniveau*: `normal-SdT` für den Stand der Technik bei normalem Schutzbedarf (784 Anforderungen) oder `erhöht` für mehr (230). Hier schließt sich der Bogen zu Abschnitt @was-geschützt-werden-soll-die-schutzziele: Bei hohem Schutzbedarf verlangt die Methode zusätzlich eine eigene Risikobetrachtung.
-
-Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste für ein einzelnes Thema ist er ausgezeichnet. Lies zuerst das Kapitel in diesem Buch und gehe danach die passende Gruppe durch, erst MUSS, dann SOLLTE:
-
-| Thema | Gruppen im Katalog | Kapitel |
-|---|---|---|
-| Schutzbedarf einstufen | GC.7 Informationssicherheitseinstufung | @sicherheit-als-prozess |
-| Löschen und vernichten | ASST.7 Löschen und Vernichten | @sicherheit-als-prozess, @datenschutz |
-| Schlüssel und Zertifikate | BER.7 Schlüsselmanagement | @kryptografie |
-| Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | @kryptografie, @vpn |
-| Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | @firewalls-planen bis @pf-betreiben, @hochschulnetz |
-| VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | @vpn |
-| WLAN | ARCH.3 Wireless LAN | @wlan |
-| Server und Arbeitsplätze | KONF.2 Konfiguration von Systemen, KONF.7 Schutz vor Schadcode | @host-firewalls, @systeme-haerten |
-| Konten und Rechte | BER.3 Zugangskonten, BER.4 Berechtigungsmanagement | @systeme-haerten, @zentrale-anmeldung |
-| Datensicherung | NOT.4 Datensicherung | @datensicherung |
-| Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | @ueberwachen |
-| Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | @schwachstellen |
-| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | @owasp |
-| Vorfälle | REA Sicherheitsvorfallsbehandlung | @reagieren |
-
-Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL (Open Security Controls Assessment Language), die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
-
-```console
-$ curl -o katalog.json 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/main/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json'
-$ jq -r '.. | objects
-    | select(any(.props[]?; .name=="label" and (.value | startswith("NOT.4."))))
-    | (.props[] | select(.name=="label").value) + "  " + .title' katalog.json
-NOT.4.1  Dokumentation der Quellen
-NOT.4.2  Sicherung des Systems
-NOT.4.3  Sicherung der Anwendung
-...
-```
-
-Wer lieber blättert, benutzt den Viewer unter <https://bsi-community.github.io/Stand-der-Technik-Viewer/>.
-
-> **Zum Stand:** Der alte IT-Grundschutz mit seinem Kompendium (Edition 2023, 111 Bausteine wie `NET.3.2 Firewall`) wird nicht mehr fortgeschrieben, bleibt aber bis zum 30. November 2031 zertifizierbar. Anträge nach Grundschutz++ sollen ab dem 1. Januar 2027 möglich sein, das Jahr 2027 gilt als Phase für frühe Umsteiger [6]. Hilfen zur Umsetzung liegen erst für einen Teil der Anforderungen vor. Triffst du in Verträgen oder Ausschreibungen auf Bausteinnummern, ist die alte Fassung gemeint. Wer neu anfängt, beginnt mit Grundschutz++.
+Mehr Verfahren braucht ein kleines Büro nicht. Verlangt ein Auftraggeber eine anerkannte Methode oder wird ein Vorhaben größer, helfen Grundschutz++ vom BSI und die anderen Verfahren aus Kapitel @vorgaben.
 
 ## Übung: Deine Risikoliste
 
-**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel @firewalls-planen leitest du daraus Firewallregeln ab, und in Kapitel @reagieren bekommt die Liste ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
+**Ziel:** eine Liste mit fünf bewerteten Risiken für dein eigenes Netz. In Kapitel @haeufige-angriffe ergänzt du sie, in Kapitel @firewalls-planen entstehen daraus Firewallregeln, und in Kapitel @reagieren bekommt sie ihren festen Platz im Jahresplan. Hebe die Liste also auf, aber nicht offen zugänglich: Sie beschreibt deine schwächsten Stellen.
 
 **Schritt 1: Bestände (10 Minuten).** Notiere fünf bis zehn Dinge, deren Verlust, Veröffentlichung oder Verfälschung weh täte. Schreib das führende Schutzziel dazu.
 
@@ -421,22 +364,19 @@ Keines der beiden höchsten Risiken lässt sich mit einer Firewall lösen, die n
 
 ### Neue Begriffe
 
-Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung, Grundschutz++, IT-Grundschutz. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Schutzziel, Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Schutzbedarf, Schutzklasse, Sicherheitsstufe, Bedrohung, Schwachstelle, Risiko, Restrisiko, Bedrohungsmodell, Gestaffelte Verteidigung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
-Du weißt jetzt, was du schützen willst und wovor. Bevor du dein Netz untersuchst, fehlen noch drei Dinge: die Gewissheit, was du überhaupt testen darfst, ein Ort, an dem Fehler nichts kosten, und ein sicherer Umgang mit den Daten anderer Menschen. Die ersten beiden liefert Kapitel @recht-und-labor mit den rechtlichen Grundlagen und dem Aufbau deines Labors, das dritte Kapitel @datenschutz zum Datenschutz. Danach beginnt die Technik.
+Du weißt jetzt, was du schützen willst und wovor. Bevor du dein Netz untersuchst, fehlen noch zwei Dinge: die Gewissheit, was du überhaupt testen darfst, und ein sicherer Umgang mit den Daten anderer Menschen. Das eine klärt Kapitel @erlaubnis, das andere Kapitel @datenschutz. Danach beginnt die Technik.
 
 ## Quellen {-}
 
-1. BSI-Lagebericht 2026, vorgestellt am 19. November 2026, Angabe zu Erpressungsfällen nach: MS Aktuell, <https://ms-aktuell.de/welt/bsi-lagebericht-cyberangriffe-20-11-2026/>
-2. BSI-Pressemitteilung zum Lagebericht 2026, wiedergegeben bei Silicon Saxony, <https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/>
-3. BSI-Standard 200-3: Risikoanalyse auf der Basis von IT-Grundschutz, Version 1.0, Oktober 2017. Stufen nach den Tabellen 8 und 9, Matrix nach Abbildung 3 (S. 26 f.), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/BSI_Standards/standard_200_3.pdf?__blob=publicationFile>
-4. NIST: Cybersecurity Framework 2.0, Resource & Overview Guide (SP 1299), Februar 2024, <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1299.pdf>
-5. BSI: Anwenderkatalog Grundschutz++, Stand 18. Dezember 2026, Stand-der-Technik-Bibliothek, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>, Lizenz CC BY-SA 4.0. Alle Zahlen sind aus dieser Datei ausgezählt.
-6. HiSolutions: Grundschutz++ kompakt, Der Anwenderkatalog nach BSI-Standard 300-1, Herbst 2026, <https://www.hisolutions.com/fileadmin/PDF/Knowhow-to-go/Know-how2go__Grundschutz___Anwenderkatalog_nach_BSI-Standard_300-1_Benjamin-Neweling.pdf>
-7. BSI-Standard 300-1: Methodik Grundschutz++, Version 1.0, 20. Oktober 2026, veröffentlicht am 26. Oktober 2026, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>. Zu den Schutzbedarfskategorien siehe dort Abschnitt 2.6.
-8. Deutsches Ärzteblatt: Datenträgervernichtung nach DIN 66399, <https://www.aerzteblatt.de/archiv/149244>
-9. TU Braunschweig: Datenträgervernichtung nach DIN 66399, Dezember 2018, <https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Stabsstellen/Datenschutz/Infotexte_und_Rundschreiben/datentraegervernichtung_nach_din_66399_121218.pdf>
+1. BSI-Standard 300-1: Methodik Grundschutz++, Version 1.0, 20. Oktober 2026, veröffentlicht am 26. Oktober 2026, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>. Zu den Schutzbedarfskategorien siehe dort Abschnitt 2.6.
+2. Deutsches Ärzteblatt: Datenträgervernichtung nach DIN 66399, <https://www.aerzteblatt.de/archiv/149244>
+3. TU Braunschweig: Datenträgervernichtung nach DIN 66399, Dezember 2018, <https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Stabsstellen/Datenschutz/Infotexte_und_Rundschreiben/datentraegervernichtung_nach_din_66399_121218.pdf>
+4. BSI-Lagebericht 2026, vorgestellt am 19. November 2026, Angabe zu Erpressungsfällen nach: MS Aktuell, <https://ms-aktuell.de/welt/bsi-lagebericht-cyberangriffe-20-11-2026/>
+5. BSI-Pressemitteilung zum Lagebericht 2026, wiedergegeben bei Silicon Saxony, <https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/>
+6. BSI-Standard 200-3: Risikoanalyse auf der Basis von IT-Grundschutz, Version 1.0, Oktober 2017. Stufen nach den Tabellen 8 und 9, Matrix nach Abbildung 3 (S. 26 f.), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/BSI_Standards/standard_200_3.pdf?__blob=publicationFile>
 
 Zum Weiterlesen: Bruce Schneier, *Secrets and Lies. Digital Security in a Networked World*, 15th Anniversary Edition, Wiley 2015.

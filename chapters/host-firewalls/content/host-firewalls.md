@@ -131,7 +131,7 @@ In unserem Nachbau ergab dieses Regelwerk auf `gast` genau das geplante Ergebnis
 | `admin` (10.10.10.10) | open | filtered |
 | `web` (10.10.30.10) | filtered | filtered |
 
-> **Container umgehen die Host-Firewall.** Docker und in manchen Betriebsarten auch Podman legen eigene Regeln an, die *vor* deinen greifen. Ein Container mit veröffentlichtem Port kann erreichbar sein, obwohl `ufw` ihn angeblich sperrt. Verlass dich nicht auf `ufw status`, sondern miss mit nmap von außen. Binde Ports gezielt an eine Adresse, so wie in Kapitel @recht-und-labor mit `-p 10.10.30.10:3000:3000`.
+> **Container umgehen die Host-Firewall.** Docker und in manchen Betriebsarten auch Podman legen eigene Regeln an, die *vor* deinen greifen. Ein Container mit veröffentlichtem Port kann erreichbar sein, obwohl `ufw` ihn angeblich sperrt. Verlass dich nicht auf `ufw status`, sondern miss mit nmap von außen. Binde Ports gezielt an eine Adresse, so wie in Kapitel @labor mit `-p 10.10.30.10:3000:3000`.
 
 ## Windows
 

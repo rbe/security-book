@@ -4,7 +4,8 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du eine Verbindung mitschneiden und
   erklären, warum sie gelingt oder scheitert.
-- **Prerequisites:** Kapitel @recht-und-labor, @netzwerk-und-kommandozeile und @kryptografie. Du arbeitest nur im Labor. Außerhalb gelten die
+- **Prerequisites:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @kryptografie. Du arbeitest nur im
+  Labor aus Kapitel @labor, am Anfang von Teil III. Außerhalb gelten die
   Regeln aus Abschnitt @daten-die-du-nebenbei-siehst.
 
 ## Opening scene

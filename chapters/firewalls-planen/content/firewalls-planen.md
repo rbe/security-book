@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
 
-**Voraussetzungen:** Kapitel @sicherheit-als-prozess, @netzwerk-und-kommandozeile und @nmap. Lege deine Risikoliste aus Kapitel @sicherheit-als-prozess bereit. Einen Rechner brauchst du diesmal kaum.
+**Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile und @nmap. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen Rechner brauchst du diesmal kaum.
 
 ## Hundertvierzig Regeln und keine Ahnung
 
@@ -30,7 +30,7 @@ Aus der Zustandsverfolgung folgt eine wichtige Vereinfachung für die Planung: *
 
 ### Was eine Firewall nicht kann
 
-Erinnere dich an den Vorfall aus Kapitel @sicherheit-als-prozess. Die Firewall hatte alles richtig gemacht. Sie schützt grundsätzlich nicht vor:
+Erinnere dich an den Vorfall aus Kapitel @risiken. Die Firewall hatte alles richtig gemacht. Sie schützt grundsätzlich nicht vor:
 
 - dem, was durch eine **erlaubte** Verbindung kommt, etwa einem Mailanhang,
 - Verkehr, der gar nicht **durch sie hindurchgeht**, etwa zwischen zwei Rechnern im selben Netz,
@@ -120,7 +120,7 @@ Schau dir die vielen Striche an. In einer guten Matrix überwiegen sie. Ein Feld
 
 ### Schritt 4: Jede Regel begründen
 
-| Nr. | Regel | Wozu? | Zuständig | Risiko aus Kapitel @sicherheit-als-prozess | Prüfung |
+| Nr. | Regel | Wozu? | Zuständig | Risiko aus Kapitel @risiken | Prüfung |
 |---|---|---|---|---|---|
 | 1 | LAN zur Firewall, TCP 22 | Verwaltung | Jonas | – | jährlich |
 | 2 | Alle zur Firewall, Ping | Fehlersuche | Jonas | – | jährlich |
@@ -191,7 +191,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 **Teil B: Dein Netz (60 Minuten).** Plane die Zonen für dein eigenes Netz, dein Büro oder das Planungsbüro. Verwende dein Bestandsverzeichnis aus Kapitel @nmap. Höchstens fünf Zonen, die Firewall als eigene Spalte.
 
-**Teil C: Gegenprobe (15 Minuten).** Nimm die fünf Risiken aus Kapitel @sicherheit-als-prozess. Welche verringert deine Matrix, welche nicht? Schreibe zu jedem nicht abgedeckten, wo die Lösung stattdessen liegt.
+**Teil C: Gegenprobe (15 Minuten).** Nimm die fünf Risiken aus Kapitel @risiken. Welche verringert deine Matrix, welche nicht? Schreibe zu jedem nicht abgedeckten, wo die Lösung stattdessen liegt.
 
 **Teil D: Anwalt des Teufels (10 Minuten).** Gib die Matrix jemandem, der sich mit deinem Netz auskennt, mit der Frage: „Du hast den Webserver übernommen. Wie kommst du weiter?“
 

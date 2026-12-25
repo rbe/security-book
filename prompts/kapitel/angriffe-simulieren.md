@@ -4,8 +4,8 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du einen Test planen, seine Grenzen
   festlegen und belegen, ob Schutz und Erkennung wirken.
-- **Prerequisites:** Kapitel @recht-und-labor, @nmap, @pf-betreiben, @systeme-haerten, @ueberwachen und @schwachstellen. Alle Prüfungen finden im Labor aus
-  Kapitel @recht-und-labor statt. Für jedes andere Netz brauchst du zuerst die schriftliche Erlaubnis aus
+- **Prerequisites:** Kapitel @labor, @nmap, @pf-betreiben, @systeme-haerten, @ueberwachen und @schwachstellen. Alle Prüfungen finden im Labor aus
+  Kapitel @labor statt. Für jedes andere Netz brauchst du zuerst die schriftliche Erlaubnis aus
   Abschnitt @die-schriftliche-erlaubnis.
 
 ## Opening scene

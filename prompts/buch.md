@@ -31,7 +31,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 
 1. No page limit. A topic gets the space it needs to reach its learning goal.
 2. The reader is addressed as "du".
-3. Process, law and data protection come before technology.
+3. Process, law and data protection come before technology, once per part.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
 6. Three parts for three readers: beginners, people who look after a small office on the side, and
@@ -45,7 +45,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 ## Chapters
 | Label | Title |
 |---|---|
-| | **Teil I: Sicher im Alltag** (more chapters are planned) |
+| | **Teil I: Sicher im Alltag** |
 | `nichts-zu-holen` | Bei mir ist doch nichts zu holen |
 | `ein-passwort` | Ein Passwort für alles |
 | `eilige-mail` | Die Mail, die es eilig hat |
@@ -56,15 +56,17 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `andere-wissen` | Was andere über dich wissen |
 | `ist-passiert` | Jetzt ist es passiert |
 | | **Teil II: Das kleine Büro** |
-| `sicherheit-als-prozess` | Sicherheit als Prozess |
-| `recht-und-labor` | Recht, Erlaubnis und Labor |
-| `datenschutz` | Datenschutz und IT-Sicherheit |
+| `risiken` | Risiken einschätzen |
+| `erlaubnis` | Was du testen darfst |
+| `datenschutz` | Datenschutz im Büro |
 | `netzwerk-und-kommandozeile` | Netzwerk und Kommandozeile |
 | `kryptografie` | Kryptografie verstehen und anwenden |
 | `haeufige-angriffe` | Häufige Angriffe verstehen |
 | `netzverkehr-analysieren` | Netzverkehr analysieren |
 | `nmap` | Das eigene Netz mit nmap prüfen |
 | | **Teil III: Netze und Server** |
+| `vorgaben` | Vorgaben für größere Vorhaben |
+| `labor` | Das Labor |
 | `firewalls-planen` | Firewalls verstehen und planen |
 | `pf-einrichten` | pf auf OpenBSD einrichten |
 | `pf-betreiben` | pf betreiben |
@@ -82,9 +84,12 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `reagieren` | Reagieren und verbessern |
 | `glossar` | Glossar |
 
-Part I stands on its own. The way through parts II and III: understand (up to `haeufige-angriffe`), see (`netzverkehr-analysieren`
-and `nmap`), protect (`firewalls-planen` to `zentrale-anmeldung`), then monitor, test and
-respond. The label is also the name of the chapter's file in `kapitel/` and of its folder: the
+Part I stands on its own. Parts II and III each open with what comes before technology: risks,
+permission and data protection in part II, formal requirements and the lab in part III. Until
+the split is finished, five chapters of part II still use the lab of part III and say so in
+their prerequisites. The way through parts II and III: understand (up to `haeufige-angriffe`),
+see (`netzverkehr-analysieren` and `nmap`), protect (`firewalls-planen` to
+`zentrale-anmeldung`), then monitor, test and respond. The label is also the name of the chapter's file in `kapitel/` and of its folder: the
 text is `chapters/LABEL/content/LABEL.md`.
 
 ## Numbers are labels
@@ -169,7 +174,7 @@ counter-check (*Gegenprobe*) that should succeed.
   <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter @hochschulnetz
   and used again in @haeufige-angriffe, @systeme-haerten, @zentrale-anmeldung, @ueberwachen and @angriffe-simulieren.
 
-## The lab (built in chapter @recht-und-labor, used everywhere)
+## The lab (built in chapter @labor, used everywhere)
 | Machine | Role | Address |
 |---|---|---|
 | `fw` (VM 201) | OpenBSD, 1 GB RAM, 32 GB disk | `vio0` 10.10.10.1, `vio1` 10.10.20.1, `vio2` 10.10.30.1 |
@@ -183,7 +188,7 @@ counter-check (*Gegenprobe*) that should succeed.
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
-  the Debian template (900, `debian-vorlage`) beforehand. A tool for the machines of chapter @recht-und-labor
+  the Debian template (900, `debian-vorlage`) beforehand. A tool for the machines of chapter @labor
   goes into the template in section @das-labor-aufbau. A machine that a later chapter adds gets its own
   packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
@@ -243,7 +248,7 @@ able to match both.
 Passwort (not Kennwort), Host (not Gastgeber), Technikverwaltung (not Technikzone),
 Sicherungspunkt for snapshot, Einstufung for the result of a risk rating, Zone,
 Regelmatrix, Nachweistabelle, Gegenprobe, ZAP (not OWASP ZAP).
-Risk levels in the DSFA example and the joint risk analysis of chapter @datenschutz are gering,
+Risk levels in the DSFA example and the joint risk analysis of chapter @vorgaben are gering,
 mittel, hoch.
 
 ## Questions and report
@@ -258,7 +263,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 33 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 35 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -307,7 +312,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 33 chapters in order, each with all eight details.
+1. The plan has all 35 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -445,7 +450,7 @@ each with one German sentence that a newcomer understands without the chapter.
 Run the commands while you write, and mark what you could not run.
 
 ## Order and subagents
-- Write chapter @sicherheit-als-prozess yourself first and show it to me. After my approval, it is the model for
+- Write chapter @risiken yourself first and show it to me. After my approval, it is the model for
   style and depth, because separate agents otherwise drift apart.
 - Write a chapter after the chapters named in its prerequisites are finished.
   `systeme-haerten`, `zentrale-anmeldung`, `ueberwachen` and `angriffe-simulieren` also come
@@ -453,7 +458,7 @@ Run the commands while you write, and mark what you could not run.
   many later sections; check these references again when all chapters are finished. Finish and
   test the rule set of chapter @pf-einrichten before you start a chapter that builds on it.
 - Then use one subagent per chapter, at most 4 at the same time, because each one adds cost.
-- Give each subagent Part A, step 3, its chapter file, chapter @sicherheit-als-prozess, and the terms and reports
+- Give each subagent Part A, step 3, its chapter file, chapter @risiken, and the terms and reports
   of the finished chapters, because it does not know this conversation.
 - Subagents return their glossary lines. You add them to `glossary.txt` and run the build,
   because several writers in one file get in each other's way.
@@ -596,7 +601,7 @@ stays open and what it needs.
 # Step 6: edit
 
 The book reads as if one person had written it in one go. A reader who works through it from
-chapter @sicherheit-als-prozess to @glossar never meets a wrong reference, a contradiction, a term with two names or an
+chapter @risiken to @glossar never meets a wrong reference, a contradiction, a term with two names or an
 exercise that does not work.
 
 Read all chapters completely and in order, as an editor. Read them yourself, because
@@ -624,7 +629,7 @@ consistency shows only to somebody who has seen everything.
 
 **Deliberate, leave as it is:**
 - the order of the chapters and the house style
-- the notes on what was not tested, that no lawyer reviewed chapter @datenschutz, and that chapter @angriffe-simulieren has
+- the notes on what was not tested, that no lawyer reviewed chapters @erlaubnis, @datenschutz and @vorgaben, and that chapter @angriffe-simulieren has
   no instructions for breaking in
 - tested commands and outputs: do not reword them for the sake of style, because then they are
   no longer tested

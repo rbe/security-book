@@ -50,7 +50,7 @@ wants a second approval in the banking app. Mira says: hang up.
 - Nobody calls 116 116 for a test.
 - Not every bank takes part in the Sperr-Notruf.
 - No promise that money comes back.
-- The chapter ends part I and leads to Kapitel @sicherheit-als-prozess.
+- The chapter ends part I and leads to Kapitel @risiken.
 
 ## New terms
 Rückbuchung (chargeback), Mail-Weiterleitung (mail forwarding), Identitätsdiebstahl (identity theft),

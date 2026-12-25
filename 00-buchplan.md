@@ -4,7 +4,7 @@ Stand: 24. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Win
 
 Der Weg durch das Buch: erst verstehen, dann sehen, dann schützen, dann überwachen, testen und reagieren.
 
-Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `chapters/wlan/`. Reihenfolge und Teile stehen in `chapters/order.txt`: I „Sicher im Alltag“ (noch unvollständig), II „Das kleine Büro“ und III „Netze und Server“.
+Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `chapters/wlan/`. Reihenfolge und Teile stehen in `chapters/order.txt`: I „Sicher im Alltag“, II „Das kleine Büro“ und III „Netze und Server“.
 
 ## 1. Kapitelplan
 
@@ -89,38 +89,38 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: erste-stunde.svg zeigt die Reihenfolge der Schritte, weil im Schreck die Eile entscheidet
 - Umfang: 8 Seiten
 
-### Sicherheit als Prozess
-- Datei: chapters/sicherheit-als-prozess/content/sicherheit-als-prozess.md
+### Risiken einschätzen
+- Datei: chapters/risiken/content/risiken.md
 - Lernziel: Der Leser kann für sein Netz die fünf größten Risiken benennen, bewerten und nach Dringlichkeit ordnen.
-- Inhalte: Schutzziele, Schutzbedarf, Schutzklassen nach DIN 66399, Grundschutz++, Bedrohung, Schwachstelle, Risiko, Angreifertypen, Bedrohungsmodell, gestaffelte Verteidigung, Abwägung von Nutzen und Aufwand
+- Inhalte: Schutzziele, Schutzbedarf, Schutzklassen nach DIN 66399, Bedrohung, Schwachstelle, Risiko, Angreifertypen, Bedrohungsmodell, gestaffelte Verteidigung, Abwägung von Nutzen und Aufwand
 - Voraussetzungen: keine
 - Übung: Risikoliste für das eigene Netz mit Eintrittswahrscheinlichkeit, Schaden und Maßnahme erstellen
 - Diagramme: kreislauf.svg zeigt Planen, Schützen, Erkennen, Reagieren als Kreis, weil Text die Wiederholung leicht als einmalige Abfolge erscheinen lässt
 - Umfang: 14 Seiten
 
-### Recht, Erlaubnis und Labor
-- Datei: chapters/recht-und-labor/content/recht-und-labor.md
-- Lernziel: Der Leser kann entscheiden, ob ein Test erlaubt ist, und besitzt ein abgeschottetes Labor.
-- Inhalte: §§ 202a, 202b und 202c StGB, schriftliche Erlaubnis und ihr Mindestinhalt, Hochschulnetze und Providerregeln, Datenschutz bei Mitschnitten [PRÜFEN]; virtuelle Maschinen auf Proxmox VE 9.3 (OpenBSD, Linux, Windows), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; macOS und WLAN nur mit echter Hardware
-- Voraussetzungen: Kapitel @sicherheit-als-prozess
-- Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Testerlaubnis als Vorlage ausfüllen
-- Diagramme: labornetz.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; vm-und-container.svg vergleicht die Trennung bei beiden Techniken
-- Umfang: 18 Seiten
+### Was du testen darfst
+- Datei: chapters/erlaubnis/content/erlaubnis.md
+- Lernziel: Der Leser kann für jedes Gerät in seinem Netz sagen, ob er es prüfen darf und wer zustimmen muss, und holt sich die Zustimmung schriftlich.
+- Inhalte: §§ 202a, 202b, 202c, 303a und 303b StGB, Zuständigkeit, vier Fragen vor jedem Test, was man sofort prüfen darf, schriftliche Erlaubnis und ihr Mindestinhalt, IS-Penetrationstest beauftragen, Hochschulnetze und Providerregeln, Daten, die man nebenbei sieht, zufällig gefundene Lücken
+- Voraussetzungen: Kapitel @risiken
+- Übung: Prüfliste für das eigene Netz und Testerlaubnis ausfüllen; eine unbeteiligte Person kann daraus für drei Adressen ablesen, ob getestet werden darf
+- Diagramme: vier-fragen.svg zeigt, dass ein einziges Nein den Test aufhält
+- Umfang: 10 Seiten
 
-### Datenschutz und IT-Sicherheit
+### Datenschutz im Büro
 - Datei: chapters/datenschutz/content/datenschutz.md
-- Lernziel: Der Leser kann für ein System das Verzeichnis ausfüllen, entscheiden, ob eine Datenschutz-Folgenabschätzung nötig ist, die Risiken eines Projekts für Organisation und Menschen gemeinsam analysieren und mit dem Standard-Datenschutzmodell prüfbare Maßnahmen ableiten.
-- Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Pseudonymisierung und Anonymisierung, besondere Kategorien und Straftaten (Art. 9 und 10), Verzeichnis, technische und organisatorische Maßnahmen mit Berechtigungskonzept, Verschlüsselung und Voreinstellungen, Auftragsverarbeitung, Löschkonzept mit Aufbewahrungsfristen, Rechte der Betroffenen, Schwellwertanalyse und Folgenabschätzung (DSFA), gemeinsame Risikoanalyse von Datenschutz und IT-Sicherheit, Arbeiten mit dem Standard-Datenschutzmodell (SDM) Schritt für Schritt
-- Voraussetzungen: Kapitel @sicherheit-als-prozess, @recht-und-labor
-- Übung: Für ein eigenes System Verzeichniseintrag, Schwellwertanalyse und eine kleine gemeinsame Risikoanalyse schreiben
-- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht; dsfa.svg führt durch die Schwellwertanalyse; gemeinsame-analyse.svg zeigt, was gemeinsam geschieht und was getrennt bleibt; sdm-ablauf.svg zeigt die sechs Schritte mit dem SDM
-- Umfang: 28 Seiten
+- Lernziel: Der Leser kann für ein System das Verzeichnis ausfüllen, eine Löschfrist festlegen und nachweisen, dass sie eingehalten wird, und erkennt, wann ein Vorhaben eine gründlichere Prüfung braucht.
+- Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Pseudonymisierung und Anonymisierung, besondere Kategorien und Straftaten (Art. 9 und 10), Verzeichnis, technische und organisatorische Maßnahmen mit Berechtigungskonzept, Verschlüsselung und Voreinstellungen, Auftragsverarbeitung, Löschkonzept mit Aufbewahrungsfristen, Rechte der Betroffenen, KI-Dienste im Büro, Zeichen für eine nötige Folgenabschätzung
+- Voraussetzungen: Kapitel @risiken, @erlaubnis
+- Übung: Für ein eigenes System Verzeichniseintrag und Löschfrist festlegen, den ältesten Eintrag suchen und zur Gegenprobe einen von heute
+- Diagramme: zwei-blickwinkel.svg zeigt, was beide Gebiete gemeinsam haben und was nicht
+- Umfang: 21 Seiten
 
 ### Netzwerk und Kommandozeile
 - Datei: chapters/netzwerk-und-kommandozeile/content/netzwerk-und-kommandozeile.md
 - Lernziel: Der Leser kann auf jedem der vier Systeme Adressen, Routen, offene Ports und zugehörige Prozesse anzeigen.
 - Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]
-- Voraussetzungen: Kapitel @recht-und-labor
+- Voraussetzungen: Kapitel @erlaubnis; Labor aus Kapitel @labor
 - Übung: Alle lauschenden Dienste des eigenen Rechners und einer Labormaschine auflisten und jeden Dienst als nötig oder unnötig einstufen
 - Diagramme: schichten.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-modell.svg stellt die sieben OSI-Schichten mit englischen Namen und Dateneinheiten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
 - Umfang: 20 Seiten
@@ -129,7 +129,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/kryptografie/content/kryptografie.md
 - Lernziel: Der Leser kann ein TLS-Zertifikat prüfen und einen SSH-Zugang auf Schlüssel umstellen.
 - Inhalte: symmetrische und asymmetrische Verfahren, Hash, Signatur, Zertifikat und Vertrauenskette, TLS, Client-Zertifikate mit eigener Zertifizierungsstelle, SSH, GPG, YubiKey und FIDO2, Passwortspeicherung, Grenzen der Kryptografie
-- Voraussetzungen: Kapitel @recht-und-labor, @netzwerk-und-kommandozeile
+- Voraussetzungen: Labor aus Kapitel @labor; Kapitel @netzwerk-und-kommandozeile
 - Übung: SSH-Schlüssel erzeugen, Passwortanmeldung im Labor abschalten und beides durch Anmeldeversuche nachweisen
 - Diagramme: vertrauenskette.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-ablauf.svg zeigt, ab wann Daten verschlüsselt sind; client-zertifikat.svg zeigt, wie sich beide Seiten ausweisen; fido2.svg zeigt, warum sich eine FIDO2-Unterschrift nicht weiterreichen lässt
 - Umfang: 16 Seiten
@@ -138,7 +138,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/haeufige-angriffe/content/haeufige-angriffe.md
 - Lernziel: Der Leser kann die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und die passende Maßnahme finden.
 - Inhalte: fünf Ansatzpunkte, Zuordnung zu den OSI-Schichten; Phishing und seine Varianten, Schadsoftware, Erpressung, ClickFix; Brute Force, Password Spraying, Credential Stuffing; Man-in-the-Middle durch ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte; Pufferüberlauf, Injection und XSS, Zero-Day, Lieferkette; DoS und DDoS; je Angriff Ablauf, Anzeichen, Schutz und Verweis auf das Kapitel mit der Abwehr, ohne Anleitungen zum Durchführen
-- Voraussetzungen: Kapitel @sicherheit-als-prozess, @netzwerk-und-kommandozeile, @kryptografie
+- Voraussetzungen: Kapitel @risiken, @netzwerk-und-kommandozeile, @kryptografie
 - Übung: Sechs Fälle einem Angriff zuordnen, die Hardwareadresse des Gateways als Normalzustand festhalten, eine Angriffsliste für das eigene Netz mit Nachweisen ausfüllen
 - Diagramme: ansatzpunkte.svg ordnet die Angriffe den fünf Stellen zu; je ein Diagramm zeigt den Ablauf von phishing, erpressung, passwortangriffe, mitm, arp-spoofing, dns-spoofing, falsches-wlan, pufferueberlauf, einschleusen, zero-day, lieferkette und ddos, weil Wege und Reihenfolgen als Text schwer zu verfolgen sind
 - Umfang: 20 Seiten
@@ -147,7 +147,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/netzverkehr-analysieren/content/netzverkehr-analysieren.md
 - Lernziel: Der Leser kann eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
 - Inhalte: `tcpdump`, Wireshark, `tshark`, Mitschnitt- und Anzeigefilter, DNS, TCP und TLS im Mitschnitt, sparsamer Umgang mit personenbezogenen Daten
-- Voraussetzungen: Kapitel @recht-und-labor, @netzwerk-und-kommandozeile, @kryptografie
+- Voraussetzungen: Labor aus Kapitel @labor; Kapitel @erlaubnis, @netzwerk-und-kommandozeile, @kryptografie
 - Übung: Einen HTTP- und einen HTTPS-Abruf im Labor mitschneiden und vergleichen, welche Inhalte sichtbar sind
 - Diagramme: messpunkte.svg zeigt, an welcher Stelle im Netz welcher Verkehr sichtbar ist, weil ein falscher Messpunkt der häufigste Denkfehler ist
 - Umfang: 16 Seiten
@@ -156,16 +156,34 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/nmap/content/nmap.md
 - Lernziel: Der Leser kann ein Bestandsverzeichnis seines Netzes erstellen und jeden Portzustand deuten.
 - Inhalte: Hosterkennung (`-sn`, `-Pn`), Scanarten (`-sS`, `-sT`, `-sU`), Portauswahl (`-p`), Versionen (`-sV`), Betriebssystem (`-O`), Nmap Scripting Engine (`-sC`, `--script`), Begründung (`--reason`), Ausgabe (`-oA`); Zustände offen, geschlossen, gefiltert; Erkennung von Scans
-- Voraussetzungen: Kapitel @recht-und-labor, @netzwerk-und-kommandozeile, @netzverkehr-analysieren
+- Voraussetzungen: Labor aus Kapitel @labor; Kapitel @erlaubnis, @netzwerk-und-kommandozeile, @netzverkehr-analysieren
 - Übung: Das Labor scannen, den Scan gleichzeitig mit `tcpdump` mitschneiden und die Spuren im Mitschnitt markieren
 - Diagramme: portzustaende.svg stellt Anfrage und Antwort je Zustand gegenüber, weil sich die Zustände nur durch die Antwort unterscheiden
 - Umfang: 22 Seiten
+
+### Vorgaben für größere Vorhaben
+- Datei: chapters/vorgaben/content/vorgaben.md
+- Lernziel: Der Leser kann begründen, welche Vorgaben für ein Vorhaben gelten, Risiken für Organisation und Menschen gemeinsam analysieren und prüfbare Maßnahmen ableiten.
+- Inhalte: Vier Vorgaben im Vergleich, NIS-2 (§§ 28, 30 und 38 BSIG), Grundschutz++ mit Methode und Katalog, NIST Cybersecurity Framework, Datenschutz-Folgenabschätzung mit Schwellwertanalyse, gemeinsame Risikoanalyse, Standard-Datenschutzmodell
+- Voraussetzungen: Kapitel @risiken, @datenschutz
+- Übung: Für ein Vorhaben Betroffenheit, fünf Anforderungen aus dem Katalog, Schwellwertanalyse, gemeinsame Analyse und einen Sollwert aufschreiben
+- Diagramme: dsfa.svg führt durch die Schwellwertanalyse; gemeinsame-analyse.svg zeigt, was gemeinsam geschieht und was getrennt bleibt; sdm-ablauf.svg zeigt die sechs Schritte mit dem SDM
+- Umfang: 22 Seiten
+
+### Das Labor
+- Datei: chapters/labor/content/labor.md
+- Lernziel: Der Leser besitzt ein abgeschottetes Labor und kann beweisen, dass es sein echtes Netz nicht erreicht.
+- Inhalte: Virtuelle Maschinen auf Proxmox VE 9.3 (OpenBSD, Debian), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; Laborregeln
+- Voraussetzungen: Kapitel @erlaubnis
+- Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Maschine zerstören und zurücksetzen
+- Diagramme: labornetz.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; vm-und-container.svg vergleicht die Trennung bei beiden Techniken
+- Umfang: 12 Seiten
 
 ### Firewalls verstehen und planen
 - Datei: chapters/firewalls-planen/content/firewalls-planen.md
 - Lernziel: Der Leser kann für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
 - Inhalte: Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zonen und DMZ, ein- und ausgehender Verkehr, NAT ist kein Schutzkonzept, IPv6, Regelmatrix, Dokumentation
-- Voraussetzungen: Kapitel @sicherheit-als-prozess, @netzwerk-und-kommandozeile, @nmap
+- Voraussetzungen: Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap
 - Übung: Regelmatrix für LAN, Gastnetz und DMZ erstellen und für jede Zelle den erwarteten nmap-Zustand eintragen
 - Diagramme: zonen.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; zustandstabelle.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
 - Umfang: 18 Seiten
@@ -174,7 +192,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/pf-einrichten/content/pf-einrichten.md
 - Lernziel: Der Leser kann eine Regelmatrix als `pf.conf` umsetzen, ohne sich auszusperren.
 - Inhalte: Aufbau von `pf.conf`, Makros, Listen, Tabellen; letzte passende Regel gilt, Ausnahme `quick`; `block all`; impliziter Zustand; NAT und Weiterleitung; `antispoof`, `urpf-failed`; Router mit `net.inet.ip.forwarding=1`, `dhcpd` und `unbound`; prüfen mit `pfctl -nf`, laden mit `pfctl -f`, anzeigen mit `pfctl -sr`
-- Voraussetzungen: Kapitel @recht-und-labor, @nmap, @firewalls-planen
+- Voraussetzungen: Kapitel @labor, @nmap, @firewalls-planen
 - Übung: Die Matrix aus Kapitel @firewalls-planen als Regelwerk umsetzen und mit nmap aus jeder Zone gegen die erwarteten Zustände prüfen
 - Diagramme: regelauswertung.svg führt ein Paket durch das Regelwerk, mit und ohne `quick`; router.svg zeigt Schnittstellen, Netze und Dienste des Routers
 - Umfang: 26 Seiten
@@ -201,7 +219,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/wlan/content/wlan.md
 - Lernziel: Der Leser kann ein WLAN mit getrenntem Gastnetz einrichten und veraltete Verfahren abschalten.
 - Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, gemeinsames Passwort oder Anmeldung je Person mit 802.1X (Hochschulen, eduroam) [PRÜFEN]; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; OpenBSD als Client und Zugangspunkt, Grenzen durch Treiber, externer Zugangspunkt als Alternative; Gastnetz mit pf trennen
-- Voraussetzungen: Kapitel @recht-und-labor, @kryptografie, @nmap, @pf-einrichten
+- Voraussetzungen: Kapitel @labor, @kryptografie, @nmap, @pf-einrichten
 - Übung: Ein eigenes Gast-WLAN aufbauen und aus diesem Netz mit nmap prüfen, dass LAN und Firewallverwaltung nicht erreichbar sind; dafür ist echte Funkhardware nötig
 - Diagramme: wlan-zonen.svg zeigt den Weg von zwei Funknetzen durch die Firewall, weil die Trennung nicht im Funk, sondern dahinter entsteht
 - Umfang: 16 Seiten
@@ -227,7 +245,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
   - Zugriff nach Rolle statt nach Standort: VPN-Gruppen mit zweitem Faktor, 802.1X, Grundgedanke von Zero Trust
   - Große Datenmengen: Science DMZ mit eigenen Schutzregeln neben der Firewall
   - Betrieb: Ausnahmen mit Ablaufdatum, Zuständigkeiten, schrittweise Einführung (erst protokollieren, dann sperren), Grenzen von pf
-- Voraussetzungen: Kapitel @sicherheit-als-prozess, @firewalls-planen, @pf-einrichten, @pf-betreiben, @vpn, @wlan, @host-firewalls
+- Voraussetzungen: Kapitel @risiken, @firewalls-planen, @pf-einrichten, @pf-betreiben, @vpn, @wlan, @host-firewalls
 - Übung: Fünf Zonen und zwei Institutsanker im Labor aufbauen, ein gestohlenes Studierendenkonto annehmen und mit nmap nachweisen, was von dort erreichbar ist; danach eine Firewall abschalten und prüfen, ob Verbindungen bestehen bleiben
 - Diagramme: campus-zonen.svg zeigt Zonen und erlaubte Wege, weil sie als Text nicht mehr überschaubar sind; anker.svg zeigt, wer welchen Teil des Regelwerks pflegt; angriffsweg.svg zeigt den Weg der Fallstudie und die Stellen, an denen eine Trennung ihn unterbricht
 - Umfang: 34 Seiten
@@ -245,7 +263,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/datensicherung/content/datensicherung.md
 - Lernziel: Der Leser kann eine Datensicherung bauen, die ein Einbrecher auf dem Server nicht löschen kann, und die Rücksicherung beweisen.
 - Inhalte: 3-2-1-0, holen statt bringen, Konto mit nur lesendem Befehl (`rrsync`), Versionen mit `restic`, zweite Kopie mit `rest-server` (nur Hinzufügen), Rücksicherung in drei Stufen, Datenbanken, ganze Maschinen mit `vzdump`
-- Voraussetzungen: Kapitel @recht-und-labor, @kryptografie, @pf-einrichten, @systeme-haerten
+- Voraussetzungen: Kapitel @labor, @kryptografie, @pf-einrichten, @systeme-haerten
 - Übung: Sicherung zwischen `web`, `tresor` und `fern` aufbauen, Daten zerstören, wiederherstellen und das Löschen der zweiten Kopie vergeblich versuchen
 - Diagramme: sicherungsweg.svg zeigt, wer sich bei wem anmeldet und welche Wege es nicht gibt
 - Umfang: 14 Seiten
@@ -254,7 +272,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/zentrale-anmeldung/content/zentrale-anmeldung.md
 - Lernziel: Der Leser kann Konten zentral verwalten und Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz öffnet.
 - Inhalte: Verzeichnisdienst, LDAP, Kerberos, Active Directory, Entra ID; Ebenenmodell; Domäne mit Samba, Beitritt mit eigenem Konto, Anmeldung nach Gruppen; SSH-Schlüssel als Lücke; Notfallkonto, Sicherung der Domäne, Alarme; Proxmox mit persönlichen Konten
-- Voraussetzungen: Kapitel @recht-und-labor, @kryptografie, @systeme-haerten, @datensicherung
+- Voraussetzungen: Kapitel @labor, @kryptografie, @systeme-haerten, @datensicherung
 - Übung: Domäne mit zwei Rechnern aufbauen, falsche Anmeldungen nachweislich ablehnen, ein Konto trotz SSH-Schlüssel wirksam sperren, den Ausfall überstehen
 - Diagramme: ebenen.svg zeigt, welches Konto sich auf welcher Ebene anmelden darf
 - Umfang: 14 Seiten
@@ -272,7 +290,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/schwachstellen/content/schwachstellen.md
 - Lernziel: Der Leser kann eine Warnmeldung lesen und begründet entscheiden, ob er sofort, später oder nicht handelt.
 - Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Nachrichtenquellen, Datenbanken für Schwachstellen und Vorfälle, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [PRÜFEN]
-- Voraussetzungen: Kapitel @sicherheit-als-prozess, @nmap, @systeme-haerten
+- Voraussetzungen: Kapitel @risiken, @nmap, @systeme-haerten
 - Übung: Eine Labormaschine scannen, drei Funde von Hand bestätigen oder widerlegen und nach Risiko ordnen
 - Diagramme: entscheidung.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
 - Umfang: 16 Seiten
@@ -281,7 +299,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/owasp/content/owasp.md
 - Lernziel: Der Leser kann eine Webanwendung den zehn OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
 - Inhalte: Was OWASP ist; alle zehn Kategorien der Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); Vorbeugung mit den Cheat Sheets; Testen mit dem Web Security Testing Guide 4.2; Anforderungen aus ASVS 5.0.0; ZAP
-- Voraussetzungen: Kapitel @recht-und-labor, @kryptografie, @netzverkehr-analysieren, @ueberwachen
+- Voraussetzungen: Kapitel @labor, @kryptografie, @netzverkehr-analysieren, @ueberwachen
 - Übung: Die absichtlich verwundbare Anwendung OWASP Juice Shop als Podman-Container im Labor mit ZAP prüfen, zwei Funde einer Kategorie zuordnen und ihre Spuren im Protokoll suchen
 - Diagramme: anfrageweg.svg zeigt eine Webanfrage vom Browser bis zur Datenbank und wo jedes der zehn Risiken entsteht
 - Umfang: 24 Seiten
@@ -291,7 +309,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Datei: chapters/angriffe-simulieren/content/angriffe-simulieren.md
 - Lernziel: Der Leser kann einen Test planen, seine Grenzen festlegen und belegen, ob Schutz und Erkennung wirken.
 - Inhalte: Penetrationstest und Angriffssimulation, Testplan, Umfang und Abbruchkriterien, MITRE ATT&CK als Landkarte; vier Szenarien mit Erkennung, Abwehr und Nachweis: Passwortraten, bekannte Schwachstelle, Bewegung zwischen Zonen, Datenabfluss; Testbericht
-- Voraussetzungen: Kapitel @recht-und-labor, @nmap, @pf-betreiben, @systeme-haerten, @ueberwachen, @schwachstellen
+- Voraussetzungen: Kapitel @labor, @nmap, @pf-betreiben, @systeme-haerten, @ueberwachen, @schwachstellen
 - Übung: Prüfen, ob ein Verbindungsversuch aus der DMZ ins LAN gesperrt und gemeldet wird, das erste fehlende Glied beheben und nachprüfen
 - Diagramme: angriffskette.svg ordnet jedem Angriffsschritt Erkennung und Abwehr zu, weil so Lücken sofort auffallen
 - Umfang: 24 Seiten
@@ -299,8 +317,8 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Reagieren und verbessern
 - Datei: chapters/reagieren/content/reagieren.md
 - Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
-- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; NIS-2 (§§ 30 und 38 BSIG); Notfallkontakte; Notbetrieb; Einstieg in ein gewachsenes Netz; wiederkehrende Prüfungen
-- Voraussetzungen: Kapitel @sicherheit-als-prozess, @pf-betreiben, @systeme-haerten, @ueberwachen
+- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; Notbetrieb; Einstieg in ein gewachsenes Netz; wiederkehrende Prüfungen
+- Voraussetzungen: Kapitel @risiken, @pf-betreiben, @systeme-haerten, @ueberwachen
 - Übung: Einen Vorfall am Tisch durchspielen und daraus eine einseitige Notfallkarte erstellen
 - Diagramme: ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
 - Umfang: 12 Seiten
@@ -314,13 +332,13 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 510 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 563 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
 | Pflichtinhalt | Kapitel |
 |---|---|
-| Wichtige Begriffe im Text | @sicherheit-als-prozess, @netzwerk-und-kommandozeile, @kryptografie, @firewalls-planen (Grundlagen), sonst bei erster Verwendung |
+| Wichtige Begriffe im Text | @risiken, @netzwerk-und-kommandozeile, @kryptografie, @firewalls-planen (Grundlagen), sonst bei erster Verwendung |
 | Glossar | @glossar |
 | Grundwissen für den Alltag | @nichts-zu-holen, @ein-passwort, @eilige-mail, @dein-rechner, @dein-telefon, @pinnwand, @fotos-weg, @andere-wissen, @ist-passiert |
 | Häufige Angriffe | @haeufige-angriffe; Abwehr in den dort genannten Kapiteln |
@@ -330,9 +348,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | nmap | @nmap; Anwendung in @firewalls-planen bis @hochschulnetz und @ueberwachen |
 | Firewall von außen prüfen | @pf-einrichten, @pf-betreiben, @host-firewalls, @hochschulnetz |
 | OWASP | @owasp |
-| Schutzziele, Schutzbedarf, Schutzklassen | @sicherheit-als-prozess, @hochschulnetz |
-| Grundschutz++ | @sicherheit-als-prozess |
-| Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz; Meldepflichten in @reagieren |
+| Schutzziele, Schutzbedarf, Schutzklassen | @risiken, @hochschulnetz |
+| Grundschutz++, NIS-2 | @vorgaben |
+| Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz, @vorgaben (DSFA); Meldepflichten in @reagieren |
 | TLS-Client-Zertifikate, GPG, YubiKey | @kryptografie |
 | Firewall: Konzepte und Planung | @firewalls-planen, @hochschulnetz |
 | Firewall: Einrichtung | @pf-einrichten, @hochschulnetz |
@@ -348,16 +366,16 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 
 ## 3. Getroffene Entscheidungen
 
-1. **Umfang:** kein Seitenlimit. Kapitel @sicherheit-als-prozess bis @pf-betreiben entstehen zuerst, weil sie allein schon ein nutzbares Buch ergeben.
+1. **Umfang:** kein Seitenlimit. Kapitel @risiken bis @pf-betreiben entstanden zuerst, weil sie allein schon ein nutzbares Buch ergeben.
 2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel @schwachstellen.
 3. **pf auf macOS:** nur im Vergleich, `socketfilterfw` steht im Vordergrund.
 4. **Laborplattform:** Proxmox VE für virtuelle Maschinen, Podman für Container.
 5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Cloud und Mobilgeräte kommen mit den neuen Kapiteln in Teil I und II dazu.
-6. **Reihenfolge:** erst Prozess, Recht und Labor, dann Technik. Das gilt künftig je Teil.
+6. **Reihenfolge:** erst Risiken, Recht und Datenschutz, dann Technik. Das gilt je Teil: Teil II beginnt mit den Kapiteln @risiken bis @datenschutz, Teil III mit @vorgaben und @labor.
 7. **Große Netze:** eigenes Kapitel @hochschulnetz statt einer Erweiterung von Kapitel @host-firewalls.
 8. **Anrede:** du.
 9. **Grundschutz:** Grundschutz++ ist die Hauptfassung, das alte Kompendium wird nur noch eingeordnet.
-10. **Datenschutz:** eigenes Kapitel @datenschutz nach Recht und Labor, vor der Technik.
+10. **Datenschutz:** eigenes Kapitel @datenschutz vor der Technik, die Folgenabschätzung und das Standard-Datenschutzmodell in Kapitel @vorgaben.
 11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Die heutigen Kapitel werden schrittweise aufgeteilt, 40 sind geplant.
 
 ## 4. Glossarbegriffe
@@ -370,8 +388,10 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @andere-wissen:** Cookie (cookie), Werbe-ID (advertising ID), Auskunft (right of access)
 - **Kapitel @ist-passiert:** Rückbuchung (chargeback), Mail-Weiterleitung (mail forwarding), Identitätsdiebstahl (identity theft), Notfallkarte (emergency card)
 - **Kapitel @pinnwand:** Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
-- **Kapitel @sicherheit-als-prozess:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
-- **Kapitel @recht-und-labor:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
+- **Kapitel @risiken:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
+- **Kapitel @erlaubnis:** Testerlaubnis (permission to test), Testumfang (scope), IS-Penetrationstest (penetration test)
+- **Kapitel @vorgaben:** NIS-2 (NIS 2 Directive), Grundschutz++, IT-Grundschutz, Datenschutz-Folgenabschätzung (DPIA), Schwellwertanalyse (threshold analysis), SDM-Würfel (SDM cube), Referenzmaßnahmen-Katalog (catalogue of reference measures), Sollwert (target value)
+- **Kapitel @labor:** Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
 - **Kapitel @datenschutz:** siehe `chapters/glossar/scripts/glossary.txt`
 - **Kapitel @netzwerk-und-kommandozeile:** OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
 - **Kapitel @kryptografie:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority), Vertrauenskette (chain of trust), TLS (TLS), SSH-Schlüssel (SSH key), Man-in-the-Middle-Angriff (man-in-the-middle attack)
@@ -392,9 +412,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @schwachstellen:** CVE (CVE), EUVD (European Vulnerability Database), CVSS (CVSS), KEV (Known Exploited Vulnerabilities), EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel @owasp:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
 - **Kapitel @angriffe-simulieren:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
-- **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation), NIS-2 (NIS 2 Directive)
+- **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation)
 
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe, Grundschutz++, IT-Grundschutz (Kapitel @sicherheit-als-prozess), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), RADIUS und SSID (Kapitel @wlan), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @datensicherung), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel @kryptografie), IS-Penetrationstest (Kapitel @recht-und-labor), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
+- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe (Kapitel @risiken), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), RADIUS und SSID (Kapitel @wlan), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @datensicherung), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu Client-Zertifikaten, GPG und YubiKey (Kapitel @kryptografie), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
 
 ## 5. Werkzeuge
 
@@ -425,8 +445,8 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | socketfilterfw | Firewall | Application Firewall steuern | macOS | Teil von macOS | @host-firewalls |
 | wg, ifconfig | VPN | WireGuard-Tunnel | OpenBSD; Clients für Linux, Windows, macOS [PRÜFEN] | [PRÜFEN] | @vpn |
 | iked, ikectl | VPN | IPsec mit IKEv2 | OpenBSD | [PRÜFEN] | @vpn |
-| Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [PRÜFEN] | @recht-und-labor |
-| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [PRÜFEN] | @recht-und-labor, @owasp |
+| Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [PRÜFEN] | @labor |
+| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [PRÜFEN] | @labor, @owasp |
 
 ## 6. Zusätzliche Quellen für Kapitel @hochschulnetz
 

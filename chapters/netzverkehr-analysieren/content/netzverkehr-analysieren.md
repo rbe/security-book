@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @netzwerk-und-kommandozeile und @kryptografie. Du arbeitest nur im Labor. Außerhalb gelten die Regeln aus Abschnitt @daten-die-du-nebenbei-siehst.
+**Voraussetzungen:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @kryptografie. Du arbeitest nur im Labor aus Kapitel @labor, am Anfang von Teil III. Außerhalb gelten die Regeln aus Abschnitt @daten-die-du-nebenbei-siehst.
 
 ## Drei Meinungen und ein Mitschnitt
 
@@ -31,7 +31,7 @@ In einem modernen Netz schickt ein Switch jedes Paket nur an den Anschluss, für
 
 Aus dem Vergleich ergibt sich die Diagnose. Verlässt die Anfrage den Client, erscheint auf der inneren Seite der Firewall, aber nicht auf der äußeren, dann hat die Firewall sie verworfen.
 
-> **Vorsicht:** Auch Kapitel @recht-und-labor gehört zur Frage, wo man messen *darf*. Auf einer Firewall läuft der Verkehr aller vorbei. Grenze den Mitschnitt auf die Adressen und Ports ein, um die es geht.
+> **Vorsicht:** Auch Kapitel @erlaubnis gehört zur Frage, wo man messen *darf*. Auf einer Firewall läuft der Verkehr aller vorbei. Grenze den Mitschnitt auf die Adressen und Ports ein, um die es geht.
 
 ## tcpdump: mitschneiden auf der Kommandozeile
 

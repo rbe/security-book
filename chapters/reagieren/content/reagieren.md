@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den Notbetrieb und einen Jahresplan.
 
-**Voraussetzungen:** Kapitel @sicherheit-als-prozess, @pf-betreiben, @systeme-haerten und @ueberwachen.
+**Voraussetzungen:** Kapitel @risiken, @pf-betreiben, @systeme-haerten und @ueberwachen.
 
 > **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
 
@@ -146,28 +146,7 @@ Manche Meldungen sind Pflicht und haben kurze Fristen. Die Uhr läuft ab dem Mom
 
 Auch eine Verschlüsselung durch Erpresser ist eine Datenschutzverletzung, selbst wenn nichts abgeflossen ist, denn die Daten sind nicht mehr verfügbar. Fehlen dir innerhalb der 72 Stunden noch Einzelheiten, melde, was du weißt, und reiche den Rest nach [2]. Begründe schriftlich, wenn du *nicht* meldest. Die EU verhandelt über eine längere Frist und eine höhere Schwelle für die Meldung. Beschlossen ist das nicht, es gelten die 72 Stunden (Kapitel @datenschutz).
 
-Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. Als Faustregel nach § 28 BSIG: Erfasst sind Unternehmen aus den im Gesetz genannten Branchen ab 50 Beschäftigten oder ab mehr als 10 Millionen Euro Umsatz und Bilanzsumme, einzelne Arten von Diensten auch darunter [7]. Bildungseinrichtungen gelten im Sinne des Gesetzes nicht als Forschungseinrichtungen (§ 2 BSIG). Eine Hochschule ist damit nicht automatisch außen vor: Sie kann mit einzelnen Tätigkeiten unter das Gesetz fallen, und das Landesrecht kann eigene Meldepflichten enthalten. Lass das juristisch klären.
-
-### NIS-2: mehr als melden
-
-Das BSI-Gesetz setzt die europäische Richtlinie **NIS-2** um. Unter diesem Namen steht sie in den Angeboten, die du bekommst. Fällst du darunter, ist die Meldung nur ein Teil. § 30 BSIG verlangt Maßnahmen, die geeignet, verhältnismäßig und wirksam sind, und dass du sie dokumentierst [8]. Die Mindestliste hat zehn Punkte. Das meiste davon kennst du:
-
-| § 30 Abs. 2 verlangt, gekürzt | In diesem Buch |
-|---|---|
-| 1. Risikoanalyse und Sicherheitskonzept | @sicherheit-als-prozess, @eine-risikoanalyse-zwei-fragen |
-| 2. Bewältigung von Vorfällen | @reagieren |
-| 3. Aufrechterhaltung des Betriebs, Sicherung, Wiederherstellung, Krisenmanagement | @datensicherung, @arbeiten-während-die-it-steht |
-| 4. Sicherheit der Lieferkette, also deiner Dienstleister | nur teilweise: @was-du-liefern-musst, @konten-außerhalb-des-hauses |
-| 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | @schwachstellen, @owasp |
-| 6. Prüfen, ob die Maßnahmen wirken | @nmap, @angriffe-simulieren, jede Gegenprobe |
-| 7. Grundlegende Schulungen und Sensibilisierung | @e-mail-technik-und-eine-regel-für-menschen |
-| 8. Kryptografie | @kryptografie |
-| 9. Personal, Zugriffskontrolle, Verwaltung der Systeme | @systeme-haerten, @zentrale-anmeldung |
-| 10. Mehrfaktor-Anmeldung, gesicherte Kommunikation, auch im Notfall | @yubikey-schlüssel-zum-anfassen, @zentrale-anmeldung, @ablauf-bei-vorfaellen |
-
-Die Leitung kann das nicht an die Technik abgeben. Nach § 38 BSIG muss die Geschäftsleitung die Maßnahmen umsetzen und überwachen und selbst regelmäßig an Schulungen teilnehmen. Verletzt sie das schuldhaft, haftet sie ihrer Einrichtung für den Schaden [9].
-
-**Und wenn du nicht darunterfällst?** Dann trifft es dich womöglich über Punkt 4. Größere Auftraggeber müssen auf ihre Lieferanten achten und schicken Fragebögen. Antworte ehrlich und mit Nachweisen: Das Datum der letzten Rücksicherung überzeugt mehr als ein Kreuz bei „ja“. Die Tabelle taugt auch ohne Pflicht als Prüfliste, ob in deinem Netz ein ganzes Thema fehlt.
+Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. Wer erfasst ist und was außer der Meldung noch verlangt wird, steht in Abschnitt @nis-2.
 
 ### Anzeige
 
@@ -257,7 +236,7 @@ Der häufigste Ausfall hat mit Angreifern nichts zu tun. Eine unterbrechungsfrei
 
 ## Der Jahresplan
 
-Damit schließt sich der Kreislauf aus Kapitel @sicherheit-als-prozess. Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Dieser Plan fasst die Prüfungen aus allen Kapiteln zusammen:
+Damit schließt sich der Kreislauf aus Kapitel @risiken. Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Dieser Plan fasst die Prüfungen aus allen Kapiteln zusammen:
 
 | Wann | Was | Kapitel |
 |---|---|---|
@@ -280,8 +259,8 @@ Damit schließt sich der Kreislauf aus Kapitel @sicherheit-als-prozess. Sicherhe
 | | Konten außerhalb des Hauses durchgehen: Vertrag, zweiter Faktor, Weg zurück | @systeme-haerten |
 | | Bestandene Angriffssimulationen wiederholen | @angriffe-simulieren |
 | | Einen ganzen Server zurücksichern, Zeit messen | @datensicherung |
-| **jährlich** | Risikoliste neu bewerten, mit der Leitung | @sicherheit-als-prozess |
-| | Verzeichnis der Verarbeitungen und Folgenabschätzungen durchsehen | @datenschutz |
+| **jährlich** | Risikoliste neu bewerten, mit der Leitung | @risiken |
+| | Verzeichnis der Verarbeitungen und Folgenabschätzungen durchsehen | @datenschutz, @vorgaben |
 | | Vorfall am Tisch durchspielen, Notfallkarte erneuern | @reagieren |
 | | Schulung der Leitung, Liste der Teilnahmen prüfen | @systeme-haerten |
 | | Mehrere Systeme in der richtigen Reihenfolge wiederherstellen | @datensicherung |
@@ -315,7 +294,7 @@ Eine Firewallregel steht nicht darauf. Nach dieser Woche überlebt das Büro ein
 | 2 | Bestandsaufnahme: alle Geräte, alle offenen Ports, alle Konten | zu jeder Zeile ein Name gehört | @nmap, @systeme-haerten |
 | 3 | Aufräumen: Konten Ausgeschiedener, unbekannte Portweiterleitungen, Administratorrechte im Alltag | jede übrig gebliebene Ausnahme begründet ist | @pf-einrichten, @systeme-haerten, @zentrale-anmeldung |
 | 4 | Gäste und Geräte ohne Updates in ein eigenes Netz | ein Test aus dem Gastnetz das Büro nicht mehr findet | @wlan |
-| 5 | Risikoliste schreiben und mit der Leitung bewerten | drei Maßnahmen beschlossen sind, mit Datum | @sicherheit-als-prozess |
+| 5 | Risikoliste schreiben und mit der Leitung bewerten | drei Maßnahmen beschlossen sind, mit Datum | @risiken |
 
 ### Das erste Vierteljahr
 
@@ -380,7 +359,6 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Flüchtige Spuren zuerst sichern, danach nur mit Kopien arbeiten.
 - Neu aufbauen statt reinigen, und erst, wenn der Weg hinein bekannt ist.
 - Für jeden wichtigen Dienst steht fest, wie lange er fehlen darf und was ihn so lange ersetzt.
-- Fällt deine Organisation unter NIS-2, gehören zehn Bereiche von Maßnahmen dazu, und die Leitung steht dafür ein.
 - Meldefristen laufen ab Kenntnis, auch am Wochenende.
 - In einem gewachsenen Netz beginnst du mit Rücksicherung, zweitem Faktor und Updates, nicht mit Zonen.
 - Ein Jahresplan mit Terminen und Namen hält alles am Leben, was du in diesem Buch gebaut hast.
@@ -406,11 +384,11 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 
 ### Neue Begriffe
 
-Sicherheitsvorfall, Eindämmung, Beweissicherung, NIS-2, Nachbereitung, Notbetrieb. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung, Notbetrieb. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
-Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste aus Kapitel @sicherheit-als-prozess zur Hand und bewerte sie neu. Einige Zeilen sind kleiner geworden, vielleicht ist eine neue dazugekommen. Das Glossar (Kapitel @glossar) begleitet dich dabei als Nachschlagewerk.
+Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste aus Kapitel @risiken zur Hand und bewerte sie neu. Einige Zeilen sind kleiner geworden, vielleicht ist eine neue dazugekommen. Das Glossar (Kapitel @glossar) begleitet dich dabei als Nachschlagewerk.
 
 ## Quellen {-}
 
@@ -420,6 +398,3 @@ Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste au
 4. Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
 5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
 6. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
-7. BSI-Gesetz, § 28 Besonders wichtige Einrichtungen und wichtige Einrichtungen, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
-8. BSI-Gesetz, § 30 Risikomanagementmaßnahmen, <https://www.gesetze-im-internet.de/bsig_2025/__30.html>
-9. BSI-Gesetz, § 38 Pflichten der Geschäftsleitung, <https://www.gesetze-im-internet.de/bsig_2025/__38.html>

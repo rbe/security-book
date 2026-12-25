@@ -4,8 +4,9 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ein Bestandsverzeichnis deines Netzes
   erstellen und jeden von nmap gemeldeten Portzustand deuten.
-- **Prerequisites:** Kapitel @recht-und-labor, @netzwerk-und-kommandozeile und @netzverkehr-analysieren. Gescannt wird nur, was dir gehört oder wofür du
-  eine schriftliche Erlaubnis hast.
+- **Prerequisites:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @netzverkehr-analysieren. Gescannt wird nur, was dir gehört oder wofür du
+  eine schriftliche Erlaubnis hast. Geübt wird im Labor, das du in Kapitel @labor aufbaust,
+  am Anfang von Teil III.
 
 ## Opening scene
 For the insurance Jonas writes down sixteen devices. A scan, this time only of the own

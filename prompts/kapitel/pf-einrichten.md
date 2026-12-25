@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du eine Regelmatrix als `pf.conf` umsetzen,
   prüfen und laden, ohne dich auszusperren.
-- **Prerequisites:** Kapitel @recht-und-labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle
+- **Prerequisites:** Kapitel @labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle
   aus Abschnitt @vom-bedarf-zur-regelmatrix.
 
 ## Opening scene

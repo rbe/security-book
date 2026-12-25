@@ -18,7 +18,7 @@ Die Erkennung hatte funktioniert. Es fehlte der Weg von der Meldung zu einem Men
 
 ## Was sich aufzuzeichnen lohnt
 
-**Protokollierung** (logging) kostet Speicher, Zeit und Vertrauen. Beginne nicht mit der Frage „Was können wir alles aufzeichnen?“, sondern mit deiner Risikoliste aus Kapitel @sicherheit-als-prozess: *Woran würde ich merken, dass Risiko 1 gerade eintritt?*
+**Protokollierung** (logging) kostet Speicher, Zeit und Vertrauen. Beginne nicht mit der Frage „Was können wir alles aufzeichnen?“, sondern mit deiner Risikoliste aus Kapitel @risiken: *Woran würde ich merken, dass Risiko 1 gerade eintritt?*
 
 | Quelle | Aufzeichnen | Verrät |
 |---|---|---|
@@ -78,7 +78,7 @@ Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreif
 
 ### Eine einfache Sammelstelle im Labor
 
-Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt @vom-alarm-zum-menschen. `rsyslog` ist seit Kapitel @recht-und-labor in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
+Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt @vom-alarm-zum-menschen. `rsyslog` ist seit Kapitel @labor in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
 
 ```text
 module(load="imtcp")

@@ -5,8 +5,8 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du die häufigsten Angriffe auf Menschen,
   Konten, Netze und Programme erklären, ihre Anzeichen nennen und zu jedem die Maßnahme
   finden, die ihn aufhält.
-- **Prerequisites:** Kapitel @sicherheit-als-prozess, @netzwerk-und-kommandozeile und @kryptografie. Für Teil B der Übung brauchst du die Labormaschinen
-  `admin` und `fw` aus Kapitel @recht-und-labor.
+- **Prerequisites:** Kapitel @risiken, @netzwerk-und-kommandozeile und @kryptografie. Für Teil B der Übung brauchst du die Labormaschinen
+  `admin` und `fw` aus Kapitel @labor, am Anfang von Teil III.
 
 ## Opening scene
 A large customer sends a questionnaire: "Are you protected against these attacks?" Eleven
@@ -96,7 +96,7 @@ them.
 ## Exercise
 Part A has six short cases with the violated Schutzziel; one looks like a zero-day but is not.
 Part B compares `ip neigh` on `admin` with the console of `fw`. Part D is a table with proof
-and date; empty fields go to the list of risks from chapter @sicherheit-als-prozess.
+and date; empty fields go to the list of risks from chapter @risiken.
 
 - Teil A: Welcher Angriff ist das? (20 Minuten)
 - Teil B: Wer ist mein Gateway? (15 Minuten)

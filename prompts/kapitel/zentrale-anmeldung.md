@@ -5,7 +5,7 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du Konten an einer Stelle verwalten,
   Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz
   öffnet, und beides nachweisen.
-- **Prerequisites:** Kapitel @recht-und-labor, @kryptografie, @systeme-haerten und @datensicherung.
+- **Prerequisites:** Kapitel @labor, @kryptografie, @systeme-haerten und @datensicherung.
 
 ## Opening scene
 Day three of the case from chapter @hochschulnetz: from the memory of one server the attackers probably

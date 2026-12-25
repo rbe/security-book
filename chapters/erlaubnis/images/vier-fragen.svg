@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Vier Fragen vor jedem Test</title>
+<desc id="d">Vier Fragen von oben nach unten: Erlaubnis, Umfang, Ausfall und Daten. Viermal Ja führt zum Test. Ein Nein oder ein Weiß ich nicht führt jedes Mal zu Noch nicht anfangen, sondern klären.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<rect x="40" y="20" width="440" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="260" y="45.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Erlaubnis</text>
+<text x="260" y="66.75" font-size="15" text-anchor="middle" fill="#0f172a">Gehört es mir, oder habe ich es schriftlich?</text>
+<polyline points="480,51 616,51" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="548" y="41" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="260,82 260,108" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="274" y="102" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="40" y="112" width="440" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="260" y="137.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Umfang (scope)</text>
+<text x="260" y="158.75" font-size="15" text-anchor="middle" fill="#0f172a">Stehen Adressen und Systeme fest?</text>
+<polyline points="480,143 616,143" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="548" y="133" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="260,174 260,200" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="274" y="194" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="40" y="204" width="440" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="260" y="229.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Ausfall</text>
+<text x="260" y="250.75" font-size="15" text-anchor="middle" fill="#0f172a">Kann jemand sofort helfen?</text>
+<polyline points="480,235 616,235" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="548" y="225" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="260,266 260,292" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="274" y="286" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="40" y="296" width="440" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="260" y="321.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Daten</text>
+<text x="260" y="342.75" font-size="15" text-anchor="middle" fill="#0f172a">Ist geklärt, was mit ihnen geschieht?</text>
+<polyline points="480,327 616,327" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="548" y="317" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">nein</text>
+<polyline points="260,358 260,384" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="274" y="378" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">ja</text>
+<rect x="620" y="20" width="240" height="338" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="740" y="120.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Noch nicht anfangen</text>
+<text x="740" y="141.75" font-size="15" text-anchor="middle" fill="#0f172a"></text>
+<text x="740" y="162.75" font-size="15" text-anchor="middle" fill="#0f172a">Erst klären:</text>
+<text x="740" y="183.75" font-size="15" text-anchor="middle" fill="#0f172a">Wer darf erlauben?</text>
+<text x="740" y="204.75" font-size="15" text-anchor="middle" fill="#0f172a">Was fehlt im Formular?</text>
+<text x="740" y="225.75" font-size="15" text-anchor="middle" fill="#0f172a"></text>
+<text x="740" y="246.75" font-size="15" text-anchor="middle" fill="#0f172a">„Weiß ich nicht“</text>
+<text x="740" y="267.75" font-size="15" text-anchor="middle" fill="#0f172a">zählt als nein</text>
+<rect x="40" y="388" width="440" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="260" y="413.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Testen</text>
+<text x="260" y="434.75" font-size="15" text-anchor="middle" fill="#0f172a">nur im vereinbarten Umfang</text>
+</svg>

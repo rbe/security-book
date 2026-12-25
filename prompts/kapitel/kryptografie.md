@@ -5,8 +5,8 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du ein TLS-Zertifikat prüfen, einen
   SSH-Zugang auf Schlüssel umstellen, ohne dich auszusperren, und entscheiden, wann
   Client-Zertifikate, GPG oder ein Sicherheitsschlüssel die richtige Wahl sind.
-- **Prerequisites:** Kapitel @recht-und-labor und @netzwerk-und-kommandozeile. Für die Übungen brauchst du die Labormaschinen
-  `admin`, `fw` und `web`. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder
+- **Prerequisites:** Kapitel @netzwerk-und-kommandozeile. Für die Übungen brauchst du die Labormaschinen
+  `admin`, `fw` und `web` aus Kapitel @labor, am Anfang von Teil III. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder
   einen anderen FIDO2-Schlüssel. Er ist freiwillig.
 
 ## Opening scene

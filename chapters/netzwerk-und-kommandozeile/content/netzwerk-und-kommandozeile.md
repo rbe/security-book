@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du auf Linux, Windows, macOS und OpenBSD Adressen, Routen, offene Ports und die zugehörigen Programme anzeigen und beurteilen.
 
-**Voraussetzungen:** Kapitel @recht-und-labor. Du brauchst das Labor und deinen eigenen Rechner.
+**Voraussetzungen:** Kapitel @erlaubnis. Du brauchst deinen eigenen Rechner und das Labor, das du in Kapitel @labor aufbaust, am Anfang von Teil III.
 
 ## Der Dienst, den niemand bestellt hat
 
@@ -344,7 +344,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Schritt 3: Labormaschine (10 Minuten).** Wiederhole das auf `web`. Der Container mit Juice Shop muss laufen. Wie erscheint er in der Liste?
 
-**Schritt 4: Innen und außen (10 Minuten).** Prüfe von `web` selbst und danach von `admin` aus mit `nc -vz -w 3 10.10.30.10 22`. Warum gelingt nur das eine? Denke an die Aufgabe von `fw` und an Test 3 aus Kapitel @recht-und-labor.
+**Schritt 4: Innen und außen (10 Minuten).** Prüfe von `web` selbst und danach von `admin` aus mit `nc -vz -w 3 10.10.30.10 22`. Warum gelingt nur das eine? Denke an die Aufgabe von `fw` und an Test 3 aus Kapitel @labor.
 
 **Schritt 5: Entscheiden (10 Minuten).** Beantworte die fünf Fragen aus Abschnitt @nötig-oder-unnötig für die drei Dienste, die dich am meisten überrascht haben.
 

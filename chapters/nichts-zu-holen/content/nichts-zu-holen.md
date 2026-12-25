@@ -155,7 +155,7 @@ Hebe die Liste auf. Im nächsten Kapitel arbeitest du sie von oben nach unten ab
 
 Helga hat inzwischen ein neues Passwort. Auf Nachfrage gibt sie zu, dass es dasselbe ist wie beim Gartenmarkt, nur mit einer 2 am Ende. Mira holt tief Luft. Dann fällt ihr ein, dass ihr eigenes auch nicht viel besser ist.
 
-Willst du Risiken gründlicher abwägen, zum Beispiel für einen Verein oder ein Büro, lies später Kapitel @sicherheit-als-prozess.
+Willst du Risiken gründlicher abwägen, zum Beispiel für einen Verein oder ein Büro, lies später Kapitel @risiken.
 
 ## Quellen {-}
 
