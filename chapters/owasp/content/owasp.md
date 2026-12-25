@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du Schwächen einer Webanwendung den zehn OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @kryptografie, @netzverkehr-analysieren und @ueberwachen. Geübt wird ausschließlich an der absichtlich verwundbaren Anwendung Juice Shop im Labor.
+**Voraussetzungen:** Kapitel @labor, @kryptografie, @netzverkehr-analysieren und @ueberwachen. Geübt wird ausschließlich an der absichtlich verwundbaren Anwendung Juice Shop im Labor.
 
 ## Eine Zahl in der Adresszeile
 
@@ -118,7 +118,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Stelle zu jeder Funktion eine Frage wie in Übung @übung-deine-regelmatrix, Teil D: *Wie würde ich das missbrauchen?* Tausend Bestellungen, negative Mengen, zwei Klicks gleichzeitig?
 
-**Was hilft:** Ein Bedrohungsmodell *vor* der Entwicklung (Kapitel @sicherheit-als-prozess). Zu jeder Anforderung auch eine schreiben, was *nicht* gehen darf.
+**Was hilft:** Ein Bedrohungsmodell *vor* der Entwicklung (Kapitel @risiken). Zu jeder Anforderung auch eine schreiben, was *nicht* gehen darf.
 
 ### A07: Authentication Failures (Schwächen bei der Anmeldung)
 
@@ -165,7 +165,7 @@ except Zeitueberschreitung:
 | A03 | Software Supply Chain Failures | Woraus besteht es? | Kapitel @schwachstellen |
 | A04 | Cryptographic Failures | Ist es richtig verschlüsselt? | Kapitel @kryptografie |
 | A05 | Injection | Wird Eingabe zu Befehl? | dieses Kapitel |
-| A06 | Insecure Design | War schon der Plan falsch? | Kapitel @sicherheit-als-prozess |
+| A06 | Insecure Design | War schon der Plan falsch? | Kapitel @risiken |
 | A07 | Authentication Failures | Ist es wirklich diese Person? | Kapitel @kryptografie und @vpn |
 | A08 | Software or Data Integrity Failures | Ist es unverändert? | Kapitel @kryptografie |
 | A09 | Security Logging and Alerting Failures | Merkt es jemand? | Kapitel @ueberwachen |
@@ -256,7 +256,7 @@ Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel @hochschul
 
 Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast. Den Browser benutzt du auf `buero`, dem Arbeitsplatz im LAN des Labors (Einrichtung in Abschnitt @das-labor-aufbau).
 
-> Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel @recht-und-labor). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
+> Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel @erlaubnis). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
 
 **Teil A: Kennenlernen (20 Minuten).** Lege zwei Konten an und benutze den Shop wie eine Kundin. Notiere, welche Daten zu einer Person gehören.
 

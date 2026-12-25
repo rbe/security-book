@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein Bestandsverzeichnis deines Netzes erstellen und jeden von nmap gemeldeten Portzustand deuten.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @netzwerk-und-kommandozeile und @netzverkehr-analysieren. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast.
+**Voraussetzungen:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @netzverkehr-analysieren. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast. Geübt wird im Labor, das du in Kapitel @labor aufbaust, am Anfang von Teil III.
 
 ## Wie viele Geräte hast du?
 
@@ -161,7 +161,7 @@ $ nmap --script-help ssl-enum-ciphers
 
 ## Rücksicht nehmen
 
-Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel @recht-und-labor seinen Drucker.
+Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel @erlaubnis seinen Drucker.
 
 - **Taste dich heran.** Erst `-sn`, dann wenige Ports, dann mehr, zuletzt Skripte.
 - **Nimm empfindliche Geräte aus.** `--exclude 10.10.10.50` lässt eine Adresse aus.

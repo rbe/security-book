@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du eine Warnmeldung lesen und begründet
   entscheiden, ob du sofort, später oder gar nicht handelst.
-- **Prerequisites:** Kapitel @sicherheit-als-prozess, @nmap und @systeme-haerten.
+- **Prerequisites:** Kapitel @risiken, @nmap und @systeme-haerten.
 
 ## Opening scene
 Jonas subscribes to a newsletter with security warnings. He reads all of them on day
@@ -69,7 +69,7 @@ and one news site.
 - Teil D: Abonnieren (30 Minuten)
 
 ## Take care
-The number 160 also appears in chapter @sicherheit-als-prozess. Take it from the same BSI report in both places.
+The number 160 also appears in chapter @risiken. Take it from the same BSI report in both places.
 State a share of EPSS scores only with its source and the date of the data.
 
 ## New terms

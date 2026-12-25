@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Regelmatrix als `pf.conf` umsetzen, prüfen und laden, ohne dich auszusperren.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt @vom-bedarf-zur-regelmatrix.
+**Voraussetzungen:** Kapitel @labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt @vom-bedarf-zur-regelmatrix.
 
 > **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel @host-firewalls. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
 
@@ -320,7 +320,7 @@ Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel @fir
 
 ### Der Weg vom Büro ins Internet
 
-Im Labor hat das LAN kein Ziel außerhalb. Im Büro steht an dieser Stelle fast überall eine Zeile, die alles hinauslässt. Auch der Anhang aus Kapitel @sicherheit-als-prozess nahm diesen Weg. Grundsatz 3 aus Kapitel @firewalls-planen verlangt mehr, und es sind überraschend wenige Regeln:
+Im Labor hat das LAN kein Ziel außerhalb. Im Büro steht an dieser Stelle fast überall eine Zeile, die alles hinauslässt. Auch der Anhang aus Kapitel @risiken nahm diesen Weg. Grundsatz 3 aus Kapitel @firewalls-planen verlangt mehr, und es sind überraschend wenige Regeln:
 
 ```text
 post = "198.51.100.1"        # Mailserver deines Anbieters

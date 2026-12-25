@@ -2,13 +2,13 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Warnmeldung lesen und begründet entscheiden, ob du sofort, später oder gar nicht handelst.
 
-**Voraussetzungen:** Kapitel @sicherheit-als-prozess, @nmap und @systeme-haerten.
+**Voraussetzungen:** Kapitel @risiken, @nmap und @systeme-haerten.
 
 ## 160 neue Lücken, jeden Tag
 
 Jonas hat den Newsletter mit Sicherheitswarnungen abonniert. Am ersten Tag liest er jede Meldung. Am dritten überfliegt er sie. Nach zwei Wochen legt eine Regel im Postfach sie ungelesen in einen Ordner. In der sechsten Woche ist eine dabei, die das Büro betrifft.
 
-Niemand kann 160 neue Schwachstellen pro Tag beurteilen, so viele zählte das BSI zuletzt (Kapitel @sicherheit-als-prozess). Das muss auch niemand. Fast alle betreffen Programme, die du nicht hast. Von den übrigen ist nur ein kleiner Teil unter *deinen* Umständen gefährlich. Du musst lernen, schnell und begründet auszusortieren.
+Niemand kann 160 neue Schwachstellen pro Tag beurteilen, so viele zählte das BSI zuletzt (Kapitel @risiken). Das muss auch niemand. Fast alle betreffen Programme, die du nicht hast. Von den übrigen ist nur ein kleiner Teil unter *deinen* Umständen gefährlich. Du musst lernen, schnell und begründet auszusortieren.
 
 ## Die Sprache der Warnmeldungen
 
@@ -31,7 +31,7 @@ Beschreibungen und Bewertungen dazu sammeln Datenbanken. Lange war die amerikani
 
 Der veröffentlichte Wert ist fast immer der *Grundwert* (base score). Er beschreibt den schlimmsten vernünftigen Fall auf einem ungeschützten System und kennt deine Umgebung nicht. Die Organisation FIRST, die CVSS herausgibt, sagt ausdrücklich, dass er allein nicht zur Reihenfolge der Updates taugt [3].
 
-Erinnere dich an Kapitel @sicherheit-als-prozess. Schwachstelle und Risiko sind verschiedene Dinge. CVSS misst das Erste. Zum Risiko fehlen zwei Angaben, die nur du kennst: *Kommt jemand heran?* Und: *Was hängt daran?*
+Erinnere dich an Kapitel @risiken. Schwachstelle und Risiko sind verschiedene Dinge. CVSS misst das Erste. Zum Risiko fehlen zwei Angaben, die nur du kennst: *Kommt jemand heran?* Und: *Was hängt daran?*
 
 ### Wird sie schon ausgenutzt?
 

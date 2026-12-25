@@ -5,7 +5,7 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du ein Netz mit vielen Nutzergruppen,
   Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen
   und die Trennung nachweisen.
-- **Prerequisites:** Kapitel @sicherheit-als-prozess und @firewalls-planen bis @host-firewalls.
+- **Prerequisites:** Kapitel @risiken und @firewalls-planen bis @host-firewalls.
 
 ## Opening scene
 Six days in February 2024: how the attackers at the Berliner Hochschule für Technik
@@ -18,7 +18,7 @@ the public report and look for the places where separation would have stopped th
   A table: property and consequence.
 - Erst die Daten, dann das Netz
   Schutzbedarf (normal, hoch, sehr hoch) per application and who uses it from where. A large
-  organisation needs one level more than chapter @sicherheit-als-prozess; say so.
+  organisation needs one level more than chapter @risiken; say so.
 - Die Zonen
   Eleven zones as VLANs with 10.20.VLAN.0/24 on the VLAN-aware bridge `vmbr40`: 110
   (Verwaltung), 120 (Studierende), 130 (Labor Physik), 140 (Labor Informatik), 150 (Server),

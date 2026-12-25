@@ -5,7 +5,7 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du eine Datensicherung bauen, die ein
   Einbrecher auf dem Server nicht löschen kann, und beweisen, dass sich daraus alles
   wiederherstellen lässt.
-- **Prerequisites:** Kapitel @recht-und-labor, @kryptografie, @pf-einrichten und @systeme-haerten.
+- **Prerequisites:** Kapitel @labor, @kryptografie, @pf-einrichten und @systeme-haerten.
 
 ## Opening scene
 The office moved its file server, and the backup kept saving the old folder, now empty. Every

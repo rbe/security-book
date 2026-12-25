@@ -60,7 +60,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Ausnahme mit Ablaufdatum** (time-limited exception). Sonderregel, die ohne erneute Begründung von selbst endet. *Kapitel @hochschulnetz*
 
-**Authentizität** (authenticity). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Kapitel @sicherheit-als-prozess*
+**Authentizität** (authenticity). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Kapitel @risiken*
 
 ### B
 
@@ -68,9 +68,9 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **BDSG** (Federal Data Protection Act). Bundesdatenschutzgesetz. Es ergänzt die DSGVO für Bundesbehörden und private Stellen in Deutschland. *Kapitel @datenschutz*
 
-**Bedrohung** (threat). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Kapitel @sicherheit-als-prozess*
+**Bedrohung** (threat). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Kapitel @risiken*
 
-**Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen? *Kapitel @sicherheit-als-prozess*
+**Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen? *Kapitel @risiken*
 
 **Berechtigung** (permission). Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen. *Kapitel @dein-telefon*
 
@@ -106,7 +106,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
 
-**Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @recht-und-labor*
+**Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @labor*
 
 **Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @andere-wissen*
 
@@ -130,7 +130,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Datenschutz durch Technikgestaltung** (data protection by design, privacy by design). Pflicht nach Art. 25 DSGVO, die Grundsätze des Datenschutzes schon beim Entwurf einzubauen. Dazu gehören sparsame Voreinstellungen. *Kapitel @datenschutz*
 
-**Datenschutz-Folgenabschätzung** (data protection impact assessment, DPIA). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Kapitel @datenschutz*
+**Datenschutz-Folgenabschätzung** (data protection impact assessment, DPIA). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Kapitel @vorgaben*
 
 **Datenschutzkonferenz** (German Data Protection Conference, DSK). Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder. *Kapitel @datenschutz*
 
@@ -212,7 +212,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Geschützte Verwaltungsrahmen** (protected management frames). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Kapitel @wlan*
 
-**Gestaffelte Verteidigung** (defense in depth). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Kapitel @sicherheit-als-prozess*
+**Gestaffelte Verteidigung** (defense in depth). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Kapitel @risiken*
 
 **Geteilter Tunnel** (split tunneling). Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt. *Kapitel @vpn*
 
@@ -220,7 +220,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **GPG** (GNU Privacy Guard). Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP. *Kapitel @kryptografie*
 
-**Grundschutz++**. Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen. *Kapitel @sicherheit-als-prozess*
+**Grundschutz++**. Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen. *Kapitel @vorgaben*
 
 **Gruppenrichtlinie** (Group Policy). Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt. *Kapitel @host-firewalls*
 
@@ -236,7 +236,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Hosterkennung** (host discovery). Feststellen, welche Adressen in einem Netz antworten. *Kapitel @nmap*
 
-**Hypervisor** (hypervisor). Software, die virtuelle Maschinen betreibt und voneinander trennt. *Kapitel @recht-und-labor*
+**Hypervisor** (hypervisor). Software, die virtuelle Maschinen betreibt und voneinander trennt. *Kapitel @labor*
 
 ### I
 
@@ -250,19 +250,19 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Injection** (injection). Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt. *Kapitel @owasp*
 
-**Integrität** (integrity). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Kapitel @sicherheit-als-prozess*
+**Integrität** (integrity). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Kapitel @risiken*
 
 **IPsec** (Internet Protocol Security). Standardfamilie zum Verschlüsseln und Prüfen von IP-Paketen. *Kapitel @vpn*
 
 **IPv6** (Internet Protocol version 6). Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln. *Kapitel @netzwerk-und-kommandozeile*
 
-**IS-Penetrationstest** (penetration test). Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI. *Kapitel @recht-und-labor*
+**IS-Penetrationstest** (penetration test). Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI. *Kapitel @erlaubnis*
 
 **IS-Webcheck** (web security check). Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI. *Kapitel @owasp*
 
-**Isoliertes Labor** (isolated lab). Testumgebung ohne Verbindung zum produktiven Netz und zum Internet. *Kapitel @recht-und-labor*
+**Isoliertes Labor** (isolated lab). Testumgebung ohne Verbindung zum produktiven Netz und zum Internet. *Kapitel @labor*
 
-**IT-Grundschutz**. Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst. *Kapitel @sicherheit-als-prozess*
+**IT-Grundschutz**. Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst. *Kapitel @vorgaben*
 
 ### K
 
@@ -318,7 +318,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Kapitel @host-firewalls*
 
-**NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Kapitel @reagieren*
+**NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Kapitel @vorgaben*
 
 **Nmap Scripting Engine** (NSE). Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen. *Kapitel @nmap*
 
@@ -394,15 +394,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel @systeme-haerten*
 
-**Referenzmaßnahmen-Katalog** (catalogue of reference measures). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Kapitel @datenschutz*
+**Referenzmaßnahmen-Katalog** (catalogue of reference measures). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Kapitel @vorgaben*
 
 **Regelmatrix** (rule matrix). Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf. *Kapitel @firewalls-planen*
 
 **Regelwerk** (ruleset). Gesamtheit aller Regeln einer Firewall. *Kapitel @pf-einrichten*
 
-**Restrisiko** (residual risk). Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird. *Kapitel @sicherheit-als-prozess*
+**Restrisiko** (residual risk). Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird. *Kapitel @risiken*
 
-**Risiko** (risk). Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe. *Kapitel @sicherheit-als-prozess*
+**Risiko** (risk). Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe. *Kapitel @risiken*
 
 **Route** (route). Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Kapitel @netzwerk-und-kommandozeile*
 
@@ -432,31 +432,31 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Schockanruf** (shock call). Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt. *Kapitel @eilige-mail*
 
-**Schutzbedarf** (protection requirement). Einstufung, wie schwer eine Verletzung der Schutzziele wöge. *Kapitel @sicherheit-als-prozess*
+**Schutzbedarf** (protection requirement). Einstufung, wie schwer eine Verletzung der Schutzziele wöge. *Kapitel @risiken*
 
-**Schutzklasse** (protection class). Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind. *Kapitel @sicherheit-als-prozess*
+**Schutzklasse** (protection class). Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind. *Kapitel @risiken*
 
-**Schutzziel** (security objective). Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit. *Kapitel @sicherheit-als-prozess*
+**Schutzziel** (security objective). Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit. *Kapitel @risiken*
 
-**Schwachstelle** (vulnerability). Eine Lücke, durch die eine Bedrohung wirksam werden kann. *Kapitel @sicherheit-als-prozess*
+**Schwachstelle** (vulnerability). Eine Lücke, durch die eine Bedrohung wirksam werden kann. *Kapitel @risiken*
 
 **Schwachstellenscan** (vulnerability scan). Automatischer Vergleich von Systemen mit bekannten Schwachstellen. *Kapitel @schwachstellen*
 
-**Schwellwertanalyse** (threshold analysis). Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist. *Kapitel @datenschutz*
+**Schwellwertanalyse** (threshold analysis). Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist. *Kapitel @vorgaben*
 
 **Science DMZ**. Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen. *Kapitel @hochschulnetz*
 
-**SDM-Würfel** (SDM cube). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Kapitel @datenschutz*
+**SDM-Würfel** (SDM cube). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Kapitel @vorgaben*
 
 **Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel @systeme-haerten*
 
 **Sicherheitsschlüssel** (security key). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Kapitel @kryptografie*
 
-**Sicherheitsstufe** (security level). Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein. *Kapitel @sicherheit-als-prozess*
+**Sicherheitsstufe** (security level). Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein. *Kapitel @risiken*
 
 **Sicherheitsvorfall** (security incident). Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde. *Kapitel @reagieren*
 
-**Sicherungspunkt** (snapshot). Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung. *Kapitel @recht-und-labor*
+**Sicherungspunkt** (snapshot). Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung. *Kapitel @labor*
 
 **SIEM** (Security Information and Event Management). Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle. *Kapitel @ueberwachen*
 
@@ -470,7 +470,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Software-Lieferkette** (software supply chain). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Kapitel @owasp*
 
-**Sollwert** (target value). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Kapitel @datenschutz*
+**Sollwert** (target value). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Kapitel @vorgaben*
 
 **Sperr-Notruf** (card blocking hotline). Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen. *Kapitel @eilige-mail*
 
@@ -498,9 +498,9 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **TCP-Handshake** (TCP handshake). Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt. *Kapitel @netzwerk-und-kommandozeile*
 
-**Testerlaubnis** (permission to test). Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum. *Kapitel @recht-und-labor*
+**Testerlaubnis** (permission to test). Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum. *Kapitel @erlaubnis*
 
-**Testumfang** (scope). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Kapitel @recht-und-labor*
+**Testumfang** (scope). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Kapitel @erlaubnis*
 
 **TLS** (Transport Layer Security). Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS. *Kapitel @kryptografie*
 
@@ -528,7 +528,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verbindungsgrenze** (connection limit). Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle. *Kapitel @pf-betreiben*
 
-**Verfügbarkeit** (availability). Daten und Dienste sind nutzbar, wenn sie gebraucht werden. *Kapitel @sicherheit-als-prozess*
+**Verfügbarkeit** (availability). Daten und Dienste sind nutzbar, wenn sie gebraucht werden. *Kapitel @risiken*
 
 **Verschlüsselung ruhender Daten** (encryption at rest). Schützt gespeicherte Daten, etwa auf einem gestohlenen Datenträger. Ein laufendes System gibt sie trotzdem an Angemeldete heraus. *Kapitel @datenschutz*
 
@@ -536,7 +536,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Vertrauenskette** (chain of trust). Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel. *Kapitel @kryptografie*
 
-**Vertraulichkeit** (confidentiality). Nur Berechtigte können Informationen lesen. *Kapitel @sicherheit-als-prozess*
+**Vertraulichkeit** (confidentiality). Nur Berechtigte können Informationen lesen. *Kapitel @risiken*
 
 **Verzeichnis von Verarbeitungstätigkeiten** (records of processing activities). Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen. *Kapitel @datenschutz*
 
@@ -544,7 +544,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Virenschutz** (antivirus). Programm, das bekannte Schadsoftware erkennt und aufhält. *Kapitel @dein-rechner*
 
-**Virtuelle Maschine** (virtual machine). Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel. *Kapitel @recht-und-labor*
+**Virtuelle Maschine** (virtual machine). Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel. *Kapitel @labor*
 
 **VLAN** (virtual LAN). Logisch getrenntes Netz auf gemeinsamer Hardware. *Kapitel @hochschulnetz*
 
@@ -624,8 +624,8 @@ Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Un
 <details>
 <summary>Antworten</summary>
 
-1. Die Schwachstelle ist die Lücke. Das Risiko berücksichtigt zusätzlich, wie wahrscheinlich sie ausgenutzt wird und was der Schaden wäre. (Kapitel @sicherheit-als-prozess)
-2. Integrität: Die Nachricht ist unverändert. Authentizität: Sie stammt wirklich von der angegebenen Person. (Kapitel @sicherheit-als-prozess)
+1. Die Schwachstelle ist die Lücke. Das Risiko berücksichtigt zusätzlich, wie wahrscheinlich sie ausgenutzt wird und was der Schaden wäre. (Kapitel @risiken)
+2. Integrität: Die Nachricht ist unverändert. Authentizität: Sie stammt wirklich von der angegebenen Person. (Kapitel @risiken)
 3. Verschlüsseltes lässt sich mit dem Schlüssel zurückverwandeln, ein Hash gar nicht. (Kapitel @kryptografie)
 4. Die digitale Signatur beweist Herkunft und Unversehrtheit. Die andere beschreibt ein bekanntes Angriffsmuster. (Kapitel @kryptografie und @ueberwachen)
 5. Ein geschlossener Port antwortet mit einer Ablehnung, der Rechner ist also da. Bei einem gefilterten Port kommt keine verwertbare Antwort. (Kapitel @nmap)
@@ -634,7 +634,7 @@ Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Un
 8. Fehlalarm: Es wird gemeldet, obwohl nichts ist. Übersehen: Es ist etwas, aber nichts wird gemeldet. (Kapitel @ueberwachen)
 9. CVE ist der Name einer Schwachstelle, CVSS eine Bewertung ihrer Schwere. (Kapitel @schwachstellen)
 10. Die Anmeldung klärt, *wer* jemand ist. Die Zugriffskontrolle klärt, *was* diese Person darf. (Kapitel @owasp)
-11. Der Schutzbedarf stuft ein, wie schlimm eine Verletzung wäre. Die Schutzklasse legt fest, wie gründlich der Datenträger vernichtet wird. (Kapitel @sicherheit-als-prozess)
+11. Der Schutzbedarf stuft ein, wie schlimm eine Verletzung wäre. Die Schutzklasse legt fest, wie gründlich der Datenträger vernichtet wird. (Kapitel @risiken)
 12. IT-Sicherheit schützt die Organisation und alle ihre Daten. Datenschutz schützt die Menschen, auf die sich Daten beziehen, auch vor der Organisation selbst. (Kapitel @datenschutz)
 
 </details>

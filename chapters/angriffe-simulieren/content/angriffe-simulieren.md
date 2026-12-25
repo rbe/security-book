@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du einen Test planen, seine Grenzen festlegen und belegen, ob Schutz und Erkennung wirken.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @nmap, @pf-betreiben, @systeme-haerten, @ueberwachen und @schwachstellen. Alle Prüfungen finden im Labor aus Kapitel @recht-und-labor statt. Für jedes andere Netz brauchst du zuerst die schriftliche Erlaubnis aus Abschnitt @die-schriftliche-erlaubnis.
+**Voraussetzungen:** Kapitel @labor, @nmap, @pf-betreiben, @systeme-haerten, @ueberwachen und @schwachstellen. Alle Prüfungen finden im Labor aus Kapitel @labor statt. Für jedes andere Netz brauchst du zuerst die schriftliche Erlaubnis aus Abschnitt @die-schriftliche-erlaubnis.
 
 > **Zum Stand:** Dieses Kapitel zeigt Planung, Nachweis und Bericht. Schritt-für-Schritt-Anleitungen zum Eindringen enthält es bewusst nicht: weder zum automatisierten Passwortraten noch zum Ausnutzen von Schwachstellen. Die Prüfungen in der Übung stammen aus früheren Kapiteln und wurden für dieses Kapitel nicht erneut ausgeführt. Der Testbericht in Abschnitt @der-testbericht ist ein erfundenes Beispiel.
 
@@ -40,7 +40,7 @@ Für die Frage der Chefin brauchst du keinen Exploit. Du musst nur annehmen, das
 
 > Versucht `web`, eine Verbindung zu `admin` aufzubauen, wird sie gesperrt, und innerhalb von fünf Minuten weiß Jonas davon.
 
-Der Satz enthält alles, was du brauchst: Ausgangspunkt, Verhalten, erwarteten Schutz, erwartete Erkennung und eine Frist. Hol dir die Behauptungen aus der Risikoliste (Kapitel @sicherheit-als-prozess) und beginne mit dem größten Risiko.
+Der Satz enthält alles, was du brauchst: Ausgangspunkt, Verhalten, erwarteten Schutz, erwartete Erkennung und eine Frist. Hol dir die Behauptungen aus der Risikoliste (Kapitel @risiken) und beginne mit dem größten Risiko.
 
 ### Umfang und Abbruchkriterien
 

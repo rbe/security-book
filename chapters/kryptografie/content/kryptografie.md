@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein TLS-Zertifikat prüfen, einen SSH-Zugang auf Schlüssel umstellen, ohne dich auszusperren, und entscheiden, wann Client-Zertifikate, GPG oder ein Sicherheitsschlüssel die richtige Wahl sind.
 
-**Voraussetzungen:** Kapitel @recht-und-labor und @netzwerk-und-kommandozeile. Für die Übungen brauchst du die Labormaschinen `admin`, `fw` und `web`. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
+**Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile. Für die Übungen brauchst du die Labormaschinen `admin`, `fw` und `web` aus Kapitel @labor, am Anfang von Teil III. Für Teil F der Übung brauchst du zusätzlich einen YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
 
 ## Die geänderte Kontonummer
 
@@ -27,7 +27,7 @@ $ echo 'Rechnung: 900 Euro' | sha256sum
 
 Aus dem Hash lassen sich die Daten nicht zurückrechnen, und es gelingt praktisch nicht, zwei verschiedene Eingaben mit demselben Ergebnis zu finden. Verwende SHA-256 oder neuer. Die älteren Verfahren MD5 und SHA-1 gelten als gebrochen und taugen höchstens noch, um zufällige Übertragungsfehler zu erkennen.
 
-Ein Hash beweist, *dass* sich etwas geändert hat, wenn du den richtigen Wert aus sicherer Quelle kennst. Er beweist nicht, *von wem* etwas stammt. Wer die Rechnung austauscht, kann auch den danebenstehenden Hash austauschen. Genau diese Lücke hatten wir in Kapitel @recht-und-labor beim Herunterladen von OpenBSD.
+Ein Hash beweist, *dass* sich etwas geändert hat, wenn du den richtigen Wert aus sicherer Quelle kennst. Er beweist nicht, *von wem* etwas stammt. Wer die Rechnung austauscht, kann auch den danebenstehenden Hash austauschen. Genau diese Lücke hatten wir in Kapitel @labor beim Herunterladen von OpenBSD.
 
 ### Symmetrische Verschlüsselung: ein Schlüssel für beide
 
@@ -63,7 +63,7 @@ signify: signature verification failed
 
 Hätte der Lieferant seine Rechnung signiert und hätte das Büro seinen öffentlichen Schlüssel gekannt, wäre der Betrug aufgefallen.
 
-Jetzt kannst du auch nachholen, was in Kapitel @recht-und-labor offenblieb. OpenBSD veröffentlicht eine signierte Liste der Prüfsummen. Der öffentliche Schlüssel für Version 8.0 liegt auf jedem OpenBSD-System dieser Version unter `/etc/signify/`:
+Jetzt kannst du auch nachholen, was in Kapitel @labor offenblieb. OpenBSD veröffentlicht eine signierte Liste der Prüfsummen. Der öffentliche Schlüssel für Version 8.0 liegt auf jedem OpenBSD-System dieser Version unter `/etc/signify/`:
 
 ```console
 $ signify -C -p /etc/signify/openbsd-80-base.pub -x SHA256.sig install80.iso

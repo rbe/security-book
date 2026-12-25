@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein Netz mit vielen Nutzergruppen, Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und die Trennung nachweisen.
 
-**Voraussetzungen:** Kapitel @sicherheit-als-prozess und @firewalls-planen bis @host-firewalls.
+**Voraussetzungen:** Kapitel @risiken und @firewalls-planen bis @host-firewalls.
 
 > **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1].
 
@@ -53,7 +53,7 @@ Aus der ersten Zeile folgt eine zweite Frage. In einem kleinen Netz fragst du: *
 
 ## Erst die Daten, dann das Netz
 
-Zeichne nicht als Erstes Zonen. Beginne mit der Frage aus Kapitel @sicherheit-als-prozess: Was ist uns wichtig? Dort hast du den **Schutzbedarf** mit zwei Stufen eingeteilt. Eine große Organisation unterscheidet feiner, damit nicht am Ende alles „hoch“ ist. Drei Stufen genügen. *Sehr hoch* ist dabei eine eigene Untergruppe von *hoch*, so bleibt die Einteilung mit Grundschutz++ verträglich:
+Zeichne nicht als Erstes Zonen. Beginne mit der Frage aus Kapitel @risiken: Was ist uns wichtig? Dort hast du den **Schutzbedarf** mit zwei Stufen eingeteilt. Eine große Organisation unterscheidet feiner, damit nicht am Ende alles „hoch“ ist. Drei Stufen genügen. *Sehr hoch* ist dabei eine eigene Untergruppe von *hoch*, so bleibt die Einteilung mit Grundschutz++ verträglich:
 
 | Stufe | Schaden bei Verlust oder Veröffentlichung | Beispiele |
 |---|---|---|

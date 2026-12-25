@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du für ein Netz mit drei Zonen eine
   Regelmatrix erstellen und jede Regel begründen.
-- **Prerequisites:** Kapitel @sicherheit-als-prozess, @netzwerk-und-kommandozeile und @nmap. Lege deine Risikoliste aus Kapitel @sicherheit-als-prozess bereit. Einen
+- **Prerequisites:** Kapitel @risiken, @netzwerk-und-kommandozeile und @nmap. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen
   Rechner brauchst du diesmal kaum.
 
 ## Opening scene
@@ -49,7 +49,7 @@ technology but the plan.
 
 ## Exercise
 Part A adds rule 6. Part B plans the own network with at most five zones. Part C compares it
-with the five risks from chapter @sicherheit-als-prozess. Part D plays devil's advocate.
+with the five risks from chapter @risiken. Part D plays devil's advocate.
 
 - Teil A: Labor (20 Minuten)
 - Teil B: Dein Netz (60 Minuten)

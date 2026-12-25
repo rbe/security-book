@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du Schwächen einer Webanwendung den zehn
   OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
-- **Prerequisites:** Kapitel @recht-und-labor, @kryptografie, @netzverkehr-analysieren und @ueberwachen. Geübt wird ausschließlich an der absichtlich
+- **Prerequisites:** Kapitel @labor, @kryptografie, @netzverkehr-analysieren und @ueberwachen. Geübt wird ausschließlich an der absichtlich
   verwundbaren Anwendung Juice Shop im Labor.
 
 ## Opening scene

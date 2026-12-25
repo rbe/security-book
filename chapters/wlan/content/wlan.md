@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @kryptografie, @nmap und @pf-einrichten. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt (access point, AP). Funk lässt sich im virtuellen Labor nicht nachbilden.
+**Voraussetzungen:** Kapitel @labor, @kryptografie, @nmap und @pf-einrichten. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt (access point, AP). Funk lässt sich im virtuellen Labor nicht nachbilden.
 
 ## Das Passwort an der Pinnwand
 

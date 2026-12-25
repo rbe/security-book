@@ -28,7 +28,7 @@ Die Reihenfolge ist nach Nutzen sortiert. Wer nach Schritt 3 aufhören muss, hat
 
 ### Schritt 1: Aktuell halten
 
-Die meisten erfolgreichen Angriffe auf Server nutzen bekannte Lücken, für die es längst eine Korrektur gibt. Zwischen Bekanntwerden und Ausnutzung liegen nach den Zahlen aus Kapitel @sicherheit-als-prozess oft nur noch Tage. Deshalb müssen Sicherheitsupdates von selbst laufen.
+Die meisten erfolgreichen Angriffe auf Server nutzen bekannte Lücken, für die es längst eine Korrektur gibt. Zwischen Bekanntwerden und Ausnutzung liegen nach den Zahlen aus Kapitel @risiken oft nur noch Tage. Deshalb müssen Sicherheitsupdates von selbst laufen.
 
 | System | Automatische Sicherheitsupdates |
 |---|---|
@@ -261,7 +261,7 @@ Was bleibt, sind zwei Lücken. Eine Erpressungssoftware, die Projektdaten nicht 
 
 ## E-Mail: Technik und eine Regel für Menschen
 
-Die Geschichte in Kapitel @sicherheit-als-prozess begann mit einem Mailanhang, und die beiden Risiken an der Spitze der Beispielliste kamen ebenfalls per Mail. Keine Firewall hält sie auf, denn E-Mail *soll* ja hereinkommen. Drei Maschen solltest du auseinanderhalten:
+Die Geschichte in Kapitel @risiken begann mit einem Mailanhang, und die beiden Risiken an der Spitze der Beispielliste kamen ebenfalls per Mail. Keine Firewall hält sie auf, denn E-Mail *soll* ja hereinkommen. Drei Maschen solltest du auseinanderhalten:
 
 | Masche | Was der Absender will | Was am besten hilft |
 |---|---|---|
@@ -355,7 +355,7 @@ Einmal im Jahr müssen alle eine Stunde lang Folien ansehen und unterschreiben. 
 
 Drei Sätze sollen am Ende sitzen: *Ich rufe zurück. Ich melde sofort. Ich bekomme dafür keinen Ärger.* Mehr behält ohnehin niemand.
 
-Führe eine Liste mit Datum, Thema und Namen. Wer unter das BSI-Gesetz fällt, braucht sie als Nachweis (Abschnitt @melden). Miss den Erfolg an der Zahl der Meldungen und nicht daran, wie wenige bei einer Probe klicken. Steigt sie nach einer Schulung, hat sie gewirkt.
+Führe eine Liste mit Datum, Thema und Namen. Wer unter das BSI-Gesetz fällt, braucht sie als Nachweis (Abschnitt @nis-2). Miss den Erfolg an der Zahl der Meldungen und nicht daran, wie wenige bei einer Probe klicken. Steigt sie nach einer Schulung, hat sie gewirkt.
 
 ### Wenn doch jemand geklickt hat
 
@@ -528,7 +528,7 @@ Wiederhole die Befehle vom Anfang und lege die zweite Liste neben die erste. Tra
 
 Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen sich Unterschiede ein. Halte die Schritte deshalb in einem Skript oder in einem Werkzeug wie **Ansible** fest. Das hat drei Vorteile: Alle Systeme sind gleich, die Änderungen liegen in der Versionsverwaltung, und nach einem Vorfall baust du neu auf, statt zu reparieren. Die Hochschule in der Fallstudie nennt genau das als einen Grund, warum manches schnell wieder lief.
 
-Ein kleiner Anfang ist die Vorlage aus Kapitel @recht-und-labor. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
+Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
 ## Übung: Vorher und nachher
 

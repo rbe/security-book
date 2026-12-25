@@ -217,7 +217,7 @@ Die zweite Freigabe hat Helga nie erteilt. Über die erste streitet Mira noch mi
 
 Damit endet der erste Teil. Such dir im Kalender zwei Sonntage im Jahr aus, an denen du die Karte, die Sicherung und die Berechtigungen der Apps prüfst. Viel mehr verlangt der Alltag nicht.
 
-Am Montag erzählt Mira die Geschichte im Büro. Die Chefin hört zu und fragt dann Jonas: „Haben wir eigentlich auch so eine Karte?“ Jonas sieht zum Drucker. Für alle, die sich diese Frage auch gefallen lassen müssen, beginnt mit Kapitel @sicherheit-als-prozess der zweite Teil.
+Am Montag erzählt Mira die Geschichte im Büro. Die Chefin hört zu und fragt dann Jonas: „Haben wir eigentlich auch so eine Karte?“ Jonas sieht zum Drucker. Für alle, die sich diese Frage auch gefallen lassen müssen, beginnt mit Kapitel @risiken der zweite Teil.
 
 ## Quellen {-}
 

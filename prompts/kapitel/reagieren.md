@@ -5,7 +5,7 @@ Read Part A and step 3 of `../buch.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der
   richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den
   Notbetrieb und einen Jahresplan.
-- **Prerequisites:** Kapitel @sicherheit-als-prozess, @pf-betreiben, @systeme-haerten und @ueberwachen.
+- **Prerequisites:** Kapitel @risiken, @pf-betreiben, @systeme-haerten und @ueberwachen.
 
 ## Opening scene
 Friday, 16:40. The alarm from chapter @ueberwachen appears on Jonas's phone: a connection from the
@@ -30,9 +30,7 @@ things: switch off, update, delete, hope.
 - Melden
   A table with recipient, trigger and deadline (DSGVO 72 hours, BSI-Gesetz 24 and 72 hours
   and one month, insurance, partners).
-  - NIS-2: mehr als melden
-    The ten points of § 30 (2) BSIG with the chapter that covers each, and what § 38 asks of
-    the management. Say where the book covers a point only in part.
+  Who falls under the BSI-Gesetz and what else it asks is in section @nis-2; only point there.
   - Anzeige
     Police contact points (ZAC).
   - Lösegeld
@@ -83,8 +81,7 @@ Germany and are no legal advice.
 
 ## New terms
 Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence
-preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation),
-NIS-2 (NIS 2 Directive).
+preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation).
 
 ## Sources
 - NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
@@ -93,6 +90,3 @@ NIS-2 (NIS 2 Directive).
 - Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
 - BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
 - BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
-- BSI-Gesetz, § 28 Besonders wichtige Einrichtungen und wichtige Einrichtungen, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
-- BSI-Gesetz, § 30 Risikomanagementmaßnahmen, <https://www.gesetze-im-internet.de/bsig_2025/__30.html>
-- BSI-Gesetz, § 38 Pflichten der Geschäftsleitung, <https://www.gesetze-im-internet.de/bsig_2025/__38.html>

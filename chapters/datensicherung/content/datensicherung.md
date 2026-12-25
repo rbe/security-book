@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du eine Datensicherung bauen, die ein Einbrecher auf dem Server nicht löschen kann, und beweisen, dass sich daraus alles wiederherstellen lässt.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @kryptografie, @pf-einrichten und @systeme-haerten.
+**Voraussetzungen:** Kapitel @labor, @kryptografie, @pf-einrichten und @systeme-haerten.
 
 > **Zum Stand:** Alle Befehle zwischen `web`, `tresor` und `fern` liefen im Dezember 2026 auf Debian 13 mit restic 0.18.0, rest-server 0.13.0 und rsync 3.5.0, allerdings in Containern und ohne die Firewall dazwischen. Die Befehle für ganze Maschinen liefen mit Proxmox VE 9.3 in einem Container, mit einer Testplatte statt eines echten Servers.
 

@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du Konten an einer Stelle verwalten, Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz öffnet, und beides nachweisen.
 
-**Voraussetzungen:** Kapitel @recht-und-labor, @kryptografie, @systeme-haerten und @datensicherung.
+**Voraussetzungen:** Kapitel @labor, @kryptografie, @systeme-haerten und @datensicherung.
 
 > **Zum Stand:** Die Domäne, die Anmeldungen und alle Gegenproben liefen im Dezember 2026 mit Samba 4.22 auf Debian 13, mit drei Rechnern in Containern. Die Angaben zu Windows und zu Microsoft Entra ID stammen aus der Dokumentation von Microsoft und wurden nicht ausprobiert.
 
@@ -131,7 +131,7 @@ Account lockout threshold (attempts): 0
 ...
 ```
 
-Sieben Zeichen sind zu wenig, und beliebig viele Rateversuche sind zu viele. Der Wechsel alle 42 Tage führt zu „Sommer2026!“ und danach zu „Herbst2026!“ (siehe Kapitel @sicherheit-als-prozess). Besser sind lange Passwörter, die bleiben dürfen, und eine Bremse:
+Sieben Zeichen sind zu wenig, und beliebig viele Rateversuche sind zu viele. Der Wechsel alle 42 Tage führt zu „Sommer2026!“ und danach zu „Herbst2026!“ (siehe Kapitel @risiken). Besser sind lange Passwörter, die bleiben dürfen, und eine Bremse:
 
 ```console
 konten# samba-tool domain passwordsettings set --min-pwd-length=12 --max-pwd-age=0 \

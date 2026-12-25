@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und zu jedem die Maßnahme finden, die ihn aufhält.
 
-**Voraussetzungen:** Kapitel @sicherheit-als-prozess, @netzwerk-und-kommandozeile und @kryptografie. Für Teil B der Übung brauchst du die Labormaschinen `admin` und `fw` aus Kapitel @recht-und-labor.
+**Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile und @kryptografie. Für Teil B der Übung brauchst du die Labormaschinen `admin` und `fw` aus Kapitel @labor, am Anfang von Teil III.
 
 > **Zum Stand:** Dieses Kapitel erklärt, wie Angriffe funktionieren, damit du sie erkennst und abwehrst. Anleitungen zum Durchführen enthält es nicht. Die Ausgaben in den Abschnitten @angriffe-auf-den-weg und @angriffe-auf-programme stammen aus eigenen Versuchen unter Linux. `arp -a` und `ifconfig` wurden für dieses Kapitel nicht erneut ausgeführt.
 
@@ -342,7 +342,7 @@ Wiederhole das zu Hause oder im Büro mit deinem eigenen Rechner und deinem Rout
 | DDoS              |             |                 |                 |           |
 ```
 
-Übertrage die leeren Felder als Risiken in deine Liste aus Kapitel @sicherheit-als-prozess.
+Übertrage die leeren Felder als Risiken in deine Liste aus Kapitel @risiken.
 
 <details>
 <summary>Lösungshinweise</summary>

@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz
   einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
-- **Prerequisites:** Kapitel @recht-und-labor, @kryptografie, @nmap und @pf-einrichten. Für die Übung brauchst du einen **eigenen**
+- **Prerequisites:** Kapitel @labor, @kryptografie, @nmap und @pf-einrichten. Für die Übung brauchst du einen **eigenen**
   WLAN-Zugangspunkt. Funk lässt sich im virtuellen Labor nicht nachbilden.
 
 ## Opening scene
