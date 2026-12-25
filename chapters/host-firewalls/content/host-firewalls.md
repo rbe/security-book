@@ -219,7 +219,7 @@ Host-Firewall, Profil, Gruppenrichtlinie, Laterale Bewegung. Kurze Erklärungen 
 
 ### Ausblick
 
-Im Büro schützt sich jetzt jeder Rechner auch vor seinem Nachbarn. Was er sonst noch braucht, nämlich Updates, enge Rechte und eine Kopie an einem anderen Ort, steht in den Kapiteln @systeme-haerten und @datensicherung. Willst du die Netze selbst mit einer eigenen Firewall trennen, beginnt der Weg dorthin in Kapitel @labor.
+Im Büro schützt sich jetzt jeder Rechner auch vor seinem Nachbarn. Was er sonst noch braucht, nämlich Updates, enge Rechte und eine Kopie an einem anderen Ort, steht in den Kapiteln @arbeitsplaetze und @sicherung-buero. Willst du die Netze selbst mit einer eigenen Firewall trennen, beginnt der Weg dorthin in Kapitel @labor.
 
 ## Quellen {-}
 

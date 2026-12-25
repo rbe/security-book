@@ -170,6 +170,33 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: netz-und-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
 - Umfang: 7 Seiten
 
+### Arbeitsplätze, E-Mail und Konten
+- Datei: chapters/arbeitsplaetze/content/arbeitsplaetze.md
+- Lernziel: Der Leser kann Arbeitsplätze und Telefone eines kleinen Büros absichern und es gegen betrügerische E-Mails wappnen.
+- Inhalte: Windows (Rechte, Virenschutz, Office, BitLocker, Updates), Macs; Diensttelefon und eigenes Telefon mit Arbeitsprofil, Telefonregel; Rechte auf gemeinsamen Laufwerken; SPF, DKIM, DMARC, Rückrufregel, kurze Übungen; Konten bei Domain- und Mailanbietern
+- Voraussetzungen: Kapitel @kryptografie, @haeufige-angriffe, @host-firewalls
+- Übung: Einen Rechner vorher und nachher messen, ein Telefon trennen, Schreibrechte ausprobieren, SPF und DMARC abfragen, die Tabelle der Konten ausfüllen
+- Diagramme: keines, weil Tabellen den Rundgang besser abbilden
+- Umfang: 18 Seiten
+
+### Datensicherung im kleinen Büro
+- Datei: chapters/sicherung-buero/content/sicherung-buero.md
+- Lernziel: Der Leser hat drei Kopien der Bürodaten, eine davon in einem anderen Haus, und hat daraus etwas zurückgeholt.
+- Inhalte: 3-2-1-0, RPO und RTO, RAID ist keine Sicherung, NAS holt über eine Freigabe nur zum Lesen, zwei USB-Platten mit `restic`, Onlinespeicher, Rücksicherung, Meldung jede Nacht
+- Voraussetzungen: Kapitel @netzwerk-und-kommandozeile, @arbeitsplaetze
+- Übung: Auf dem eigenen Rechner einen Ordner sichern, beschädigen, den letzten guten Stand finden und mit Prüfsummen beweisen
+- Diagramme: drei-orte.svg zeigt, wer wo holt und welche Platte wohin wandert
+- Umfang: 11 Seiten
+
+### Wo anfangen, und was im Notfall
+- Datei: chapters/notfall/content/notfall.md
+- Lernziel: Der Leser weiß, womit er in einem gewachsenen Büronetz anfängt, und besitzt Notfallkarte, Notbetriebsplan und Kalender.
+- Inhalte: erste Woche, erster Monat, erstes Vierteljahr; die erste Viertelstunde im Notfall; Meldepflichten, Anzeige, Lösegeld, Reden; Notfallkarte; Notbetrieb, USV; Kalender mit allen Prüfungen aus Teil II
+- Voraussetzungen: Kapitel @risiken, @arbeitsplaetze, @sicherung-buero
+- Übung: Einen Vorfall am Tisch durchspielen, die Notfallkarte ausfüllen, einen Tag ohne Server planen
+- Diagramme: keines, weil Karte und Tabellen gedruckt werden
+- Umfang: 11 Seiten
+
 ### Vorgaben für größere Vorhaben
 - Datei: chapters/vorgaben/content/vorgaben.md
 - Lernziel: Der Leser kann begründen, welche Vorgaben für ein Vorhaben gelten, Risiken für Organisation und Menschen gemeinsam analysieren und prüfbare Maßnahmen ableiten.
@@ -260,32 +287,32 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: campus-zonen.svg zeigt Zonen und erlaubte Wege, weil sie als Text nicht mehr überschaubar sind; anker.svg zeigt, wer welchen Teil des Regelwerks pflegt; angriffsweg.svg zeigt den Weg der Fallstudie und die Stellen, an denen eine Trennung ihn unterbricht
 - Umfang: 34 Seiten
 
-### Systeme härten
+### Server härten
 - Datei: chapters/systeme-haerten/content/systeme-haerten.md
-- Lernziel: Der Leser kann ein System nach einer Checkliste härten und die Verbesserung messen.
-- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Konten bei Domain- und Mailanbietern, Prüfung mit Lynis, Host-Firewall auf Servern mit `nft` und `firewall-cmd`, Windows-Arbeitsplätze (Rechte, Virenschutz, BitLocker, LAPS), Besonderheiten je System [PRÜFEN]
+- Lernziel: Der Leser kann einen Server nach einer Checkliste härten und die Verbesserung messen.
+- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Prüfung mit Lynis, Host-Firewall auf Servern mit `nft` und `firewall-cmd`, Freigabe mit Gruppenrechten (Samba), Besonderheiten je System [PRÜFEN]
 - Voraussetzungen: Kapitel @schluessel-und-zertifikate, @host-firewalls, @pf-einrichten
 - Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen; auf `gast` mit nftables nur SSH aus dem LAN erlauben und aus zwei Zonen messen
 - Diagramme: angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
-- Umfang: 16 Seiten
+- Umfang: 12 Seiten
 
-### Datensicherung und Rücksicherung
+### Datensicherung, die niemand löschen kann
 - Datei: chapters/datensicherung/content/datensicherung.md
 - Lernziel: Der Leser kann eine Datensicherung bauen, die ein Einbrecher auf dem Server nicht löschen kann, und die Rücksicherung beweisen.
-- Inhalte: 3-2-1-0, holen statt bringen, Konto mit nur lesendem Befehl (`rrsync`), Versionen mit `restic`, zweite Kopie mit `rest-server` (nur Hinzufügen), Rücksicherung in drei Stufen, Datenbanken, ganze Maschinen mit `vzdump`
-- Voraussetzungen: Kapitel @labor, @kryptografie, @pf-einrichten, @systeme-haerten
+- Inhalte: holen statt bringen, Konto mit nur lesendem Befehl (`rrsync`), Versionen mit `restic`, zweite Kopie mit `rest-server` (nur Hinzufügen), Rücksicherung ganzer Server, Datenbanken, ganze Maschinen mit `vzdump`
+- Voraussetzungen: Kapitel @labor, @sicherung-buero, @schluessel-und-zertifikate, @pf-einrichten, @systeme-haerten
 - Übung: Sicherung zwischen `web`, `tresor` und `fern` aufbauen, Daten zerstören, wiederherstellen und das Löschen der zweiten Kopie vergeblich versuchen
 - Diagramme: sicherungsweg.svg zeigt, wer sich bei wem anmeldet und welche Wege es nicht gibt
-- Umfang: 14 Seiten
+- Umfang: 13 Seiten
 
 ### Zentrale Anmeldung und Administratorkonten
 - Datei: chapters/zentrale-anmeldung/content/zentrale-anmeldung.md
 - Lernziel: Der Leser kann Konten zentral verwalten und Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz öffnet.
-- Inhalte: Verzeichnisdienst, LDAP, Kerberos, Active Directory, Entra ID; Ebenenmodell; Domäne mit Samba, Beitritt mit eigenem Konto, Anmeldung nach Gruppen; SSH-Schlüssel als Lücke; Notfallkonto, Sicherung der Domäne, Alarme; Proxmox mit persönlichen Konten
+- Inhalte: Verzeichnisdienst, LDAP, Kerberos, Active Directory, Entra ID; Ebenenmodell; Domäne mit Samba, Beitritt mit eigenem Konto, Anmeldung nach Gruppen; SSH-Schlüssel als Lücke; Notfallkonto, Sicherung der Domäne, Alarme; Proxmox mit persönlichen Konten; LAPS
 - Voraussetzungen: Kapitel @labor, @kryptografie, @systeme-haerten, @datensicherung
 - Übung: Domäne mit zwei Rechnern aufbauen, falsche Anmeldungen nachweislich ablehnen, ein Konto trotz SSH-Schlüssel wirksam sperren, den Ausfall überstehen
 - Diagramme: ebenen.svg zeigt, welches Konto sich auf welcher Ebene anmelden darf
-- Umfang: 14 Seiten
+- Umfang: 13 Seiten
 
 ### Überwachen und erkennen
 - Datei: chapters/ueberwachen/content/ueberwachen.md
@@ -327,11 +354,11 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Reagieren und verbessern
 - Datei: chapters/reagieren/content/reagieren.md
 - Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
-- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldepflichten [PRÜFEN]; Notfallkontakte; Notbetrieb; Einstieg in ein gewachsenes Netz; wiederkehrende Prüfungen
-- Voraussetzungen: Kapitel @risiken, @pf-betreiben, @systeme-haerten, @ueberwachen
-- Übung: Einen Vorfall am Tisch durchspielen und daraus eine einseitige Notfallkarte erstellen
+- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldung nach dem BSI-Gesetz; Regelwerk für den Notfall; wiederkehrende Prüfungen für Server und Firewall
+- Voraussetzungen: Kapitel @notfall, @pf-betreiben, @systeme-haerten, @ueberwachen
+- Übung: Einen Vorfall am Tisch durchspielen; ein Regelwerk für den Notfall schreiben und im Labor laden
 - Diagramme: ablauf.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
-- Umfang: 12 Seiten
+- Umfang: 8 Seiten
 
 ### Glossar
 - Datei: chapters/glossar/content/glossar.md
@@ -342,7 +369,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 552 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 582 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -360,18 +387,20 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | OWASP | @owasp |
 | Schutzziele, Schutzbedarf, Schutzklassen | @risiken, @hochschulnetz |
 | Grundschutz++, NIS-2 | @vorgaben |
-| Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz, @vorgaben (DSFA); Meldepflichten in @reagieren |
+| Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz, @vorgaben (DSFA); Meldepflichten in @notfall und @reagieren |
 | TLS-Client-Zertifikate, GPG, YubiKey | @kryptografie, @schluessel-und-zertifikate |
 | Firewall: Konzepte und Planung | @firewalls-planen, @hochschulnetz |
 | Firewall: Einrichtung | @pf-einrichten, @hochschulnetz |
 | Firewall: Betrieb | @pf-betreiben, @hochschulnetz |
 | Firewall: Kommandozeile | @pf-einrichten, @pf-betreiben, @hochschulnetz (OpenBSD), @host-firewalls (Linux, Windows, macOS), @systeme-haerten (Server) |
-| Datensicherung | @fotos-weg (zu Hause), @datensicherung |
+| Datensicherung | @fotos-weg (zu Hause), @sicherung-buero (Büro), @datensicherung (Server) |
+| Arbeitsplätze, Telefone, E-Mail | @arbeitsplaetze |
+| Wo anfangen, Notfall, Notbetrieb | @ist-passiert (zu Hause), @notfall (Büro), @reagieren (Server) |
 | Zentrale Anmeldung | @zentrale-anmeldung |
 | VPN | @vpn, @hochschulnetz |
 | WLAN | @pinnwand (zu Hause), @wlan, @hochschulnetz |
 | Komplexe Netze (Hochschule) | @hochschulnetz |
-| Kommandozeile Linux, Windows, macOS | @netzwerk-und-kommandozeile, @host-firewalls, @systeme-haerten |
+| Kommandozeile Linux, Windows, macOS | @netzwerk-und-kommandozeile, @host-firewalls, @arbeitsplaetze, @systeme-haerten |
 | SVG-Diagramme | @nichts-zu-holen bis @reagieren |
 
 ## 3. Getroffene Entscheidungen
@@ -380,7 +409,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel @schwachstellen.
 3. **pf auf macOS:** nur im Vergleich, `socketfilterfw` steht im Vordergrund.
 4. **Laborplattform:** Proxmox VE für virtuelle Maschinen, Podman für Container.
-5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Cloud und Mobilgeräte kommen mit den neuen Kapiteln in Teil I und II dazu.
+5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Mobilgeräte stehen in @dein-telefon und @arbeitsplaetze, die Cloud folgt mit einem eigenen Kapitel in Teil II.
 6. **Reihenfolge:** erst Risiken, Recht und Datenschutz, dann Technik. Das gilt je Teil: Teil II beginnt mit den Kapiteln @risiken bis @datenschutz, Teil III mit @vorgaben und @labor.
 7. **Große Netze:** eigenes Kapitel @hochschulnetz statt einer Erweiterung von Kapitel @host-firewalls.
 8. **Anrede:** du.
@@ -415,17 +444,20 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @vpn:** VPN (virtual private network), Tunnel (tunnel), WireGuard (WireGuard), IPsec (IPsec), IKEv2 (Internet Key Exchange), Fernzugang (remote access), Standortkopplung (site-to-site VPN), Geteilter Tunnel (split tunneling), Mehr-Faktor-Authentisierung (multi-factor authentication)
 - **Kapitel @wlan:** Portweiterleitung (port forwarding), UPnP (Universal Plug and Play), Zugangspunkt (access point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access 3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), SSID (service set identifier), Falscher Zugangspunkt (evil twin)
 - **Kapitel @host-firewalls:** Host-Firewall (host-based firewall), Profil (firewall profile), Gruppenrichtlinie (Group Policy), Laterale Bewegung (lateral movement)
+- **Kapitel @arbeitsplaetze:** Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), BYOD (bring your own device), Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM))
+- **Kapitel @sicherung-buero:** 3-2-1-Regel (3-2-1 rule), RPO (recovery point objective), RTO (recovery time objective), Deduplizierung (deduplication), Rücksicherung (restore), RAID (redundant array of independent disks), NAS (network attached storage)
+- **Kapitel @notfall:** Notbetrieb (fallback operation), USV (uninterruptible power supply)
 - **Kapitel @hochschulnetz:** 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User Service), VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ, Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
-- **Kapitel @systeme-haerten:** nftables, Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid), Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), LAPS (Local Administrator Password Solution)
-- **Kapitel @datensicherung:** 3-2-1-Regel (3-2-1 rule), Deduplizierung (deduplication), Nur-Hinzufügen (append-only), Rücksicherung (restore)
-- **Kapitel @zentrale-anmeldung:** Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory), Kerberos (Kerberos), Ebenenmodell (tier model), Notfallkonto (break-glass account)
+- **Kapitel @systeme-haerten:** nftables (nftables), Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid)
+- **Kapitel @datensicherung:** Nur-Hinzufügen (append-only)
+- **Kapitel @zentrale-anmeldung:** LAPS (Local Administrator Password Solution), Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory, AD), Kerberos (Kerberos), Ebenenmodell (tier model), Notfallkonto (break-glass account)
 - **Kapitel @ueberwachen:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
 - **Kapitel @schwachstellen:** CVE (CVE), EUVD (European Vulnerability Database), CVSS (CVSS), KEV (Known Exploited Vulnerabilities), EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel @owasp:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
 - **Kapitel @angriffe-simulieren:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
-- **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned), Notbetrieb (fallback operation)
+- **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
 
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe (Kapitel @risiken), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), SSID (Kapitel @wlan), RADIUS (Kapitel @hochschulnetz), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @datensicherung), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu GPG und YubiKey (Kapitel @kryptografie), Begriffe zu Client-Zertifikaten (Kapitel @schluessel-und-zertifikate), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
+- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe (Kapitel @risiken), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), SSID (Kapitel @wlan), RADIUS (Kapitel @hochschulnetz), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @sicherung-buero), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu GPG und YubiKey (Kapitel @kryptografie), Begriffe zu Client-Zertifikaten (Kapitel @schluessel-und-zertifikate), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
 
 ## 5. Werkzeuge
 
@@ -441,7 +473,7 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [PRÜFEN] | [PRÜFEN] | @kryptografie, @schluessel-und-zertifikate |
 | GnuPG (gpg) | Kryptografie | Dateien und E-Mails verschlüsseln und signieren | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | @kryptografie |
 | ykman | Kryptografie | YubiKey einrichten | [PRÜFEN] | [PRÜFEN] | @schluessel-und-zertifikate |
-| restic, rest-server | Datensicherung | Verschlüsselte Versionen, zweite Kopie nur zum Hinzufügen | Linux, Windows, macOS, OpenBSD; hier Debian | BSD | @datensicherung |
+| restic, rest-server | Datensicherung | Verschlüsselte Versionen, zweite Kopie nur zum Hinzufügen | Linux, Windows, macOS, OpenBSD; hier Debian | BSD | @sicherung-buero, @datensicherung |
 | Samba | Anmeldung | Domänencontroller, Freigaben | Linux | GPL | @systeme-haerten, @zentrale-anmeldung |
 | pflog, pflogd | Überwachung | Entscheidungen von pf aufzeichnen | OpenBSD | [PRÜFEN] | @pf-betreiben |
 | syslogd | Überwachung | Protokolle sammeln | OpenBSD; Linux mit Varianten [PRÜFEN] | [PRÜFEN] | @ueberwachen |

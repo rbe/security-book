@@ -1,10 +1,10 @@
 # Reagieren und verbessern
 
-**Lernziel:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der richtigen Reihenfolge handeln und besitzt eine Notfallkarte, einen Plan für den Notbetrieb und einen Jahresplan.
+**Lernziel:** Nach diesem Kapitel kannst du bei einem Sicherheitsvorfall in der richtigen Reihenfolge handeln und hast einen Jahresplan, der alle Prüfungen eines größeren Netzes zusammenfasst.
 
-**Voraussetzungen:** Kapitel @risiken, @pf-betreiben, @systeme-haerten und @ueberwachen.
+**Voraussetzungen:** Kapitel @notfall, @pf-betreiben, @systeme-haerten und @ueberwachen. Die Notfallkarte, die Meldepflichten und der Notbetrieb aus Kapitel @notfall gelten auch hier. Dieses Kapitel ergänzt, was die Technik in einem Netz mit Servern und Zonen tut.
 
-> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
+> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, auch das Regelwerk für den Notfall mit Messungen aus drei Zonen, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
 
 ## Freitag, 16:40 Uhr
 
@@ -132,180 +132,82 @@ Die **Nachbereitung** (lessons learned) findet innerhalb von zwei Wochen statt, 
 
 Gesucht werden Ursachen, keine Schuldigen. „Der Mitarbeiter hat geklickt“ ist keine Ursache. „Ein Klick genügte, um an alle Projektdaten zu kommen“ ist eine. Die Hochschule aus Kapitel @hochschulnetz hat ihren Bericht sogar veröffentlicht. Davon haben alle etwas, auch dieses Buch.
 
-## Melden
+## Melden, wenn das BSI-Gesetz gilt {#melden}
 
-Manche Meldungen sind Pflicht und haben kurze Fristen. Die Uhr läuft ab dem Moment, in dem du davon *weißt*, nicht erst, wenn alles aufgeklärt ist.
+Wen jede Organisation benachrichtigt, steht in Abschnitt @wen-du-anrufst-und-was-du-meldest: Datenschutzaufsicht, Betroffene, Versicherung, Vertragspartner. Für wichtige und besonders wichtige Einrichtungen nach dem BSI-Gesetz kommt bei erheblichen Vorfällen eine zweite Uhr hinzu (§ 32 BSIG) [2]:
 
-| Wem | Wann | Frist |
-|---|---|---|
-| **Datenschutzaufsicht** des Bundeslandes | Personenbezogene Daten sind betroffen, und ein Risiko für die Menschen ist nicht unwahrscheinlich (Art. 33 DSGVO) | unverzüglich, möglichst binnen 72 Stunden |
-| **Betroffene Personen** | Das Risiko für sie ist voraussichtlich hoch (Art. 34 DSGVO) | unverzüglich |
-| **BSI** | Nur wichtige und besonders wichtige Einrichtungen nach dem BSI-Gesetz, bei erheblichen Vorfällen (§ 32 BSIG) [6] | Erstmeldung binnen 24 Stunden, Meldung binnen 72 Stunden, Abschluss spätestens einen Monat danach |
-| **Versicherung** | Wenn eine Cyberversicherung besteht | laut Vertrag, oft sofort |
-| **Vertragspartner** | Wenn deren Daten betroffen sind | laut Vertrag |
+| Meldung an das BSI | Frist ab Kenntnis |
+|---|---|
+| Erstmeldung | 24 Stunden |
+| Meldung mit einer ersten Bewertung | 72 Stunden |
+| Abschlussmeldung | spätestens einen Monat nach der Meldung |
 
-Auch eine Verschlüsselung durch Erpresser ist eine Datenschutzverletzung, selbst wenn nichts abgeflossen ist, denn die Daten sind nicht mehr verfügbar. Fehlen dir innerhalb der 72 Stunden noch Einzelheiten, melde, was du weißt, und reiche den Rest nach [2]. Begründe schriftlich, wenn du *nicht* meldest. Die EU verhandelt über eine längere Frist und eine höhere Schwelle für die Meldung. Beschlossen ist das nicht, es gelten die 72 Stunden (Kapitel @datenschutz).
+Wer erfasst ist und was außer der Meldung noch verlangt wird, steht in Abschnitt @nis-2. Kläre das heute und trage das Ergebnis in die Notfallkarte ein.
 
-Ob deine Organisation unter das BSI-Gesetz fällt, klärst du am besten heute und nicht am Tag des Vorfalls. Wer erfasst ist und was außer der Meldung noch verlangt wird, steht in Abschnitt @nis-2.
+Beide Meldungen fragen nach Dingen, die nur die Technik weiß: seit wann, welche Systeme, welche Daten, was wurde getan. Schreib deshalb das Protokoll aus Schritt 1 so, dass die Leitung daraus abschreiben kann.
 
-### Anzeige
+### Was auf der Karte dazukommt
 
-Die Polizeien der Länder und des Bundes haben **Zentrale Ansprechstellen Cybercrime** (ZAC) für Unternehmen und Einrichtungen [3]. Ruf früh an. Die Fachleute dort beraten auch dabei, welche Spuren zu sichern sind.
-
-### Lösegeld
-
-Die Polizei rät ausdrücklich davon ab, zu zahlen [4]. Eine Zahlung garantiert weder den Schlüssel noch das Schweigen der Täter, und sie bezahlt den nächsten Angriff. Die Entscheidung trifft die Leitung, nicht die Technik, und zwar nach Rücksprache mit Polizei und Rechtsberatung. Wer eine geprobte Rücksicherung hat, muss sie gar nicht erst treffen.
-
-## Reden
-
-Während die Technik arbeitet, fragt der Rest der Welt. Bestimme *eine* Person, die spricht. Für sie gilt:
-
-- **Sage, was du weißt, was du nicht weißt und wann du dich wieder meldest.** Und melde dich dann.
-- **Keine Vermutungen** über Täter oder Ausmaß.
-- **Zuerst die eigenen Leute.** Sie bekommen die Anrufe.
-
-Ein Entwurf für den ersten Tag, den du an deine Organisation anpasst:
+In einem Netz mit eigener Firewall bekommt die Karte aus Abschnitt @die-notfallkarte drei Zeilen mehr:
 
 ```text
-Seit heute Nachmittag sind Teile unserer IT aus Sicherheitsgründen
-abgeschaltet. Wir untersuchen einen möglichen Angriff.
-Bitte schaltet eure Rechner nicht aus und nicht neu ein und
-schließt keine USB-Speicher an.
-Telefonisch sind wir erreichbar. Projektfristen klären wir einzeln.
-Nächste Nachricht: morgen, 10 Uhr, auch wenn es nichts Neues gibt.
+   Server:      Tabelle <gesperrt> auf fw + Netzkarte trennen
+   Zonen:       Regelwerk "Notfall" laden: ______________
+   Sammelstelle: NICHT abschalten, Löschfrist anhalten
 ```
 
-## Die Notfallkarte
-
-Ein Handbuch von 60 Seiten liest am Freitagabend niemand. Eine Seite schon. Sie hängt **ausgedruckt** neben dem Netzschrank und liegt bei den Verantwortlichen zu Hause, denn eine Datei auf dem verschlüsselten Server hilft nicht. Für alle Mitarbeitenden bietet das BSI eine fertige IT-Notfallkarte an, in die du nur noch eine Telefonnummer einträgst [5].
-
-Die Karte für die Technik sieht so aus:
+Das Regelwerk für die mittlere Zeile bereitest du an einem ruhigen Tag vor. Es lässt nichts mehr zwischen den Zonen durch. Übrig bleiben dein Zugang zur Firewall und deren eigene Protokolle für die Sammelstelle:
 
 ```text
-NOTFALLKARTE IT                              Stand: ____________
+# /etc/pf.notfall auf fw: nichts zwischen den Zonen
+lan   = "vio0"
+admin = "10.10.10.10"
+wacht = "10.10.10.20"
 
-1. RUHE. Protokoll beginnen: Uhrzeit, Beobachtung, Name.
-2. ANRUFEN (nicht mailen):
-   Technik:     ______________   Vertretung: ______________
-   Leitung:     ______________   Vertretung: ______________
-3. TRENNEN, NICHT AUSSCHALTEN.
-   Server:      Tabelle <gesperrt> + Netzkarte trennen
-   Internet:    Stecker mit ROTEM Aufkleber
-   Sicherung:   Stecker mit BLAUEM Aufkleber
-   Läuft eine Verschlüsselung: alles sofort trennen.
-4. NICHTS löschen, nichts neu installieren, nichts bezahlen.
-5. HILFE:
-   Dienstleister für Vorfälle: ______________ Vertrag: ______
-   ZAC der Landespolizei:      ______________
-   Versicherung:               ______________ Nr.: __________
-6. FRISTEN ab jetzt:
-   24 Std. BSI (falls betroffen)   72 Std. Datenschutzaufsicht
-7. ZUGANGSDATEN für den Notfall: versiegelter Umschlag, Ort: ____
+set block-policy drop
+set skip on lo
+
+block log all
+pass in  on $lan inet proto tcp from $admin to ($lan) port 22
+pass out on $lan inet proto tcp to $wacht port 514
 ```
 
-Denke rechtzeitig an die Zugangsdaten. Liegen alle Passwörter im Passwortmanager und der Passwortmanager auf einem betroffenen Server, steht ihr vor der Tür. Ein versiegelter Umschlag im Tresor löst das Problem.
+Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende sie für das Gastnetz und die DMZ, in beide Richtungen:
 
-## Arbeiten, während die IT steht
+```console
+# pfctl -nf /etc/pf.notfall && pfctl -f /etc/pf.notfall
+# pfctl -k 10.10.20.0/24
+# pfctl -k 0.0.0.0/0 -k 10.10.20.0/24
+# pfctl -k 10.10.30.0/24
+# pfctl -k 0.0.0.0/0 -k 10.10.30.0/24
+```
 
-Die Technik braucht für den Neuaufbau Tage. In der Zwischenzeit klingelt das Telefon, der Bauantrag muss am Mittwoch beim Amt sein, und am Monatsende wollen alle ihr Gehalt. **Notbetrieb** (fallback operation) heißt: Die wichtigste Arbeit geht ohne den Server weiter, langsamer und mit Papier.
-
-Das kann die Technik nicht allein planen, denn sie weiß nicht, welche Arbeit warten kann. Setz dich mit der Leitung und je einer Person aus jedem Bereich zusammen und fülle diese Tabelle aus. Beim Planungsbüro sieht sie so aus:
-
-| Dienst | Längster erträglicher Ausfall | Bis dahin so | Wiederherstellen als |
-|---|---|---|---|
-| Telefon | 1 Stunde | Rufumleitung auf zwei Mobiltelefone, beim Anbieter einschaltbar | 1. |
-| E-Mail | 1 Tag | Notfallpostfach bei einem anderen Anbieter, Adresse steht auf der Karte | 2. |
-| Projektdaten | 2 Tage | Pläne der laufenden Wettbewerbe liegen als PDF auf einem verschlüsselten Datenträger im Tresor, jeden Freitag erneuert | 3. |
-| Zeichenprogramm | 3 Tage | Zwei Notebooks mit eigener Lizenz, die nicht im Netz hängen | 4. |
-| Gehälter | bis zum 27. des Monats | Mit Bank und Steuerbüro vorab vereinbart: Zahlung wie im Vormonat, abgerechnet wird später | 5. |
-| Website | 2 Wochen | Eine Seite beim Hoster mit Telefonnummer | 6. |
-
-Drei Dinge fallen beim Ausfüllen fast immer auf:
-
-- **Die zweite Spalte** (maximum tolerable downtime, MTD) **ist kürzer als die Zeit für die Rücksicherung.** Aus der Übung in Kapitel @datensicherung weißt du, wie lange sie dauert. Passt das nicht zusammen, brauchst du einen besseren Ersatz oder eine schnellere Sicherung. Die Leitung entscheidet, wofür sie bezahlt.
-- **Dienste hängen aneinander.** Das Zeichenprogramm fragt beim Start einen Lizenzserver, der Lizenzserver braucht die zentrale Anmeldung und die den DNS. Schreibe hinter jeden Dienst, was er zum Leben braucht. Daraus ergibt sich die Reihenfolge in Schritt 4 aus Abschnitt @ablauf-bei-vorfaellen.
-- **Der Ersatz ist selbst nicht vorbereitet.** Eine Rufumleitung, für die man sich am abgeschalteten Server anmelden muss, ist keine.
-
-Für den ersten Tag kommt eine Mappe aus Papier dazu: Telefonnummern der Kundschaft und der laufenden Baustellen, Fristen der nächsten vier Wochen, Vordrucke für Bestellungen und Stunden, Ansprechpartner bei Bank und Steuerbüro. In der Mappe stehen personenbezogene Daten, also gehört sie in den Schrank mit Schloss. Jemand erneuert sie einmal im Quartal, und der Name steht im Jahresplan.
-
-Was im Notbetrieb entsteht, muss später zurück in die Systeme. Sammelt deshalb alles an *einem* Ort und schreibt Datum und Namen darauf.
-
-### Wenn nur der Strom weg ist
-
-Der häufigste Ausfall hat mit Angreifern nichts zu tun. Eine unterbrechungsfreie Stromversorgung (USV, englisch UPS) überbrückt Minuten. Sie reicht, um Server geordnet herunterzufahren, wenn ihnen jemand Bescheid gibt. Richte das ein und zieh einmal im Jahr zur Probe den Stecker *der USV*, nach Feierabend und mit frischer Datensicherung. Eine alte Batterie fällt sonst erst auf, wenn sie gebraucht wird. An die USV gehören auch die Firewall und die Box des Anbieters, sonst laufen die Server für niemanden.
+Deine eigene Sitzung von `admin` aus bleibt dabei stehen. Schreib dazu, was du damit verlierst: Auch `web` und `gast` liefern der Sammelstelle nichts mehr. Hast du die normalen Regeln wieder nötig, lädst du `/etc/pf.conf`.
 
 ## Der Jahresplan
 
-Damit schließt sich der Kreislauf aus Kapitel @risiken. Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Dieser Plan fasst die Prüfungen aus allen Kapiteln zusammen:
+Der Kalender aus Abschnitt @der-kalender-des-büros gilt weiter. In einem Netz mit eigenen Servern kommen diese Termine hinzu:
 
 | Wann | Was | Kapitel |
 |---|---|---|
 | **täglich** | Bericht der Datensicherung und der Alarme, gefilterte Warnmeldungen | @datensicherung, @ueberwachen, @schwachstellen |
 | **monatlich** | Neustarts und Geräte ohne Automatik aktualisieren | @schwachstellen |
-| | Eine Datei zurücksichern, alte Versionen auf der zweiten Kopie entfernen | @datensicherung |
+| | Alte Versionen auf der zweiten Kopie entfernen | @datensicherung |
 | | Mitglieder der Administratorgruppen mit der Liste vergleichen | @zentrale-anmeldung |
-| | Abgelaufene Ausnahmen und Konten Ausgeschiedener entfernen | @hochschulnetz, @systeme-haerten |
-| **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | @nmap |
-| | Schwachstellenscan | @schwachstellen |
-| | Testdatei auf einem Arbeitsplatz: Schlägt der Virenschutz an? | @systeme-haerten |
-| | Mappe für den Notbetrieb erneuern | @reagieren |
-| | Löschfristen prüfen: Wie alt ist der älteste Eintrag? | @datenschutz |
+| | Abgelaufene Ausnahmen entfernen | @hochschulnetz |
+| **vierteljährlich** | Schwachstellenscan | @schwachstellen |
+| | Verzeichnis der Schlüssel und Zertifikate: Was läuft bald ab? | @schluessel-und-zertifikate |
 | | Jeden Alarm einmal absichtlich auslösen | @ueberwachen |
 | **halbjährlich** | OpenBSD auf die neue Version heben | @pf-betreiben |
 | | Regelmatrix von allen Zonen aus prüfen, unbenutzte Regeln abschalten | @firewalls-planen, @pf-betreiben |
 | | Unbenutzte VPN-Schlüssel entfernen | @vpn |
 | | Notfallkonto ausprobieren | @zentrale-anmeldung |
-| | Rückrufregel proben, SPF und DMARC nachsehen | @systeme-haerten |
-| | Konten außerhalb des Hauses durchgehen: Vertrag, zweiter Faktor, Weg zurück | @systeme-haerten |
 | | Bestandene Angriffssimulationen wiederholen | @angriffe-simulieren |
 | | Einen ganzen Server zurücksichern, Zeit messen | @datensicherung |
-| **jährlich** | Risikoliste neu bewerten, mit der Leitung | @risiken |
-| | Verzeichnis der Verarbeitungen und Folgenabschätzungen durchsehen | @datenschutz, @vorgaben |
-| | Vorfall am Tisch durchspielen, Notfallkarte erneuern | @reagieren |
-| | Schulung der Leitung, Liste der Teilnahmen prüfen | @systeme-haerten |
+| **jährlich** | Folgenabschätzungen durchsehen | @vorgaben |
+| | Vorfall am Tisch durchspielen, Regelwerk „Notfall“ zur Probe laden | @reagieren |
+| | Schulung der Leitung, Liste der Teilnahmen prüfen | @vorgaben, @arbeitsplaetze |
 | | Mehrere Systeme in der richtigen Reihenfolge wiederherstellen | @datensicherung |
-| | Geräte ohne künftige Updates ersetzen | @systeme-haerten |
-| | Stecker der USV ziehen, Batterie prüfen | @reagieren |
-
-Für ein Büro mit zwölf Leuten sind das nach der Einrichtung einige Stunden im Monat. Trage sie als feste Termine ein, mit Namen. Was nur in einem Dokument steht, findet nicht statt.
-
-## Wo anfangen?
-
-Das Labor hat bei null begonnen. Dein echtes Netz läuft seit Jahren, niemand hat es geplant, und du sollst es nebenbei sicherer machen. Der Jahresplan setzt voraus, dass alles eingerichtet ist. Diese Liste bringt dich dorthin. Sie ist für ein kleines Büro gedacht und nach Nutzen je Stunde sortiert.
-
-**Vorher:** Hol dir den Auftrag schriftlich (Abschnitt @die-schriftliche-erlaubnis), auch im eigenen Haus. Wer eine Regel einführt, die andere stört, braucht jemanden im Rücken.
-
-### Die erste Woche
-
-| Tag | Was | Fertig, wenn | Kapitel |
-|---|---|---|---|
-| 1 | Eine Datei aus der Datensicherung zurückholen | die Datei sich öffnen lässt, oder du weißt, dass es keine Sicherung gibt | @datensicherung |
-| 2 | Eine Kopie der Daten vom Netz trennen, notfalls auf eine USB-Platte | die Platte im Schrank eines anderen Hauses liegt | @datensicherung |
-| 3 | Zweiter Faktor für Postfächer, Domain und alle Administratoren | du dich ohne ihn nicht mehr anmelden kannst | @kryptografie, @systeme-haerten |
-| 4 | Automatische Updates überall einschalten | die Liste der Geräte ohne Automatik geschrieben ist | @systeme-haerten, @schwachstellen |
-| 5 | Rückrufregel unterschreiben lassen, Notfallkarte aufhängen | jede Nummer auf der Karte einmal angerufen wurde | @systeme-haerten, @reagieren |
-
-Eine Firewallregel steht nicht darauf. Nach dieser Woche überlebt das Büro einen schlechten Tag, und das ist mehr wert als jede Zone.
-
-### Der erste Monat
-
-| Woche | Was | Fertig, wenn | Kapitel |
-|---|---|---|---|
-| 2 | Bestandsaufnahme: alle Geräte, alle offenen Ports, alle Konten | zu jeder Zeile ein Name gehört | @nmap, @systeme-haerten |
-| 3 | Aufräumen: Konten Ausgeschiedener, unbekannte Portweiterleitungen, Administratorrechte im Alltag | jede übrig gebliebene Ausnahme begründet ist | @pf-einrichten, @systeme-haerten, @zentrale-anmeldung |
-| 4 | Gäste und Geräte ohne Updates in ein eigenes Netz | ein Test aus dem Gastnetz das Büro nicht mehr findet | @wlan |
-| 5 | Risikoliste schreiben und mit der Leitung bewerten | drei Maßnahmen beschlossen sind, mit Datum | @risiken |
-
-### Das erste Vierteljahr
-
-Jetzt lohnt sich das Größere, in dieser Reihenfolge: die Sicherung, die der Server nicht löschen kann (Kapitel @datensicherung), Rechte auf dem gemeinsamen Laufwerk (Abschnitt @gemeinsame-laufwerke-ein-projekt-nicht-alle), Matrix und Zonen (Kapitel @firewalls-planen und @pf-einrichten), Alarme zu einem Menschen (Kapitel @ueberwachen). Danach beginnt der Jahresplan aus dem vorigen Abschnitt.
-
-### Damit niemand flucht
-
-- **Eine Änderung auf einmal,** angekündigt, mit einem Weg zurück. Nie am Freitag.
-- **Erst aufzeichnen, dann sperren.** Lass eine neue Regel zwei Wochen lang nur mitschreiben, was sie verbieten würde. So findest du die Buchhaltungssoftware, die niemand erwähnt hat.
-- **Erledigt ist, was geprüft ist.** Die dritte Spalte in den Tabellen ist die eigentliche Liste.
-- **Schreib auf, was du *nicht* tust,** und lass die Leitung es abnicken. Ein bewusst getragenes Risiko ist in Ordnung (Abschnitt @vier-arten-mit-einem-risiko-umzugehen). Eines, das nur du kennst, wird im Ernstfall deines.
 
 ## Übung: Der Vorfall am Tisch
 
@@ -322,11 +224,9 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 
 **Teil B: Lücken notieren (15 Minuten).** Schreibt auf, an welchen Stellen niemand zuständig war oder eine Telefonnummer fehlte.
 
-**Teil C: Notfallkarte (30 Minuten).** Füllt die Karte aus Abschnitt @die-notfallkarte für eure Organisation aus. Ruft jede Nummer einmal an.
+**Teil C: Das Regelwerk „Notfall“ (45 Minuten).** Lege auf `fw` die Datei aus Abschnitt @melden an. Öffne von `admin` und von `gast` aus je eine Verbindung zu `web`, die offen bleibt. Lade das Regelwerk mit der Rettungsleine aus Kapitel @pf-einrichten. Was machen die beiden Verbindungen? Beende dann die Zustände und miss von allen drei Zonen aus. Lade zum Schluss `/etc/pf.conf` und prüfe die Nachweistabelle.
 
-**Teil D: Ein Tag ohne Server (45 Minuten).** Füllt die Tabelle aus Abschnitt @arbeiten-während-die-it-steht für die fünf wichtigsten Dienste eurer Organisation aus. Probiert dann einen Ersatz wirklich aus, am besten die Rufumleitung.
-
-**Teil E: Jahresplan (30 Minuten).** Steht bei dir noch wenig, trage zuerst die Woche aus Abschnitt @wo-anfangen ein. Übertrage dann den Plan aus Abschnitt @der-jahresplan in deinen Kalender. Streiche, was nicht passt, und begründe es.
+**Teil D: Jahresplan (20 Minuten).** Übertrage die Tabelle aus Abschnitt @der-jahresplan in den Kalender, in dem schon die Termine aus Kapitel @notfall stehen. Streiche, was nicht passt, und begründe es.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -337,7 +237,7 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 - **Lage 4:** Nicht antworten, nicht zahlen, E-Mail sichern. Personenbezogene Daten sind vermutlich betroffen. Die Frist von 72 Stunden läuft, auch am Wochenende.
 - **Lage 5:** Nur die benannte Person spricht. Bekanntes, Unbekanntes, nächster Zeitpunkt.
 - **Lage 6:** Die Sicherung von Montag liegt vor der ersten *bekannten* Auffälligkeit. Prüft trotzdem, ob es frühere gibt. Spätere Daten einzeln prüfen und nachtragen. Programme neu installieren, nicht zurücksichern.
-- **Teil D:** Steht in der zweiten Spalte überall „sofort“, hat die Runde noch nicht über Geld gesprochen. Fragt bei jedem Dienst, was am zweiten Tag tatsächlich geschähe.
+- **Teil C:** Nach dem Laden laufen beide Verbindungen unverändert weiter, erst `pfctl -k` beendet sie. Danach bleibt eine einzige Zelle deiner Tabelle offen: SSH von `admin` zu `fw`. Ein anderer Rechner im LAN bekommt keine Antwort mehr. Bist du selbst ausgesperrt, hat `admin` eine andere Adresse als in der Datei.
 
 Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer geblieben ist.
 
@@ -345,46 +245,42 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 
 ### So prüfst du deine Lösung
 
-- Die Notfallkarte ist ausgedruckt, und jede Nummer darauf wurde getestet.
-- Eine Person, die nicht dabei war, kann mit der Karte die ersten drei Schritte ausführen.
+- Das Regelwerk „Notfall“ trennt alle Zonen, und die Technikverwaltung kommt noch auf `fw`.
 - Jede Lücke aus Teil B hat eine zuständige Person und ein Datum.
-- Für fünf Dienste gibt es einen Ersatz, und einer davon wurde ausprobiert.
 - Der nächste Termin für diese Übung steht im Kalender.
 
 ## Zusammenfassung
 
-- Entscheidungen für den Ernstfall triffst du vorher.
+- Entscheidungen für den Ernstfall triffst du vorher, auch das Regelwerk dafür.
 - Zuerst Protokoll beginnen und den Kanal wechseln, dann handeln.
 - Trennen, nicht ausschalten. Nur bei laufender Verschlüsselung zählt allein die Schnelligkeit.
 - Flüchtige Spuren zuerst sichern, danach nur mit Kopien arbeiten.
 - Neu aufbauen statt reinigen, und erst, wenn der Weg hinein bekannt ist.
-- Für jeden wichtigen Dienst steht fest, wie lange er fehlen darf und was ihn so lange ersetzt.
-- Meldefristen laufen ab Kenntnis, auch am Wochenende.
-- In einem gewachsenen Netz beginnst du mit Rücksicherung, zweitem Faktor und Updates, nicht mit Zonen.
+- Wer unter das BSI-Gesetz fällt, hat für die Erstmeldung 24 Stunden.
 - Ein Jahresplan mit Terminen und Namen hält alles am Leben, was du in diesem Buch gebaut hast.
 
 ### Kontrollfragen
 
 1. Warum ist es ein Fehler, einen verdächtigen Server sofort auszuschalten? Wann ist es trotzdem richtig?
 2. Jonas sperrt den Webserver mit der Tabelle `<gesperrt>`. Welche Rechner erreicht der Angreifer von dort aus noch?
-3. Am Montag um 9 Uhr entdeckst du, dass am Freitag Kundendaten abgeflossen sind. Ab wann laufen die 72 Stunden?
+3. Die erste Auffälligkeit in den Protokollen ist von Dienstag. Warum ist die Sicherung von Montag trotzdem nicht automatisch sauber?
 4. Warum genügt es nicht, ein übernommenes System mit einem Virenscanner zu reinigen?
-5. Warum kann die Technik nicht allein festlegen, in welcher Reihenfolge die Dienste zurückkommen?
+5. Warum werden die Spuren aus dem Arbeitsspeicher vor denen auf der Platte gesichert?
 
 <details>
 <summary>Antworten</summary>
 
 1. Der Inhalt des Arbeitsspeichers geht verloren und damit wichtige Spuren. Richtig ist es, wenn gerade Daten verschlüsselt werden und sich das System nicht schnell genug trennen lässt.
 2. Alle in derselben Zone, denn dieser Verkehr läuft nicht über die Firewall. Deshalb wird zusätzlich die Netzkarte getrennt.
-3. Ab Montag, 9 Uhr, denn da wurde die Verletzung bekannt. Sie enden am Donnerstag um 9 Uhr.
+3. Dienstag ist nur der Tag, an dem zum ersten Mal etwas *bemerkt* wurde. Der Angreifer kann schon vorher da gewesen sein.
 4. Der Scanner findet nur Bekanntes. Zusätzliche Konten, geänderte Einstellungen oder unbekannte Hintertüren bleiben womöglich zurück.
-5. Sie kennt die Abhängigkeiten, aber nicht die Fristen. Ob das Gehalt oder der Bauantrag zuerst dran ist, weiß die Leitung.
+5. Der Arbeitsspeicher ändert sich mit jeder Sekunde und verschwindet mit dem Strom. Die Platte wartet.
 
 </details>
 
 ### Neue Begriffe
 
-Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung, Notbetrieb. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Sicherheitsvorfall, Eindämmung, Beweissicherung, Nachbereitung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -393,8 +289,4 @@ Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste au
 ## Quellen {-}
 
 1. NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
-2. Europäischer Datenschutzausschuss: Leitfaden für kleine Unternehmen, Datenschutzverletzungen, <https://edpb.europa.eu/sme-data-protection-guide/data-breaches_de>
-3. Zentrale Ansprechstellen Cybercrime der Polizeien, <https://www.allianz-fuer-cybersicherheit.de/ACS/ZACs>
-4. Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
-5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de>
-6. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
+2. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>

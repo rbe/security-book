@@ -91,7 +91,7 @@ Eine jüngere Masche heißt **ClickFix**. Eine Website behauptet, etwas sei defe
 
 **Woran du es merkst:** Der Virenschutz meldet sich oder ist plötzlich abgeschaltet. Ein Rechner spricht nachts mit unbekannten Zielen. Viele Dateien ändern sich in kurzer Zeit.
 
-**Was schützt:** Benutzer ohne Administratorrechte, enge Schreibrechte auf dem gemeinsamen Laufwerk und gesperrte Makros (Kapitel @systeme-haerten), getrennte Zonen (Kapitel @firewalls-planen) und eine Datensicherung, die der Angreifer nicht löschen kann (Kapitel @datensicherung).
+**Was schützt:** Benutzer ohne Administratorrechte, enge Schreibrechte auf dem gemeinsamen Laufwerk und gesperrte Makros (Kapitel @arbeitsplaetze), getrennte Zonen (Kapitel @firewalls-planen) und eine Datensicherung, die der Angreifer nicht löschen kann (Kapitel @sicherung-buero).
 
 ## Angriffe auf Konten
 
@@ -293,9 +293,9 @@ Für dich hat das eine gute Seite. Du musst nicht jeden Angriff an der ersten St
 | Updates nach Plan | Pufferüberlauf, Injection und XSS in fertigen Programmen, fast alles nach dem Tag der Korrektur | @schwachstellen |
 | Verschlüsselung mit geprüfter Gegenseite | Man-in-the-Middle, ARP- und DNS-Spoofing, falsches WLAN | @kryptografie, @wlan |
 | Zonen und wenige offene Dienste | Ausbreitung, Zero-Day, ARP-Spoofing durch Gäste | @firewalls-planen bis @pf-betreiben, @hochschulnetz |
-| Wenige Rechte | Schadsoftware, Erpressung, Folgen jeder Schwachstelle | @systeme-haerten, @zentrale-anmeldung |
-| Getrennte Datensicherung | Erpressung, auch Defekte und Versehen | @datensicherung |
-| Rückrufregel | Chef-Betrug, falsche Kontonummern | @systeme-haerten |
+| Wenige Rechte | Schadsoftware, Erpressung, Folgen jeder Schwachstelle | @arbeitsplaetze, @systeme-haerten, @zentrale-anmeldung |
+| Getrennte Datensicherung | Erpressung, auch Defekte und Versehen | @sicherung-buero, @datensicherung |
+| Rückrufregel | Chef-Betrug, falsche Kontonummern | @arbeitsplaetze |
 | Absprache mit dem Anbieter | DDoS | @angriffe-auf-die-erreichbarkeit |
 
 Am Ende des Nachmittags schickt Jonas den Fragebogen zurück. In den leeren Kästchen steht jetzt ein Satz, bei Zero-Day zum Beispiel: „Verhindern können wir sie nicht. Der Webserver steht in einer eigenen Zone und erreicht das Büronetz nicht.“ Der Auftraggeber ruft an und fragt, ob er diese Formulierung übernehmen darf.

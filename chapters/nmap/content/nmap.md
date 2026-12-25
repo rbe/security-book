@@ -20,7 +20,7 @@ nmap gehört nicht zur Grundausstattung. Du installierst es auf dem Rechner, *vo
 |---|---|
 | Debian, Ubuntu | `sudo apt install nmap` |
 | macOS mit Homebrew | `brew install nmap` |
-| Windows | `winget install Insecure.Nmap` oder das Programm von <https://nmap.org> |
+| Windows | das Programm von <https://nmap.org>. `winget` kannte im Dezember 2026 nur die alte Version 7.80 |
 | OpenBSD | `pkg_add nmap` |
 
 Steht vor einem Befehl in diesem Kapitel ein `#`, braucht er Administratorrechte. Unter Windows öffnest du dafür PowerShell als Administrator.

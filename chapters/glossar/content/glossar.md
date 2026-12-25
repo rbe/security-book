@@ -10,7 +10,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### 0–9
 
-**3-2-1-Regel** (3-2-1 rule). Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort. *Kapitel @datensicherung*
+**3-2-1-Regel** (3-2-1 rule). Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort. *Kapitel @sicherung-buero*
 
 **802.1X** (IEEE 802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Kapitel @hochschulnetz*
 
@@ -45,6 +45,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Anzeigefilter** (display filter). Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren. *Kapitel @netzverkehr-analysieren*
 
 **Application-Layer-Firewall** (application-layer firewall). Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet. *Kapitel @firewalls-planen*
+
+**Arbeitsprofil** (work profile). Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit. *Kapitel @arbeitsplaetze*
 
 **ARP** (Address Resolution Protocol). Protokoll, mit dem ein Rechner im eigenen Netz zu einer IP-Adresse die Hardwareadresse findet. *Kapitel @haeufige-angriffe*
 
@@ -90,6 +92,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Brute Force** (brute force). Durchprobieren vieler Passwörter für ein Konto oder einen gestohlenen Hash. *Kapitel @haeufige-angriffe*
 
+**BYOD** (bring your own device). Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit. *Kapitel @arbeitsplaetze*
+
 ### C
 
 **C5** (Cloud Computing Compliance Criteria Catalogue). Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum. *Kapitel @owasp*
@@ -98,7 +102,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **CERT** (Computer Emergency Response Team). Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI. *Kapitel @schwachstellen*
 
-**Chef-Betrug** (CEO fraud). Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung. *Kapitel @systeme-haerten*
+**Chef-Betrug** (CEO fraud). Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung. *Kapitel @arbeitsplaetze*
 
 **ClickFix**. Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten. *Kapitel @haeufige-angriffe*
 
@@ -138,7 +142,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **DDoS** (distributed denial of service). Überlastung eines Dienstes von vielen Rechnern zugleich. *Kapitel @haeufige-angriffe*
 
-**Deduplizierung** (deduplication). Gleiche Teile mehrerer Versionen werden nur einmal gespeichert. *Kapitel @datensicherung*
+**Deduplizierung** (deduplication). Gleiche Teile mehrerer Versionen werden nur einmal gespeichert. *Kapitel @sicherung-buero*
 
 **Default Deny** (default deny). Grundregel: Alles ist verboten, was nicht ausdrücklich erlaubt ist. *Kapitel @firewalls-planen*
 
@@ -148,9 +152,9 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Digitale Signatur** (digital signature). Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten. *Kapitel @kryptografie*
 
-**DKIM** (DomainKeys Identified Mail). Digitale Signatur der absendenden Domain in einer E-Mail. *Kapitel @systeme-haerten*
+**DKIM** (DomainKeys Identified Mail). Digitale Signatur der absendenden Domain in einer E-Mail. *Kapitel @arbeitsplaetze*
 
-**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen. *Kapitel @systeme-haerten*
+**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen. *Kapitel @arbeitsplaetze*
 
 **DMZ** (demilitarized zone). Eigene Zone für Dienste, die von außen erreichbar sind. *Kapitel @firewalls-planen*
 
@@ -209,6 +213,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel @schluessel-und-zertifikate*
 
 **Geräteverschlüsselung** (device encryption). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Kapitel @dein-rechner*
+
+**Geräteverwaltung** (mobile device management (MDM)). Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht. *Kapitel @arbeitsplaetze*
 
 **Geschützte Verwaltungsrahmen** (protected management frames). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Kapitel @wlan*
 
@@ -274,7 +280,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### L
 
-**LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Kapitel @systeme-haerten*
+**LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Kapitel @zentrale-anmeldung*
 
 **Laterale Bewegung** (lateral movement). Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor. *Kapitel @host-firewalls*
 
@@ -312,6 +318,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Nachbereitung** (lessons learned). Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen. *Kapitel @reagieren*
 
+**NAS** (network attached storage). Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt. *Kapitel @sicherung-buero*
+
 **NAT** (network address translation). Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln. *Kapitel @firewalls-planen*
 
 **Netzsegmentierung** (network segmentation). Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird. *Kapitel @firewalls-planen*
@@ -324,7 +332,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Normalzustand** (baseline). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Kapitel @ueberwachen*
 
-**Notbetrieb** (fallback operation). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Kapitel @reagieren*
+**Notbetrieb** (fallback operation). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Kapitel @notfall*
 
 **Notfallkarte** (emergency card). Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall. *Kapitel @ist-passiert*
 
@@ -392,6 +400,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel @hochschulnetz*
 
+**RAID** (redundant array of independent disks). Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung. *Kapitel @sicherung-buero*
+
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel @systeme-haerten*
 
 **Referenzmaßnahmen-Katalog** (catalogue of reference measures). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Kapitel @vorgaben*
@@ -408,15 +418,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Router** (router). Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet. *Kapitel @pinnwand*
 
-**RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Kapitel @datensicherung*
+**RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Kapitel @sicherung-buero*
 
-**RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Kapitel @datensicherung*
+**RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Kapitel @sicherung-buero*
 
 **Rückbuchung** (chargeback). Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt. *Kapitel @ist-passiert*
 
 **Rückfallplan** (rollback plan). Vorbereiteter Weg zurück zum letzten funktionierenden Zustand. *Kapitel @pf-betreiben*
 
-**Rücksicherung** (restore). Wiederherstellen von Daten aus einer Datensicherung. *Kapitel @datensicherung*
+**Rücksicherung** (restore). Wiederherstellen von Daten aus einer Datensicherung. *Kapitel @sicherung-buero*
 
 ### S
 
@@ -476,7 +486,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel @schluessel-und-zertifikate*
 
-**SPF** (Sender Policy Framework). DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen. *Kapitel @systeme-haerten*
+**SPF** (Sender Policy Framework). DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen. *Kapitel @arbeitsplaetze*
 
 **Sprungrechner** (jump host). Einziger, streng gesicherter Weg in die Technikverwaltung. *Kapitel @hochschulnetz*
 
@@ -525,6 +535,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **UPnP** (Universal Plug and Play). Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten. *Kapitel @wlan*
 
 **uRPF** (unicast reverse path forwarding). Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt. *Kapitel @pf-einrichten*
+
+**USV** (uninterruptible power supply). Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt. *Kapitel @notfall*
 
 ### V
 
