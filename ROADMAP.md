@@ -148,7 +148,7 @@ Bei AdGuard Home ist Vorsicht nötig: Die Einstellung `enable_dnssec` setzt laut
 | **Quad9** | Zürich, Schweiz | **nein**, nur Schadsoftware und Phishing | frei | nicht geprüft [11] |
 | **AdGuard Home, Pi-hole** | im eigenen Netz | ja | frei, braucht ein Gerät im Dauerbetrieb | alles, aber bei dir |
 
-Mullvad hat seinen öffentlichen DNS-Dienst mit Werbefilter am 2. November 2026 eingestellt und verweist auf Quad9 [12]. Viele ältere Anleitungen nennen ihn noch, und wer der Empfehlung folgt, hat danach keinen Werbefilter mehr.
+Mullvad hat seinen öffentlichen DNS-Dienst mit Werbefilter zum 2. November 2026 eingestellt und verweist auf Quad9 [12]. Viele ältere Anleitungen nennen ihn noch, und wer der Empfehlung folgt, hat danach keinen Werbefilter mehr.
 
 DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Begrenzung der Anfragen [6]. Für das Büro bleiben ein bezahlter Dienst oder ein eigener Server.
 
