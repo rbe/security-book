@@ -1,16 +1,18 @@
-# WLAN absichern
+# WLAN und Router im Büro
 
-**Lernziel:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
+**Lernziel:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz einrichten, veraltete Verfahren abschalten, den Router nach außen schließen und beides nachweisen.
 
-**Voraussetzungen:** Kapitel @labor, @kryptografie, @nmap und @pf-einrichten. Für die Übung brauchst du einen **eigenen** WLAN-Zugangspunkt (access point, AP). Funk lässt sich im virtuellen Labor nicht nachbilden.
+**Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile und @nmap. Du brauchst einen Router oder Zugangspunkt (access point, AP), den du **selbst** verwalten darfst, ein Notebook mit nmap und ein Telefon.
 
-## Das Passwort an der Pinnwand
+> **Zum Stand:** Die Empfehlungen folgen den genannten Quellen vom Dezember 2026. Menüs heißen je nach Hersteller anders. An einem echten Router wurden Einrichtung und Messung für dieses Kapitel nicht ausprobiert.
 
-Im Besprechungsraum des Planungsbüros hängt ein Zettel: WLAN-Name, darunter das Passwort, dasselbe seit sechs Jahren. Kunden kennen es, Handwerker kennen es, der frühere Praktikant kennt es, und seit Weihnachten kennt es auch das neue Tablet des Nachbarn.
+## Eine Freigabe für den Notfall
 
-Alle diese Menschen und Geräte landen im selben Netz wie die Dateifreigabe. Die sorgfältig geplante Firewall sieht davon nichts, denn dieser Verkehr läuft nie durch sie hindurch.
+Den Zettel mit dem WLAN-Passwort im Besprechungsraum kennst du vielleicht aus Kapitel @pinnwand. Seit das Gastnetz läuft, hängt dort ein anderer. Jonas ist zufrieden und will nur noch schnell den Router aktualisieren. In der Oberfläche fällt ihm eine Zeile auf, die er nicht kennt: *Freigabe „Notfall“, Port 22, an 192.168.10.10, aktiv.*
 
-Ein WLAN ist wie ein Netzwerkkabel, das durch die Wand auf die Straße reicht. Daraus folgen zwei Aufgaben: die Funkstrecke schützen und *dahinter* trennen. Die zweite Aufgabe ist die wichtigere.
+Er fragt den früheren Dienstleister. Der erinnert sich sofort. Vor vier Jahren war in der Nacht vor einer Abgabe der Server hängen geblieben, und so konnte er von zu Hause aus helfen. „Hat super funktioniert.“ Seitdem steht der Fernzugang des Büroservers im Internet, Tag und Nacht, geschützt durch ein einziges Passwort. Im Protokoll des Servers findet Jonas mehrere Tausend Anmeldeversuche. Allein aus der letzten Woche.
+
+Ein kleines Büro hat meist genau ein Gerät, an dem alles zusammenläuft. Der Router spannt das Funknetz auf, das bis auf den Parkplatz reicht, und er steht zwischen dem Büro und dem Rest der Welt. Daraus folgen drei Aufgaben: den Funk schützen, *dahinter* trennen und nach draußen schließen.
 
 ## Die Funkstrecke schützen
 
@@ -39,8 +41,8 @@ WLAN-Geräte tauschen neben den Daten auch Verwaltungsnachrichten aus, etwa „I
 ### Was du abschalten solltest
 
 - **WPS** (Wi-Fi Protected Setup), die Anmeldung per Tastendruck oder PIN. Besonders die PIN ist angreifbar.
-- **Verwaltung über WLAN,** soweit möglich. Die Oberfläche des Zugangspunkts gehört in die Verwaltungszone.
-- **Fernzugriff aus dem Internet** auf den Zugangspunkt.
+- **Verwaltung über WLAN,** soweit möglich. Viele Router können ihre Oberfläche auf Geräte am Kabel beschränken.
+- **Fernzugriff aus dem Internet** auf Router und Zugangspunkt [1].
 - **Veraltete Betriebsarten,** die nur für Geräte da sind, die niemand mehr hat.
 
 ### Was nichts bringt
@@ -53,22 +55,16 @@ WLAN-Geräte tauschen neben den Daten auch Verwaltungsnachrichten aus, etwa „I
 
 Ein gemeinsames Passwort (pre-shared key, PSK) hat einen Konstruktionsfehler: Man kann es niemandem wieder wegnehmen. Geht eine Person, müsste es auf allen Geräten geändert werden. Deshalb passiert es nie.
 
-Die Alternative heißt **802.1X**, nach der Nummer des Standards von IEEE. In den Einstellungen steht dafür *WPA2-Enterprise* oder *WPA3-Enterprise*, für das gemeinsame Passwort *Personal*. Jede Person meldet sich mit eigenen Zugangsdaten oder einem Zertifikat an. Der Zugangspunkt fragt einen zentralen Server, meist über das Protokoll **RADIUS** (Remote Authentication Dial-In User Service), ob die Anmeldung stimmt, und kann das Gerät je nach Person sogar in verschiedene Netze stecken. An Hochschulen kennst du das vielleicht als **eduroam**: Mit den Zugangsdaten der eigenen Einrichtung kommt man weltweit in das WLAN der teilnehmenden Hochschulen.
+| | Ein Passwort für alle | Ein Passwort je Person oder Gerät | Anmeldung mit eigenem Konto (802.1X) |
+|---|---|---|---|
+| Einrichtung | Minuten | eine Stunde | Server, Zertifikate, Anleitung für alle |
+| Einzelne Person sperren | nicht möglich | sofort | sofort |
+| Wer war es? | unbekannt | nachvollziehbar | nachvollziehbar |
+| Geeignet für | Haushalt, Gäste | kleines Büro | ab etwa zwanzig Personen |
 
-Am stärksten ist die Anmeldung mit einem Client-Zertifikat, wie du es aus Abschnitt @tls-woher-weiß-der-browser-mit-wem-er-spricht kennst. Das Verfahren heißt EAP-TLS (Extensible Authentication Protocol). Es gibt dann kein Passwort mehr, das ein falscher Zugangspunkt einsammeln könnte. Dafür muss auf jedes Gerät ein eigenes Zertifikat.
+Die mittlere Spalte bieten nicht alle Zugangspunkte an. Sieh vor dem nächsten Kauf danach, für ein kleines Büro ist sie oft der beste Kompromiss. Die rechte Spalte steht in den Einstellungen als *WPA2-Enterprise* oder *WPA3-Enterprise*, das gemeinsame Passwort als *Personal*. Wie sie funktioniert, zeigt Abschnitt @wlan-mit-eigener-anmeldung in Teil III.
 
-| | Gemeinsames Passwort | 802.1X |
-|---|---|---|
-| Einrichtung | Minuten | Server, Zertifikate, Anleitung für alle |
-| Einzelne Person sperren | nicht möglich | sofort |
-| Wer war es? | unbekannt | nachvollziehbar |
-| Geeignet für | Haushalt, kleines Büro, Gäste | ab etwa zwanzig Personen |
-
-Einige Zugangspunkte bieten einen Mittelweg an: mehrere Passwörter für dasselbe WLAN, eines je Person oder Gerät. Für ein kleines Büro ist das oft der beste Kompromiss.
-
-### Der wunde Punkt von 802.1X
-
-Bei 802.1X weist sich auch die *Gegenseite* aus, und zwar mit einem Zertifikat, wie du es aus Kapitel @kryptografie kennst. Prüft das Gerät dieses Zertifikat nicht, kann jeder ein WLAN mit dem Namen „eduroam“ aufspannen und Zugangsdaten einsammeln. Deshalb raten Hochschulen dringend, eduroam mit dem Einrichtungsprogramm CAT einzurichten und nicht von Hand [2, 3]. Das Programm trägt ein, welches Zertifikat das richtige ist.
+Bleibst du beim gemeinsamen Passwort, brauchst du einen festen Anlass zum Wechseln: immer dann, wenn jemand geht, der es kannte. Mit zwölf Personen und einer Liste der Geräte dauert das einen Nachmittag. Ohne die Liste dauert es zwei Wochen, weil sich der Scanner im Keller erst dann meldet, wenn ihn jemand braucht.
 
 ## Angriffe verstehen, erkennen, abwehren
 
@@ -79,7 +75,7 @@ Drei Angriffe solltest du kennen. Es geht hier darum, wie du sie bemerkst und ve
 Ein **falscher Zugangspunkt** (evil twin) sendet unter demselben Namen wie dein WLAN. Geräte verbinden sich mit dem stärkeren Signal, und das kann das des Angreifers sein.
 
 - **Erkennen:** Dein Netzname (**SSID**, service set identifier) taucht mit einer Hardwareadresse auf, die nicht zu deinen Zugangspunkten gehört. Bessere Geräte melden das als „Rogue AP“. Auch unerwartete Zertifikatswarnungen sind ein Zeichen.
-- **Abwehren:** WPA3, bei 802.1X eine erzwungene Zertifikatsprüfung und durchgehend HTTPS oder VPN. Dann nützt dem Angreifer die Verbindung wenig.
+- **Abwehren:** WPA3 und durchgehend HTTPS oder VPN. Meldet sich jede Person mit eigenem Konto an, muss das Gerät außerdem das Zertifikat der Gegenseite prüfen. Dann nützt dem Angreifer die Verbindung wenig.
 
 ### Die erzwungene Abmeldung
 
@@ -95,39 +91,15 @@ Gefälschte Abmeldenachrichten (deauthentication) werfen Geräte aus dem WLAN, e
 
 ## Dahinter trennen
 
-Ein Zugangspunkt kann mehrere Netznamen gleichzeitig ausstrahlen. Entscheidend ist, dass sie *hinter* dem Zugangspunkt in verschiedene Zonen führen.
+Ein Zugangspunkt kann mehrere Netznamen gleichzeitig ausstrahlen. Entscheidend ist, dass sie *hinter* dem Zugangspunkt in getrennte Netze führen, sogenannte Zonen.
 
 ![Zwei Funknetze eines Zugangspunkts laufen getrennt durch die Firewall](../images/wlan-zonen.svg)
 
-*Abbildung: Zwei Funknetze, ein Gerät, zwei Zonen. Die Trennung geschieht an der Firewall, nicht im Funk.*
+*Abbildung: Zwei Funknetze, ein Gerät, zwei Zonen. Getrennt wird dort, wo beide Wege zusammenlaufen, und nicht im Funk.*
 
-Übertragen wird das meist mit **VLANs**, also mehreren getrennten Netzen auf einem Kabel. Jedes trägt eine Nummer. Der Zugangspunkt versieht die Pakete des Gast-WLANs zum Beispiel mit der 20, die des Büro-WLANs mit der 10. Auf OpenBSD entsteht daraus je eine eigene Schnittstelle. Eine Datei `/etc/hostname.vlan20` sieht so aus:
+In einem Router mit Gastfunktion stecken Zugangspunkt und Firewall im selben Gehäuse. Du schaltest das Gastnetz (guest network) ein, und der Router sperrt den Weg ins Büronetz. Das genügt für viele Büros, solange du es nachmisst.
 
-```text
-parent vio1 vnetid 20
-inet 10.10.20.1 255.255.255.0
-```
-
-In `pf.conf` behandelst du `vlan20` wie jede andere Schnittstelle. Mehr über VLANs steht in Kapitel @hochschulnetz.
-
-Für das Gastnetz (guest network) genügen wenige Regeln:
-
-```text
-gast  = "vlan20"
-table <intern> const { 10/8, 172.16/12, 192.168/16 }
-
-pass in on $gast inet proto { tcp udp } to ($gast) port 53
-pass in on $gast inet proto udp from any port 68 to any port 67
-block in log quick on $gast inet from any to <intern>
-pass in on $gast inet proto tcp to any port { 80 443 }
-pass in on $gast inet proto udp to any port 443
-```
-
-Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel @pf-einrichten erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<intern>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
-
-```text
-pass in quick on $gast inet proto { tcp udp } to ($gast) port 53
-```
+Hat das Büro mehrere Zugangspunkte, müssen beide Netze über dasselbe Kabel zum Router. Dafür gibt es **VLANs** (virtual LANs), getrennte Netze auf einem gemeinsamen Kabel, die jedes Paket mit einer Nummer markieren. Zugangspunkt, Switch und Router müssen dieselben Nummern kennen. Bei Geräten eines Herstellers erledigt das oft eine gemeinsame Oberfläche. Brauchst du mehr als Büro, Gäste und Geräte, bist du bei einer eigenen Firewall und damit in Teil III: Kapitel @firewalls-planen beginnt mit dem Plan, die Regeln für ein Gastnetz an einer OpenBSD-Firewall stehen in Abschnitt @wlan-mit-eigener-anmeldung.
 
 ### Gäste voneinander trennen
 
@@ -135,31 +107,58 @@ Zwei Geräte im selben WLAN sprechen direkt miteinander, ohne die Firewall zu be
 
 ### Wohin mit Fernseher, Drucker und Thermostat?
 
-Geräte, die selten Updates bekommen, gehören in ein eigenes Netz. Es darf hinaus, soweit nötig, aber nicht zu den Arbeitsplätzen. Umgekehrt dürfen die Arbeitsplätze zum Drucker. Dank Zustandsverfolgung kommt die Antwort zurück.
+Geräte, die selten Updates bekommen, gehören in ein eigenes Netz. Es darf hinaus, soweit nötig, aber nicht zu den Arbeitsplätzen. Umgekehrt dürfen die Arbeitsplätze zum Drucker. Antworten auf erlaubte Verbindungen lässt der Router von selbst zurück. Kann dein Router kein drittes Netz, bleibt der Drucker im Büronetz, und alles andere wandert ins Gastnetz.
 
-## OpenBSD und WLAN
+## Der Router: die Tür zur Straße
 
-### Als Client
+Das WLAN ist die eine Seite des Routers, der Internetanschluss die andere. Von dort lässt er in der Grundeinstellung niemanden herein, der nicht gerufen wurde. Alles, was offen steht, hat jemand geöffnet. Es gibt drei Arten:
 
-Eine Datei wie `/etc/hostname.iwx0` genügt:
+- **Fernzugriff** auf den Router selbst. Das BSI rät, ihn abzuschalten [1].
+- Eine **Portweiterleitung** (port forwarding), im Menü meist *Portfreigabe*. Der Router reicht Anfragen an einen Port an ein Gerät im Büro weiter. Das Gerät steht damit mit diesem Dienst im Internet, mit allen Fehlern, die es hat.
+- **UPnP** (Universal Plug and Play). Darüber darf sich ein Programm oder Gerät *selbst* eine Weiterleitung einrichten, ohne dass dich jemand fragt. Das ist bequem für Spielkonsolen und für Schadsoftware auch. Im Büro gehört es abgeschaltet, im Menü oft unter *selbstständige Portfreigaben*.
 
-```text
-join "Buero" wpakey "ein-langes-und-zufaelliges-passwort"
-join "eduroam-gast"
-inet autoconf
-```
+Bei IPv6 heißt die Weiterleitung ebenfalls Freigabe. Dort hat jedes Gerät eine eigene, von überall gültige Adresse, und der Router entscheidet nur, ob er Anfragen an sie durchlässt.
 
-Unterstützt der Treiber geschützte Verwaltungsrahmen, verwendet OpenBSD 8.0 von sich aus WPA2 und WPA3, sonst nur WPA2 [4].
+Geh die Liste der Freigaben einmal im Jahr durch und stelle zu jeder die Fragen aus Abschnitt @nötig-oder-unnötig. Am gefährlichsten ist eine Freigabe für die Fernsteuerung von Windows (Remote Desktop, RDP, Port 3389). In einer Auswertung von Sophos aus dem Jahr 2021 begann knapp ein Drittel der untersuchten Angriffe damit. Den Dienst auf einen anderen Port zu legen, hilft nicht [2].
 
-### Als Zugangspunkt
+## Von draußen ins Büro
 
-OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber das beherrschen, steht in der FAQ [5]. Es sind wenige und eher ältere. Praktischer ist fast immer die andere Lösung, die auch die FAQ nennt: eine Firewall mit gewöhnlichen Netzwerkkarten und ein **eigener Zugangspunkt**, der nur Funk in Kabel übersetzt. Adressvergabe, Regeln und Protokolle bleiben auf der Firewall. Achte beim Kauf auf WPA3, mehrere Netze mit VLAN und vor allem darauf, wie lange der Hersteller Updates zusagt.
+Jemand muss trotzdem von zu Hause an die Projekte. Dafür gibt es bessere Wege als eine offene Tür:
 
-## Übung: Das Gastnetz auf dem Prüfstand
+| Weg | Was im Internet sichtbar ist | Einschätzung |
+|---|---|---|
+| Portweiterleitung zum Rechner oder Server | Der Dienst selbst | Nein |
+| Fernwartungsprogramm über den Server eines Anbieters | Nichts am Router | Für einzelne Hilfe in Ordnung, wenn vor dem Rechner jemand zustimmt. Dauerhafter Zugang nur mit zweitem Faktor |
+| Dateien in einem Cloud-Dienst | Das Konto beim Anbieter | Möglich, das Konto braucht einen zweiten Faktor |
+| **VPN** im Router | Nur der VPN-Dienst | Für ein kleines Büro meist die beste Wahl |
 
-**Schritt 1: Bestandsaufnahme (15 Minuten).** Notiere für deinen Zugangspunkt: Verfahren, Länge des Passworts, WPS an oder aus, Alter der Firmware, wer das Passwort kennt.
+Ein **VPN** (virtual private network) baut einen verschlüsselten Tunnel vom Notebook zum Router. Auch das BSI nennt für den Weg über fremde Netze ein VPN als Beispiel für einen sicheren Kanal [3]. Viele Router bringen eines mit, oft auf Grundlage von WireGuard. Beim Einrichten zählen fünf Dinge:
 
-**Schritt 2: Einrichten (45 Minuten).** Richte ein Gastnetz mit eigenem Namen und eigenem Passwort ein. Hast du eine OpenBSD-Firewall und einen Zugangspunkt mit VLAN, benutze die Regeln aus Abschnitt @dahinter-trennen. Hast du nur einen handelsüblichen Router, nimm dessen Gastfunktion. Prüfen musst du sie trotzdem.
+1. **Ein Zugang je Gerät,** mit einem Namen, den man wiedererkennt. Geht das Notebook verloren, löschst du genau diesen.
+2. **Die Einrichtungsdatei ist der Schlüssel.** Der Router zeigt sie als Datei oder QR-Code an. Wer sie hat, ist drin. Schick sie nicht per E-Mail und lösche sie nach dem Einrichten.
+3. **Wer durch den Tunnel kommt, steht mitten im Büronetz.** Einfache Router können den Zugang nicht auf einzelne Geräte begrenzen. Deshalb kommen nur Geräte hinein, die das Büro pflegt, und kein privater Familienrechner.
+4. **Ein zweiter Faktor fehlt meist.** WireGuard kennt nur den Schlüssel. Umso wichtiger sind ein gesperrter Bildschirm und eine verschlüsselte Festplatte.
+5. **Nach dem Einrichten verschwinden die alten Wege,** also jede Freigabe, die der Tunnel ersetzt.
+
+Wie ein VPN innen funktioniert und wie man den Zugang auf einzelne Dienste begrenzt, zeigt Kapitel @vpn.
+
+### Nachsehen, was von außen offen ist
+
+Die Oberfläche des Routers zeigt, was eingestellt ist. Ob das stimmt, siehst du nur von der Straße aus. Dafür genügt ein Notebook, das über dein Telefon im Mobilfunknetz hängt:
+
+1. Lies in der Oberfläche des Routers die öffentliche IPv4-Adresse ab.
+2. Verbinde das Notebook mit dem Hotspot deines Telefons. Schalte am Telefon das WLAN aus, sonst misst du doch wieder von innen.
+3. Prüfe die eigene Adresse: `nmap -Pn -F ADRESSE`.
+
+Erwartet ist, dass alle Ports `filtered` sind. Jeder offene gehört zu einer Freigabe, die du begründen kannst. Dein VPN siehst du dabei nicht: WireGuard benutzt UDP und antwortet Unbekannten gar nicht.
+
+> **Vorsicht:** Prüfe vorher, ob die Adresse wirklich dir gehört. Bei manchen Anschlüssen (DS-Lite) hat dein Router keine eigene öffentliche IPv4-Adresse, und Geräte im Büro sind über IPv4 von außen gar nicht erreichbar [4]. Zeigt der Router keine Adresse oder eine andere als eine Website, die dir deine Adresse nennt, gehört diese dem Anbieter und wird womöglich von vielen geteilt. Dann scanne sie nicht. Von Bedeutung sind dann die Freigaben für IPv6.
+
+## Übung: Gastnetz und Router auf dem Prüfstand
+
+**Schritt 1: Bestandsaufnahme (15 Minuten).** Notiere für deinen Router und jeden Zugangspunkt: Verfahren, Länge des Passworts, WPS an oder aus, Alter der Firmware, wer das Passwort kennt. Dazu kommen Fernzugriff, UPnP und jede einzelne Freigabe.
+
+**Schritt 2: Einrichten (45 Minuten).** Richte ein Gastnetz mit eigenem Namen und eigenem Passwort ein. Bei einem handelsüblichen Router ist das die Gastfunktion. Geräte aus deinem Bestandsverzeichnis, die im Büronetz nichts zu suchen haben, ziehen um.
 
 **Schritt 3: Vorhersage.** Schreibe vor dem Test auf, was aus dem Gastnetz erreichbar sein soll.
 
@@ -173,7 +172,9 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 | 4 | `nmap -Pn -p 22,80,443,445 DRUCKER_ODER_SERVER` | alles filtered oder closed |
 | 5 | `ping` zu einem zweiten Gerät im Gastnetz | keine Antwort |
 
-**Schritt 5: Aufräumen.** Ändere das Passwort des internen WLANs, wenn mehr Menschen es kennen als dort arbeiten. Häng den Zettel mit den *Gastdaten* an die Pinnwand. Dort darf er hängen.
+**Schritt 5: Von der Straße aus (20 Minuten).** Streiche zuerst jede Freigabe, die du nicht begründen kannst. Miss dann über den Hotspot deines Telefons, wie in Abschnitt @von-draußen-ins-büro beschrieben, und zwar nur deine eigene Adresse. Zur Gegenprobe prüfst du von dort eine Website, zum Beispiel mit `nc -vz -w 3 www.openbsd.org 443`. Gelingt das, funktioniert dein Messplatz.
+
+**Schritt 6: Aufräumen.** Ändere das Passwort des internen WLANs, wenn mehr Menschen es kennen als dort arbeiten. Häng den Zettel mit den *Gastdaten* an die Pinnwand. Dort darf er hängen.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -184,30 +185,34 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 
 **Zu 5:** Viele Geräte beantworten `ping` grundsätzlich nicht. Mach zuerst die Gegenprobe, dass das zweite Gerät im *internen* Netz antwortet.
 
+**Zu Schritt 5:** Findest du einen offenen Port, zu dem es keine Freigabe gibt, sieh bei UPnP nach. Dort steht oft auch, welches Gerät ihn geöffnet hat. Antwortet Port 443 oder 8443, ist es meist die Oberfläche des Routers selbst, also der Fernzugriff.
+
 </details>
 
 ### So prüfst du deine Lösung
 
 - Alle fünf Versuche sind mit Datum festgehalten, auch die Gegenprobe.
 - Das interne Passwort ist mindestens 20 Zeichen lang und hängt nirgends.
-- WPS ist aus, WPA und WEP sind aus.
-- Drucker und Haustechnik stehen in der Matrix.
+- WPS, UPnP und der Fernzugriff auf den Router sind aus, WPA und WEP auch.
+- Zu jeder verbliebenen Freigabe stehen ein Zweck und ein Name im Bestandsverzeichnis.
 
 ## Zusammenfassung
 
 - WLAN ist ein Kabel, das bis auf die Straße reicht.
 - WPA3 oder WPA2 mit langem Passwort, geschützte Verwaltungsrahmen ein, WPS aus.
-- Ein gemeinsames Passwort kann man niemandem entziehen. Ab einer gewissen Größe braucht jede Person eine eigene Anmeldung.
-- Bei 802.1X muss das Gerät das Zertifikat der Gegenseite prüfen.
-- Die eigentliche Sicherheit entsteht hinter dem Funk: getrennte Zonen an der Firewall.
+- Ein gemeinsames Passwort kann man niemandem entziehen. Wechsle es, wenn jemand geht, oder gib jedem ein eigenes.
+- Die eigentliche Sicherheit entsteht hinter dem Funk: getrennte Netze für Büro, Gäste und Geräte.
 - Gäste sollen auch einander nicht erreichen.
+- Am Router steht nur offen, was jemand geöffnet hat. Freigaben brauchen einen Grund und einen Namen.
+- Von draußen geht es durch einen Tunnel ins Büro, mit einem Zugang je Gerät.
 
 ### Kontrollfragen
 
 1. Warum hilft ein langes Passwort bei WPA2 mehr als eine häufige Änderung?
 2. Ein Café bietet offenes WLAN. Ist es sicherer, wenn das Passwort auf der Speisekarte steht?
 3. Dein Gastnetz ist eingerichtet. Warum genügt es nicht, dass eine Website darüber lädt?
-4. Beim Verbinden mit eduroam erscheint ein unbekanntes Zertifikat. Was tust du?
+4. Ein Dienstleister hat die Fernsteuerung eines Windows-Rechners auf Port 33890 statt 3389 gelegt, „damit sie keiner findet“. Was antwortest du?
+5. Ein Notebook mit VPN-Zugang wird im Zug gestohlen. Was tust du am Router, und was muss vorher schon gestimmt haben?
 
 <details>
 <summary>Antworten</summary>
@@ -215,22 +220,22 @@ OpenBSD kann mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber da
 1. Der Angriff findet nach dem Aufzeichnen ohne weitere Verbindung statt und kann Monate dauern. Entscheidend ist, dass das Passwort nicht erraten werden kann, nicht wie alt es ist.
 2. Bei WPA2 kaum. Wer das Passwort kennt und den Verbindungsaufbau mitschneidet, kann den Verkehr anderer entschlüsseln. WPA3 verhindert das. Vertraue in jedem Fall auf HTTPS oder dein VPN.
 3. Das zeigt nur, dass der Weg nach draußen geht. Ob die Wege nach innen gesperrt sind, musst du eigens prüfen.
-4. Abbrechen und nicht bestätigen. Die Einrichtung mit CAT wiederholen und beim Rechenzentrum nachfragen, ob das Zertifikat gewechselt wurde.
+4. Ein Scan aller Ports findet sie, und `nmap -sV` erkennt, was dahintersteckt. Der Zugang gehört hinter ein VPN, und die Freigabe verschwindet.
+5. Den Zugang genau dieses Geräts löschen. Vorher muss es einen eigenen Zugang gehabt haben, und die Festplatte muss verschlüsselt gewesen sein. Sonst liegt der Schlüssel offen auf der Platte, bis du ihn gesperrt hast.
 
 </details>
 
 ### Neue Begriffe
 
-Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, 802.1X, RADIUS, SSID, Falscher Zugangspunkt. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, SSID, Falscher Zugangspunkt, Portweiterleitung, UPnP. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
-Bisher stand der Schutz *zwischen* den Netzen. Innerhalb einer Zone kann noch immer jeder mit jedem sprechen. Das ändert Kapitel @host-firewalls mit einer Firewall auf jedem einzelnen Rechner.
+Bisher stand der Schutz *zwischen* den Netzen. Innerhalb des Büronetzes kann noch immer jeder mit jedem sprechen. Das ändert Kapitel @host-firewalls mit einer Firewall auf jedem einzelnen Rechner.
 
 ## Quellen {-}
 
 1. BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>
-2. RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057>
-3. eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
-4. OpenBSD-Handbuchseite ifconfig(8), <https://man.openbsd.org/ifconfig.8>
-5. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
+2. Sophos: Hindsight #2, Block public-facing Remote Desktop Protocol (RDP), mit Zahlen aus dem Active Adversary Playbook 2021, <https://www.sophos.com/de-de/blog/hindsight-2-block-public-facing-remote-desktop-protocol-rdp>
+3. BSI: Tipps für sicheres mobiles Arbeiten, 14. April 2021, Abschnitt 7, <https://www.allianz-fuer-cybersicherheit.de/SharedDocs/Downloads/DE/BSI/Cyber-Sicherheit/Themen/empfehlung_home_office.pdf?__blob=publicationFile&v=9>
+4. FRITZ!: Was ist DS-Lite und wie funktioniert es?, Wissensdokument 1611, <https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/1611_Was-ist-DS-Lite-und-wie-funktioniert-es?market=de-de>

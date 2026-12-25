@@ -73,7 +73,7 @@ kryptografie|Zertifizierungsstelle|certificate authority, CA|Stelle, die Zertifi
 kryptografie|Vertrauenskette|chain of trust|Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel.
 kryptografie|SNI|Server Name Indication|Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar.
 kryptografie|TLS|Transport Layer Security|Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS.
-kryptografie|SSH-Schlüssel|SSH key|Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts.
+schluessel-und-zertifikate|SSH-Schlüssel|SSH key|Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts.
 kryptografie|Man-in-the-Middle-Angriff|man-in-the-middle attack|Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung.
 netzverkehr-analysieren|Paket|packet|Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt.
 netzverkehr-analysieren|Mitschnitt|packet capture|Aufzeichnung von Netzverkehr zur späteren Auswertung.
@@ -97,7 +97,8 @@ firewalls-planen|Zone|zone|Netzbereich, dessen Systeme denselben Schutz brauchen
 firewalls-planen|DMZ|demilitarized zone|Eigene Zone für Dienste, die von außen erreichbar sind.
 firewalls-planen|Netzsegmentierung|network segmentation|Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird.
 firewalls-planen|NAT|network address translation|Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln.
-firewalls-planen|Portweiterleitung|port forwarding|Leitet Verbindungen an einen Port der Firewall zu einem internen Rechner weiter.
+wlan|Portweiterleitung|port forwarding|Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter.
+wlan|UPnP|Universal Plug and Play|Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten.
 firewalls-planen|Regelmatrix|rule matrix|Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf.
 pf-einrichten|Regelwerk|ruleset|Gesamtheit aller Regeln einer Firewall.
 pf-einrichten|Makro|macro|Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse.
@@ -127,12 +128,12 @@ wlan|WPA2|Wi-Fi Protected Access 2|Älterer Standard zur WLAN-Absicherung. Mitge
 wlan|WPA3|Wi-Fi Protected Access 3|Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen.
 wlan|SAE|Simultaneous Authentication of Equals|Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt.
 wlan|Geschützte Verwaltungsrahmen|protected management frames|Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen.
-wlan|802.1X|IEEE 802.1X|Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort.
-wlan|RADIUS|Remote Authentication Dial-In User Service|Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt.
+hochschulnetz|802.1X|IEEE 802.1X|Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort.
+hochschulnetz|RADIUS|Remote Authentication Dial-In User Service|Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt.
 wlan|SSID|service set identifier|Name, unter dem ein WLAN sichtbar ist.
 wlan|Falscher Zugangspunkt|evil twin|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
 host-firewalls|Host-Firewall|host-based firewall|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
-host-firewalls|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
+systeme-haerten|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
 host-firewalls|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.
 host-firewalls|Gruppenrichtlinie|Group Policy|Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt.
 host-firewalls|Laterale Bewegung|lateral movement|Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
@@ -246,9 +247,9 @@ datenschutz|Löschkonzept|deletion concept|Legt für jede Datenart fest, ab wann
 datenschutz|Datenschutzkonferenz|German Data Protection Conference, DSK|Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder.
 vorgaben|Datenschutz-Folgenabschätzung|data protection impact assessment, DPIA|Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko.
 vorgaben|Schwellwertanalyse|threshold analysis|Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist.
-kryptografie|Client-Zertifikat|client certificate|Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist.
-kryptografie|Gegenseitiges TLS|mutual TLS, mTLS|TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen.
-kryptografie|Sperrliste|certificate revocation list, CRL|Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate.
+schluessel-und-zertifikate|Client-Zertifikat|client certificate|Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist.
+schluessel-und-zertifikate|Gegenseitiges TLS|mutual TLS, mTLS|TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen.
+schluessel-und-zertifikate|Sperrliste|certificate revocation list, CRL|Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate.
 kryptografie|GPG|GNU Privacy Guard|Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP.
 kryptografie|OpenPGP|OpenPGP|Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst.
 kryptografie|Fingerabdruck|fingerprint|Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen.

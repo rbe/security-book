@@ -62,17 +62,18 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `netzwerk-und-kommandozeile` | Netzwerk und Kommandozeile |
 | `kryptografie` | Kryptografie verstehen und anwenden |
 | `haeufige-angriffe` | Häufige Angriffe verstehen |
-| `netzverkehr-analysieren` | Netzverkehr analysieren |
-| `nmap` | Das eigene Netz mit nmap prüfen |
+| `nmap` | Was ist in meinem Netz? Bestandsaufnahme mit nmap |
+| `wlan` | WLAN und Router im Büro |
+| `host-firewalls` | Die Firewall auf jedem Rechner |
 | | **Teil III: Netze und Server** |
 | `vorgaben` | Vorgaben für größere Vorhaben |
 | `labor` | Das Labor |
+| `schluessel-und-zertifikate` | Schlüssel und Zertifikate im Betrieb |
+| `netzverkehr-analysieren` | Netzverkehr analysieren |
 | `firewalls-planen` | Firewalls verstehen und planen |
 | `pf-einrichten` | pf auf OpenBSD einrichten |
 | `pf-betreiben` | pf betreiben |
 | `vpn` | VPN einrichten und betreiben |
-| `wlan` | WLAN absichern |
-| `host-firewalls` | Firewalls auf Linux, Windows und macOS |
 | `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
 | `systeme-haerten` | Systeme härten |
 | `datensicherung` | Datensicherung und Rücksicherung |
@@ -85,11 +86,14 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `glossar` | Glossar |
 
 Part I stands on its own. Parts II and III each open with what comes before technology: risks,
-permission and data protection in part II, formal requirements and the lab in part III. Until
-the split is finished, five chapters of part II still use the lab of part III and say so in
-their prerequisites. The way through parts II and III: understand (up to `haeufige-angriffe`),
-see (`netzverkehr-analysieren` and `nmap`), protect (`firewalls-planen` to
-`zentrale-anmeldung`), then monitor, test and respond. The label is also the name of the chapter's file in `kapitel/` and of its folder: the
+permission and data protection in part II, formal requirements and the lab in part III. The lab
+is needed only in part III. Part II works with the reader's own computer, phone and network; its
+examples use the office network below. The way through part II: understand (up to
+`haeufige-angriffe`), see (`nmap`), protect (`wlan` and `host-firewalls`). Part III repeats it
+with the lab: see (`netzverkehr-analysieren`), protect (`firewalls-planen` to
+`zentrale-anmeldung`), then monitor, test and respond.
+
+The label is also the name of the chapter's file in `kapitel/` and of its folder: the
 text is `chapters/LABEL/content/LABEL.md`.
 
 ## Numbers are labels
@@ -124,8 +128,9 @@ The files in `prompts/` and `00-buchplan.md` use the same labels.
   would damage the book's credibility.
 
 **Safety and law**
-- Every scan and every attack happens only in the isolated lab, because testing other
-  people's systems can be a criminal offence.
+- Every attack happens only in the isolated lab. Scans happen in the lab or in the reader's own
+  network with the permission from chapter @erlaubnis, because testing other people's systems can
+  be a criminal offence.
 - Explain each attack from the defender's side: how to notice it, what protects, how to
   prove the protection.
 - Say in legal parts that they are no legal advice.
@@ -174,7 +179,14 @@ counter-check (*Gegenprobe*) that should succeed.
   <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. It is told in chapter @hochschulnetz
   and used again in @haeufige-angriffe, @systeme-haerten, @zentrale-anmeldung, @ueberwachen and @angriffe-simulieren.
 
-## The lab (built in chapter @labor, used everywhere)
+## The office network (used in part II)
+192.168.10.0/24 behind the router `.1`: the office server `.10` (Linux, SSH and Samba), the NAS
+`.11`, Jonas `.20`, Mira `.21`, the printer `.50`. The guest network of the router is
+192.168.20.0/24. Outputs for part II come from a copy of this network in Linux network
+namespaces. Everything a chapter of part II asks of the reader must work at home or in a small
+office, without the lab.
+
+## The lab (built in chapter @labor, used everywhere in part III)
 | Machine | Role | Address |
 |---|---|---|
 | `fw` (VM 201) | OpenBSD, 1 GB RAM, 32 GB disk | `vio0` 10.10.10.1, `vio1` 10.10.20.1, `vio2` 10.10.30.1 |
@@ -263,7 +275,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
 diagrams yet.
 
-1. For each of the 35 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 36 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -312,7 +324,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 35 chapters in order, each with all eight details.
+1. The plan has all 36 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.

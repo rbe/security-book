@@ -115,7 +115,7 @@ Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeil
 0 * * * * /sbin/pfctl -t rateversuche -T expire 86400
 ```
 
-> **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel @kryptografie).
+> **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel @schluessel-und-zertifikate).
 
 ## Ordnen: Anker
 
@@ -260,6 +260,38 @@ Auch die Firewall ist ein Computer mit Software.
 - **Uhrzeit** über `ntpd`. Ohne richtige Zeit sind Protokolle kaum etwas wert.
 - **Keine weiteren Aufgaben.** Eine Firewall, die nebenbei Dateien verteilt, ist keine gute Firewall.
 
+## pf ist nicht gleich pf
+
+Du wirst pf-Beispiele aus dem Netz finden, die auf deinem System nicht funktionieren. Der Grund ist die gemeinsame Herkunft mit getrennter Entwicklung:
+
+| | OpenBSD | FreeBSD, Grundlage von OPNsense | macOS |
+|---|---|---|---|
+| Stand | Original, wird laufend weiterentwickelt | Älterer Ableger mit eigenen Erweiterungen | Alter Ableger |
+| Adressübersetzung | `match out ... nat-to` | klassisch `nat on ... -> ...`, seit FreeBSD 15.0 auch `nat-to` | `nat on ... -> ...` |
+| Weiterleitung | `pass in ... rdr-to` | klassisch `rdr on ... -> ...`, seit FreeBSD 15.0 auch `rdr-to` | `rdr on ... -> ...` |
+| Bedienung | Textdatei | Textdatei, bei OPNsense Weboberfläche | Textdatei, zusammen mit Systemregeln |
+
+FreeBSD nähert sich also wieder an. Die alte Schreibweise gilt dort weiterhin [3]. Verlass dich trotzdem nicht darauf, dass ein Regelwerk unverändert auf beiden Systemen läuft.
+
+Bei **OPNsense** kommt etwas Wichtiges hinzu: Regeln aus der Weboberfläche haben in der Voreinstellung `quick`. Dort gewinnt also die *erste* passende Regel. Wer dieses Buch gelesen hat und zum ersten Mal vor OPNsense sitzt, sollte sich das groß an den Bildschirm schreiben. Alles andere, Zonen, Matrix, Nachweis, bleibt gleich.
+
+### pf auf macOS
+
+macOS enthält neben der Application Firewall aus Kapitel @host-firewalls auch pf, allerdings in einer alten, von Apple veränderten Fassung. Apple bezeichnet pf ausdrücklich nicht als Schnittstelle für Entwickler [4], und das System selbst legt dort Regeln an, zum Beispiel für die Internetfreigabe.
+
+Für einzelne Rechner lässt sich damit ausdrücken, was die Application Firewall nicht kann: SSH nur aus `10.10.10.0/24`. Schreibe die Regeln in eine **eigene** Datei und verändere `/etc/pf.conf` nicht:
+
+```text
+block in all
+pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state
+pass in inet proto icmp all icmp-type echoreq keep state
+pass out all keep state
+```
+
+Unter macOS 26 nimmt `pfctl -nf` diese Datei an. Geladen und gemessen wurde sie dort nicht.
+
+Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung (mobile device management, MDM) und die Application Firewall. Berichte über Fehlverhalten von pf nach Systemaktualisierungen [5] sprechen dagegen, darauf dauerhaft zu bauen.
+
 ## Übung: Drei Fehler
 
 Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
@@ -324,6 +356,7 @@ Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typi
 - Jede Änderung hat Anlass, Plan, Prüfung, Rettungsleine und Nachweis.
 - Zur Fehlersuche folgst du dem Paket: Eingang, Protokoll, Ausgang, Antwort.
 - Auch ein Ausfall will geübt sein.
+- pf auf FreeBSD und macOS weicht von OpenBSD ab, und OPNsense arbeitet mit `quick`.
 
 ### Kontrollfragen
 
@@ -331,6 +364,7 @@ Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typi
 2. Im Mitschnitt kommt ein Paket an `vio0` an und an `vio2` nicht hinaus, pflog ist leer. Nenne zwei mögliche Ursachen.
 3. Warum ist `max-src-conn-rate 5/60` für einen Webserver ungeeignet?
 4. Eine Regel hat laut Zähler nie gegriffen. Darfst du sie sofort löschen?
+5. Du überträgst dein Regelwerk in die Weboberfläche von OPNsense, in derselben Reihenfolge. Was geht schief?
 
 <details>
 <summary>Antworten</summary>
@@ -339,6 +373,7 @@ Fehler 3 war von Anfang an da, wurde aber von den anderen verdeckt. Das ist typi
 2. Eine `block`-Regel ohne `log`, oder die Weiterleitung ist ausgeschaltet. Auch eine fehlende Route kommt infrage.
 3. Ein Browser öffnet für eine einzige Seite oft mehrere Verbindungen. Normale Besucher würden sofort gesperrt.
 4. Nein. Der Zähler beginnt bei jedem Laden neu, und manche Regeln werden nur einmal im Jahr gebraucht, etwa für den Jahresabschluss. Abschalten, Datum notieren, warten.
+5. Dort gewinnt die erste passende Regel. Steht die allgemeine Sperre wie bei OpenBSD ganz oben, ist alles gesperrt.
 
 </details>
 
@@ -354,5 +389,8 @@ Damit ist der Kern des Buchs abgeschlossen: Du kannst ein Netz erfassen, planen,
 
 1. OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, Abschnitte „Logging“, „Anchors“, „Tables“, „authpf“ und „Firewall Redundancy with CARP and pfsync“
 2. OpenBSD-Handbuchseiten pfctl(8), pflogd(8), changelist(5), <https://man.openbsd.org>
+3. FreeBSD 15.0 Release Notes, <https://www.freebsd.org/releases/15.0R/relnotes/>
+4. Apple: TN3165, Packet Filter is not API, <https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api>
+5. Apple Developer Forums: PF rules issue on macOS 15, <https://developer.apple.com/forums/thread/776914>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

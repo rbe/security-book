@@ -2,9 +2,9 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und zu jedem die Maßnahme finden, die ihn aufhält.
 
-**Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile und @kryptografie. Für Teil B der Übung brauchst du die Labormaschinen `admin` und `fw` aus Kapitel @labor, am Anfang von Teil III.
+**Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile und @kryptografie. Für die Übung genügen dein eigener Rechner und dein eigener Router.
 
-> **Zum Stand:** Dieses Kapitel erklärt, wie Angriffe funktionieren, damit du sie erkennst und abwehrst. Anleitungen zum Durchführen enthält es nicht. Die Ausgaben in den Abschnitten @angriffe-auf-den-weg und @angriffe-auf-programme stammen aus eigenen Versuchen unter Linux. `arp -a` und `ifconfig` wurden für dieses Kapitel nicht erneut ausgeführt.
+> **Zum Stand:** Dieses Kapitel erklärt, wie Angriffe funktionieren, damit du sie erkennst und abwehrst. Anleitungen zum Durchführen enthält es nicht. Die Ausgaben in den Abschnitten @angriffe-auf-den-weg und @angriffe-auf-programme stammen aus eigenen Versuchen unter Linux.
 
 ## Elf Kästchen
 
@@ -133,7 +133,7 @@ Offen blieb in Kapitel @kryptografie, wie er in die Mitte *kommt*. Dafür gibt e
 
 ### ARP-Spoofing: die falsche Hausnummer im eigenen Netz
 
-Innerhalb eines Netzes braucht ein Rechner zur IP-Adresse des Nachbarn dessen Hardwareadresse. Er ruft deshalb in die Runde: „Wer hat 10.10.10.1?“ Das zugehörige Protokoll heißt **ARP** (Address Resolution Protocol). Wer antwortet, dem wird geglaubt, denn ARP kennt keine Unterschrift. Beim **ARP-Spoofing** antwortet der Angreifer ungefragt: „Die 10.10.10.1 bin ich.“
+Innerhalb eines Netzes braucht ein Rechner zur IP-Adresse des Nachbarn dessen Hardwareadresse. Er ruft deshalb in die Runde: „Wer hat 192.168.10.1?“ Das zugehörige Protokoll heißt **ARP** (Address Resolution Protocol). Wer antwortet, dem wird geglaubt, denn ARP kennt keine Unterschrift. Beim **ARP-Spoofing** antwortet der Angreifer ungefragt: „Die 192.168.10.1 bin ich.“
 
 ![Links die richtige Zuordnung zur Firewall, rechts die gefälschte Antwort, die den Verkehr zum Angreifer lenkt](../images/arp-spoofing.svg)
 
@@ -141,11 +141,11 @@ Innerhalb eines Netzes braucht ein Rechner zur IP-Adresse des Nachbarn dessen Ha
 
 Der Angreifer muss dafür schon *im selben Netz* sein, etwa als Gast im WLAN oder auf einem übernommenen Rechner. Über eine Firewall hinweg funktioniert es nicht, weil ARP das eigene Netz nie verlässt.
 
-**Woran du es merkst:** Die Hardwareadresse des Gateways ändert sich, obwohl niemand ein Gerät getauscht hat. Oder zwei IP-Adressen haben plötzlich dieselbe. Nachsehen kannst du mit einem Befehl:
+**Woran du es merkst:** Die Hardwareadresse des Gateways ändert sich, obwohl niemand ein Gerät getauscht hat. Oder zwei IP-Adressen haben plötzlich dieselbe. Nachsehen kannst du mit einem Befehl, auf Linux mit diesem, auf Windows und macOS mit `arp -a`:
 
 ```console
-$ ip neigh show 10.10.10.1
-10.10.10.1 dev ens18 lladdr 1e:63:61:80:b9:ef REACHABLE
+$ ip neigh show 192.168.10.1
+192.168.10.1 dev ens18 lladdr 3c:37:12:5a:0e:91 REACHABLE
 ```
 
 **Was schützt:** Verschlüsselung mit geprüfter Gegenseite macht den Platz in der Mitte wertlos. Zonen halten Fremde aus dem Netz der Arbeitsplätze heraus (Kapitel @firewalls-planen und @wlan). Größere Switches können falsche Antworten verwerfen. Die Funktionen heißen *DHCP Snooping* und *Dynamic ARP Inspection* [6]. DHCP (Dynamic Host Configuration Protocol) verteilt in vielen Netzen die Adressen und nennt jedem Rechner sein Gateway. Auch diese Antworten lassen sich fälschen.
@@ -311,20 +311,15 @@ Am Ende des Nachmittags schickt Jonas den Fragebogen zurück. In den leeren Käs
 5. Ein Dienst auf dem Server stürzt seit gestern alle paar Minuten ab. Der Hersteller hat vor zwei Wochen ein Update veröffentlicht: „fixes out-of-bounds write“.
 6. Jemand liest Miras Mails mit. Ihr Passwort war lang und zufällig, aber dasselbe wie in einem Forum, das im Frühjahr gehackt wurde.
 
-**Teil B: Wer ist mein Gateway? (15 Minuten).** Du hältst den Normalzustand fest, an dem du ARP-Spoofing erkennen würdest. Schreibe vorher auf, welche beiden Werte gleich sein müssen. Frage dann auf `admin` die gemerkte Hardwareadresse ab:
+**Teil B: Wer ist mein Gateway? (15 Minuten).** Du hältst den Normalzustand fest, an dem du ARP-Spoofing erkennen würdest. Finde zuerst mit Frage 2 aus Abschnitt @vier-fragen-vier-systeme die Adresse deines Routers heraus. Schreibe auf, welche beiden Werte gleich sein müssen. Frage dann die Hardwareadresse ab, die sich dein Rechner gemerkt hat. Setze für `ROUTER` die Adresse ein:
 
-```console
-$ ping -c 1 10.10.10.1
-$ ip neigh show 10.10.10.1
-```
+| System | Befehl |
+|---|---|
+| Linux | `ping -c 1 ROUTER`, dann `ip neigh show ROUTER` |
+| Windows | `ping -n 1 ROUTER`, dann `arp -a ROUTER` |
+| macOS | `ping -c 1 ROUTER`, dann `arp -n ROUTER` |
 
-Sieh anschließend an der *Konsole* von `fw` nach, welche Adresse die Karte wirklich hat. In der Ausgabe steht sie hinter `lladdr`:
-
-```console
-$ ifconfig vio0
-```
-
-Wiederhole das zu Hause oder im Büro mit deinem eigenen Rechner und deinem Router. Unter Windows und macOS zeigt `arp -a` die gemerkten Adressen. Die richtige steht meist auf dem Aufkleber des Routers oder in seiner Weboberfläche.
+Die richtige Adresse steht meist auf dem Aufkleber des Routers oder in seiner Weboberfläche, oft unter *Netzwerk* oder *Übersicht*. Hebe beide Werte mit Datum auf.
 
 **Teil C: Mehrfach verwendet? (20 Minuten).** Nimm die fünf Konten, die dir am wichtigsten sind, das Postfach zuerst. Hat jedes ein eigenes Passwort und einen zweiten Faktor? Viele Passwortmanager melden mehrfach verwendete und bekannt gewordene Passwörter von selbst. Ändere, was auffällt.
 
@@ -356,7 +351,7 @@ Wiederhole das zu Hause oder im Büro mit deinem eigenen Rechner und deinem Rout
 5. Möglicherweise versucht jemand, einen Speicherfehler auszunutzen, und scheitert bisher. Mit dem Update wäre es kein Thema mehr. Es ist *kein* Zero-Day, denn die Korrektur gibt es seit zwei Wochen.
 6. Credential Stuffing. Länge hilft nicht, wenn das Passwort anderswo gestohlen wird. Verletzt ist die Vertraulichkeit. Ein eigenes Passwort je Dienst oder ein zweiter Faktor hätte es verhindert.
 
-**Teil B:** Die Adresse hinter `lladdr` auf `admin` muss dieselbe sein wie die hinter `lladdr` von `vio0`. Zeigt `ip neigh` nichts oder `FAILED`, hat `fw` nicht geantwortet: Läuft die Maschine, und hängt `admin` an der richtigen Brücke? Die Konsole ist wichtig. Meldest du dich über das Netz an, fragst du womöglich genau den, dem du misstraust.
+**Teil B:** Die gemerkte Adresse muss eine derjenigen sein, die dem Router gehören. Viele Router haben mehrere, je eine für Kabel, WLAN und Internetanschluss, und sie unterscheiden sich oft nur in der letzten Stelle. Weicht der Wert ganz ab, sieh nach, ob ein zweites Gerät dazwischensteht, etwa ein Funkverstärker. Sieh auf dem Aufkleber nach und nicht nur in der Weboberfläche. Sitzt wirklich jemand in der Mitte, fragst du über das Netz womöglich genau den, dem du misstraust.
 
 **Teil D:** Beim Planungsbüro bliebe das Feld „Nachweis, Datum“ in mehreren Zeilen leer. Das ist an dieser Stelle des Buchs der erwartete Zustand. Ein Feld, in dem nur „Firewall“ steht, prüfe besonders genau: Welche der fünf Stellen aus Abbildung @ansatzpunkte deckt sie ab?
 
@@ -406,7 +401,7 @@ Social Engineering, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, P
 
 ### Ausblick
 
-Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen Antwort, einem ungewohnten Ziel, einem Passwort im Klartext. Kapitel @netzverkehr-analysieren zeigt dir, wie du diesen Verkehr mitschneidest und liest.
+Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen Antwort, einem ungewohnten Ziel, einem Passwort im Klartext. Wie man ihn mitschneidet, zeigt in Teil III Kapitel @netzverkehr-analysieren. Vorher brauchst du etwas anderes: einen Überblick, was in deinem Netz überhaupt steht. Den verschafft dir Kapitel @nmap.
 
 ## Quellen {-}
 

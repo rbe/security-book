@@ -3,9 +3,9 @@
 Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ein Netz mit vielen Nutzergruppen,
-  Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen
-  und die Trennung nachweisen.
-- **Prerequisites:** Kapitel @risiken und @firewalls-planen bis @host-firewalls.
+  Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und
+  die Trennung nachweisen.
+- **Prerequisites:** Kapitel @risiken, @wlan, @host-firewalls und @firewalls-planen bis @vpn.
 
 ## Opening scene
 Six days in February 2024: how the attackers at the Berliner Hochschule für Technik
@@ -21,20 +21,28 @@ the public report and look for the places where separation would have stopped th
   organisation needs one level more than chapter @risiken; say so.
 - Die Zonen
   Eleven zones as VLANs with 10.20.VLAN.0/24 on the VLAN-aware bridge `vmbr40`: 110
-  (Verwaltung), 120 (Studierende), 130 (Labor Physik), 140 (Labor Informatik), 150 (Server),
-  160 (Datenbanken), 170 (Haustechnik), 180 (Gäste), 190 (Technikverwaltung), 200
-  (Fernzugang Beschäftigte), 210 (Fernzugang Studierende). The VPN needs one zone per role,
-  or the firewall cannot tell students from staff. Explain in a few sentences how the VPN
-  puts a person into the right zone.
+  (Verwaltung), 120 (Studierende), 130 (Labor Physik), 140 (Labor Informatik), 150 (Server), 160
+  (Datenbanken), 170 (Haustechnik), 180 (Gäste), 190 (Technikverwaltung), 200 (Fernzugang
+  Beschäftigte), 210 (Fernzugang Studierende). The VPN needs one zone per role, or the firewall
+  cannot tell students from staff. Explain in a few sentences how the VPN puts a person into the
+  right zone.
   - VLANs auf OpenBSD
 - Das Regelwerk: zentral begrenzen, vor Ort entscheiden
   Two stages: central limits on the way in, institutes decide on the way out to their own
-  network, in their own anchor. Prof. Lind leads the physics institute. A `quick` rule
-  protects the core (rules 10 to 13). An anchor can narrow the frame but never widen it.
-  Rule 12 names only the staff VPN, and both VPN zones are in `antispoof`.
+  network, in their own anchor. Prof. Lind leads the physics institute. A `quick` rule protects
+  the core (rules 10 to 13). An anchor can narrow the frame but never widen it. Rule 12 names
+  only the staff VPN, and both VPN zones are in `antispoof`.
   - Der Nachweis: Wie weit kommt ein gestohlenes Konto?
     Scan from the student network with and without zones, in one table. Repeat it from the
     student VPN with an anchor that lets any source in.
+- WLAN mit eigener Anmeldung
+  802.1X, RADIUS, EAP-TLS, eduroam, also for network sockets.
+  - Der wunde Punkt von 802.1X
+    The unchecked certificate.
+  - Regeln für ein Gast-WLAN
+    VLAN and pf, with the trap of `quick`.
+  - OpenBSD als Client und Zugangspunkt
+    And where drivers set limits.
 - Anwendungen und Daten schützen
   - Der Webproxy als Empfang
   - Drei Ebenen
@@ -44,8 +52,7 @@ the public report and look for the places where separation would have stopped th
 - Forschungsdaten: der Sonderweg
   Science DMZ for large research data.
 - Zwei Firewalls
-  CARP and pfsync. The address order in `hostname.pfsync0` and the two extra pass rules
-  matter.
+  CARP and pfsync. The address order in `hostname.pfsync0` and the two extra pass rules matter.
 - Der schwierige Teil: Menschen und Ausnahmen
   - Ausnahmen mit Ablaufdatum
     End date in the rule, and a small shell script that finds expired ones.
@@ -56,20 +63,18 @@ the public report and look for the places where separation would have stopped th
 - Übung: Der gestohlene Zugang
 
 ## Figures
-- `angriffsweg.svg`: Weg der Angreifer vom VPN über Labore zu
-  den Servern und die Stellen, an denen Trennung ihn unterbricht. Caption: „Der
-  Weg der Angreifer. An jeder markierten Stelle hätte eine Grenze ihn
-  unterbrochen oder sichtbar gemacht.“
-- `campus-zonen.svg`: Zonen eines Hochschulnetzes und erlaubte
-  Wege zwischen ihnen. Caption: „Zonen einer Hochschule. Kein Nutzernetz
-  erreicht Datenbanken oder die Verwaltung der Technik direkt.“
-- `anker.svg`: Hauptregelwerk mit zentralen Grenzen und je
-  einem Anker pro Institut. Caption: „Zwei Stufen. Die Anker der Institute
-  können zentrale Grenzen nicht aufheben.“
+- `angriffsweg.svg`: Weg der Angreifer vom VPN über Labore zu den Servern und die Stellen, an
+  denen Trennung ihn unterbricht. Caption: „Der Weg der Angreifer. An jeder markierten Stelle
+  hätte eine Grenze ihn unterbrochen oder sichtbar gemacht.“
+- `campus-zonen.svg`: Zonen eines Hochschulnetzes und erlaubte Wege zwischen ihnen. Caption:
+  „Zonen einer Hochschule. Kein Nutzernetz erreicht Datenbanken oder die Verwaltung der Technik
+  direkt.“
+- `anker.svg`: Hauptregelwerk mit zentralen Grenzen und je einem Anker pro Institut. Caption:
+  „Zwei Stufen. Die Anker der Institute können zentrale Grenzen nicht aufheben.“
 
 ## Exercise
-The zones are built on `vmbr40`. In part C the reader is the stolen account, in part D they
-try to break out of an anchor, in part E they switch one firewall off.
+The zones are built on `vmbr40`. In part C the reader is the stolen account, in part D they try
+to break out of an anchor, in part E they switch one firewall off.
 
 - Teil A: Planen (60 Minuten)
 - Teil B: Aufbauen (3 Stunden)
@@ -84,13 +89,18 @@ counter-check. Say that assigning VPN addresses by group was not tested, unless 
 it. Use only facts from the public report for the case.
 
 ## New terms
-VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy),
-Science DMZ, Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception),
-Delegierte Regelpflege (delegated administration).
+802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User Service), VLAN (virtual LAN),
+Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ, Zero Trust
+(zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege
+(delegated administration).
 
 ## Sources
 - Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. Die Uhrzeiten im Bericht sind in UTC angegeben.
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 und NET.3.2, <https://www.bsi.bund.de>
+- OpenBSD PF User’s Guide, Abschnitte „Anchors“ und „Firewall Redundancy with CARP and pfsync“, <https://www.openbsd.org/faq/pf/>
+- RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057>
+- eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
+- OpenBSD-Handbuchseite ifconfig(8), <https://man.openbsd.org/ifconfig.8>
+- OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 - NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
 - Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
-- OpenBSD PF User’s Guide, Abschnitte „Anchors“ und „Firewall Redundancy with CARP and pfsync“, <https://www.openbsd.org/faq/pf/>
-- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 und NET.3.2, <https://www.bsi.bund.de>

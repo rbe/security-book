@@ -115,7 +115,7 @@ Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken
 
 **Woran du es merkst:** an gehäuften Fehlversuchen von einer Adresse, bei der leisen Form an Fehlversuchen über viele Konten hinweg. Der wichtigste Alarm ist der vierte aus der Tabelle in Abschnitt @fehlalarme-und-normalzustand: eine *erfolgreiche* Anmeldung nach vielen Fehlversuchen.
 
-**Was schützt:** Am besten gibt es nichts zu raten. Mit `PasswordAuthentication no` (Kapitel @kryptografie und @systeme-haerten) nimmt SSH keine Passwörter an. Wo sie nötig sind, helfen ein zweiter Faktor und die Verbindungsgrenze mit `overload` (Abschnitt @handeln-tabellen-und-grenzen).
+**Was schützt:** Am besten gibt es nichts zu raten. Mit `PasswordAuthentication no` (Kapitel @schluessel-und-zertifikate und @systeme-haerten) nimmt SSH keine Passwörter an. Wo sie nötig sind, helfen ein zweiter Faktor und die Verbindungsgrenze mit `overload` (Abschnitt @handeln-tabellen-und-grenzen).
 
 **Was du belegen solltest:** Der Server bietet keine Anmeldung mit Passwort an. Ein einzelner Fehlversuch erscheint auf `wacht`. Die Tabelle `<rateversuche>` wirkt, und Einträge verfallen wieder.
 

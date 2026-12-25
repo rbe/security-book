@@ -299,7 +299,7 @@ Die Gruppe `ssh-nutzer` für lokale Konten gilt weiter, denn `AllowGroups` aus b
 | mit beidem, Konto gesperrt | abgelehnt |
 | `mira` mit Schlüssel | abgelehnt |
 
-Nebenbei hast du damit zwei Faktoren: etwas, das Jonas besitzt, und etwas, das Jonas weiß. Liegt der Schlüssel auf einem YubiKey (Abschnitt @yubikey-schlüssel-zum-anfassen), lässt er sich nicht einmal kopieren.
+Nebenbei hast du damit zwei Faktoren: etwas, das Jonas besitzt, und etwas, das Jonas weiß. Liegt der Schlüssel auf einem YubiKey (Abschnitt @der-yubikey-im-betrieb), lässt er sich nicht einmal kopieren.
 
 > **Vorsicht:** Eine Sperre wirkt auf *neue* Anmeldungen. Wer schon eingeloggt ist, bleibt es. Beende laufende Sitzungen von Hand, mit `loginctl terminate-user NAME`, und starte bei einem Verdacht den Rechner neu.
 

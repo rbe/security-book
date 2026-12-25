@@ -26,14 +26,6 @@ pic.text(410, 243, "ab hier verschlüsselt", 15, True, color="green")
 message(285, 0, "Zertifikat und Nachweis des privaten Schlüssels", True); message(340, 1, "Anfrage: Startseite bitte", True); message(395, 0, "Antwort: Inhalt der Seite", True)
 pic.save("tls-ablauf.svg")
 
-pic = Drawing(880, 400, "Gegenseitiges TLS", "Der Server zeigt sein Zertifikat, der Client prüft es. Dann zeigt der Client sein Zertifikat, der Server prüft es gegen die eigene Zertifizierungsstelle. Erst danach erreicht die Anfrage die Anwendung.")
-pic.box(20, 40, 170, 330, ["Client", "Gerät von Jonas", "", "prüft den", "Namen des Servers"], "blue"); pic.box(490, 40, 170, 330, ["Server", "", "fragt: Hat unsere", "eigene Stelle", "unterschrieben?"], "green"); pic.box(740, 40, 125, 150, ["Anwendung", "erst jetzt", "erreichbar"], "yellow")
-pic.line((490, 85), (194, 85)); pic.text(342, 74, "1. Zertifikat des Servers")
-pic.line((190, 160), (486, 160), color="green"); pic.text(340, 149, "2. Zertifikat des Clients", 15, True)
-pic.line((190, 235), (486, 235), color="green"); pic.text(340, 224, "3. Anfrage"); pic.line((660, 115), (736, 115), color="green")
-pic.line((190, 325), (310, 325), color="red", dashed=True); pic.cross(330, 325); pic.text(340, 300, "ohne Zertifikat: Abbruch", italic=True)
-pic.save("client-zertifikat.svg")
-
 pic = Drawing(900, 400, "Warum FIDO2 gegen Phishing hilft", "Links tippt ein Mensch den Einmalcode auf der falschen Seite ein, der Angreifer reicht ihn an die echte Seite weiter. Rechts gibt es für den falschen Namen keinen Eintrag, der Schlüssel unterschreibt nicht.")
 for x, t1, k in ((20, "Code vom Telefon", 0), (470, "Sicherheitsschlüssel", 1)):
     pic.text(x + 205, 30, t1, 17, True); pic.box(x, 50, 150, 80, ["Mensch"], "blue"); pic.box(x + 260, 50, 150, 80, ["Falsche Seite", "spaarkasse"], "red"); pic.box(x + 260, 230, 150, 80, ["Echte Seite", "sparkasse"], "green")

@@ -1,8 +1,10 @@
-# Das eigene Netz mit nmap prüfen
+# Was ist in meinem Netz? Bestandsaufnahme mit nmap
 
-**Lernziel:** Nach diesem Kapitel kannst du ein Bestandsverzeichnis deines Netzes erstellen und jeden von nmap gemeldeten Portzustand deuten.
+**Lernziel:** Nach diesem Kapitel kannst du dein eigenes Netz absuchen, daraus ein Bestandsverzeichnis erstellen und jeden von nmap gemeldeten Portzustand deuten.
 
-**Voraussetzungen:** Kapitel @erlaubnis, @netzwerk-und-kommandozeile und @netzverkehr-analysieren. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast. Geübt wird im Labor, das du in Kapitel @labor aufbaust, am Anfang von Teil III.
+**Voraussetzungen:** Kapitel @erlaubnis und @netzwerk-und-kommandozeile. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast. Halte deshalb die Geräteliste und die Testerlaubnis aus Kapitel @erlaubnis bereit.
+
+> **Zum Stand:** Die gezeigten Ausgaben stammen aus einem Nachbau des Büronetzes mit nmap 7.95 auf Debian 13 vom Dezember 2026. Sie sind gekürzt.
 
 ## Wie viele Geräte hast du?
 
@@ -11,6 +13,17 @@ Jonas soll für die Versicherung des Planungsbüros angeben, wie viele Geräte i
 Dabei sind Telefone, ein Fernseher im Besprechungsraum, die Klimasteuerung, ein vergessener Funkverstärker und eine Kamera, die der Vormieter hängen ließ. Jedes davon ist ein kleiner Computer mit Software, die niemand aktualisiert.
 
 Was man nicht kennt, kann man nicht schützen. Ein **Bestandsverzeichnis** (asset inventory) ist deshalb der Ausgangspunkt fast aller Sicherheitskonzepte. Das Werkzeug dafür heißt **nmap**. Es verschickt Pakete an viele Adressen und Ports und schließt aus den Antworten, wer da ist und was dort läuft.
+
+nmap gehört nicht zur Grundausstattung. Du installierst es auf dem Rechner, *von dem aus* du suchst:
+
+| System | Installation |
+|---|---|
+| Debian, Ubuntu | `sudo apt install nmap` |
+| macOS mit Homebrew | `brew install nmap` |
+| Windows | `winget install Insecure.Nmap` oder das Programm von <https://nmap.org> |
+| OpenBSD | `pkg_add nmap` |
+
+Steht vor einem Befehl in diesem Kapitel ein `#`, braucht er Administratorrechte. Unter Windows öffnest du dafür PowerShell als Administrator.
 
 ## Was ein Portscan tut
 
@@ -31,22 +44,32 @@ Zwei weitere Zustände, `unfiltered` und `closed|filtered`, kommen nur bei beson
 
 Zwei Punkte werden oft missverstanden:
 
-**Die Zustände beschreiben die Sicht von hier und jetzt.** Derselbe Port kann von `admin` aus offen und von `gast` aus gefiltert sein. Schreibe zu jedem Scan dazu, *von wo* er kam.
+**Die Zustände beschreiben die Sicht von hier und jetzt.** Derselbe Port kann vom Schreibtisch aus offen und vom Gast-WLAN aus gefiltert sein. Schreibe zu jedem Scan dazu, *von wo* er kam.
 
-**„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ (filtered) steht jemand davor. Diesen Unterschied brauchst du in den Kapiteln @firewalls-planen und @pf-einrichten, um die Wirkung deiner Firewall zu belegen.
+**„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ (filtered) steht jemand davor. Diesen Unterschied brauchst du in Kapitel @host-firewalls, um die Wirkung deiner Firewall zu belegen.
 
 ## Erster Schritt: Wer ist da?
 
 Die **Hosterkennung** (host discovery) sucht Rechner, ohne Ports zu prüfen:
 
 ```console
-# nmap -sn 10.10.30.0/24
-Nmap scan report for 10.10.30.1
-Host is up (0.000034s latency).
-Nmap scan report for 10.10.30.10
-Host is up (0.000017s latency).
-Nmap done: 256 IP addresses (2 hosts up) scanned in ...
+# nmap -sn 192.168.10.0/24
+Nmap scan report for 192.168.10.1
+Host is up (0.000047s latency).
+MAC Address: 3C:37:12:5A:0E:91 (AVM Audiovisuelles Marketing und Computersysteme GmbH)
+Nmap scan report for 192.168.10.10
+Host is up (0.0000040s latency).
+MAC Address: 00:11:32:7C:19:D4 (Synology Incorporated)
+Nmap scan report for 192.168.10.50
+Host is up (0.000054s latency).
+MAC Address: 00:1B:A9:C4:02:6F (Brother industries)
+...
+Nmap done: 256 IP addresses (5 hosts up) scanned in 27.99 seconds
 ```
+
+Welches Netz du angeben musst, weißt du aus Frage 1 in Kapitel @netzwerk-und-kommandozeile: die eigene Adresse, am Ende eine Null und dahinter `/24`, wenn dein Netz so groß ist wie dieses.
+
+In der Zeile `MAC Address` steht in Klammern, welchem Hersteller diese Hardwareadresse zugeteilt ist. Das ist oft der beste Hinweis, worum es sich handelt: Ein Druckerhersteller verkauft selten Kameras. Telefone und Tablets melden sich dagegen häufig mit einer zufälligen Adresse, die zu keinem Hersteller passt. Sie tun das, damit man sie nicht wiedererkennt.
 
 Im eigenen Netz fragt nmap dafür nach den Hardwareadressen (ARP). Darauf antwortet praktisch jedes Gerät, auch wenn es `ping` ignoriert. Über Router hinweg geht das nicht. Dort verschickt nmap mehrere Arten von Anfragen und verlässt sich auf eine Antwort.
 
@@ -55,18 +78,18 @@ Manche Rechner beantworten keine davon und wirken abgeschaltet. Mit `-Pn` übers
 Willst du vorher nur sehen, *welche* Adressen betroffen wären, benutze `-sL`. Dieser Aufruf listet die Ziele auf, ohne ihnen etwas zu schicken. Er ist die beste Versicherung gegen Tippfehler:
 
 ```console
-$ nmap -sL -n 10.10.30.0/28
+$ nmap -sL -n 192.168.10.0/28
 ```
 
 ## Zweiter Schritt: Welche Türen gibt es?
 
 ```console
-# nmap -sS --reason -p 22,80,443,8080 10.10.30.10
-PORT     STATE  SERVICE    REASON
-22/tcp   open   ssh        syn-ack ttl 63
-80/tcp   open   http       syn-ack ttl 63
-443/tcp  open   https      syn-ack ttl 63
-8080/tcp closed http-proxy reset ttl 63
+# nmap -sS --reason -p 22,80,443,445 192.168.10.10
+PORT    STATE  SERVICE      REASON
+22/tcp  open   ssh          syn-ack ttl 64
+80/tcp  closed http         reset ttl 64
+443/tcp closed https        reset ttl 64
+445/tcp open   microsoft-ds syn-ack ttl 64
 ```
 
 Gewöhne dir `--reason` an. Die letzte Spalte nennt die Beobachtung, aus der nmap den Zustand ableitet: `syn-ack` für offen, `reset` für geschlossen. So kannst du das Ergebnis nachvollziehen.
@@ -81,11 +104,11 @@ Die Spalte *SERVICE* ist an dieser Stelle nur geraten. nmap schlägt die Portnum
 | `-sT` | Connect-Scan | Baut die Verbindung vollständig auf | Normaler Benutzer |
 | `-sU` | UDP-Scan | Schickt UDP-Pakete | Administrator |
 
-Der SYN-Scan ist schnell und die Voreinstellung für Administratoren. Ohne Administratorrechte weicht nmap von selbst auf den Connect-Scan aus. Dieser hinterlässt auf dem Ziel eher Einträge in den Protokollen, weil eine echte Verbindung zustande kommt.
+Der SYN-Scan ist schnell und die Voreinstellung für Administratoren [2]. Ohne Administratorrechte weicht nmap von selbst auf den Connect-Scan aus. Dieser hinterlässt auf dem Ziel eher Einträge in den Protokollen, weil eine echte Verbindung zustande kommt.
 
 ### Welche Ports?
 
-Ohne Angabe prüft nmap die 1000 häufigsten TCP-Ports. Das genügt für einen Überblick, übersieht aber Dienste an ungewöhnlichen Nummern. Juice Shop an Port 3000 wird gefunden, ein Dienst an Port 48123 nicht.
+Ohne Angabe prüft nmap die 1000 häufigsten TCP-Ports. Das genügt für einen Überblick, übersieht aber Dienste an ungewöhnlichen Nummern. Die Datenbank an Port 5432 wird gefunden, ein Dienst an Port 48123 nicht.
 
 | Option | Bedeutung |
 |---|---|
@@ -95,17 +118,17 @@ Ohne Angabe prüft nmap die 1000 häufigsten TCP-Ports. Das genügt für einen �
 | `-p-` | Alle 65535 |
 | `--top-ports 200` | Die 200 häufigsten |
 
-Prüfe wichtige Rechner wenigstens einmal mit `-p-`. Genau dort verstecken sich die vergessenen Dienste.
+Weitere Optionen stehen in der Übersicht des Handbuchs [3]. Prüfe wichtige Rechner wenigstens einmal mit `-p-`. Genau dort verstecken sich die vergessenen Dienste.
 
 ### Der schwierige Fall UDP
 
 Bei UDP bedeutet Schweigen fast nichts. Offene Dienste antworten oft nur auf eine Frage, die sie verstehen, und eine Firewall schweigt auch:
 
 ```console
-# nmap -sU --reason -p 53,161 10.10.30.10
+# nmap -sU --reason -p 53,161 192.168.10.10
 PORT    STATE  SERVICE REASON
-53/udp  closed domain  port-unreach ttl 63
-161/udp closed snmp    port-unreach ttl 63
+53/udp  closed domain  port-unreach ttl 64
+161/udp closed snmp    port-unreach ttl 64
 ```
 
 Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Ports nicht erreichbar sind. Bleibt die Meldung aus, steht dort `open|filtered`. UDP-Scans dauern außerdem lange, weil viele Systeme solche Meldungen nur in begrenzter Zahl verschicken. Beschränke dich auf wenige wichtige Ports, etwa 53 (DNS), 123 (Zeit, NTP), 161 (Verwaltung von Netzgeräten, SNMP) und 1194 oder 51820 (VPN).
@@ -115,16 +138,16 @@ Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Por
 Die **Versionserkennung** (version detection) spricht mit dem Dienst und vergleicht seine Antworten mit einer Datenbank:
 
 ```console
-# nmap -sV -p 22,80,443 10.10.30.10
-PORT    STATE SERVICE  VERSION
-22/tcp  open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
-80/tcp  open  http     SimpleHTTPServer 0.6 (Python 3.13.18)
-443/tcp open  ssl/http SimpleHTTPServer 0.6 (Python 3.13.18)
+# nmap -sV -p 22,445,5432 192.168.10.10
+PORT     STATE SERVICE     VERSION
+22/tcp   open  ssh         OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)
+445/tcp  open  netbios-ssn Samba smbd 4
+5432/tcp open  postgresql  PostgreSQL DB 9.6.0 or later
 ```
 
-Aus „irgendetwas an Port 80“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Mit dieser Angabe kannst du nach bekannten Schwachstellen suchen. Wie das geht, zeigt Kapitel @schwachstellen.
+Aus „irgendetwas an Port 22“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Bei den beiden anderen weiß nmap das Programm, aber die Version nur ungefähr. Und an Port 5432 steht sie wieder, die Datenbank des Praktikanten. Mit solchen Angaben sucht man nach bekannten Schwachstellen. Wie das geht, zeigt Kapitel @schwachstellen.
 
-Vertraue der Version nicht blind. Linux-Distributionen übernehmen Fehlerbehebungen oft in ältere Versionen, ohne die Hauptnummer zu ändern. Ein OpenSSH 9.6 mit dem Zusatz `3ubuntu13.20` kann also Korrekturen enthalten, die nach der Nummer 9.6 fehlen müssten.
+Vertraue der Version nicht blind. Linux-Distributionen übernehmen Fehlerbehebungen oft in ältere Versionen, ohne die Hauptnummer zu ändern. Ein OpenSSH 10.0 mit dem Zusatz `7+deb13u4` kann also Korrekturen enthalten, die nach der Nummer 10.0 fehlen müssten.
 
 Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen (OS detection). Das Ergebnis ist eine Schätzung und bei Geräten hinter einer Firewall oft falsch.
 
@@ -133,15 +156,20 @@ Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen (OS detec
 nmap bringt rund 600 kleine Programme mit, die gezielte Fragen stellen. Sie heißen zusammen **Nmap Scripting Engine** (NSE). `-sC` führt eine Standardauswahl aus, mit `--script` wählst du selbst:
 
 ```console
-# nmap --script ssl-cert,http-title -p 443 10.10.30.10
-443/tcp open  https
-| ssl-cert: Subject: commonName=web.labor.example
-| Subject Alternative Name: DNS:web.labor.example, IP Address:10.10.30.10
-| Issuer: commonName=web.labor.example
-| Public Key type: ec
-| Public Key bits: 256
-| Not valid after:  2027-01-21T15:03:18
+# nmap --script smb-protocols -p 445 192.168.10.10
+445/tcp open  microsoft-ds
+
+Host script results:
+| smb-protocols:
+|   dialects:
+|     2:0:2
+|     2:1:0
+|     3:0:0
+|     3:0:2
+|_    3:1:1
 ```
+
+Gefragt wurde, welche Fassungen des Protokolls die Dateifreigabe noch spricht. Stünde in der Liste `NT LM 0.12`, wäre die veraltete Fassung 1 noch eingeschaltet und gehörte abgeschaltet.
 
 Im eigenen Netz sind zum Beispiel diese Skripte nützlich:
 
@@ -161,87 +189,68 @@ $ nmap --script-help ssl-enum-ciphers
 
 ## Rücksicht nehmen
 
-Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel @erlaubnis seinen Drucker.
+Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel @erlaubnis seinen Drucker. Das Handbuch von nmap nennt solche Abstürze selten, aber möglich, und rät, sich vorher eine Erlaubnis zu holen [4].
 
 - **Taste dich heran.** Erst `-sn`, dann wenige Ports, dann mehr, zuletzt Skripte.
-- **Nimm empfindliche Geräte aus.** `--exclude 10.10.10.50` lässt eine Adresse aus.
+- **Nimm empfindliche Geräte aus.** `--exclude 192.168.10.50` lässt eine Adresse aus.
 - **Drossle.** `-T2` ist langsamer als die Voreinstellung `-T3`. Von `-T5` solltest du die Finger lassen, denn das Ergebnis wird dabei auch ungenauer.
 - **Kündige an.** Wer die Überwachung betreut, sollte Zeitpunkt und Herkunft kennen.
 - **Sei erreichbar,** solange der Scan läuft.
-
-## So sieht ein Scan von der anderen Seite aus
-
-Jetzt wechselst du die Rolle. Schneide auf `web` nur die eingehenden Verbindungsanfragen mit:
-
-```console
-# tcpdump -ni ens18 'tcp[tcpflags] & (tcp-syn|tcp-ack) == tcp-syn'
-```
-
-Scanne dann von `admin` aus mit `nmap -F 10.10.30.10`. Auf `web` erscheinen:
-
-```text
-15:06:25.596167 IP 10.10.10.10.40896 > 10.10.30.10.554: Flags [S], win 1024, length 0
-15:06:25.596180 IP 10.10.10.10.40896 > 10.10.30.10.445: Flags [S], win 1024, length 0
-15:06:25.596182 IP 10.10.10.10.40896 > 10.10.30.10.110: Flags [S], win 1024, length 0
-15:06:25.596184 IP 10.10.10.10.40896 > 10.10.30.10.53: Flags [S], win 1024, length 0
-```
-
-In unserem Nachbau kamen so rund 100 Anfragen in Sekundenbruchteilen an. Drei Merkmale verraten den Scan:
-
-1. **Eine Quelle, viele Ports, sehr kurze Zeit.** Kein Mensch und kein gewöhnliches Programm verhält sich so.
-2. **Immer derselbe Quellport,** hier `40896`. Normale Verbindungen benutzen jedes Mal einen neuen.
-3. **Eine ungewöhnliche Fenstergröße.** `win 1024` ist typisch für den SYN-Scan von nmap, normale Verbindungen beginnen meist mit deutlich größeren Werten.
-
-Merkmal 1 ist das verlässlichste, weil sich die anderen leicht ändern lassen. Es hat aber eine Schwäche: Wer langsam scannt, etwa einen Port pro Minute, fällt darunter nicht auf. In Kapitel @ueberwachen baust du daraus eine Alarmregel und triffst diese Abwägung selbst.
-
-Und was tut man gegen Scans aus dem Internet? Wenig, denn sie gehören zum Grundrauschen. Sorge dafür, dass sie nichts finden, und verwende die Energie auf das, was tatsächlich offen ist.
 
 ## Vom Scan zum Bestandsverzeichnis
 
 Ein einzelner Scan ist ein Schnappschuss. Wertvoll wird er durch Wiederholung. Speichere die Ergebnisse deshalb immer:
 
 ```console
-# nmap -sS -sV -oA bestand-2026-12-22 10.10.10.0/24 10.10.20.0/24 10.10.30.0/24
+# nmap -sS -sV -oA bestand-2026-12-25 192.168.10.0/24
 ```
 
 `-oA` schreibt drei Dateien: eine zum Lesen (`.nmap`), eine zum Durchsuchen (`.gnmap`) und eine für Programme (`.xml`). Zwei Zeitpunkte vergleichst du mit `ndiff`. Auf Debian steckt es in einem eigenen Paket:
 
 ```console
-$ ndiff bestand-2026-11-22.xml bestand-2026-12-22.xml
+$ ndiff bestand-2026-11-25.xml bestand-2026-12-25.xml
+ 192.168.10.10, 00:11:32:7C:19:D4:
+-Not shown: 996 closed ports
++Not shown: 997 closed ports
+ PORT     STATE SERVICE    VERSION
+-5432/tcp open  postgresql PostgreSQL DB 9.6.0 or later
 ```
 
-Zeilen mit einem Minus sind verschwunden, Zeilen mit einem Plus neu. Jedes Plus braucht eine Erklärung.
+Zeilen mit einem Minus sind verschwunden, Zeilen mit einem Plus neu. Hier hat Jonas die alte Datenbank abgeschaltet, und der Vergleich belegt es. Jedes neue Gerät und jeder neue Port brauchen eine Erklärung.
 
 Das Verzeichnis selbst braucht nur wenige Spalten:
 
 | Adresse | Gerät | Zuständig | Dienste | Nötig? | Zuletzt geprüft |
 |---|---|---|---|---|---|
-| `10.10.30.10` | `web`, Debian 13 | Jonas | SSH, Übungsanwendung | ja, Labor | 22.12.2026 |
+| `192.168.10.10` | Büroserver, Debian 13 | Jonas | SSH, Dateifreigabe | ja | 25.12.2026 |
+| `192.168.10.50` | Drucker im Flur | Mira | Drucken, Weboberfläche | ja | 25.12.2026 |
 
 Trage unter *Zuständig* immer einen Namen ein. Ein Gerät, für das niemand zuständig ist, bekommt keine Updates. Die Kamera des Vormieters wurde noch am selben Tag abgehängt.
 
 > **Vorsicht:** Ein solches Verzeichnis ist für Angreifer Gold wert. Lege es nicht auf ein Netzlaufwerk, das alle lesen können.
 
-## Übung: Bestand und Gegenprobe
+## Übung: Dein Netz auf einem Blatt
 
-Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel @netzverkehr-analysieren.
+Ziel ist ein Bestandsverzeichnis deines eigenen Netzes, zu Hause oder im Büro. Alle Betroffenen wissen Bescheid, und im Büro liegt die Testerlaubnis unterschrieben vor.
 
-**Teil A: Das Labor erfassen (30 Minuten).** Erstelle von `admin` aus ein Bestandsverzeichnis aller drei Labornetze. Gehe in den vier Schritten vor und notiere zu jedem Schritt, was du neu erfahren hast.
+**Teil A: Schätzen und zählen (20 Minuten).** Schreibe auf, wie viele Geräte du erwartest. Prüfe mit `-sL`, dass du die richtigen Adressen triffst, und suche dann mit `-sn`. Wie weit lagst du daneben? Wiederhole die Suche abends, wenn alle zu Hause sind, oder im Büro zur Mittagszeit.
 
-**Teil B: Beide Seiten (20 Minuten).** Führe auf `web` den Mitschnitt aus Abschnitt @so-sieht-ein-scan-von-der-anderen-seite-aus durch, während du von `admin` aus scannst. Markiere im Mitschnitt je eine Anfrage an einen offenen und an einen geschlossenen Port und dazu die Antworten. Wiederhole den Scan mit `-sT`. Was ist jetzt anders?
+**Teil B: Namen finden (30 Minuten).** Finde zu jeder Adresse heraus, welches Gerät es ist und wer sich darum kümmert. Hilfen sind der Hersteller hinter der Hardwareadresse, die Geräteliste in der Oberfläche deines Routers und der Stecker: Zieh ihn, und sieh nach, wer fehlt. Tu das nicht bei fremden oder gerade benutzten Geräten.
 
-**Teil C: Innen und außen vergleichen (15 Minuten).** Vergleiche das Ergebnis für `web` mit der Liste aus Kapitel @netzwerk-und-kommandozeile, die du dort *auf* der Maschine mit `ss` erstellt hast. Stimmen sie überein? Wenn nicht, warum?
+**Teil C: Türen zählen (30 Minuten).** Prüfe die Geräte aus Teil B, die deine Erlaubnis abdeckt, mit `nmap -F`, eines nach dem anderen. Empfindliche nimmst du aus. Wiederhole den Scan mit `-sV` bei den zwei Geräten mit den meisten offenen Ports. Trage alles in das Verzeichnis ein und beantworte die Spalte *Nötig?*.
 
-**Teil D: Dein eigenes Netz (30 Minuten, freiwillig).** Wiederhole Teil A in deinem Heimnetz, wenn alle Betroffenen einverstanden sind. Beginne mit `-sL` und `-sn`. Finde zu jedem Gerät heraus, was es ist.
+**Teil D: Innen und außen vergleichen (15 Minuten).** Scanne deinen eigenen Rechner von einem *zweiten* aus. Vergleiche das Ergebnis mit der Liste aus Kapitel @netzwerk-und-kommandozeile, die du dort *auf* dem Rechner erstellt hast. Stimmen sie überein? Wenn nicht, warum?
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil A:** Zu erwarten sind sechs Adressen: dreimal `fw` (je `.1`) sowie `admin`, `gast` und `web`. Auf allen Debian-Maschinen ist SSH offen, auf `web` zusätzlich Port 3000. Auch auf `fw` ist SSH offen, und zwar von *jedem* Netz aus, also auch aus dem Gastnetz. Das ist ein Befund, den du in Kapitel @pf-einrichten behebst.
+**Teil A:** Die meisten verschätzen sich nach unten. Vergessen werden Fernseher, Steckdosen, Lautsprecher, der Funkverstärker und die Telefone des Besuchs. Schlafende Geräte antworten nicht, deshalb lohnt sich der zweite Durchgang. Findet nmap nur dich selbst und den Router, sitzt du vielleicht im Gast-WLAN, und die Trennung wirkt.
 
-**Teil B:** Beim SYN-Scan folgt auf das `[S.]` von `web` ein `[R]` von `admin`, die Verbindung wird abgebrochen. Mit `-sT` kommt der Handshake zustande, erst danach wird getrennt. Außerdem wechseln nun die Quellports.
+**Teil B:** Bleibt ein Gerät übrig, das niemand kennt, sperre es im Router und warte, wer sich beschwert. Meldet sich niemand, ändere das WLAN-Passwort.
 
-**Teil C:** Dienste, die auf `web` nur an `127.0.0.1` lauschen, zeigt `ss`, aber nicht nmap. Umgekehrt sollte nmap nichts zeigen, was `ss` nicht kennt. Taucht so etwas auf, antwortet jemand anderes für diese Adresse, und du solltest dringend herausfinden, wer.
+**Teil C:** Typisch für einen Drucker sind 80, 443, 515, 631 und 9100. Beim Router sind 53 und die Weboberfläche normal. Findest du an einem Gerät Port 23, das unverschlüsselte Telnet, gehört es abgeschaltet oder ausgetauscht.
+
+**Teil D:** Dienste, die nur an `127.0.0.1` lauschen, zeigt `ss`, aber nicht nmap. Was `ss` zeigt und nmap als `filtered` meldet, hält die Firewall des Rechners zurück. Umgekehrt sollte nmap nichts zeigen, was `ss` nicht kennt. Taucht so etwas auf, antwortet jemand anderes für diese Adresse, und du solltest dringend herausfinden, wer.
 
 </details>
 
@@ -249,7 +258,8 @@ Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel @netzverkehr-analy
 
 - Jede Zeile im Verzeichnis hat einen Zuständigen.
 - Du hast notiert, von welchem Netz aus gescannt wurde.
-- Für einen offenen und einen geschlossenen Port kannst du Anfrage und Antwort im Mitschnitt zeigen.
+- Zu jedem offenen Port steht ein Zweck oder ein Datum, bis wann du ihn klärst.
+- Die Ergebnisdatei hat ein Datum im Namen, und der nächste Durchgang steht im Kalender.
 
 ## Zusammenfassung
 
@@ -258,7 +268,6 @@ Schalte auf `fw` die Weiterleitung wieder ein, wie in Kapitel @netzverkehr-analy
 - Offen heißt: jemand lauscht. Geschlossen heißt: gerade niemand. Gefiltert heißt: etwas steht davor.
 - Vorgehen in vier Schritten: Hosts, Ports, Versionen, Skripte.
 - Ein Ergebnis gilt nur für den Ort, von dem aus gescannt wurde.
-- Ein Scan hinterlässt deutliche Spuren: eine Quelle, viele Ports, kurze Zeit.
 - Der Vergleich zweier Scans sagt mehr als jeder einzelne.
 
 ### Kontrollfragen
@@ -284,7 +293,7 @@ Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, N
 
 ### Ausblick
 
-Du kannst jetzt messen, was in einem Netz erreichbar ist. In Kapitel @firewalls-planen legst du fest, was erreichbar sein *soll*. Der Unterschied zwischen beidem ist die Arbeit einer Firewall.
+Du weißt jetzt, was in deinem Netz steht. Einige der Geräte hängen dort nur, weil es für alles dasselbe WLAN gibt. In Kapitel @wlan bekommen sie eigene Netze, und du siehst nach, welche Türen der Router nach draußen offen lässt.
 
 ## Quellen {-}
 
@@ -292,5 +301,3 @@ Du kannst jetzt messen, was in einem Netz erreichbar ist. In Kapitel @firewalls-
 2. Nmap Reference Guide, Port Scanning Techniques, <https://nmap.org/book/man-port-scanning-techniques.html>
 3. Nmap Reference Guide, Options Summary, <https://nmap.org/book/man-briefoptions.html>
 4. Nmap Network Scanning, Legal Issues, <https://nmap.org/book/legal-issues.html>
-
-Die gezeigten Ausgaben stammen aus einem Nachbau des Labornetzes mit nmap 7.94 und sind gekürzt.

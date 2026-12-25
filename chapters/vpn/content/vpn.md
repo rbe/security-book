@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
 
-**Voraussetzungen:** Kapitel @kryptografie, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
+**Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
 
 > **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle.
 
@@ -337,7 +337,7 @@ VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tu
 
 ### Ausblick
 
-Der Weg von draußen ist gesichert. Kapitel @wlan kümmert sich um einen Zugang, der durch die Wände geht: das WLAN.
+Der Weg von draußen ist gesichert. Kapitel @hochschulnetz setzt Zonen, pf, VPN, WLAN und Host-Firewalls zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
 
 ## Quellen {-}
 

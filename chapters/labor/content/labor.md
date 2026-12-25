@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel besitzt du ein abgeschottetes Labor, in dem du alles aus diesem Buch ausprobieren darfst, und kannst beweisen, dass es dein echtes Netz nicht erreicht.
 
-**Voraussetzungen:** Kapitel @erlaubnis. Du brauchst einen Rechner, auf dem Proxmox VE bereits läuft, und Zugang zu dessen Kommandozeile. Adressen, Netze und Ports erklärt Kapitel @netzwerk-und-kommandozeile. Hast du es noch nicht gelesen, genügt es hier, den Schritten zu folgen.
+**Voraussetzungen:** Kapitel @erlaubnis. Du brauchst einen Rechner, auf dem Proxmox VE bereits läuft, und Zugang zu dessen Kommandozeile. Adressen, Netze und Ports erklärt Kapitel @netzwerk-und-kommandozeile.
 
 > **Zum Stand:** Die Befehle wurden mit Proxmox VE 9.3, OpenBSD 8.0 und Debian 13 ausgeführt, allerdings in virtuellen Maschinen und nicht auf einem eigenen Server. Der Arbeitsplatz mit Browser wurde ohne Proxmox ausprobiert, mit Debian 13, 2 GB Arbeitsspeicher und der Firewall aus Kapitel @pf-einrichten davor. OpenBSD und Debian wurden dabei neben Proxmox installiert und dann übernommen, die Trennung mit Ersatzgeräten an den Brücken gemessen. Die Bedienung der Weboberfläche wurde nicht geprüft.
 
@@ -121,7 +121,7 @@ Lade das Installationsabbild und die Prüfsummen in das Verzeichnis, in dem Prox
 install80.iso: OK
 ```
 
-Steht dort nicht `OK`, lösche die Datei und lade sie neu. Die Prüfsumme erkennt Übertragungsfehler. Gegen eine Manipulation auf dem Server hilft sie nicht, denn ein Angreifer könnte beide Dateien austauschen. Dafür gibt es bei OpenBSD digitale Signaturen, die mit dem Programm `signify` geprüft werden. Wie das funktioniert, zeigt Kapitel @kryptografie.
+Steht dort nicht `OK`, lösche die Datei und lade sie neu. Die Prüfsumme erkennt Übertragungsfehler. Gegen eine Manipulation auf dem Server hilft sie nicht, denn ein Angreifer könnte beide Dateien austauschen. Dafür gibt es bei OpenBSD digitale Signaturen, die mit dem Programm `signify` geprüft werden. Wie das funktioniert, steht in Kapitel @kryptografie, und in Kapitel @schluessel-und-zertifikate holst du die Prüfung nach.
 
 Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir anders lauten.
 
@@ -357,6 +357,14 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 2. Der verwundbaren Anwendung auf `web` fehlt ein Paket. Du hängst die Maschine für fünf Minuten an `vmbr0`.
 3. Du willst wissen, ob ein Update den Scanner im Büro stört.
 
+**Teil D: Der Normalzustand (30 Minuten).** Halte fest, wie das Labor aussieht, solange noch nichts geschehen ist. Spätere Kapitel vergleichen damit.
+
+1. Liste auf `web` mit `ss -tulpn` alle lauschenden Dienste auf. Der Container mit Juice Shop muss laufen. Wie erscheint er in der Liste?
+2. Prüfe von `web` selbst und danach von `admin` aus mit `nc -vz -w 3 10.10.30.10 22`. Warum gelingt nur das eine? Denke an die Aufgabe von `fw` und an Test 3.
+3. Frage auf `admin` mit `ping -c 1 10.10.10.1` und `ip neigh show 10.10.10.1` die gemerkte Hardwareadresse von `fw` ab. Vergleiche sie an der *Konsole* von `fw` mit der Adresse, die `ifconfig vio0` hinter `lladdr` nennt.
+
+Speichere alle Ausgaben mit Datum im Dateinamen.
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -366,12 +374,19 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 2. Nein. In diesen fünf Minuten steht eine absichtlich verwundbare Anwendung in deinem echten Netz, und oft werden aus fünf Minuten drei Wochen. Setze `web` zurück, installiere das Paket in der Vorlage und klone neu.
 3. Teilweise. Ob der Server nach dem Update startet, zeigt das Labor. Den Scanner hast du dort nicht. Plane für den Rest einen ruhigen Termin, einen Weg zurück und *eine* Änderung auf einmal.
 
+**Teil D:**
+
+1. Der Container erscheint als Eintrag für `10.10.30.10:3000`. Als Programm siehst du nicht „Juice Shop“, sondern das Hilfsprogramm von Podman, das den Port in den Container weiterreicht. Bei Containern verrät dir erst `podman ps`, was wirklich dahintersteckt.
+2. Von `web` selbst gelingt die Verbindung. Von `admin` aus läuft sie in die Wartezeit, weil `fw` noch keine Pakete zwischen den Netzen weiterleitet. Der Dienst lauscht also, ist aber von dort nicht erreichbar.
+3. Beide Werte müssen gleich sein. Zeigt `ip neigh` nichts oder `FAILED`, hat `fw` nicht geantwortet: Läuft die Maschine, und hängt `admin` an der richtigen Brücke? Die Konsole ist wichtig. Meldest du dich über das Netz an, fragst du womöglich genau den, dem du misstraust.
+
 </details>
 
 ### So prüfst du deine Lösung
 
 - Jeder Test in der Tabelle hat eine Gegenprobe.
 - `qm config` zeigt für keine Labormaschine `vmbr0`.
+- Die Listen aus Teil D sind mit Datum gespeichert.
 - Der Sicherungspunkt „sauber“ existiert für alle vier Maschinen, und du hast mindestens einen davon erfolgreich benutzt.
 
 ## Zusammenfassung
@@ -405,7 +420,7 @@ Isoliertes Labor, Virtuelle Maschine, Sicherungspunkt, Hypervisor, Container. Ku
 
 ### Ausblick
 
-Dein Labor steht, und Fehler kosten dort nichts. `fw` leitet noch nichts weiter und sperrt noch nichts. Was sie durchlassen soll, planst du in Kapitel @firewalls-planen auf Papier, und in Kapitel @pf-einrichten wird daraus ein Regelwerk.
+Dein Labor steht, und Fehler kosten dort nichts. `fw` leitet noch nichts weiter und sperrt noch nichts. Bevor du daran arbeitest, sicherst du den Weg hinein: Kapitel @schluessel-und-zertifikate ersetzt die Passwörter für den Fernzugang durch Schlüssel.
 
 ## Quellen {-}
 

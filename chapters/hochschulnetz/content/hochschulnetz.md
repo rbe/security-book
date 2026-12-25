@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du ein Netz mit vielen Nutzergruppen, Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und die Trennung nachweisen.
 
-**Voraussetzungen:** Kapitel @risiken und @firewalls-planen bis @host-firewalls.
+**Voraussetzungen:** Kapitel @risiken, @wlan, @host-firewalls und @firewalls-planen bis @vpn.
 
 > **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1].
 
@@ -95,7 +95,7 @@ Diese Tabelle auszufüllen, ist mühsam und braucht Gespräche. Aus ihr leitest 
 | Fernzugang Beschäftigte | 200 | `10.20.200.0/24` | VPN für Lehrende, Forschende und Verwaltung |
 | Fernzugang Studierende | 210 | `10.20.210.0/24` | VPN für Studierende |
 
-In Wirklichkeit gibt es Dutzende Labore und größere Netze. Das Muster bleibt dasselbe. Drei Entscheidungen tragen den Entwurf:
+In Wirklichkeit gibt es Dutzende Labore und größere Netze. Das Muster bleibt dasselbe. Anforderungen dazu sammeln die Bausteine NET.1.1 (Netzarchitektur) und NET.3.2 (Firewall) im IT-Grundschutz-Kompendium [2]. Drei Entscheidungen tragen den Entwurf:
 
 **Jedes Labor ist eine eigene Zone.** Nicht „die Labore“. Ein befallener Messrechner in der Physik darf die Informatik nicht erreichen.
 
@@ -133,7 +133,7 @@ Ein Institut kann damit den zentralen Rahmen enger machen, aber nie weiter.
 
 *Abbildung: Zwei Stufen. Die Anker der Institute können zentrale Grenzen nicht aufheben.*
 
-Das technische Mittel dafür sind Anker, die du aus Kapitel @pf-betreiben kennst. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
+Das technische Mittel dafür sind Anker, die du aus Kapitel @pf-betreiben kennst [3]. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
 
 ```text
 # --- Makros (Ausschnitt) ---
@@ -222,6 +222,62 @@ Wir haben dieses Modell nachgebaut und aus dem Netz der Studierenden gescannt. Z
 
 Aus sechs erreichbaren Zonen ist ein einziger Port geworden. Aus dem Fernzugang der Studierenden ist das Ergebnis dasselbe, auch wenn ein Institut in seinem Anker Zugriffe aus *allen* Netzen erlaubt. Mit nur einer Zone für den gesamten Fernzugang wäre der Messrechner der Physik in diesem Fall offen gewesen. Auch das haben wir gemessen. Der Angriff aus Abschnitt @sechs-tage-im-februar wäre damit nicht unmöglich, aber er hätte schon an der ersten Station eine *Schwachstelle in einer Webanwendung* gebraucht statt nur ein Passwort.
 
+## WLAN mit eigener Anmeldung
+
+Ein gemeinsames WLAN-Passwort für zehntausend Personen ist keines. In Kapitel @wlan stand die Lösung schon in der rechten Spalte einer Tabelle: eine Anmeldung je Person.
+
+Das Verfahren heißt **802.1X**, nach der Nummer des Standards von IEEE. In den Einstellungen steht dafür *WPA2-Enterprise* oder *WPA3-Enterprise*. Jede Person meldet sich mit eigenen Zugangsdaten oder einem Zertifikat an. Der Zugangspunkt fragt einen zentralen Server, meist über das Protokoll **RADIUS** (Remote Authentication Dial-In User Service), ob die Anmeldung stimmt, und kann das Gerät je nach Person sogar in verschiedene Netze stecken. An Hochschulen kennst du das vielleicht als **eduroam**: Mit den Zugangsdaten der eigenen Einrichtung kommt man weltweit in das WLAN der teilnehmenden Hochschulen.
+
+Am stärksten ist die Anmeldung mit einem Client-Zertifikat, wie du es aus Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus kennst. Das Verfahren heißt EAP-TLS (Extensible Authentication Protocol). Es gibt dann kein Passwort mehr, das ein falscher Zugangspunkt einsammeln könnte. Dafür muss auf jedes Gerät ein eigenes Zertifikat.
+
+Dasselbe Verfahren schützt auch Netzwerkdosen. Ohne gültige Anmeldung landet ein Gerät, das jemand im Hörsaal einsteckt, im Gästenetz.
+
+### Der wunde Punkt von 802.1X
+
+Bei 802.1X weist sich auch die *Gegenseite* aus, und zwar mit einem Zertifikat, wie du es aus Kapitel @kryptografie kennst. Prüft das Gerät dieses Zertifikat nicht, kann jeder ein WLAN mit dem Namen „eduroam“ aufspannen und Zugangsdaten einsammeln. Deshalb raten Hochschulen dringend, eduroam mit dem Einrichtungsprogramm CAT einzurichten und nicht von Hand [4, 5]. Das Programm trägt ein, welches Zertifikat das richtige ist.
+
+### Regeln für ein Gast-WLAN
+
+Ein Zugangspunkt strahlt mehrere Netznamen aus und versieht die Pakete jedes Netzes mit einer VLAN-Nummer. Auf der Firewall entsteht daraus je eine Schnittstelle, wie in Abschnitt @die-zonen gezeigt. In einem kleineren Netz mit der Nummer 20 für Gäste sieht `/etc/hostname.vlan20` so aus:
+
+```text
+parent vio1 vnetid 20
+inet 10.10.20.1 255.255.255.0
+```
+
+In `pf.conf` genügen für das Gastnetz wenige Regeln:
+
+```text
+gast  = "vlan20"
+table <intern> const { 10/8, 172.16/12, 192.168/16 }
+
+pass in on $gast inet proto { tcp udp } to ($gast) port 53
+pass in on $gast inet proto udp from any port 68 to any port 67
+block in log quick on $gast inet from any to <intern>
+pass in on $gast inet proto tcp to any port { 80 443 }
+pass in on $gast inet proto udp to any port 443
+```
+
+Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel @pf-einrichten erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<intern>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
+
+```text
+pass in quick on $gast inet proto { tcp udp } to ($gast) port 53
+```
+
+### OpenBSD als Client und Zugangspunkt
+
+Um ein OpenBSD-Notebook mit einem WLAN zu verbinden, genügt eine Datei wie `/etc/hostname.iwx0`:
+
+```text
+join "Buero" wpakey "ein-langes-und-zufaelliges-passwort"
+join "eduroam-gast"
+inet autoconf
+```
+
+Unterstützt der Treiber geschützte Verwaltungsrahmen, verwendet OpenBSD 8.0 von sich aus WPA2 und WPA3, sonst nur WPA2 [6].
+
+OpenBSD kann auch mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treiber das beherrschen, steht in der FAQ [7]. Es sind wenige und eher ältere. Praktischer ist fast immer die andere Lösung, die auch die FAQ nennt: eine Firewall mit gewöhnlichen Netzwerkkarten und ein **eigener Zugangspunkt**, der nur Funk in Kabel übersetzt. Adressvergabe, Regeln und Protokolle bleiben auf der Firewall. Achte beim Kauf auf WPA3, mehrere Netze mit VLAN und vor allem darauf, wie lange der Hersteller Updates zusagt.
+
 ## Anwendungen und Daten schützen
 
 ### Der Webproxy als Empfang
@@ -234,13 +290,13 @@ Webproxy, Anwendung und Datenbank stehen in getrennten Netzen oder schützen sic
 
 ### Zugriff nach Rolle statt nach Standort
 
-„Aus dem Verwaltungsnetz“ ist ein schwaches Argument, wenn dort auch ein fremder Laptop stecken kann. Der Grundgedanke von **Zero Trust** lautet: Aus dem Ort im Netz folgt kein Vertrauen [2]. Jeder Zugriff wird für sich geprüft: Wer ist es, mit welchem Gerät, auf welche Anwendung?
+„Aus dem Verwaltungsnetz“ ist ein schwaches Argument, wenn dort auch ein fremder Laptop stecken kann. Der Grundgedanke von **Zero Trust** lautet: Aus dem Ort im Netz folgt kein Vertrauen [8]. Jeder Zugriff wird für sich geprüft: Wer ist es, mit welchem Gerät, auf welche Anwendung?
 
 Das ist eine Richtung, kein Produkt zum Kaufen. Fang mit diesen Schritten an:
 
 1. Eine zentrale Anmeldung mit zweitem Faktor vor allen wichtigen Anwendungen.
-2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz, VPN-Gruppen nach Rolle.
-3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt @tls-woher-weiß-der-browser-mit-wem-er-spricht).
+2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz (Abschnitt @wlan-mit-eigener-anmeldung), VPN-Gruppen nach Rolle.
+3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus).
 
 Zonen werden dadurch nicht überflüssig. Sie fangen auf, was bei der Prüfung durchrutscht.
 
@@ -252,7 +308,7 @@ pf entscheidet nach Adressen, Ports und Verbindungen. Es erkennt nicht, ob hinte
 
 Die Astrophysik will jede Nacht 40 Terabyte von einem Teleskop holen. Durch eine Firewall, die jedes Paket prüft, geht das zu langsam. Die übliche Reaktion, eine Ausnahme „alles erlauben“ für diesen Rechner, ist die schlechteste.
 
-Bewährt hat sich ein Aufbau mit dem Namen **Science DMZ**, den das amerikanische Forschungsnetz ESnet entwickelt hat [3]. Die Idee:
+Bewährt hat sich ein Aufbau mit dem Namen **Science DMZ**, den das amerikanische Forschungsnetz ESnet entwickelt hat [9]. Die Idee:
 
 - Der Übertragungsrechner steht *außerhalb* der allgemeinen Firewall in einem eigenen, schnellen Netz nahe am Internetanschluss.
 - Er tut *nur* das: große Daten übertragen. Keine E-Mail, kein Browser, keine Benutzerkonten für alle.
@@ -394,6 +450,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 - Zuerst Daten und Anwendungen nach Schutzbedarf ordnen, dann Zonen ziehen.
 - Jedes Labor ist eine eigene Zone, die Technikverwaltung eine Insel mit Sprungrechner.
 - Zentral wird begrenzt, vor Ort entschieden. Anker setzen das technisch durch.
+- Im WLAN meldet sich jede Person mit eigenem Konto an, und ihr Gerät prüft das Zertifikat der Gegenseite.
 - Anwendungen stehen hinter einem Webproxy, Datenbanken hinter den Anwendungen.
 - Vertrauen folgt aus Person, Gerät und Zweck, nicht aus dem Ort im Netz.
 - Ausnahmen haben ein Ablaufdatum.
@@ -405,6 +462,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 2. Ein Institut möchte seinen Messrechner direkt aus dem Internet erreichbar machen. Was bietest du stattdessen an?
 3. Weshalb steht die Sperre zum Kern mit `quick` ganz oben und nicht unten?
 4. Was hätte im Fall aus Abschnitt @sechs-tage-im-februar ein zweiter Faktor am VPN verhindert, was nicht?
+5. Beim Verbinden mit eduroam erscheint ein unbekanntes Zertifikat. Was tust du?
 
 <details>
 <summary>Antworten</summary>
@@ -413,12 +471,13 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 2. Je nach Bedarf einen Zugang über das VPN mit zweitem Faktor, eine Veröffentlichung über den Webproxy oder, bei großen Datenmengen, einen Übertragungsrechner in einer Science DMZ.
 3. Mit `quick` endet dort die Suche, und keine spätere Regel, auch kein Anker, kann sie aufheben. Unten ohne `quick` würde sie zwar auch gelten, könnte aber von einem Anker mit `quick` überholt werden.
 4. Das erbeutete Passwort allein hätte nicht gereicht. Gegen ein übernommenes Gerät oder eine Schwachstelle im VPN selbst hätte er nicht geholfen. Deshalb braucht es zusätzlich die Zonen.
+5. Abbrechen und nicht bestätigen. Die Einrichtung mit CAT wiederholen und beim Rechenzentrum nachfragen, ob das Zertifikat gewechselt wurde.
 
 </details>
 
 ### Neue Begriffe
 
-VLAN, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+VLAN, 802.1X, RADIUS, Sprungrechner, Vorgeschalteter Webproxy, Science DMZ, Zero Trust, Ausnahme mit Ablaufdatum, Delegierte Regelpflege. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -427,7 +486,11 @@ Die Wege sind begrenzt. In der Fallstudie genügte am Ende aber auch ein schwach
 ## Quellen {-}
 
 1. Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>. Die Uhrzeiten im Bericht sind in UTC angegeben.
-2. NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
-3. Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
-4. OpenBSD PF User’s Guide, Abschnitte „Anchors“ und „Firewall Redundancy with CARP and pfsync“, <https://www.openbsd.org/faq/pf/>
-5. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 und NET.3.2, <https://www.bsi.bund.de>
+2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 und NET.3.2, <https://www.bsi.bund.de>
+3. OpenBSD PF User’s Guide, Abschnitte „Anchors“ und „Firewall Redundancy with CARP and pfsync“, <https://www.openbsd.org/faq/pf/>
+4. RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057>
+5. eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
+6. OpenBSD-Handbuchseite ifconfig(8), <https://man.openbsd.org/ifconfig.8>
+7. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
+8. NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
+9. Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>

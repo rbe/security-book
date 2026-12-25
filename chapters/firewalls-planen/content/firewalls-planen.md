@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
 
-**Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile und @nmap. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen Rechner brauchst du diesmal kaum.
+**Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap und @netzverkehr-analysieren. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen Rechner brauchst du diesmal kaum.
 
 ## Hundertvierzig Regeln und keine Ahnung
 
@@ -114,7 +114,7 @@ Für unser Labor ergibt sich:
 | **Gastnetz** | Ping (2) | – | entfällt | Anwendung 3000 (5) |
 | **DMZ** | Ping (2) | – | – | entfällt |
 
-„Entfällt“ steht in der Diagonale, weil Verkehr innerhalb einer Zone gar nicht über die Firewall läuft. Um diese Lücke kümmert sich Kapitel @host-firewalls.
+„Entfällt“ steht in der Diagonale, weil Verkehr innerhalb einer Zone gar nicht über die Firewall läuft. Diese Lücke schließen die Firewalls auf den Rechnern selbst, die du aus Kapitel @host-firewalls kennst.
 
 Schau dir die vielen Striche an. In einer guten Matrix überwiegen sie. Ein Feld mit „alles“ ist ein Zeichen, dass Schritt 2 übersprungen wurde.
 
@@ -244,7 +244,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 ### Neue Begriffe
 
-Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone, DMZ, Netzsegmentierung, NAT, Portweiterleitung, Regelmatrix. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zone, DMZ, Netzsegmentierung, NAT, Regelmatrix. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 

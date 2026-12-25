@@ -1,19 +1,20 @@
-# WLAN absichern
+# WLAN und Router im Büro
 
 Read Part A and step 3 of `../buch.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz
-  einrichten, veraltete Verfahren abschalten und die Trennung nachweisen.
-- **Prerequisites:** Kapitel @labor, @kryptografie, @nmap und @pf-einrichten. Für die Übung brauchst du einen **eigenen**
-  WLAN-Zugangspunkt. Funk lässt sich im virtuellen Labor nicht nachbilden.
+- **Learning goal:** Nach diesem Kapitel kannst du ein WLAN mit getrenntem Gastnetz einrichten,
+  veraltete Verfahren abschalten, den Router nach außen schließen und beides nachweisen.
+- **Prerequisites:** Kapitel @netzwerk-und-kommandozeile und @nmap. Du brauchst einen Router
+  oder Zugangspunkt (access point, AP), den du **selbst** verwalten darfst, ein Notebook mit
+  nmap und ein Telefon.
 
 ## Opening scene
-A note in the meeting room shows the Wi-Fi name and a password that is six years old.
-Customers, craftsmen, the former trainee and the neighbour's tablet know it, and all of
-them land in the same network as the file share.
+The note with the Wi-Fi password is known from chapter @pinnwand. In the router Jonas finds
+something worse: a port forwarding called "Notfall" that a service provider set up four years
+ago. Since then the remote access of the office server has been open to the internet.
 
 ## Outline and content
-- Das Passwort an der Pinnwand
+- Eine Freigabe für den Notfall
 - Die Funkstrecke schützen
   - Welches Verfahren?
     Open, WEP, WPA, WPA2, WPA3 with SAE.
@@ -21,9 +22,8 @@ them land in the same network as the file share.
   - Was du abschalten solltest
   - Was nichts bringt
 - Ein Passwort für alle oder eine Anmeldung je Person?
-  802.1X, EAP-TLS, eduroam.
-  - Der wunde Punkt von 802.1X
-    The unchecked certificate.
+  A table: one password, one per person or device, 802.1X. The last one only as a pointer to
+  section @wlan-mit-eigener-anmeldung.
 - Angriffe verstehen, erkennen, abwehren
   Each attack with *Erkennen* and *Abwehren* only.
   - Der falsche Zugangspunkt
@@ -32,41 +32,46 @@ them land in the same network as the file share.
     Deauthentication.
   - Das erratene Passwort
 - Dahinter trennen
-  VLANs and pf, with the trap of `quick`.
+  The guest function of the router. VLANs in a few sentences, no pf.
   - Gäste voneinander trennen
   - Wohin mit Fernseher, Drucker und Thermostat?
-- OpenBSD und WLAN
-  And where drivers set limits.
-  - Als Client
-  - Als Zugangspunkt
-- Übung: Das Gastnetz auf dem Prüfstand
+- Der Router: die Tür zur Straße
+  Remote administration, port forwarding, UPnP, IPv6.
+- Von draußen ins Büro
+  A table of ways in. VPN in the router, five things that count.
+  - Nachsehen, was von außen offen ist
+    A scan of the own public address through the phone. Warn about DS-Lite: the address may
+    belong to the provider.
+- Übung: Gastnetz und Router auf dem Prüfstand
 
 ## Figures
-- `wlan-zonen.svg`: Zwei Funknetze eines Zugangspunkts laufen
-  getrennt durch die Firewall. Caption: „Zwei Funknetze, ein Gerät, zwei Zonen.
-  Die Trennung geschieht an der Firewall, nicht im Funk.“
+- `wlan-zonen.svg`: Zwei Funknetze eines Zugangspunkts laufen getrennt durch die Firewall.
+  Caption: „Zwei Funknetze, ein Gerät, zwei Zonen. Getrennt wird dort, wo beide Wege
+  zusammenlaufen, und nicht im Funk.“
 
 ## Exercise
-On real hardware. The proof is what is not reachable from the guest network.
+On the reader's own router. The proof is what is not reachable from the guest network and from
+the street.
 
 - Schritt 1: Bestandsaufnahme (15 Minuten)
 - Schritt 2: Einrichten (45 Minuten)
 - Schritt 3: Vorhersage
 - Schritt 4: Nachweis (30 Minuten)
-- Schritt 5: Aufräumen
+- Schritt 5: Von der Straße aus (20 Minuten)
+- Schritt 6: Aufräumen
 
 ## Take care
-Radio cannot be built in the virtual lab. No instructions for carrying out the attacks.
+Setting up and measuring were not tried on a real router; say so. No instructions for carrying
+out the attacks.
 
 ## New terms
-Zugangspunkt (access point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access
-3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected
-management frames), 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User
-Service), SSID (service set identifier), Falscher Zugangspunkt (evil twin).
+Portweiterleitung (port forwarding), UPnP (Universal Plug and Play), Zugangspunkt (access
+point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access 3), SAE (Simultaneous
+Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), SSID
+(service set identifier), Falscher Zugangspunkt (evil twin).
 
 ## Sources
 - BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>
-- RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057>
-- eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
-- OpenBSD-Handbuchseite ifconfig(8), <https://man.openbsd.org/ifconfig.8>
-- OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
+- Sophos: Hindsight #2, Block public-facing Remote Desktop Protocol (RDP), mit Zahlen aus dem Active Adversary Playbook 2021, <https://www.sophos.com/de-de/blog/hindsight-2-block-public-facing-remote-desktop-protocol-rdp>
+- BSI: Tipps für sicheres mobiles Arbeiten, 14. April 2021, Abschnitt 7, <https://www.allianz-fuer-cybersicherheit.de/SharedDocs/Downloads/DE/BSI/Cyber-Sicherheit/Themen/empfehlung_home_office.pdf?__blob=publicationFile&v=9>
+- FRITZ!: Was ist DS-Lite und wie funktioniert es?, Wissensdokument 1611, <https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/1611_Was-ist-DS-Lite-und-wie-funktioniert-es?market=de-de>

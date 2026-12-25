@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt @vom-bedarf-zur-regelmatrix.
 
-> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Kapitel @host-firewalls. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
+> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Abschnitt @pf-ist-nicht-gleich-pf. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
 
 ## Fünf Sekunden Stille
 
@@ -111,7 +111,7 @@ Jetzt übersetzen wir die Matrix aus Kapitel @firewalls-planen. Melde dich auf `
 
 ### Schritt 1: Weiterleitung dauerhaft einschalten
 
-Die **Paketweiterleitung** (IP forwarding) macht aus dem Rechner einen Router. In den Kapiteln @netzverkehr-analysieren und @nmap hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
+Die **Paketweiterleitung** (IP forwarding) macht aus dem Rechner einen Router. In Kapitel @netzverkehr-analysieren hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
 
 ```console
 # echo 'net.inet.ip.forwarding=1' >> /etc/sysctl.conf
