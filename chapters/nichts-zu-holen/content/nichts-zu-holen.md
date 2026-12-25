@@ -82,6 +82,8 @@ Und wie gut ist gut genug? Denk an ein Fahrradschloss. Mit genug Zeit und Werkze
 | Updates von selbst einspielen lassen und den Bildschirm sperren | bekannte Lücken, neugierige Finder | Kapitel @dein-rechner und @dein-telefon |
 | Wichtiges dreimal aufheben | Baggersee, Erpresser, Aufräumlust | Kapitel @fotos-weg |
 
+Zwei Kapitel kommen noch dazu: Wer was über dich erfährt, steht in Kapitel @andere-wissen, und was du tust, wenn trotzdem etwas schiefgeht, in Kapitel @ist-passiert. Brennt es gerade, fang dort an.
+
 ## Übung: Deine Liste
 
 **Teil A: Aufschreiben (15 Minuten).** Schreibe zehn Dinge auf, die du digital hast: Konten, Geräte, Bilder, Unterlagen. Mache drei Spalten für die drei Fragen aus dem letzten Abschnitt und setze Kreuze. Schreibe *keine* Passwörter dazu.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Die erste Stunde</title>
+<desc id="d">Fünf Schritte nacheinander: trennen, Geld sperren, Postfach sichern, andere warnen, aufschreiben und anzeigen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="190" fill="#ffffff"/>
+<rect x="8" y="15" width="130" height="100" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="73" y="49.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Trennen</text>
+<text x="73" y="70.25" font-size="15" text-anchor="middle" fill="#0f172a">auflegen,</text>
+<text x="73" y="91.25" font-size="15" text-anchor="middle" fill="#0f172a">Internet aus</text>
+<rect x="159" y="15" width="130" height="100" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="224" y="49.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Geld</text>
+<text x="224" y="70.25" font-size="15" text-anchor="middle" fill="#0f172a">116 116,</text>
+<text x="224" y="91.25" font-size="15" text-anchor="middle" fill="#0f172a">dann die Bank</text>
+<polyline points="138,65 155,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="310" y="15" width="130" height="100" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="375" y="49.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Postfach</text>
+<text x="375" y="70.25" font-size="15" text-anchor="middle" fill="#0f172a">von anderem</text>
+<text x="375" y="91.25" font-size="15" text-anchor="middle" fill="#0f172a">Gerät aus</text>
+<polyline points="289,65 306,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="461" y="15" width="130" height="100" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="526" y="49.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Warnen</text>
+<text x="526" y="70.25" font-size="15" text-anchor="middle" fill="#0f172a">Familie und</text>
+<text x="526" y="91.25" font-size="15" text-anchor="middle" fill="#0f172a">Kontakte</text>
+<polyline points="440,65 457,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="612" y="15" width="130" height="100" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="677" y="49.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5. Notizen</text>
+<text x="677" y="70.25" font-size="15" text-anchor="middle" fill="#0f172a">aufschreiben,</text>
+<text x="677" y="91.25" font-size="15" text-anchor="middle" fill="#0f172a">anzeigen</text>
+<polyline points="591,65 608,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="8,140 742,140" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="65" y="168" font-size="15" text-anchor="middle" fill="#0f172a">sofort</text>
+<text x="690" y="168" font-size="15" text-anchor="middle" fill="#0f172a">noch heute</text>
+</svg>

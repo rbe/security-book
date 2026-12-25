@@ -63,7 +63,7 @@ Sieh nach, von wann dein letztes *Sicherheitsupdate* stammt. Ist es älter als e
 
 Ein Nein ist nie endgültig. Fehlt der App etwas, meldet sie sich. Unter *Datenschutz* oder *Berechtigungen* siehst du für jede Erlaubnis, wer sie hat. Schau dort zweimal im Jahr hinein, denn mit einem Update kann eine App mehr verlangen als früher [1].
 
-## Weg. Und nun?
+## Weg. Und nun? {#telefon-verloren}
 
 Mira leiht sich beim Kunden einen Rechner. Die Reihenfolge entscheidet, denn um das Telefon aus der Ferne zu sperren, muss es noch online sein. Wird zuerst die SIM-Karte gesperrt, erreicht es im Zug vielleicht nichts mehr [1].
 

@@ -119,7 +119,7 @@ Es passiert klugen Leuten, und zwar freitags um 16:20 Uhr. Schimpf später mit d
 | Bankdaten eingegeben oder etwas freigegeben | **116 116** anrufen, den Sperr-Notruf, aus dem Ausland +49 116 116. Danach die Bank |
 | Programm installiert oder jemanden auf den Rechner gelassen | Internet am Rechner trennen. Passwörter von einem *anderen* Gerät aus ändern. Den Rechner von jemandem prüfen lassen, der sich auskennt |
 
-Diese Schritte empfehlen BSI, Polizei und Verbraucherzentrale [2][8]. Erstatte danach Anzeige, auch wenn der Schaden klein ist. Und erzähl davon. Wer sich schämt, warnt niemanden.
+Diese Schritte empfehlen BSI, Polizei und Verbraucherzentrale [2][8]. Erstatte danach Anzeige, auch wenn der Schaden klein ist. Und erzähl davon. Wer sich schämt, warnt niemanden. Ausführlich steht die erste Stunde in Kapitel @ist-passiert.
 
 > **Praxistipp:** Speichere die 116 116 jetzt im Telefon. In dem Moment, in dem du sie brauchst, willst du nicht erst danach suchen. Die ersten Treffer könnten vom selben Betrüger stammen.
 

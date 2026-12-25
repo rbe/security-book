@@ -70,7 +70,7 @@ Dafür gibt es zwei Wege. Nimm den, den du durchhältst.
 
 **Die zweite Festplatte.** Sie wohnt bei Helga oder in der Schublade im Büro, wenn das erlaubt ist. Bei jedem Besuch tauschst du sie gegen die frische aus. Weil sie dein Haus verlässt, braucht sie ein Passwort. Die meisten Sicherungsprogramme bieten beim Einrichten an, die Sicherung zu *verschlüsseln*. Schreib das Passwort in den Passwortmanager *und* auf dein Papier. Nach einem Brand ist der Passwortmanager vielleicht das Erste, was du nicht mehr öffnen kannst.
 
-**Der Onlinespeicher** (cloud storage). Er läuft von selbst, und das ist sein größter Vorteil. Achte darauf, dass er ältere Fassungen aufhebt, und schütze das Konto mit einem zweiten Nachweis. Wie du beurteilst, wem du deine Bilder anvertraust, ist eine eigene Frage. Für Arztbriefe und Steuer ist die Platte bei Helga die ruhigere Wahl.
+**Der Onlinespeicher** (cloud storage). Er läuft von selbst, und das ist sein größter Vorteil. Achte darauf, dass er ältere Fassungen aufhebt, und schütze das Konto mit einem zweiten Nachweis. Wie du beurteilst, wem du deine Bilder anvertraust, steht in Kapitel @andere-wissen. Für Arztbriefe und Steuer ist die Platte bei Helga die ruhigere Wahl.
 
 ### Wie oft?
 
@@ -166,7 +166,7 @@ Datensicherung, Abgleich, Onlinespeicher. Kurze Erklärungen stehen im Glossar (
 
 ### Ausblick
 
-Mira hat 214 Fotos aus dem Bilderrahmen kopiert und die Familie nach weiteren gefragt. Es sind jetzt über tausend. Das Bild mit der Schultüte war dabei, in Lenas altem Telefon. Zu Weihnachten bekommt Helga eine Festplatte. Sie steht nun hinter den Porzellanhunden.
+Mira hat 214 Fotos aus dem Bilderrahmen kopiert und die Familie nach weiteren gefragt. Es sind jetzt über tausend. Das Bild mit der Schultüte war dabei, in Lenas altem Telefon. Zu Weihnachten bekommt Helga eine Festplatte. Sie steht nun hinter den Porzellanhunden. Und weil alle die Bilder sehen wollen, schickt Mira einen Link herum.
 
 Musst du die Daten eines ganzen Büros schützen, auch vor jemandem, der schon im Netz ist, lies später Kapitel @datensicherung.
 

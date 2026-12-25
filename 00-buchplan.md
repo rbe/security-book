@@ -71,6 +71,24 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: drei-kopien.svg zeigt, wo die drei Kopien liegen
 - Umfang: 8 Seiten
 
+### Was andere über dich wissen
+- Datei: chapters/andere-wissen/content/andere-wissen.md
+- Lernziel: Der Leser weiß, wer seine geteilten Bilder sehen kann, hat eine Freigabe nachweislich beendet und ein Unternehmen um Auskunft gebeten.
+- Inhalte: Drei Quellen, Freigabe per Link oder für Personen, Bilder von anderen und von Kindern, Cookies und Werbe-ID, KI-Chats, Auswahl eines Cloudanbieters, Auskunft, Berichtigung, Löschung und Widerspruch
+- Voraussetzungen: Kapitel @ein-passwort
+- Übung: Ein Foto per Link teilen und in einem privaten Fenster prüfen, dass der Link nach dem Beenden der Freigabe nicht mehr geht
+- Diagramme: drei-quellen.svg zeigt, woher das Bild einer Person entsteht, weil jede Quelle eine andere Antwort braucht
+- Umfang: 8 Seiten
+
+### Jetzt ist es passiert
+- Datei: chapters/ist-passiert/content/ist-passiert.md
+- Lernziel: Der Leser weiß, was in der ersten Stunde zu tun ist, und hat eine Notfallkarte, mit der auch andere zurechtkommen.
+- Inhalte: Reihenfolge der ersten Stunde, Geld zurückholen je Zahlungsart, übernommenes Konto, Identitätsdiebstahl, befallenes Gerät, Erpressung, Anzeige, falsche Helfer, Notfallkarte für zu Hause
+- Voraussetzungen: keine
+- Übung: Probealarm mit einer zweiten Person, einmal ohne und einmal mit Karte
+- Diagramme: erste-stunde.svg zeigt die Reihenfolge der Schritte, weil im Schreck die Eile entscheidet
+- Umfang: 8 Seiten
+
 ### Sicherheit als Prozess
 - Datei: chapters/sicherheit-als-prozess/content/sicherheit-als-prozess.md
 - Lernziel: Der Leser kann für sein Netz die fünf größten Risiken benennen, bewerten und nach Dringlichkeit ordnen.
@@ -296,7 +314,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 494 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 510 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -304,7 +322,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 |---|---|
 | Wichtige Begriffe im Text | @sicherheit-als-prozess, @netzwerk-und-kommandozeile, @kryptografie, @firewalls-planen (Grundlagen), sonst bei erster Verwendung |
 | Glossar | @glossar |
-| Grundwissen für den Alltag | @nichts-zu-holen, @ein-passwort, @eilige-mail, @dein-rechner, @dein-telefon, @pinnwand, @fotos-weg |
+| Grundwissen für den Alltag | @nichts-zu-holen, @ein-passwort, @eilige-mail, @dein-rechner, @dein-telefon, @pinnwand, @fotos-weg, @andere-wissen, @ist-passiert |
 | Häufige Angriffe | @haeufige-angriffe; Abwehr in den dort genannten Kapiteln |
 | Werkzeuge: Analyse | @netzverkehr-analysieren, @nmap, @schwachstellen |
 | Werkzeuge: Überwachung | @pf-betreiben, @ueberwachen |
@@ -314,7 +332,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | OWASP | @owasp |
 | Schutzziele, Schutzbedarf, Schutzklassen | @sicherheit-als-prozess, @hochschulnetz |
 | Grundschutz++ | @sicherheit-als-prozess |
-| Datenschutz: DSGVO, BDSG, DSK, DSFA | @datenschutz; Meldepflichten in @reagieren |
+| Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz; Meldepflichten in @reagieren |
 | TLS-Client-Zertifikate, GPG, YubiKey | @kryptografie |
 | Firewall: Konzepte und Planung | @firewalls-planen, @hochschulnetz |
 | Firewall: Einrichtung | @pf-einrichten, @hochschulnetz |
@@ -349,6 +367,8 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @dein-rechner:** Update (update), Administratorkonto (administrator account), Virenschutz (antivirus), Geräteverschlüsselung (device encryption), Wiederherstellungsschlüssel (recovery key)
 - **Kapitel @dein-telefon:** Bildschirmsperre (screen lock), Berechtigung (permission), IMEI (International Mobile Equipment Identity), Zurücksetzen (factory reset)
 - **Kapitel @fotos-weg:** Datensicherung (backup), Abgleich (synchronization), Onlinespeicher (cloud storage)
+- **Kapitel @andere-wissen:** Cookie (cookie), Werbe-ID (advertising ID), Auskunft (right of access)
+- **Kapitel @ist-passiert:** Rückbuchung (chargeback), Mail-Weiterleitung (mail forwarding), Identitätsdiebstahl (identity theft), Notfallkarte (emergency card)
 - **Kapitel @pinnwand:** Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
 - **Kapitel @sicherheit-als-prozess:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
 - **Kapitel @recht-und-labor:** Penetrationstest-Erlaubnis (permission to test), Testumfang (scope), Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)

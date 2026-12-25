@@ -4,7 +4,7 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 
 ## Stand
 
-- 31 Kapitel sind geschrieben, 40 sind geplant. Teil I hat sieben Kapitel, zwei weitere folgen. Die Kapitel der Teile II und III werden noch nach Lesern aufgeteilt.
+- 33 Kapitel sind geschrieben, 40 sind geplant. Teil I ist mit neun Kapiteln vollständig. Die Kapitel der Teile II und III werden noch nach Lesern aufgeteilt.
 - Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit echten Telefonen, privaten Rechnern, einem Router und Konten bestimmter Anbieter sind sie nicht ausprobiert.
 - Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.

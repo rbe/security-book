@@ -6,6 +6,8 @@ dein-rechner
 dein-telefon
 pinnwand
 fotos-weg
+andere-wissen
+ist-passiert
 
 # Teil II: Das kleine Büro
 sicherheit-als-prozess
