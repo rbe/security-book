@@ -2,55 +2,17 @@ name: temp-check
 on:
   push:
     branches: [feature/project-thread-y31ogi]
-    paths: [.github/workflows/temp-check.yml]
 permissions: {}
 jobs:
-  win:
-    runs-on: windows-2025
-    timeout-minutes: 15
-    steps:
-      - shell: powershell
-        run: |
-          $ErrorActionPreference='Continue'; $ProgressPreference='SilentlyContinue'
-          "--- winget"
-          winget --version
-          winget search --exact --id restic.restic --accept-source-agreements --disable-interactivity | Select-Object -Last 3
-          winget search --exact --id Insecure.Nmap --accept-source-agreements --disable-interactivity | Select-Object -Last 3
-          winget install --exact --id restic.restic --accept-source-agreements --accept-package-agreements --disable-interactivity | Select-Object -Last 4
-          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-          if (-not (Get-Command restic -ErrorAction SilentlyContinue)) { choco install restic -y | Select-Object -Last 3 }
-          restic version
-          "--- upgrade"; winget upgrade --disable-interactivity | Select-Object -First 6
-          New-Item -ItemType Directory C:\Projekte\Nord | Out-Null
-          1..5 | % { $b = New-Object byte[] 200000; (New-Object Random).NextBytes($b); [IO.File]::WriteAllBytes("C:\Projekte\Nord\plan$_.txt",$b) }
-          Get-ChildItem C:\Projekte -Recurse -File | Get-FileHash | Export-Csv C:\summen.csv -NoTypeInformation
-          $env:RESTIC_PASSWORD='probe-1234'; $env:RESTIC_REPOSITORY='D:\sicherung'
-          restic init; restic backup C:\Projekte; "exit $LASTEXITCODE"
-          restic backup --use-fs-snapshot C:\Projekte; "vss exit $LASTEXITCODE"
-          restic snapshots --compact
-          "x" | Set-Content C:\Projekte\Nord\plan1.txt; Remove-Item C:\Projekte\Nord\plan5.txt
-          restic backup C:\Projekte
-          $ids = (restic snapshots --json | ConvertFrom-Json).short_id; $ids
-          restic diff $ids[1] $ids[2]
-          restic find plan5.txt
-          "--- restore"
-          restic restore $ids[1] --target C:\zurueck
-          Get-ChildItem C:\zurueck -Recurse -File | Select-Object -ExpandProperty FullName
-          "--- restore sub"
-          restic restore "$($ids[1]):/C/Projekte/Nord" --target C:\zurueck2
-          Get-ChildItem C:\zurueck2 -Recurse -File | Select-Object -ExpandProperty FullName
-          Compare-Object (Import-Csv C:\summen.csv).Hash (Get-ChildItem C:\zurueck2 -File | Get-FileHash).Hash; "compare done"
-          restic check --read-data-subset=5%; restic forget --keep-within 90d --prune
   mac:
     runs-on: macos-26-intel
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - run: |
           set +e
-          fdesetup status; dseditgroup -o checkmember -m "$USER" admin; dscl . -read /Groups/admin GroupMembership; spctl --status
-          softwareupdate --schedule; defaults read /Library/Preferences/com.apple.SoftwareUpdate
-          sudo sysadminctl -addUser mira -password Probe-1234 2>&1 | tail -2; dseditgroup -o checkmember -m mira admin; sudo dseditgroup -o edit -a mira -t user admin; dseditgroup -o checkmember -m mira admin;  sudo dseditgroup -o edit -d mira -t user admin; dseditgroup -o checkmember -m mira admin
-          sysadminctl -screenLock status
-          brew install restic 2>&1 | tail -2; restic version
-          mkdir -p ~/Projekte/Nord; echo a > ~/Projekte/Nord/plan1.txt
-          export RESTIC_PASSWORD=probe RESTIC_REPOSITORY=/tmp/sicherung; restic init; restic backup ~/Projekte; restic snapshots --compact; restic restore latest --target /tmp/zurueck; find /tmp/zurueck -type f
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          mkdir -p /tmp/bin; curl -sSfL https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_darwin_amd64.bz2 | bunzip2 > /tmp/bin/restic; chmod +x /tmp/bin/restic
+          mkdir -p ~/Projekte/Nord; for i in 1 2 3; do echo $i > ~/Projekte/Nord/plan$i.txt; done
+          export RESTIC_PASSWORD=probe RESTIC_REPOSITORY=/tmp/sicherung R=/tmp/bin/restic; $R version; $R init; $R backup ~/Projekte; echo neu > ~/Projekte/Nord/plan1.txt; rm ~/Projekte/Nord/plan3.txt; $R backup ~/Projekte; $R snapshots --compact
+          $R diff $($R snapshots --json | python3 -c 'import json,sys; print(*[s["id"] for s in json.load(sys.stdin)])'); $R find plan3.txt; $R restore latest --target /tmp/zurueck; find /tmp/zurueck -type f; $R check --read-data-subset=5%; $R forget --keep-within 90d --prune | tail -3
+          (perl -e 'alarm 900; exec @ARGV' brew install restic 2>&1; echo "rc $?") | tail -15; "$(brew --prefix)/bin/restic" version
