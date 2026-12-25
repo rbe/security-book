@@ -78,7 +78,7 @@ the domain.
 ## New terms
 LAPS (Local Administrator Password Solution), Verzeichnisdienst (directory service), Domäne
 (domain), Domänencontroller (domain controller), Active Directory (Active Directory, AD),
-Kerberos, Ebenenmodell (tier model), Notfallkonto (break-glass account).
+Kerberos, Ebenenmodell (tier model).
 
 ## Sources
 - Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>

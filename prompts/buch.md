@@ -35,8 +35,8 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
 6. Three parts for three readers: beginners, people who look after a small office on the side, and
-   administrators. The chapters are being split step by step; 40 are planned. Cloud services and
-   phones come in with the new chapters.
+   administrators, 40 chapters in all. Phones and cloud services are part of the book, building
+   servers at a cloud provider is not.
 7. "BSI IT-Grundschutz" means Grundschutz++. The old Kompendium appears only as
    context, and as the source of rules that name its module numbers.
 8. DSK means Datenschutzkonferenz.
@@ -67,6 +67,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `host-firewalls` | Die Firewall auf jedem Rechner |
 | `arbeitsplaetze` | Arbeitsplätze, E-Mail und Konten |
 | `sicherung-buero` | Datensicherung im kleinen Büro |
+| `buero-cloud` | Das Büro in der Cloud |
 | `notfall` | Wo anfangen, und was im Notfall |
 | | **Teil III: Netze und Server** |
 | `vorgaben` | Vorgaben für größere Vorhaben |
@@ -93,7 +94,7 @@ permission and data protection in part II, formal requirements and the lab in pa
 is needed only in part III. Part II works with the reader's own computer, phone and network; its
 examples use the office network below. The way through part II: understand (up to
 `haeufige-angriffe`), see (`nmap`), protect (`wlan` to
-`sicherung-buero`), and be ready for the bad day (`notfall`). Part III repeats it
+`buero-cloud`), and be ready for the bad day (`notfall`). Part III repeats it
 with the lab: see (`netzverkehr-analysieren`), protect (`firewalls-planen` to
 `zentrale-anmeldung`), then monitor, test and respond.
 

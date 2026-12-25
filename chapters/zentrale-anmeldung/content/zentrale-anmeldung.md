@@ -347,7 +347,7 @@ Wie aus so einer Zeile eine Nachricht auf deinem Telefon wird, zeigt Kapitel @ue
 
 **Active Directory mit Windows-Rechnern.** Die Regeln sind dieselben, die Werkzeuge heißen anders. Eine Gruppenrichtlinie (Group Policy) für alle Arbeitsplätze und Server verbietet der Gruppe *Domain Admins* dort die Anmeldung. Microsoft nennt fünf Rechte, die du dafür setzt [2]: *Deny access to this computer from the network*, *Deny log on as a batch job*, *Deny log on as a service*, *Deny log on locally* und *Deny log on through Remote Desktop Services*. Auf die Domänencontroller selbst darf diese Richtlinie nicht wirken, sonst sperrst du dich aus. Um die lokalen Administratorpasswörter kümmert sich LAPS (Abschnitt @laps-kein-administratorpasswort-zweimal).
 
-**Microsoft Entra ID.** Auch hier bekommt Jonas zwei Konten, und die Rolle *Global Administrator* liegt beim zweiten. Halte ein Notfallkonto bereit, das nicht an einem einzelnen Telefon hängt. Auch solche Konten müssen einen zweiten Faktor haben. Microsoft empfiehlt dafür einen Sicherheitsschlüssel oder ein Zertifikat [4]. Lege den Schlüssel in den Tresor, am besten zwei Stück an zwei Orten.
+**Microsoft Entra ID.** Ausführlich steht das in Abschnitt @die-konten-der-verwaltung. Auch hier bekommt Jonas zwei Konten, und die Rolle *Global Administrator* liegt beim zweiten. Halte ein Notfallkonto bereit, das nicht an einem einzelnen Telefon hängt. Auch solche Konten müssen einen zweiten Faktor haben. Microsoft empfiehlt dafür einen Sicherheitsschlüssel oder ein Zertifikat [4]. Lege den Schlüssel in den Tresor, am besten zwei Stück an zwei Orten.
 
 **Proxmox.** Wer den Host verwaltet, kann jede Platte jeder Maschine lesen, auch die von `konten`. Er gehört auf Ebene 0. Arbeite nicht mit `root@pam`, sondern mit persönlichen Konten in der eigenen Benutzerverwaltung von Proxmox:
 
@@ -450,7 +450,7 @@ Setze `admin` und `buero` am Ende auf ihre Sicherungspunkte zurück und schalte 
 
 ### Neue Begriffe
 
-Verzeichnisdienst, Domäne, Domänencontroller, Active Directory, Kerberos, Ebenenmodell, Notfallkonto, LAPS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Verzeichnisdienst, Domäne, Domänencontroller, Active Directory, Kerberos, Ebenenmodell, LAPS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 

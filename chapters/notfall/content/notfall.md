@@ -28,7 +28,7 @@ Dein Netz läuft seit Jahren, niemand hat es geplant, und du sollst es nebenbei 
 |---|---|---|---|
 | 1 | Eine Datei aus der Datensicherung zurückholen | die Datei sich öffnen lässt, oder du weißt, dass es keine Sicherung gibt | @sicherung-buero |
 | 2 | Eine Kopie der Daten vom Netz trennen, notfalls auf eine USB-Platte | die Platte im Schrank eines anderen Hauses liegt | @sicherung-buero |
-| 3 | Zweiter Faktor für Postfächer, Domain und alle Administratoren | du dich ohne ihn nicht mehr anmelden kannst | @kryptografie, @arbeitsplaetze |
+| 3 | Zweiter Faktor für Postfächer, Domain und alle Administratoren | du dich ohne ihn nicht mehr anmelden kannst | @kryptografie, @arbeitsplaetze, @buero-cloud |
 | 4 | Automatische Updates überall einschalten | die Liste der Geräte ohne Automatik geschrieben ist | @dein-rechner, @arbeitsplaetze |
 | 5 | Rückrufregel unterschreiben lassen, Notfallkarte aufhängen | jede Nummer auf der Karte einmal angerufen wurde | @arbeitsplaetze, @notfall |
 
@@ -45,7 +45,7 @@ Eine Firewallregel steht nicht darauf. Nach dieser Woche überlebt das Büro ein
 
 ### Das erste Vierteljahr
 
-Jetzt lohnt sich das Größere, in dieser Reihenfolge: ein NAS, das die Daten selbst abholt (Kapitel @sicherung-buero), Rechte auf dem gemeinsamen Laufwerk (Abschnitt @gemeinsame-laufwerke-ein-projekt-nicht-alle), ein getrennter Bereich auf den Telefonen (Abschnitt @telefone-mit-denen-gearbeitet-wird), die Firewall auf jedem Rechner (Kapitel @host-firewalls). Danach beginnt der Kalender aus Abschnitt @der-kalender-des-büros.
+Jetzt lohnt sich das Größere, in dieser Reihenfolge: ein NAS, das die Daten selbst abholt (Kapitel @sicherung-buero), Rechte auf dem gemeinsamen Laufwerk (Abschnitt @gemeinsame-laufwerke-ein-projekt-nicht-alle), eine eigene Kopie der Daten in der Cloud und geordnete Freigaben (Kapitel @buero-cloud), ein getrennter Bereich auf den Telefonen (Abschnitt @telefone-mit-denen-gearbeitet-wird), die Firewall auf jedem Rechner (Kapitel @host-firewalls). Danach beginnt der Kalender aus Abschnitt @der-kalender-des-büros.
 
 Wächst das Büro, kommen eigene Server dazu oder verlangt ein Kunde Nachweise, geht es in Teil III weiter: mit einer eigenen Firewall und Zonen (Kapitel @firewalls-planen) und mit Alarmen, die einen Menschen erreichen (Kapitel @ueberwachen).
 
@@ -197,11 +197,13 @@ Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Damit 
 |---|---|---|
 | **täglich** | Meldung des NAS lesen. Kommt keine, nachsehen | @sicherung-buero |
 | **wöchentlich** | USB-Platte sichern, Zahlen lesen, Platte tauschen | @sicherung-buero |
-| **monatlich** | Eine Datei zurückholen | @sicherung-buero |
+| **monatlich** | Eine Datei zurückholen, abwechselnd vom Server und aus der Cloud | @sicherung-buero, @buero-cloud |
 | | Geräte ohne Automatik aktualisieren, `winget upgrade` ansehen | @arbeitsplaetze |
 | **vierteljährlich** | Bestandsaufnahme mit nmap, Vergleich mit dem letzten Mal | @nmap |
 | | Testdatei auf einem Arbeitsplatz: Schlägt der Virenschutz an? | @arbeitsplaetze |
 | | Konten Ausgeschiedener und alte Geräte am Postfach entfernen | @arbeitsplaetze |
+| | Mit dem Notfallkonto der Cloud anmelden, Liste der Verwalter ansehen | @buero-cloud |
+| | Freigaben nach außen, Gäste und App-Berechtigungen durchsehen | @buero-cloud |
 | | Mappe für den Notbetrieb erneuern | @notfall |
 | | Löschfristen prüfen: Wie alt ist der älteste Eintrag? | @datenschutz |
 | **halbjährlich** | Rückrufregel proben, SPF und DMARC nachsehen | @arbeitsplaetze |
@@ -243,7 +245,7 @@ Diese Übung braucht keinen Rechner. Eine Person leitet und liest vor.
 - **Lage 1:** Aufschreiben, fotografieren, Kabel ziehen, eingeschaltet lassen. Dann die Vertretung von Jonas anrufen. Gibt es keine, habt ihr den ersten Eintrag für Teil B.
 - **Lage 2:** Der Rechner der Buchhaltung ist womöglich gesund, die Dateien liegen ja auf dem Server. Sicher ist das nicht. Server und NAS vom Netz, alle anderen Rechner auch, bis jemand mehr weiß.
 - **Lage 3:** Die Zentrale Ansprechstelle Cybercrime der Polizei anrufen, sie berät auch. Und einen zweiten Dienstleister auf die Karte schreiben.
-- **Lage 4:** Miras Postfach ist übernommen, und zwar mindestens seit Sonntag. Sitzungen beenden, Passwort von einem sauberen Gerät aus ändern. Vermutlich sind personenbezogene Daten betroffen, die 72 Stunden laufen. Alle Kunden warnen, die eine solche Mail bekommen haben können.
+- **Lage 4:** Miras Postfach ist übernommen, und zwar mindestens seit Sonntag. Konto sperren, Sitzungen beenden, Passwort von einem sauberen Gerät aus ändern, dann nach Weiterleitungen und Apps suchen (Abschnitt @wenn-ein-postfach-übernommen-wurde). Vermutlich sind personenbezogene Daten betroffen, die 72 Stunden laufen. Alle Kunden warnen, die eine solche Mail bekommen haben können.
 - **Lage 5:** Das NAS hat in der Nacht die verschlüsselten Dateien abgeholt. Seine älteren Stände sind vermutlich gut, die Platte bei der Chefin auch. Beide bleiben, wo sie sind, bis ein sauberer Rechner bereitsteht.
 - **Lage 6:** Ein Fall für die Mappe und den Datenträger im Tresor. Sonst hilft ein Anruf beim Amt: Eine Fristverlängerung bekommt eher, wer *vor* 16 Uhr fragt.
 - **Teil D:** Steht in der zweiten Spalte überall „sofort“, hat die Runde noch nicht über Geld gesprochen. Fragt bei jedem Dienst, was am zweiten Tag tatsächlich geschähe.

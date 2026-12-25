@@ -21,6 +21,7 @@ wlan
 host-firewalls
 arbeitsplaetze
 sicherung-buero
+buero-cloud
 notfall
 
 # Teil III: Netze und Server

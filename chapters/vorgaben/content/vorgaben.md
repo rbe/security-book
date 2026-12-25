@@ -38,7 +38,7 @@ Wer erfasst ist, muss erhebliche Vorfälle binnen 24 Stunden melden (Abschnitt @
 | 1. Risikoanalyse und Sicherheitskonzept | @risiken, @eine-risikoanalyse-zwei-fragen |
 | 2. Bewältigung von Vorfällen | @notfall, @reagieren |
 | 3. Aufrechterhaltung des Betriebs, Sicherung, Wiederherstellung, Krisenmanagement | @sicherung-buero, @datensicherung, @arbeiten-während-die-it-steht |
-| 4. Sicherheit der Lieferkette, also deiner Dienstleister | nur teilweise: @was-du-liefern-musst, @konten-außerhalb-des-hauses |
+| 4. Sicherheit der Lieferkette, also deiner Dienstleister | nur teilweise: @was-du-liefern-musst, @konten-außerhalb-des-hauses, @einkaufen-und-wieder-ausziehen |
 | 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | @schwachstellen, @owasp |
 | 6. Prüfen, ob die Maßnahmen wirken | @nmap, @angriffe-simulieren, jede Gegenprobe |
 | 7. Grundlegende Schulungen und Sensibilisierung | @e-mail-technik-und-eine-regel-für-menschen |

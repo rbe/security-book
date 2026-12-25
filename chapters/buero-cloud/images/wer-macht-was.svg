@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Wer kümmert sich worum?</title>
+<desc id="d">Beim eigenen Server ist das Büro für alle sieben Schichten zuständig. In der Cloud übernimmt der Anbieter Gebäude, Geräte, Betriebssystem und Programm. Einstellungen, Konten und Daten bleiben beim Büro.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="345" y="40" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">eigener Server</text>
+<text x="695" y="40" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Cloud-Dienst</text>
+<rect x="200" y="60" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="84.25" font-size="15" text-anchor="middle" fill="#0f172a">Daten und ihre Sicherung</text>
+<rect x="550" y="60" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="695" y="84.25" font-size="15" text-anchor="middle" fill="#0f172a">Daten und ihre Sicherung</text>
+<rect x="200" y="105" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="129.25" font-size="15" text-anchor="middle" fill="#0f172a">Konten und Rechte</text>
+<rect x="550" y="105" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="695" y="129.25" font-size="15" text-anchor="middle" fill="#0f172a">Konten und Rechte</text>
+<rect x="200" y="150" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="174.25" font-size="15" text-anchor="middle" fill="#0f172a">Einstellungen</text>
+<rect x="550" y="150" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="695" y="174.25" font-size="15" text-anchor="middle" fill="#0f172a">Einstellungen</text>
+<rect x="200" y="195" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="219.25" font-size="15" text-anchor="middle" fill="#0f172a">Programm und Updates</text>
+<rect x="550" y="195" width="290" height="38" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="695" y="219.25" font-size="15" text-anchor="middle" fill="#0f172a">Programm und Updates</text>
+<rect x="200" y="240" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="264.25" font-size="15" text-anchor="middle" fill="#0f172a">Betriebssystem</text>
+<rect x="550" y="240" width="290" height="38" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="695" y="264.25" font-size="15" text-anchor="middle" fill="#0f172a">Betriebssystem</text>
+<rect x="200" y="285" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="309.25" font-size="15" text-anchor="middle" fill="#0f172a">Geräte und Platten</text>
+<rect x="550" y="285" width="290" height="38" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="695" y="309.25" font-size="15" text-anchor="middle" fill="#0f172a">Geräte und Platten</text>
+<rect x="200" y="330" width="290" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="354.25" font-size="15" text-anchor="middle" fill="#0f172a">Gebäude und Strom</text>
+<rect x="550" y="330" width="290" height="38" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="695" y="354.25" font-size="15" text-anchor="middle" fill="#0f172a">Gebäude und Strom</text>
+<text x="100" y="125" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">bleibt</text>
+<text x="100" y="147" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">immer bei dir</text>
+<text x="100" y="285" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">gibst du ab</text>
+<polyline points="30,191 870,191" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="255" y="388" width="26" height="22" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="268" y="404.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="290" y="405" font-size="14" text-anchor="start" fill="#0f172a">Büro</text>
+<rect x="395" y="388" width="26" height="22" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="408" y="404.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="430" y="405" font-size="14" text-anchor="start" fill="#0f172a">Anbieter (cloud provider)</text>
+</svg>

@@ -266,7 +266,7 @@ Drei Termine halten das Konzept am Leben: beim Eintritt eine Rolle vergeben, bei
 | **Verschlüsselung ruhender Daten** (encryption at rest) auf dem ganzen Datenträger | Diebstahl und Verlust des ausgeschalteten Geräts, Resten auf alten Platten | Zugriffen auf das laufende System |
 | Verschlüsselung einzelner Dateien oder Felder, Schlüssel getrennt | auch Administratoren und Anbietern, die den Schlüssel nicht haben | Menschen, die den Schlüssel haben dürfen |
 
-Ein Server läuft das ganze Jahr. Verschlüsselte Platten helfen ihm deshalb gegen den Einbruch in den Serverraum, aber nicht gegen den Einbruch übers Netz. Bei Cloud-Diensten entscheidet, wer den Schlüssel hält. Liegt er beim Anbieter, kann der Anbieter lesen.
+Ein Server läuft das ganze Jahr. Verschlüsselte Platten helfen ihm deshalb gegen den Einbruch in den Serverraum, aber nicht gegen den Einbruch übers Netz. Bei Cloud-Diensten entscheidet, wer den Schlüssel hält. Liegt er beim Anbieter, kann der Anbieter lesen. Was ein Büro dort selbst einstellt, steht in Kapitel @buero-cloud.
 
 Keine der drei Zeilen hilft gegen die eigene Organisation, die ihre Daten für einen neuen Zweck benutzt. Die Frage des Büroleiters aus Abschnitt @das-protokoll-das-zu-viel-wusste hätte auch das beste Verfahren brav entschlüsselt.
 
@@ -288,7 +288,7 @@ Führst du eine neue Software ein, stell also *vorher* die Frage, was sie von Ha
 
 ### Verträge mit Dienstleistern
 
-Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag, data processing agreement). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [12]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel @owasp. Er ersetzt ihn nicht.
+Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag, data processing agreement). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [12]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel @owasp. Er ersetzt ihn nicht. Weitere Fragen vor dem Kauf, auch zur Übermittlung in die USA, sammelt Abschnitt @einkaufen-und-wieder-ausziehen.
 
 ### KI-Dienste im Büro
 
