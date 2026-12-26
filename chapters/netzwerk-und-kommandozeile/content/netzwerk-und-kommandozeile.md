@@ -258,9 +258,9 @@ PS> Get-NetTCPConnection -State Listen |
       Sort-Object LocalPort
 ```
 
-Der Befehl kennt nur TCP. Für UDP gibt es `Get-NetUDPEndpoint`.
+Der Befehl kennt nur TCP [1]. Für UDP gibt es `Get-NetUDPEndpoint`.
 
-Auf OpenBSD zeigt `netstat -ln -f inet` die lauschenden Ports, aber nicht das Programm. Das verrät `fstat`, das alle offenen Dateien und Verbindungen mit Benutzer und Programm auflistet:
+Auf OpenBSD zeigt `netstat -ln -f inet` die lauschenden Ports, aber nicht das Programm. Das verrät `fstat`, das alle offenen Dateien und Verbindungen mit Benutzer und Programm auflistet [2]:
 
 ```console
 # fstat | grep internet

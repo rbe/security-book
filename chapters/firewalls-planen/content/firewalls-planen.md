@@ -18,7 +18,7 @@ Eine Firewall steht zwischen Netzen und entscheidet für jedes Paket: durchlasse
 
 **Paketfilter** (packet filter). Er liest die äußeren Umschläge aus Kapitel @netzwerk-und-kommandozeile: Von welcher Adresse, zu welcher Adresse, welches Protokoll, welcher Port? Er ist schnell und berechenbar. Den Inhalt kennt er nicht.
 
-**Zustandsverfolgung** (stateful inspection). Der Paketfilter merkt sich, welche Verbindungen erlaubt aufgebaut wurden. Antworten auf eine erlaubte Anfrage dürfen ohne eigene Regel zurück. Alle heutigen Paketfilter arbeiten so, auch pf.
+**Zustandsverfolgung** (stateful inspection). Der Paketfilter merkt sich, welche Verbindungen erlaubt aufgebaut wurden. Antworten auf eine erlaubte Anfrage dürfen ohne eigene Regel zurück. Alle heutigen Paketfilter arbeiten so, auch pf [2].
 
 **Application-Layer-Firewall** (auch Layer-7-Firewall, siehe Abschnitt @wie-rechner-miteinander-sprechen). Sie versteht einzelne Anwendungsprotokolle und kann entscheiden: Diese Webadresse ja, jene nein. Dafür muss sie den Inhalt sehen. Bei verschlüsseltem Verkehr geht das nur, wenn sie ihn unterwegs entschlüsselt, und das ist ein tiefer Eingriff mit eigenen Risiken.
 

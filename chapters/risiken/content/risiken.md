@@ -64,7 +64,7 @@ Technik hat selbst keinen Schutzbedarf, sie *erbt* ihn. Drei Regeln helfen dabei
 
 - **Das Höchste zählt.** Liegen auf einem Server ein Speiseplan und die Gehaltsdaten, gilt für ihn der Schutzbedarf der Gehaltsdaten.
 - **Vieles summiert sich.** Zwanzig Anwendungen mit normalem Schutzbedarf auf einem einzigen Server können zusammen einen hohen ergeben, weil sie alle zugleich ausfallen.
-- **Verteilung entlastet.** Laufen zwei gleichwertige Server nebeneinander, ist der Ausfall eines einzelnen weniger schlimm. Das gilt nur für die Verfügbarkeit, nicht für die Vertraulichkeit.
+- **Verteilung entlastet.** Laufen zwei gleichwertige Server nebeneinander, ist der Ausfall eines einzelnen weniger schlimm. Das gilt nur für die Verfügbarkeit.
 
 ### Schutzklassen: Wie wird vernichtet?
 
@@ -205,7 +205,7 @@ Die Einteilung ist eine Vereinbarung, kein Naturgesetz. Der Standard erlaubt aus
 - **Das Spektakuläre überschätzen.** Über gezielte Spionage wird berichtet, über die defekte Festplatte nicht. Frage dich: Wie oft ist das uns oder Betrieben, die wir kennen, tatsächlich passiert?
 - **Das Gewohnte unterschätzen.** „Das machen wir seit Jahren so“ beschreibt Glück ebenso gut wie Sicherheit.
 - **Allein bewerten.** Die IT kennt die Schwachstellen, die Fachleute kennen den Schaden. Ein Gespräch von einer halben Stunde liefert bessere Werte als ein Tag allein am Schreibtisch.
-- **Vorhandenen Schutz doppelt zählen.** Bewerte den heutigen Zustand mit den Maßnahmen, die wirklich laufen, nicht mit denen, die geplant sind.
+- **Vorhandenen Schutz doppelt zählen.** Bewerte den heutigen Zustand mit den Maßnahmen, die heute laufen. Geplante zählen noch nicht.
 
 ## Vier Arten, mit einem Risiko umzugehen
 
@@ -216,7 +216,7 @@ Für jedes Risiko gibt es vier Möglichkeiten. Die Reihenfolge entspricht der, i
 3. **Übertragen** (transfer). Jemand anderes trägt einen Teil, etwa eine Versicherung oder ein Dienstleister. Geld lässt sich so ersetzen, Vertrauen nicht. Auch die Verantwortung gegenüber Kunden bleibt in der Regel bei dir.
 4. **Annehmen** (accept). Du kennst das Risiko und lebst damit, weil Abhilfe teurer wäre als der erwartete Schaden.
 
-Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule gehört diese Entscheidung zur Leitung, nicht zur Administration. Annehmen kann sie nur Risiken, die sie selbst trägt. Trifft der Schaden andere Menschen, etwa weil ihre Daten offenliegen, genügt kein Zettel. Dann muss das Büro den Schaden verringern oder das Vorhaben lassen. Die Regeln dafür stehen in Abschnitt @eine-risikoanalyse-zwei-fragen.
+Was nach allen Maßnahmen übrig bleibt, heißt **Restrisiko** (residual risk). Es ist nie null. Der Unterschied zwischen Annehmen und Ignorieren besteht aus einem Zettel: Wer hat das Risiko wann und aus welchem Grund angenommen, und wann wird es erneut geprüft? In einem Unternehmen oder an einer Hochschule trifft diese Entscheidung die Leitung. Annehmen kann sie nur Risiken, die sie selbst trägt. Trifft der Schaden andere Menschen, etwa weil ihre Daten offenliegen, genügt kein Zettel. Dann muss das Büro den Schaden verringern oder das Vorhaben lassen. Die Regeln dafür stehen in Abschnitt @eine-risikoanalyse-zwei-fragen.
 
 > **Praxistipp:** Lass dir angenommene Risiken bestätigen, eine kurze E-Mail genügt. Das schützt dich im Ernstfall. Vor allem führt die Bitte um Bestätigung erstaunlich oft dazu, dass doch noch Geld für eine Maßnahme da ist.
 
@@ -275,7 +275,7 @@ So verteilen sich die Phasen auf dieses Buch:
 | Phase | Kapitel |
 |---|---|
 | Planen | @risiken bis @datenschutz, @vorgaben und @firewalls-planen; für große Netze @hochschulnetz; Grundlagen dafür in @netzwerk-und-kommandozeile und @haeufige-angriffe |
-| Schützen | @kryptografie, @wlan bis @sicherung-buero, @schluessel-und-zertifikate und @pf-einrichten bis @zentrale-anmeldung |
+| Schützen | @kryptografie, @wlan bis @buero-cloud, @schluessel-und-zertifikate und @pf-einrichten bis @zentrale-anmeldung |
 | Erkennen | @netzverkehr-analysieren, @nmap und @ueberwachen bis @angriffe-simulieren |
 | Reagieren | @notfall und @reagieren |
 

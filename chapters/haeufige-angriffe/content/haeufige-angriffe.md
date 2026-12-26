@@ -41,7 +41,7 @@ Die technischen Angriffe lassen sich auch nach den Schichten aus Abschnitt @wie-
 | 7 bis 5: **Application**, Presentation, Session (Anwendung, Darstellung, Sitzung) | Injection, XSS, DNS-Spoofing, Brute Force, teure Anfragen | Updates, geprüfte Eingaben, zweiter Faktor, Webproxy |
 | 4: **Transport** (Transport) | halb geöffnete Verbindungen (SYN flood, eine Form von DoS) | Paketfilter mit Verbindungsgrenzen |
 | 3: **Network** (Vermittlung) | gefälschte Absenderadressen, volle Leitung (DDoS) | Paketfilter, Anbieter |
-| 2: **Data Link** (Sicherung) | ARP-Spoofing, falsches WLAN | getrennte Netze am selben Switch (VLAN, Kapitel @hochschulnetz), Schutzfunktionen im Switch, Anmeldung am Netz (802.1X, Kapitel @wlan) |
+| 2: **Data Link** (Sicherung) | ARP-Spoofing, falsches WLAN | getrennte Netze am selben Switch (VLAN, Kapitel @hochschulnetz), Schutzfunktionen im Switch, Anmeldung am Netz (802.1X, ebenfalls dort) |
 | 1: **Physical** (Bitübertragung) | gezogenes Kabel, gestörter Funk | verschlossener Schrank, zweite Leitung |
 
 Eine Zuordnung ist nicht immer eindeutig. Ein Pufferüberlauf kann in jedem Programm stecken, das Daten aus dem Netz verarbeitet, auch in dem Teil des Betriebssystems, der TCP oder WLAN spricht. Und Phishing fehlt in der Tabelle, weil es den Menschen trifft. Für ihn hat das Modell keine Schicht.
@@ -174,7 +174,7 @@ Im Funk ist es am einfachsten. Der Angreifer spannt ein WLAN mit einem bekannten
 
 *Abbildung: Ein Netzname ist kein Ausweis. Das Gerät sieht zweimal denselben Namen und nimmt das stärkere Signal.*
 
-**Woran du es merkst und was schützt,** steht in Abschnitt @angriffe-verstehen-erkennen-abwehren. Unterwegs gilt: In einem fremden WLAN schützt dich HTTPS, wenn du Warnungen ernst nimmst, oder das VPN aus Kapitel @vpn.
+**Woran du es merkst und was schützt,** steht in Abschnitt @angriffe-verstehen-erkennen-abwehren. Unterwegs gilt: In einem fremden WLAN schützt dich HTTPS, wenn du Warnungen ernst nimmst, oder ein VPN ins Büro (Abschnitt @von-draußen-ins-büro).
 
 > **Merksatz:** Du kannst nicht verhindern, dass jemand in der Mitte sitzt. Du kannst dafür sorgen, dass es ihm nichts nützt: verschlüsseln *und* die Gegenseite prüfen.
 
@@ -289,7 +289,7 @@ Für dich hat das eine gute Seite. Du musst nicht jeden Angriff an der ersten St
 
 | Maßnahme | Wirkt gegen | Kapitel |
 |---|---|---|
-| Zweiter Faktor, am besten ein Sicherheitsschlüssel | Phishing, Brute Force, Spraying, Credential Stuffing | @kryptografie, @vpn |
+| Zweiter Faktor, am besten ein Sicherheitsschlüssel | Phishing, Brute Force, Spraying, Credential Stuffing | @kryptografie, @buero-cloud |
 | Updates nach Plan | Pufferüberlauf, Injection und XSS in fertigen Programmen, fast alles nach dem Tag der Korrektur | @schwachstellen |
 | Verschlüsselung mit geprüfter Gegenseite | Man-in-the-Middle, ARP- und DNS-Spoofing, falsches WLAN | @kryptografie, @wlan |
 | Zonen und wenige offene Dienste | Ausbreitung, Zero-Day, ARP-Spoofing durch Gäste | @firewalls-planen bis @pf-betreiben, @hochschulnetz |

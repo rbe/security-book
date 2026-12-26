@@ -131,7 +131,7 @@ Account lockout threshold (attempts): 0
 ...
 ```
 
-Sieben Zeichen sind zu wenig, und beliebig viele Rateversuche sind zu viele. Der Wechsel alle 42 Tage führt zu „Sommer2026!“ und danach zu „Herbst2026!“ (siehe Kapitel @risiken). Besser sind lange Passwörter, die bleiben dürfen, und eine Bremse:
+Sieben Zeichen sind zu wenig, und beliebig viele Rateversuche sind zu viele. Der Wechsel alle 42 Tage führt zu „Sommer2026!“ und danach zu „Herbst2026!“. Besser sind lange Passwörter, die bleiben dürfen, und eine Bremse:
 
 ```console
 konten# samba-tool domain passwordsettings set --min-pwd-length=12 --max-pwd-age=0 \

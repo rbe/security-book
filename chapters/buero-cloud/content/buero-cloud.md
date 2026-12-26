@@ -12,7 +12,7 @@ Das Planungsbüro hat Postfächer, Kalender und die Ordner für Bauherren inzwis
 
 Am Mittwoch ruft ein Steinmetz an, höflich und etwas verlegen. Er habe vor zwei Jahren einen Link bekommen, um sich einen Grundriss anzusehen. Heute habe er ihn wieder angeklickt. Der Grundriss sei noch da. Die Angebote seiner drei Mitbewerber übrigens auch.
 
-Mira hatte damals statt der Datei den Ordner geteilt, mit einem Link für alle, die ihn haben. In den Ordner kam seither jedes neue Angebot. Eingebrochen ist niemand, kein Server ist ausgefallen, und der Anbieter hat nichts falsch gemacht. Der Link tat zwei Jahre lang genau das, wofür er eingerichtet war.
+Mira hatte damals statt der Datei den Ordner geteilt, mit einem Link für alle, die ihn haben. In den Ordner kam seither jedes neue Angebot. Seit der Sache mit der Schultüte (Kapitel @andere-wissen) sieht sie bei ihren Fotos nach, wer einen Link hat. An den Link im Büro hat sie dabei nicht gedacht, und gemeldet hat ihn auch kein Alarm. Es war ja nichts kaputt.
 
 ## Wer macht was?
 

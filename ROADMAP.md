@@ -16,14 +16,14 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 
 | Nr. | Thema | Stand | Vorschlag für den Platz |
 |---|---|---|---|
-| 1 | [DNSSEC](#1-dnssec-antworten-mit-unterschrift) | ausgearbeitet | Teil III: `@pf-einrichten` und der Abschnitt über E-Mail aus `@systeme-haerten` |
+| 1 | [DNSSEC](#1-dnssec-antworten-mit-unterschrift) | ausgearbeitet | Teil III: `@pf-einrichten`; Teil II: Abschnitt über E-Mail in `@arbeitsplaetze` |
 | 2 | [Filter gegen Werbung und Tracking](#2-filter-gegen-werbung-und-tracking) | ausgearbeitet | Teil I: `@dein-telefon` und `@andere-wissen`; Teil II: `@wlan`; Teil III: `@pf-einrichten` |
-| 3 | [E-Mail: Anbieter und Transport](#3-e-mail-anbieter-und-transport) | ausgearbeitet | Teil I: `@andere-wissen`; Teil II: geplantes Kapitel zum Büro in der Cloud; Teil III: Abschnitt über E-Mail |
-| 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: geplantes Kapitel zum Büro in der Cloud; Teil I: `@andere-wissen` |
+| 3 | [E-Mail: Anbieter und Transport](#3-e-mail-anbieter-und-transport) | ausgearbeitet | Teil I: `@andere-wissen`; Teil II: `@buero-cloud` und Abschnitt über E-Mail in `@arbeitsplaetze` |
+| 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: `@buero-cloud`; Teil I: `@andere-wissen` |
 
-Die Plätze sind Vorschläge und noch nicht entschieden. `@systeme-haerten` wird gerade aufgeteilt. Gemeint ist immer das Kapitel, in dem der Abschnitt „E-Mail: Technik und eine Regel für Menschen“ danach steht.
+Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alle vier ins Buch kommen:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen mit dem Kapitel zum Büro in der Cloud, denn dort wählt das Büro ohnehin seine Anbieter. 2 geht jederzeit.
+**Reihenfolge, falls alle vier ins Buch kommen:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 2 geht jederzeit.
 
 ## Eingang
 
@@ -63,7 +63,7 @@ Daraus lassen sich drei Dinge zeigen: DNSSEC kann selbst zum Ausfall führen, ei
 ### Platz im Buch
 
 - **`@pf-einrichten`**, bei „Adressen vergeben und Namen auflösen“: prüfen, ob `unbound` prüft. In der eingesehenen `unbound.conf` von OpenBSD ist `auto-trust-anchor-file` bereits aktiv [5].
-- **Abschnitt über E-Mail** (heute `@systeme-haerten`): die eigene Domain signieren, als Voraussetzung für DANE (siehe Nr. 3).
+- **Abschnitt über E-Mail** (`@arbeitsplaetze`): die eigene Domain signieren, als Voraussetzung für DANE (siehe Nr. 3).
 - **`@haeufige-angriffe`**: nur ein Verweis nach vorn. Die kurze Erklärung dort genügt.
 - **`@reagieren`**: der 5. Mai als Beispiel für eine Störung, die nach Angriff aussieht und keiner ist.
 
@@ -219,7 +219,7 @@ DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Be
 
 *Nachgesehen am 25. Dezember 2026.*
 
-**Was das Buch schon sagt.** `@eilige-mail` behandelt Phishing, `@systeme-haerten` SPF, DKIM und DMARC, `@kryptografie` OpenPGP und S/MIME. Es fehlt, wie man einen Anbieter auswählt, wie Mails zwischen den Anbietern geschützt sind (DANE, MTA-STS) und was „verschlüsselt“ bei einem Postfach heißt.
+**Was das Buch schon sagt.** `@eilige-mail` behandelt Phishing, `@arbeitsplaetze` SPF, DKIM und DMARC, `@kryptografie` OpenPGP und S/MIME. Es fehlt, wie man einen Anbieter auswählt, wie Mails zwischen den Anbietern geschützt sind (DANE, MTA-STS) und was „verschlüsselt“ bei einem Postfach heißt.
 
 ### Kern: Drei Stellen, an denen „verschlüsselt“ etwas anderes bedeutet
 
@@ -262,8 +262,8 @@ Die Tabelle misst nur Transport und Absenderschutz. Sie sagt nichts darüber, ob
 ### Platz im Buch
 
 - **`@andere-wissen`**: Die vier Fragen aus „Wem gibst du deine Fotos?“ passen fast wörtlich auf das Postfach. Dazu der E-Mail-Checker des BSI.
-- **Geplantes Kapitel zum Büro in der Cloud** (Teil II): Anbieterwahl mit eigener Domain, Umzug.
-- **Abschnitt über E-Mail** (Teil III): DNSSEC, DANE, MTA-STS und TLSRPT nach SPF, DKIM und DMARC.
+- **`@buero-cloud`** (Teil II): Anbieterwahl mit eigener Domain, Umzug.
+- **Abschnitt über E-Mail** (Teil II, `@arbeitsplaetze`): DNSSEC, DANE, MTA-STS und TLSRPT nach SPF, DKIM und DMARC.
 - **`@kryptografie`**: Verweis auf Eingangsverschlüsselung als Einsatz für den eigenen OpenPGP-Schlüssel.
 
 ### Übung und Nachweis
@@ -334,7 +334,7 @@ Drei Dinge muss man beim Lesen wissen:
 
 ### Platz im Buch
 
-- **Geplantes Kapitel zum Büro in der Cloud** (Teil II): Die fünf Fragen und die Tabelle passen zur Entscheidung, die das Kapitel ohnehin verlangt. Die Chefin fragt: „Gehört das jetzt uns oder denen?“
+- **`@buero-cloud`** (Teil II): Die fünf Fragen und die Tabelle passen zur Entscheidung, die das Kapitel vor der Unterschrift verlangt. Die Chefin fragt: „Gehört das jetzt uns oder denen?“
 - **`@andere-wissen`** (Teil I): ein Absatz mit dem Katalog, zu Frage 3 der vier Fragen.
 - **`@datenschutz`** oder **`@vorgaben`**: Übermittlung in Drittländer und der Stand des Data Privacy Framework. Das Thema fehlt bisher.
 - Keine Liste von Produkten im Buch. Sie wäre beim Druck veraltet. Der Katalog und die Fragen bleiben brauchbar.

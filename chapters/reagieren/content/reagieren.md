@@ -12,7 +12,7 @@ Auf Jonas' Telefon erscheint der Alarm aus Kapitel @ueberwachen: *Verbindung aus
 
 In den nächsten Minuten wird er versucht sein, das Falsche zu tun: den Server ausschalten, schnell alle Updates einspielen, ein paar verdächtige Dateien löschen und hoffen, dass es am Montag gut ist. Jede dieser Handlungen vernichtet Spuren, und keine beantwortet die wichtigste Frage: *Ist der Angreifer noch woanders?*
 
-Unter Druck denkt niemand gut. Deshalb wird vorher gedacht. Dieses Kapitel besteht aus Entscheidungen, die du an einem ruhigen Dienstag triffst.
+Die Karte aus Kapitel @notfall sagt ihm, wen er anruft. Für einen Server im Internet reicht sie nicht. Dieses Kapitel besteht aus Entscheidungen, die du an einem ruhigen Dienstag triffst.
 
 ## Ereignis oder Vorfall?
 
@@ -247,7 +247,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 
 - Das Regelwerk „Notfall“ trennt alle Zonen, und die Technikverwaltung kommt noch auf `fw`.
 - Jede Lücke aus Teil B hat eine zuständige Person und ein Datum.
-- Der nächste Termin für diese Übung steht im Kalender.
+- Im Jahresplan steht, wann das Regelwerk das nächste Mal geladen wird.
 
 ## Zusammenfassung
 
@@ -264,7 +264,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 1. Warum ist es ein Fehler, einen verdächtigen Server sofort auszuschalten? Wann ist es trotzdem richtig?
 2. Jonas sperrt den Webserver mit der Tabelle `<gesperrt>`. Welche Rechner erreicht der Angreifer von dort aus noch?
 3. Die erste Auffälligkeit in den Protokollen ist von Dienstag. Warum ist die Sicherung von Montag trotzdem nicht automatisch sauber?
-4. Warum genügt es nicht, ein übernommenes System mit einem Virenscanner zu reinigen?
+4. Du hast den Webserver neu aufgesetzt. Warum gehst du trotzdem erst ans Netz, wenn der Weg hinein bekannt ist?
 5. Warum werden die Spuren aus dem Arbeitsspeicher vor denen auf der Platte gesichert?
 
 <details>
@@ -273,7 +273,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 1. Der Inhalt des Arbeitsspeichers geht verloren und damit wichtige Spuren. Richtig ist es, wenn gerade Daten verschlüsselt werden und sich das System nicht schnell genug trennen lässt.
 2. Alle in derselben Zone, denn dieser Verkehr läuft nicht über die Firewall. Deshalb wird zusätzlich die Netzkarte getrennt.
 3. Dienstag ist nur der Tag, an dem zum ersten Mal etwas *bemerkt* wurde. Der Angreifer kann schon vorher da gewesen sein.
-4. Der Scanner findet nur Bekanntes. Zusätzliche Konten, geänderte Einstellungen oder unbekannte Hintertüren bleiben womöglich zurück.
+4. Die Lücke ist auf dem neuen System sonst wieder da, und der Angreifer kennt sie schon. Das Aufsetzen entfernt nur, was er hinterlassen hat.
 5. Der Arbeitsspeicher ändert sich mit jeder Sekunde und verschwindet mit dem Strom. Die Platte wartet.
 
 </details>

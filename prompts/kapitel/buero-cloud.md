@@ -13,7 +13,8 @@ Read Part A and step 3 of `../buch.md` first.
 ## Opening scene
 A stonemason calls: the link to a floor plan from two years ago still works, and it also shows
 the bids of three competitors. Mira had shared the folder instead of the file. Nobody broke in,
-and the provider did nothing wrong.
+and no alarm went off. Mira knows the lesson from chapter @andere-wissen, but only applied it to
+her photos.
 
 ## Outline and content
 - Der Link vom vorletzten Jahr

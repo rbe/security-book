@@ -562,16 +562,20 @@ chapter that explains it. A self-test shows which terms they still confuse.
    is for looking up, not for learning.
 2. Write `intro.md`: learning goal, "keine" as prerequisite, how to read an entry, and the
    heading "Begriffe von A bis Z".
-3. Write `self-test.md`: section @selbsttest-zwölf-paare-zum-verwechseln with the twelve pairs below and folded answers that name
-   the chapter, "So prüfst du deine Lösung", and the section "Wie es weitergeht", a short end that
+3. Write `self-test.md`: section @selbsttest-zwanzig-paare-zum-verwechseln with the twenty pairs
+   below, grouped by part, and folded answers that name the chapter, "So prüfst du deine
+   Lösung", and the section "Wie es weitergeht", a short end that
    asks the reader to restore one file from their backup today.
 4. Run `make glossary`.
 
-The twelve pairs: Schwachstelle und Risiko; Integrität und Authentizität; Verschlüsselung und
-Hashfunktion; digitale Signatur und Signatur in der Angriffserkennung; geschlossener und
-gefilterter Port; NAT und Firewallregel; Netzfirewall und Host-Firewall; Fehlalarm und
-übersehener Angriff; CVE und CVSS; Anmeldung und Zugriffskontrolle; Schutzbedarf und
-Schutzklasse; IT-Sicherheit und Datenschutz.
+The twenty pairs. Part I: Abgleich und Datensicherung; WLAN-Passwort und Router-Passwort;
+Masterpasswort und Passkey; Bildschirmsperre und Geräteverschlüsselung. Part II: Schwachstelle
+und Risiko; Schutzbedarf und Schutzklasse; Integrität und Authentizität; IT-Sicherheit und
+Datenschutz; Verschlüsselung und Hashfunktion; Geschlossener und gefilterter Port; RPO und RTO;
+Verwaltungskonto und Notfallkonto. Part III: Digitale Signatur und Signatur in der
+Angriffserkennung; NAT und Firewallregel; Netzfirewall und Host-Firewall; Anmeldung und
+Zugriffskontrolle; Angriffserkennung und Angriffsverhinderung; Fehlalarm und übersehener
+Angriff; CVE und CVSS; Schwachstellenscan und Penetrationstest.
 
 **Done when**
 1. `make glossary` finishes without an error.

@@ -19,7 +19,7 @@ Das **OWASP** (Open Worldwide Application Security Project) ist eine gemeinnütz
 | Dokument | Beantwortet | Für wen |
 |---|---|---|
 | **Top 10** | Welche Risiken sind am wichtigsten? | Alle, zum Einstieg |
-| **Cheat Sheet Series** | Wie macht man es richtig? | Entwicklung |
+| **Cheat Sheet Series** [6] | Wie macht man es richtig? | Entwicklung |
 | **Web Security Testing Guide** (WSTG) | Wie prüft man es? | Test und Betrieb |
 | **ASVS** | Welche Anforderungen kann ich stellen? | Auftraggeber, Einkauf, Prüfung |
 
@@ -166,7 +166,7 @@ except Zeitueberschreitung:
 | A04 | Cryptographic Failures | Ist es richtig verschlüsselt? | Kapitel @kryptografie |
 | A05 | Injection | Wird Eingabe zu Befehl? | dieses Kapitel |
 | A06 | Insecure Design | War schon der Plan falsch? | Kapitel @risiken |
-| A07 | Authentication Failures | Ist es wirklich diese Person? | Kapitel @kryptografie und @vpn |
+| A07 | Authentication Failures | Ist es wirklich diese Person? | Kapitel @kryptografie und @zentrale-anmeldung |
 | A08 | Software or Data Integrity Failures | Ist es unverändert? | Kapitel @kryptografie |
 | A09 | Security Logging and Alerting Failures | Merkt es jemand? | Kapitel @ueberwachen |
 | A10 | Mishandling of Exceptional Conditions | Was passiert im Fehlerfall? | dieses Kapitel |

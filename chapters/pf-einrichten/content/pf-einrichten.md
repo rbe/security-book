@@ -253,7 +253,7 @@ Von `gast` und `web` entsprechend. So sieht das vollständige Ergebnis aus:
 | `web` | `admin` | filtered | filtered | ja |
 | `web` | `gast` | filtered | filtered | ja |
 
-Zum Vergleich: In Kapitel @nmap war SSH noch von jedem Netz aus auf jeder Maschine offen, auch auf der Firewall. Diesen Unterschied hast du jetzt schriftlich.
+Zum Vergleich: In Kapitel @netzverkehr-analysieren war SSH noch von jedem Netz aus auf jeder Maschine offen, auch auf der Firewall. Diesen Unterschied hast du jetzt schriftlich.
 
 Vergiss die Gegenprobe nicht. Stünde überall `filtered`, hättest du vielleicht nur die Weiterleitung vergessen. Die offenen Felder beweisen, dass der Weg grundsätzlich funktioniert.
 

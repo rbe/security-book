@@ -19,7 +19,8 @@ control, a forgotten repeater and the previous tenant's camera.
 - Was ein Portscan tut
   The states open, closed, filtered and open|filtered.
 - Erster Schritt: Wer ist da?
-  `-sL`, `-sn`. The maker behind the MAC address, and why phones show none.
+  `-sL`, `-sn`. The maker behind the MAC address, and why phones show none. The office
+  server is a Dell, not the NAS.
 - Zweiter Schritt: Welche Türen gibt es?
   `-sS`, `-sT`, `-p`, `-sU`. Use `--reason` and `-oA` along the way.
   - Scanarten

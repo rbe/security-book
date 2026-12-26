@@ -372,9 +372,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Glossar
 - Datei: chapters/glossar/content/glossar.md
 - Lernziel: Der Leser kann jeden Begriff in einem Satz erklären und die Fundstelle im Buch finden.
-- Inhalte: alle Begriffe aus Abschnitt @netzwerk-und-kommandozeile mit englischer Entsprechung, Erklärung und Kapitelverweis
+- Inhalte: alle Begriffe des Buchs mit englischer Entsprechung, Erklärung und Kapitelverweis
 - Voraussetzungen: keine
-- Übung: Selbsttest mit zwölf leicht verwechselbaren Begriffspaaren, etwa Schwachstelle und Risiko
+- Übung: Selbsttest mit zwanzig leicht verwechselbaren Begriffspaaren, nach Teilen geordnet, etwa Schwachstelle und Risiko
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 

@@ -21,7 +21,8 @@ What is left is the disk from Friday, and it is Thursday.
   five kinds of damage and which copy survives each. 3-2-1, RPO and RTO are known from chapter
   @sicherung-buero.
 - Holen statt bringen
-  `tresor` pulls from `web`; rule 3 already allows it. `fern` takes the second copy. In a real
+  Why pulling is better is explained in chapter @sicherung-buero; only refer to it. `tresor`
+  pulls from `web`; rule 3 already allows it. `fern` takes the second copy. In a real
   network `tresor` stands in the Technikverwaltung with its own entry in the matrix, and `fern`
   in another building behind the tunnel of chapter @vpn.
   - Die beiden Rechner anlegen
@@ -34,7 +35,8 @@ What is left is the disk from Friday, and it is Thursday.
   - Auf `tresor`: die Gegenprobe zuerst
     Reading works; writing and a shell are refused.
   - Versionen aufbewahren mit restic
-    `restic` is known from the USB disk; why one copy is not enough. The password goes on paper.
+    `restic` is known from the USB disk; why one copy is not enough. The password goes on the
+    same sheet as the one of the USB disk.
   - Das Skript
     `pull-backup`: stops at the first error, reports `OK` with the number of changed files or
     `FAILED`, treats an empty source as an error, deletes after 90 days as in chapter
