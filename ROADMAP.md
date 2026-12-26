@@ -5,7 +5,7 @@ Hier sammeln sich Themen, die noch nicht im Buch stehen. Die Datei wird nicht in
 ## So funktioniert die Liste
 
 - Eine neue Idee braucht nur eine Zeile unter [Eingang](#eingang).
-- Wird sie ausgearbeitet, bekommt sie einen Abschnitt mit denselben Punkten wie die vier unten: was das Buch schon sagt, Kern, Platz im Buch, Übung und Nachweis, Offen, Quellen.
+- Wird sie ausgearbeitet, bekommt sie einen Abschnitt mit denselben Punkten wie die Themen unten: was das Buch schon sagt, Kern, Platz im Buch, Übung und Nachweis, Offen, Quellen.
 - Kapitel stehen mit ihrem Namen da (`@wlan`), nicht mit einer Nummer.
 - Preise, Anbieter und Menüs veralten. Jeder Abschnitt nennt deshalb das Datum, an dem nachgesehen wurde. Vor dem Schreiben eines Kapitels die Quellen neu öffnen.
 - Ist eine Idee im Buch, ändert sich ihr Stand auf „im Buch“, und der Abschnitt entfällt. Der alte Text bleibt in der Git-Geschichte.
@@ -20,10 +20,12 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 2 | [Filter gegen Werbung und Tracking](#2-filter-gegen-werbung-und-tracking) | ausgearbeitet | Teil I: `@dein-telefon` und `@andere-wissen`; Teil II: `@wlan`; Teil III: `@pf-einrichten` |
 | 3 | [E-Mail: Anbieter und Transport](#3-e-mail-anbieter-und-transport) | ausgearbeitet | Teil I: `@andere-wissen`; Teil II: `@buero-cloud` und Abschnitt über E-Mail in `@arbeitsplaetze` |
 | 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: `@buero-cloud`; Teil I: `@andere-wissen` |
+| 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: `@owasp` |
+| 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alle vier ins Buch kommen:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 2 geht jederzeit.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 2, 5 und 6 gehen jederzeit.
 
 ## Eingang
 
@@ -358,3 +360,184 @@ Liste aller Dienste des Büros anlegen, Mutterfirma und Schlüsselfrage eintrage
 5. digital-souveraen.com: EU-US Data Privacy Framework, Stand 27. November 2026 (nennt das Register des EuGH), <https://www.digital-souveraen.com/blog/data-privacy-framework>
 6. Verordnung (EU) 2023/2854 (Data Act), Art. 29, <https://dejure.org/gesetze/Datenverordnung/29.html>
 7. European Alternatives: File hosting, <https://european-alternatives.eu/category/file-hosting-services>
+
+---
+
+## 5. Web Application Firewall
+
+*Nachgesehen am 26. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@owasp` nennt die Web Application Firewall (WAF) in drei Sätzen: Sie erkennt typische Angriffsmuster, ist ein Sicherheitsnetz und keine Reparatur, und die fremde Rechnung hätte sie nicht bemerkt. `@hochschulnetz` erklärt den vorgeschalteten Webproxy, auf dem sie meist sitzt. Es fehlt, wie man eine WAF einführt, ohne die eigene Anwendung zu sperren, und wie man prüft, was sie kann.
+
+### Kern
+
+Eine Netzfirewall wie pf entscheidet nach Adresse und Port. Port 443 ist offen, also ist ihre Arbeit dort getan. Die WAF liest die Webanfrage selbst. Dafür muss TLS vor ihr oder in ihr enden, und sie sieht dann alles, auch Passwörter.
+
+| Baustein | Aufgabe | Beispiele |
+|---|---|---|
+| **Maschine** (engine) | zerlegt die Anfrage und wendet Regeln an | ModSecurity, Coraza |
+| **Regelwerk** (rule set) | beschreibt die Angriffsmuster | OWASP CRS |
+| **Fertiger Dienst** | beides beim Anbieter, der dafür den Verkehr entschlüsselt | Cloudflare, AWS, Azure |
+
+**Stand der freien Werkzeuge.** Das CRS-Projekt empfiehlt für neue Installationen mit CRS 4 die Maschine Coraza. ModSecurity 2 mit Apache gilt als am besten erprobt, ModSecurity 3 wird mit nginx unterstützt [1]. Vom Regelwerk gibt es mit 4.25 eine Fassung mit langer Pflege bis zum dritten Quartal 2027 [2]. Die Regeln brauchen Updates wie jedes Programm: Am 22. Dezember 2026 schlossen 4.32.0 und 4.25.3 Lücken, durch die Angriffe an den Regeln vorbeikamen [3].
+
+**Was sie kann und was nicht.** Ausprobiert am 26. Dezember 2026 mit Apache, ModSecurity 2 und dem älteren CRS 3.3.5 aus Ubuntu 24.04:
+
+| Anfrage | Antwort |
+|---|---|
+| `nr=1041`, die eigene Rechnung | 200 |
+| `nr=1040`, eine fremde Rechnung | **200** |
+| SQL-Injection in `nr` | 403 |
+| Skript in einem Suchfeld | 403 |
+| dieselbe SQL-Injection im Beobachtungsmodus (`DetectionOnly`) | 200, steht aber im Protokoll |
+
+Die zweite Zeile ist die Szene aus `@owasp`. Die Zahl ist gültig, nur die Person ist die falsche, und das weiß die WAF nicht.
+
+**Umgehen lässt sie sich auch.** Forscher fanden 1.207 Wege an fünf verbreiteten WAFs vorbei, darunter ModSecurity, Cloudflare und AWS. Der Grund: WAF und Anwendung lesen dieselbe Anfrage verschieden [4]. Steht die Anwendung außerdem direkt im Netz, geht der Angreifer einfach an der WAF vorbei. Sie darf Verbindungen nur vom Proxy annehmen.
+
+**Einführen in vier Schritten**
+
+1. Beobachten: nur protokollieren, einige Wochen lang.
+2. Fehlalarme (false positives) durchsehen. Ausnahmen so eng wie möglich fassen: eine Regel, ein Feld, eine Adresse.
+3. Sperren einschalten, zuerst mit der niedrigsten Strenge (paranoia level 1).
+4. Die strengeren Stufen nur, wenn jemand Zeit für die Fehlalarme hat.
+
+**Wann sie sich lohnt** (Vorschlag): für eine Anwendung, die man nicht selbst ändern kann, und als Überbrückung, bis ein Update da ist (virtual patching). Ohne jemanden, der das Protokoll liest, bringt sie wenig. Die Daten darin können personenbezogen sein (`@datenschutz`).
+
+**Kubernetes.** Der verbreitete Baustein ingress-nginx wird seit März 2026 nicht mehr gepflegt, auch nicht bei Sicherheitslücken [5]. Anleitungen, die eine WAF darauf aufsetzen, sind damit überholt.
+
+### Platz im Buch
+
+- **`@owasp`**, Ausbau von „Schutz davor: der Webproxy“: die Tabelle oben und die vier Schritte.
+- **`@ueberwachen`**: Meldungen der WAF als weitere Quelle für das zentrale Protokoll.
+- **`@schwachstellen`**: Überbrückung bis zum Update, mit Ablaufdatum.
+
+### Übung und Nachweis
+
+Coraza oder ModSecurity vor den Juice Shop auf `web` setzen. Erwartung vorher aufschreiben:
+
+1. Beobachtungsmodus: Der Angriff geht durch und steht im Protokoll.
+2. Sperren: derselbe Angriff ergibt 403.
+3. Gegenprobe: Der Juice Shop lässt sich normal bedienen.
+4. Eine fremde Zahl einsetzen, wie in der Übung von `@owasp`. Erwartet: Die WAF schweigt.
+5. Port 3000 am Proxy vorbei ansprechen. Erwartet: `filtered`.
+
+### Offen
+
+- Mit einem aktuellen CRS 4 und Coraza wiederholen. Ausprobiert wurde nur die alte Fassung 3.3.5 vor einer leeren Seite.
+- Welche Maschine das Buch zeigt. **Vorschlag:** Coraza mit Caddy im Container, weil das CRS-Projekt dafür ein Image anbietet und Podman im Labor schon da ist.
+- Punkt 5 verlangt eine Änderung an der Regelmatrix, weil Port 3000 dort für LAN und Gäste offen ist.
+
+### Quellen
+
+1. OWASP CRS: Migrating CRS 3 to 4, Part 7: Engines, 11. Mai 2026, <https://coreruleset.org/20260511/migrating-crs-3-to-4-part-7-engines/>
+2. OWASP CRS: Announcing CRS v4.25 LTS, 21. März 2026, <https://coreruleset.org/20260321/announcing-crs-v4-25-lts/>
+3. Linux Compatible: OWASP CRS 4.32.0 and 4.25.3, <https://www.linuxcompatible.org/story/owasp-crs-4320-and-4253-ship-sameday-fixes-for-wafbypass-redos-bugs/>. Vor dem Schreiben die Meldung des Projekts selbst nachlesen.
+4. WAFFLED: Exploiting Parsing Discrepancies to Bypass Web Application Firewalls, 2025, gelesen wurde die Zusammenfassung, <https://arxiv.org/abs/2503.10846v1>
+5. CNCF: Navigating the ingress-nginx retirement, 9. Juli 2026, <https://cncf.io/blog/2026/07/09/navigating-the-ingress-nginx-retirement>
+
+---
+
+## 6. Welcher Dienst darf welchen rufen?
+
+*Nachgesehen am 26. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@schluessel-und-zertifikate` baut eine eigene Zertifizierungsstelle, stellt Jonas ein Client-Zertifikat aus und verlangt es in nginx und `httpd`. Verbindungen zwischen Servern kommen dort nur als Stichwort vor. `@hochschulnetz` verlangt, dass die Datenbank nur Verbindungen der Anwendung annimmt, und erklärt den Grundgedanken von Zero Trust. Es fehlt der Schritt vom **Ausweisen** zum **Dürfen**: Ein gültiges Zertifikat sagt, wer anruft. Ob er diesen Dienst benutzen darf, ist eine zweite Frage. Kubernetes kommt im Buch bisher nicht vor.
+
+### Kern
+
+**Das Beispiel.** Ein interner Dienst erzeugt PDF-Dateien. Die Buchhaltung braucht ihn für Rechnungen. Der Webshop steht im selben Netz und soll ihn nicht erreichen. Wird der Webshop übernommen, könnte ein Angreifer sonst Rechnungen im Namen der Firma erzeugen oder den Dienst dazu bringen, interne Adressen abzurufen (server-side request forgery, SSRF).
+
+| Schutz | Entscheidet nach | Lücke |
+|---|---|---|
+| Netz: pf, Host-Firewall, NetworkPolicy | Adresse und Port | Wer an der erlaubten Adresse sitzt, darf alles. Laufen zwei Dienste auf einem Host, haben sie dieselbe Adresse |
+| gemeinsames Passwort oder API-Schlüssel | Kenntnis des Geheimnisses | wandert in Konfigurationen und Protokolle, und niemand weiß, wer es alles hat |
+| Client-Zertifikat, nur geprüft | „von unserer Zertifizierungsstelle“ | **jeder** eigene Dienst kommt hinein, auch der Webshop |
+| Client-Zertifikat **und** Liste erlaubter Namen | Name im Zertifikat | Betrieb: ausstellen, erneuern, sperren |
+
+Die dritte Zeile ist der Fehler, um den es geht. Ausprobiert am 26. Dezember 2026 mit nginx 1.24 und einer kleinen eigenen Zertifizierungsstelle:
+
+| Anrufer | nur `ssl_verify_client on` | dazu Liste erlaubter Namen |
+|---|---|---|
+| ohne Zertifikat | 400 | 400 |
+| Webshop, gültiges Zertifikat | **200** | 403 |
+| Buchhaltung, gültiges Zertifikat | 200 | 200 |
+
+Die Liste besteht aus wenigen Zeilen:
+
+```text
+map $ssl_client_s_dn $darf {
+    default            0;
+    "CN=buchhaltung"   1;
+}
+# im server-Block, nach ssl_client_certificate und ssl_verify_client on:
+if ($darf = 0) { return 403; }
+```
+
+**Was auch das nicht löst:**
+
+- Wer die *Buchhaltung* übernimmt, hat deren Schlüssel und darf alles, was sie darf. Der PDF-Dienst muss also trotzdem prüfen, welche Vorlagen und Adressen er annimmt.
+- Leitet die Buchhaltung Wünsche des Webshops weiter, kommt der Webshop über den Umweg doch hinein (confused deputy).
+- Das Zertifikat nennt den Dienst, nicht den Menschen dahinter.
+- Endet TLS auf einem Proxy, gilt die Warnung aus `@schluessel-und-zertifikate`: Den Namen in der Kopfzeile darf nur der Proxy setzen.
+
+**Öffentliche Zertifikate taugen dafür nicht mehr.** Let's Encrypt stellt seit dem 8. Juli 2026 keine Zertifikate mehr aus, mit denen sich ein Client ausweisen kann. Der Anlass sind Vorgaben von Google Chrome, und als Ersatz nennt Let's Encrypt eine eigene Zertifizierungsstelle [1]. Das bestätigt den Rat aus `@schluessel-und-zertifikate`.
+
+### In Kubernetes
+
+Ohne weitere Regeln darf dort jeder Pod jeden anderen erreichen [2]. Zwei Ebenen ergänzen sich:
+
+1. **NetworkPolicy** erlaubt Verbindungen zwischen Pods nach Label und Port. Sie wirkt nur, wenn das Netz-Plugin sie durchsetzt. Sonst nimmt der Cluster die Regel an, und **nichts passiert**. TLS und ein Protokoll der abgewiesenen Verbindungen gehören nicht dazu [2].
+2. **Service Mesh**, zum Beispiel Istio. Es gibt jedem Dienst ein Zertifikat auf den Namen seines ServiceAccounts und erneuert es selbst. Eine `AuthorizationPolicy` legt fest, wer rufen darf [3]:
+
+```yaml
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: pdf-nur-buchhaltung
+  namespace: dienste
+spec:
+  selector:
+    matchLabels:
+      app: pdf
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals: ["cluster.local/ns/dienste/sa/buchhaltung"]
+```
+
+Drei Fallen stehen in der Anleitung von Istio [3][4]:
+
+- Ohne eine solche Regel ist alles erlaubt.
+- Die Voreinstellung `PERMISSIVE` nimmt auch unverschlüsselte Verbindungen an. Erst `STRICT` verlangt das Zertifikat.
+- Steht im Ambient-Modus ein weiterer Proxy (waypoint) im Weg, sieht das Ziel dessen Namen und nicht den des Anrufers. Die Regel gehört dann an den Waypoint.
+
+Laufen mehrere Dienste unter demselben ServiceAccount, sind sie für das Mesh derselbe Anrufer. Jeder Dienst braucht einen eigenen.
+
+**Wann welcher Aufwand** (Vorschlag): Bei zwei oder drei Diensten genügen Firewall und nginx mit Liste. Ein Service Mesh lohnt sich erst, wenn ohnehin ein Cluster mit vielen Diensten läuft und jemand ihn betreut.
+
+### Platz im Buch
+
+- **`@schluessel-und-zertifikate`**, neuer Abschnitt nach „Client-Zertifikate“: die Tabelle mit den drei Anrufern und die Liste. Das passt ohne neue Voraussetzungen.
+- **`@hochschulnetz`**, bei „Drei Ebenen“ und „Zugriff nach Rolle statt nach Standort“: ein Verweis darauf.
+- **`@owasp`**: Verweis bei der Zugriffskontrolle. Es ist dieselbe Frage („Darf der das?“), nur zwischen Programmen.
+- **Kubernetes** hat noch keinen Platz. Es bräuchte ein eigenes Kapitel in Teil III mit einem kleinen Cluster im Labor.
+
+### Übung und Nachweis
+
+Auf `web` einen Dienst mit Zertifikatspflicht einrichten und Zertifikate für `buchhaltung` und `webshop` ausstellen. Erwartet sind die sechs Ergebnisse der Tabelle oben. Danach das Zertifikat der Buchhaltung sperren: Jetzt scheitert auch sie. Gegenprobe: Ein neues Zertifikat auf denselben Namen kommt wieder hinein.
+
+### Offen
+
+- **Entscheidung für Ralf:** Soll Kubernetes ins Buch? **Vorschlag:** zuerst nur den Teil ohne Cluster schreiben. Er ist für jeden Leser von Teil III brauchbar, und das Labor kann ihn schon.
+- Die Beispiele für Kubernetes sind nicht ausgeführt, nur mit der Anleitung abgeglichen.
+- Dieselbe Prüfung mit `httpd` oder `relayd` auf OpenBSD: Können sie nach dem Namen im Zertifikat entscheiden? Nicht nachgesehen.
+- Erneuerung ohne Handarbeit außerhalb von Kubernetes, etwa mit einer kleinen Zertifizierungsstelle, die ACME spricht.
+
+### Quellen
+
+1. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, 14. Mai 2025, später ergänzt, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
+2. Kubernetes: Network Policies (Fassung 1.33), <https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/networkpolicies/>
+3. Istio: Use Layer 4 security policy, <https://istio.io/latest/docs/ambient/usage/l4-policy/>
+4. Istio: PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
