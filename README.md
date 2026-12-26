@@ -59,9 +59,8 @@ chapters/pf-einrichten/
 | `chapters/` | Die Kapitel, je eines in einem Verzeichnis |
 | `chapters/order.txt` | Reihenfolge der Kapitel und die Teile des Buchs |
 | `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
-| `00-buchplan.md` | Buchplan, wird nicht ins Buch übernommen |
 | `ROADMAP.md` | Ideen für weitere Themen, wird nicht ins Buch übernommen |
-| `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt |
+| `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt, und der Buchplan `buchplan.md` |
 | `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
 
 ### Reihenfolge, Teile und Nummern

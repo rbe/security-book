@@ -1,6 +1,6 @@
 # Roadmap: Ideen für das Buch
 
-Hier sammeln sich Themen, die noch nicht im Buch stehen. Die Datei wird nicht ins Buch übernommen. Was beschlossen und geplant ist, steht im [Buchplan](00-buchplan.md).
+Hier sammeln sich Themen, die noch nicht im Buch stehen. Die Datei wird nicht ins Buch übernommen. Was beschlossen und geplant ist, steht im [Buchplan](prompts/buchplan.md).
 
 ## So funktioniert die Liste
 
