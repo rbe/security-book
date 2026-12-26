@@ -5,7 +5,7 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 
 | Step | Result |
 |---|---|
-| 1 | `00-buchplan.md` |
+| 1 | `prompts/buchplan.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures and glossary |
 | 3 | chapters @nichts-zu-holen to @reagieren, each from `kapitel/LABEL.md` |
 | 4 | chapter @glossar, the glossary |
@@ -115,7 +115,7 @@ No file holds the number of a chapter, section or figure. The build counts them.
 - The build stops at a label that does not exist or fits several places.
 - Chapter and section numbers in other people's documents stay as they are.
 
-The files in `prompts/` and `00-buchplan.md` use the same labels.
+The files in `prompts/`, the plan included, use the same labels.
 
 ## Rules for the whole book
 **Evidence**
@@ -277,8 +277,8 @@ what result, and what you did not check or only assume. Some steps ask for more.
 
 # Step 1: the plan
 
-Write the plan in German to `00-buchplan.md`. Do not write chapters and do not draw
-diagrams yet.
+Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
+draw diagrams yet.
 
 1. For each of the 39 chapters: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
@@ -338,7 +338,7 @@ Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewa
 # Step 2: the repository
 
 The book is written in Markdown and built as HTML, Word, LibreOffice and PDF from one
-repository. It starts empty, except for `prompts/` and `00-buchplan.md`.
+repository. It starts empty, except for `prompts/`, which holds the plan from step 1.
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
 2. Write the Python helper for the diagrams and the glossary generator.
@@ -354,7 +354,6 @@ Test the build with a short sample chapter that has a table, a code block, a fig
 
 ## Layout
 ```
-00-buchplan.md          the plan
 Containerfile           image with all tools for the build
 Makefile
 metadata.yaml           title and settings for pandoc
@@ -367,7 +366,7 @@ chapters/glossar/scripts/
   glossary.txt, glossary.py, intro.md, self-test.md
 tools/                  shared: svg.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
-prompts/
+prompts/                the prompts, and the plan in buchplan.md
 build/                  results, not in Git
 ```
 `.gitignore`: `build/`, `__pycache__/`, `*.ppm`.
