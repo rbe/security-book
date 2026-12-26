@@ -14,7 +14,7 @@ Eine Firewall einzurichten, dauert einen Tag. Betrieben wird sie zehn Jahre. In 
 
 ## Sehen: das Protokoll von pf
 
-Regeln mit dem Wort `log` zeichnen auf. In unserem Regelwerk ist das vor allem `block log all`. pf schickt eine Kopie der Kopfdaten an die Schnittstelle `pflog0`. Der Dienst `pflogd` schreibt sie nach `/var/log/pflog`.
+Regeln mit dem Wort `log` zeichnen auf. In unserem Regelwerk ist das vor allem `block log all`. pf schickt eine Kopie der Kopfdaten an die Schnittstelle `pflog0`. Der Dienst `pflogd` schreibt sie nach `/var/log/pflog` [1, 2].
 
 Die Datei ist nicht als Text lesbar. Du benutzt dafür ein Werkzeug, das du schon kennst:
 
@@ -119,7 +119,7 @@ Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeil
 
 ## Ordnen: Anker
 
-Ein **Anker** (anchor) ist ein Regelwerk im Regelwerk. An seiner Stelle liest pf eine eigene, getrennt verwaltete Regelsammlung:
+Ein **Anker** (anchor) ist ein Regelwerk im Regelwerk. An seiner Stelle liest pf eine eigene, getrennt verwaltete Regelsammlung [1]:
 
 ```text
 anchor "gastnetz" on $gast
@@ -162,7 +162,7 @@ Kürze Schritt 5 nicht ab. Wer nur prüft, ob das Gewünschte jetzt funktioniert
 
 ### Alte Stände aufheben
 
-OpenBSD hilft dir von Haus aus. Dateien, die in `/etc/changelist` stehen, werden täglich verglichen. Bei einer Änderung bekommt `root` die Unterschiede per Mail, und unter `/var/backups` liegt die vorige Fassung.
+OpenBSD hilft dir von Haus aus. Dateien, die in `/etc/changelist` stehen, werden täglich verglichen. Bei einer Änderung bekommt `root` die Unterschiede per Mail, und unter `/var/backups` liegt die vorige Fassung [2].
 
 Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung (version control). Mit `git` genügt für den Anfang ein Verzeichnis:
 
@@ -383,7 +383,7 @@ Anker, pflog, Verbindungsgrenze, Rückfallplan, CARP, pfsync. Kurze Erklärungen
 
 ### Ausblick
 
-Damit ist der Kern des Buchs abgeschlossen: Du kannst ein Netz erfassen, planen, schützen und betreiben. In Kapitel @vpn öffnest du es kontrolliert wieder, und zwar für Menschen, die von unterwegs arbeiten.
+Damit steht die Firewall: Du kannst ein Netz erfassen, planen, schützen und betreiben. In Kapitel @vpn öffnest du es kontrolliert wieder, und zwar für Menschen, die von unterwegs arbeiten.
 
 ## Quellen {-}
 

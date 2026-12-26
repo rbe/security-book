@@ -32,7 +32,7 @@ Die rechte Spalte ist das Neue in diesem Kapitel. Vorher machst du aus der mittl
 
 ## Holen statt bringen
 
-Üblich ist, dass der Server seine Daten zum Sicherungsspeicher *schickt*. Dafür braucht er dessen Zugangsdaten, und die hat dann auch der Einbrecher. Besser ist die umgekehrte Richtung: Der Sicherungsrechner meldet sich beim Server an und *holt* die Daten. Handbücher nennen das eine *push* und das andere *pull*. Der Server besitzt keinen Schlüssel und keinen erlaubten Weg zurück.
+Wie das NAS in Kapitel @sicherung-buero *holt* auch hier der Sicherungsrechner die Daten ab (pull). Der Server besitzt keinen Schlüssel und keinen erlaubten Weg zurück. Neu ist der zweite Schritt: Von dort geht eine weitere Kopie an einen Rechner, der nur annimmt.
 
 ![Der Rechner tresor holt Daten von web und schickt neue Versionen an fern, das nur Hinzufügen erlaubt](../images/sicherungsweg.svg)
 
@@ -155,7 +155,7 @@ tresor# restic init
 created restic repository 4c93c2addd at /srv/restic
 ```
 
-> **Vorsicht:** Ohne das Passwort ist die Sicherung verloren, und `restic` sagt das beim Anlegen auch selbst. Schreibe es *jetzt* auf Papier und lege es in den Umschlag mit den Notfallunterlagen. Im Passwortmanager allein nützt es nichts, wenn der auf dem Server lief, den du gerade wiederherstellen willst.
+> **Vorsicht:** Ohne das Passwort ist die Sicherung verloren, und `restic` sagt das beim Anlegen auch selbst. Es kommt auf dasselbe Blatt im Umschlag wie das Passwort der USB-Platte.
 
 Verschlüsselt sind nur die Versionen unter `/srv/restic`. Das Abbild daneben ist eine gewöhnliche Kopie aller Dateien. Verschlüssele deshalb die ganze Platte von `tresor` (Abschnitt @die-sieben-schritte, Schritt 6).
 
@@ -203,7 +203,7 @@ Erst danach übernimmt `cron` die Arbeit. Eine Zeile in `/etc/cron.d/backup` gen
 0 2 * * * root /usr/local/bin/pull-backup web
 ```
 
-Lies die Zahlen in der Erfolgsmeldung mit. Ein Büro ändert am Tag vielleicht fünfzig Dateien. Stehen da eines Morgens `48000 changed`, hat jemand oder etwas in der Nacht alle Dateien angefasst. Das ist eine der billigsten Angriffserkennungen, die es gibt.
+Die Zahlen in der Erfolgsmeldung gehören zum Alarm. Ein Büro ändert am Tag vielleicht fünfzig Dateien. Lege eine Grenze fest, ab der du nachsiehst, zum Beispiel tausend. Billiger ist eine Angriffserkennung kaum zu haben.
 
 ## Die zweite Kopie: nur hinzufügen
 
@@ -353,7 +353,7 @@ Bei der zweiten zeigt sich, wer von wem abhängt. Der Dateiserver fragt vielleic
 
 ## Datenbanken und ganze Maschinen
 
-**Datenbanken** ändern ihre Dateien ständig. Wer sie im laufenden Betrieb kopiert, bekommt den Anfang von vorhin und das Ende von jetzt. Lass die Datenbank deshalb vorher selbst einen Auszug (dump) schreiben, mit `pg_dump` bei PostgreSQL oder `mariadb-dump` bei MariaDB. Lege ihn unter `/srv` ab, eine halbe Stunde vor der Sicherung, und sie nimmt ihn mit. Auch hier zählt das Ausbleiben: Ist der Auszug von gestern, stimmt etwas nicht.
+**Datenbanken** kopierst du nicht im laufenden Betrieb, das gilt hier wie im Büro (Kapitel @sicherung-buero). Lass die Datenbank vorher selbst einen Auszug (dump) schreiben, mit `pg_dump` bei PostgreSQL oder `mariadb-dump` bei MariaDB. Lege ihn unter `/srv` ab, eine halbe Stunde vor der Sicherung, und sie nimmt ihn mit. Auch hier zählt das Ausbleiben: Ist der Auszug von gestern, stimmt etwas nicht.
 
 **Ganze Maschinen** sichert Proxmox selbst. Das ersetzt die Sicherung der Daten nicht, spart aber bei einem Plattenschaden das Neuaufsetzen. Lege die Kopien auf ein Laufwerk, das nicht im selben Server steckt, hier unter `/mnt/sicherung` eingebunden:
 
@@ -409,7 +409,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 
 **Teil E: Der leere Ordner (15 Minuten).** Benenne auf `web` den Ordner `/srv/projekte` um in `/root/projekte-alt` und lass die Sicherung laufen. Was steht im Protokoll? Mache es danach rückgängig.
 
-**Teil F: Papier (15 Minuten).** Schreibe eine Seite für den Umschlag: wo die Kopien liegen, beide Passwörter, die drei Befehle zum Zurückholen. Gib sie jemandem, der das Kapitel nicht kennt, und lass dir erklären, was die Person damit tun würde.
+**Teil F: Papier (15 Minuten).** Ergänze die Seite im Umschlag: wo `fern` steht, wer das Administratorpasswort dafür hat, beide Passwörter und die Befehle, mit denen ein ganzer Server zurückkommt. Lies sie laut vor. Kommt ein Schritt vor, den nur du verstehst, schreib ihn aus.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -451,7 +451,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 2. Warum darf der Schlüssel der Sicherung auf dem Server nicht schreiben, obwohl das die Rücksicherung bequemer machte?
 3. Am Morgen meldet die Sicherung `OK web 12 new, 48000 changed`. Was tust du?
 4. Warum räumt `fern` selbst auf und nicht `tresor`?
-5. Eine Kundin verlangt die Löschung ihrer Daten. Müssen sie sofort aus allen Sicherungen verschwinden?
+5. `tresor` ist abgebrannt, `fern` steht noch. Was brauchst du, um an die Daten zu kommen, und wo liegt es?
 
 <details>
 <summary>Antworten</summary>
@@ -460,7 +460,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 2. Wer `tresor` übernimmt, könnte sonst mit diesem Schlüssel auch alle Server verändern. Die Rücksicherung ist selten, der Schlüssel liegt jeden Tag dort.
 3. Nachsehen, bevor die nächste Sicherung läuft. Vielleicht hat jemand einen großen Ordner umgezogen. Vielleicht wird gerade verschlüsselt. `restic diff` zeigt, welche Dateien es sind.
 4. Dürfte `tresor` dort löschen, könnte es auch jemand, der `tresor` übernommen hat.
-5. Im laufenden System löschst du sie. Aus den Sicherungen verschwinden sie nach der festgelegten Frist von selbst, hier nach 90 Tagen. Steht die Kennung auf der Löschliste, kehren sie auch bei einer Rücksicherung nicht zurück. Ob deine Frist kurz genug ist, musst du begründen können (Abschnitt @was-du-liefern-musst).
+5. Die Adresse von `fern`, das Passwort der Sicherung und die Zugangsdaten des `rest-server`. Alles drei lag auch auf `tresor`. Deshalb stehen sie auf dem Blatt im Umschlag, und der liegt nicht im selben Haus wie `tresor`.
 
 </details>
 

@@ -55,16 +55,16 @@ Die **Hosterkennung** (host discovery) sucht Rechner, ohne Ports zu prüfen:
 ```console
 # nmap -sn 192.168.10.0/24
 Nmap scan report for 192.168.10.1
-Host is up (0.000047s latency).
+Host is up (0.000066s latency).
 MAC Address: 3C:37:12:5A:0E:91 (AVM Audiovisuelles Marketing und Computersysteme GmbH)
 Nmap scan report for 192.168.10.10
-Host is up (0.0000040s latency).
-MAC Address: 00:11:32:7C:19:D4 (Synology Incorporated)
+Host is up (0.0000080s latency).
+MAC Address: 18:66:DA:7C:19:D4 (Dell)
 Nmap scan report for 192.168.10.50
-Host is up (0.000054s latency).
+Host is up (0.000029s latency).
 MAC Address: 00:1B:A9:C4:02:6F (Brother industries)
 ...
-Nmap done: 256 IP addresses (5 hosts up) scanned in 27.99 seconds
+Nmap done: 256 IP addresses (5 hosts up) scanned in 28.01 seconds
 ```
 
 Welches Netz du angeben musst, weißt du aus Frage 1 in Kapitel @netzwerk-und-kommandozeile: die eigene Adresse, am Ende eine Null und dahinter `/24`, wenn dein Netz so groß ist wie dieses.
@@ -209,7 +209,7 @@ Ein einzelner Scan ist ein Schnappschuss. Wertvoll wird er durch Wiederholung. S
 
 ```console
 $ ndiff bestand-2026-11-25.xml bestand-2026-12-25.xml
- 192.168.10.10, 00:11:32:7C:19:D4:
+ 192.168.10.10, 18:66:DA:7C:19:D4:
 -Not shown: 996 closed ports
 +Not shown: 997 closed ports
  PORT     STATE SERVICE    VERSION

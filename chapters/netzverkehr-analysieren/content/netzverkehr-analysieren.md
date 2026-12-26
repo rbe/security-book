@@ -208,7 +208,7 @@ So braucht der Server keine grafische Oberfläche. Das ist auch sicherer: Wiresh
 
 ### Zwei Arten von Filtern
 
-Hier stolpern fast alle einmal. Der **Mitschnittfilter** entscheidet *vor* der Aufnahme, was gespeichert wird. Der **Anzeigefilter** (display filter) blendet *nach* der Aufnahme aus, was dich gerade nicht interessiert. Beide haben eine eigene Schreibweise:
+Hier stolpern fast alle einmal. Der **Mitschnittfilter** entscheidet *vor* der Aufnahme, was gespeichert wird. Der **Anzeigefilter** (display filter) blendet *nach* der Aufnahme aus, was dich gerade nicht interessiert. Beide haben eine eigene Schreibweise [1, 2]:
 
 | Absicht | Mitschnittfilter (`tcpdump`) | Anzeigefilter (Wireshark, `tshark -Y`) |
 |---|---|---|

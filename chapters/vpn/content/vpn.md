@@ -131,7 +131,7 @@ AllowedIPs = 10.10.10.0/24, 10.10.30.0/24
 PersistentKeepalive = 25
 ```
 
-`AllowedIPs` bestimmt hier, welche Ziele durch den Tunnel gehen. Alles andere nimmt den gewöhnlichen Weg. Das LAN steht mit in der Liste, obwohl es gesperrt bleibt. Nur so läuft der dritte Nachweis in Schritt 6 wirklich durch den Tunnel. `PersistentKeepalive` schickt alle 25 Sekunden ein kleines Paket. Das hält die Verbindung offen, wenn der Laptop hinter einem Router mit Adressübersetzung sitzt.
+`AllowedIPs` bestimmt hier, welche Ziele durch den Tunnel gehen. Alles andere nimmt den gewöhnlichen Weg. Das LAN steht mit in der Liste, obwohl es gesperrt bleibt. Nur so läuft der dritte Nachweis in Schritt 6 wirklich durch den Tunnel. `PersistentKeepalive` schickt alle 25 Sekunden ein kleines Paket. Das hält die Verbindung offen, wenn der Laptop hinter einem Router mit Adressübersetzung sitzt [4].
 
 ### Schritt 4: Den Laptop auf `fw` bekannt machen
 

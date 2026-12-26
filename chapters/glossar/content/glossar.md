@@ -634,38 +634,62 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Zwei-Faktor-Anmeldung** (two-factor authentication). Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon. *Kapitel @ein-passwort*
 
-## Selbsttest: Zwölf Paare zum Verwechseln
+## Selbsttest: Zwanzig Paare zum Verwechseln
 
-Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Unterschied. Gelingt dir das bei zehn von zwölf, sitzt der Stoff.
+Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Unterschied. Nimm die Teile, die du gelesen hast. Fehlt dir höchstens jedes sechste Paar, sitzt der Stoff.
 
-1. Schwachstelle und Risiko
-2. Integrität und Authentizität
-3. Verschlüsselung und Hashfunktion
-4. Digitale Signatur und Signatur in der Angriffserkennung
-5. Geschlossener und gefilterter Port
-6. NAT und Firewallregel
-7. Netzfirewall und Host-Firewall
-8. Fehlalarm und übersehener Angriff
-9. CVE und CVSS
-10. Anmeldung und Zugriffskontrolle
-11. Schutzbedarf und Schutzklasse
-12. IT-Sicherheit und Datenschutz
+**Teil I**
+
+1. Abgleich und Datensicherung
+2. WLAN-Passwort und Router-Passwort
+3. Masterpasswort und Passkey
+4. Bildschirmsperre und Geräteverschlüsselung
+
+**Teil II**
+
+5. Schwachstelle und Risiko
+6. Schutzbedarf und Schutzklasse
+7. Integrität und Authentizität
+8. IT-Sicherheit und Datenschutz
+9. Verschlüsselung und Hashfunktion
+10. Geschlossener und gefilterter Port
+11. RPO und RTO
+12. Verwaltungskonto und Notfallkonto
+
+**Teil III**
+
+13. Digitale Signatur und Signatur in der Angriffserkennung
+14. NAT und Firewallregel
+15. Netzfirewall und Host-Firewall
+16. Anmeldung und Zugriffskontrolle
+17. Angriffserkennung und Angriffsverhinderung
+18. Fehlalarm und übersehener Angriff
+19. CVE und CVSS
+20. Schwachstellenscan und Penetrationstest
 
 <details>
 <summary>Antworten</summary>
 
-1. Die Schwachstelle ist die Lücke. Das Risiko berücksichtigt zusätzlich, wie wahrscheinlich sie ausgenutzt wird und was der Schaden wäre. (Kapitel @risiken)
-2. Integrität: Die Nachricht ist unverändert. Authentizität: Sie stammt wirklich von der angegebenen Person. (Kapitel @risiken)
-3. Verschlüsseltes lässt sich mit dem Schlüssel zurückverwandeln, ein Hash gar nicht. (Kapitel @kryptografie)
-4. Die digitale Signatur beweist Herkunft und Unversehrtheit. Die andere beschreibt ein bekanntes Angriffsmuster. (Kapitel @kryptografie und @ueberwachen)
-5. Ein geschlossener Port antwortet mit einer Ablehnung, der Rechner ist also da. Bei einem gefilterten Port kommt keine verwertbare Antwort. (Kapitel @nmap)
-6. NAT schreibt Adressen um. Ob eine Verbindung erlaubt ist, entscheidet die Regel. (Kapitel @firewalls-planen)
-7. Die Netzfirewall kontrolliert den Verkehr zwischen Zonen, die Host-Firewall auch den innerhalb einer Zone. (Kapitel @host-firewalls)
-8. Fehlalarm: Es wird gemeldet, obwohl nichts ist. Übersehen: Es ist etwas, aber nichts wird gemeldet. (Kapitel @ueberwachen)
-9. CVE ist der Name einer Schwachstelle, CVSS eine Bewertung ihrer Schwere. (Kapitel @schwachstellen)
-10. Die Anmeldung klärt, *wer* jemand ist. Die Zugriffskontrolle klärt, *was* diese Person darf. (Kapitel @owasp)
-11. Der Schutzbedarf stuft ein, wie schlimm eine Verletzung wäre. Die Schutzklasse legt fest, wie gründlich der Datenträger vernichtet wird. (Kapitel @risiken)
-12. IT-Sicherheit schützt die Organisation und alle ihre Daten. Datenschutz schützt die Menschen, auf die sich Daten beziehen, auch vor der Organisation selbst. (Kapitel @datenschutz)
+1. Ein Abgleich hält alle Geräte gleich, auch beim Löschen. Eine Datensicherung bewahrt den alten Stand auf. (Kapitel @fotos-weg)
+2. Das WLAN-Passwort lässt ein Gerät ins Netz. Mit dem Router-Passwort ändert man die Einstellungen, auch das WLAN-Passwort. (Kapitel @pinnwand)
+3. Das Masterpasswort merkst du dir, es öffnet den Passwortmanager. Der Passkey ist ein Schlüssel im Gerät und ersetzt das Passwort bei einem einzelnen Dienst. (Kapitel @ein-passwort)
+4. Die Sperre hält auf, wer das eingeschaltete Gerät in der Hand hat. Die Verschlüsselung schützt auch dann, wenn jemand den Datenträger ausbaut. (Kapitel @dein-rechner)
+5. Die Schwachstelle ist die Lücke. Das Risiko berücksichtigt zusätzlich, wie wahrscheinlich sie ausgenutzt wird und was der Schaden wäre. (Kapitel @risiken)
+6. Der Schutzbedarf stuft ein, wie schlimm eine Verletzung wäre. Die Schutzklasse legt fest, wie gründlich der Datenträger vernichtet wird. (Kapitel @risiken)
+7. Integrität: Die Nachricht ist unverändert. Authentizität: Sie stammt wirklich von der angegebenen Person. (Kapitel @risiken)
+8. IT-Sicherheit schützt die Organisation und alle ihre Daten. Datenschutz schützt die Menschen, auf die sich Daten beziehen, auch vor der Organisation selbst. (Kapitel @datenschutz)
+9. Verschlüsseltes lässt sich mit dem Schlüssel zurückverwandeln, ein Hash gar nicht. (Kapitel @kryptografie)
+10. Ein geschlossener Port antwortet mit einer Ablehnung, der Rechner ist also da. Bei einem gefilterten Port kommt keine verwertbare Antwort. (Kapitel @nmap)
+11. RPO sagt, wie viel Arbeit höchstens verloren gehen darf. RTO sagt, wie lange die Wiederherstellung höchstens dauern darf. (Kapitel @sicherung-buero)
+12. Mit dem Verwaltungskonto arbeitet jemand regelmäßig. Das Notfallkonto liegt im Schrank, bis die anderen nicht mehr funktionieren. (Kapitel @buero-cloud)
+13. Die digitale Signatur beweist Herkunft und Unversehrtheit. Die andere beschreibt ein bekanntes Angriffsmuster. (Kapitel @kryptografie und @ueberwachen)
+14. NAT schreibt Adressen um. Ob eine Verbindung erlaubt ist, entscheidet die Regel. (Kapitel @firewalls-planen)
+15. Die Netzfirewall kontrolliert den Verkehr zwischen Zonen, die Host-Firewall auch den innerhalb einer Zone. (Kapitel @host-firewalls)
+16. Die Anmeldung klärt, *wer* jemand ist. Die Zugriffskontrolle klärt, *was* diese Person darf. (Kapitel @owasp)
+17. Die Erkennung sieht zu und meldet. Die Verhinderung sitzt im Weg und kann unterbrechen, auch versehentlich. (Kapitel @ueberwachen)
+18. Fehlalarm: Es wird gemeldet, obwohl nichts ist. Übersehen: Es ist etwas, aber nichts wird gemeldet. (Kapitel @ueberwachen)
+19. CVE ist der Name einer Schwachstelle, CVSS eine Bewertung ihrer Schwere. (Kapitel @schwachstellen)
+20. Der Scan vergleicht automatisch mit bekannten Lücken. Beim Penetrationstest versuchen Menschen, mit Auftrag so weit wie möglich zu kommen. (Kapitel @schwachstellen und @angriffe-simulieren)
 
 </details>
 

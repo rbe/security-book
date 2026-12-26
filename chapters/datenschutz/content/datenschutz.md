@@ -147,7 +147,7 @@ Art. 5 DSGVO nennt die Grundsätze. Für jeden gibt es etwas, das du einstellen 
 | Datenminimierung | Felder weglassen, die du für den Zweck nicht brauchst |
 | Richtigkeit | Zeitabgleich, eindeutige Zuordnung von Geräten |
 | Speicherbegrenzung (storage limitation) | Löschfrist, die ein Programm durchsetzt, nicht das Gedächtnis |
-| Integrität und Vertraulichkeit | Alles aus den Kapiteln @kryptografie bis @host-firewalls, für Server auch @firewalls-planen bis @schwachstellen |
+| Integrität und Vertraulichkeit | Alles aus den Kapiteln @kryptografie bis @buero-cloud, für Server auch @firewalls-planen bis @schwachstellen |
 | Rechenschaftspflicht (accountability) | Du musst *belegen* können, dass du dich daran hältst |
 
 Der letzte Grundsatz macht den Nachweis zu deiner Aufgabe.

@@ -171,7 +171,7 @@ Manchmal prüfst du nicht selbst, sondern lässt prüfen. Das BSI hat dafür ein
 | Was bekomme ich? | Eine Zusammenfassung für die Leitung und einen technischen Teil mit Funden, Einstufung und Empfehlungen |
 | Wie oft? | Alle zwei bis drei Jahre, möglichst mit wechselnden Prüfern |
 
-Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel @nmap bis @schwachstellen ab. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
+Ein Penetrationstest lohnt sich erst, wenn die Grundlagen stehen. Sonst bezahlst du Fachleute dafür, dir fehlende Updates vorzulesen. Arbeite zuerst die Kapitel @nmap bis @buero-cloud ab, mit eigenen Servern auch die bis @schwachstellen. Der Leitfaden stammt von 2016 und verweist auf ältere Bewertungsverfahren; am Vorgehen für Auftraggeber ändert das wenig.
 
 ## Daten, die du nebenbei siehst
 

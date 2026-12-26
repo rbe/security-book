@@ -44,7 +44,7 @@ Wer erfasst ist, muss erhebliche Vorfälle binnen 24 Stunden melden (Abschnitt @
 | 7. Grundlegende Schulungen und Sensibilisierung | @e-mail-technik-und-eine-regel-für-menschen |
 | 8. Kryptografie | @kryptografie, @schluessel-und-zertifikate |
 | 9. Personal, Zugriffskontrolle, Verwaltung der Systeme | @systeme-haerten, @zentrale-anmeldung |
-| 10. Mehrfaktor-Anmeldung, gesicherte Kommunikation, auch im Notfall | @yubikey-schlüssel-zum-anfassen, @zentrale-anmeldung, @ablauf-bei-vorfaellen |
+| 10. Mehrfaktor-Anmeldung, gesicherte Kommunikation, auch im Notfall | @yubikey-schlüssel-zum-anfassen, @buero-cloud, @zentrale-anmeldung, @ablauf-bei-vorfaellen |
 
 Die Leitung kann das nicht an die Technik abgeben. Nach § 38 BSIG muss die Geschäftsleitung die Maßnahmen umsetzen und überwachen und selbst regelmäßig an Schulungen teilnehmen. Verletzt sie das schuldhaft, haftet sie ihrer Einrichtung für den Schaden [3].
 
@@ -81,7 +81,7 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | Verschlüsselt übertragen | KONF.14.1, ASST.4.2 | @kryptografie, @vpn |
 | Verschlüsselt speichern | KONF.3.2, KONF.11.8, NOT.4.8 | @kryptografie, @systeme-haerten, @datensicherung |
 | Schlüssel und Zertifikate | BER.7 Schlüsselmanagement | @schluessel-und-zertifikate |
-| Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | @kryptografie, @vpn |
+| Zweiter Faktor | BER.5 Umgang mit Authentisierungsmitteln | @kryptografie, @buero-cloud, @zentrale-anmeldung |
 | Netzplanung und Firewall | ARCH.2 Netzdesign, ARCH.5 Perimeterschutz | @firewalls-planen bis @pf-betreiben, @hochschulnetz |
 | VPN | ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz | @vpn |
 | WLAN | ARCH.3 Wireless LAN | @wlan |
@@ -187,7 +187,7 @@ Eine DSFA ist nicht für die Ablage. Ändert sich das System oder die Bedrohung,
 
 ### Ein Ausschnitt als Beispiel
 
-Für die Sammelstelle, so wie Jonas sie *zuerst* gebaut hatte:
+Für die Sammelstelle aus Kapitel @datenschutz, so wie Jonas sie *zuerst* gebaut hatte:
 
 | Gewährleistungsziel | Was kann den Menschen passieren? | Risiko | Maßnahme | Danach |
 |---|---|---|---|---|
@@ -457,7 +457,7 @@ Nimm ein Vorhaben aus deinem Netz, das Daten von Menschen berührt: einen neuen 
 |---|---|---|
 | NOT.4.1 Dokumentation der Quellen | erfüllt | Liste der gesicherten Ordner vom 4. Dezember |
 | NOT.4.4 Automatische Datensicherung | erfüllt | Statusmeldung von heute Nacht |
-| NOT.4.6.1 Getrennte Aufbewahrung | erfüllt | Platte im Schrank des Steuerberaters, Übergabeliste |
+| NOT.4.6.1 Getrennte Aufbewahrung | erfüllt | USB-Platte bei der Chefin zu Hause, Wechselliste |
 | NOT.4.14 Vorgehen zur Wiederherstellung | offen | Jonas weiß es auswendig, und genau das ist das Problem |
 | NOT.4.15.1 Test der Wiederherstellung | teilweise | Eine Datei am 3. Dezember zurückgeholt, noch nie ein ganzes Projekt |
 

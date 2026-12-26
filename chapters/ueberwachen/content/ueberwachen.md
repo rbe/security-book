@@ -33,7 +33,7 @@ Die Fehlschläge zeichnen fast alle auf. Vergiss die Erfolge nicht: Interessant 
 
 ### Wie lange aufheben?
 
-Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet den Anfang nicht mehr. Dem steht der Datenschutz entgegen. Ein verbreiteter Rahmen liegt bei etwa 90 Tagen. Diese Zahl nennt auch der Mindeststandard des BSI für die Bundesverwaltung, allerdings nur als Beispiel: Jede Einrichtung muss ihre Frist aus den Gesetzen und Verträgen ableiten, die für sie gelten, und danach löschen [1]. Halte es genauso. Lege Zweck, Dauer und Zugriffsrechte schriftlich fest, *bevor* du sammelst. Eine Vorlage dafür und die Frage, ob du eine Datenschutz-Folgenabschätzung brauchst, findest du in Kapitel @datenschutz.
+Angreifer bleiben oft wochenlang unbemerkt. Wer nur sieben Tage aufhebt, findet den Anfang nicht mehr. Dem steht der Datenschutz entgegen. Ein verbreiteter Rahmen liegt bei etwa 90 Tagen. Diese Zahl nennt auch der Mindeststandard des BSI für die Bundesverwaltung, allerdings nur als Beispiel: Jede Einrichtung muss ihre Frist aus den Gesetzen und Verträgen ableiten, die für sie gelten, und danach löschen [1]. Halte es genauso. Lege Zweck, Dauer und Zugriffsrechte schriftlich fest, *bevor* du sammelst. Eine Vorlage dafür findest du in Kapitel @datenschutz. Ob du eine Datenschutz-Folgenabschätzung brauchst, klärt Kapitel @vorgaben.
 
 ### Die Zeit
 
@@ -99,7 +99,7 @@ Auf den Absendern:
 | Debian, `/etc/rsyslog.d/90-weiter.conf` | `*.* @@10.10.10.20:514` |
 | OpenBSD, `/etc/syslog.conf` | `*.*` und, durch Tabulator getrennt, `@tcp://10.10.10.20:514` |
 
-Zwei Klammeraffen bedeuten bei `rsyslog` TCP, einer UDP. Auf OpenBSD übernimmt `rcctl restart syslogd` die Änderung. Und auf `fw` brauchst du eine Regel, damit `gast` und `web` ihre Protokolle abliefern dürfen. Denke an die Matrix: Das ist die erste Verbindung, die aus der DMZ *heraus* erlaubt wird. Beschränke sie auf genau diese Adresse und diesen Port.
+Zwei Klammeraffen bedeuten bei `rsyslog` TCP, einer UDP. Auf OpenBSD übernimmt `rcctl restart syslogd` die Änderung [3]. Und auf `fw` brauchst du eine Regel, damit `gast` und `web` ihre Protokolle abliefern dürfen. Denke an die Matrix: Das ist die erste Verbindung, die aus der DMZ *heraus* erlaubt wird. Beschränke sie auf genau diese Adresse und diesen Port.
 
 Im Labor läuft das unverschlüsselt. In einem echten Netz benutzt du TLS, bei OpenBSD mit `@tls://`.
 
@@ -115,8 +115,8 @@ Eine **Angriffserkennung** (intrusion detection, kurz IDS) betrachtet den Verkeh
 
 Zwei Programme ergänzen sich:
 
-- **Suricata** vergleicht Verkehr mit **Signaturen** (detection signatures), also Beschreibungen bekannter Muster. Es sagt: „Das sieht aus wie Angriff X.“
-- **Zeek** bewertet nicht, sondern schreibt mit, *was* geschah: jede Verbindung, jede DNS-Anfrage, jedes Zertifikat. Es beantwortet hinterher die Frage: „Mit wem hat dieser Rechner letzte Woche gesprochen?“
+- **Suricata** vergleicht Verkehr mit **Signaturen** (detection signatures), also Beschreibungen bekannter Muster. Es sagt: „Das sieht aus wie Angriff X.“ [4]
+- **Zeek** bewertet nicht, sondern schreibt mit, *was* geschah: jede Verbindung, jede DNS-Anfrage, jedes Zertifikat. Es beantwortet hinterher die Frage: „Mit wem hat dieser Rechner letzte Woche gesprochen?“ [5]
 
 ### Wohin mit dem Sensor?
 

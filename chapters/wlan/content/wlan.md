@@ -129,7 +129,7 @@ Jemand muss trotzdem von zu Hause an die Projekte. Dafür gibt es bessere Wege a
 |---|---|---|
 | Portweiterleitung zum Rechner oder Server | Der Dienst selbst | Nein |
 | Fernwartungsprogramm über den Server eines Anbieters | Nichts am Router | Für einzelne Hilfe in Ordnung, wenn vor dem Rechner jemand zustimmt. Dauerhafter Zugang nur mit zweitem Faktor |
-| Dateien in einem Cloud-Dienst | Das Konto beim Anbieter | Möglich, das Konto braucht einen zweiten Faktor |
+| Dateien in einem Cloud-Dienst | Das Konto beim Anbieter | Möglich, das Konto braucht einen zweiten Faktor (Kapitel @buero-cloud) |
 | **VPN** im Router | Nur der VPN-Dienst | Für ein kleines Büro meist die beste Wahl |
 
 Ein **VPN** (virtual private network) baut einen verschlüsselten Tunnel vom Notebook zum Router. Auch das BSI nennt für den Weg über fremde Netze ein VPN als Beispiel für einen sicheren Kanal [3]. Viele Router bringen eines mit, oft auf Grundlage von WireGuard. Beim Einrichten zählen fünf Dinge:
