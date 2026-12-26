@@ -44,6 +44,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Anzeigefilter** (display filter). Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren. *Kapitel @netzverkehr-analysieren*
 
+**App-Berechtigung** (app consent, OAuth). Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft. *Kapitel @buero-cloud*
+
 **Application-Layer-Firewall** (application-layer firewall). Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet. *Kapitel @firewalls-planen*
 
 **Arbeitsprofil** (work profile). Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit. *Kapitel @arbeitsplaetze*
@@ -123,6 +125,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **CVSS** (Common Vulnerability Scoring System). Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko. *Kapitel @schwachstellen*
 
 ### D
+
+**Data Act**. EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt. *Kapitel @buero-cloud*
 
 **Datenabfluss** (exfiltration). Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz. *Kapitel @angriffe-simulieren*
 
@@ -204,6 +208,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### G
 
+**Gastkonto** (guest account). Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter. *Kapitel @buero-cloud*
+
 **Gastnetz** (guest network). Eigenes Netz für Besucher, das nur ins Internet führt. *Kapitel @pinnwand*
 
 **Gateway** (gateway). Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll. *Kapitel @netzwerk-und-kommandozeile*
@@ -212,6 +218,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel @schluessel-und-zertifikate*
 
+**Gerätecode** (device code). Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen. *Kapitel @buero-cloud*
+
 **Geräteverschlüsselung** (device encryption). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Kapitel @dein-rechner*
 
 **Geräteverwaltung** (mobile device management (MDM)). Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht. *Kapitel @arbeitsplaetze*
@@ -219,6 +227,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Geschützte Verwaltungsrahmen** (protected management frames). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Kapitel @wlan*
 
 **Gestaffelte Verteidigung** (defense in depth). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Kapitel @risiken*
+
+**Geteilte Verantwortung** (shared responsibility). Der Cloud-Anbieter kümmert sich um Gebäude, Geräte und Programme, der Kunde um Einstellungen, Konten und Daten. *Kapitel @buero-cloud*
 
 **Geteilter Tunnel** (split tunneling). Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt. *Kapitel @vpn*
 
@@ -300,6 +310,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Man-in-the-Middle-Angriff** (man-in-the-middle attack). Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung. *Kapitel @kryptografie*
 
+**Mandant** (tenant). Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen. *Kapitel @buero-cloud*
+
 **Masterpasswort** (master password). Das eine Passwort, das den Passwortmanager öffnet. *Kapitel @ein-passwort*
 
 **Mehr-Faktor-Authentisierung** (multi-factor authentication). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Kapitel @vpn*
@@ -336,7 +348,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Notfallkarte** (emergency card). Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall. *Kapitel @ist-passiert*
 
-**Notfallkonto** (break-glass account). Von der zentralen Anmeldung unabhängiges Konto für den Fall, dass sie ausfällt. *Kapitel @zentrale-anmeldung*
+**Notfallkonto** (emergency access account, break-glass account). Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen. *Kapitel @buero-cloud*
 
 **Nur-Hinzufügen** (append-only). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Kapitel @datensicherung*
 
@@ -462,6 +474,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Sicherheitsschlüssel** (security key). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Kapitel @kryptografie*
 
+**Sicherheitsstandards** (security defaults). Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt. *Kapitel @buero-cloud*
+
 **Sicherheitsstufe** (security level). Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein. *Kapitel @risiken*
 
 **Sicherheitsvorfall** (security incident). Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde. *Kapitel @reagieren*
@@ -551,6 +565,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Vertrauenskette** (chain of trust). Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel. *Kapitel @kryptografie*
 
 **Vertraulichkeit** (confidentiality). Nur Berechtigte können Informationen lesen. *Kapitel @risiken*
+
+**Verwaltungskonto** (administrator account). Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person. *Kapitel @buero-cloud*
 
 **Verzeichnis von Verarbeitungstätigkeiten** (records of processing activities). Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen. *Kapitel @datenschutz*
 

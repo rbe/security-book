@@ -167,7 +167,6 @@ zentrale-anmeldung|Domänencontroller|domain controller|Server, der die Domäne 
 zentrale-anmeldung|Active Directory|Active Directory, AD|Verzeichnisdienst von Microsoft für Windows-Netze.
 zentrale-anmeldung|Kerberos|Kerberos|Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht.
 zentrale-anmeldung|Ebenenmodell|tier model|Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an.
-zentrale-anmeldung|Notfallkonto|break-glass account|Von der zentralen Anmeldung unabhängiges Konto für den Fall, dass sie ausfällt.
 ueberwachen|Protokollierung|logging|Aufzeichnen von Ereignissen auf Systemen und im Netz.
 ueberwachen|Angriffserkennung|intrusion detection, IDS|Beobachtet Verkehr oder Rechner und meldet Auffälliges.
 ueberwachen|Angriffsverhinderung|intrusion prevention, IPS|Sitzt im Weg des Verkehrs und kann ihn unterbrechen.
@@ -279,3 +278,12 @@ arbeitsplaetze|Geräteverwaltung|mobile device management (MDM)|Dienst, über de
 sicherung-buero|RAID|redundant array of independent disks|Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung.
 sicherung-buero|NAS|network attached storage|Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt.
 notfall|USV|uninterruptible power supply|Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt.
+buero-cloud|Geteilte Verantwortung|shared responsibility|Der Cloud-Anbieter kümmert sich um Gebäude, Geräte und Programme, der Kunde um Einstellungen, Konten und Daten.
+buero-cloud|Mandant|tenant|Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen.
+buero-cloud|Verwaltungskonto|administrator account|Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person.
+buero-cloud|Notfallkonto|emergency access account, break-glass account|Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen.
+buero-cloud|Sicherheitsstandards|security defaults|Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt.
+buero-cloud|App-Berechtigung|app consent, OAuth|Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft.
+buero-cloud|Gerätecode|device code|Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen.
+buero-cloud|Gastkonto|guest account|Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter.
+buero-cloud|Data Act|Data Act|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.

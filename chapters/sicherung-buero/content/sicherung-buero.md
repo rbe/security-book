@@ -49,7 +49,7 @@ Eine Sicherung kann nur zurückgeben, was sie mitgenommen hat. Jonas schreibt de
 | Projekte, Verwaltung, Personal | Büroserver | jede Nacht |
 | Buchhaltung | Programm auf dem Rechner der Buchhaltung | Das Programm schreibt abends selbst einen Export auf den Server |
 | Dateien auf dem Desktop | überall | gar nicht. Wer etwas behalten will, legt es auf den Server |
-| Postfächer und Dateien in der Cloud | beim Anbieter | eigene Sicherung, denn der Papierkorb des Anbieters hat ein Ablaufdatum |
+| Postfächer und Dateien in der Cloud | beim Anbieter | eigene Sicherung, denn der Papierkorb des Anbieters hat ein Ablaufdatum (Abschnitt @der-papierkorb-ist-keine-sicherung) |
 | Einstellungen von Router und NAS | im Gerät | Export nach jeder Änderung, in den Ordner Verwaltung |
 | Lizenzen und Installationsdateien | in alten Mails | in den Ordner Verwaltung |
 
@@ -314,7 +314,7 @@ Die Übung läuft auf deinem eigenen Rechner mit Übungsdaten. Nimm dafür einen
 
 ### Ausblick
 
-Die Projektdaten sind gerettet, bevor ihnen etwas zugestoßen ist. Postfächer, Kalender und geteilte Ordner liegen aber oft gar nicht mehr im Haus. Dort gelten andere Regeln, auch wenn der Anbieter das nicht so deutlich sagt. Vorher noch eine Frage, die beim Lesen immer lauter wird: So viele Maßnahmen, ein Jonas, ein Freitagnachmittag. Womit fängt man an? Kapitel @notfall sortiert das, und es hält auch den Zettel für den Tag bereit, an dem etwas passiert.
+Die Projektdaten sind gerettet, bevor ihnen etwas zugestoßen ist. Postfächer, Kalender und geteilte Ordner liegen aber oft gar nicht mehr im Haus. Was der Anbieter dort für dich tut und was er dir überlässt, zeigt Kapitel @buero-cloud. Der Papierkorb kommt darin auch vor.
 
 ## Quellen {-}
 

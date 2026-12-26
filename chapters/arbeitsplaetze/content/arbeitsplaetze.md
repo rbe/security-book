@@ -401,7 +401,7 @@ Geh jede Zeile mit fünf Fragen durch:
 4. **Gibt es eine zweite Person?** Liegt Jonas im Krankenhaus, muss jemand anderes handeln können, mit einem *eigenen* Konto.
 5. **Lässt sich die Domain sperren?** Viele Verwalter bieten eine Sperre gegen Umzug und Änderung an (transfer lock). Schalte sie ein.
 
-**Beim Ausscheiden** arbeitest du dieselbe Liste ab. Konten außerhalb des Hauses kennt keine zentrale Anmeldung, und niemand sperrt sie automatisch. Entziehe den Zugang, beende laufende Sitzungen, ändere gemeinsam benutzte Passwörter und prüfe, ob Weiterleitungen im Postfach eingerichtet sind. Eine vergessene Weiterleitung schickt noch jahrelang Kopien nach draußen.
+**Beim Ausscheiden** arbeitest du dieselbe Liste ab. Konten außerhalb des Hauses kennt keine zentrale Anmeldung, und niemand sperrt sie automatisch. Entziehe den Zugang, beende laufende Sitzungen, ändere gemeinsam benutzte Passwörter und prüfe, ob Weiterleitungen im Postfach eingerichtet sind. Eine vergessene Weiterleitung schickt noch jahrelang Kopien nach draußen. Bei Postfächern in der Cloud kommt es auf die Reihenfolge an (Abschnitt @wenn-jemand-geht).
 
 > **Praxistipp:** Trage das Ablaufdatum deiner Domains in den Kalender ein und bezahle für mehrere Jahre im Voraus. Eine Domain, die wegen einer geplatzten Lastschrift frei wird, kann jeder kaufen, samt aller Post, die noch an sie geschickt wird.
 

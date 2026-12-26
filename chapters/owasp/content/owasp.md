@@ -246,7 +246,7 @@ Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben un
 
 Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [8]. Maßgeblich ist der Bericht zu deinem Dienst. Der Anbieter schützt Gebäude, Hardware und Plattform. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
 
-Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [8]. Den Aufbau von Cloud-Umgebungen behandelt dieses Buch nicht.
+Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [8]. Welche Fragen ein Büro vor der Unterschrift stellt und was es danach einstellt, steht in Kapitel @buero-cloud. Den Aufbau eigener Server und Netze bei einem Cloud-Anbieter behandelt dieses Buch nicht.
 
 ### Schutz davor: der Webproxy
 

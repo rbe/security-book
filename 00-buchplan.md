@@ -188,6 +188,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: drei-orte.svg zeigt, wer wo holt und welche Platte wohin wandert
 - Umfang: 11 Seiten
 
+### Das Büro in der Cloud
+- Datei: chapters/buero-cloud/content/buero-cloud.md
+- Lernziel: Der Leser weiß, was der Cloud-Anbieter übernimmt und was nicht, ordnet Verwaltungskonten und Freigaben und hat eine Kopie der Daten außerhalb des Dienstes.
+- Inhalte: geteilte Verantwortung; Alltags-, Verwaltungs- und Notfallkonto; Sicherheitsstandards, App-Berechtigungen, Gerätecodes; Freigaben mit Enddatum; Ausscheiden; Fristen der Papierkörbe, eigene Kopie; übernommenes Postfach; Fragen vor dem Kauf, Data Act, Übermittlung in die USA
+- Voraussetzungen: Kapitel @datenschutz, @arbeitsplaetze, @sicherung-buero
+- Übung: Zugriffe und Freigaben am eigenen Konto prüfen, Fristen an einem Fall ausrechnen, einen Mandanten durchsehen
+- Diagramme: wer-macht-was.svg zeigt sieben Schichten und wer sich darum kümmert
+- Umfang: 14 Seiten
+
 ### Wo anfangen, und was im Notfall
 - Datei: chapters/notfall/content/notfall.md
 - Lernziel: Der Leser weiß, womit er in einem gewachsenen Büronetz anfängt, und besitzt Notfallkarte, Notbetriebsplan und Kalender.
@@ -369,7 +378,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 582 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 596 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -393,8 +402,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | Firewall: Einrichtung | @pf-einrichten, @hochschulnetz |
 | Firewall: Betrieb | @pf-betreiben, @hochschulnetz |
 | Firewall: Kommandozeile | @pf-einrichten, @pf-betreiben, @hochschulnetz (OpenBSD), @host-firewalls (Linux, Windows, macOS), @systeme-haerten (Server) |
-| Datensicherung | @fotos-weg (zu Hause), @sicherung-buero (Büro), @datensicherung (Server) |
+| Datensicherung | @fotos-weg (zu Hause), @sicherung-buero und @buero-cloud (Büro), @datensicherung (Server) |
 | Arbeitsplätze, Telefone, E-Mail | @arbeitsplaetze |
+| Cloud-Dienste | @fotos-weg (zu Hause), @buero-cloud (Büro), @owasp (Prüfberichte) |
 | Wo anfangen, Notfall, Notbetrieb | @ist-passiert (zu Hause), @notfall (Büro), @reagieren (Server) |
 | Zentrale Anmeldung | @zentrale-anmeldung |
 | VPN | @vpn, @hochschulnetz |
@@ -409,13 +419,13 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel @schwachstellen.
 3. **pf auf macOS:** nur im Vergleich, `socketfilterfw` steht im Vordergrund.
 4. **Laborplattform:** Proxmox VE für virtuelle Maschinen, Podman für Container.
-5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Mobilgeräte stehen in @dein-telefon und @arbeitsplaetze, die Cloud folgt mit einem eigenen Kapitel in Teil II.
+5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Mobilgeräte stehen in @dein-telefon und @arbeitsplaetze, die Cloud in @buero-cloud. Eigene Server und Netze bei einem Cloud-Anbieter sind kein Thema.
 6. **Reihenfolge:** erst Risiken, Recht und Datenschutz, dann Technik. Das gilt je Teil: Teil II beginnt mit den Kapiteln @risiken bis @datenschutz, Teil III mit @vorgaben und @labor.
 7. **Große Netze:** eigenes Kapitel @hochschulnetz statt einer Erweiterung von Kapitel @host-firewalls.
 8. **Anrede:** du.
 9. **Grundschutz:** Grundschutz++ ist die Hauptfassung, das alte Kompendium wird nur noch eingeordnet.
 10. **Datenschutz:** eigenes Kapitel @datenschutz vor der Technik, die Folgenabschätzung und das Standard-Datenschutzmodell in Kapitel @vorgaben.
-11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Die heutigen Kapitel werden schrittweise aufgeteilt, 40 sind geplant. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
+11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Zusammen sind es 40 Kapitel. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
 
 ## 4. Glossarbegriffe
 
@@ -446,11 +456,12 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @host-firewalls:** Host-Firewall (host-based firewall), Profil (firewall profile), Gruppenrichtlinie (Group Policy), Laterale Bewegung (lateral movement)
 - **Kapitel @arbeitsplaetze:** Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), BYOD (bring your own device), Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM))
 - **Kapitel @sicherung-buero:** 3-2-1-Regel (3-2-1 rule), RPO (recovery point objective), RTO (recovery time objective), Deduplizierung (deduplication), Rücksicherung (restore), RAID (redundant array of independent disks), NAS (network attached storage)
+- **Kapitel @buero-cloud:** Geteilte Verantwortung (shared responsibility), Mandant (tenant), Verwaltungskonto (administrator account), Notfallkonto (emergency access account, break-glass account), Sicherheitsstandards (security defaults), App-Berechtigung (app consent, OAuth), Gerätecode (device code), Gastkonto (guest account), Data Act
 - **Kapitel @notfall:** Notbetrieb (fallback operation), USV (uninterruptible power supply)
 - **Kapitel @hochschulnetz:** 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User Service), VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ, Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
 - **Kapitel @systeme-haerten:** nftables (nftables), Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid)
 - **Kapitel @datensicherung:** Nur-Hinzufügen (append-only)
-- **Kapitel @zentrale-anmeldung:** LAPS (Local Administrator Password Solution), Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory, AD), Kerberos (Kerberos), Ebenenmodell (tier model), Notfallkonto (break-glass account)
+- **Kapitel @zentrale-anmeldung:** LAPS (Local Administrator Password Solution), Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory, AD), Kerberos (Kerberos), Ebenenmodell (tier model)
 - **Kapitel @ueberwachen:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
 - **Kapitel @schwachstellen:** CVE (CVE), EUVD (European Vulnerability Database), CVSS (CVSS), KEV (Known Exploited Vulnerabilities), EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel @owasp:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
