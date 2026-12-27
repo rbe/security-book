@@ -22,10 +22,11 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: `@buero-cloud`; Teil I: `@andere-wissen` |
 | 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: `@owasp` |
 | 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
+| 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@owasp`, zusammen mit Nr. 5 |
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 2, 5 und 6 gehen jederzeit.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit.
 
 ## Eingang
 
@@ -408,7 +409,7 @@ Die zweite Zeile ist die Szene aus `@owasp`. Die Zahl ist gültig, nur die Perso
 
 ### Platz im Buch
 
-- **`@owasp`**, Ausbau von „Schutz davor: der Webproxy“: die Tabelle oben und die vier Schritte.
+- **`@owasp`**, Ausbau von „Schutz davor: der Webproxy“: die Tabelle oben und die vier Schritte. Kommt das Kapitel aus Nr. 7, dann dort.
 - **`@ueberwachen`**: Meldungen der WAF als weitere Quelle für das zentrale Protokoll.
 - **`@schwachstellen`**: Überbrückung bis zum Update, mit Ablaufdatum.
 
@@ -541,3 +542,118 @@ Auf `web` einen Dienst mit Zertifikatspflicht einrichten und Zertifikate für `b
 2. Kubernetes: Network Policies (Fassung 1.33), <https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/networkpolicies/>
 3. Istio: Use Layer 4 security policy, <https://istio.io/latest/docs/ambient/usage/l4-policy/>
 4. Istio: PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
+
+---
+
+## 7. Der Webproxy als Türsteher
+
+*Nachgesehen am 26. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@hochschulnetz` stellt den vorgeschalteten Webproxy (reverse proxy) als Empfang vor und zählt auf, was dort an einer Stelle erledigt wird: TLS, Anmeldung mit zweitem Faktor, Protokolle, Begrenzung der Anfragen. `@owasp` verweist darauf. Gezeigt wird nichts davon. OAuth kommt nur in `@buero-cloud` vor, als Berechtigung für eine App, OpenID Connect gar nicht. Inhalte prüfen fehlt ganz.
+
+Dieser Abschnitt behandelt Begrenzen, Inhalte prüfen und Anmelden. Angriffsmuster erkennen steht in Nr. 5, Programme gegenüber Programmen in Nr. 6.
+
+### Kern
+
+Alles läuft an einer Stelle zusammen. Deshalb gelten zwei Bedingungen für jede der drei Aufgaben:
+
+1. **Kein Weg am Proxy vorbei.** Die Anwendung nimmt nur Verbindungen vom Proxy an.
+2. **Kopfzeilen (headers) von außen sind Behauptungen.** Der Proxy muss alle überschreiben oder entfernen, denen die Anwendung glaubt. Das verlangt auch RFC 9700 [1].
+
+Welcher Proxy: `@hochschulnetz` nennt `relayd`, nginx, HAProxy und Caddy. Die Beispiele hier laufen mit nginx, weil es im Buch schon vorkommt.
+
+#### Anfragen begrenzen (rate limiting)
+
+Bremst Brute Force, übereifrige Suchmaschinen und Skripte, die eine Rechnungsnummer nach der anderen ausprobieren. Gegen einen großen DDoS-Angriff hilft es nicht, denn dann ist schon die Leitung voll.
+
+Zu entscheiden ist, **wonach gezählt wird**. Ausprobiert am 26. Dezember 2026 mit nginx 1.24, erlaubt ist eine Anfrage je Sekunde mit einem Vorrat (burst) von fünf, gestellt werden 20 auf einmal:
+
+| Gezählt nach | Durchgelassen | Abgewiesen |
+|---|---|---|
+| Adresse der Verbindung | 6 | 14 |
+| `X-Forwarded-For`, vom Angreifer jedes Mal neu erfunden | **20** | 0 |
+
+- Steht noch ein Proxy davor, sehen alle Anfragen aus, als kämen sie von ihm. Dann braucht es die Kopfzeile doch, aber nur von diesem einen Absender.
+- Hinter der Adresse eines Büros oder Mobilfunknetzes sitzen viele Menschen. Für die Anmeldeseite zählt man besser zusätzlich je Konto, und das kann meist nur die Anwendung.
+- nginx antwortet von sich aus mit 503, also „Server überlastet“. Mit `limit_req_status 429` steht dort die richtige Auskunft, „zu viele Anfragen“.
+- Zuerst messen: `limit_req_dry_run on` zählt mit, ohne abzuweisen [2].
+
+#### Inhalte prüfen (content scanning)
+
+Gemeint ist hier vor allem, was Fremde **hochladen**: Bewerbungen, Belege, Baupläne. Der Proxy oder die Anwendung reicht die Datei an einen Virenscanner weiter, oft über das Protokoll ICAP (Internet Content Adaptation Protocol). Freie Bausteine sind ClamAV und c-icap.
+
+Ein Scanner findet Bekanntes. Ausprobiert am 26. Dezember 2026 mit ClamAV 1.5.5 und einer harmlosen Testdatei mit eigener Signatur:
+
+| Datei | Ergebnis |
+|---|---|
+| Testdatei | gefunden |
+| Testdatei im ZIP | gefunden |
+| Testdatei im ZIP mit Passwort | **OK** |
+| Testdatei am Ende von 110 MB Nullen | **OK** |
+
+„OK“ heißt also auch „konnte nicht hineinsehen“. Mit `--alert-encrypted=yes` und `--alert-exceeds-max=yes` meldet ClamAV beide Fälle. Ob das Büro solche Dateien dann ablehnt, ist eine Entscheidung und gehört aufgeschrieben.
+
+Mehr als der Scanner bringen die Regeln von OWASP für das Hochladen: nur nötige Dateiarten erlauben, den Inhalt statt der Endung prüfen, neue Namen vergeben, außerhalb des Webverzeichnisses ablegen, die Größe begrenzen, auch die entpackte [3].
+
+Zwei Warnungen: Der Scanner öffnet fremde Dateien und ist selbst ein Ziel, deshalb gehört er in einen eigenen Container ohne Weg ins Internet. Und wer Dateien zu einem Prüfdienst im Netz hochlädt, gibt sie weiter (`@datenschutz`).
+
+#### Anmelden mit OAuth und OpenID Connect
+
+Die beiden Namen werden oft vermischt:
+
+| | OAuth 2.0 | OpenID Connect (OIDC) |
+|---|---|---|
+| Frage | Was darf diese App in meinem Namen? | Wer ist das? |
+| Ergebnis | Zugriffsschlüssel (access token) | dazu ein Ausweis (ID token) mit Kennung, Zeit und Art der Anmeldung [4] |
+| Beispiel | Kalender-App liest Miras Termine | Mira meldet sich mit dem Bürokonto an der Zeiterfassung an |
+
+OIDC baut auf OAuth auf. Für „Anmeldung davorsetzen“ braucht es OIDC. Der Ablauf: Der Proxy schickt den Browser zur zentralen Anmeldung (identity provider), dort prüfen Passwort und zweiter Faktor, und der Browser kommt mit einem Einmalcode zurück, den der Proxy gegen den Ausweis eintauscht. Die Anwendung sieht das Passwort nie.
+
+**Gewinn:** ein zweiter Faktor auch für alte Anwendungen, die keinen können, und ein Schalter, der jemanden überall aussperrt. **Preis:** Fällt die zentrale Anmeldung aus, kommt niemand mehr hinein (`@zentrale-anmeldung` hat dazu einen Abschnitt).
+
+Der Fehler, der alles zunichtemacht: Der Proxy meldet der Anwendung den Namen in einer Kopfzeile. Ausprobiert mit nginx. Mira ist angemeldet und schickt selbst die Zeile `X-User: chefin` mit:
+
+| Aufbau | Die Anwendung hält Mira für |
+|---|---|
+| Proxy prüft die Anmeldung, setzt die Kopfzeile aber nicht selbst | **die Chefin** |
+| Proxy überschreibt die Kopfzeile | Mira |
+| am Proxy vorbei, ganz ohne Anmeldung | **die Chefin** |
+
+Dass das keine Theorie ist, zeigte OAuth2 Proxy im Jahr 2026: Es glaubte in bestimmten Einstellungen einer Kopfzeile des Besuchers und ließ ihn ohne Anmeldung durch (CVE-2026-40575, Schweregrad 9,1, behoben in 7.15.2) [5].
+
+**Werkzeuge.** Das OIDC-Modul von nginx gehört zur kostenpflichtigen Ausgabe [6]. Mit der freien nimmt man `auth_request` und ein Hilfsprogramm wie OAuth2 Proxy. Wer die zentrale Anmeldung selbst betreibt, braucht dafür noch einen Dienst wie Keycloak. Wer Microsoft 365 benutzt, hat mit Entra ID schon einen.
+
+**Worauf beim Einrichten zu achten ist** (RFC 9700 [1]): Rücksprungadressen genau vergleichen statt mit Platzhaltern. Das Verfahren mit Einmalcode und PKCE (Proof Key for Code Exchange) benutzen. Das alte Verfahren, bei dem die App Passwörter selbst entgegennimmt, ist verboten.
+
+**Was es nicht löst.** Der Proxy weiß, *wer* da ist. Ob diese Person Rechnung 1040 sehen darf, muss weiterhin die Anwendung prüfen.
+
+### Platz im Buch
+
+Der Stoff ist zu groß für den Absatz in `@hochschulnetz`. **Vorschlag:** ein eigenes Kapitel „Der Webproxy“ in Teil III nach `@owasp`, das Nr. 5 mit aufnimmt: aufbauen, Weg daran vorbei schließen, begrenzen, Inhalte prüfen, Anmeldung davorsetzen, WAF. Nr. 6 bleibt bei `@schluessel-und-zertifikate`. `@hochschulnetz`, `@owasp` und `@zentrale-anmeldung` verweisen dann darauf.
+
+### Übung und Nachweis
+
+Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Containern:
+
+1. 20 Anfragen auf einmal. Erwartet: ein Teil 429. Gegenprobe: normales Blättern geht.
+2. Dasselbe mit erfundenem `X-Forwarded-For`. Erwartet: kein Unterschied.
+3. Testdatei hochladen, offen und im ZIP mit Passwort. Erwartung vorher festlegen.
+4. Ohne Anmeldung aufrufen. Erwartet: Umleitung zur Anmeldung.
+5. Angemeldet eine falsche Kopfzeile mitschicken. Erwartet: der eigene Name.
+6. Port 3000 am Proxy vorbei. Erwartet: `filtered`.
+
+### Offen
+
+- OAuth2 Proxy, Keycloak und c-icap sind nicht ausprobiert. Die Anmeldung im Versuch war nachgestellt, nur das Verhalten der Kopfzeilen ist echt.
+- Was `relayd` auf OpenBSD davon kann, vor allem Begrenzen und Anmelden, ist nicht nachgesehen.
+- Zu OAuth2 Proxy gibt es 2026 weitere Meldungen. Vor dem Schreiben den aktuellen Stand holen.
+- Ob mit „Inhalte prüfen“ auch der ausgehende Verkehr des Büros gemeint ist. Das wäre ein anderer Proxy (forward proxy), der TLS aufbrechen muss, siehe Nr. 2.
+
+### Quellen
+
+1. IETF: RFC 9700, Best Current Practice for OAuth 2.0 Security, Abschnitte 2.1, 2.4, 4.1.3 und 4.13, <https://rfc-editor.org/rfc/rfc9700.html>
+2. nginx: Module ngx_http_limit_req_module, <https://nginx.org/r/limit_req>
+3. OWASP: File Upload Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html>
+4. OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>
+5. GitLab Advisory Database: CVE-2026-40575, <https://advisories.gitlab.com/golang/github.com/oauth2-proxy/oauth2-proxy/v7/CVE-2026-40575/>
+6. nginx: Module ngx_http_oidc_module, <https://nginx.org/en/docs/http/ngx_http_oidc_module.html>
