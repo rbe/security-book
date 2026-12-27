@@ -273,7 +273,7 @@ Alles, was seit dem Sicherungspunkt geschah, ist danach verschwunden. Zwei Hinwe
 
 ### Ab Kapitel @zentrale-anmeldung: ein Arbeitsplatz mit Browser
 
-Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln @ueberwachen und @owasp brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. In Kapitel @zentrale-anmeldung spielt dieselbe Maschine einen Arbeitsplatz. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
+Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln @ueberwachen, @owasp und @fremde-eingaben brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. In Kapitel @zentrale-anmeldung spielt dieselbe Maschine einen Arbeitsplatz. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
 
 Die Kopie bleibt zunächst an `vmbr0`, weil sie Programme laden muss. Starte auf ihr nie die Übungsanwendung:
 

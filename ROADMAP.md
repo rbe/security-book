@@ -22,7 +22,7 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: `@buero-cloud`; Teil I: `@andere-wissen` |
 | 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: `@owasp` |
 | 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
-| 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@owasp`, zusammen mit Nr. 5 |
+| 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@fremde-eingaben`, zusammen mit Nr. 5 |
 | 8 | [Zonen: Wer darf die Verbindung beginnen?](#8-zonen-wer-darf-die-verbindung-beginnen) | ausgearbeitet | Teil III: `@firewalls-planen` und `@ueberwachen` |
 | 9 | [Physische Sicherheit](#9-türen-schränke-besucher-physische-sicherheit) | ausgearbeitet | Teil II: neues Kapitel nach `@arbeitsplaetze` |
 | 10 | [Dienstleister und Fernwartung](#10-dienstleister-und-fernwartung) | ausgearbeitet | Teil II: neues Kapitel; Teil III: `@vpn` |
@@ -30,11 +30,11 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 12 | [nftables neben pf](#12-nftables-neben-pf-jedes-beispiel-auch-für-linux) | ausgearbeitet | Teil III: `@pf-einrichten` und `@pf-betreiben` |
 | 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
 | 14 | [Online verkaufen, ohne dass der Shop die Kunden kennt](#14-online-verkaufen-ohne-dass-der-shop-die-kunden-kennt) | ausgearbeitet | Teil III: neues Kapitel nach dem Webproxy (Nr. 5 und 7) |
-| 15 | [Fremde Eingaben: prüfen, umwandeln, bereinigen](#15-fremde-eingaben-prüfen-umwandeln-bereinigen) | ausgearbeitet | Teil III: neues Kapitel nach `@owasp`, vor Nr. 5 und 7 |
+| 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil es einen Widerspruch im Buch auflöst, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf. 15 kommt vor 5 und 7, weil die Anwendung sich zuerst selbst schützt.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil es einen Widerspruch im Buch auflöst, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf.
 
 ## Eingang
 
@@ -48,7 +48,7 @@ Aus dem Vergleich mit den Katalogen des BSI vom 27. Dezember 2026. Die ersten f�
 
 Diese fünf wurden am 24. Dezember 2026 bewusst weggelassen. Als Nachschlagewerk könnte das Buch einen kleinen Teil davon brauchen. **Noch nicht entschieden:**
 
-- **Sicher programmieren,** nur ein kurzes Kapitel für eigene Skripte: Geheimnisse, fremde Bausteine, Updates.
+- **Sicher programmieren,** nur ein kurzes Kapitel für eigene Skripte: Geheimnisse, fremde Bausteine, Updates. Der Umgang mit fremden Eingaben steht schon in `@fremde-eingaben`.
 - **Rollen und eine Leitlinie auf einer Seite:** Wer ist für Sicherheit zuständig, und was hat die Leitung beschlossen? Ohne Zertifizierung.
 - **Gemietete Server in der Cloud:** Firewallregeln und Rechte beim Anbieter. `@buero-cloud` behandelt nur fertige Dienste.
 - **Köder (honeypots):** ein Konto oder eine Adresse, die niemand benutzt. Jeder Zugriff ist ein Alarm.
@@ -651,7 +651,7 @@ Dass das keine Theorie ist, zeigte OAuth2 Proxy im Jahr 2026: Es glaubte in best
 
 ### Platz im Buch
 
-Der Stoff ist zu groß für den Absatz in `@hochschulnetz`. **Vorschlag:** ein eigenes Kapitel „Der Webproxy“ in Teil III nach `@owasp`, das Nr. 5 mit aufnimmt: aufbauen, Weg daran vorbei schließen, begrenzen, Inhalte prüfen, Anmeldung davorsetzen, WAF. Nr. 6 bleibt bei `@schluessel-und-zertifikate`. `@hochschulnetz`, `@owasp` und `@zentrale-anmeldung` verweisen dann darauf.
+Der Stoff ist zu groß für den Absatz in `@hochschulnetz`. **Vorschlag:** ein eigenes Kapitel „Der Webproxy“ in Teil III nach `@fremde-eingaben`, das Nr. 5 mit aufnimmt: aufbauen, Weg daran vorbei schließen, begrenzen, Inhalte prüfen, Anmeldung davorsetzen, WAF. Nr. 6 bleibt bei `@schluessel-und-zertifikate`. `@hochschulnetz`, `@owasp` und `@zentrale-anmeldung` verweisen dann darauf.
 
 ### Übung und Nachweis
 
@@ -1228,7 +1228,7 @@ Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt d
 
 ### Platz im Buch
 
-**Vorschlag:** neues Kapitel in Teil III nach `@owasp`, nach dem Webproxy aus Nr. 5 und 7. Es ist ein Entwurfskapitel und setzt Nr. 6 und Nr. 8 voraus. Die drei Schritte für kleine Shops passen zusätzlich als Kasten in `@buero-cloud`.
+**Vorschlag:** neues Kapitel in Teil III nach `@fremde-eingaben`, nach dem Webproxy aus Nr. 5 und 7. Es ist ein Entwurfskapitel und setzt Nr. 6 und Nr. 8 voraus. Die drei Schritte für kleine Shops passen zusätzlich als Kasten in `@buero-cloud`.
 
 ### Übung und Nachweis
 
@@ -1254,145 +1254,3 @@ Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt d
 6. Datenschutzkonferenz: Datenminimierung im Online-Handel, Beschluss vom 24. März 2022, <https://www.datenschutzkonferenz-online.de/media/dskb/20222604_beschluss_datenminimierung_onlinehandel.pdf>
 7. Europäischer Datenschutzausschuss: Recommendations 2/2025, <https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/recommendations-22025-legal-basis-requiring_en>
 8. § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>; § 14b UStG, <https://www.gesetze-im-internet.de/ustg_1980/__14b.html>
----
-
-## 15. Fremde Eingaben: prüfen, umwandeln, bereinigen
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Zum Auftrag.** Ralf nannte Inhalte prüfen, Bereinigen, CSRF, „XSSRF“ und Ähnliches. Mit „XSSRF“ sind XSS **und** SSRF gemeint, von Ralf bestätigt.
-
-**Was das Buch schon sagt.** `@owasp` erklärt Injection mit einem SQL-Beispiel und Platzhaltern, und XSS in einem Absatz. `@haeufige-angriffe` nennt beide in je einem Satz. Nr. 5 behandelt die WAF, Nr. 7 den Virenscanner für hochgeladene Dateien. **CSRF, SSRF, Content Security Policy und das Bereinigen von HTML kommen im Buch nicht vor,** Pfade, offene Weiterleitungen und Clickjacking ebenfalls nicht.
-
-### Kern
-
-**Eine Frage hinter allen Angriffen:** Wer hält fremden Text für etwas anderes als Text?
-
-| Angriff | Wer wird getäuscht? | Wichtigster Schutz |
-|---|---|---|
-| SQL-Injection | die Datenbank | Platzhalter (`@owasp`) |
-| Befehle einschleusen (command injection) | die Kommandozeile | Programm mit einer Liste von Argumenten starten, ohne Shell |
-| Pfad verlassen (path traversal) | das Dateisystem | eigene Namen vergeben, fertigen Pfad prüfen |
-| XSS | der Browser anderer Besucher | bei der Ausgabe umwandeln |
-| CSRF, auch XSRF | der Server: Er hält die Anfrage für gewollt | Herkunft prüfen, Token |
-| SSRF | der Server: Er ruft eine Adresse für den Angreifer ab | Liste erlaubter Ziele, Sperre im Netz |
-| offene Weiterleitung (open redirect) | der Mensch, der der ersten Adresse traut | nur eigene Ziele |
-| Clickjacking | der Mensch, der auf eine unsichtbare Seite klickt | Einbetten verbieten |
-
-Die OWASP Top 10 von 2025 führen CSRF, SSRF, Pfade und offene Weiterleitungen unter A01 [1]. Dort passen sie in das Kapitel.
-
-**Drei Schutzarten, die oft verwechselt werden**
-
-| | Frage | Wann | Beispiel |
-|---|---|---|---|
-| **Prüfen** (validation) | Ist das eine gültige Rechnungsnummer? | beim Eingang, auf dem Server | nur Ziffern, sonst ablehnen |
-| **Umwandeln** (output encoding) | Wie zeige ich es *hier* als Text? | bei der Ausgabe, je nach Stelle | aus `<` wird `&lt;` |
-| **Bereinigen** (sanitization) | Welche Formatierung darf bleiben? | nur wenn fremdes HTML erlaubt ist | fett ja, Skript nein |
-
-Prüfen ersetzt das Umwandeln nicht: „O'Brien“ ist ein gültiger Name und enthält trotzdem ein Zeichen, das eine SQL-Abfrage zerlegt [2]. Bereinigen ist die schwierigste der drei Arten. Wer kein fremdes HTML braucht, lässt es weg.
-
-#### XSS: Auf die Stelle kommt es an
-
-Ausprobiert am 27. Dezember 2026 mit Chromium 159. Der eingeschleuste Code änderte nur den Titel der Seite:
-
-| Ausgabe | Code lief? |
-|---|---|
-| unverändert in die Seite | **ja** |
-| umgewandelt, im Text | nein |
-| umgewandelt, in einem Attribut **mit** Anführungszeichen | nein |
-| umgewandelt, in einem Attribut **ohne** Anführungszeichen | **ja** |
-| umgewandelt, als Adresse eines Links (`javascript:`) | **ja**, nach einem Klick |
-| `<` und `>` umgewandelt, in einem Skriptblock | **ja** |
-| bereinigt mit DOMPurify | nein, „fett“ blieb |
-| bereinigt mit `setHTML()` des Browsers | nein, „fett“ blieb |
-| unverändert, aber mit `Content-Security-Policy: default-src 'self'` | nein |
-
-- Eine Umwandlung für alle Stellen gibt es nicht. OWASP nennt für Text, Attribut, Skript, CSS und Adresse je eine eigene [3]. Das Framework kennt den Unterschied meist, der selbst zusammengesetzte Text nicht.
-- Nach dem Bereinigen darf niemand den Text mehr ändern, und die Bibliothek braucht Updates [3].
-- `setHTML()` gibt es in Chrome, Edge und Firefox, in Safari noch nicht [4]. Bis dahin bleibt DOMPurify.
-- Die **Content Security Policy** (CSP) sagt dem Browser, welcher Code laufen darf. Sie ist das zweite Netz und ersetzt das Umwandeln nicht [3].
-
-#### CSRF: Der Browser schickt den Ausweis mit
-
-Mira ist in der Zeiterfassung angemeldet und öffnet eine fremde Seite. Diese schickt unsichtbar ein Formular an die Zeiterfassung. Der Browser legt Miras Cookie bei, und der Server sieht eine gültige Anfrage. Im selben Versuch:
-
-| Cookie | Anfrage | Ausgeführt? |
-|---|---|---|
-| ohne `SameSite`, eben erst gesetzt | Formular (POST) von fremder Seite | **ja** |
-| `SameSite=Lax` | Formular (POST) von fremder Seite | nein |
-| `SameSite=Lax` | Aufruf per GET von fremder Seite | **ja** |
-| `SameSite=Strict` | Aufruf per GET von fremder Seite | nein |
-| `SameSite=Lax` | Formular von einer Schwesteradresse | **ja** |
-| beliebig, Server prüft `Sec-Fetch-Site` | fremde Seite oder Schwesteradresse | nein |
-| beliebig, Server prüft `Sec-Fetch-Site` | eigene Seite | ja, wie gewollt |
-
-Daraus folgen vier Regeln:
-
-1. Ein Aufruf per GET ändert nie etwas.
-2. `SameSite` immer selbst setzen. Es unterscheidet nur ganze Websites: `shop.example.org` und `blog.example.org` gelten als dieselbe [5].
-3. Der Server prüft bei jeder Änderung ein Token oder die Herkunft (`Sec-Fetch-Site`). Ältere Browser senden diese Zeile nicht, dann zählt `Origin` [6]. Viele Frameworks bringen den Schutz mit. Man darf ihn nur nicht abschalten.
-4. **XSS hebelt jeden Schutz vor CSRF aus,** denn der Code läuft dann auf der eigenen Seite [6].
-
-#### SSRF: Der Server geht für den Angreifer los
-
-Eine Funktion „Bild von Adresse laden“ läuft auf dem Server, und der erreicht mehr als ein Besucher: interne Dienste, Verwaltungsseiten, bei Cloud-Anbietern die Adresse mit den Zugangsdaten der Maschine. Im Versuch mit Python:
-
-| Schutz | Ergebnis |
-|---|---|
-| Sperrliste für `127.0.0.1` und `localhost` | umgangen mit `2130706433` und `127.1`, zwei anderen Schreibweisen derselben Adresse |
-| Name auflösen, nur öffentliche Adressen zulassen | alle drei Schreibweisen gesperrt |
-| geprüftes Ziel, das auf eine interne Adresse umleitet | **durchgelassen**, solange das Programm Umleitungen folgt |
-
-Besser ist eine Liste erlaubter Ziele, ohne Umleitungen. Der Server verbindet sich mit genau der Adresse, die er geprüft hat, sonst kann sich die Antwort des DNS dazwischen ändern [7]. Und die Firewall zieht die zweite Grenze: `web` darf von sich aus nirgendwohin. Das leistet die Matrix aus `@firewalls-planen` schon, und hier sieht man, wozu. Der PDF-Dienst aus Nr. 6 ist das passende Beispiel.
-
-#### Inhalte prüfen: wer macht was?
-
-| Aufgabe | Wo | Thema |
-|---|---|---|
-| Angriffsmuster in Anfragen erkennen | WAF vor der Anwendung | Nr. 5 |
-| Dateien auf Schadcode prüfen | Virenscanner hinter Proxy oder Anwendung | Nr. 7 |
-| Eingaben prüfen, Ausgaben umwandeln, HTML bereinigen | **in der Anwendung** | hier |
-| aktive Inhalte aus PDF und Office entfernen (content disarm and reconstruct, CDR) | eigener Dienst | hier |
-
-Die ersten beiden erkennen Bekanntes. Nur die Anwendung weiß, ob ein Text später in einer Seite, einer Abfrage oder einem Befehl landet. OWASP rät außerdem, hochgeladene Dateien auf einem anderen Host abzulegen und Bilder neu zu speichern, denn auch Dateien können XSS und CSRF tragen [8].
-
-**Clickjacking** ist mit einer Zeile erledigt: `Content-Security-Policy: frame-ancestors 'none'`, oder `'self'`, wenn sich die Anwendung selbst einbettet [9].
-
-### Wenn du nicht selbst programmierst
-
-- Updates einspielen, auch für Erweiterungen des Shops oder der Website.
-- Mit ZAP nachsehen, ob CSP und `SameSite` gesetzt sind.
-- Fragen an den Anbieter: Wie schützt ihr vor CSRF? Darf der Server beliebige Adressen abrufen?
-- Verwaltungsseiten in einem eigenen Browserprofil öffnen und sich danach abmelden. Das nimmt CSRF den Boden.
-
-### Platz im Buch
-
-**Vorschlag:** ein eigenes Kapitel „Fremde Eingaben“ direkt nach `@owasp`, vor dem Webproxy aus Nr. 5 und 7. `@owasp` behält den Überblick, nennt CSRF und SSRF bei A01 und verweist. `@haeufige-angriffe` bekommt zwei Sätze zu CSRF und SSRF, das Glossar die neuen Begriffe.
-
-„Sicher programmieren“ aus dem Eingang ist damit **nicht** entschieden. Dieses Thema deckt nur die Eingaben ab. Geheimnisse und fremde Bausteine bleiben offen.
-
-### Übung und Nachweis
-
-1. Die beiden Tabellen zu XSS und CSRF mit einer kleinen Testseite auf `web` nachstellen.
-2. Im Juice Shop je eine Stelle für XSS und SSRF finden und die passende Schutzart nennen.
-3. Eine CSP nur im Meldemodus einschalten (`Content-Security-Policy-Report-Only`). Was würde sie sperren?
-4. Von `web` aus `admin` und den Proxmox-Host ansprechen. Erwartet: `filtered`.
-
-### Offen
-
-- Die Versuche liefen in einem Browser, mit kleinen eigenen Testseiten und ohne Framework. Firefox und Safari sind nicht geprüft.
-- Clickjacking, CDR, `Origin` als Ersatz und wechselnde DNS-Antworten sind nur nachgelesen. Ob der Juice Shop zu Übung 2 passende Aufgaben hat, ist nicht nachgesehen.
-- Welche Sprache die Beispiele zeigen. **Vorschlag:** Python wie bisher in `@owasp`.
-- Nicht behandelt: XML mit fremden Verweisen (XXE), unsichere Deserialisierung, Einschleusen in Vorlagen und in Anweisungen an KI-Modelle (prompt injection).
-
-### Quellen
-
-1. OWASP Top 10 2025: A01, <https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/>
-2. OWASP: Input Validation Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html>
-3. OWASP: Cross Site Scripting Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html>
-4. Web platform features: Sanitizer API, <https://web-platform-dx.github.io/web-features-explorer/features/sanitizer/>
-5. MDN: Cross-site request forgery, <https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF>
-6. OWASP: Cross-Site Request Forgery Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html>
-7. OWASP: Server-Side Request Forgery Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
-8. OWASP: File Upload Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html>
-9. OWASP: Clickjacking Defense Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html>

@@ -21,6 +21,8 @@ not help.
 - Die zehn Risiken
   The Top 10:2025, each with the pattern *Was es ist*, *Woran man es erkennt*, *Was hilft*.
   Short Python examples for A01, A05 and A10, the one for A05 really run with SQLite.
+  Only the overview: A01 names CSRF and SSRF, A05 shows SQL injection and one paragraph on XSS, A07 the
+  session. The other kinds of injection, and cookies, are in chapter @fremde-eingaben.
   - A01: Broken Access Control (fehlerhafte Zugriffskontrolle)
   - A02: Security Misconfiguration (Fehlkonfiguration)
   - A03: Software Supply Chain Failures (Schwächen in der Lieferkette)

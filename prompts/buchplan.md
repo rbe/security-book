@@ -350,6 +350,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: anfrageweg.svg zeigt eine Webanfrage vom Browser bis zur Datenbank und wo jedes der zehn Risiken entsteht
 - Umfang: 24 Seiten
 
+### Fremde Eingaben und Cookies
+- Datei: chapters/fremde-eingaben/content/fremde-eingaben.md
+- Lernziel: Der Leser kann zu jeder Eingabe sagen, wo sie zum Befehl werden könnte und welcher Schutz dorthin gehört, und er kann die Cookies einer Anwendung prüfen.
+- Inhalte: Prüfen, umwandeln, bereinigen; Injection in SQL und NoSQL, Kommandozeile, Vorlagen, XML und gespeicherte Objekte, Protokolle, Mails, LDAP, Tabellen und KI-Modelle; Cookies und Sitzungen mit sicheren Einstellungen; XSS und Content Security Policy; CSRF, Clickjacking, offene Weiterleitung; SSRF, Pfadausbruch, hochgeladene Dateien
+- Voraussetzungen: Kapitel @labor, @owasp
+- Übung: Eine ungeschützte Testseite im Labor Schutz für Schutz absichern und jede Wirkung vorhersagen, danach die Cookies von Juice Shop ansehen
+- Diagramme: empfaenger.svg ordnet jedem Empfänger Angriff und Schutz zu; csrf.svg zeigt, warum das Cookie allein nichts beweist; ssrf.svg zeigt die beiden Sperren hintereinander
+- Umfang: 19 Seiten
+
 ### Angriffe im Labor simulieren
 - Status: geschrieben ohne Anleitungen zum Eindringen
 - Datei: chapters/angriffe-simulieren/content/angriffe-simulieren.md
@@ -378,7 +387,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 16 Seiten
 
-**Geschätzter Gesamtumfang: 596 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 615 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -394,6 +403,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | nmap | @nmap; Anwendung in @firewalls-planen bis @hochschulnetz und @ueberwachen |
 | Firewall von außen prüfen | @pf-einrichten, @pf-betreiben, @host-firewalls, @hochschulnetz |
 | OWASP | @owasp |
+| Fremde Eingaben, Injection, XSS, CSRF, SSRF, Cookies | @fremde-eingaben, Überblick in @owasp und @haeufige-angriffe |
 | Schutzziele, Schutzbedarf, Schutzklassen | @risiken, @hochschulnetz |
 | Grundschutz++, NIS-2 | @vorgaben |
 | Datenschutz: DSGVO, BDSG, DSK, DSFA | @andere-wissen (eigene Rechte), @datenschutz, @vorgaben (DSFA); Meldepflichten in @notfall und @reagieren |
@@ -425,7 +435,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 8. **Anrede:** du.
 9. **Grundschutz:** Grundschutz++ ist die Hauptfassung, das alte Kompendium wird nur noch eingeordnet.
 10. **Datenschutz:** eigenes Kapitel @datenschutz vor der Technik, die Folgenabschätzung und das Standard-Datenschutzmodell in Kapitel @vorgaben.
-11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Zusammen sind es 40 Kapitel. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
+11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Zusammen sind es 41 Kapitel. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
 
 ## 4. Glossarbegriffe
 
@@ -465,6 +475,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - **Kapitel @ueberwachen:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
 - **Kapitel @schwachstellen:** CVE (CVE), EUVD (European Vulnerability Database), CVSS (CVSS), KEV (Known Exploited Vulnerabilities), EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
 - **Kapitel @owasp:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
+- **Kapitel @fremde-eingaben:** Eingabeprüfung (input validation), Ausgabeumwandlung (output encoding), Bereinigung (sanitization), Befehlsinjektion (command injection), Prompt Injection, SameSite, HttpOnly, Content Security Policy (CSP), CSRF (cross-site request forgery), CSRF-Token (CSRF token), Herkunft (origin), Clickjacking, Offene Weiterleitung (open redirect), SSRF (server-side request forgery), Pfadausbruch (path traversal)
 - **Kapitel @angriffe-simulieren:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
 - **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
 

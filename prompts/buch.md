@@ -35,7 +35,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
 6. Three parts for three readers: beginners, people who look after a small office on the side, and
-   administrators, 40 chapters in all. Phones and cloud services are part of the book, building
+   administrators, 41 chapters in all. Phones and cloud services are part of the book, building
    servers at a cloud provider is not.
 7. "BSI IT-Grundschutz" means Grundschutz++. The old Kompendium appears only as
    context, and as the source of rules that name its module numbers.
@@ -85,6 +85,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `ueberwachen` | Überwachen und erkennen |
 | `schwachstellen` | Schwachstellen und Warnmeldungen |
 | `owasp` | Webanwendungen und OWASP |
+| `fremde-eingaben` | Fremde Eingaben und Cookies |
 | `angriffe-simulieren` | Angriffe im Labor simulieren |
 | `reagieren` | Reagieren und verbessern |
 | `glossar` | Glossar |
@@ -280,7 +281,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each of the 39 chapters: file name, title, learning goal, contents, prerequisites,
+1. For each of the 40 chapters without @glossar: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
@@ -296,6 +297,8 @@ Required items:
   Engine, and checking one's own firewall rules from outside
 - OWASP: what it is, all ten categories of the Top 10:2025, prevention and testing
 - firewalls: concepts, planning, setup, administration, command line
+- untrusted input: validation, output encoding, sanitization, all common kinds of injection, XSS,
+  CSRF, SSRF, and cookies with their secure settings
 - VPN, Wi-Fi, and a large network with many user groups
 - Schutzziele, Schutzbedarf, Schutzklassen and Grundschutz++; vulnerability advisories
 - the most common attacks on users and networks, each with a text and a diagram: phishing,
@@ -330,7 +333,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 39 chapters in order, each with all eight details.
+1. The plan has all 40 chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -606,7 +609,8 @@ of the updates for Windows 10 (chapter @dein-rechner), what AI services do with 
 @andere-wissen), the
 reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
 § 257 HGB and § 147 AO, Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
-figures of the Verizon DBIR, the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
+`setHTML()` (chapter @fremde-eingaben), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**

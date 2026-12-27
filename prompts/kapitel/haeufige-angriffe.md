@@ -48,7 +48,8 @@ them.
   - Pufferüberlauf
     One wrong and one right line of C, and the real abort by the stack protector.
   - Eingaben, die zu Befehlen werden
-    Injection and XSS in words. The code example is in chapter @owasp.
+    Injection and XSS in words, CSRF and SSRF in one sentence each. The examples are in chapters
+    @owasp and @fremde-eingaben.
   - Zero-Day: die Lücke ohne Korrektur
     A point in time, not a kind of bug. The time after the fix is the larger problem.
   - Der Umweg über den Lieferanten
