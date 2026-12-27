@@ -27,10 +27,12 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 9 | [Physische Sicherheit](#9-türen-schränke-besucher-physische-sicherheit) | ausgearbeitet | Teil II: neues Kapitel nach `@arbeitsplaetze` |
 | 10 | [Dienstleister und Fernwartung](#10-dienstleister-und-fernwartung) | ausgearbeitet | Teil II: neues Kapitel; Teil III: `@vpn` |
 | 11 | [Container und Virtualisierung](#11-container-und-virtualisierung-sicher-betreiben) | ausgearbeitet | Teil III: `@systeme-haerten` |
+| 12 | [nftables neben pf](#12-nftables-neben-pf-jedes-beispiel-auch-für-linux) | ausgearbeitet, Alpine oder Debian offen | Teil III: `@pf-einrichten` und `@pf-betreiben` |
+| 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil es einen Widerspruch im Buch auflöst, danach 9, 10 und 11.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil es einen Widerspruch im Buch auflöst, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es die Wahl des Linux für 12 vorbereitet.
 
 ## Eingang
 
@@ -926,3 +928,227 @@ Nicht jede Anwendung startet so. Dann nimmt man einzelne Schalter zurück und sc
 3. Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
 4. Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 5. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
+---
+
+## 12. nftables neben pf: jedes Beispiel auch für Linux
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@systeme-haerten` zeigt nftables auf einem einzelnen Server, mit einer Tabelle „pf und nft nebeneinander“. `@host-firewalls` behandelt `ufw` und `firewalld`. Die Firewall *zwischen* den Netzen gibt es nur mit pf. Es fehlen Weiterleitung, Adressübersetzung, veröffentlichte Dienste, Sperrlisten und der Betrieb mit nftables.
+
+### Kern
+
+**Welche Beispiele ein Gegenstück brauchen**
+
+| Beispiel mit pf | Kapitel | Gegenstück unter Linux |
+|---|---|---|
+| Regelwerk aus der Matrix | `@pf-einrichten` | Ketten `input` und `forward` mit `policy drop` |
+| Makros, Tabellen | `@pf-einrichten` | `define`, `set` |
+| `antispoof`, `urpf-failed` | `@pf-einrichten` | `fib saddr . iif oif missing drop` |
+| `nat-to`, `rdr-to` | `@pf-einrichten` | `masquerade` oder `snat`, `dnat` |
+| Regeln für IPv6 | `@pf-einrichten` | `table inet` für beide, ICMPv6 eigens erlauben |
+| Protokoll über `pflog0` | `@pf-betreiben` | `log prefix`, gelesen mit `journalctl -k` |
+| Zustände ansehen und beenden | `@pf-betreiben`, `@reagieren` | `conntrack -L`, `conntrack -D` |
+| zu viele Verbindungen sperren | `@pf-betreiben` | `limit rate over` und ein `set` mit Ablaufzeit |
+| Anker | `@pf-betreiben`, `@hochschulnetz` | eigene Ketten, `include` |
+| `authpf` | `@pf-betreiben` | kein direktes Gegenstück gefunden |
+| zwei Firewalls mit CARP und `pfsync` | `@pf-betreiben` | `keepalived` und `conntrackd` |
+| `max-mss` im Tunnel | `@vpn` | `tcp option maxseg size set rt mtu` |
+| Regelwerk „Notfall“ | `@reagieren` | zweite Datei, danach `conntrack -D` |
+
+**Die Matrix aus `@firewalls-planen`, übersetzt:**
+
+```text
+flush ruleset
+define lan  = "vio0"
+define gast = "vio1"
+define web  = 10.10.30.10
+
+table inet fw {
+  chain eingang_pruefen {
+    type filter hook prerouting priority raw; policy accept;
+    iif "lo" accept
+    fib saddr . iif oif missing drop
+  }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    iif "lo" accept
+    iifname $lan ip saddr 10.10.10.0/24 ip daddr 10.10.10.1 tcp dport 22 accept
+    icmp type echo-request accept
+    limit rate 5/minute log prefix "gesperrt: "
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    iifname $lan ip saddr 10.10.10.0/24 ip daddr $web tcp dport { 22, 3000 } accept
+    iifname $gast ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
+    limit rate 5/minute log prefix "gesperrt: "
+  }
+}
+```
+
+Ausprobiert am 27. Dezember 2026 mit nftables 1.0.9 in vier Netzwerk-Namensräumen auf einem Rechner. Ohne Regeln war alles offen, danach kam die erwartete Nachweistabelle heraus:
+
+| Von | Firewall 22 / 3000 | `admin` 22 / 3000 | `gast` 22 / 3000 | `web` 22 / 3000 |
+|---|---|---|---|---|
+| `admin` | open / filtered | – | filtered / filtered | open / open |
+| `gast` | filtered / filtered | filtered / filtered | – | filtered / open |
+| `web` | filtered / filtered | filtered / filtered | filtered / filtered | – |
+
+**Worin sich beide unterscheiden**
+
+1. **Reihenfolge.** Bei pf gewinnt die letzte passende Regel, außer bei `quick`. Bei nftables entscheidet die erste. Wer Regeln eins zu eins überträgt, dreht ihre Bedeutung um.
+2. **`accept` gilt nur für die eigene Kette.** Eine spätere Kette am selben Haken (hook) darf das Paket noch verwerfen. `drop` gilt sofort und endgültig [1]. Im Versuch sperrte eine zweite Tabelle mit `policy drop` die erlaubte Verbindung, und eine zweite Tabelle mit `accept` öffnete nichts. Das ist wichtig, wenn Docker oder `firewalld` eigene Tabellen anlegen.
+3. **Antworten.** pf merkt sich erlaubte Verbindungen und lässt Antworten durch. Bei nftables steht dafür eine Zeile mit `ct state` in jeder Kette.
+4. **An die Firewall oder durch sie hindurch.** pf sieht ein weitergeleitetes Paket zweimal, einmal herein und einmal hinaus. nftables trennt nach Ziel: `input` für die Firewall selbst, `forward` für alles dazwischen.
+5. **Neu laden beendet nichts.** Eine offene Verbindung lief im Versuch nach strengeren Regeln weiter, neue wurden gesperrt. Beendet werden alte Verbindungen eigens, wie bei pf.
+6. **`flush ruleset` leert auch die Sperrliste.** Eine von Hand gesperrte Adresse war nach dem Neuladen wieder frei. Sperrlisten gehören in eine Datei, die mitgeladen wird.
+7. **Die Rettungsleine aus `@systeme-haerten` passt hier nicht.** `nft flush ruleset` öffnet auf einer Firewall alle Wege zwischen den Netzen. Zurück geht es nur mit der vorigen Datei.
+
+**Welches Linux?** Entscheidung für Ralf, noch offen. Ein Linux, das OpenBSD ganz entspricht, gibt es nicht (Nr. 13).
+
+| | Alpine Linux | Debian (stable) |
+|---|---|---|
+| Nähe zu OpenBSD | klein, wenige Teile, Programme mit Speicherschutz übersetzt [2] | größer, dafür schon im Labor |
+| Updates | rund zwei Jahre je Ausgabe, 3.25 bis 1. November 2028 [3] | Debian 13 bis 9. August 2028, danach LTS bis 30. Juni 2030 [4] |
+| Pakete | `nftables` in `main`; `keepalived` in `community`, nur bis zur nächsten Ausgabe versorgt [3, 5] | `nftables`, `keepalived` und `conntrackd` alle in `main` |
+| Betrieb aus dem Arbeitsspeicher | eingebaut (diskless) [2] | nur mit eigener Arbeit |
+| Dienste einzäunen | OpenRC, wenige Schalter | systemd, viele Schalter |
+
+**Vorschlag von Claude:** Alpine, weil es OpenBSD im Aufbau am nächsten kommt. Für Debian sprechen die längere Versorgung, die Schalter von systemd aus Nr. 13 und dass das Labor es schon benutzt. Das Regelwerk oben ist auf beiden dasselbe, nur der Ort der Datei und der Start des Dienstes ändern sich.
+
+### Platz im Buch
+
+**Vorschlag:** pf bleibt der Hauptweg. In `@pf-einrichten` und `@pf-betreiben` steht nach jedem Beispiel ein Kasten „Dasselbe mit nftables“. Den Einstieg in Ketten und Haken bekommt ein kurzer Abschnitt nach „Wie pf denkt“. `@vpn`, `@hochschulnetz` und `@reagieren` bekommen nur die Regeln, die sich unterscheiden. Die Alternative ist ein eigenes Kapitel nach `@pf-betreiben`. Es stört den Lesefluss weniger, reißt Beispiel und Gegenstück aber auseinander.
+
+### Übung und Nachweis
+
+1. Eine zweite Firewall `fw2` mit Linux anlegen und `fw` ausschalten. Dieselbe Nachweistabelle muss herauskommen.
+2. Die Zeile mit `ct state` in `forward` löschen. Was geht noch, und warum?
+3. Eine zweite Tabelle mit `policy drop` laden und den Fehler nur mit `nft list ruleset` finden.
+
+### Offen
+
+- Alpine oder Debian.
+- Kasten neben jedem Beispiel oder eigenes Kapitel.
+- Der Versuch lief auf Ubuntu 24.04 und weder auf Alpine noch auf Debian. Regeln für NAT, `maxseg` und die automatische Sperre sind nur auf Schreibfehler geprüft (`nft -c`). IPv6, `keepalived` und `conntrackd` sind nicht ausprobiert.
+- Ob `@glossar` und die Figuren in `@pf-einrichten` eine zweite Fassung brauchen.
+
+### Quellen
+
+1. nftables: Dokumentation der Anweisungen, Abschnitt „Verdict statement“, <https://git.netfilter.org/nftables/tree/doc/statements.txt>, gelesen in der Kopie bei CentOS
+2. Alpine Linux: Overview, <https://wiki.alpinelinux.org/wiki/Alpine_Linux:Overview>
+3. Alpine Linux: Releases, <https://alpinelinux.org/releases/>
+4. Debian 13, <https://www.debian.org/releases/trixie/>
+5. Alpine-Pakete: nftables, <https://pkgs.alpinelinux.org/package/v3.24/main/armv7/nftables>, und keepalived, <https://pkgs.alpinelinux.org/package/v3.24/community/x86_64/keepalived>
+
+---
+
+## 13. Das System unter der Firewall: was OpenBSD mitbringt und Linux dir überlässt
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@pf-einrichten` benutzt OpenBSD, begründet die Wahl aber nicht. `@systeme-haerten` nennt es „schon sparsam eingerichtet“, erwähnt AppArmor und SELinux in einer Zeile und `systemd-analyze security` in einem Satz. `pledge` und `unveil` kommen nicht vor.
+
+### Kern
+
+**Wie OpenBSD entsteht**
+
+- **Ein Ganzes.** Kernel und Grundsystem (base system) gehören zusammen und werden gemeinsam aktuell gehalten [1]. pf ist ein Teil davon, ebenso OpenSSH [2]. Eine Linux-Distribution setzt Kernel, Bibliotheken und Programme aus vielen Projekten zusammen.
+- **Ständige Durchsicht.** Seit 1996 liest eine Gruppe von meist sechs bis zwölf Leuten den Code Datei für Datei. Sie sucht einfache Fehler, denn aus manchem wird später eine Lücke [3].
+- **Sicher ab Werk (secure by default).** Nicht benötigte Dienste sind aus [3].
+- **Schutz ohne Schalter.** Speicher ist entweder beschreibbar oder ausführbar (W^X), Adressen sind zufällig verteilt, und Dienste laufen in getrennten Teilen mit wenig Rechten [2].
+- **Kurze Versorgung.** Etwa alle sechs Monate erscheint eine Ausgabe [1], und nur die zwei neuesten bekommen Korrekturen [4]. Wer nicht aktualisiert, verliert den Vorteil.
+
+**Zwei Grenzen gehören dazu.** Nachinstallierte Pakete durchlaufen diese gründliche Prüfung nicht [5]. Und eine Durchsicht findet nicht jeden Fehler.
+
+**Programme, die sich selbst einsperren.** Mit `pledge` verspricht ein Programm, was es noch tun wird, etwa nur lesen und rechnen. Bricht es das Versprechen, beendet der Kernel es. Zurücknehmen lässt sich das Versprechen nicht [6]. Mit `unveil` nennt es die Pfade, die es braucht, und der Rest des Dateisystems ist für das Programm nicht mehr da [7]. Übernimmt ein Angreifer das Programm, steckt er im selben Käfig.
+
+Das gilt für viele Programme des Grundsystems, aber nicht für alle. Bei der Einführung in OpenBSD 5.9 waren es 453 von 707 [8]. Auf dem Rechner eines Entwicklers liefen 2023 86 Prozent der Prozesse mit `pledge` und 39 Prozent mit `unveil` [9].
+
+**Was du unter Linux selbst tust**
+
+| OpenBSD | Linux | Wer kümmert sich? |
+|---|---|---|
+| `pledge` | seccomp: Der Kernel lässt nur bestimmte Systemaufrufe zu | das Programm oder du, über `SystemCallFilter=` in systemd |
+| `unveil` | Landlock, seit Linux 5.13 [10] | das Programm; von außen `ProtectSystem=`, `ProtectHome=` |
+| getrennte Rechte in Diensten | eigener Benutzer je Dienst, `CapabilityBoundingSet=`, `NoNewPrivileges=` [11] | du, je Dienst |
+| – | AppArmor oder SELinux: Regeln je Programm von außen | die Distribution, soweit es Profile gibt |
+| Dienste ab Werk aus | wenige Pakete, `ss -tulpn` durchsehen | du |
+| `syspatch` | automatische Updates | du schaltest sie ein und prüfst sie |
+
+**So geht es, in dieser Reihenfolge**
+
+1. **Weniger installieren.** Was fehlt, braucht keinen Käfig.
+2. **Sicherheitsupdates automatisch,** mit einem festen Termin für den Neustart, denn einen neuen Kernel gibt es erst danach.
+3. **AppArmor oder SELinux eingeschaltet lassen.** Bei Debian ist AppArmor seit Version 10 ab Werk an [12].
+4. **Dienste einzäunen,** zuerst die, die aus dem Netz erreichbar sind:
+
+   ```text
+   # /etc/systemd/system/DIENST.service.d/zaun.conf
+   [Service]
+   NoNewPrivileges=yes
+   ProtectSystem=strict
+   ProtectHome=yes
+   PrivateTmp=yes
+   PrivateDevices=yes
+   ProtectKernelTunables=yes
+   ProtectKernelModules=yes
+   ProtectControlGroups=yes
+   CapabilityBoundingSet=
+   RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+   MemoryDenyWriteExecute=yes
+   SystemCallArchitectures=native
+   SystemCallFilter=@system-service
+   ```
+
+   Danach den Dienst neu starten und benutzen. Was er schreiben muss, gibt `ReadWritePaths=` frei. Was er zu Recht braucht, nimmt man einzeln zurück und schreibt auf, warum.
+5. **Kernel-Einstellungen mit `sysctl`,** sparsam und jede begründet. Lange Listen aus dem Netz schalten gern etwas ab, das eine Firewall braucht, zum Beispiel die Weiterleitung.
+6. **Nachmessen** mit `systemd-analyze security` und mit nmap von außen.
+
+**Ausprobiert** am 27. Dezember 2026:
+
+- `systemd-analyze security --offline=true` (systemd 255) gab einem Dienst, der nur einen eigenen Benutzer hatte, 9.0 „UNSAFE“, mit den Zeilen oben 3.0 „OK“. Die Zahl zählt Schalter. Ob der Dienst noch läuft oder sicher ist, sagt sie nicht.
+- Ein kleines Programm sperrte sich mit seccomp den Aufruf `socket` und rief ihn dann auf. Der Kernel beendete es mit „Bad system call“, ähnlich wie bei `pledge`.
+- Dasselbe Programm erlaubte sich mit Landlock nur `/usr/share`. `/etc/passwd` meldete danach „Permission denied“, `/usr/share` ging noch auf.
+
+**Der Unterschied bleibt.** Bei OpenBSD baut der Entwickler den Käfig, der das Programm kennt, und er kommt mit jedem Update mit. Unter Linux baust du ihn oft von außen, rätst, was das Programm braucht, und pflegst ihn selbst. Weggelassen wird er meist dort, wo etwas nicht auf Anhieb lief.
+
+**Was das für Nr. 12 heißt.** Die Schalter aus Schritt 4 gehören zu systemd, also zu Debian. Alpine startet Dienste mit OpenRC. Dessen `supervise-daemon` kann Benutzer, Capabilities, `no-new-privs` und `chroot` setzen, kennt laut Handbuch aber keinen Filter für Systemaufrufe und kein schreibgeschütztes Dateisystem [13]. AppArmor muss man dort selbst installieren und beim Start des Kernels einschalten [14]. Alpine ist von sich aus kleiner, Debian lässt sich mit weniger eigener Arbeit einzäunen. Auf einer Firewall mit nur SSH und nftables wiegt das wenig, auf einem Server mit vielen Diensten mehr.
+
+### Platz im Buch
+
+- **`@pf-einrichten`**, kurzer Abschnitt vor „Wie pf denkt“: warum OpenBSD, wie es entsteht, die zwei Grenzen.
+- **`@systeme-haerten`**, neuer Abschnitt nach „Besonderheiten der Systeme“: `pledge` und `unveil`, die Tabelle, die sechs Schritte. Nr. 11 will in dasselbe Kapitel. Kommen beide, wird ein eigenes Kapitel über das Einzäunen von Diensten und Containern sinnvoll.
+- **`@glossar`**: pledge, unveil, seccomp, Landlock.
+
+### Übung und Nachweis
+
+1. Auf `fw` mit `ps -ax -o stat,command` nachsehen, welche Prozesse mit `pledge` (`p`) und `unveil` (`U`) laufen.
+2. Auf `web` einen Dienst vor und nach dem Einzäunen mit `systemd-analyze security` messen.
+3. Gegenprobe: Der Dienst arbeitet noch, kann aber nicht mehr nach `/etc` schreiben.
+4. Zu weit gehen: `AF_INET` streichen, den Fehler mit `journalctl -u DIENST` finden und zurücknehmen.
+
+### Offen
+
+- Kein echter Dienst wurde mit den Zeilen aus Schritt 4 betrieben. Auf Debian 13 und auf OpenBSD ist nichts davon ausgeführt.
+- Ob Debian 13 automatische Updates schon bei der Installation einschaltet, ist nicht geprüft.
+- AppArmor-Profile selbst zu schreiben, wäre ein eigenes Thema. **Vorschlag:** weglassen und nur vorhandene Profile benutzen.
+
+### Quellen
+
+1. OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
+2. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
+3. OpenBSD: Security, <https://www.openbsd.org/security.html>
+4. OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>
+5. OpenBSD FAQ: Package Management, <https://www.openbsd.org/faq/faq15.html>
+6. OpenBSD: pledge(2), <https://man.openbsd.org/pledge.2>
+7. OpenBSD: unveil(2), <https://man.openbsd.org/unveil.2>
+8. OpenBSD 5.9, <https://www.openbsd.org/59.html>
+9. Alexander Bluhm: Vortrag auf der EuroBSDCon 2023, <https://www.openbsd.org/papers/eurobsdcon2023-bluhm-mitigations.pdf>
+10. Linux-Kernel: Landlock, <https://docs.kernel.org/userspace-api/landlock.html>
+11. Debian: systemd.exec(5), <https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html>
+12. Debian 10: Release Notes, Abschnitt 2.2.2, <https://www.debian.org/releases/buster/amd64/release-notes>
+13. OpenRC: supervise-daemon(8), <https://manpages.debian.org/trixie/openrc/supervise-daemon.8.en.html>
+14. Alpine Linux: AppArmor, <https://wiki.alpinelinux.org/wiki/AppArmor>
