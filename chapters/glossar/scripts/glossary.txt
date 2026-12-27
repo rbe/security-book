@@ -216,7 +216,6 @@ vorgaben|NIS-2|NIS 2 Directive|EU-Richtlinie zur Cybersicherheit wichtiger Einri
 vorgaben|IT-Grundschutz|IT-Grundschutz|Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst.
 erlaubnis|IS-Penetrationstest|penetration test|Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
 owasp|IS-Webcheck|web security check|Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
-owasp|C5|Cloud Computing Compliance Criteria Catalogue|Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.
 risiken|Schutzklasse|protection class|Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind.
 risiken|Sicherheitsstufe|security level|Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein.
 vorgaben|Grundschutz++|Grundschutz++|Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen.
@@ -287,6 +286,7 @@ buero-cloud|App-Berechtigung|app consent, OAuth|Erlaubnis für ein fremdes Progr
 buero-cloud|Gerätecode|device code|Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen.
 buero-cloud|Gastkonto|guest account|Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter.
 buero-cloud|Data Act|Data Act|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
+buero-cloud|C5|Cloud Computing Compliance Criteria Catalogue|Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.
 fremde-eingaben|Eingabeprüfung|input validation|Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
 fremde-eingaben|Ausgabeumwandlung|output encoding|Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
 fremde-eingaben|Bereinigung|sanitization|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|everyday

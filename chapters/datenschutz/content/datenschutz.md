@@ -288,7 +288,7 @@ Führst du eine neue Software ein, stell also *vorher* die Frage, was sie von Ha
 
 ### Verträge mit Dienstleistern
 
-Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag, data processing agreement). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [12]. Bei Cloud-Diensten ergänzt ihn der C5-Bericht aus Kapitel @owasp. Er ersetzt ihn nicht. Weitere Fragen vor dem Kauf, auch zur Übermittlung in die USA, sammelt Abschnitt @einkaufen-und-wieder-ausziehen.
+Verarbeitet jemand Daten in deinem Auftrag, braucht ihr einen **Vertrag zur Auftragsverarbeitung** (AV-Vertrag, data processing agreement). Auch Fernwartung gehört dazu, wenn der Dienstleister dabei personenbezogene Daten sehen kann. Der Vertrag regelt unter anderem Weisungen, Vertraulichkeit, Unterauftragnehmer, Prüfrechte und das Löschen am Ende [12]. Bei Cloud-Diensten ergänzt ihn der Prüfbericht nach C5. Er ersetzt ihn nicht. Wie du ihn liest und was du vor dem Kauf noch fragst, auch zur Übermittlung in die USA, steht in Abschnitt @einkaufen-und-wieder-ausziehen.
 
 ### KI-Dienste im Büro
 

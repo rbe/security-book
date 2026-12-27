@@ -180,8 +180,6 @@ Ein neuer Dienst ist in fünf Minuten gebucht. Diese Fragen brauchen eine Stunde
 | Wie bekommen wir alles heraus? | in einem üblichen Format, selbst auslösbar, schon ausprobiert | „auf Anfrage“ |
 | Was passiert nach der Kündigung? | eine Frist zum Abholen, danach Löschung mit Bestätigung | keine Angabe |
 
-Wie man einen Bericht nach C5 liest, zeigt Kapitel @owasp. Dort steht auch, worauf es am meisten ankommt: der Teil, in dem der Anbieter aufzählt, was *du* tun musst.
-
 **Beim Ausziehen** hilft seit dem 12. September 2025 ein Gesetz. Nach dem **Data Act** der EU muss der Vertrag mit einem Cloud-Anbieter den Wechsel regeln [25]: höchstens zwei Monate Kündigungsfrist, danach in der Regel höchstens 30 Tage für den Umzug und mindestens weitere 30 Tage, in denen du deine Daten noch abrufen kannst. Ab dem 12. Januar 2027 darf der Wechsel selbst nichts mehr kosten. Für einzelne Dienste gibt es Ausnahmen. Verlass dich also nicht auf das Gesetz allein und probiere den Export, solange du zufrieden bist.
 
 **Beim Datenschutz** kommt die Frage nach den USA verlässlich. Zwei Punkte dazu, Stand Dezember 2026:
@@ -190,6 +188,24 @@ Wie man einen Bericht nach C5 liest, zeigt Kapitel @owasp. Dort steht auch, wora
 - Der Hessische Datenschutzbeauftragte kam im November 2025 zu dem Ergebnis, dass sich Microsoft 365 datenschutzgerecht betreiben lässt, *wenn* auch der Kunde seine Pflichten erfüllt [28]. Dazu gehören das Verzeichnis der Verarbeitungen, die Verträge und eingestellte Löschfristen. Andere Aufsichtsbehörden sind daran nicht gebunden.
 
 Beides ersetzt keine Beratung. Es zeigt aber, wo die Arbeit liegt, wenn der Anbieter seine getan hat.
+
+### Den Prüfbericht lesen: BSI C5
+
+Das Rechenzentrum eines Anbieters kannst du nicht selbst prüfen. Dafür gibt es den **C5** (Cloud Computing Compliance Criteria Catalogue) des BSI. Er legt Mindestanforderungen an Cloud-Dienste fest. Ein Wirtschaftsprüfer untersucht, ob der Anbieter sie erfüllt, und stellt ein *Testat* aus, kein Zertifikat. Zwei Arten solltest du unterscheiden [29]:
+
+- **Typ 1:** Die Schutzmaßnahmen sind zu einem *Stichtag* angemessen geplant.
+- **Typ 2:** Sie haben über einen *Zeitraum* nachweislich gewirkt. Das ist deutlich mehr wert.
+
+Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben und lies vier Stellen:
+
+1. Gilt er für genau den Dienst und die Region, die du nutzt?
+2. Ist es Typ 2, und welcher Zeitraum wurde geprüft?
+3. Welche Abweichungen hat der Prüfer festgestellt?
+4. Was muss *der Kunde* selbst tun? Der Bericht nennt das „korrespondierende Kontrollen der Cloud-Kunden“, auf Englisch *Complementary User Entity Controls* (CUEC).
+
+Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [29]. Maßgeblich ist der Bericht zu deinem Dienst.
+
+Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Den Aufbau eigener Server und Netze bei einem Cloud-Anbieter behandelt dieses Buch nicht.
 
 ## Übung: Aufräumen am eigenen Konto
 
@@ -235,6 +251,7 @@ Beides ersetzt keine Beratung. Es zeigt aber, wo die Arbeit liegt, wenn der Anbi
 - Beim Ausscheiden wird das Konto erst gesperrt, dann geleert und zuletzt gelöscht.
 - Papierkörbe haben ein Ablaufdatum. Eine eigene Kopie liegt außerhalb des Dienstes, und das Zurückholen ist geübt.
 - Bei einem übernommenen Postfach zuerst sperren, dann Sitzungen, zweite Faktoren, Apps und Regeln prüfen.
+- Vor der Unterschrift den Prüfbericht nach C5 lesen, vor allem den Teil, der aufzählt, was der Kunde selbst tun muss.
 
 ### Kontrollfragen
 
@@ -257,7 +274,7 @@ Beides ersetzt keine Beratung. Es zeigt aber, wo die Arbeit liegt, wenn der Anbi
 
 ### Neue Begriffe
 
-Geteilte Verantwortung, Mandant, Verwaltungskonto, Notfallkonto, Sicherheitsstandards, App-Berechtigung, Gerätecode, Gastkonto, Data Act. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Geteilte Verantwortung, Mandant, Verwaltungskonto, Notfallkonto, Sicherheitsstandards, App-Berechtigung, Gerätecode, Gastkonto, Data Act, C5. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -293,3 +310,4 @@ Damit ist das Büro einmal durchgegangen, vom Router bis zum geteilten Ordner. D
 26. Gericht der Europäischen Union: Urteil vom 3. September 2025, Latombe/Kommission, T-553/23, <http://data.europa.eu/eli/C/2025/5446/oj>
 27. Gerichtshof der Europäischen Union: Rechtsmittel vom 31. Oktober 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. Ein Urteil war im Dezember 2026 nicht zu finden
 28. Der Hessische Beauftragte für Datenschutz und Informationsfreiheit: Bericht zum Einsatz von Microsoft 365, 15. November 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
+29. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
