@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 440, "Der Angriffsweg der Fallstudie", "Gestohlenes Konto, VPN, Labore, Server des Rechenzentrums, Virtualisierung. Unter jeder Station steht die Maßnahme, die den Weg unterbrochen hätte.")

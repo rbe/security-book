@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 330, "Drei Kopien an zwei Orten", "Zu Hause liegen das Original und eine Festplatte in der Schublade. Eine dritte Kopie liegt außer Haus, bei Verwandten oder in einem Onlinespeicher.")

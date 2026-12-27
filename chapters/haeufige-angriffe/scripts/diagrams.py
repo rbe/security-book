@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 400, "Fünf Ansatzpunkte für Angriffe", "Von links nach rechts: Mensch, Konto, Weg, Programm, Erreichbarkeit. Unter jeder Station stehen die Angriffe, die dort ansetzen.")
@@ -144,7 +144,7 @@ for i, name in enumerate(("Kamera", "Router", "PC", "Fernseher")):
     pic.box(200, y, 120, 50, name, "yellow", 0); pic.line((135, 165), (196, y + 25), color="red", width=1.5, dashed=True); pic.line((320, y + 25), (401, 140 + i * 16), color="red", width=4)
 pic.text(260, 330, "Botnetz", 15, True)
 pic.box(405, 105, 120, 120, ["Anbieter", "kann filtern"], "green")
-pic.raw('<rect x="525" y="130" width="140" height="70" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>'); pic.text(595, 161, "Leitung", 15, True); pic.text(595, 181, "voll", 15, True, color="red")
+pic.box(525, 130, 140, 70, [], "red", rx=0); pic.text(595, 161, "Leitung", 15, True); pic.text(595, 181, "voll", 15, True, color="red")
 pic.box(665, 120, 90, 90, ["Firewall"], "blue"); pic.box(800, 120, 90, 90, ["Server"], "blue"); pic.line((755, 165), (796, 165))
 pic.box(200, 350, 120, 50, "Kundin", "white", 0); pic.line((320, 375), (465, 375), (465, 262), dashed=True); pic.cross(465, 246)
 pic.text(490, 380, "kommt nicht mehr durch", anchor="start", italic=True); pic.text(710, 240, "sperrt zu spät", italic=True)

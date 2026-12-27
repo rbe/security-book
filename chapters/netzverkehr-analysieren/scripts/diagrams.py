@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(880, 330, "Drei Messpunkte", "Ein Paket geht vom Client zur Firewall und weiter zum Server. Gemessen wird beim Client, an beiden Seiten der Firewall und beim Server.")

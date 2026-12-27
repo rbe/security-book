@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @kryptografie und @labor. Für die Übungen brauchst du die Labormaschinen `admin`, `fw` und `web`. Für Teil D der Übung brauchst du zusätzlich einen YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
 
+> **Zum Stand:** Die Befehle in Abschnitt @der-yubikey-im-betrieb wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt.
+
 ## Der Schlüssel, den niemand vermisst
 
 Montag, halb acht. Die Projektsoftware des Planungsbüros zeigt allen dieselbe Warnung: Zertifikat abgelaufen. Jonas findet den Grund schnell. Das Zertifikat hat vor einem Jahr ein Dienstleister eingerichtet, und die Erneuerung stand in *dessen* Kalender. Der Vertrag mit ihm endete im Sommer.
@@ -174,7 +176,7 @@ Ein Client-Zertifikat erkennt zunächst ein *Gerät*. Ob der richtige Mensch dav
 
 Alle Schlüssel dieses Kapitels sind bisher Dateien, und Dateien lassen sich kopieren. Auf einem YubiKey liegen sie so, dass sie das Gerät nicht verlassen.
 
-> **Zum Stand:** Die Befehle in diesem Abschnitt wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt. Probiere sie zuerst mit einem leeren Schlüssel aus.
+> **Vorsicht:** Die Befehle in diesem Abschnitt liefen nicht auf einem echten Gerät. Probiere sie zuerst mit einem leeren Schlüssel aus.
 
 ### Ein Gerät, mehrere Funktionen
 

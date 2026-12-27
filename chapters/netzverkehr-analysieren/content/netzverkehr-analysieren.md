@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @erlaubnis, @nmap, @labor und @schluessel-und-zertifikate. Du arbeitest nur im Labor. Außerhalb gelten die Regeln aus Abschnitt @daten-die-du-nebenbei-siehst.
 
+> **Zum Stand:** Die Mitschnitte in diesem Kapitel stammen aus einem Nachbau des Labornetzes und sind um technische Zusatzangaben gekürzt.
+
 ## Drei Meinungen und ein Mitschnitt
 
 Im Planungsbüro lädt die Projektsoftware seit Montag nicht mehr. Der Hersteller sagt, es liege an der Firewall. Der Dienstleister für die Firewall sagt, es liege am Server. Jonas vermutet das Kabel. So vergehen zwei Tage.
@@ -351,5 +353,3 @@ Du kannst jetzt messen, was in einem Netz erreichbar ist und was wirklich darüb
 
 1. tcpdump: Handbuch und Filtersprache, <https://www.tcpdump.org/manpages/>
 2. Wireshark User’s Guide, <https://www.wireshark.org/docs/wsug_html_chunked/>
-
-Die Mitschnitte in diesem Kapitel stammen aus einem Nachbau des Labornetzes und sind um technische Zusatzangaben gekürzt.

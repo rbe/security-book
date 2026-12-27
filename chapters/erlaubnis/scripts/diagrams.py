@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 470, "Vier Fragen vor jedem Test", "Vier Fragen von oben nach unten: Erlaubnis, Umfang, Ausfall und Daten. Viermal Ja führt zum Test. Ein Nein oder ein Weiß ich nicht führt jedes Mal zu Noch nicht anfangen, sondern klären.")

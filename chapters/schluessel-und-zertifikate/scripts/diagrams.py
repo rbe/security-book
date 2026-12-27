@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(880, 400, "Gegenseitiges TLS", "Der Server zeigt sein Zertifikat, der Client prüft es. Dann zeigt der Client sein Zertifikat, der Server prüft es gegen die eigene Zertifizierungsstelle. Erst danach erreicht die Anfrage die Anwendung.")

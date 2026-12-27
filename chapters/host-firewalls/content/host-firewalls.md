@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile und @nmap. Für die Übung brauchst du deinen eigenen Rechner und ein zweites Gerät im selben Netz.
 
+> **Zum Stand:** Die Befehle für Windows liefen im Dezember 2026 auf Windows 11 (25H2) und Windows Server 2025, die für macOS auf macOS 26. Die Wirkung der Regeln unter Windows wurde dabei nicht von einem zweiten Rechner aus gemessen.
+
 ## Zwei Schreibtische weiter
 
 Auf einem Rechner im Planungsbüro läuft seit gestern ein Schadprogramm. Der Router tut seine Pflicht: Von außen kommt niemand herein, und das Gastnetz ist getrennt. Also sieht sich das Programm im eigenen Netz um. Elf andere Arbeitsplätze stehen dort, alle mit derselben Dateifreigabe, alle mit demselben lokalen Administratorpasswort. Am Abend sind es zwölf befallene Rechner. Durch die Firewall im Router ist dabei kein einziges Paket gelaufen.
@@ -123,8 +125,6 @@ Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktion
 PS> netsh advfirewall firewall add rule name="SSH von Jonas" dir=in action=allow protocol=TCP localport=22 remoteip=192.168.10.20
 ```
 
-Alle Befehle dieses Abschnitts liefen im Dezember 2026 auf Windows 11 (25H2) und Windows Server 2025. Die Wirkung der Regeln wurde dabei nicht von einem zweiten Rechner aus gemessen.
-
 ## macOS
 
 Die **Application Firewall** (Programmfirewall) von macOS entscheidet nach *Programmen*, nicht nach Ports und Adressen, und nur für eingehende Verbindungen. In den Systemeinstellungen heißt sie „Firewall“. Auf der Kommandozeile bedienst du sie mit `socketfilterfw`:
@@ -141,7 +141,7 @@ Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `-
 
 Unsere Musteraufgabe lässt sich damit *nicht* lösen: „nur von `192.168.10.20`“ kann die Application Firewall nicht ausdrücken. Für ein Notebook ist sie trotzdem die richtige Wahl. macOS enthält noch einen zweiten Paketfilter, pf, für Sonderfälle (Abschnitt @pf-ist-nicht-gleich-pf). Schalte zusätzlich unter „Freigaben“ alles ab, was du nicht brauchst.
 
-Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [3], auch nicht unter macOS 26. Dort liefen die Befehle oben im Dezember 2026. `$FW -h` zeigt, was deine Fassung kennt.
+Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [3], auch nicht unter macOS 26. `$FW -h` zeigt, was deine Fassung kennt.
 
 Wer mehrere Macs betreut, verteilt die Einstellung mit einer Geräteverwaltung (mobile device management, MDM).
 

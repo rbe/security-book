@@ -50,13 +50,12 @@ router page. The second phone has mobile data and Bluetooth off.
 - Some routers show their login page in the guest network, too.
 - A printer with Wi-Fi Direct can be found without the home network.
 - A working website in the guest network does not prove the separation.
+- The "Ausblick" says that Mira's photos exist only once (chapter @fotos-weg), and that chapter
+  @wlan shows how the office does it.
 
 ## New terms
 Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network). WPA2 and WPA3
 are named only as words to recognise; chapter @wlan explains them.
-
-## Outlook
-Mira's photos exist only once: chapter @fotos-weg. How the office does it: chapter @wlan.
 
 ## Sources
 - BSI: Sicherheitstipps für privates und öffentliches WLAN; Wegweiser kompakt, 8 Tipps für

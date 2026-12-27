@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 460, "Schwellwertanalyse", "Drei Fragen nacheinander: gesetzlicher Regelfall, Muss-Liste, zwei oder mehr Kriterien. Ein Ja führt zur Folgenabschätzung, dreimal Nein zur schriftlichen Begründung.")

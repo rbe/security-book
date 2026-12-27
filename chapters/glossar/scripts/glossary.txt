@@ -38,7 +38,7 @@ risiken|Verfügbarkeit|availability|Daten und Dienste sind nutzbar, wenn sie geb
 risiken|Authentizität|authenticity|Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt.
 risiken|Bedrohung|threat|Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler.
 risiken|Schwachstelle|vulnerability|Eine Lücke, durch die eine Bedrohung wirksam werden kann.
-risiken|Risiko|risk|Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe.
+risiken|Risiko|risk|Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe.|everyday
 risiken|Restrisiko|residual risk|Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird.
 risiken|Bedrohungsmodell|threat model|Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?
 risiken|Gestaffelte Verteidigung|defense in depth|Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt.
@@ -59,7 +59,7 @@ netzwerk-und-kommandozeile|Protokoll|protocol|Vereinbarung, nach der zwei Rechne
 netzwerk-und-kommandozeile|TCP-Handshake|TCP handshake|Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.
 netzwerk-und-kommandozeile|UDP|User Datagram Protocol|Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung.
 netzwerk-und-kommandozeile|Lauschender Dienst|listening service|Programm, das auf einem Port auf Verbindungen wartet.
-netzwerk-und-kommandozeile|Route|route|Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird.
+netzwerk-und-kommandozeile|Route|route|Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird.|everyday
 netzwerk-und-kommandozeile|DNS|Domain Name System|System, das Namen in Adressen übersetzt.
 netzwerk-und-kommandozeile|IPv6|Internet Protocol version 6|Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln.
 netzwerk-und-kommandozeile|Loopback|loopback|Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`.
@@ -75,7 +75,7 @@ kryptografie|SNI|Server Name Indication|Name der gewünschten Website in der ers
 kryptografie|TLS|Transport Layer Security|Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS.
 schluessel-und-zertifikate|SSH-Schlüssel|SSH key|Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts.
 kryptografie|Man-in-the-Middle-Angriff|man-in-the-middle attack|Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung.
-netzverkehr-analysieren|Paket|packet|Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt.
+netzverkehr-analysieren|Paket|packet|Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt.|everyday
 netzverkehr-analysieren|Mitschnitt|packet capture|Aufzeichnung von Netzverkehr zur späteren Auswertung.
 netzverkehr-analysieren|Mitschnittfilter|capture filter|Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren.
 netzverkehr-analysieren|Anzeigefilter|display filter|Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren.
@@ -100,9 +100,9 @@ firewalls-planen|NAT|network address translation|Umschreiben von Adressen an ein
 wlan|Portweiterleitung|port forwarding|Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter.
 wlan|UPnP|Universal Plug and Play|Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten.
 firewalls-planen|Regelmatrix|rule matrix|Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf.
-pf-einrichten|Regelwerk|ruleset|Gesamtheit aller Regeln einer Firewall.
-pf-einrichten|Makro|macro|Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse.
-pf-einrichten|Tabelle|table|Adressliste in pf, die sich im laufenden Betrieb ändern lässt.
+pf-einrichten|Regelwerk|ruleset|Gesamtheit aller Regeln einer Firewall.|everyday
+pf-einrichten|Makro|macro|Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse.|everyday
+pf-einrichten|Tabelle|table|Adressliste in pf, die sich im laufenden Betrieb ändern lässt.|everyday
 pf-einrichten|Zustandstabelle|state table|Verzeichnis der Verbindungen, die pf gerade erlaubt hat.
 pf-einrichten|Antispoofing|antispoofing|Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen.
 pf-einrichten|Adressfälschung|spoofing|Versenden von Paketen mit falscher Absenderadresse.
@@ -115,7 +115,7 @@ pf-betreiben|Rückfallplan|rollback plan|Vorbereiteter Weg zurück zum letzten f
 pf-betreiben|CARP|Common Address Redundancy Protocol|Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf.
 pf-betreiben|pfsync|pfsync|Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab.
 vpn|VPN|virtual private network|Verschlüsselte Verbindung, die entfernte Geräte oder Netze über ein fremdes Netz verbindet.
-vpn|Tunnel|tunnel|Verpacken von Paketen in andere Pakete für den Transport.
+vpn|Tunnel|tunnel|Verpacken von Paketen in andere Pakete für den Transport.|everyday
 vpn|WireGuard|WireGuard|Schlankes VPN-Protokoll mit festen, modernen Verfahren.
 vpn|IPsec|Internet Protocol Security|Standardfamilie zum Verschlüsseln und Prüfen von IP-Paketen.
 vpn|IKEv2|Internet Key Exchange version 2|Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren.
@@ -134,7 +134,7 @@ wlan|SSID|service set identifier|Name, unter dem ein WLAN sichtbar ist.
 wlan|Falscher Zugangspunkt|evil twin|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
 host-firewalls|Host-Firewall|host-based firewall|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
 systeme-haerten|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
-host-firewalls|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.
+host-firewalls|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.|everyday
 host-firewalls|Gruppenrichtlinie|Group Policy|Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt.
 host-firewalls|Laterale Bewegung|lateral movement|Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
 hochschulnetz|VLAN|virtual LAN|Logisch getrenntes Netz auf gemeinsamer Hardware.
@@ -171,7 +171,7 @@ ueberwachen|Protokollierung|logging|Aufzeichnen von Ereignissen auf Systemen und
 ueberwachen|Angriffserkennung|intrusion detection, IDS|Beobachtet Verkehr oder Rechner und meldet Auffälliges.
 ueberwachen|Angriffsverhinderung|intrusion prevention, IPS|Sitzt im Weg des Verkehrs und kann ihn unterbrechen.
 ueberwachen|SIEM|Security Information and Event Management|Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle.
-ueberwachen|Signatur|detection signature|Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur.
+ueberwachen|Signatur|detection signature|Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur.|everyday
 ueberwachen|Normalzustand|baseline|Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt.
 ueberwachen|Fehlalarm|false positive|Alarm, obwohl nichts vorliegt.
 ueberwachen|Übersehener Angriff|false negative|Kein Alarm, obwohl ein Angriff stattfindet.
@@ -196,7 +196,7 @@ owasp|Fehlkonfiguration|security misconfiguration|Unsichere Einrichtung eines an
 owasp|Software-Lieferkette|software supply chain|Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht.
 owasp|SBOM|software bill of materials|Liste aller Bestandteile einer Software.
 owasp|Unsicherer Entwurf|insecure design|Fehler im Plan, den auch sauberes Programmieren nicht behebt.
-owasp|Sitzung|session|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.
+owasp|Sitzung|session|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.|everyday
 owasp|Web Application Firewall|web application firewall, WAF|Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht.
 owasp|ASVS|Application Security Verification Standard|Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen.
 angriffe-simulieren|Penetrationstest|penetration test|Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme.
@@ -251,7 +251,7 @@ schluessel-und-zertifikate|Gegenseitiges TLS|mutual TLS, mTLS|TLS-Verbindung, be
 schluessel-und-zertifikate|Sperrliste|certificate revocation list, CRL|Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate.
 kryptografie|GPG|GNU Privacy Guard|Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP.
 kryptografie|OpenPGP|OpenPGP|Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst.
-kryptografie|Fingerabdruck|fingerprint|Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen.
+kryptografie|Fingerabdruck|fingerprint|Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen.|everyday
 kryptografie|Widerrufszertifikat|revocation certificate|Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt.
 kryptografie|S/MIME|S/MIME|Standard für signierte und verschlüsselte E-Mails mit Zertifikaten einer Zertifizierungsstelle.
 kryptografie|Sicherheitsschlüssel|security key|Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt.
@@ -289,7 +289,7 @@ buero-cloud|Gastkonto|guest account|Eintrag für eine Person von außen im eigen
 buero-cloud|Data Act|Data Act|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
 fremde-eingaben|Eingabeprüfung|input validation|Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
 fremde-eingaben|Ausgabeumwandlung|output encoding|Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
-fremde-eingaben|Bereinigung|sanitization|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.
+fremde-eingaben|Bereinigung|sanitization|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|everyday
 fremde-eingaben|Befehlsinjektion|command injection|Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt.
 fremde-eingaben|Prompt Injection|prompt injection|Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll.
 fremde-eingaben|SameSite|SameSite|Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?
@@ -297,7 +297,7 @@ fremde-eingaben|HttpOnly|HttpOnly|Einstellung eines Cookies, mit der Programmcod
 fremde-eingaben|Content Security Policy|content security policy, CSP|Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf.
 fremde-eingaben|CSRF|cross-site request forgery, XSRF|Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte.
 fremde-eingaben|CSRF-Token|CSRF token|Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt.
-fremde-eingaben|Herkunft|origin|Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server.
+fremde-eingaben|Herkunft|origin|Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server.|everyday
 fremde-eingaben|Clickjacking|clickjacking|Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten.
 fremde-eingaben|Offene Weiterleitung|open redirect|Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat.
 fremde-eingaben|SSRF|server-side request forgery|Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht.

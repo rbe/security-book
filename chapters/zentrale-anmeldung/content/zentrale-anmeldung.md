@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @kryptografie, @systeme-haerten und @datensicherung.
 
-> **Zum Stand:** Die Domäne, die Anmeldungen und alle Gegenproben liefen im Dezember 2026 mit Samba 4.22 auf Debian 13, mit drei Rechnern in Containern. Die Angaben zu Windows und zu Microsoft Entra ID stammen aus der Dokumentation von Microsoft und wurden nicht ausprobiert.
+> **Zum Stand:** Die Domäne, die Anmeldungen und alle Gegenproben liefen im Dezember 2026 mit Samba 4.22 auf Debian 13, mit drei Rechnern in Containern. Die Angaben zu Windows und zu Microsoft Entra ID stammen aus der Dokumentation von Microsoft und wurden nicht ausprobiert. Die Befehle für Proxmox wurden mit Version 9.3 in einem Container ausgeführt, die Einrichtung des zweiten Faktors in der Weboberfläche nicht. Einzelheiten zu den Befehlen von Samba stehen in den Handbuchseiten [7]. LAPS wurde nicht ausprobiert, auch nicht mit der Samba-Domäne. Der Abschnitt dazu folgt der Dokumentation von Microsoft.
 
 ## Ein Passwort im Arbeitsspeicher
 
@@ -465,5 +465,3 @@ Die Rechner sind gehärtet, die Daten gesichert, die Konten aufgeteilt. Jede die
 5. Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
 6. Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
 7. Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), Version 4.22, <https://www.samba.org/samba/docs/current/man-html/>
-
-Die Befehle für Proxmox wurden mit Version 9.3 in einem Container ausgeführt, die Einrichtung des zweiten Faktors in der Weboberfläche nicht. Einzelheiten zu den Befehlen von Samba stehen in den Handbuchseiten [7]. LAPS wurde nicht ausprobiert, auch nicht mit der Samba-Domäne. Der Abschnitt folgt der Dokumentation von Microsoft.

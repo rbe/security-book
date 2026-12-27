@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @labor, @kryptografie, @netzverkehr-analysieren und @ueberwachen. Geübt wird ausschließlich an der absichtlich verwundbaren Anwendung Juice Shop im Labor.
 
+> **Zum Stand:** Die Beschreibungen der zehn Risiken sind eigene Zusammenfassungen. Das Beispiel zur Injection wurde mit Python und SQLite ausgeführt.
+
 ## Eine Zahl in der Adresszeile
 
 Das Planungsbüro bekommt von einem Dienstleister eine kleine Webanwendung. Kunden melden sich an und laden ihre Rechnung herunter. Eine Kundin sieht in der Adresszeile `.../rechnung?nr=1041`. Aus Neugier ersetzt sie die 1041 durch 1040 und hat die Rechnung eines anderen Kunden vor sich.
@@ -330,5 +332,3 @@ Die zehn Risiken sind die Landkarte. Kapitel @fremde-eingaben geht an die Stelle
 6. OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 7. BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
 8. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
-
-Die Beschreibungen der zehn Risiken sind eigene Zusammenfassungen. Das Beispiel zur Injection wurde mit Python und SQLite ausgeführt.

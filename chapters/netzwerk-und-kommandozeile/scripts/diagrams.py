@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(860, 400, "Die vier Netzwerkschichten", "Vier Schichten übereinander: Anwendung, Transport, Internet, Netzzugang. Zu jeder stehen Frage, Protokolle und Werkzeuge.")
@@ -41,7 +41,7 @@ for k, (t, u) in enumerate((("Jemand lauscht", "Verbindung steht"), ("Niemand la
         pic.line((x + 45, 130), (x + 215, 152)); pic.text(x + 130, 126, "SYN", 15, True)
         pic.line((x + 215, 195), (x + 45, 217), color="red"); pic.text(x + 130, 191, "RST", 15, True)
     if k == 2:
-        pic.raw(f'<rect x="{x+123}" y="105" width="14" height="225" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>')
+        pic.box(x + 123, 105, 14, 225, [], "red", rx=0)
         for y in (130, 195, 260):
             pic.line((x + 45, y), (x + 118, y + 10)); pic.text(x + 82, y - 8, "SYN", 15, True)
     pic.text(x + 130, 375, u, 16, color="dark", italic=True)

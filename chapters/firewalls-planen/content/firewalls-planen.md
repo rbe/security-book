@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap und @netzverkehr-analysieren. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen Rechner brauchst du diesmal kaum.
 
+> **Zum Stand:** Die Nachweistabelle wurde in einem Nachbau des Labornetzes mit gleichwertigen Filterregeln unter Linux geprüft.
+
 ## Hundertvierzig Regeln und keine Ahnung
 
 Als der Dienstleister des Planungsbüros in Rente geht, bekommt Jonas die Zugangsdaten der alten Firewall. Sie enthält 140 Regeln. Eine heißt „temp“, eine „test2“, eine „Hr. Krause Drucker NEU“. Herr Krause hat das Büro vor sechs Jahren verlassen. Regel 87 erlaubt alles von einer Adresse im Internet, die heute jemand anderem gehört.
@@ -254,5 +256,3 @@ Der Plan steht. In Kapitel @pf-einrichten wird aus der Matrix eine Datei mit etw
 
 1. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 Netzarchitektur und -design (A4 Netztrennung in Zonen, A18 P-A-P-Struktur für die Internet-Anbindung) sowie NET.3.2 Firewall (A2 Festlegen der Firewall-Regeln, A16 Aufbau einer „P-A-P“-Struktur), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_1_1_Netzarchitektur_und_design_Edition_2023.pdf?__blob=publicationFile> und <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_3_2_Firewall_Edition_2023.pdf?__blob=publicationFile>
 2. OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>
-
-Die Nachweistabelle wurde in einem Nachbau des Labornetzes mit gleichwertigen Filterregeln unter Linux geprüft.

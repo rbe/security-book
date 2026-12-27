@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 500, "Fehlersuche an pf", "Entscheidungsbaum: Kommt das Paket an, sperrt pf es, geht es hinaus, kommt eine Antwort. Jede Abzweigung nennt die Ursache.")

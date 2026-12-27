@@ -1,9 +1,9 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 300, "Was der Tunnel schützt", "Laptop und Firewall sind durch einen verschlüsselten Tunnel über das Internet verbunden. Hinter der Firewall läuft der Verkehr im internen Netz weiter und wird von pf geprüft.")
 pic.box(20, 95, 150, 100, ["Laptop", "10.10.40.2"], "blue"); pic.box(490, 95, 150, 100, ["fw", "Tunnelende, pf"], "red"); pic.box(740, 95, 140, 100, ["web", "10.10.30.10"], "green")
-pic.raw('<rect x="170" y="112" width="320" height="66" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>')
+pic.box(170, 112, 320, 66, [], "green", rx=0)
 pic.line((174, 145), (486, 145), color="green"); pic.text(330, 134, "verschlüsselt durch fremde Netze"); pic.line((640, 145), (736, 145)); pic.text(688, 132, "Regel 8")
 pic.text(330, 215, "Lauscher sieht nur UDP an Port 51820", italic=True); pic.text(688, 225, "hier gelten die", italic=True); pic.text(688, 245, "normalen Regeln", italic=True)
 pic.save("tunnel.svg")

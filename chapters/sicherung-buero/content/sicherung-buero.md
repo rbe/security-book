@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile und @arbeitsplaetze. Für die Übung brauchst du deinen eigenen Rechner und einen USB-Stick oder eine USB-Platte, die leer sein darf.
 
-> **Zum Stand:** Die Befehle für `restic` liefen im Dezember 2026 auf Debian 13 (Version 0.18.0), Windows Server 2025 und macOS 26 (beide Version 0.20.0), mit einem Ordner anstelle der USB-Platte. Die Freigabe für das NAS wurde in einem Nachbau des Büronetzes geprüft, ein echtes NAS wurde nicht eingerichtet.
+> **Zum Stand:** Die Befehle für `restic` liefen im Dezember 2026 auf Debian 13 (Version 0.18.0), Windows Server 2025 und macOS 26 (beide Version 0.20.0), mit einem Ordner anstelle der USB-Platte. Die Freigabe für das NAS wurde in einem Nachbau des Büronetzes geprüft, ein echtes NAS wurde nicht eingerichtet. Nicht ausprobiert wurden auch das Sicherungsprogramm eines NAS, das Tauschen der Platten, ein Onlinespeicher und eine Freigabe auf einem Windows-Server. Die drei Stände in der Liste entstanden am selben Tag, `restic` bekam die Wochentage mit `--time` vorgegeben.
 
 ## Acht Monate Erfolg
 
@@ -321,5 +321,3 @@ Die Projektdaten sind gerettet, bevor ihnen etwas zugestoßen ist. Postfächer, 
 1. BSI: Top 10 Ransomware-Maßnahmen, Maßnahme 8, abgerufen am 25. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Top-10-Ransomware-Massnahmen/top-10-ransomware-massnahmen.html>
 2. Synology: WriteOnce White Paper für DSM 7.2, <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/7.2/enu/WriteOnce_White_Paper_enu.pdf>
 3. restic: Handbuch, Backing up, <https://restic.readthedocs.io/en/stable/040_backup.html>
-
-Nicht ausprobiert wurden ein echtes NAS mit seinem Sicherungsprogramm, das Tauschen der Platten, ein Onlinespeicher und eine Freigabe auf einem Windows-Server. Die drei Stände in der Liste entstanden am selben Tag, `restic` bekam die Wochentage mit `--time` vorgegeben.

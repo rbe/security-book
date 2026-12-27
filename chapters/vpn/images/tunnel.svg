@@ -12,7 +12,7 @@
 <rect x="740" y="95" width="140" height="100" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="810" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">web</text>
 <text x="810" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">10.10.30.10</text>
-<rect x="170" y="112" width="320" height="66" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<rect x="170" y="112" width="320" height="66" rx="0" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <polyline points="174,145 486,145" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="330" y="134" font-size="15" text-anchor="middle" fill="#0f172a">verschlüsselt durch fremde Netze</text>
 <polyline points="640,145 736,145" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>

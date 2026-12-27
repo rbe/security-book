@@ -4,21 +4,21 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 
 ## Stand
 
-- Alle 41 Kapitel sind geschrieben. Das Labor (Kapitel `labor`) braucht nur Teil III.
+- Alle Kapitel sind geschrieben. Das Labor (Kapitel `labor`) braucht nur Teil III.
 - Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit echten Telefonen, privaten Rechnern, einem Router und Konten bestimmter Anbieter sind sie nicht ausprobiert.
 - Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
-- Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
-- Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was dabei nicht geprüft wurde, steht jeweils unter „Zum Stand“ am Kapitelanfang.
+- Mit `[PRÜFEN: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
+- Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was in einem Kapitel ausprobiert wurde und was nicht, steht immer am Anfang unter „Zum Stand“.
 - Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wlan` sind an keinem echten Router ausprobiert.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
 - Die Befehle für den YubiKey (Kapitel `kryptografie` und `schluessel-und-zertifikate`) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
-- Die Befehle für Windows (Kapitel `netzwerk-und-kommandozeile`, `host-firewalls`, `arbeitsplaetze`, `sicherung-buero` und `ueberwachen`) liefen auf Windows 11 oder Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. LAPS (Kapitel `zentrale-anmeldung`) ist nicht ausprobiert. Einzelheiten stehen am Ende der Kapitel.
+- Die Befehle für Windows (Kapitel `netzwerk-und-kommandozeile`, `host-firewalls`, `arbeitsplaetze`, `sicherung-buero` und `ueberwachen`) liefen auf Windows 11 oder Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. LAPS (Kapitel `zentrale-anmeldung`) ist nicht ausprobiert.
 - Ein echtes NAS, USB-Platten im Wechsel und Telefone mit Arbeitsprofil oder Geräteverwaltung (Kapitel `arbeitsplaetze` und `sicherung-buero`) sind nicht ausprobiert. Die Freigabe für das NAS lief im Nachbau des Büronetzes.
 - Kapitel `buero-cloud` beruht auf den Anleitungen von Microsoft und Google. In einem echten Büro bei einem der beiden ist nichts davon ausprobiert.
 - Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in Containern, nicht im Labor auf Proxmox VE.
 - Die Übungsseite aus Kapitel `fremde-eingaben` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.
 - Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben` und `reagieren`) sind nicht juristisch geprüft.
-- Vor jeder Veröffentlichung neu nachsehen: Ende der Updates für Windows 10 (Kapitel `dein-rechner`), Reform von § 202a StGB (Kapitel `erlaubnis`), Fristen, Preise und Voreinstellungen der Cloud-Anbieter und das Verfahren C-703/25 P zur Übermittlung in die USA (Kapitel `buero-cloud`), die Voreinstellung für `SameSite` und `setHTML()` in den Browsern (Kapitel `fremde-eingaben`) und drei Vorhaben in Kapitel `datenschutz`: Digital Omnibus zur DSGVO, Omnibus IV (Verzeichnis der Verarbeitungstätigkeiten) und Streichung von § 38 BDSG. Keines war im Dezember 2026 in Kraft.
+- Vor jeder Veröffentlichung neu nachsehen: Schritt 5 in [`prompts/buch.md`](prompts/buch.md) listet Gesetze, Fristen, Preise und Versionen auf, die sich im Dezember 2026 gerade änderten.
 
 ## Bauen
 
@@ -30,12 +30,13 @@ Der erste Aufruf baut das Image. Das dauert einige Minuten und belegt rund 1 GB.
 $ make            # HTML, Word, LibreOffice und PDF nach build/, dazu ein PDF je Teil
 $ make pdf        # nur ein Format
 $ make parts      # ein PDF je Teil, jeweils mit einem Glossar seiner Begriffe
-$ make check      # Bilder und Kapitelliste prüfen
+$ make check      # Kapitel, Quellen, Bilder und erzeugte Dateien prüfen
 $ make open-marks # offene Prüfstellen anzeigen
 $ make diagrams   # Diagramme neu zeichnen
 $ make glossary   # Glossar neu erzeugen
 $ make image      # nur das Image bauen
 $ make help       # alle Ziele
+$ make -j4        # alles, vier Formate gleichzeitig
 ```
 
 `make release` bricht ab, solange noch Prüfstellen offen sind.
@@ -62,7 +63,7 @@ chapters/pf-einrichten/
 | `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
 | `ROADMAP.md` | Ideen für weitere Themen, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt, und der Buchplan `buchplan.md` |
-| `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py` |
+| `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py`, Prüfung `check.py` |
 
 ### Reihenfolge, Teile und Nummern
 
@@ -74,7 +75,7 @@ Die Reihenfolge der Kapitel und ihre Teile stehen in `chapters/order.txt`. In de
 | `Abschnitt @dahinter-trennen` | Nummer des Abschnitts mit der Überschrift „Dahinter trennen“ |
 | `Abbildung @wlan-zonen` | Nummer der Abbildung `wlan-zonen.svg` |
 
-Wer ein Kapitel verschiebt, ändert nur seine Zeile in `order.txt` und ruft danach `make diagrams` auf, weil zwei Diagramme Kapitelnummern zeigen. Bei einem unbekannten oder mehrdeutigen Verweis bricht der Bau ab.
+Wer ein Kapitel verschiebt, ändert nur seine Zeile in `order.txt` und ruft danach `make diagrams` auf, weil zwei Diagramme Kapitelnummern zeigen. `make check` erinnert daran. Bei einem unbekannten oder mehrdeutigen Verweis bricht der Bau ab.
 
 Skripte sind durchgehend englisch, mit Namen, Kommentaren und Meldungen. Texte, die im Buch erscheinen, bleiben deutsch, auch wenn sie in einem Skript stehen.
 

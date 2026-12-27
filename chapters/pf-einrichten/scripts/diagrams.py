@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 420, "Regelauswertung in pf", "Links ohne quick: Alle vier Regeln werden gelesen, die letzte passende entscheidet und lässt durch. Rechts mit quick: Bei der zweiten Regel endet die Suche und das Paket wird gesperrt.")

@@ -21,7 +21,7 @@ end
 
 local function caption(b, prev)
   return b.t == 'Para' and #b.content == 1 and b.content[1].t == 'Emph'
-         and str(b):match('^Abbildung:') and prev and prev.t == 'Figure'
+         and str(b):match('^Abbildung') and prev and prev.t == 'Figure'
 end
 
 -- Does the text use the term? German endings are allowed, so that "Digitale Signatur" also finds
@@ -40,13 +40,19 @@ end
 
 -- These terms are also everyday words ("ein Paket vom Zoll"), or look like one ("Router"). Before
 -- the part that explains them, they count only when the text names them in bold.
-local everyday = {}
-for w in ('Bereinigung Fingerabdruck Herkunft Makro Paket Profil Regelwerk Risiko Route Signatur Sitzung Tabelle Tunnel')
-         :gmatch('%S+') do everyday[w] = true end
+-- The glossary marks them in its last field.
+local function read_everyday()
+  local everyday = {}
+  for line in io.lines('chapters/glossar/scripts/glossary.txt') do
+    local term = line:match('^[^|]*|([^|]*)|.*|everyday$')
+    if term then everyday[term] = true end
+  end
+  return everyday
+end
 
 -- The glossary of a single part: an unnumbered chapter with the terms that this part explains or uses.
 local function part_glossary(blocks, text, bold, chapters, only)
-  local out, letter = pandoc.Blocks{}, nil
+  local out, letter, everyday = pandoc.Blocks{}, nil, read_everyday()
   out:insert(pandoc.Header(1, 'Glossar', pandoc.Attr('glossar', {'unnumbered'})))
   out:insert(pandoc.Para(pandoc.Inlines(
     'Hier stehen die Begriffe, die in diesem Teil vorkommen, mit der englischen Bezeichnung und dem ' ..
@@ -195,11 +201,10 @@ local function blocks(bs)
     if not html and b.t == 'RawBlock' and b.format:match('html') then
       local t = b.text:match('<summary>(.-)</summary>')
       if t then out:insert(pandoc.Para{pandoc.Strong{pandoc.Str(t)}})
-      elseif b.text:match('<summary>') then wait = true end
+      elseif b.text:match('<summary>') then wait = true end  -- pandoc splits <summary>Text</summary>
     elseif wait and (b.t == 'Plain' or b.t == 'Para') then
       out:insert(pandoc.Para{pandoc.Strong(b.content)}); wait = false
-    elseif b.t == 'Para' and #b.content == 1 and b.content[1].t == 'Emph'
-           and str(b):match('^Abbildung') and prev and prev.t == 'Figure' then
+    elseif caption(b, prev) then
       out[#out] = pandoc.Figure(prev.content, {long = {pandoc.Plain(b.content[1].content)}}, prev.attr)
     else
       out:insert(b)

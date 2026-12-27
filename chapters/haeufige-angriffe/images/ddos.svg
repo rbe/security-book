@@ -25,7 +25,7 @@
 <rect x="405" y="105" width="120" height="120" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="465" y="159.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Anbieter</text>
 <text x="465" y="180.75" font-size="15" text-anchor="middle" fill="#0f172a">kann filtern</text>
-<rect x="525" y="130" width="140" height="70" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<rect x="525" y="130" width="140" height="70" rx="0" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
 <text x="595" y="161" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Leitung</text>
 <text x="595" y="181" font-size="15" text-anchor="middle" fill="#9b2c1f" font-weight="bold">voll</text>
 <rect x="665" y="120" width="90" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>

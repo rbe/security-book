@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @datenschutz, @arbeitsplaetze und @sicherung-buero. Für die Übung genügt dein eigenes Konto bei einem Onlinedienst. Wer ein Büro bei Microsoft oder Google verwaltet, kann mehr davon machen.
 
-> **Zum Stand:** Die Angaben stammen aus den Anleitungen von Microsoft und Google, gelesen im Dezember 2026. Beide Firmen benennen ihre Menüs gern um. Deshalb nennt das Kapitel die Einstellung und ihren Zweck, den Weg dorthin findest du über die Suche der Verwaltungsseite. An echten Büros wurde nichts davon ausprobiert.
+> **Zum Stand:** Die Angaben stammen aus den Anleitungen von Microsoft und Google, abgerufen am 24. und 25. Dezember 2026. Beide Firmen benennen ihre Menüs gern um. Deshalb nennt das Kapitel die Einstellung und ihren Zweck, den Weg dorthin findest du über die Suche der Verwaltungsseite. An echten Büros wurde nichts davon ausprobiert, auch nicht das Sicherungsprogramm eines NAS für Cloud-Dienste und die Anmeldung mit einem Notfallkonto. Fristen, Preise und Voreinstellungen sind Angaben der Hersteller. Prüfe sie für deinen Tarif, bevor du dich auf sie verlässt. Der Text zu Verträgen und Datenschutz ersetzt keine Rechtsberatung.
 
 ## Der Link vom vorletzten Jahr
 
@@ -265,8 +265,6 @@ Damit ist das Büro einmal durchgegangen, vom Router bis zum geteilten Ordner. D
 
 ## Quellen {-}
 
-Alle Seiten der Hersteller wurden am 24. und 25. Dezember 2026 abgerufen.
-
 1. BSI: Secure use of cloud services, Abschnitt 2.5 (englische Fassung von „Sichere Nutzung von Cloud-Diensten“), <https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/SecureUseOfCloudServices/SecureUseOfCloudServices.pdf?__blob=publicationFile&v=6>
 2. Microsoft: Protect your administrator accounts, <https://learn.microsoft.com/en-us/microsoft-365/business-premium/m365bp-protect-admin-accounts>. Die Seite empfiehlt noch, Notfallkonten vom zweiten Faktor auszunehmen. Hier gilt die neuere Vorgabe aus Quelle 4
 3. Google: Security best practices for administrator accounts, <https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts>
@@ -295,5 +293,3 @@ Alle Seiten der Hersteller wurden am 24. und 25. Dezember 2026 abgerufen.
 26. Gericht der Europäischen Union: Urteil vom 3. September 2025, Latombe/Kommission, T-553/23, <http://data.europa.eu/eli/C/2025/5446/oj>
 27. Gerichtshof der Europäischen Union: Rechtsmittel vom 31. Oktober 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. Ein Urteil war im Dezember 2026 nicht zu finden
 28. Der Hessische Beauftragte für Datenschutz und Informationsfreiheit: Bericht zum Einsatz von Microsoft 365, 15. November 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
-
-Nicht ausprobiert wurden Mandanten bei Microsoft und Google, das Sicherungsprogramm eines NAS für Cloud-Dienste und die Anmeldung mit einem Notfallkonto. Fristen, Preise und Voreinstellungen sind Angaben der Hersteller. Prüfe sie für deinen Tarif, bevor du dich auf sie verlässt. Der Text zu Verträgen und Datenschutz ersetzt keine Rechtsberatung.

@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 430, "Ein Passwort für alles und eigene Passwörter", "Oben gilt das gestohlene Passwort auch beim Händler und im Postfach. Unten hat jedes Konto ein eigenes Passwort, und nur der Gartenversand ist betroffen.")

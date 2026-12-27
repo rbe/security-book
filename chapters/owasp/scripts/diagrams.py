@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 520, "Weg einer Webanfrage und die zehn Risiken", "Browser, Webproxy, Anwendung, Datenbank. Unter jeder Station stehen die Risiken, die dort entstehen, mit ihrem englischen Namen und einer deutschen Erklärung.")

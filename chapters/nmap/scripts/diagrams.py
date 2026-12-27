@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(880, 360, "Portzustände bei nmap", "Tabelle in Bildform: Auf SYN folgt SYN-ACK, nmap meldet open. Auf SYN folgt RST, nmap meldet closed. Auf SYN folgt nichts, nmap meldet filtered.")

@@ -26,11 +26,11 @@ and write chapter `firewalls-planen`.
 ## Was du erwarten kannst
 
 - **Dasselbe Buch, nicht derselbe Wortlaut.** Aufbau, Themen, Beispiele, Labor, Diagramme und Quellen sind festgelegt. Die Sätze schreibt das Modell jedes Mal neu.
-- **Die Prompts beschreiben den Stand vom 24. Dezember 2026.** Versionen, Gesetze und Links ändern sich. Schritt 5 nennt, was zuerst nachzusehen ist.
+- **Die Prompts beschreiben den Stand vom Dezember 2026.** Versionen, Gesetze und Links ändern sich. Schritt 5 nennt, was zuerst nachzusehen ist.
 - **Zum Prüfen der Befehle** braucht es OpenBSD, Proxmox VE, Windows und macOS. Was beim Schreiben nicht lief, prüft Schritt 5.
 - **Kapitel `angriffe-simulieren` bleibt ohne Anleitungen zum Eindringen.** Ein Sicherheitsfilter hat solche Teile beim ersten Mal gestoppt. Der Prompt ist darauf eingestellt.
 - **Der Nachbau ist nicht erprobt.** Die Prompts sind aus dem fertigen Buch, seinen Entscheidungen und früheren Fassungen abgeleitet und mit dem Buch verglichen. Das Buch wurde damit noch nicht neu erzeugt.
 
 ## Aktuell halten
 
-Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt, sodass er das Ergebnis beschreibt: was ein Kapitel betrifft, in dessen Datei, alles andere in `buch.md`. Jede Angabe steht nur an einer Stelle. Eigene Prompts für einzelne Änderungen und alte Fassungen kommen nicht dazu. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.
+Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt, sodass er das Ergebnis beschreibt: was ein Kapitel betrifft, in dessen Datei, alles andere in `buch.md`. Jede Angabe steht nur an einer Stelle. `make check` meldet, wenn die Gliederung in einer Kapiteldatei nicht mehr zum Kapitel passt. Eigene Prompts für einzelne Änderungen und alte Fassungen kommen nicht dazu. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.

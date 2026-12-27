@@ -275,8 +275,8 @@ So verteilen sich die Phasen auf dieses Buch:
 | Phase | Kapitel |
 |---|---|
 | Planen | @risiken bis @datenschutz, @vorgaben und @firewalls-planen; für große Netze @hochschulnetz; Grundlagen dafür in @netzwerk-und-kommandozeile und @haeufige-angriffe |
-| Schützen | @kryptografie, @wlan bis @buero-cloud, @schluessel-und-zertifikate und @pf-einrichten bis @zentrale-anmeldung |
-| Erkennen | @netzverkehr-analysieren, @nmap und @ueberwachen bis @angriffe-simulieren |
+| Schützen | @kryptografie, @wlan bis @buero-cloud, @schluessel-und-zertifikate, @pf-einrichten bis @zentrale-anmeldung und @fremde-eingaben |
+| Erkennen | @netzverkehr-analysieren, @nmap, @ueberwachen, @schwachstellen, @owasp und @angriffe-simulieren |
 | Reagieren | @notfall und @reagieren |
 
 ### Wie oft dreht sich der Kreis?

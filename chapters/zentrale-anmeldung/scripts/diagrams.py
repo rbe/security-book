@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 440, "Drei Ebenen, drei Konten", "Oben der Anmeldeserver, in der Mitte die Server, unten die Arbeitsplätze. Zu jeder Ebene gehört ein eigenes Konto. Die Anmeldung eines Administratorkontos auf einer Ebene darunter ist durchgestrichen.")

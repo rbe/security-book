@@ -5,7 +5,7 @@ Hier sammeln sich Themen, die noch nicht im Buch stehen. Die Datei wird nicht in
 ## So funktioniert die Liste
 
 - Eine neue Idee braucht nur eine Zeile unter [Eingang](#eingang).
-- Wird sie ausgearbeitet, bekommt sie einen Abschnitt mit denselben Punkten wie die Themen unten: was das Buch schon sagt, Kern, Platz im Buch, Übung und Nachweis, Offen, Quellen.
+- Wird sie ausgearbeitet, bekommt sie einen Abschnitt mit denselben Punkten wie die Themen unten: was das Buch schon sagt, Kern, Platz im Buch, Übung und Nachweis, Offen, Quellen. Weitere Überschriften stehen eine Ebene tiefer unter „Kern“.
 - Kapitel stehen mit ihrem Namen da (`@wlan`), nicht mit einer Nummer.
 - Preise, Anbieter und Menüs veralten. Jeder Abschnitt nennt deshalb das Datum, an dem nachgesehen wurde. Vor dem Schreiben eines Kapitels die Quellen neu öffnen.
 - Ist eine Idee im Buch, ändert sich ihr Stand auf „im Buch“, und der Abschnitt entfällt. Der alte Text bleibt in der Git-Geschichte.
@@ -20,7 +20,7 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 2 | [Filter gegen Werbung und Tracking](#2-filter-gegen-werbung-und-tracking) | ausgearbeitet | Teil I: `@dein-telefon` und `@andere-wissen`; Teil II: `@wlan`; Teil III: `@pf-einrichten` |
 | 3 | [E-Mail: Anbieter und Transport](#3-e-mail-anbieter-und-transport) | ausgearbeitet | Teil I: `@andere-wissen`; Teil II: `@buero-cloud` und Abschnitt über E-Mail in `@arbeitsplaetze` |
 | 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: `@buero-cloud`; Teil I: `@andere-wissen` |
-| 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: `@owasp` |
+| 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: neues Kapitel mit Nr. 7, sonst `@owasp` |
 | 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
 | 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@fremde-eingaben`, zusammen mit Nr. 5 |
 | 8 | [Zonen: Wer darf die Verbindung beginnen?](#8-zonen-wer-darf-die-verbindung-beginnen) | ausgearbeitet | Teil III: `@firewalls-planen` und `@ueberwachen` |
@@ -126,7 +126,9 @@ Das Labor hat keinen Weg ins Internet. Dort braucht es eine eigene kleine Zone. 
 
 **Was das Buch schon sagt.** `@andere-wissen` behandelt Cookies und Werbe-ID. `@pf-einrichten` lenkt alle DNS-Fragen über den eigenen Server und warnt, dass Browser ihn mit DoH umgehen. Filter gegen Tracking kommen nicht vor.
 
-### Kern: Fünf Schilde, die leicht verwechselt werden
+### Kern
+
+#### Fünf Schilde, die leicht verwechselt werden
 
 | Schild | Wo es ansetzt | Sieht | Stärke | Grenze |
 |---|---|---|---|---|
@@ -144,7 +146,7 @@ Der DNS-Filter ist **kein Proxy**: Er sitzt nicht in der Verbindung, er gibt nur
 - **CNAME-Tarnung** (CNAME cloaking): Die Tracking-Firma versteckt sich hinter einem Namen der besuchten Website. 2020 nutzten das rund 10 Prozent der 10.000 meistbesuchten Websites. uBlock Origin löst solche Ketten in Firefox auf, in Chrome fehlt dafür die Schnittstelle [2]. Ein DNS-Filter muss dafür die ganze Kette prüfen, nicht nur den gefragten Namen.
 - Zu strenge Listen sperren auch Gewolltes. Eine Anleitung braucht den Weg, einen Namen wieder freizugeben.
 
-### DNS-Filter und DNSSEC vertragen sich nur in einer Richtung
+#### DNS-Filter und DNSSEC vertragen sich nur in einer Richtung
 
 Eine geänderte Antwort ist aus Sicht von DNSSEC eine Fälschung. Es kommt darauf an, **wer** prüft:
 
@@ -162,7 +164,7 @@ Gesperrt bleibt der Name so oder so, aber die Fehlermeldung führt in die Irre, 
 
 Bei AdGuard Home ist Vorsicht nötig: Die Einstellung `enable_dnssec` setzt laut Handbuch nur das Kennzeichen, mit dem der Server Signaturen anfordert [5]. Dass AdGuard Home selbst prüft, steht dort nicht. Ein prüfender Namensserver wie `unbound` gehört dann dahinter, also zwischen Filter und Internet.
 
-### Dienste im Vergleich
+#### Dienste im Vergleich
 
 | Dienst | Sitz | Filtert Werbung und Tracking | Kosten | Was protokolliert wird |
 |---|---|---|---|---|
@@ -177,7 +179,7 @@ Mullvad hat seinen öffentlichen DNS-Dienst mit Werbefilter zum 2. November 2026
 
 DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Begrenzung der Anfragen [6]. Für das Büro bleiben ein bezahlter Dienst oder ein eigener Server.
 
-### Auf dem Telefon
+#### Auf dem Telefon
 
 | | Android | iPhone |
 |---|---|---|
@@ -191,7 +193,7 @@ DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Be
 - Ein DNS-Profil und Privat-Relay arbeiten zusammen: Safari fragt dann den Server aus dem Profil [16].
 - Für Teil I passt nur das eingebaute *Private DNS* und die Browser-Erweiterung. Jeder Schritt braucht den Rückweg: Feld wieder auf *Automatisch*. In fremden Netzen, etwa im Hotel, kann der Filterdienst gesperrt sein, und dann steht jemand ohne Internet da.
 
-### Im Büro
+#### Im Büro
 
 - Das Protokoll eines DNS-Filters zeigt, welcher Rechner wann welche Seite aufgerufen hat. Das sind personenbezogene Daten, und Beschäftigte lassen sich damit überwachen. Vor dem Einschalten gehört die Frage nach `@datenschutz`: Zweck, kurze Löschfrist, Information, und falls vorhanden der Betriebsrat.
 - Ein fremder Filterdienst ist wahrscheinlich ein Auftragsverarbeiter. Dann braucht es einen Vertrag.
@@ -246,7 +248,9 @@ DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Be
 
 **Was das Buch schon sagt.** `@eilige-mail` behandelt Phishing, `@arbeitsplaetze` SPF, DKIM und DMARC, `@kryptografie` OpenPGP und S/MIME. Es fehlt, wie man einen Anbieter auswählt, wie Mails zwischen den Anbietern geschützt sind (DANE, MTA-STS) und was „verschlüsselt“ bei einem Postfach heißt.
 
-### Kern: Drei Stellen, an denen „verschlüsselt“ etwas anderes bedeutet
+### Kern
+
+#### Drei Stellen, an denen „verschlüsselt“ etwas anderes bedeutet
 
 | Stelle | Schützt vor | Schützt nicht vor |
 |---|---|---|
@@ -259,7 +263,7 @@ DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Be
 - **DANE** legt den Fingerabdruck des Zertifikats ins DNS und braucht deshalb DNSSEC. Die Richtlinie BSI TR-03108, Version 2.0, verlangt DANE in beide Richtungen, dazu Berichte über Fehler (TLSRPT) [1].
 - **MTA-STS** legt die Regel auf eine Website und kommt ohne DNSSEC aus. In derselben Richtlinie ist es nur empfohlen, weil es die Gegenseite nicht verlässlicher erkennt [1].
 
-### Anbieter im Vergleich
+#### Anbieter im Vergleich
 
 Das BSI prüft Anbieter nach sieben Kriterien (SPF, DKIM, DMARC, DNSSEC, DANE, TLS 1.2, TLS 1.3). Stand der Ergebnisse ist der 18. Juni 2026 [2]:
 
@@ -506,7 +510,7 @@ if ($darf = 0) { return 403; }
 
 **Öffentliche Zertifikate taugen dafür nicht mehr.** Let's Encrypt stellt seit dem 8. Juli 2026 keine Zertifikate mehr aus, mit denen sich ein Client ausweisen kann. Der Anlass sind Vorgaben von Google Chrome, und als Ersatz nennt Let's Encrypt eine eigene Zertifizierungsstelle [1]. Das bestätigt den Rat aus `@schluessel-und-zertifikate`.
 
-### In Kubernetes
+#### In Kubernetes
 
 Ohne weitere Regeln darf dort jeder Pod jeden anderen erreichen [2]. Zwei Ebenen ergänzen sich:
 
@@ -1206,7 +1210,7 @@ Das trägt. Es verbindet drei bekannte Grundsätze: Daten trennen, Antworten sta
 - Eine Falle: Nimmt man als Kennung den Hashwert der Mailadresse, war die Adresse nach 15 Versuchen erraten. Kennungen müssen zufällig sein oder mit einem geheimen Schlüssel berechnet werden, der nicht im Shop liegt.
 - Eine Obergrenze je Kunde wies von 20 Fragen zu *einem* Kunden 16 ab. Je eine Frage zu *allen* Kunden ging durch. Es braucht also auch eine Grenze über alle Kunden zusammen.
 
-### Was auch das nicht löst
+#### Was auch das nicht löst
 
 - **Der übernommene Shop sieht zu.** Fremder Code auf der Seite kann mitlesen, was Kunden dort eintippen, oder sie auf eine falsche Bezahlseite schicken. Deshalb kommen Anschrift und Karte auf eigene Seiten unter eigener Adresse.
 - **Der Shop darf fragen.** Wer ihn übernimmt, stellt dieselben Fragen und löst Bestellungen aus. OWASP führt beides als eigene Risiken: fehlende Prüfung, wem ein Datensatz gehört (API1), und ungebremster Zugriff auf Geschäftsabläufe (API6) [1].
@@ -1214,13 +1218,13 @@ Das trägt. Es verbindet drei bekannte Grundsätze: Daten trennen, Antworten sta
 - **Kennungen sind keine Anonymität.** Solange das Unternehmen die Zuordnung hat, bleiben die Daten im Shop für das Unternehmen personenbezogen. So entschied es der EuGH 2025 [2]. Auskunft, Löschung und die Meldung von Pannen gelten auch für den Shop. Die DSGVO nennt Pseudonymisierung als Schutzmaßnahme (Art. 25 und 32) und nicht als Ausweg [3].
 - **Ein automatisches Nein** kann unter Art. 22 DSGVO fallen, wenn es den Kunden erheblich beeinträchtigt [3]. Beispiel: eine Bonitätsprüfung ohne Menschen. Dann braucht es einen Weg, eine Person zu erreichen.
 
-### Vorschriften, die den Entwurf bestimmen
+#### Vorschriften, die den Entwurf bestimmen
 
 - **Karten.** Auch mit fremder Bezahlseite bleiben Pflichten nach PCI DSS, dem Regelwerk der Kartenfirmen. Ist das Bezahlformular eingebettet (iframe), muss der Händler zusätzlich bestätigen, dass seine Seite nicht für Angriffe über Skripte anfällig ist. Leitet er zum Zahlungsdienst weiter, entfällt diese Bestätigung [4]. Für den Fragebogen SAQ A sind außerdem regelmäßige Schwachstellenscans vorgesehen [5]. Was genau einzureichen ist, sagt die Bank oder der Zahlungsdienst. **Weiterleiten ist für kleine Shops der einfachere Weg.**
 - **Gastbestellung.** Die deutschen Datenschutzbehörden verlangen sie grundsätzlich, auch neben einem Kundenkonto. Zahlungsmittel zu speichern, braucht eine Einwilligung [6]. Der Europäische Datenschutzausschuss hatte Empfehlungen dazu bis Februar 2026 zur Anhörung gestellt [7].
 - **Aufbewahren gegen Löschen.** Rechnungen bleiben acht Jahre, gerechnet ab Ende des Kalenderjahres [8]. Das gilt für die Rechnung in der Buchhaltung und nicht für das Kundenkonto. Die Trennung hilft hier: Der Tresor löscht den Kunden, die Buchhaltung behält die gesperrte Rechnung, und dem Shop bleibt eine Kennung ohne Gegenstück.
 
-### Im Netz
+#### Im Netz
 
 Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt die schwächere Zone die Verbindung. Das ist der Fall 3 aus Nr. 8: eine Quelle, ein Ziel, ein Port, Alarm. Bestellungen lassen sich dagegen umdrehen: Der Shop legt sie ab, das System dahinter holt sie. Nur Fragen, auf die der Kunde wartet, brauchen den direkten Weg.
 

@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 190, "Die erste Stunde", "Fünf Schritte nacheinander: trennen, Geld sperren, Postfach sichern, andere warnen, aufschreiben und anzeigen.")
