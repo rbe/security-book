@@ -227,11 +227,13 @@ Webanwendungen setzen aus Eingaben Befehle zusammen. Trennt das Programm beides 
 - Bei der *Injection* gibt jemand in ein Suchfeld ein Stück Datenbankbefehl ein, meist in SQL (Structured Query Language), der Sprache vieler Datenbanken, und die Datenbank führt es aus. So lassen sich fremde Daten lesen oder ändern.
 - Beim *Cross-Site-Scripting* (XSS) hinterlässt jemand Programmcode, etwa in einem Kommentar. Er läuft im Browser aller, die die Seite später öffnen, und handelt dort in ihrem Namen.
 
-Beide führen die eben genannte Liste an, XSS auf Platz 1 und SQL-Injection auf Platz 2 [8].
+Zwei Verwandte schieben keinen Befehl unter, sondern eine Anfrage. Bei *CSRF* (cross-site request forgery) nutzt eine fremde Website aus, dass du in einer anderen Anwendung gerade angemeldet bist. Bei *SSRF* (server-side request forgery) ruft ein Server für den Angreifer eine interne Adresse ab.
+
+Injection und XSS führen die eben genannte Liste an, XSS auf Platz 1 und SQL-Injection auf Platz 2 [8].
 
 **Woran du es merkst:** Fehlermeldungen der Datenbank erscheinen auf der Website. Im Protokoll des Webservers stehen Anfragen mit Anführungszeichen und Befehlswörtern.
 
-**Was schützt:** Befehl und Daten getrennt übergeben, Ausgaben entschärfen. Kapitel @owasp zeigt beides an einem Beispiel. Benutzt du nur fertige Anwendungen, sind Updates dein Mittel.
+**Was schützt:** Befehl und Daten getrennt übergeben, Ausgaben entschärfen. Die Kapitel @owasp und @fremde-eingaben zeigen beides an Beispielen. Benutzt du nur fertige Anwendungen, sind Updates dein Mittel.
 
 ### Zero-Day: die Lücke ohne Korrektur
 

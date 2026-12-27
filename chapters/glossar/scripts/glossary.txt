@@ -287,3 +287,18 @@ buero-cloud|App-Berechtigung|app consent, OAuth|Erlaubnis für ein fremdes Progr
 buero-cloud|Gerätecode|device code|Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen.
 buero-cloud|Gastkonto|guest account|Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter.
 buero-cloud|Data Act|Data Act|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
+fremde-eingaben|Eingabeprüfung|input validation|Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
+fremde-eingaben|Ausgabeumwandlung|output encoding|Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
+fremde-eingaben|Bereinigung|sanitization|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.
+fremde-eingaben|Befehlsinjektion|command injection|Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt.
+fremde-eingaben|Prompt Injection|prompt injection|Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll.
+fremde-eingaben|SameSite|SameSite|Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?
+fremde-eingaben|HttpOnly|HttpOnly|Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann.
+fremde-eingaben|Content Security Policy|content security policy, CSP|Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf.
+fremde-eingaben|CSRF|cross-site request forgery, XSRF|Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte.
+fremde-eingaben|CSRF-Token|CSRF token|Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt.
+fremde-eingaben|Herkunft|origin|Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server.
+fremde-eingaben|Clickjacking|clickjacking|Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten.
+fremde-eingaben|Offene Weiterleitung|open redirect|Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat.
+fremde-eingaben|SSRF|server-side request forgery|Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht.
+fremde-eingaben|Pfadausbruch|path traversal|Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien.

@@ -60,6 +60,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Auftragsverarbeitung** (processing on behalf of a controller). Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig. *Kapitel @datenschutz*
 
+**Ausgabeumwandlung** (output encoding). Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl. *Kapitel @fremde-eingaben*
+
 **Auskunft** (right of access). Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat. *Kapitel @andere-wissen*
 
 **Ausnahme mit Ablaufdatum** (time-limited exception). Sonderregel, die ohne erneute Begründung von selbst endet. *Kapitel @hochschulnetz*
@@ -76,9 +78,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen? *Kapitel @risiken*
 
+**Befehlsinjektion** (command injection). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Kapitel @fremde-eingaben*
+
 **Berechtigung** (permission). Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen. *Kapitel @dein-telefon*
 
 **Berechtigungskonzept** (authorization concept). Festlegung, welche Rolle welche Daten lesen oder ändern darf. *Kapitel @datenschutz*
+
+**Bereinigung** (sanitization). Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen. *Kapitel @fremde-eingaben*
 
 **Besondere Kategorien personenbezogener Daten** (special categories of personal data). Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift. *Kapitel @datenschutz*
 
@@ -108,17 +114,25 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **ClickFix**. Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten. *Kapitel @haeufige-angriffe*
 
+**Clickjacking** (clickjacking). Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten. *Kapitel @fremde-eingaben*
+
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @schluessel-und-zertifikate*
 
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
 
 **Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @labor*
 
+**Content Security Policy** (content security policy, CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Kapitel @fremde-eingaben*
+
 **Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @andere-wissen*
 
 **Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @haeufige-angriffe*
 
 **Cross-Site-Scripting** (cross-site scripting, XSS). Eingeschleuster Programmcode läuft im Browser anderer Besucher. *Kapitel @owasp*
+
+**CSRF** (cross-site request forgery, XSRF). Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte. *Kapitel @fremde-eingaben*
+
+**CSRF-Token** (CSRF token). Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt. *Kapitel @fremde-eingaben*
 
 **CVE** (Common Vulnerabilities and Exposures). Eindeutige Nummer für eine bekannte Schwachstelle. *Kapitel @schwachstellen*
 
@@ -179,6 +193,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Ebenenmodell** (tier model). Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an. *Kapitel @zentrale-anmeldung*
 
 **Eindämmung** (containment). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Kapitel @reagieren*
+
+**Eingabeprüfung** (input validation). Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer. *Kapitel @fremde-eingaben*
 
 **EPSS** (Exploit Prediction Scoring System). Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. *Kapitel @schwachstellen*
 
@@ -248,9 +264,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Heimnetz** (home network). Netz für die Geräte der Menschen, die in einer Wohnung leben. *Kapitel @pinnwand*
 
+**Herkunft** (origin). Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server. *Kapitel @fremde-eingaben*
+
 **Host-Firewall** (host-based firewall). Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone. *Kapitel @host-firewalls*
 
 **Hosterkennung** (host discovery). Feststellen, welche Adressen in einem Netz antworten. *Kapitel @nmap*
+
+**HttpOnly**. Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann. *Kapitel @fremde-eingaben*
 
 **Hypervisor** (hypervisor). Software, die virtuelle Maschinen betreibt und voneinander trennt. *Kapitel @labor*
 
@@ -354,6 +374,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### O
 
+**Offene Weiterleitung** (open redirect). Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat. *Kapitel @fremde-eingaben*
+
 **Onlinespeicher** (cloud storage). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Kapitel @fotos-weg*
 
 **OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel @kryptografie*
@@ -384,6 +406,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Personenbezogene Daten** (personal data). Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen. *Kapitel @datenschutz*
 
+**Pfadausbruch** (path traversal). Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien. *Kapitel @fremde-eingaben*
+
 **pflog**. Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet. *Kapitel @pf-betreiben*
 
 **pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Kapitel @pf-betreiben*
@@ -399,6 +423,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Profil** (firewall profile). Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich. *Kapitel @host-firewalls*
 
 **Promiscuous Mode** (promiscuous mode). Betriebsart, in der eine Netzkarte auch Pakete annimmt, die nicht an sie gerichtet sind. *Kapitel @netzverkehr-analysieren*
+
+**Prompt Injection** (prompt injection). Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll. *Kapitel @fremde-eingaben*
 
 **Protokoll** (protocol). Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung. *Kapitel @netzwerk-und-kommandozeile*
 
@@ -447,6 +473,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **SAE** (Simultaneous Authentication of Equals). Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt. *Kapitel @wlan*
 
 **Salt** (salt). Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. *Kapitel @kryptografie*
+
+**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst? *Kapitel @fremde-eingaben*
 
 **SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Kapitel @owasp*
 
@@ -507,6 +535,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **SSH-Schlüssel** (SSH key). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Kapitel @schluessel-und-zertifikate*
 
 **SSID** (service set identifier). Name, unter dem ein WLAN sichtbar ist. *Kapitel @wlan*
+
+**SSRF** (server-side request forgery). Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht. *Kapitel @fremde-eingaben*
 
 **Standard-Datenschutzmodell** (Standard Data Protection Model, SDM). Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten. *Kapitel @datenschutz*
 

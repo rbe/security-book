@@ -37,7 +37,7 @@ Eine Einsicht hilft bei allen zehn Punkten: **Alles, was vom Browser kommt, kann
 
 ### A01: Broken Access Control (fehlerhafte Zugriffskontrolle)
 
-**Was es ist:** Die Anwendung prüft nicht oder nicht überall, ob jemand etwas *darf*. Der Fall von oben gehört hierher. Andere Formen: Eine Verwaltungsseite ist nur versteckt, aber nicht gesperrt. Ein Benutzer ändert im Formular seine eigene Rolle.
+**Was es ist:** Die Anwendung prüft nicht oder nicht überall, ob jemand etwas *darf*. Der Fall von oben gehört hierher. Andere Formen: Eine Verwaltungsseite ist nur versteckt, aber nicht gesperrt. Ein Benutzer ändert im Formular seine eigene Rolle. OWASP zählt auch untergeschobene Anfragen dazu (CSRF und SSRF, Kapitel @fremde-eingaben).
 
 **Woran man es erkennt:** Melde dich mit zwei Konten an und versuche mit dem einen, die Daten des anderen zu öffnen.
 
@@ -110,7 +110,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Gib in jedes Feld einen einzelnen Apostroph ein. Eine Datenbankfehlermeldung ist ein deutliches Zeichen.
 
-**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten.
+**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten. Kapitel @fremde-eingaben geht die übrigen Arten der Injection einzeln durch.
 
 ### A06: Insecure Design (unsicherer Entwurf)
 
@@ -126,7 +126,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Kopiere das Sitzungs-Cookie, melde dich ab und verwende es erneut. Funktioniert es noch?
 
-**Was hilft:** Zweiter Faktor, zentrale Anmeldung statt eigener, Bremse bei Fehlversuchen, Sitzungen auf dem Server beenden.
+**Was hilft:** Zweiter Faktor, zentrale Anmeldung statt eigener, Bremse bei Fehlversuchen, Sitzungen auf dem Server beenden. Die sicheren Einstellungen für Cookies stehen in Kapitel @fremde-eingaben.
 
 ### A08: Software or Data Integrity Failures (fehlende Prüfung auf Unversehrtheit)
 
@@ -164,7 +164,7 @@ except Zeitueberschreitung:
 | A02 | Security Misconfiguration | Ist es richtig eingerichtet? | Kapitel @systeme-haerten |
 | A03 | Software Supply Chain Failures | Woraus besteht es? | Kapitel @schwachstellen |
 | A04 | Cryptographic Failures | Ist es richtig verschlüsselt? | Kapitel @kryptografie |
-| A05 | Injection | Wird Eingabe zu Befehl? | dieses Kapitel |
+| A05 | Injection | Wird Eingabe zu Befehl? | dieses Kapitel und @fremde-eingaben |
 | A06 | Insecure Design | War schon der Plan falsch? | Kapitel @risiken |
 | A07 | Authentication Failures | Ist es wirklich diese Person? | Kapitel @kryptografie und @zentrale-anmeldung |
 | A08 | Software or Data Integrity Failures | Ist es unverändert? | Kapitel @kryptografie |
@@ -318,7 +318,7 @@ OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, So
 
 ### Ausblick
 
-Du hast alle Bausteine beisammen: Plan, Schutz und Überwachung. Kapitel @angriffe-simulieren zeigt dir, wie du ihre Wirkung mit einem geplanten Test nachweist. In Kapitel @reagieren geht es um den Tag, an dem trotzdem etwas passiert.
+Die zehn Risiken sind die Landkarte. Kapitel @fremde-eingaben geht an die Stelle, an der die meisten Angriffe auf Webanwendungen ansetzen: Text, Links und Dateien, die von außen kommen. Dort geht es auch um das Cookie, an dem eine Anmeldung hängt.
 
 ## Quellen {-}
 

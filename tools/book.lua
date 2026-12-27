@@ -41,7 +41,7 @@ end
 -- These terms are also everyday words ("ein Paket vom Zoll"), or look like one ("Router"). Before
 -- the part that explains them, they count only when the text names them in bold.
 local everyday = {}
-for w in ('Fingerabdruck Makro Paket Profil Regelwerk Risiko Route Signatur Sitzung Tabelle Tunnel')
+for w in ('Bereinigung Fingerabdruck Herkunft Makro Paket Profil Regelwerk Risiko Route Signatur Sitzung Tabelle Tunnel')
          :gmatch('%S+') do everyday[w] = true end
 
 -- The glossary of a single part: an unnumbered chapter with the terms that this part explains or uses.

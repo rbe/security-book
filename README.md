@@ -4,7 +4,7 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 
 ## Stand
 
-- Alle 40 Kapitel sind geschrieben. Das Labor (Kapitel `labor`) braucht nur Teil III.
+- Alle 41 Kapitel sind geschrieben. Das Labor (Kapitel `labor`) braucht nur Teil III.
 - Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit echten Telefonen, privaten Rechnern, einem Router und Konten bestimmter Anbieter sind sie nicht ausprobiert.
 - Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
 - Mit `[PRÜFEN: ...]` markierte Stellen sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
@@ -16,8 +16,9 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Ein echtes NAS, USB-Platten im Wechsel und Telefone mit Arbeitsprofil oder Geräteverwaltung (Kapitel `arbeitsplaetze` und `sicherung-buero`) sind nicht ausprobiert. Die Freigabe für das NAS lief im Nachbau des Büronetzes.
 - Kapitel `buero-cloud` beruht auf den Anleitungen von Microsoft und Google. In einem echten Büro bei einem der beiden ist nichts davon ausprobiert.
 - Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in Containern, nicht im Labor auf Proxmox VE.
-- Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall` und `reagieren`) sind nicht juristisch geprüft.
-- Vor jeder Veröffentlichung neu nachsehen: Ende der Updates für Windows 10 (Kapitel `dein-rechner`), Reform von § 202a StGB (Kapitel `erlaubnis`), Fristen, Preise und Voreinstellungen der Cloud-Anbieter und das Verfahren C-703/25 P zur Übermittlung in die USA (Kapitel `buero-cloud`) und drei Vorhaben in Kapitel `datenschutz`: Digital Omnibus zur DSGVO, Omnibus IV (Verzeichnis der Verarbeitungstätigkeiten) und Streichung von § 38 BDSG. Keines war im Dezember 2026 in Kraft.
+- Die Übungsseite aus Kapitel `fremde-eingaben` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.
+- Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben` und `reagieren`) sind nicht juristisch geprüft.
+- Vor jeder Veröffentlichung neu nachsehen: Ende der Updates für Windows 10 (Kapitel `dein-rechner`), Reform von § 202a StGB (Kapitel `erlaubnis`), Fristen, Preise und Voreinstellungen der Cloud-Anbieter und das Verfahren C-703/25 P zur Übermittlung in die USA (Kapitel `buero-cloud`), die Voreinstellung für `SameSite` und `setHTML()` in den Browsern (Kapitel `fremde-eingaben`) und drei Vorhaben in Kapitel `datenschutz`: Digital Omnibus zur DSGVO, Omnibus IV (Verzeichnis der Verarbeitungstätigkeiten) und Streichung von § 38 BDSG. Keines war im Dezember 2026 in Kraft.
 
 ## Bauen
 

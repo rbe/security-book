@@ -39,7 +39,7 @@ Wer erfasst ist, muss erhebliche Vorfälle binnen 24 Stunden melden (Abschnitt @
 | 2. Bewältigung von Vorfällen | @notfall, @reagieren |
 | 3. Aufrechterhaltung des Betriebs, Sicherung, Wiederherstellung, Krisenmanagement | @sicherung-buero, @datensicherung, @arbeiten-während-die-it-steht |
 | 4. Sicherheit der Lieferkette, also deiner Dienstleister | nur teilweise: @was-du-liefern-musst, @konten-außerhalb-des-hauses, @einkaufen-und-wieder-ausziehen |
-| 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | @schwachstellen, @owasp |
+| 5. Sicherheit bei Kauf, Entwicklung und Wartung, Umgang mit Schwachstellen | @schwachstellen, @owasp, @fremde-eingaben |
 | 6. Prüfen, ob die Maßnahmen wirken | @nmap, @angriffe-simulieren, jede Gegenprobe |
 | 7. Grundlegende Schulungen und Sensibilisierung | @e-mail-technik-und-eine-regel-für-menschen |
 | 8. Kryptografie | @kryptografie, @schluessel-und-zertifikate |
@@ -91,7 +91,7 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 | Protokolle und Erkennung | DET.3 Protokollierung, DET.6 Vorfallserkennung | @ueberwachen |
 | Protokolle beschränken | DET.3.5 | @datenschutz, @ueberwachen |
 | Schwachstellen und Updates | DET.5 Management von Schwachstellen, KONF.8 Sicherheitsupdates | @schwachstellen |
-| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | @owasp |
+| Anwendungen | KONF.10 Konfiguration von Anwendungen, DEV Entwicklung | @owasp, @fremde-eingaben |
 | Vorfälle | REA Sicherheitsvorfallsbehandlung | @notfall, @reagieren |
 
 Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL (Open Security Controls Assessment Language), die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
