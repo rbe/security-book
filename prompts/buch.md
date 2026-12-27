@@ -202,7 +202,7 @@ office, without the lab.
 | `buero` (212) | Debian with Xfce and Firefox, in the LAN, from chapter @zentrale-anmeldung | 10.10.10.30 |
 | `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter @datensicherung | 10.10.10.40, .41 |
 | `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter @zentrale-anmeldung | 10.10.10.5 |
-| `wacht` | log collector with rsyslog and OpenSMTPD, from chapter @ueberwachen | 10.10.10.20 |
+| `wacht` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @ueberwachen | 10.10.50.20 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
@@ -210,6 +210,8 @@ office, without the lab.
   goes into the template in section @das-labor-aufbau. A machine that a later chapter adds gets its own
   packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
+- The log zone 10.10.50.0/24 (firewall .1) is added in chapter @ueberwachen. All zones deliver to it, and
+  no connection starts there.
 - WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch office is
   10.20.10.0/24. Chapter @hochschulnetz has its own bridge and addresses.
 
@@ -233,8 +235,9 @@ office, without the lab.
 | 6 | LAN | `gast` | SSH (exercise @übung-deine-regelmatrix) |
 | 7 | guests | firewall | UDP 51820 (chapter @vpn) |
 | 8 | tunnel | `web` | SSH (chapter @vpn) |
+| 9 | LAN, guests, DMZ | `wacht` | TCP 514 (chapter @ueberwachen) |
 | 10 to 13 | university zones | | chapter @hochschulnetz |
-| none | guests, `web` | `wacht` | TCP 514 (chapter @ueberwachen) |
+| 14 | `admin` | `wacht` | SSH (chapter @ueberwachen) |
 | 20 | LAN | internet | everything, logged, for two weeks (section @vom-labor-zum-echten-anschluss) |
 | 21, 22 | LAN | firewall | DNS, time (section @vom-labor-zum-echten-anschluss) |
 | 23 to 25 | LAN | internet | web, mail at the provider (section @vom-labor-zum-echten-anschluss) |

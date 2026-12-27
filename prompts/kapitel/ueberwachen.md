@@ -22,7 +22,8 @@ passed. Detection worked; the way to a person was missing.
   On four systems.
 - Zentral sammeln
   - Eine einfache Sammelstelle im Labor
-    rsyslog on `wacht`, and the change in matrix and rules that this needs. Directories on
+    `wacht` gets a zone of its own, because no rule may lead from the DMZ into the LAN: bridge, fourth
+    card of `fw`, rules 9 and 14 in matrix and `pf.conf`, a proof in both directions. rsyslog on `wacht`. Directories on
     `wacht` are named by sender address, not by the host name in the message.
 - Angriffe im Netz erkennen
   Suricata and Zeek.

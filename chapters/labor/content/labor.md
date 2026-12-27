@@ -341,7 +341,7 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 2. Keine echten Daten und keine echten Passwörter im Labor, auch nicht „nur kurz zum Testen“.
 3. Keine gemeinsamen Ordner und keine Zwischenablage zwischen Labor und Arbeitsplatz.
 4. Vor jeder Übung ein Sicherungspunkt. Ist etwas schiefgegangen oder hast du etwas absichtlich beschädigt, gehst du dorthin zurück. Was spätere Kapitel brauchen, etwa das Regelwerk aus Kapitel @pf-einrichten, behältst du und hältst es mit einem neuen Sicherungspunkt fest.
-5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen zwei Laborbereiche hinzu: `10.10.40.0/24` für das VPN (Kapitel @vpn) und `10.20.0.0/16` für das Hochschulnetz (Kapitel @hochschulnetz). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
+5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen drei Laborbereiche hinzu: `10.10.40.0/24` für das VPN (Kapitel @vpn), `10.10.50.0/24` für die Protokolle (Kapitel @ueberwachen) und `10.20.0.0/16` für das Hochschulnetz (Kapitel @hochschulnetz). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
 
 ## Übung: Dein Labor
 

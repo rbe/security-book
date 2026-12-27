@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzverkehr-analysieren, @nmap, @pf-betreiben und @systeme-haerten. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt @daten-die-du-nebenbei-siehst, denn Überwachung betrifft immer auch Menschen.
 
-> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall.
+> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Ubuntu 24.04. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt.
 
 ## Die Warnung, die niemand sah
 
@@ -74,13 +74,56 @@ Fehlgeschlagene Anmeldungen erkennst du an `Invalid user` und `authentication er
 
 Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreifer. In der Fallstudie wurden die Aufzeichnungen des VPN mitverschlüsselt. Schicke sie deshalb laufend an eine **Sammelstelle** (log server), die
 
-- in der Technikverwaltung steht,
+- in einer eigenen Zone steht, aus der keine Verbindung hinausführt,
 - Protokolle annimmt, aber von den Absendern aus nicht verwaltet werden kann,
 - eigene Zugangsdaten hat, die nirgends sonst gelten.
 
 ### Eine einfache Sammelstelle im Labor
 
-Eine neue Maschine `wacht` mit der Adresse `10.10.10.20` im LAN genügt. Erzeuge sie aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt @vom-alarm-zum-menschen. `rsyslog` ist seit Kapitel @labor in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
+Eine neue Maschine `wacht` genügt. Im LAN hat sie nichts verloren: `web` steht in der DMZ, und von dort führt nach Kapitel @firewalls-planen keine Regel ins LAN. Stünde `wacht` dort, wäre sie für einen Angreifer auf `web` die Brücke zu den Arbeitsplätzen. Sie bekommt deshalb ein viertes Netz für sich allein, die **Protokollzone** `10.10.50.0/24`. Dorthin dürfen alle etwas abliefern. Hinaus darf niemand.
+
+**Das Netz.** Lege auf dem Proxmox-Host die Brücke `vmbr50` an, mit denselben Zeilen wie für `vmbr30` in Abschnitt @das-labor-aufbau. Danach bekommt `fw` eine vierte Karte:
+
+```console
+# ifreload -a
+# qm shutdown 201
+# qm set 201 --net3 virtio,bridge=vmbr50
+# qm start 201
+```
+
+Auf `fw` heißt die neue Karte `vio3`. Hängt dort noch die Karte aus der Übung in Kapitel @hochschulnetz, nimm auf dem Host die nächste freie Nummer hinter `--net` und auf `fw` den Namen, den `ifconfig vio` neu anzeigt.
+
+```console
+# echo 'inet 10.10.50.1 255.255.255.0' > /etc/hostname.vio3
+# sh /etc/netstart vio3
+```
+
+**Die Maschine.** Erzeuge `wacht` aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt @vom-alarm-zum-menschen. Dann zieht sie mit `qm set 216 --net0 virtio,bridge=vmbr50` um, falls du ihr die Nummer 216 gegeben hast. Sie bekommt die Adresse `10.10.50.20/24` mit dem Gateway `10.10.50.1`.
+
+**Die Regeln.** Beginne in der Matrix. Zwei Einträge kommen hinzu:
+
+| Nr. | Von | Nach | Erlaubt | Wozu? |
+|---|---|---|---|---|
+| 9 | LAN, Gastnetz, DMZ | `wacht` | TCP 514 | Protokolle abliefern |
+| 14 | `admin` | `wacht` | SSH | Verwaltung |
+
+In der Zeile für die Protokollzone stehen nur Striche, bis auf den Ping aus Regel 2. In `/etc/pf.conf` ergänzt du die Makros, nimmst `$sammel` in die Zeile mit `antispoof` auf und fügst die beiden Regeln vor `pass out inet` ein:
+
+```text
+sammel = "vio3"
+admin  = "10.10.10.10"
+wacht  = "10.10.50.20"
+
+antispoof log quick for { $lan $gast $dmz $sammel }
+
+# --- Zur Protokollzone ---
+pass in on { $lan $gast $dmz } inet proto tcp to $wacht port 514         # (9)
+pass in on $lan inet proto tcp from $admin to $wacht port 22             # (14)
+```
+
+Lade das Regelwerk wie immer mit der Rettungsleine aus Abschnitt @die-matrix-wird-zum-regelwerk.
+
+**Der Empfang.** `rsyslog` ist seit Kapitel @labor in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
 
 ```text
 module(load="imtcp")
@@ -98,10 +141,22 @@ Auf den Absendern:
 
 | System | Einstellung |
 |---|---|
-| Debian, `/etc/rsyslog.d/90-weiter.conf` | `*.* @@10.10.10.20:514` |
-| OpenBSD, `/etc/syslog.conf` | `*.*` und, durch Tabulator getrennt, `@tcp://10.10.10.20:514` |
+| Debian, `/etc/rsyslog.d/90-weiter.conf` | `*.* @@10.10.50.20:514` |
+| OpenBSD, `/etc/syslog.conf` | `*.*` und, durch Tabulator getrennt, `@tcp://10.10.50.20:514` |
 
-Zwei Klammeraffen bedeuten bei `rsyslog` TCP, einer UDP. Auf OpenBSD übernimmt `rcctl restart syslogd` die Änderung [3]. Und auf `fw` brauchst du eine Regel, damit `gast` und `web` ihre Protokolle abliefern dürfen. Denke an die Matrix: Das ist die erste Verbindung, die aus der DMZ *heraus* erlaubt wird. Beschränke sie auf genau diese Adresse und diesen Port.
+Zwei Klammeraffen bedeuten bei `rsyslog` TCP, einer UDP. Auf OpenBSD übernimmt `rcctl restart syslogd` die Änderung [3].
+
+**Der Nachweis.** Regel 9 ist die erste, die aus der DMZ *heraus* etwas erlaubt. Prüfe deshalb beide Richtungen:
+
+| Von | Nach | Port | Erwarteter Zustand |
+|---|---|---|---|
+| `web`, `gast` | `wacht` | 514 | open |
+| `web`, `gast` | `wacht` | 22 | filtered |
+| `admin` | `wacht` | 22, 514 | open |
+| `wacht` | `admin`, `web`, `gast` | 22 | filtered |
+| `wacht` | `fw` `10.10.50.1` | 22 | filtered |
+
+Die vierte Zeile ist der Grund für den ganzen Aufwand: Wer `wacht` übernimmt, kommt von dort nicht weiter.
 
 Im Labor läuft das unverschlüsselt. In einem echten Netz benutzt du TLS, bei OpenBSD mit `@tls://`.
 
@@ -273,8 +328,8 @@ Wenige Sekunden später liegt auf `wacht` eine Nachricht im Postfach:
 ...
 Subject: ALARM: DMZ will ins LAN
 ...
-2026-12-23T08:32:08+00:00 10.10.10.1 pf: 08:32:08.089326 rule 0/(match) block in
-on vio2: 10.10.30.10.40292 > 10.10.10.10.22: S 2022041865:2022041865(0) win 64240 ...
+2026-12-27T14:24:04+00:00 10.10.50.1 pf: 14:24:03.822235 rule 0/(match) block in
+on vio2: 10.10.30.10.52566 > 10.10.10.10.22: S 3309840430:3309840430(0) win 64240 ...
 ```
 
 **4. Aufs Telefon.** Im Labor endet der Weg in diesem Postfach. In einem echten Netz reicht `wacht` die Nachricht an ein Mailkonto weiter. Nimm dafür einen Anbieter, der vom eigenen Netz unabhängig ist, und lass dir dieses Konto auf dem Telefon mit Ton melden. In `/etc/smtpd.conf` ersetzt du die Zeile `action "relay" relay`:
@@ -284,7 +339,7 @@ table zugang file:/etc/smtpd-zugang
 action "relay" relay host smtp+tls://buero@mail.anbieter.example:587 auth <zugang>
 ```
 
-In `/etc/smtpd-zugang` steht eine Zeile mit `buero`, einem Leerzeichen und den Zugangsdaten in der Form `konto:passwort`. Lesen dürfen sie nur `root` und die Gruppe `opensmtpd`. In der Alarmregel trägst du bei `mailfrom` und `mailto` die echten Adressen ein. Diesen Umbau haben wir nur auf gültige Schreibweise geprüft, nicht mit einem Anbieter.
+In `/etc/smtpd-zugang` steht eine Zeile mit `buero`, einem Leerzeichen und den Zugangsdaten in der Form `konto:passwort`. Lesen dürfen sie nur `root` und die Gruppe `opensmtpd`. In der Alarmregel trägst du bei `mailfrom` und `mailto` die echten Adressen ein. Außerdem braucht die Protokollzone dann doch einen Weg nach draußen: eine Regel auf `fw`, die `wacht` genau zwei Dinge erlaubt, TCP 587 zum Mailserver des Anbieters und die Namensauflösung. Diesen Umbau haben wir nur auf gültige Schreibweise geprüft, nicht mit einem Anbieter.
 
 ### Der tägliche Beweis, dass der Weg noch steht
 
@@ -309,7 +364,7 @@ Damit ist auch der fünfte Alarm aus Abschnitt @fehlalarme-und-normalzustand erl
 
 ## Übung: Ein Alarm, der trifft
 
-**Teil A: Sammeln (60 Minuten).** Richte `wacht` ein und lass `fw`, `gast` und `web` dorthin protokollieren. Ergänze Matrix und Regeln. Nachweis: Eine fehlgeschlagene SSH-Anmeldung auf `web` erscheint auf `wacht`.
+**Teil A: Sammeln (60 Minuten).** Richte `wacht` in der Protokollzone ein und lass `fw`, `gast` und `web` dorthin protokollieren. Ergänze Matrix und Regeln. Nachweis: Eine fehlgeschlagene SSH-Anmeldung auf `web` erscheint auf `wacht`, und die Tabelle aus Abschnitt @zentral-sammeln stimmt mit deinen Messungen überein.
 
 **Teil B: Erkennen (45 Minuten).** Setze die Regel für Portscans um und löse sie aus. Finde dann durch Versuche heraus, ab welcher Geschwindigkeit ein Scan unentdeckt bleibt.
 
@@ -326,15 +381,15 @@ Damit ist auch der fünfte Alarm aus Abschnitt @fehlalarme-und-normalzustand erl
 
 **Teil B:** Mit der Schwelle „20 in 10 Sekunden“ bleiben alle Scans mit weniger als zwei Anfragen pro Sekunde unentdeckt.
 
-**Teil D:** Ein Beispiel für `web`, das ausgehende Verbindungsversuche ins LAN meldet, abgesehen von der Sammelstelle:
+**Teil D:** Ein Beispiel für `web`, das jeden ausgehenden Verbindungsversuch ins LAN meldet:
 
 ```text
-alert tcp 10.10.30.10 any -> [10.10.10.0/24,!10.10.10.20] any (msg:"LABOR DMZ will ins LAN"; flags:S,12; classtype:policy-violation; sid:1000003; rev:1;)
+alert tcp 10.10.30.10 any -> 10.10.10.0/24 any (msg:"LABOR DMZ will ins LAN"; flags:S,12; classtype:policy-violation; sid:1000003; rev:1;)
 ```
 
 Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewall sperrt den Versuch, Suricata meldet ihn trotzdem, weil es auf dem Absender läuft. Auf einem übernommenen Rechner könnte der Angreifer es abschalten. Denselben Alarm liefert unabhängig davon das pflog auf `fw`, wenn du es wie in Abschnitt @vom-alarm-zum-menschen weiterleitest.
 
-**Teil E:** Fange vorn an: Steht die Sperre im pflog? Läuft auf `fw` das `tcpdump` der Weiterleitung? Steht die Zeile auf `wacht` unter `/var/log/entfernt/10.10.10.1`? Steht sie in `alarm.log`? Erst danach suchst du beim Mailprogramm mit `journalctl -u opensmtpd`. Bleibt nur die zweite Nachricht aus, ist nichts kaputt: Innerhalb von fünf Minuten kommt absichtlich keine.
+**Teil E:** Fange vorn an: Steht die Sperre im pflog? Läuft auf `fw` das `tcpdump` der Weiterleitung? Steht die Zeile auf `wacht` unter `/var/log/entfernt/10.10.50.1`? Steht sie in `alarm.log`? Erst danach suchst du beim Mailprogramm mit `journalctl -u opensmtpd`. Bleibt nur die zweite Nachricht aus, ist nichts kaputt: Innerhalb von fünf Minuten kommt absichtlich keine.
 
 </details>
 
@@ -350,7 +405,7 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 
 - Überwachung ist eine Kette vom Ereignis bis zum handelnden Menschen.
 - Zeichne auf, was deine Risiken sichtbar macht, und regle Zweck und Dauer vorher.
-- Protokolle verlassen den Rechner sofort, die Sammelstelle steht geschützt.
+- Protokolle verlassen den Rechner sofort, die Sammelstelle steht in einer eigenen Zone.
 - Suricata meldet Muster, Zeek schreibt mit, was geschah.
 - Jede Schwelle lässt langsame Angriffe durch. Regeln auf Unmögliches brauchen keine Schwelle.
 - Zu viele Alarme sind so gut wie keine.
