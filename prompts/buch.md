@@ -427,7 +427,8 @@ are relative to the chapter file.
   part explains or uses, without the self-test. A term from another part names it ("Kapitel N in
   Teil III"). The filter searches the text for the terms and allows German endings. Words with an
   everyday meaning ("Paket", "Tabelle") are marked in `glossary.txt`: before the part that explains
-  them, they count only in bold. In the text, "Glossar (Kapitel @glossar)" becomes "Glossar am Ende".
+  them, they count only in bold. A reference to another part names it ("Kapitel 28 und 30 in Teil III"),
+  unless the paragraph does so already. In the text, "Glossar (Kapitel @glossar)" becomes "Glossar am Ende".
 - An italic line "Abbildung: ..." directly after an image becomes the caption.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
