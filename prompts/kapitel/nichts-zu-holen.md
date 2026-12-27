@@ -4,7 +4,7 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 
 - **Learning goal:** Nach diesem Kapitel weißt du, was bei dir zu holen ist, und kannst sagen,
   was du zuerst schützt.
-- **Prerequisites:** none. Paper, a pen and 45 minutes.
+- **Prerequisites:** keine. Du brauchst Papier, einen Stift und eine Dreiviertelstunde.
 
 ## Opening scene
 Mira's aunt Helga, 74, seems to ask the whole family and her choir for voucher cards. Her mailbox
@@ -27,17 +27,21 @@ was taken over. "Wer soll denn mein Postfach haben wollen?" The cousin has alrea
   Three questions: what can't be replaced, what costs money, what is nobody's business. A bicycle
   lock is good enough. Table of five habits with the chapters @ein-passwort, @eilige-mail,
   @pinnwand, @dein-rechner, @dein-telefon and @fotos-weg.
+- Übung: Deine Liste
 
 ## Figures
 - `generalschluessel.svg`: whoever has the mail password gets into four other accounts. Caption:
   „Wer dein Postfach hat, klickt überall auf ‚Passwort vergessen‘ und wartet auf die Post.“
 
 ## Exercise
-Deine Liste. The reader keeps the list for chapter @ein-passwort.
-- Teil A: Aufschreiben (15 Minuten): ten things, three columns, no passwords
-- Teil B: Was hängt am Postfach? (15 Minuten): search the mailbox for forgotten accounts
-- Teil C: Der Beweis (10 Minuten): "Passwort vergessen" at a harmless account, expectation first,
-  do not click the link. Counter-check: the old password still works.
+The reader keeps the list for chapter @ein-passwort. Part A: ten things, three columns, no
+passwords. Part B: search the mailbox for forgotten accounts. Part C: "Passwort vergessen" at a
+harmless account, expectation first, do not click the link. Counter-check: the old password still
+works.
+
+- Teil A: Aufschreiben (15 Minuten)
+- Teil B: Was hängt am Postfach? (15 Minuten)
+- Teil C: Der Beweis (10 Minuten)
 
 ## Take care
 "A third" refers to the people affected in the last twelve months, not to everybody.
@@ -46,4 +50,4 @@ Deine Liste. The reader keeps the list for chapter @ein-passwort.
 None. The chapter has no list "Neue Begriffe".
 
 ## Sources
-- BSI and ProPK: Befragung zur Cybersicherheit 2026, Kurzbericht, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
+- BSI und Polizeiliche Kriminalprävention der Länder und des Bundes: Befragung zur Cybersicherheit 2026, Kurzbericht. 3.060 Interviews vom 6. bis 12. Januar 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>

@@ -5,7 +5,8 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 - **Learning goal:** Nach diesem Kapitel verrät dein Telefon einem Finder nichts, und du kannst es
   von einem anderen Gerät aus klingeln lassen, sperren und löschen. Das Klingeln hast du
   ausprobiert.
-- **Prerequisites:** Kapitel @ein-passwort. The phone, a second device with a browser, an hour.
+- **Prerequisites:** Kapitel @ein-passwort. Du brauchst dein Telefon, ein zweites Gerät mit Browser
+  und eine Stunde.
 - **Box "Zum Stand":** follows the BSI, the Verbraucherzentrale, Google and Apple; not tried on
   real phones.
 
@@ -36,11 +37,14 @@ shows a confirmation code that somebody has just requested.
   Telefon, dann die SIM-Karte. Andersherum kommt der Sperrbefehl womöglich nicht mehr an.“
 
 ## Exercise
-- Teil A: Die Tür (15 Minuten): check what the locked screen shows
-- Teil B: Ausmisten (15 Minuten): delete three apps, take the location away from one
-- Teil C: Der Beweis (15 Minuten): make the silent phone ring from a private window *without using
-  the phone*; again in flight mode to see the limit
-- Teil D: Der Zettel (5 Minuten): IMEI, 116 116, two numbers
+Part A: check what the locked screen shows. Part B: delete three apps, take the location away from
+one. Part C: make the silent phone ring from a private window *without using the phone*; again in
+flight mode to see the limit. Part D: IMEI, 116 116, two numbers.
+
+- Teil A: Die Tür (15 Minuten)
+- Teil B: Ausmisten (15 Minuten)
+- Teil C: Der Beweis (15 Minuten)
+- Teil D: Der Zettel (5 Minuten)
 
 ## Take care
 - Locking and erasing are not tried, only looked at.
@@ -52,7 +56,10 @@ Bildschirmsperre (screen lock), Berechtigung (permission), IMEI (International M
 Identity), Zurücksetzen (factory reset)
 
 ## Sources
-- BSI: Schutz für Mobilgeräte; Daten endgültig löschen
-- Verbraucherzentrale: Energielabel für Smartphones und Tablets; Handy verloren oder gestohlen
-- Google: Verlorenes Android-Gerät orten; Ihre privaten Daten vor Diebstahl schützen
-- Apple: Modus „Verloren“ in „Geräte suchen“
+- BSI: Schutz für Mobilgeräte, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Basisschutz-fuer-Computer-Mobilgeraete/Schutz-fuer-Mobilgeraete/schutz-fuer-mobilgeraete_node.html>
+- Verbraucherzentrale: Energielabel für Smartphones und Tablets, Stand 16. Juli 2026, <https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/nachhaltigkeit/energielabel-fuer-smartphones-und-tablets-diese-infos-liefert-es-107923>
+- Google: Verlorenes Android-Gerät orten, sperren oder Daten darauf löschen, abgerufen am 24. Dezember 2026, <https://support.google.com/accounts/answer/6160491?hl=de>
+- Apple: Modus „Verloren“ in „Geräte suchen“ auf iCloud.com verwenden, abgerufen am 24. Dezember 2026, <https://support.apple.com/de-de/guide/icloud/mmfc0f0165/1.0/icloud/1.0>
+- Google: Ihre privaten Daten vor Diebstahl schützen, abgerufen am 24. Dezember 2026, <https://support.google.com/android/answer/15146908?hl=de>
+- BSI: Daten endgültig löschen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Daten-sichern-verschluesseln-und-loeschen/Daten-endgueltig-loeschen/daten-endgueltig-loeschen_node.html>
+- Verbraucherzentrale: Handy verloren oder gestohlen, sperren lassen und Anzeige erstatten, Stand 3. April 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/mobilfunk-und-festnetz/handy-verloren-oder-gestohlen-sperren-lassen-anzeige-erstatten-13870>

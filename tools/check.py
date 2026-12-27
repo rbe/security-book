@@ -53,7 +53,16 @@ def check_images(label, text):
 
 
 def check_prompt(label, text):
-    """The outline in the prompt names the sections of the chapter in the same order."""
+    """The prompt has the chapter's learning goal, prerequisites and sources word for word,
+    and its outline names the sections of the chapter in the same order."""
+    prompt = " ".join(read(PROMPTS / f"{label}.md").split())
+    for german, english in (("Lernziel", "Learning goal"), ("Voraussetzungen", "Prerequisites")):
+        wanted = re.search(rf"^\*\*{german}:\*\* (.+)", text, re.M)[1]
+        if f"**{english}:** {' '.join(wanted.split())}" not in prompt:
+            problems.append(f"{label}: **{english}** in prompts/kapitel/{label}.md differs from the chapter")
+    for source in re.findall(r"^\d+\. (.+)", text.split("## Quellen {-}")[1], re.M):
+        if f"- {' '.join(source.split())}" not in prompt:
+            problems.append(f"{label}: source missing in prompts/kapitel/{label}.md: {source[:60]}")
     sections = [heading[3:].split(" {")[0] for heading in headings(text) if heading.startswith("## ")]
     sections = sections[:next(i for i, title in enumerate(sections) if title.startswith("Übung"))]
     outline = [line for line in re.findall(r"^- (.+)", read(PROMPTS / f"{label}.md"), re.M) if line in sections]

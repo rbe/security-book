@@ -33,4 +33,4 @@ and write chapter `firewalls-planen`.
 
 ## Aktuell halten
 
-Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt, sodass er das Ergebnis beschreibt: was ein Kapitel betrifft, in dessen Datei, alles andere in `buch.md`. Jede Angabe steht nur an einer Stelle. `make check` meldet, wenn die Gliederung in einer Kapiteldatei nicht mehr zum Kapitel passt. Eigene Prompts für einzelne Änderungen und alte Fassungen kommen nicht dazu. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.
+Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt, sodass er das Ergebnis beschreibt: was ein Kapitel betrifft, in dessen Datei, alles andere in `buch.md`. Jede Angabe steht nur an einer Stelle. `make check` meldet, wenn Lernziel, Voraussetzungen, Gliederung oder Quellen in einer Kapiteldatei nicht mehr zum Kapitel passen. Eigene Prompts für einzelne Änderungen und alte Fassungen kommen nicht dazu. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.

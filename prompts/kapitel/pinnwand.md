@@ -5,7 +5,8 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 - **Learning goal:** Nach diesem Kapitel kannst du dein WLAN so einrichten, dass Besuch
   ins Internet kommt, aber nicht an deine Geräte. Und du kannst es mit zwei Telefonen
   beweisen.
-- **Prerequisites:** none. A router the reader may change, and an hour.
+- **Prerequisites:** keine. Du brauchst einen Router, an dem du etwas ändern darfst, und gut eine
+  Stunde. Wohnst du zur Miete bei jemandem oder in einer WG, sprich vorher mit den anderen.
 - **Box "Zum Stand":** the steps follow the BSI and a maker's manual and were not tried on
   a real router.
 
@@ -36,15 +37,20 @@ Mira finds the same kind of note on the fridge at home.
 - Im Netz der anderen
   Four habits: mobile network for banking, `https://`, stop at browser warnings, forget
   foreign networks.
+- Übung: Der Beweis mit zwei Telefonen
 
 ## Figures
 - `zwei-netze.svg`: one router, two networks. Home network to own devices and Internet,
   guest network only to the Internet, the way to the devices crossed out.
 
 ## Exercise
-Der Beweis mit zwei Telefonen. Set up, predict, test, tidy up. Three attempts, each from
-the home and the guest network: open a website (counter-test), find the printer, open the
-router page. The second phone has mobile data and Bluetooth off.
+Three attempts, each from the home and the guest network: open a website (counter-test), find the
+printer, open the router page. The second phone has mobile data and Bluetooth off.
+
+- Schritt 1: Einrichten (30 Minuten)
+- Schritt 2: Vorhersagen (2 Minuten)
+- Schritt 3: Prüfen (10 Minuten)
+- Schritt 4: Aufräumen (30 Minuten, an einem ruhigen Abend)
 
 ## Take care
 - Some routers show their login page in the guest network, too.
@@ -58,7 +64,9 @@ Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
 are named only as words to recognise; chapter @wlan explains them.
 
 ## Sources
-- BSI: Sicherheitstipps für privates und öffentliches WLAN; Wegweiser kompakt, 8 Tipps für
-  ein sicheres Heimnetzwerk; Schritt für Schritt zum Gäste-WLAN; Smarthome
-- FRITZ!: WLAN-Gastzugang in FRITZ!Box einrichten (Wissensdokument 294)
-- Verbraucherzentrale: Öffentliche WLAN-Netze sicher nutzen
+- BSI: Sicherheitstipps für privates und öffentliches WLAN, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Router-WLAN-VPN/Sicherheitstipps-fuer-privates-und-oeffentliches-WLAN/sicherheitstipps-fuer-privates-und-oeffentliches-wlan_node.html>
+- BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>
+- BSI: Schritt für Schritt zum Gäste-WLAN, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Router-WLAN-VPN/Schritt-fuer-Schritt-zum-Gaeste-WLAN/Schritt-fuer-Schritt-zum-Gaeste-WLAN_node.html>
+- FRITZ!: WLAN-Gastzugang in FRITZ!Box einrichten, Wissensdokument 294, <https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/294_WLAN-Gastzugang-in-FRITZ-Box-einrichten?market=de-de>
+- BSI: Smarthome, den Wohnraum sicher vernetzen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Internet-der-Dinge-Smart-leben/Smart-Home/smart-home_node.html>
+- Verbraucherzentrale: Öffentliche WLAN-Netze sicher nutzen, Stand 26. Januar 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/oeffentliche-wlannetze-sicher-nutzen-darauf-sollten-sie-achten-19264>

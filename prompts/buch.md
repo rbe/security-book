@@ -454,6 +454,7 @@ Stops with a list of everything that is out of order:
 - a source that no text cites, a citation without a source, a gap in the numbers
 - an image that is missing, or that no text shows
 - an outline in `kapitel/LABEL.md` that names other sections than the chapter, or in another order
+- a learning goal, prerequisites or a source that `kapitel/LABEL.md` does not have word for word
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
@@ -495,8 +496,8 @@ Run the commands while you write, and mark what you could not run.
   because several writers in one file get in each other's way.
 
 ## How to read a chapter file
-- **Learning goal** and **Prerequisites** are printed as they are. Where they are in English, write
-  them in German. **Box "Zum Stand"** says what goes into that box.
+- **Learning goal** and **Prerequisites** are printed as they are. **Box "Zum Stand"** says what goes
+  into that box.
 - **Opening scene** is the scene for the first section.
 - **Outline and content**: the first line of an entry is the printed heading. The text below
   it says what the section must cover. An entry without text explains itself.
@@ -505,7 +506,8 @@ Run the commands while you write, and mark what you could not run.
   what the titles do not.
 - **Take care** lists mistakes to avoid and facts that are easy to get wrong.
 - **New terms**: the English word is in brackets where it differs from the German one.
-- **Sources** are those of the first edition.
+- **Sources** are those of the first edition, in the order of the chapter. Sources that only the
+  prompt needs come with them.
 
 ## House style
 Every chapter has this shape. In part I, a chapter without new terms leaves out that list:

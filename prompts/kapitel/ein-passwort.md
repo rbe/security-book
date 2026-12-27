@@ -4,7 +4,8 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 
 - **Learning goal:** Nach diesem Kapitel hat dein wichtigstes Konto ein eigenes Passwort und
   einen zweiten Nachweis. Und du hast geprüft, dass das alte Passwort nicht mehr genügt.
-- **Prerequisites:** Kapitel @nichts-zu-holen with its list. A phone, a computer or tablet, an hour.
+- **Prerequisites:** Kapitel @nichts-zu-holen mit deiner Liste. Du brauchst dein Telefon, einen
+  Rechner oder ein Tablet und eine Stunde, in der niemand etwas von dir will.
 - **Box "Zum Stand":** advice from the BSI and the Verbraucherzentrale; the exercise was not tried
   with the accounts of particular providers.
 
@@ -32,6 +33,7 @@ robbed, and now somebody has ordered three robot vacuums at a large shop in Mira
   Mailbox today, then the account of the phone, bank, shops; the rest at the next login.
   - Muss ich Passwörter regelmäßig ändern?
     Only after an incident. The leak checker of the Hasso-Plattner-Institut; no hit is no proof.
+- Übung: Das erste Konto
 
 ## Figures
 - `ein-schluessel.svg`: the same password everywhere opens the shop and the mailbox, own passwords
@@ -39,12 +41,13 @@ robbed, and now somebody has ordered three robot vacuums at a large shop in Mira
   eigenes. Gestohlen wird in beiden Fällen gleich viel.“
 
 ## Exercise
-Das erste Konto: the mailbox.
-- Teil A: Einrichten (30 Minuten): password manager, recovery details, new password, second
-  factor, printed codes
-- Teil B: Prüfen (10 Minuten): in a private window, expectation first. Old password refused, new
-  password without code refused, counter-check with both.
-- Teil C: Aufräumen (10 Minuten): sign out unknown devices
+The mailbox. Part A: password manager, recovery details, new password, second factor, printed codes.
+Part B: in a private window, expectation first. Old password refused, new password without code
+refused, counter-check with both. Part C: sign out unknown devices.
+
+- Teil A: Einrichten (30 Minuten)
+- Teil B: Prüfen (10 Minuten)
+- Teil C: Aufräumen (10 Minuten)
 
 ## Take care
 - The reader stays signed in on one device until part B has worked, so that nobody is locked out.
@@ -57,6 +60,8 @@ Datenleck (data breach), Passwortmanager (password manager), Masterpasswort (mas
 Zwei-Faktor-Anmeldung (two-factor authentication), Ersatzcode (recovery code), Passkey
 
 ## Sources
-- BSI: Sichere Passwörter erstellen; Passwörter verwalten mit dem Passwort-Manager;
-  Zwei-Faktor-Authentisierung; Passkeys, anmelden ohne Passwort
-- Verbraucherzentrale NRW: So finden Sie heraus, ob Ihre Login-Daten gestohlen wurden, <https://www.verbraucherzentrale.nrw/node/92617>
+- BSI: Sichere Passwörter erstellen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Sichere-Passwoerter-erstellen/sichere-passwoerter-erstellen_node.html>
+- BSI: Passwörter verwalten mit dem Passwort-Manager, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Sichere-Passwoerter-erstellen/Passwort-Manager/passwort-manager_node.html>
+- BSI: Zwei-Faktor-Authentisierung, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Zwei-Faktor-Authentisierung/zwei-faktor-authentisierung_node.html>
+- BSI: Passkeys, anmelden ohne Passwort, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Passkeys/passkeys-anmelden-ohne-passwort_node.html>
+- Verbraucherzentrale NRW: So finden Sie heraus, ob Ihre Login-Daten gestohlen wurden, Stand 6. August 2026, <https://www.verbraucherzentrale.nrw/node/92617>

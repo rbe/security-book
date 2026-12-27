@@ -4,7 +4,8 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 
 - **Learning goal:** Nach diesem Kapitel hast du eine Regel, mit der du falsche Nachrichten und
   Anrufe abwehrst, ohne sie erkennen zu müssen.
-- **Prerequisites:** Kapitel @ein-passwort. A relative or friend who likes to play tricks.
+- **Prerequisites:** Kapitel @ein-passwort. Für die Übung brauchst du jemanden aus der Familie oder
+  dem Freundeskreis, der gern Streiche spielt.
 - **Box "Zum Stand":** tricks change quickly; the examples are invented but follow the BSI, the
   police and the Verbraucherzentrale.
 
@@ -34,6 +35,7 @@ does expect one. The approval in the bank app says 1.990,00 Euro. Mira presses "
     Fakeshop-Finder, pay by invoice.
 - Geklickt. Und nun?
   Table: what happened, what to do now. 116 116, from abroad +49 116 116.
+- Übung: Der bestellte Streich
 
 ## Figures
 - `selbst-hingehen.svg`: the link leads to a page the sender chose, the own way to the real place.
@@ -41,12 +43,13 @@ does expect one. The approval in the bank app says 1.990,00 Euro. Mira presses "
   beiden Fällen.“
 
 ## Exercise
-Der bestellte Streich.
-- Teil A: Fünf Nachrichten (10 Minuten): the answer is how to go there oneself, not true or false
-- Teil B: Vorbereiten (10 Minuten): save the numbers, agree on a code word
-- Teil C: Der Beweis (10 Minuten, verteilt über eine Woche): somebody sends one agreed urgent
-  message without a real link. Second test: the password manager offers the password on the real
-  page and stays silent on another one.
+Part A: the answer is how to go there oneself, not true or false. Part B: save the numbers, agree on
+a code word. Part C: somebody sends one agreed urgent message without a real link. Second test: the
+password manager offers the password on the real page and stays silent on another one.
+
+- Teil A: Fünf Nachrichten (10 Minuten)
+- Teil B: Vorbereiten (10 Minuten)
+- Teil C: Der Beweis (10 Minuten, verteilt über eine Woche)
 
 ## Take care
 - No template for a fake message and no hints how to make one better.
@@ -57,9 +60,13 @@ Der bestellte Streich.
 Phishing, Schockanruf (shock call), Codewort (code word), Sperr-Notruf (card blocking hotline)
 
 ## Sources
-- BSI: Passwortdiebstahl durch Phishing; Deepfakes; CyMon 2026, Kurzbericht; with ProPK: Phishing,
-  Checkliste für den Ernstfall
-- Verbraucherzentrale: Abzocke durch angeblichen Microsoft-Support; falsche Polizisten am Telefon;
-  Banken gleichen Name und IBAN ab; Fakeshop-Finder
-- ProPK: Im Alltag sicher leben
-- Microsoft: Think before you Click(Fix), 21. August 2025
+- BSI: Passwortdiebstahl durch Phishing, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Spam-Phishing-Co/Passwortdiebstahl-durch-Phishing/passwortdiebstahl-durch-phishing_node.html>
+- Verbraucherzentrale: Warnung, Abzocke durch angeblichen Microsoft-Support, Stand 16. November 2026, <https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/abzocke/warnung-abzocke-durch-angeblichen-microsoftsupport-24641>
+- Verbraucherzentrale: Vorsicht, falsche Polizisten am Telefon, Stand 13. März 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/vorsicht-falsche-polizisten-am-telefon-12273>
+- Polizeiliche Kriminalprävention der Länder und des Bundes: Im Alltag sicher leben, <https://www.polizei-beratung.de/fileadmin/Medien/228-BR-Im-Alltag-sicher-leben.pdf>
+- Verbraucherzentrale: Banken gleichen Name und IBAN bei Überweisungen ab, Stand 1. September 2026, <https://www.verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/neue-pflicht-banken-gleichen-name-und-iban-bei-ueberweisungen-ab-110143>
+- BSI und Polizeiliche Kriminalprävention der Länder und des Bundes: Befragung zur Cybersicherheit 2026, Kurzbericht, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
+- Verbraucherzentrale: Fakeshop-Finder, abgerufen am 24. Dezember 2026, <https://www.verbraucherzentrale.de/fakeshopfinder-71560>
+- BSI und Polizeiliche Kriminalprävention: Phishing, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Phishing.pdf?__blob=publicationFile>
+- BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
+- Microsoft: Think before you Click(Fix), Analyzing the ClickFix social engineering technique, 21. August 2025, <https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/>
