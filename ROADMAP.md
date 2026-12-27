@@ -23,14 +23,34 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: `@owasp` |
 | 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
 | 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@owasp`, zusammen mit Nr. 5 |
+| 8 | [Zonen: Wer darf die Verbindung beginnen?](#8-zonen-wer-darf-die-verbindung-beginnen) | ausgearbeitet | Teil III: `@firewalls-planen` und `@ueberwachen` |
+| 9 | [Physische Sicherheit](#9-türen-schränke-besucher-physische-sicherheit) | ausgearbeitet | Teil II: neues Kapitel nach `@arbeitsplaetze` |
+| 10 | [Dienstleister und Fernwartung](#10-dienstleister-und-fernwartung) | ausgearbeitet | Teil II: neues Kapitel; Teil III: `@vpn` |
+| 11 | [Container und Virtualisierung](#11-container-und-virtualisierung-sicher-betreiben) | ausgearbeitet | Teil III: `@systeme-haerten` |
+| 12 | [nftables neben pf](#12-nftables-neben-pf-jedes-beispiel-auch-für-linux) | ausgearbeitet | Teil III: `@pf-einrichten` und `@pf-betreiben` |
+| 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil es einen Widerspruch im Buch auflöst, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt.
 
 ## Eingang
 
-*(leer)*
+Aus dem Vergleich mit den Katalogen des BSI vom 27. Dezember 2026. Die ersten fünf fehlen im Buch oder sind dort dünn:
+
+- **Änderungen und Tests jenseits der Firewall.** Der Ablauf aus `@pf-betreiben` für alle Server: Testumgebung, Freigabe, Rückweg, Eintrag ins Protokoll. Platz: `@systeme-haerten`.
+- **Menschen kommen, wechseln, gehen.** Eine Prüfliste für den ersten Tag, den Wechsel der Aufgabe und den letzten Tag. Das Ausscheiden steht verteilt in `@wlan`, `@arbeitsplaetze`, `@buero-cloud` und `@schluessel-und-zertifikate`, der Anfang fehlt. Platz: `@arbeitsplaetze`.
+- **Switches und andere Netzgeräte.** Verwaltung, Updates, ungenutzte Anschlüsse, DHCP Snooping und Dynamic ARP Inspection, die in `@haeufige-angriffe` nur genannt werden. Platz: `@hochschulnetz`.
+- **Arbeiten zu Hause und auf Reisen, fremde USB-Sticks.** Mithören, Mitlesen, Papier unterwegs, Grenzkontrollen, der gefundene Stick. Platz: `@arbeitsplaetze`.
+- **Telefonieren über das Internet (VoIP).** Eigenes Netz für Telefone, Zugangsdaten der Anlage, teure Anrufe auf fremde Rechnung. Platz: `@wlan` oder `@hochschulnetz`.
+
+Diese fünf wurden am 24. Dezember 2026 bewusst weggelassen. Als Nachschlagewerk könnte das Buch einen kleinen Teil davon brauchen. **Noch nicht entschieden:**
+
+- **Sicher programmieren,** nur ein kurzes Kapitel für eigene Skripte: Geheimnisse, fremde Bausteine, Updates.
+- **Rollen und eine Leitlinie auf einer Seite:** Wer ist für Sicherheit zuständig, und was hat die Leitung beschlossen? Ohne Zertifizierung.
+- **Gemietete Server in der Cloud:** Firewallregeln und Rechte beim Anbieter. `@buero-cloud` behandelt nur fertige Dienste.
+- **Köder (honeypots):** ein Konto oder eine Adresse, die niemand benutzt. Jeder Zugriff ist ein Alarm.
+- **Industrie- und Gebäudetechnik (OT),** eine Seite: warum sie anders ist und in eine eigene Zone gehört.
 
 ---
 
@@ -657,3 +677,477 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 4. OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>
 5. GitLab Advisory Database: CVE-2026-40575, <https://advisories.gitlab.com/golang/github.com/oauth2-proxy/oauth2-proxy/v7/CVE-2026-40575/>
 6. nginx: Module ngx_http_oidc_module, <https://nginx.org/en/docs/http/ngx_http_oidc_module.html>
+
+---
+
+## 8. Zonen: Wer darf die Verbindung beginnen?
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@firewalls-planen` erklärt Zonen und DMZ, plant nur, wer eine Verbindung *beginnen* darf, und verbietet der DMZ jede Verbindung ins interne Netz. `@hochschulnetz` zeigt elf Zonen mit Sprungrechner und eigener Zone für Datenbanken. Es fehlen die allgemeine Regel dahinter, der Umgang mit Ausnahmen und mehr als eine DMZ. Zwei Firewalls hintereinander haben einen Absatz, aber keine Regeln.
+
+**Ein Widerspruch im Buch.** In `@ueberwachen` schickt `web` aus der DMZ seine Protokolle an `wacht`, und `wacht` steht im LAN. Der Text nennt das die erste erlaubte Verbindung aus der DMZ heraus und begrenzt sie auf eine Adresse und einen Port. Dass sie in die falsche Richtung läuft, sagt er nicht. Laut Prüfliste in `@firewalls-planen` führt von der DMZ keine Regel ins LAN.
+
+### Kern
+
+**Die Regel:** Die vertrauenswürdigere Zone beginnt die Verbindung, die weniger vertrauenswürdige antwortet nur. Wird ein Rechner in der schwächeren Zone übernommen, hat der Angreifer keinen Weg, den er selbst öffnen kann.
+
+| Von | Nach | Darf beginnen? |
+|---|---|---|
+| Technikverwaltung | Server, DMZ | ja, nur zur Verwaltung |
+| LAN | DMZ | ja, nur die nötigen Dienste |
+| DMZ | LAN, Technikverwaltung | nein |
+| Internet | DMZ | ja, nur veröffentlichte Dienste |
+| Internet, Gäste | LAN | nein |
+
+**„Ja“ heißt nicht „alles“.** Auch in der erlaubten Richtung gilt Default Deny. Wer sich auf einem übernommenen Server mit Passwort anmeldet, verrät es dort, und wer eine Datei abholt, holt vielleicht Schadcode. Die Richtung schützt das Netz, das Ebenenmodell aus `@zentrale-anmeldung` schützt die Konten.
+
+**Wenn die schwächere Zone etwas braucht,** in dieser Reihenfolge prüfen:
+
+1. **Umdrehen.** Die sichere Seite holt ab. So arbeitet schon die Sicherung in `@datensicherung`: `tresor` holt, `web` hat keinen Weg zurück.
+2. **Dazwischenstellen.** Eine Vermittlung steht in einer eigenen Zone, und beide Seiten verbinden sich nur mit ihr. Beispiel: eine Sammelstelle für Protokolle.
+3. **Eng erlauben.** Eine Quelle, ein Ziel, ein Port, dazu Begründung, Ablaufdatum und Alarm. Beispiel: Die Webanwendung braucht ihre Datenbank. Dann steht die Datenbank in einer eigenen Zone und nicht im LAN, wie in `@hochschulnetz`.
+
+**Für die Protokolle** gibt es beide ersten Wege. `systemd-journal-remote` kann Einträge mit `--url` selbst abholen, auf der Gegenseite läuft dafür `systemd-journal-gatewayd` [1]. Der Preis: Was zwischen zwei Abholungen geschieht, kann ein Angreifer vorher löschen. Deshalb ist für Protokolle eine eigene Zone meist besser. Die Absender schicken sofort, und von der Sammelstelle führt kein Weg weiter.
+
+**Mehr als eine DMZ.** Stehen Webserver und Mailserver im selben Netz, erreicht der eine den anderen an der Firewall vorbei. Das BSI verlangt, eine DMZ je nach Sicherheitsniveau der Systeme weiter zu unterteilen (NET.1.1.A10). Systeme in der externen DMZ dürfen nicht auf das interne Netz zugreifen (NET.1.1.A11) [2]. Als allgemeine Regel für *alle* Zonen steht die Richtung in den gelesenen Anforderungen nicht. Das Buch sollte sie als Entwurfsgrundsatz vorstellen und nicht als Vorschrift.
+
+### Platz im Buch
+
+- **`@firewalls-planen`**, neuer Abschnitt nach den vier Grundsätzen: die Regel, die drei Auswege, mehrere DMZ.
+- **`@ueberwachen`**: `wacht` bekommt eine eigene Zone, oder der Text benennt die Ausnahme und begründet sie.
+- **`@hochschulnetz`**: Verweis bei Regel 11, dem Weg vom Webproxy zur Datenbank.
+
+### Übung und Nachweis
+
+`wacht` zieht in ein viertes Labornetz um. Erwartet:
+
+1. `web` erreicht `wacht` nur auf Port 514 und `admin` gar nicht.
+2. `wacht` kann weder zu `admin` noch zu `web` eine Verbindung beginnen.
+3. `admin` erreicht `wacht` per SSH.
+4. Gegenprobe: Eine Testmeldung von `web` kommt an.
+
+Zusatzaufgabe: in der eigenen Matrix jeden Eintrag markieren, der von unten nach oben führt, und einen der drei Auswege zuordnen.
+
+### Offen
+
+- Nichts davon ist ausgeführt. Das Abholen mit `systemd-journal-remote` ist nur in der Handbuchseite nachgelesen.
+- Eine vierte Brücke ändert `@labor`, die Matrix und das Regelwerk „Notfall“ in `@reagieren`. **Vorschlag:** das Netz erst in `@ueberwachen` anlegen.
+- Der Alarm verlässt `wacht` per E-Mail. Dieser Weg nach draußen braucht in der neuen Zone eine eigene Regel.
+- Ob das Buch zwei Firewalls hintereinander als Regelwerk zeigt.
+
+### Quellen
+
+1. Debian: systemd-journal-remote(8), <https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-remote.socket.8.en.html>
+2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+
+---
+
+## 9. Türen, Schränke, Besucher: physische Sicherheit
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** Wenig. `@risiken` erwähnt den Serverraum unter der Wasserleitung und die Eingangstür, `@haeufige-angriffe` den verschlossenen Schrank, `@notfall` behandelt den Stromausfall mit einer USV. Datenträger verschlüsseln und vernichten ist abgedeckt. Wer an die Geräte herankommt und was Feuer und Wasser anrichten, steht nirgends.
+
+### Kern
+
+Im Katalog von Grundschutz++ gehören 75 der 1.014 Anforderungen zum Gebäudemanagement [1]. Für ein Büro mit zwölf Leuten bleiben fünf Fragen:
+
+| Frage | Einfache Maßnahme | Anforderung [1] |
+|---|---|---|
+| Wer kommt herein? | Besuch wird empfangen, begleitet und verabschiedet | GEB.3.2, GEB.3.3.3, SENS.8.7 |
+| Wer hat einen Schlüssel? | Liste mit Ausgabe und Rückgabe, einmal im Jahr zählen | GEB.7.1, GEB.7.3 |
+| Wer kommt an Server, Switch und Router? | abschließbarer Raum oder Schrank, der kein Abstellraum ist | GEB.6.2, GEB.6.3, GEB.9.7 |
+| Was liegt offen herum? | Bildschirm sperren, Papier und Datenträger wegschließen | SENS.8.1, SENS.8.2, GEB.8.1 |
+| Was tun Feuer, Wasser und Hitze? | Rauchmelder, kein Server unter Leitungen, Temperatur messen | GEB.10.1.2, GEB.10.2.5, GEB.10.3 |
+
+**Was ein Fremder in fünf Minuten kann:** ein Gerät an eine freie Netzwerkdose stecken, einen Router auf Werkseinstellungen zurücksetzen, eine Sicherungsplatte mitnehmen. Gegen das Erste hilft Technik, die das Buch schon hat: ungenutzte Dosen abschalten oder ins Gästenetz legen, 802.1X (beides `@hochschulnetz`). Gegen das Zweite hilft nur der Schrank, gegen das Dritte zusätzlich Verschlüsselung.
+
+**Oft vergessen**
+
+- Der Reinigungsdienst hat den Generalschlüssel und ist allein im Haus.
+- Der Drucker steht im Flur, und die Personalakte liegt darin.
+- Vom Gehweg aus lässt sich der Bildschirm lesen (GEB.2.3 verlangt Hör- und Sehschutz).
+- Fluchtwege und Brandschutz gehen vor. Eine Tür, die Einbrecher aufhält, darf niemanden einsperren.
+
+**Kameras** sind kein harmloser Zusatz. Sie zeichnen Menschen auf, und das ist ein Fall für `@datenschutz`.
+
+### Platz im Buch
+
+**Vorschlag:** ein kurzes Kapitel in Teil II nach `@arbeitsplaetze`, erzählt als Rundgang mit Schlüsselbund. Größere Vorhaben bekommen in `@hochschulnetz` einen Absatz zu Technikräumen und Verteilern. In den Kalender von `@notfall` kommen „Schlüssel zählen“ und „Rauchmelder prüfen“.
+
+### Übung und Nachweis
+
+1. Rundgang als Fremder, mit Erlaubnis der Leitung: Wie weit kommst du, ohne dass dich jemand anspricht? Vorher aufschreiben, was du erwartest.
+2. Jede freie Netzwerkdose ausprobieren. Erwartet: keine Adresse oder das Gästenetz.
+3. Schlüssel zählen und mit der Liste vergleichen.
+4. Nach Feierabend: Welche Bildschirme sind offen, was liegt im Drucker?
+
+### Offen
+
+- Brandschutz, Fluchtwege und Arbeitsstätten haben eigene Vorschriften. Sie sind nicht nachgesehen.
+- Regeln für Kameras am Arbeitsplatz und an der Tür (DSGVO, Betriebsrat) sind nicht nachgesehen.
+- Einbruchhemmende Türen, Tresore und Alarmanlagen: Das Buch kann Fragen für das Angebot liefern, aber keine Klassen empfehlen, solange die Normen nicht vorliegen.
+
+### Quellen
+
+1. BSI: Grundschutz++, Anwenderkatalog, Stand 18. Dezember 2026, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>
+
+---
+
+## 10. Dienstleister und Fernwartung
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@datenschutz` erklärt den Vertrag zur Auftragsverarbeitung, `@buero-cloud` die Fragen beim Einkaufen und Ausziehen, `@arbeitsplaetze` die Liste der Konten außer Haus. `@haeufige-angriffe` beschreibt den Umweg über den Lieferanten. `@wlan` hat eine Tabellenzeile zu Fernwartungsprogrammen, `@pf-betreiben` lässt mit `authpf` einen Techniker auf Zeit zu. `@vorgaben` sagt zur Lieferkette in NIS-2 selbst: „nur teilweise“. Es fehlt der Dienstleister als Ganzes: aussuchen, hereinlassen, beaufsichtigen, verabschieden.
+
+### Kern
+
+**Warum das wichtig ist.** Am 2. Juli 2021 nutzten Angreifer eine Lücke in Kaseya VSA, einem Programm, mit dem IT-Dienstleister die Rechner ihrer Kunden verwalten. Die Schadsoftware kam über genau das Werkzeug, dem die Rechner vertrauten. Sophos zählte damals über 70 betroffene Dienstleister und dahinter mehr als 350 Unternehmen [1].
+
+| Abschnitt | Was zu klären ist |
+|---|---|
+| **Aussuchen** | Was darf er sehen, was verwalten? Wer arbeitet für ihn (Unterauftrag)? |
+| **Vereinbaren** | Vorfälle unverzüglich melden, Meldeweg, Lücken beheben, Recht auf Prüfung, Daten zurückgeben und löschen [2] |
+| **Hereinlassen** | eigenes Konto je Person, zweiter Faktor, nur die nötigen Systeme |
+| **Beaufsichtigen** | jemand sieht zu, der Zugriff wird aufgezeichnet, einmal im Jahr wird die Liste geprüft |
+| **Verabschieden** | Zugänge am letzten Tag sperren, Unterlagen und Passwörter übergeben |
+
+Grundschutz++ verlangt für den letzten Punkt, die Berechtigungen bei Vertragsende unverzüglich zu deaktivieren (DLS.4.1.2) [2]. Die Geschichte vom vergessenen SSH-Schlüssel in `@schluessel-und-zertifikate` handelt davon.
+
+**Fernwartung: vier Wege**
+
+| Weg | Bewertung |
+|---|---|
+| Programm mit Zustimmung am Bildschirm | gut für einzelne Hilfe, danach beenden |
+| Programm mit dauerhaftem Zugang | ein zweiter Eingang am eigenen VPN vorbei; nur mit zweitem Faktor und nur, wo es nötig ist |
+| VPN in eine eigene Zone, von dort nur zu benannten Systemen | gut für regelmäßige Wartung |
+| freigegebener Port im Router | nein (`@wlan`) |
+
+Das BSI beschreibt dieselbe Richtung: Zugänge auf das Nötige beschränken und nach dem Zugriff trennen (OPS.1.2.5.A3), Mehr-Faktor-Anmeldung (A17), bei Externen zusehen und aufzeichnen (A19) [3].
+
+**Ein Zugang, der nur auf Zuruf offen ist,** passt zum Buch: Die Zone „Wartung“ hat Regeln in einem Anker, der im Normalfall leer ist. Jonas lädt ihn, wenn der Techniker anruft, und leert ihn danach. Laufende Verbindungen muss er eigens beenden, denn pf lässt sie sonst weiterlaufen.
+
+**Der Haken:** Ruft jemand an und sagt, er sei der Dienstleister, gilt die Rückrufregel aus `@arbeitsplaetze`.
+
+### Platz im Buch
+
+- **Teil II, `@arbeitsplaetze`** oder ein eigenes kurzes Kapitel: die fünf Abschnitte als Tabelle, dazu eine Vorlage mit zehn Fragen. **Vorschlag:** ein eigenes Kapitel, weil `@arbeitsplaetze` schon eines der längsten ist.
+- **`@vpn`**: die Zone „Wartung“ mit Anker und Ablaufdatum.
+- **`@vorgaben`**: In der Tabelle zu § 30 BSIG wird aus „nur teilweise“ ein Verweis.
+
+### Übung und Nachweis
+
+1. Alle Dienstleister auflisten, die ein Konto, einen Schlüssel oder ein Fernwartungsprogramm haben. Mit den Konten auf Server, Router und Cloud vergleichen. Erwartung: Mindestens einer steht nur auf einer Seite.
+2. Im Labor den Anker laden: `gast` spielt den Techniker und erreicht nur `web` auf Port 22.
+3. Anker leeren und Verbindungen beenden. Erwartet: Die offene Sitzung stirbt, eine neue kommt nicht zustande.
+
+### Offen
+
+- Der Anker für die Wartung ist nicht ausprobiert.
+- Wer als Dienstleister selbst unter NIS-2 fällt und was er seinen Kunden dann schuldet, ist nicht nachgesehen.
+- Aufzeichnen einer Sitzung betrifft auch den Datenschutz. Wie lange aufheben?
+- Zu Kaseya gibt es spätere und höhere Zahlen. Vor dem Schreiben den Abschlussbericht suchen.
+
+### Quellen
+
+1. Sophos: Kaseya VSA Supply-Chain Ransomware Attack, Juli 2021, <https://www.sophos.com/de-de/blog/kaseya-vsa-supply-chain-ransomware-attack>
+2. BSI: Grundschutz++, Anwenderkatalog, Stand 18. Dezember 2026, Gruppen BES.5 und DLS, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>
+3. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein OPS.1.2.5, Datei wie in Nr. 8
+
+---
+
+## 11. Container und Virtualisierung sicher betreiben
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@labor` vergleicht virtuelle Maschine und Container, rät zu Containern ohne Administratorrechte und stellt die verwundbare Anwendung in eine eigene Maschine. `@zentrale-anmeldung` ordnet den Proxmox-Host der Ebene 0 zu und legt persönliche Konten an, `@datensicherung` sichert ganze Maschinen. `@owasp` nennt Images als Teil der Lieferkette. Es fehlt der Betrieb: Woher kommen Images, wer aktualisiert sie, was darf ein Container, und von wo ist der Host erreichbar?
+
+### Kern
+
+**Was ein paar Schalter ändern.** Ausprobiert am 27. Dezember 2026 mit Docker 29.10 und Alpine 3.25. Podman kennt dieselben Schalter [1]:
+
+| Im Container | Voreinstellung | Eingeschränkt |
+|---|---|---|
+| Benutzer | root (0) | 1000 |
+| Programme verändern | geht | „Read-only file system“ |
+| Besitzer einer Datei ändern | geht | „Operation not permitted“ |
+| Sonderrechte (capabilities) | eine Auswahl | keine |
+| nach `/tmp` schreiben | geht | geht |
+
+Eingeschränkt heißt:
+
+```console
+$ podman run --read-only --tmpfs /tmp --cap-drop=all \
+    --security-opt no-new-privileges --user 1000:1000 \
+    --memory 128m --pids-limit 50 IMAGE
+```
+
+Nicht jede Anwendung startet so. Dann nimmt man einzelne Schalter zurück und schreibt auf, welche. `--privileged` hebt den Schutz fast ganz auf und ist keine Lösung.
+
+**Sechs Regeln für Container**
+
+1. Images nur aus bekannter Quelle und mit fester Version (SYS.1.6.A6) [2].
+2. Ein Image bekommt keine Updates von selbst. Neu holen und neu starten gehört in den Updateplan aus `@schwachstellen`. Podman kann das mit `AutoUpdate=registry` übernehmen [3].
+3. Keine Passwörter ins Image (SYS.1.6.A8). Podman reicht sie mit `--secret` hinein.
+4. Nur die Verzeichnisse einbinden, die gebraucht werden, wenn möglich nur lesend.
+5. Grenzen für Speicher und Prozesse, damit ein Container nicht alle anderen mitreißt.
+6. Ports an eine bestimmte Adresse binden. Ohne Adresse lauscht der Port auf allen [1].
+
+**Eine Falle bei der Host-Firewall.** Veröffentlicht Docker einen Port, wird der Verkehr umgeleitet, bevor ufw ihn sieht. Die Sperre in ufw wirkt dann nicht [4]. Der Nachweis von außen mit nmap findet das, der Blick in die Regeln nicht.
+
+**Der Host.** Wer ihn übernimmt, hat alle Maschinen.
+
+- Die Verwaltung (bei Proxmox Port 8006 und SSH) ist nur aus der Technikverwaltung erreichbar (SYS.1.5.A5) [2].
+- Die eingebaute Firewall von Proxmox ist nach der Installation aus. Vor dem Einschalten eine SSH-Verbindung offen halten und die eigenen Adressen in die Gruppe `management` eintragen, sonst droht die Aussperrung aus der Geschichte in `@pf-einrichten` [5].
+- Der Host selbst betreibt keine Anwendungen.
+- Eine Maschine mit Karten in zwei Zonen ist eine Brücke an der Firewall vorbei (SYS.1.5.A4) [2].
+- Zonen mit sehr verschiedenem Schutzbedarf auf demselben Host: eine Entscheidung, die aufgeschrieben gehört (SYS.1.5.A15) [2].
+
+### Platz im Buch
+
+**`@systeme-haerten`**, zwei neue Abschnitte nach „Die Host-Firewall auf Servern“. Wird das Kapitel zu lang, ein eigenes danach. `@labor` bleibt, wie es ist, und verweist darauf. Kubernetes gehört zu Nr. 6.
+
+### Übung und Nachweis
+
+1. Die Tabelle oben auf `web` mit Podman nachmessen.
+2. Den Juice Shop so eng wie möglich starten. Welche Schalter verträgt er?
+3. Einen Port einmal ohne und einmal mit Adresse veröffentlichen und beide von `admin` und `gast` aus messen.
+4. Port 8006 aus LAN, Gastnetz und DMZ prüfen. Erwartet: überall `filtered`.
+
+### Offen
+
+- Alles mit Podman auf Debian 13 wiederholen, auch ohne Administratorrechte. Ob Podman die Host-Firewall ebenso umgeht wie Docker, ist nicht geprüft.
+- Die Firewall von Proxmox ist nur nachgelesen.
+- Das Labor hat keinen Zugang zum Internet. Ein Image neu zu holen, geht dort nur über die Vorlage.
+
+### Quellen
+
+1. Debian: podman-run(1), <https://manpages.debian.org/trixie/podman/podman-run.1.en.html>
+2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine SYS.1.5 und SYS.1.6, Datei wie in Nr. 8
+3. Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
+4. Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
+5. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
+---
+
+## 12. nftables neben pf: jedes Beispiel auch für Linux
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@systeme-haerten` zeigt nftables auf einem einzelnen Server, mit einer Tabelle „pf und nft nebeneinander“. `@host-firewalls` behandelt `ufw` und `firewalld`. Die Firewall *zwischen* den Netzen gibt es nur mit pf. Es fehlen Weiterleitung, Adressübersetzung, veröffentlichte Dienste, Sperrlisten und der Betrieb mit nftables.
+
+### Kern
+
+**Welche Beispiele ein Gegenstück brauchen**
+
+| Beispiel mit pf | Kapitel | Gegenstück unter Linux |
+|---|---|---|
+| Regelwerk aus der Matrix | `@pf-einrichten` | Ketten `input` und `forward` mit `policy drop` |
+| Makros, Tabellen | `@pf-einrichten` | `define`, `set` |
+| `antispoof`, `urpf-failed` | `@pf-einrichten` | `fib saddr . iif oif missing drop` |
+| `nat-to`, `rdr-to` | `@pf-einrichten` | `masquerade` oder `snat`, `dnat` |
+| Regeln für IPv6 | `@pf-einrichten` | `table inet` für beide, ICMPv6 eigens erlauben |
+| Protokoll über `pflog0` | `@pf-betreiben` | `log prefix`, gelesen mit `journalctl -k` |
+| Zustände ansehen und beenden | `@pf-betreiben`, `@reagieren` | `conntrack -L`, `conntrack -D` |
+| zu viele Verbindungen sperren | `@pf-betreiben` | `limit rate over` und ein `set` mit Ablaufzeit |
+| Anker | `@pf-betreiben`, `@hochschulnetz` | eigene Ketten, `include` |
+| `authpf` | `@pf-betreiben` | kein direktes Gegenstück gefunden |
+| zwei Firewalls mit CARP und `pfsync` | `@pf-betreiben` | `keepalived` und `conntrackd` |
+| `max-mss` im Tunnel | `@vpn` | `tcp option maxseg size set rt mtu` |
+| Regelwerk „Notfall“ | `@reagieren` | zweite Datei, danach `conntrack -D` |
+
+**Die Matrix aus `@firewalls-planen`, übersetzt:**
+
+```text
+flush ruleset
+define lan  = "vio0"
+define gast = "vio1"
+define web  = 10.10.30.10
+
+table inet fw {
+  chain eingang_pruefen {
+    type filter hook prerouting priority raw; policy accept;
+    iif "lo" accept
+    fib saddr . iif oif missing drop
+  }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    iif "lo" accept
+    iifname $lan ip saddr 10.10.10.0/24 ip daddr 10.10.10.1 tcp dport 22 accept
+    icmp type echo-request accept
+    limit rate 5/minute log prefix "gesperrt: "
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    iifname $lan ip saddr 10.10.10.0/24 ip daddr $web tcp dport { 22, 3000 } accept
+    iifname $gast ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
+    limit rate 5/minute log prefix "gesperrt: "
+  }
+}
+```
+
+Ausprobiert am 27. Dezember 2026 mit nftables 1.0.9 in vier Netzwerk-Namensräumen auf einem Rechner. Ohne Regeln war alles offen, danach kam die erwartete Nachweistabelle heraus:
+
+| Von | Firewall 22 / 3000 | `admin` 22 / 3000 | `gast` 22 / 3000 | `web` 22 / 3000 |
+|---|---|---|---|---|
+| `admin` | open / filtered | – | filtered / filtered | open / open |
+| `gast` | filtered / filtered | filtered / filtered | – | filtered / open |
+| `web` | filtered / filtered | filtered / filtered | filtered / filtered | – |
+
+**Worin sich beide unterscheiden**
+
+1. **Reihenfolge.** Bei pf gewinnt die letzte passende Regel, außer bei `quick`. Bei nftables entscheidet die erste. Wer Regeln eins zu eins überträgt, dreht ihre Bedeutung um.
+2. **`accept` gilt nur für die eigene Kette.** Eine spätere Kette am selben Haken (hook) darf das Paket noch verwerfen. `drop` gilt sofort und endgültig [1]. Im Versuch sperrte eine zweite Tabelle mit `policy drop` die erlaubte Verbindung, und eine zweite Tabelle mit `accept` öffnete nichts. Das ist wichtig, wenn Docker oder `firewalld` eigene Tabellen anlegen.
+3. **Antworten.** pf merkt sich erlaubte Verbindungen und lässt Antworten durch. Bei nftables steht dafür eine Zeile mit `ct state` in jeder Kette.
+4. **An die Firewall oder durch sie hindurch.** pf sieht ein weitergeleitetes Paket zweimal, einmal herein und einmal hinaus. nftables trennt nach Ziel: `input` für die Firewall selbst, `forward` für alles dazwischen.
+5. **Neu laden beendet nichts.** Eine offene Verbindung lief im Versuch nach strengeren Regeln weiter, neue wurden gesperrt. Beendet werden alte Verbindungen eigens, wie bei pf.
+6. **`flush ruleset` leert auch die Sperrliste.** Eine von Hand gesperrte Adresse war nach dem Neuladen wieder frei. Sperrlisten gehören in eine Datei, die mitgeladen wird.
+7. **Die Rettungsleine aus `@systeme-haerten` passt hier nicht.** `nft flush ruleset` öffnet auf einer Firewall alle Wege zwischen den Netzen. Zurück geht es nur mit der vorigen Datei.
+
+**Welches Linux?** Entschieden von Ralf am 27. Dezember 2026: Alpine Linux ist das Gegenstück zu OpenBSD, und Debian wird ebenfalls gezeigt. Ein Linux, das OpenBSD ganz entspricht, gibt es nicht (Nr. 13).
+
+| | Alpine Linux | Debian (stable) |
+|---|---|---|
+| Nähe zu OpenBSD | klein, wenige Teile, Programme mit Speicherschutz übersetzt [2] | größer, dafür schon im Labor |
+| Updates | rund zwei Jahre je Ausgabe, 3.25 bis 1. November 2028 [3] | Debian 13 bis 9. August 2028, danach LTS bis 30. Juni 2030 [4] |
+| Pakete | `nftables` in `main`; `keepalived` in `community`, nur bis zur nächsten Ausgabe versorgt [3, 5] | `nftables`, `keepalived` und `conntrackd` alle in `main` |
+| Betrieb aus dem Arbeitsspeicher | eingebaut (diskless) [2] | nur mit eigener Arbeit |
+| Dienste einzäunen | OpenRC, wenige Schalter | systemd, viele Schalter |
+
+**Umsetzung:** Die Beispiele laufen auf Alpine, weil es OpenBSD im Aufbau am nächsten kommt. Das Regelwerk ist auf Debian dasselbe. Wo sich etwas unterscheidet, stehen beide nebeneinander: Installation, Ort der Datei, Start des Dienstes, Updates. Für Debian sprechen die längere Versorgung, die Schalter von systemd aus Nr. 13 und dass das Labor es schon benutzt.
+
+### Platz im Buch
+
+**Vorschlag:** pf bleibt der Hauptweg. In `@pf-einrichten` und `@pf-betreiben` steht nach jedem Beispiel ein Kasten „Dasselbe mit nftables“. Den Einstieg in Ketten und Haken bekommt ein kurzer Abschnitt nach „Wie pf denkt“. `@vpn`, `@hochschulnetz` und `@reagieren` bekommen nur die Regeln, die sich unterscheiden. Die Alternative ist ein eigenes Kapitel nach `@pf-betreiben`. Es stört den Lesefluss weniger, reißt Beispiel und Gegenstück aber auseinander.
+
+### Übung und Nachweis
+
+1. Eine zweite Firewall `fw2` mit Alpine anlegen und `fw` ausschalten. Dieselbe Nachweistabelle muss herauskommen. Danach dasselbe Regelwerk auf Debian laden und noch einmal messen.
+2. Die Zeile mit `ct state` in `forward` löschen. Was geht noch, und warum?
+3. Eine zweite Tabelle mit `policy drop` laden und den Fehler nur mit `nft list ruleset` finden.
+
+### Offen
+
+- Kasten neben jedem Beispiel oder eigenes Kapitel.
+- Der Versuch lief auf Ubuntu 24.04 und weder auf Alpine noch auf Debian. Regeln für NAT, `maxseg` und die automatische Sperre sind nur auf Schreibfehler geprüft (`nft -c`). IPv6, `keepalived` und `conntrackd` sind nicht ausprobiert.
+- Ob `@glossar` und die Figuren in `@pf-einrichten` eine zweite Fassung brauchen.
+
+### Quellen
+
+1. nftables: Dokumentation der Anweisungen, Abschnitt „Verdict statement“, <https://git.netfilter.org/nftables/tree/doc/statements.txt>, gelesen in der Kopie bei CentOS
+2. Alpine Linux: Overview, <https://wiki.alpinelinux.org/wiki/Alpine_Linux:Overview>
+3. Alpine Linux: Releases, <https://alpinelinux.org/releases/>
+4. Debian 13, <https://www.debian.org/releases/trixie/>
+5. Alpine-Pakete: nftables, <https://pkgs.alpinelinux.org/package/v3.24/main/armv7/nftables>, und keepalived, <https://pkgs.alpinelinux.org/package/v3.24/community/x86_64/keepalived>
+
+---
+
+## 13. Das System unter der Firewall: was OpenBSD mitbringt und Linux dir überlässt
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@pf-einrichten` benutzt OpenBSD, begründet die Wahl aber nicht. `@systeme-haerten` nennt es „schon sparsam eingerichtet“, erwähnt AppArmor und SELinux in einer Zeile und `systemd-analyze security` in einem Satz. `pledge` und `unveil` kommen nicht vor.
+
+### Kern
+
+**Wie OpenBSD entsteht**
+
+- **Ein Ganzes.** Kernel und Grundsystem (base system) gehören zusammen und werden gemeinsam aktuell gehalten [1]. pf ist ein Teil davon, ebenso OpenSSH [2]. Eine Linux-Distribution setzt Kernel, Bibliotheken und Programme aus vielen Projekten zusammen.
+- **Ständige Durchsicht.** Seit 1996 liest eine Gruppe von meist sechs bis zwölf Leuten den Code Datei für Datei. Sie sucht einfache Fehler, denn aus manchem wird später eine Lücke [3].
+- **Sicher ab Werk (secure by default).** Nicht benötigte Dienste sind aus [3].
+- **Schutz ohne Schalter.** Speicher ist entweder beschreibbar oder ausführbar (W^X), Adressen sind zufällig verteilt, und Dienste laufen in getrennten Teilen mit wenig Rechten [2].
+- **Kurze Versorgung.** Etwa alle sechs Monate erscheint eine Ausgabe [1], und nur die zwei neuesten bekommen Korrekturen [4]. Wer nicht aktualisiert, verliert den Vorteil.
+
+**Zwei Grenzen gehören dazu.** Nachinstallierte Pakete durchlaufen diese gründliche Prüfung nicht [5]. Und eine Durchsicht findet nicht jeden Fehler.
+
+**Programme, die sich selbst einsperren.** Mit `pledge` verspricht ein Programm, was es noch tun wird, etwa nur lesen und rechnen. Bricht es das Versprechen, beendet der Kernel es. Zurücknehmen lässt sich das Versprechen nicht [6]. Mit `unveil` nennt es die Pfade, die es braucht, und der Rest des Dateisystems ist für das Programm nicht mehr da [7]. Übernimmt ein Angreifer das Programm, steckt er im selben Käfig.
+
+Das gilt für viele Programme des Grundsystems, aber nicht für alle. Bei der Einführung in OpenBSD 5.9 waren es 453 von 707 [8]. Auf dem Rechner eines Entwicklers liefen 2023 86 Prozent der Prozesse mit `pledge` und 39 Prozent mit `unveil` [9].
+
+**Was du unter Linux selbst tust**
+
+| OpenBSD | Linux | Wer kümmert sich? |
+|---|---|---|
+| `pledge` | seccomp: Der Kernel lässt nur bestimmte Systemaufrufe zu | das Programm oder du, über `SystemCallFilter=` in systemd |
+| `unveil` | Landlock, seit Linux 5.13 [10] | das Programm; von außen `ProtectSystem=`, `ProtectHome=` |
+| getrennte Rechte in Diensten | eigener Benutzer je Dienst, `CapabilityBoundingSet=`, `NoNewPrivileges=` [11] | du, je Dienst |
+| – | AppArmor oder SELinux: Regeln je Programm von außen | die Distribution, soweit es Profile gibt |
+| Dienste ab Werk aus | wenige Pakete, `ss -tulpn` durchsehen | du |
+| `syspatch` | automatische Updates | du schaltest sie ein und prüfst sie |
+
+**So geht es, in dieser Reihenfolge**
+
+1. **Weniger installieren.** Was fehlt, braucht keinen Käfig.
+2. **Sicherheitsupdates automatisch,** mit einem festen Termin für den Neustart, denn einen neuen Kernel gibt es erst danach.
+3. **AppArmor oder SELinux eingeschaltet lassen.** Bei Debian ist AppArmor seit Version 10 ab Werk an [12].
+4. **Dienste einzäunen,** zuerst die, die aus dem Netz erreichbar sind:
+
+   ```text
+   # /etc/systemd/system/DIENST.service.d/zaun.conf
+   [Service]
+   NoNewPrivileges=yes
+   ProtectSystem=strict
+   ProtectHome=yes
+   PrivateTmp=yes
+   PrivateDevices=yes
+   ProtectKernelTunables=yes
+   ProtectKernelModules=yes
+   ProtectControlGroups=yes
+   CapabilityBoundingSet=
+   RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+   MemoryDenyWriteExecute=yes
+   SystemCallArchitectures=native
+   SystemCallFilter=@system-service
+   ```
+
+   Danach den Dienst neu starten und benutzen. Was er schreiben muss, gibt `ReadWritePaths=` frei. Was er zu Recht braucht, nimmt man einzeln zurück und schreibt auf, warum.
+5. **Kernel-Einstellungen mit `sysctl`,** sparsam und jede begründet. Lange Listen aus dem Netz schalten gern etwas ab, das eine Firewall braucht, zum Beispiel die Weiterleitung.
+6. **Nachmessen** mit `systemd-analyze security` und mit nmap von außen.
+
+**Ausprobiert** am 27. Dezember 2026:
+
+- `systemd-analyze security --offline=true` (systemd 255) gab einem Dienst, der nur einen eigenen Benutzer hatte, 9.0 „UNSAFE“, mit den Zeilen oben 3.0 „OK“. Die Zahl zählt Schalter. Ob der Dienst noch läuft oder sicher ist, sagt sie nicht.
+- Ein kleines Programm sperrte sich mit seccomp den Aufruf `socket` und rief ihn dann auf. Der Kernel beendete es mit „Bad system call“, ähnlich wie bei `pledge`.
+- Dasselbe Programm erlaubte sich mit Landlock nur `/usr/share`. `/etc/passwd` meldete danach „Permission denied“, `/usr/share` ging noch auf.
+
+**Der Unterschied bleibt.** Bei OpenBSD baut der Entwickler den Käfig, der das Programm kennt, und er kommt mit jedem Update mit. Unter Linux baust du ihn oft von außen, rätst, was das Programm braucht, und pflegst ihn selbst. Weggelassen wird er meist dort, wo etwas nicht auf Anhieb lief.
+
+**Was das für Nr. 12 heißt.** Das Buch zeigt beide Wege. Die Schalter aus Schritt 4 gehören zu systemd, also zu Debian. Alpine startet Dienste mit OpenRC. Dessen `supervise-daemon` kann Benutzer, Capabilities, `no-new-privs` und `chroot` setzen, kennt laut Handbuch aber keinen Filter für Systemaufrufe und kein schreibgeschütztes Dateisystem [13]. AppArmor muss man dort selbst installieren und beim Start des Kernels einschalten [14]. Alpine ist von sich aus kleiner, Debian lässt sich mit weniger eigener Arbeit einzäunen. Auf einer Firewall mit nur SSH und nftables wiegt das wenig, auf einem Server mit vielen Diensten mehr.
+
+### Platz im Buch
+
+- **`@pf-einrichten`**, kurzer Abschnitt vor „Wie pf denkt“: warum OpenBSD, wie es entsteht, die zwei Grenzen.
+- **`@systeme-haerten`**, neuer Abschnitt nach „Besonderheiten der Systeme“: `pledge` und `unveil`, die Tabelle, die sechs Schritte. Nr. 11 will in dasselbe Kapitel. Kommen beide, wird ein eigenes Kapitel über das Einzäunen von Diensten und Containern sinnvoll.
+- **`@glossar`**: pledge, unveil, seccomp, Landlock.
+
+### Übung und Nachweis
+
+1. Auf `fw` mit `ps -ax -o stat,command` nachsehen, welche Prozesse mit `pledge` (`p`) und `unveil` (`U`) laufen.
+2. Auf `web` einen Dienst vor und nach dem Einzäunen mit `systemd-analyze security` messen.
+3. Gegenprobe: Der Dienst arbeitet noch, kann aber nicht mehr nach `/etc` schreiben.
+4. Zu weit gehen: `AF_INET` streichen, den Fehler mit `journalctl -u DIENST` finden und zurücknehmen.
+
+### Offen
+
+- Kein echter Dienst wurde mit den Zeilen aus Schritt 4 betrieben. Auf Debian 13 und auf OpenBSD ist nichts davon ausgeführt.
+- Ob Debian 13 automatische Updates schon bei der Installation einschaltet, ist nicht geprüft.
+- AppArmor-Profile selbst zu schreiben, wäre ein eigenes Thema. **Vorschlag:** weglassen und nur vorhandene Profile benutzen.
+
+### Quellen
+
+1. OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
+2. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
+3. OpenBSD: Security, <https://www.openbsd.org/security.html>
+4. OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>
+5. OpenBSD FAQ: Package Management, <https://www.openbsd.org/faq/faq15.html>
+6. OpenBSD: pledge(2), <https://man.openbsd.org/pledge.2>
+7. OpenBSD: unveil(2), <https://man.openbsd.org/unveil.2>
+8. OpenBSD 5.9, <https://www.openbsd.org/59.html>
+9. Alexander Bluhm: Vortrag auf der EuroBSDCon 2023, <https://www.openbsd.org/papers/eurobsdcon2023-bluhm-mitigations.pdf>
+10. Linux-Kernel: Landlock, <https://docs.kernel.org/userspace-api/landlock.html>
+11. Debian: systemd.exec(5), <https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html>
+12. Debian 10: Release Notes, Abschnitt 2.2.2, <https://www.debian.org/releases/buster/amd64/release-notes>
+13. OpenRC: supervise-daemon(8), <https://manpages.debian.org/trixie/openrc/supervise-daemon.8.en.html>
+14. Alpine Linux: AppArmor, <https://wiki.alpinelinux.org/wiki/AppArmor>
