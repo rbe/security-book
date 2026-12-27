@@ -5,7 +5,8 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 - **Learning goal:** Nach diesem Kapitel weißt du, wer deine geteilten Bilder sehen kann, und hast
   eine Freigabe nachweislich beendet. Außerdem hast du ein Unternehmen gefragt, was es über dich
   gespeichert hat.
-- **Prerequisites:** Kapitel @ein-passwort. One hour, and up to a month for the company's answer.
+- **Prerequisites:** Kapitel @ein-passwort. Du brauchst Telefon oder Rechner und eine Stunde. Auf
+  die Antwort des Unternehmens wartest du bis zu einem Monat.
 - **Box "Zum Stand":** follows Verbraucherzentrale, klicksafe, BfDI and Google; not tried with real
   accounts; no legal advice.
 
@@ -38,11 +39,14 @@ and Lena's music teacher now knows the photo of her first day at school. Nobody 
   „Drei Quellen ergeben zusammen ein ziemlich genaues Bild. Bei jeder hilft etwas anderes.“
 
 ## Exercise
+Part B: share a photo of a plant, open the link in a private window, end the share, open it again,
+and check that the photo is still in the own account. Part D: send the request, date in the
+calendar.
+
 - Teil A: Dich selbst suchen (10 Minuten)
-- Teil B: Der Beweis (15 Minuten): share a photo of a plant, open the link in a private window, end
-  the share, open it again, and check that the photo is still in the own account
+- Teil B: Der Beweis (15 Minuten)
 - Teil C: Alte Schlüssel einsammeln (15 Minuten)
-- Teil D: Fragen (15 Minuten): send the request, date in the calendar
+- Teil D: Fragen (15 Minuten)
 
 ## Take care
 - If the link asks for a login in the first step, the proof is worthless.
@@ -53,9 +57,15 @@ and Lena's music teacher now knows the photo of her first day at school. Nobody 
 Cookie (cookie), Werbe-ID (advertising ID), Auskunft (right of access)
 
 ## Sources
-- Google: Dateien in Google Drive freigeben; Datenschutzeinstellungen für geteilte Alben; Privacy Hub
-  für Gemini-Apps
-- klicksafe: Datenschutz, Tipps für Eltern; Kinder sind kein Content
-- Verbraucherzentrale: Cookies; App-Tracking abschalten; KI-Chatbots im Überblick; Briefvorlagen
-- BfDI: Recht auf Auskunft; Beschwerde bei den Aufsichtsbehörden
-- DSGVO, Art. 12 and 21
+- Google Drive-Hilfe: Dateien in Google Drive freigeben, abgerufen am 24. Dezember 2026, <https://support.google.com/drive/answer/2494822?hl=de-CH&co=GENIE.Platform%3DAndroid>
+- Google Fotos-Hilfe: Datenschutzeinstellungen für geteilte Alben, abgerufen am 24. Dezember 2026, <https://support.google.com/photos/answer/9789702?hl=de>
+- klicksafe: Datenschutz, Tipps für Eltern, abgerufen am 24. Dezember 2026, <https://www.klicksafe.de/fileadmin/cms/download/Material/klicksafe_Datenschutz_Flyer_09_rz_ANSICHT.pdf>
+- klicksafe: Kinder sind kein Content, Tipps für Eltern, abgerufen am 24. Dezember 2026, <https://www.klicksafe.de/fileadmin/cms/download/Material/Kinder_sind_kein_Content_Flyer_klicksafe.pdf>
+- Verbraucherzentrale: Cookies kontrollieren und verwalten, Stand 27. Mai 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/cookies-kontrollieren-und-verwalten-so-gehts-11996>
+- Verbraucherzentrale: Android und iOS, App-Tracking abschalten, Stand 2. März 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/apps-und-software/android-und-ios-apptracking-abschalten-59791>
+- Verbraucherzentrale: KI-Chatbots im Überblick, Stand 23. September 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/apps-und-software/kichatbots-im-ueberblick-was-sie-ueber-chatgpt-gemini-copilot-wissen-sollten-89125>
+- Google: Privacy Hub für Gemini-Apps, abgerufen am 24. Dezember 2026, <https://support.google.com/gemini/answer/13594961?hl=de>
+- BfDI: Das Recht auf Auskunft (Art. 15 DSGVO), abgerufen am 24. Dezember 2026, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Betroffenenrechte/Betroffenenrechte_Auskunftsrecht.html>
+- Verbraucherzentrale: Gespeicherte Daten erfragen, korrigieren oder löschen lassen, Briefvorlagen, Stand 6. Mai 2026, <https://www.verbraucherzentrale.de/musterbriefe/digitale-welt/datenschutz-35853>
+- Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung), Art. 12 Abs. 3 und Art. 21 Abs. 2 und 3, <https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu>
+- BfDI: Beschwerde über Datenschutzverstöße bei den Aufsichtsbehörden, abgerufen am 24. Dezember 2026, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/BeschwerdeBeiDatenschutzbehoereden.html>

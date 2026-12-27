@@ -5,8 +5,9 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
 - **Learning goal:** Nach diesem Kapitel hält sich dein Rechner selbst aktuell, fremde Programme
   kommen nicht ohne dich hinein, und ein Dieb kann mit dem Gerät wenig anfangen. Das alles hast
   du nachgesehen.
-- **Prerequisites:** Kapitel @ein-passwort. An own computer with Windows or macOS and an evening. Not
-  a company device.
+- **Prerequisites:** Kapitel @ein-passwort, denn du brauchst deinen Passwortmanager. Dazu einen
+  eigenen Rechner mit Windows oder macOS und einen Abend. Gehört das Gerät deiner Firma, lies nur
+  mit. Dort entscheidet, wer es verwaltet.
 - **Box "Zum Stand":** follows the BSI, Microsoft and Apple; not run on a private computer.
 
 ## Opening scene
@@ -34,11 +35,14 @@ for school by clicking "Weiter" three times. Now there is a new start page, and 
   „Ein Programm, das sich einbauen will, muss an der Passwortabfrage vorbei. Dort sitzt du.“
 
 ## Exercise
-- Teil A: Nachsehen (15 Minuten): table before and after
+Part A: table before and after. Part C: start an installation from the everyday account, expect the
+password question, cancel. Counter-check: document, website and mail still work. Part D: remove
+unused programs.
+
+- Teil A: Nachsehen (15 Minuten)
 - Teil B: Ändern (45 Minuten)
-- Teil C: Der Beweis (10 Minuten): start an installation from the everyday account, expect the
-  password question, cancel. Counter-check: document, website and mail still work.
-- Teil D: Aufräumen (15 Minuten): remove unused programs
+- Teil C: Der Beweis (10 Minuten)
+- Teil D: Aufräumen (15 Minuten)
 
 ## Take care
 - Whoever downgrades the only administrator locks themselves out.
@@ -52,6 +56,8 @@ Update, Administratorkonto (administrator account), Virenschutz (antivirus),
 Geräteverschlüsselung (device encryption), Wiederherstellungsschlüssel (recovery key)
 
 ## Sources
-- BSI: Wichtige Softwareupdates; Benutzerkonten
-- Microsoft: Windows 10 Extended Security Updates; Device Encryption in Windows
-- Verbraucherzentrale: Support für Windows 10 endet
+- BSI: Wichtige Softwareupdates, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Updates-Browser-Open-Source-Software/Wichtige-Softwareupdates/wichtige-softwareupdates_node.html>
+- Microsoft: Windows 10 Extended Security Updates, abgerufen am 24. Dezember 2026, <https://www.microsoft.com/en-ie/windows/extended-security-updates>
+- Verbraucherzentrale: Support für Windows 10 endet, Stand 15. Dezember 2025 (nennt noch Oktober 2026 als Ende der verlängerten Updates, Microsoft hat die Frist danach verschoben), <https://www.verbraucherzentrale.de/wissen/digitale-welt/apps-und-software/support-fuer-windows-10-endet-das-muessen-sie-wissen-105980>
+- BSI: Benutzerkonten, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Basisschutz-fuer-Computer-Mobilgeraete/Basisschutz-fuer-Computer/Benutzerkonten/benutzerkonten_node.html>
+- Microsoft: Device Encryption in Windows, <https://support.microsoft.com/help/4502379/windows-10-device-encryption>
