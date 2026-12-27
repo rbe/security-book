@@ -31,10 +31,11 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
 | 14 | [Online verkaufen, ohne dass der Shop die Kunden kennt](#14-online-verkaufen-ohne-dass-der-shop-die-kunden-kennt) | ausgearbeitet | Teil III: neues Kapitel nach dem Webproxy (Nr. 5 und 7) |
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
+| 16 | [Netzzonen planen](#16-netzzonen-planen-was-trennen-und-warum) | ausgearbeitet | Teil III: `@firewalls-planen`, direkt vor Nr. 8; Teil II: `@wlan` |
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil `@ueberwachen` die Regel schon anwendet, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. 16 und 8 gehören zusammen, 16 zuerst: Erst stehen die Zonen fest, dann die Richtung. Danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf.
 
 ## Eingang
 
@@ -1249,3 +1250,108 @@ Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt d
 6. Datenschutzkonferenz: Datenminimierung im Online-Handel, Beschluss vom 24. März 2022, <https://www.datenschutzkonferenz-online.de/media/dskb/20222604_beschluss_datenminimierung_onlinehandel.pdf>
 7. Europäischer Datenschutzausschuss: Recommendations 2/2025, <https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/recommendations-22025-legal-basis-requiring_en>
 8. § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>; § 14b UStG, <https://www.gesetze-im-internet.de/ustg_1980/__14b.html>
+---
+
+## 16. Netzzonen planen: was trennen, und warum?
+
+*Nachgesehen am 27. Dezember 2026.*
+
+**Was das Buch schon sagt.** `@firewalls-planen` fragt „Was passiert, wenn dieses Gerät übernommen wird?“, schlägt fünf Zonen für ein kleines Büro vor und rät, mit wenigen zu beginnen. `@hochschulnetz` ordnet zuerst Daten und Anwendungen nach Schutzbedarf und leitet daraus elf Zonen ab. `@wlan` trennt Gäste und Geräte ohne Updates. Es fehlt der Weg dazwischen: Nach welchen Merkmalen trennt man, in welcher Reihenfolge, und wann lohnt eine weitere Zone nicht mehr?
+
+**Eigenes Thema oder Teil von Nr. 8?** Eigenes. Hier geht es darum, *welche* Zonen es gibt. Nr. 8 sagt danach, wer zwischen ihnen eine Verbindung beginnen darf. Im Buch stehen beide nacheinander.
+
+### Kern
+
+**Wozu überhaupt trennen?** Eine Zone verhindert den Einbruch nicht. Sie begrenzt, wie weit er kommt, und an der Grenze sieht man ihn. Im selben Netz geht der Verkehr an der Firewall vorbei.
+
+**Sechs Fragen an jedes Gerät**
+
+| Frage | Trennen, wenn … | Beispiel im Büro |
+|---|---|---|
+| **Wer erreicht es?** | es aus dem Internet erreichbar ist | Webserver in die DMZ |
+| **Wie schlimm wäre es?** | der Schutzbedarf deutlich höher ist als beim Rest | Personalakten |
+| **Wer verwaltet es?** | jemand anderes darüber bestimmt | Geräte der Gäste, Anlage des Heizungsbauers |
+| **Bekommt es Updates?** | nein, oder nicht mehr | Kamera, alter Messrechner |
+| **Was öffnet es?** | es andere Systeme steuert | Proxmox, Switches, zentrale Anmeldung |
+| **Was muss einen Einbruch überleben?** | man es danach braucht | Datensicherung, Protokolle |
+
+Gleiche Antworten: eine Zone. Verschiedene Antworten: prüfen, ob eine Grenze lohnt. Die letzten beiden Fragen werden am häufigsten vergessen und bringen am meisten.
+
+**Was das BSI verlangt.** Das Kompendium nennt als Mindestmaß internes Netz, DMZ und Außenanbindung (NET.1.1.A4). Arbeitsplätze und Server gehören in verschiedene Segmente, Gäste in ein eigenes (A5). In einem Segment stehen nur Geräte mit ähnlichem Sicherheitsniveau (A6). Verwaltung soll getrennt sein (A21), und unterschiedlicher Schutzbedarf auch. Geht das nicht, zählt der höchste im Segment (A23) [1]. Grundschutz++ nennt dazu eigens Management-Netz (ARCH.2.2.7), Testumgebung (ARCH.2.2.8) und Drucker (ARCH.2.2.10). Die Trennung bis auf das einzelne Gerät (Mikrosegmentierung, ARCH.2.3) steht dort nur für erhöhten Schutz [2].
+
+**Der Weg in sieben Schritten**
+
+1. **Liste.** Alle Geräte aus dem Bestandsverzeichnis (`@nmap`), dazu Cloud-Dienste und Fernzugänge.
+2. **Sechs Fragen** je Gerät beantworten.
+3. **Gruppen bilden** und benennen, nach der Aufgabe und nicht nach dem Stockwerk.
+4. **Wege sammeln.** Wer muss mit wem reden? Zwei Gruppen, die ständig alles miteinander austauschen, sind vielleicht eine.
+5. **Einbruch durchspielen.** Je Gruppe ein Gerät als übernommen annehmen und den Wegen folgen, auch über mehrere Stationen.
+6. **Teilen oder zusammenlegen,** bis kein einzelner Einbruch das Büro lahmlegt und jemand die Regeln noch pflegen kann.
+7. **Festhalten:** je Zone Zweck, Zuständige, was hineindarf und warum es sie gibt. Danach Matrix und Nachweis wie in `@firewalls-planen`.
+
+**Durchgerechnet** am 27. Dezember 2026 mit einem kleinen Skript für ein erfundenes Büro mit 26 Geräten: zwölf Arbeitsplätze, ein Rechner für die Verwaltung, Dateiserver, Datensicherung, zwei Drucker, drei Kameras, Webserver, fünf Geräte von Gästen. Gezählt sind die Geräte, die von einem übernommenen aus erreichbar sind, notfalls über mehrere Stationen:
+
+| Aufteilung | Felder der Matrix | von einer Kamera | von einem Arbeitsplatz | Sicherung vom Arbeitsplatz erreichbar? |
+|---|---|---|---|---|
+| ein Netz für alles | 0 | 25 | 25 | ja |
+| nur Gäste getrennt | 2 | 20 | 20 | ja |
+| fünf Zonen wie in `@firewalls-planen` | 20 | 4 | 20 | **ja** |
+| sieben: dazu Verwaltung und Datensicherung | 42 | 4 | 18 | **nein** |
+| acht: dazu Drucker und Kameras getrennt | 56 | 2 | 15 | nein |
+
+- Das Gastnetz allein hilft gegen Gäste und gegen sonst nichts.
+- Fünf Zonen halten die Kamera auf, aber nicht den Arbeitsplatz, und dort beginnt der Angriff mit dem Mailanhang. Der Rechner für die Verwaltung steht im selben Netz, und die Sicherung steht bei den Servern.
+- Zwei weitere Zonen nehmen dem Angreifer die Datensicherung. Die Zahl der Geräte sinkt kaum, der Schaden sehr.
+- Die achte Zone bringt wenig und kostet 14 weitere Felder. **Hier würde das Büro aufhören.**
+
+Die Rechnung nimmt an, dass jeder erlaubte Weg zur Übernahme genügt. Das ist absichtlich zu streng. Sie zeigt Unterschiede zwischen Plänen und keine Wahrscheinlichkeiten.
+
+**Wann eine Zone mehr schadet als nützt**
+
+- Niemand pflegt ihre Regeln. Nach einem Jahr steht dort „alles erlaubt“.
+- Zwischen ihr und der Nachbarzone ist ohnehin fast alles offen.
+- Ein Gerät steht mit zwei Anschlüssen in beiden Zonen und überbrückt sie.
+- Der Name der Zone beruhigt, aber keiner hat nachgemessen.
+
+Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-firewalls`), Geräte im WLAN voneinander trennen (`@wlan`) oder den Dienst abschalten.
+
+**Vier Denkfehler,** angelehnt an die Liste der australischen Behörde ASD [3]:
+
+1. Der Plan ist nicht das Netz. Die Leitung des Dienstleisters und das Testgerät stehen nicht darin.
+2. „Er ist im LAN, also darf er“ ist kein Grund. Die Zone ersetzt keine Anmeldung.
+3. Die gemeinsame Verwaltung verbindet alles, was man getrennt hat. Sie ist selbst eine Zone, und zwar die wichtigste.
+4. Ein erlaubter Weg ist kein sicherer Weg. Er ist der Teil, den man überwachen muss.
+
+**VLAN oder eigenes Kabel?** Für ein Büro genügen VLANs, wenn die Switches richtig eingestellt sind (`@hochschulnetz`). Bei sehr hohem Schutzbedarf rät das BSI davon ab (NET.1.1.A36) [1]. Auch ein Proxmox-Host, auf dem alle Zonen liegen, ist eine gemeinsame Stelle, siehe Nr. 11.
+
+**Einführen, ohne den Betrieb zu stoppen.** Mit der Zone beginnen, die am meisten bringt und am wenigsten stört: Gäste, dann Geräte ohne Updates, dann Datensicherung und Verwaltung, zuletzt Server und Arbeitsplätze. Vor jedem Umzug mitschneiden, wer mit dem Gerät spricht. ASD nennt alte und aus dem Internet erreichbare Systeme als frühe Kandidaten [4].
+
+**Ein Beispiel aus dem Buch:** `wacht` in `@ueberwachen`. Frage 6 trifft zu, denn Protokolle braucht man nach dem Einbruch. Deshalb hat die Sammelstelle eine eigene Zone, obwohl dort nur ein Rechner steht.
+
+### Platz im Buch
+
+- **`@firewalls-planen`**, Ausbau von „Schritt 1: Zonen festlegen“: die sechs Fragen, das Durchspielen, die Tabelle. Danach folgt Nr. 8. Wird das Kapitel zu lang, werden beide zusammen ein eigenes Kapitel davor.
+- **Fünf oder sieben Zonen?** Die Tabelle für das kleine Büro bekäme zwei Zeilen dazu, Verwaltung und Datensicherung. **Vorschlag:** ja, mit dem Hinweis, dass man mit weniger anfangen darf.
+- **`@wlan`** (Teil II): ein Kasten mit den sechs Fragen in Kurzform für Büros, deren Router nur ein Gastnetz kann.
+- **`@hochschulnetz`**: nur ein Verweis.
+
+### Übung und Nachweis
+
+1. Die sechs Fragen für zehn eigene Geräte beantworten und Gruppen bilden.
+2. Einbruch durchspielen: Papier, ein roter Punkt auf einem Arbeitsplatz, dann jedem erlaubten Weg folgen. Wo liegt die Datensicherung?
+3. Eine Zone streichen und eine hinzufügen. Was ändert sich am Ergebnis, was am Aufwand?
+4. Im Labor nachmessen: von `gast` und `web` aus mit nmap alle Netze prüfen und mit dem Plan vergleichen.
+
+### Offen
+
+- Die Rechnung ist ein Modell. Die Zahlen gelten für dieses erfundene Büro und diese Wege.
+- Das Labor hat bisher keine Zone für Verwaltung oder Datensicherung. Ob es sie bekommt, hängt an `@labor` und `@datensicherung`.
+- Trennung ohne Zonen, bei der jeder Zugriff einzeln geprüft wird (Zero Trust), bleibt bei `@hochschulnetz` und Nr. 6.
+- Netze für Maschinen und Anlagen (OT) haben mit IEC 62443 eine eigene Norm für Zonen. Sie ist nicht frei zugänglich und wurde nicht gelesen.
+
+### Quellen
+
+1. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, Datei wie in Nr. 8
+2. BSI: Grundschutz++, Katalog, Praktik ARCH.2 Netzdesign, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>
+3. ASD: Network segmentation and segregation, Anti-patterns, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-anti-patterns>
+4. ASD: Network segmentation and segregation, Overview, 17. September 2026, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-overview>
