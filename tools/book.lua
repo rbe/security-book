@@ -78,16 +78,45 @@ local function part_glossary(blocks, text, bold, chapters, only)
   return out
 end
 
+-- In the PDF of a single part, a reference to another part names it: "Kapitel 28 und 30 in Teil III".
+-- References joined by "," or "und" form a group. The part stands once for neighbours in the same
+-- part, and not at all where the paragraph names it anyway. part(el) is the part a reference leads to.
+local joints = {[','] = true, ['und'] = true, ['oder'] = true, ['bis'] = true}
+local function name_parts(list, part, only)
+  local out, group, text = pandoc.Inlines{}, {}, str(list)
+  local function close()
+    local mixed = false
+    for _, ref in ipairs(group) do mixed = mixed or ref.part ~= only end
+    for i = #group, 1, -1 do
+      local name = 'Teil ' .. ('I'):rep(group[i].part)
+      if mixed and not (group[i + 1] and group[i + 1].part == group[i].part)
+         and not text:find(name .. '%f[^%w]') then
+        out:insert(group[i].at + 1, pandoc.Str(' in ' .. name:gsub(' ', '\u{A0}')))
+      end
+    end
+    group = {}
+  end
+  for _, el in ipairs(list) do
+    if part(el) then group[#group + 1] = {part = part(el), at = #out + 1}
+    elseif el.t ~= 'Space' and el.t ~= 'SoftBreak' and not joints[str(el)] then
+      close()
+    end
+    out:insert(el)
+  end
+  close()
+  return out
+end
+
 local function number(doc)
   local chapters, parts = read_order()
-  local numbers, double, errors = {}, {}, {}
+  local numbers, part_of, double, errors = {}, {}, {}, {}
+  local c, s, f, chapter_of = 0, 0, 0, {}  -- chapter, section, figure
   local function define(label, n)
     if numbers[label] then double[label] = true end
-    numbers[label] = n
+    numbers[label], part_of[label] = n, chapters[c].part
   end
 
   -- Collect all numbers and write them into headings and captions. LaTeX numbers headings itself.
-  local c, s, f, chapter_of = 0, 0, 0, {}
   for i, b in ipairs(doc.blocks) do
     if b.t == 'Header' and b.level == 1 then
       c, s, f = c + 1, 0, 0
@@ -127,8 +156,12 @@ local function number(doc)
   end
   local only = doc.meta.part and tonumber(str(doc.meta.part))
   if only then
-    -- "im Glossar (Kapitel @glossar)." becomes "im Glossar am Ende."
-    doc.blocks = doc.blocks:walk{Inlines = function(list)
+    local function part(el)
+      local label = el and el.t == 'Cite' and el.citations[1].id
+      return label and label ~= 'glossar' and part_of[label]
+    end
+    local filter = {Inlines = function(list)
+      -- "im Glossar (Kapitel @glossar)." becomes "im Glossar am Ende."
       for i = #list - 3, 1, -1 do
         if str(list[i]) == '(Kapitel' and list[i + 2].t == 'Cite'
            and list[i + 2].citations[1].id == 'glossar' then
@@ -136,8 +169,12 @@ local function number(doc)
           for _ = 1, 3 do list:remove(i + 1) end
         end
       end
-      return list
+      return name_parts(list, part, only)
     end}
+    for i, b in ipairs(doc.blocks) do
+      local chapter = chapters[chapter_of[i]]
+      if chapter.part == only and chapter.label ~= 'glossar' then doc.blocks[i] = pandoc.Blocks{b}:walk(filter)[1] end
+    end
   end
   local blocks = doc.blocks:walk{
     Cite = function(cite)
