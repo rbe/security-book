@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 400, "Heimnetz und Gastnetz", "Ein Router spannt zwei WLANs auf. Aus dem Heimnetz geht es ins Internet und zu Drucker und Fotos. Aus dem Gastnetz geht es nur ins Internet.")

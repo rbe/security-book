@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(880, 400, "Angriffsfläche vor und nach der Härtung", "Links ein Server mit sechs Zugängen von außen, rechts derselbe Server mit zwei Zugängen. Vier wurden entfernt oder gesperrt.")

@@ -4,7 +4,9 @@
 
 **Voraussetzungen:** Kapitel @kryptografie, @haeufige-angriffe und @host-firewalls. Für die Übung brauchst du einen Windows-Rechner oder Mac mit Administratorrechten und einen leeren USB-Stick.
 
-> **Zum Stand:** Das Kapitel ist lang, weil ein Büro viele Türen hat. Lies zuerst die Abschnitte, bei denen du die Antwort für dein Büro nicht kennst. Was ausprobiert wurde und was nicht, steht am Ende.
+> **Zum Stand:** Die Befehle aus Abschnitt @windows-arbeitsplätze für Konten, Virenschutz und Messung liefen auf Windows 11 Enterprise (Build 26200), die für BitLocker dort auf einer virtuellen Platte anstelle des USB-Sticks, `winget upgrade` auf Windows Server 2025. Die Befehle für den Mac liefen auf macOS 26, mit Ausnahme von `fdesetup changerecovery`. Nicht ausprobiert sind die Geräteverwaltung für Telefone, die Geräteverschlüsselung in Windows Home, der Administratorschutz und die Office-Regel mit einem echten Makro. Diese Teile folgen der Dokumentation der Hersteller. Die DNS-Einträge in Abschnitt @e-mail-technik-und-eine-regel-für-menschen sind Beispiele und wurden nicht mit einem Mailserver ausprobiert.
+
+> **Praxistipp:** Das Kapitel ist lang, weil ein Büro viele Türen hat. Lies zuerst die Abschnitte, bei denen du die Antwort für dein Büro nicht kennst.
 
 ## Ein Rundgang mit Klemmbrett
 
@@ -495,5 +497,3 @@ Jeder Schritt in diesem Kapitel macht einen Schaden kleiner oder seltener. Irgen
 12. IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 13. Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 14. BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
-
-Die DNS-Einträge in Abschnitt @e-mail-technik-und-eine-regel-für-menschen sind Beispiele und wurden nicht mit einem Mailserver ausprobiert. Die Befehle aus Abschnitt @windows-arbeitsplätze für Konten, Virenschutz und Messung liefen auf Windows 11 Enterprise (Build 26200), die für BitLocker dort auf einer virtuellen Platte anstelle des USB-Sticks, `winget upgrade` auf Windows Server 2025. Die Befehle für den Mac liefen auf macOS 26, mit Ausnahme von `fdesetup changerecovery`. Nicht ausprobiert sind die Geräteverwaltung für Telefone, die Geräteverschlüsselung in Windows Home, der Administratorschutz und die Office-Regel mit einem echten Makro. Diese Teile folgen der Dokumentation der Hersteller.

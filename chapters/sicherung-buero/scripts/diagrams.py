@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 400, "Drei Kopien an zwei Orten", "Das NAS holt jede Nacht die Daten vom Büroserver und darf dort nur lesen. Jeden Freitag entsteht eine Kopie auf einer von zwei USB-Platten, die danach in einem anderen Haus liegt. Der Server hat keinen Weg zum NAS.")

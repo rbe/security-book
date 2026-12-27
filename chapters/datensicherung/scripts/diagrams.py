@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 390, "Weg der Datensicherung", "Der Sicherungsrechner tresor holt die Daten lesend vom Server web und legt Versionen ab. Danach schickt er neue Versionen an den Rechner fern an einem anderen Ort, der nur das Hinzufügen erlaubt. Der Server web hat keinen Weg zu tresor.")

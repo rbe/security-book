@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @host-firewalls und @pf-einrichten. Arbeitsplätze, Telefone und E-Mail behandelt Kapitel @arbeitsplaetze.
 
+> **Zum Stand:** Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Freigabe und Rechte aus Abschnitt @eine-freigabe-mit-gruppenrechten wurden mit Samba 4.22 auf Debian 13 geprüft.
+
 ## Dreimal dasselbe Passwort
 
 In der Fallstudie aus Kapitel @hochschulnetz entschied ein kleines Detail über das Ausmaß des Schadens [1]. Auf drei Servern gab es ein lokales Administratorkonto. Es stammte von jemandem, der längst nicht mehr dort arbeitete, das Passwort war schwach und auf allen dreien gleich. Wer es auf dem ersten fand, hatte die anderen zwei umsonst.
@@ -423,5 +425,3 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn 
 3. Lynis, <https://cisofy.com/lynis/>
 4. CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
 5. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
-
-Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Freigabe und Rechte aus Abschnitt @eine-freigabe-mit-gruppenrechten wurden mit Samba 4.22 auf Debian 13 geprüft.

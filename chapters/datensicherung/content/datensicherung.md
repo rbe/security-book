@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @sicherung-buero, @schluessel-und-zertifikate, @pf-einrichten und @systeme-haerten. Aus Kapitel @sicherung-buero brauchst du die 3-2-1-Regel und die beiden Zahlen für Verlust und Dauer.
 
-> **Zum Stand:** Alle Befehle zwischen `web`, `tresor` und `fern` liefen im Dezember 2026 auf Debian 13 mit restic 0.18.0, rest-server 0.13.0 und rsync 3.5.0, allerdings in Containern und ohne die Firewall dazwischen. Die Befehle für ganze Maschinen liefen mit Proxmox VE 9.3 in einem Container, mit einer Testplatte statt eines echten Servers.
+> **Zum Stand:** Alle Befehle zwischen `web`, `tresor` und `fern` liefen im Dezember 2026 auf Debian 13 mit restic 0.18.0, rest-server 0.13.0 und rsync 3.5.0, allerdings in Containern und ohne die Firewall dazwischen. Die Befehle für ganze Maschinen liefen mit Proxmox VE 9.3 in einem Container, mit einer Testplatte statt eines echten Servers. Nicht ausprobiert wurden die Kopie durch einen echten Tunnel, die Auszüge der Datenbanken und eine Rücksicherung auf echter Proxmox-Hardware.
 
 ## Drei Klicks
 
@@ -478,5 +478,3 @@ Die Sicherung schreibt jetzt jede Nacht auf, ob sie gelungen ist. Noch liest das
 2. restic: rest-server, Version 0.13.0, Beschreibung der Optionen, <https://github.com/restic/rest-server/blob/v0.13.0/README.md>
 3. restic: Handbuch, Version 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
 4. Proxmox VE: Handbuchseite vzdump(1), Version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>
-
-Nicht ausprobiert wurden die Kopie durch einen echten Tunnel, die Auszüge der Datenbanken und eine Rücksicherung auf echter Proxmox-Hardware.

@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 300, "Drei Quellen, ein Bild von dir", "Was du selbst teilst, was andere über dich teilen und was nebenbei entsteht, ergibt zusammen ein Bild von dir. Werbung, Firmen, Betrüger und Bekannte benutzen es.")

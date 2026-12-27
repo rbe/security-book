@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 330, "Vom Ereignis zum Menschen", "Sechs Glieder: Ereignis, Aufzeichnung, Sammelstelle, Regel, Benachrichtigung, Handlung. Darunter steht, was jeweils schiefgehen kann.")

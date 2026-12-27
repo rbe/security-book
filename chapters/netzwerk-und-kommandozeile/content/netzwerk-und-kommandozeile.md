@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @erlaubnis. Du brauchst deinen eigenen Rechner, für die Übung dazu ein Telefon oder einen zweiten Rechner im selben Netz.
 
+> **Zum Stand:** Die Befehle aus der Übersicht in Abschnitt @vier-fragen-vier-systeme liefen (außer `ping` unter Windows und macOS) im Dezember 2026 auf Linux, Windows 11, Windows Server 2025, macOS 26 und OpenBSD 8.0. Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Büronetzes und können bei dir in Einzelheiten abweichen.
+
 ## Der Dienst, den niemand bestellt hat
 
 Im Planungsbüro soll ein neuer Netzwerkdrucker eingerichtet werden. Jonas sieht bei der Gelegenheit nach, welche Programme auf dem kleinen Büroserver auf Verbindungen warten. Er rechnet mit zwei: der Dateifreigabe und dem Fernzugang. Er findet sieben. Eines davon ist eine Datenbank, die ein früherer Praktikant für ein Projekt installiert hat. Das Projekt ist seit drei Jahren beendet, die Datenbank läuft noch immer, und sie nimmt Verbindungen aus dem ganzen Netz an.
@@ -33,7 +35,7 @@ Auch Schutzmaßnahmen wirken auf bestimmten Schichten. Ein Paketfilter wie pf li
 
 ### Das OSI-Modell mit sieben Schichten
 
-In Handbüchern, Angeboten und Prüfungen begegnet dir eine feinere Einteilung. Das **OSI-Modell** (Open Systems Interconnection) der Normungsorganisation ISO teilt dieselbe Strecke in sieben Schichten, von 1 am Kabel bis 7 an der Anwendung [4].
+In Handbüchern, Angeboten und Prüfungen begegnet dir eine feinere Einteilung. Das **OSI-Modell** (Open Systems Interconnection) der Normungsorganisation ISO teilt dieselbe Strecke in sieben Schichten, von 1 am Kabel bis 7 an der Anwendung [3].
 
 ![Links die sieben OSI-Schichten, rechts daneben die vier Schichten aus Abbildung @schichten, dazu Dateneinheiten und Beispiele](../images/osi-modell.svg)
 
@@ -51,7 +53,7 @@ In Handbüchern, Angeboten und Prüfungen begegnet dir eine feinere Einteilung. 
 
 Die englischen Namen stehen vorn, weil Fachleute auch auf Deutsch vom „Network Layer“ oder von „Layer 3“ sprechen. *Sicherung* führt außerdem in die Irre: Schicht 2 schützt die Daten vor Übertragungsfehlern. Gegen einen Angreifer hilft das nicht.
 
-Auf dem Weg nach unten bekommt jede Nachricht einen Umschlag nach dem anderen. Das heißt **Kapselung** (encapsulation). Ein TCP-Segment steckt in einem IP-Paket und dieses in einem Ethernet-Frame. Der Oberbegriff für alle diese Einheiten ist **PDU** (protocol data unit). Segment, Paket und Frame benutzt auch der Internetstandard in diesem Sinn [5]. Im Alltag heißt oft alles „Paket“, auch in diesem Buch.
+Auf dem Weg nach unten bekommt jede Nachricht einen Umschlag nach dem anderen. Das heißt **Kapselung** (encapsulation). Ein TCP-Segment steckt in einem IP-Paket und dieses in einem Ethernet-Frame. Der Oberbegriff für alle diese Einheiten ist **PDU** (protocol data unit). Segment, Paket und Frame benutzt auch der Internetstandard in diesem Sinn [4]. Im Alltag heißt oft alles „Paket“, auch in diesem Buch.
 
 Einige Kürzel aus der Tabelle begegnen dir später wieder, andere nur in Handbüchern:
 
@@ -68,7 +70,7 @@ Einige Kürzel aus der Tabelle begegnen dir später wieder, andere nur in Handb�
 
 Ein Hub oder Repeater frischt nur das Signal auf und gibt es an alle weiter. Ein Switch dagegen liest die Zieladresse im Frame.
 
-Das OSI-Modell beschreibt, welche Aufgaben es gibt. Es ist kein Bauplan für Programme. Das Internet folgt dem einfacheren Modell mit vier Schichten [5], und deshalb passen manche Protokolle nicht genau in ein OSI-Fach. TLS zum Beispiel sitzt zwischen Transport und Anwendung und wird je nach Lehrbuch der Schicht 5 oder 6 zugeordnet. Hier steht es bei 6, weil Verschlüsseln dort zu den Aufgaben zählt. Darüber zu streiten lohnt sich nur in der Prüfung.
+Das OSI-Modell beschreibt, welche Aufgaben es gibt. Es ist kein Bauplan für Programme. Das Internet folgt dem einfacheren Modell mit vier Schichten [4], und deshalb passen manche Protokolle nicht genau in ein OSI-Fach. TLS zum Beispiel sitzt zwischen Transport und Anwendung und wird je nach Lehrbuch der Schicht 5 oder 6 zugeordnet. Hier steht es bei 6, weil Verschlüsseln dort zu den Aufgaben zählt. Darüber zu streiten lohnt sich nur in der Prüfung.
 
 Im Alltag brauchst du vor allem die Nummern:
 
@@ -291,8 +293,6 @@ Auf einem Arbeitsplatzrechner ist diese Liste lang, weil Browser und Programme s
 | Namen auflösen | `dig` oder `host` | `Resolve-DnsName` | `dig` | `dig` oder `host` |
 | Weg verfolgen | `tracepath` | `tracert` | `traceroute` | `traceroute` |
 
-Die Befehle der Tabelle liefen (außer `ping` unter Windows und macOS) im Dezember 2026 auf Linux, Windows 11, Windows Server 2025, macOS 26 und OpenBSD 8.0.
-
 ## Einen einzelnen Port von außen prüfen
 
 Bisher hast du *auf* dem Rechner nachgesehen. Ob ein Dienst wirklich erreichbar ist, erfährst du nur von außen, denn dazwischen kann eine Firewall stehen.
@@ -446,8 +446,7 @@ Du weißt jetzt, welche Türen es gibt. Kapitel @kryptografie beschäftigt sich 
 
 1. Microsoft: Get-NetTCPConnection, <https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection>
 2. OpenBSD-Handbuchseiten netstat(1) und fstat(1), <https://man.openbsd.org/netstat.1>, <https://man.openbsd.org/fstat.1>
-3. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
-4. ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
-5. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitte 1.1.3 und 1.3.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
+3. ITU-T: Empfehlung X.200, Information technology, Open Systems Interconnection, Basic Reference Model: The basic model, Juli 1994, wortgleich mit ISO/IEC 7498-1:1994, <https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2820>
+4. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitte 1.1.3 und 1.3.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
 
-Die gezeigten Linux-Ausgaben stammen aus einem Nachbau des Büronetzes und können bei dir in Einzelheiten abweichen.
+Zum Weiterlesen: OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>.

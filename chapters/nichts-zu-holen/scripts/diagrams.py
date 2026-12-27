@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 400, "Das Postfach als Generalschlüssel", "Vier Konten schicken neue Passwörter an dasselbe Postfach. Wer es öffnet, kommt an alle vier.")

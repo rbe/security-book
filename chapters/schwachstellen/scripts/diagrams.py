@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(880, 470, "Entscheidungsweg für Warnmeldungen", "Vier Fragen nacheinander: Haben wir das, trifft es zu, kommt jemand heran, wird es ausgenutzt. Jede Antwort führt zu einer Frist.")

@@ -435,53 +435,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 8. **Anrede:** du.
 9. **Grundschutz:** Grundschutz++ ist die Hauptfassung, das alte Kompendium wird nur noch eingeordnet.
 10. **Datenschutz:** eigenes Kapitel @datenschutz vor der Technik, die Folgenabschätzung und das Standard-Datenschutzmodell in Kapitel @vorgaben.
-11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Zusammen sind es 41 Kapitel. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
+11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
 
-## 4. Glossarbegriffe
-
-- **Kapitel @ein-passwort:** Datenleck (data breach), Passwortmanager (password manager), Masterpasswort (master password), Zwei-Faktor-Anmeldung (two-factor authentication), Ersatzcode (recovery code), Passkey (passkey)
-- **Kapitel @eilige-mail:** Phishing (phishing), Schockanruf (shock call), Codewort (code word), Sperr-Notruf (card blocking hotline)
-- **Kapitel @dein-rechner:** Update (update), Administratorkonto (administrator account), Virenschutz (antivirus), Geräteverschlüsselung (device encryption), Wiederherstellungsschlüssel (recovery key)
-- **Kapitel @dein-telefon:** Bildschirmsperre (screen lock), Berechtigung (permission), IMEI (International Mobile Equipment Identity), Zurücksetzen (factory reset)
-- **Kapitel @fotos-weg:** Datensicherung (backup), Abgleich (synchronization), Onlinespeicher (cloud storage)
-- **Kapitel @andere-wissen:** Cookie (cookie), Werbe-ID (advertising ID), Auskunft (right of access)
-- **Kapitel @ist-passiert:** Rückbuchung (chargeback), Mail-Weiterleitung (mail forwarding), Identitätsdiebstahl (identity theft), Notfallkarte (emergency card)
-- **Kapitel @pinnwand:** Router (router), WLAN (Wi-Fi), Heimnetz (home network), Gastnetz (guest network)
-- **Kapitel @risiken:** Schutzziel (security objective), Vertraulichkeit (confidentiality), Integrität (integrity), Verfügbarkeit (availability), Authentizität (authenticity), Bedrohung (threat), Schwachstelle (vulnerability), Risiko (risk), Restrisiko (residual risk), Bedrohungsmodell (threat model), Gestaffelte Verteidigung (defense in depth)
-- **Kapitel @erlaubnis:** Testerlaubnis (permission to test), Testumfang (scope), IS-Penetrationstest (penetration test)
-- **Kapitel @vorgaben:** NIS-2 (NIS 2 Directive), Grundschutz++, IT-Grundschutz, Datenschutz-Folgenabschätzung (DPIA), Schwellwertanalyse (threshold analysis), SDM-Würfel (SDM cube), Referenzmaßnahmen-Katalog (catalogue of reference measures), Sollwert (target value)
-- **Kapitel @labor:** Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt (snapshot), Hypervisor (hypervisor), Container (container)
-- **Kapitel @datenschutz:** siehe `chapters/glossar/scripts/glossary.txt`
-- **Kapitel @netzwerk-und-kommandozeile:** OSI-Modell (OSI model), Port (port), Protokoll (protocol), TCP-Handshake (TCP handshake), UDP (UDP), Lauschender Dienst (listening service), Route (route), DNS (DNS), IPv6 (IPv6), Loopback (loopback)
-- **Kapitel @kryptografie:** Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature), Zertifikat (certificate), Zertifizierungsstelle (certificate authority, CA), Vertrauenskette (chain of trust), SNI (Server Name Indication), TLS (Transport Layer Security), Man-in-the-Middle-Angriff (man-in-the-middle attack), GPG (GNU Privacy Guard), OpenPGP, Fingerabdruck (fingerprint), Widerrufszertifikat (revocation certificate), S/MIME, Sicherheitsschlüssel (security key), YubiKey, FIDO2
-- **Kapitel @schluessel-und-zertifikate:** SSH-Schlüssel (SSH key), Client-Zertifikat (client certificate), Gegenseitiges TLS (mutual TLS, mTLS), Sperrliste (certificate revocation list, CRL)
-- **Kapitel @haeufige-angriffe:** Social Engineering (social engineering), Schadsoftware (malware), Erpressungssoftware (ransomware), ClickFix (ClickFix), Brute Force (brute force), Password Spraying (password spraying), Credential Stuffing (credential stuffing), ARP (Address Resolution Protocol), ARP-Spoofing (ARP spoofing), DNS-Spoofing (DNS spoofing), DNSSEC (DNS Security Extensions), Pufferüberlauf (buffer overflow), Zero-Day-Lücke (zero-day), Denial of Service (DoS), DDoS (distributed denial of service), Botnetz (botnet)
-- **Kapitel @netzverkehr-analysieren:** Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter (display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata)
-- **Kapitel @nmap:** Hosterkennung (host discovery), Portscan (port scan), SYN-Scan (SYN scan), Versionserkennung (version detection), Betriebssystemerkennung (OS detection), Nmap Scripting Engine (NSE), Gefilterter Port (filtered port), Bestandsverzeichnis (asset inventory)
-- **Kapitel @firewalls-planen:** Paketfilter (packet filter), Zustandsverfolgung (stateful inspection), Application-Layer-Firewall (application-layer firewall), Default Deny (default deny), Zone (zone), DMZ (demilitarized zone), Netzsegmentierung (network segmentation), NAT (network address translation), Portweiterleitung (port forwarding), Regelmatrix (rule matrix)
-- **Kapitel @pf-einrichten:** Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table), Antispoofing (antispoofing), Adressfälschung (spoofing), uRPF (unicast reverse path forwarding), Paketweiterleitung (IP forwarding)
-- **Kapitel @pf-betreiben:** Anker (anchor), pflog (pflog), Verbindungsgrenze (connection limit), Rückfallplan (rollback plan), CARP (Common Address Redundancy Protocol), pfsync (pfsync)
-- **Kapitel @vpn:** VPN (virtual private network), Tunnel (tunnel), WireGuard (WireGuard), IPsec (IPsec), IKEv2 (Internet Key Exchange), Fernzugang (remote access), Standortkopplung (site-to-site VPN), Geteilter Tunnel (split tunneling), Mehr-Faktor-Authentisierung (multi-factor authentication)
-- **Kapitel @wlan:** Portweiterleitung (port forwarding), UPnP (Universal Plug and Play), Zugangspunkt (access point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access 3), SAE (Simultaneous Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), SSID (service set identifier), Falscher Zugangspunkt (evil twin)
-- **Kapitel @host-firewalls:** Host-Firewall (host-based firewall), Profil (firewall profile), Gruppenrichtlinie (Group Policy), Laterale Bewegung (lateral movement)
-- **Kapitel @arbeitsplaetze:** Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC (Domain-based Message Authentication, Reporting and Conformance), BYOD (bring your own device), Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM))
-- **Kapitel @sicherung-buero:** 3-2-1-Regel (3-2-1 rule), RPO (recovery point objective), RTO (recovery time objective), Deduplizierung (deduplication), Rücksicherung (restore), RAID (redundant array of independent disks), NAS (network attached storage)
-- **Kapitel @buero-cloud:** Geteilte Verantwortung (shared responsibility), Mandant (tenant), Verwaltungskonto (administrator account), Notfallkonto (emergency access account, break-glass account), Sicherheitsstandards (security defaults), App-Berechtigung (app consent, OAuth), Gerätecode (device code), Gastkonto (guest account), Data Act
-- **Kapitel @notfall:** Notbetrieb (fallback operation), USV (uninterruptible power supply)
-- **Kapitel @hochschulnetz:** 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User Service), VLAN (virtual LAN), Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ, Zero Trust (zero trust), Ausnahme mit Ablaufdatum (time-limited exception), Delegierte Regelpflege (delegated administration)
-- **Kapitel @systeme-haerten:** nftables (nftables), Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least privilege), Rechteausweitung (privilege escalation), Setgid (setgid)
-- **Kapitel @datensicherung:** Nur-Hinzufügen (append-only)
-- **Kapitel @zentrale-anmeldung:** LAPS (Local Administrator Password Solution), Verzeichnisdienst (directory service), Domäne (domain), Domänencontroller (domain controller), Active Directory (Active Directory, AD), Kerberos (Kerberos), Ebenenmodell (tier model)
-- **Kapitel @ueberwachen:** Protokollierung (logging), Angriffserkennung (intrusion detection, IDS), Angriffsverhinderung (intrusion prevention, IPS), SIEM (SIEM), Signatur (detection signature), Normalzustand (baseline), Fehlalarm (false positive), Übersehener Angriff (false negative), Zeitabgleich (time synchronization)
-- **Kapitel @schwachstellen:** CVE (CVE), EUVD (European Vulnerability Database), CVSS (CVSS), KEV (Known Exploited Vulnerabilities), EPSS (Exploit Prediction Scoring System), Warnmeldung (advisory), Errata (errata), CERT (Computer Emergency Response Team), Schwachstellenscan (vulnerability scan), Updateplan (patch management)
-- **Kapitel @owasp:** OWASP (OWASP), Zugriffskontrolle (access control), Injection (injection), Cross-Site-Scripting (cross-site scripting), Fehlkonfiguration (security misconfiguration), Software-Lieferkette (software supply chain), Unsicherer Entwurf (insecure design), Sitzung (session), ASVS (ASVS)
-- **Kapitel @fremde-eingaben:** Eingabeprüfung (input validation), Ausgabeumwandlung (output encoding), Bereinigung (sanitization), Befehlsinjektion (command injection), Prompt Injection, SameSite, HttpOnly, Content Security Policy (CSP), CSRF (cross-site request forgery), CSRF-Token (CSRF token), Herkunft (origin), Clickjacking, Offene Weiterleitung (open redirect), SSRF (server-side request forgery), Pfadausbruch (path traversal)
-- **Kapitel @angriffe-simulieren:** Penetrationstest (penetration test), Angriffssimulation (attack simulation), Exploit (exploit), Abbruchkriterium (stop criterion), Angriffskette (kill chain), MITRE ATT&CK (MITRE ATT&CK), Passwortraten (password guessing), Datenabfluss (exfiltration)
-- **Kapitel @reagieren:** Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence preservation), Nachbereitung (lessons learned)
-
-- **Ergänzt:** Schutzbedarf, Schutzklasse, Sicherheitsstufe (Kapitel @risiken), Kapselung, PDU, MAC-Adresse und Gateway (Kapitel @netzwerk-und-kommandozeile), SNI (Kapitel @kryptografie), SSID (Kapitel @wlan), RADIUS (Kapitel @hochschulnetz), Gruppenrichtlinie (Kapitel @host-firewalls), RPO und RTO (Kapitel @sicherung-buero), Backport (Kapitel @schwachstellen), SBOM (Kapitel @owasp), Begriffe zum Datenschutz (Kapitel @datenschutz), Begriffe zu GPG und YubiKey (Kapitel @kryptografie), Begriffe zu Client-Zertifikaten (Kapitel @schluessel-und-zertifikate), IS-Webcheck und C5 (Kapitel @owasp). Die gepflegte Liste ist `chapters/glossar/scripts/glossary.txt`.
-
-## 5. Werkzeuge
+## 4. Werkzeuge
 
 Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 
@@ -513,11 +469,3 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | iked, ikectl | VPN | IPsec mit IKEv2 | OpenBSD | [PRÜFEN] | @vpn |
 | Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [PRÜFEN] | @labor |
 | Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [PRÜFEN] | @labor, @owasp |
-
-## 6. Zusätzliche Quellen für Kapitel @hochschulnetz
-
-- Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
-- BSI IT-Grundschutz-Kompendium, Bausteine NET.1.1 (Netzarchitektur und -design) und NET.3.2 (Firewall) (Edition 2023)
-- NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
-- Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
-- OpenBSD PF User's Guide: Anker <https://www.openbsd.org/faq/pf/anchors.html>, CARP und pfsync <https://www.openbsd.org/faq/pf/carp.html>

@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(820, 400, "Die Vertrauenskette", "Die Wurzelstelle unterschreibt das Zertifikat der Zwischenstelle, diese das Serverzertifikat. Der Browser vertraut der Wurzelstelle, weil sie in seiner Liste steht.")

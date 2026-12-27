@@ -4,6 +4,8 @@
 
 **Voraussetzungen:** Kapitel @netzverkehr-analysieren, @nmap, @pf-betreiben und @systeme-haerten. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt @daten-die-du-nebenbei-siehst, denn Überwachung betrifft immer auch Menschen.
 
+> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall.
+
 ## Die Warnung, die niemand sah
 
 Am ersten Tag des Angriffs in Kapitel @hochschulnetz schlug auf einem Laborrechner der Virenschutz an. Die Meldung erschien auf dem Bildschirm *dieses* Rechners. Davor saß, aus der Ferne, der Angreifer. Er klickte sie weg. Bis das Rechenzentrum etwas bemerkte, vergingen sechs Tage.
@@ -388,5 +390,3 @@ Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu 
 5. Zeek Documentation, <https://docs.zeek.org>
 6. OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
 7. rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>
-
-Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall.

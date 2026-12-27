@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(900, 430, "Wer kümmert sich worum?", "Beim eigenen Server ist das Büro für alle sieben Schichten zuständig. In der Cloud übernimmt der Anbieter Gebäude, Geräte, Betriebssystem und Programm. Einstellungen, Konten und Daten bleiben beim Büro.")

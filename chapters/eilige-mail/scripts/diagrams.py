@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 330, "Selbst hingehen", "Der Link aus der Nachricht führt vielleicht zu einer falschen Seite. Der eigene Weg über App, Lesezeichen oder bekannte Nummer führt immer zur echten Stelle.")

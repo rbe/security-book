@@ -1,4 +1,4 @@
-"""Draws the diagrams of this chapter. Run all chapters with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(880, 380, "Netzfirewall und Host-Firewall", "Der befallene Rechner A erreicht Rechner B im selben Netz direkt. Nur die Host-Firewall auf B stoppt ihn. Zum Gastnetz steht die Netzfirewall dazwischen.")

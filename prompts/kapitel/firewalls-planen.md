@@ -63,7 +63,7 @@ Rules come from the need, not from ports. No pf syntax yet.
 Paketfilter (packet filter), Zustandsverfolgung (stateful inspection),
 Application-Layer-Firewall (application-layer firewall), Default Deny (default deny), Zone
 (zone), DMZ (demilitarized zone), Netzsegmentierung (network segmentation), NAT (network
-address translation), Portweiterleitung (port forwarding), Regelmatrix (rule matrix).
+address translation), Regelmatrix (rule matrix).
 
 ## Sources
 - BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 Netzarchitektur und -design (A4 Netztrennung in Zonen, A18 P-A-P-Struktur für die Internet-Anbindung) sowie NET.3.2 Firewall (A2 Festlegen der Firewall-Regeln, A16 Aufbau einer „P-A-P“-Struktur), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_1_1_Netzarchitektur_und_design_Edition_2023.pdf?__blob=publicationFile> und <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_3_2_Firewall_Edition_2023.pdf?__blob=publicationFile>

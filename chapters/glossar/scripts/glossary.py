@@ -1,9 +1,12 @@
 """Builds the glossary chapter from glossary.txt, intro.md and self-test.md. Run with: make glossary
 
 Each line of glossary.txt reads: chapter label|German term|English term|explanation.
+A fifth field "everyday" marks a term that is also an everyday word; tools/book.lua reads it.
+With CHECK=1, the script only reports whether the chapter is up to date.
 The script stops if the terms do not match the "Neue Begriffe" lists in the chapters.
 """
 import itertools
+import os
 import re
 import sys
 from pathlib import Path
@@ -44,9 +47,14 @@ entries.sort(key=lambda entry: sort_key(entry[1]))
 parts = [read(SCRIPTS / "intro.md")]
 for letter, group in itertools.groupby(entries, key=initial):
     parts.append(f"### {letter}\n")
-    for chapter, german, english, explanation in group:
+    for chapter, german, english, explanation, *_ in group:
         translation = "" if english == german else f" ({english})"
         parts.append(f"**{german}**{translation}. {explanation} *Kapitel @{chapter}*\n")
 parts.append(read(SCRIPTS / "self-test.md"))
-OUTPUT.write_text("\n".join(parts), encoding="utf-8")
+chapter = "\n".join(parts)
+if os.environ.get("CHECK"):
+    if read(OUTPUT) != chapter:
+        sys.exit("Out of date, run make glossary: the glossary chapter")
+    sys.exit()
+OUTPUT.write_text(chapter, encoding="utf-8")
 print(f"{len(entries)} terms written")

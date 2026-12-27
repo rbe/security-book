@@ -99,7 +99,7 @@ Zu den Techniken nennt ATT&CK auch Gegenmaßnahmen und Hinweise zur Erkennung. F
 | Fernsteuerung weiterer Rechner | Lateral Movement | T1021 Remote Services |
 | Verschlüsselung der Server | Impact | T1486 Data Encrypted for Impact |
 
-Die Zuordnung stammt von uns, nicht aus dem Bericht der Hochschule.
+Die Zuordnung stammt von uns, nicht aus dem Bericht der Hochschule [3].
 
 Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken ab, und „80 Prozent von ATT&CK“ sagt nichts darüber, ob die *für dich* wichtigen dabei sind. Wähle fünf, die zu deinen größten Risiken passen.
 
@@ -293,5 +293,6 @@ Irgendwann ist der Alarm keine Übung mehr. Kapitel @reagieren zeigt, was dann i
 
 1. MITRE ATT&CK, Enterprise Matrix, <https://attack.mitre.org/>
 2. MITRE ATT&CK: Version History, <https://attack.mitre.org/resources/versions/>
-3. BSI: Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2, November 2016, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Sicherheitsberatung/Pentest_Webcheck/Leitfaden_Penetrationstest.pdf>
-4. Zur Fallstudie: Berliner Hochschule für Technik, Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
+3. Zur Fallstudie: Berliner Hochschule für Technik, Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
+
+Zum Weiterlesen: BSI: Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2, November 2016, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Sicherheitsberatung/Pentest_Webcheck/Leitfaden_Penetrationstest.pdf>.

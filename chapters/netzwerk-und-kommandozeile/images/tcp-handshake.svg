@@ -36,7 +36,7 @@
 <text x="835" y="73.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
 <polyline points="665,88 665,340" fill="none" stroke="#334155" stroke-width="1.5"/>
 <polyline points="835,88 835,340" fill="none" stroke="#334155" stroke-width="1.5"/>
-<rect x="743" y="105" width="14" height="225" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<rect x="743" y="105" width="14" height="225" rx="0" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
 <polyline points="665,130 738,140" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <text x="702" y="122" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">SYN</text>
 <polyline points="665,195 738,205" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>

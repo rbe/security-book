@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 230, "Zwei Konten auf einem Rechner", "Im Alltagskonto laufen Mail, Browser und Dokumente. Will sich ein Programm einbauen, muss es an der Passwortabfrage vorbei, erst dann erreicht es das Administratorkonto.")

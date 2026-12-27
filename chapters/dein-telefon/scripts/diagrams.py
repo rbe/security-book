@@ -1,4 +1,4 @@
-"""Draws the diagram of this chapter. Run with: make diagrams"""
+"""Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
 pic = Drawing(760, 210, "Was tun, wenn das Telefon weg ist?", "Vier Schritte in fester Reihenfolge: anrufen, orten und sperren, SIM-Karte sperren, Konten und Anzeige. Die ersten zwei brauchen ein Telefon, das online ist.")

@@ -35,7 +35,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
 6. Three parts for three readers: beginners, people who look after a small office on the side, and
-   administrators, 41 chapters in all. Phones and cloud services are part of the book, building
+   administrators. Phones and cloud services are part of the book, building
    servers at a cloud provider is not.
 7. "BSI IT-Grundschutz" means Grundschutz++. The old Kompendium appears only as
    context, and as the source of rules that name its module numbers.
@@ -106,9 +106,9 @@ text is `chapters/LABEL/content/LABEL.md`.
 No file holds the number of a chapter, section or figure. The build counts them.
 - `chapters/order.txt` lists the labels in reading order. A line that starts with `#` opens a
   part, for example `# Teil II: Das kleine Büro`. To move a chapter, move its line. Afterwards
-  run `make diagrams`, because two figures show chapter numbers.
-- "Kapitel @wlan" becomes "Kapitel 13". The label of a chapter is the name of its folder.
-- "Abschnitt @dahinter-trennen" becomes "Abschnitt 13.5". The label of a section is its heading
+  run `make diagrams`, because two figures show chapter numbers; `make check` reminds you.
+- "Kapitel @wlan" becomes "Kapitel N". The label of a chapter is the name of its folder.
+- "Abschnitt @dahinter-trennen" becomes "Abschnitt N.M". The label of a section is its heading
   in lower case with hyphens. If two headings have the same text, give one its own label:
   `## Der Ablauf {#ablauf-bei-vorfaellen}`.
 - "Abbildung @wlan-zonen" becomes the number of the figure `wlan-zonen.svg`.
@@ -281,14 +281,14 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each of the 40 chapters without @glossar: file name, title, learning goal, contents, prerequisites,
+1. For each chapter except @glossar: file name, title, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
    rest from the chapter files and from step 4.
 2. A table: required item -> chapter.
 3. The decisions, one line each.
-4. The glossary terms per chapter with their English equivalent, and the tools (group,
-   purpose, systems, licence, chapter).
+4. The tools (group, purpose, systems, licence, chapter). The glossary terms stay in the chapter
+   files.
 
 Required items:
 - important security terms explained in the text, and a glossary
@@ -333,7 +333,7 @@ Matrix die Wege nicht sichtbar macht."
 Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
 
 **Done when**
-1. The plan has all 40 chapters in order, each with all eight details.
+1. The plan has all chapters in order, each with all eight details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
@@ -345,7 +345,7 @@ repository. It starts empty, except for `prompts/`, which holds the plan from st
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
 2. Write the Python helper for the diagrams and the glossary generator.
-3. Write a German `README.md`: state of the book, table of contents, how to build, how to
+3. Write a German `README.md`: state of the book, how to build, how to
    edit diagrams and glossary, what each folder holds.
 
 Tools: GNU make, pandoc 3, Python 3 (standard library only), XeLaTeX, `rsvg-convert`
@@ -367,7 +367,7 @@ chapters/LABEL/
   scripts/diagrams.py   draws the figures of this chapter
 chapters/glossar/scripts/
   glossary.txt, glossary.py, intro.md, self-test.md
-tools/                  shared: svg.py, book.lua, book.css, pdf.tex,
+tools/                  shared: svg.py, check.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
 prompts/                the prompts, and the plan in buchplan.md
 build/                  results, not in Git
@@ -392,7 +392,7 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 | `html` | one file with embedded images and `tools/book.css` |
 | `docx`, `odt` | with the style templates `tools/reference.*` |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
-| `check` | finds missing images, broken SVG files and chapters missing in `order.txt` |
+| `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
 | `open-marks` | lists open `[PRÜFEN` marks |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
@@ -421,9 +421,9 @@ are relative to the chapter file.
 - Each part gets a heading. With `-M part=2`, only this part remains, and the title of the part
   becomes the subtitle. Numbers stay those of the whole book.
 - A single part ends with an unnumbered "Glossar": a short introduction and only the terms that the
-  part explains or uses, without the self-test. A term from another part names it ("Kapitel 20 in
+  part explains or uses, without the self-test. A term from another part names it ("Kapitel N in
   Teil III"). The filter searches the text for the terms and allows German endings. Words with an
-  everyday meaning ("Paket", "Tabelle") are listed in the filter: before the part that explains
+  everyday meaning ("Paket", "Tabelle") are marked in `glossary.txt`: before the part that explains
   them, they count only in bold. In the text, "Glossar (Kapitel @glossar)" becomes "Glossar am Ende".
 - An italic line "Abbildung: ..." directly after an image becomes the caption.
 - Images fill the text width.
@@ -447,8 +447,20 @@ Colours (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; y
 `#1d4e89`. Lines and text use names too: black `#0f172a` (text only, the default there),
 dark `#334155` (default for lines), and red and green like the box strokes.
 
+## tools/check.py
+Stops with a list of everything that is out of order:
+- a folder or a chapter prompt that is missing in `order.txt`, or the other way round
+- a chapter that does not start or end as the house style says
+- a source that no text cites, a citation without a source, a gap in the numbers
+- an image that is missing, or that no text shows
+- an outline in `kapitel/LABEL.md` that names other sections than the chapter, or in another order
+
+With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
+when a file is out of date.
+
 ## Glossary generator
-`glossary.txt` has one term per line: `chapter label|German|English|explanation`. `glossary.py`
+`glossary.txt` has one term per line: `chapter label|German|English|explanation`, and `|everyday`
+at the end if the term is also an everyday word. `glossary.py`
 builds `content/glossar.md` from `intro.md`, the sorted terms and `self-test.md`. It
 sorts umlauts like the base letter and stops with an error when a term is missing from the
 list "Neue Begriffe" of its chapter, or the other way round.
@@ -456,11 +468,10 @@ list "Neue Begriffe" of its chapter, or the other way round.
 **Done when**
 1. `make all` builds all four formats without an error or a missing character, on a machine
    that has only make and Podman.
-2. `make check` reports no missing image and no broken SVG, and it does report a broken
-   link when you put one in as a test.
-3. `make diagrams glossary` leaves no difference in Git when nothing was edited.
-4. You looked at several PDF pages: no command, table or heading runs over the margin.
-5. No file from `build/` and no test image is in Git.
+2. `make check` reports nothing, and it does report a broken link, an uncited source and an
+   edited figure when you put them in as a test.
+3. You looked at several PDF pages: no command, table or heading runs over the margin.
+4. No file from `build/` and no test image is in Git.
 
 # Step 3: the chapters
 
@@ -484,22 +495,26 @@ Run the commands while you write, and mark what you could not run.
   because several writers in one file get in each other's way.
 
 ## How to read a chapter file
-- **Learning goal** and **Prerequisites** are printed as they are.
+- **Learning goal** and **Prerequisites** are printed as they are. Where they are in English, write
+  them in German. **Box "Zum Stand"** says what goes into that box.
 - **Opening scene** is the scene for the first section.
 - **Outline and content**: the first line of an entry is the printed heading. The text below
   it says what the section must cover. An entry without text explains itself.
 - **Figures** are in order, and the caption is written as *Abbildung: ...*.
 - **Exercise**: the parts are printed with their titles and minutes. The text above them says
   what the titles do not.
+- **Take care** lists mistakes to avoid and facts that are easy to get wrong.
 - **New terms**: the English word is in brackets where it differs from the German one.
 - **Sources** are those of the first edition.
 
 ## House style
 Every chapter has this shape. In part I, a chapter without new terms leaves out that list:
 
-1. `# Titel`, then `**Lernziel:** Nach diesem Kapitel kannst du ...` and
+1. `# Titel`, then `**Lernziel:** Nach diesem Kapitel ...` with what the reader can do or has done, and
    `**Voraussetzungen:** ...`.
-2. Where it matters, a box `> **Zum Stand:** ...`.
+2. A box `> **Zum Stand:** ...`, wherever something was tested, taken from a manual or not checked.
+   Everything about tests stands here and nowhere else in the chapter. Further down, a box with
+   this label appears only for a law or standard that is about to change.
 3. The first section opens with a short scene from everyday work that shows the problem. The
    chapter returns to it later.
 4. Sections `## Titel`, which the build numbers, with unnumbered `###` headings below them.
@@ -514,7 +529,8 @@ Every chapter has this shape. In part I, a chapter without new terms leaves out 
    answers in `<details>`), `### Neue Begriffe` (a comma-separated list that ends with
    "Kurze Erklärungen stehen im Glossar (Kapitel @glossar).") and `### Ausblick` with the bridge to
    the next chapter.
-9. `## Quellen {-}`: a numbered list, cited in the text as [1], [2].
+9. `## Quellen {-}`: a numbered list, cited in the text as [1], [2]. Below it, where needed, one line
+   "Zum Weiterlesen: ..." and one that says which people and examples are invented.
 
 Language: "du" in lower case. Short sentences, everyday comparisons, dry humour now and then,
 no marketing words. Many small tables. A new term is **bold** at first mention, named as
@@ -543,7 +559,7 @@ umfassend überprüfen lässt."
 1. A reader who knows only the earlier chapters can follow the text and do the exercise in
    the lab as it stands at that point. Tools are installed before they are needed, and
    machines and rules that later chapters need are still there.
-2. Every figure, section and exercise that the text mentions exists, every [n] has an entry under "Quellen", and every entry is used.
+2. Every section and exercise that the text mentions exists.
 3. Everything in the chapter file is covered.
 4. The terms under "Neue Begriffe" are the terms in `glossary.txt` for the chapter.
 5. `make check glossary html` runs without an error, and you looked at every figure.
@@ -608,7 +624,8 @@ Look at these again before every new edition, because they were moving in Decemb
 of the updates for Windows 10 (chapter @dein-rechner), what AI services do with inputs (chapter
 @andere-wissen), the
 reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
-§ 257 HGB and § 147 AO, Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
+§ 257 HGB and § 147 AO, periods, prices and defaults of the cloud providers and case C-703/25 P on
+transfers to the USA (chapter @buero-cloud), Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
 `setHTML()` (chapter @fremde-eingaben), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
@@ -627,7 +644,7 @@ stays open and what it needs.
 # Step 6: edit
 
 The book reads as if one person had written it in one go. A reader who works through it from
-chapter @risiken to @glossar never meets a wrong reference, a contradiction, a term with two names or an
+the first chapter to @glossar never meets a wrong reference, a contradiction, a term with two names or an
 exercise that does not work.
 
 Read all chapters completely and in order, as an editor. Read them yourself, because
