@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @notfall, @pf-betreiben, @systeme-haerten und @ueberwachen. Die Notfallkarte, die Meldepflichten und der Notbetrieb aus Kapitel @notfall gelten auch hier. Dieses Kapitel ergänzt, was die Technik in einem Netz mit Servern und Zonen tut.
 
-> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, auch das Regelwerk für den Notfall mit Messungen aus drei Zonen, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
+> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, auch das Regelwerk für den Notfall mit Messungen aus allen vier Zonen, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
 
 ## Freitag, 16:40 Uhr
 
@@ -156,20 +156,22 @@ In einem Netz mit eigener Firewall bekommt die Karte aus Abschnitt @die-notfallk
    Sammelstelle: NICHT abschalten, Löschfrist anhalten
 ```
 
-Das Regelwerk für die mittlere Zeile bereitest du an einem ruhigen Tag vor. Es lässt nichts mehr zwischen den Zonen durch. Übrig bleiben dein Zugang zur Firewall und deren eigene Protokolle für die Sammelstelle:
+Das Regelwerk für die mittlere Zeile bereitest du an einem ruhigen Tag vor. Es lässt nichts mehr zwischen den Zonen durch. Übrig bleiben dein Zugang zur Firewall und zur Sammelstelle sowie die eigenen Protokolle der Firewall:
 
 ```text
-# /etc/pf.notfall auf fw: nichts zwischen den Zonen
-lan   = "vio0"
-admin = "10.10.10.10"
-wacht = "10.10.10.20"
+# /etc/pf.notfall auf fw: nichts zwischen den Zonen, nur admin darf zu wacht
+lan    = "vio0"
+sammel = "vio3"
+admin  = "10.10.10.10"
+wacht  = "10.10.50.20"
 
 set block-policy drop
 set skip on lo
 
 block log all
 pass in  on $lan inet proto tcp from $admin to ($lan) port 22
-pass out on $lan inet proto tcp to $wacht port 514
+pass in  on $lan inet proto tcp from $admin to $wacht port 22
+pass out on $sammel inet proto tcp to $wacht port { 22 514 }
 ```
 
 Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende sie für das Gastnetz und die DMZ, in beide Richtungen:
@@ -237,7 +239,7 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 - **Lage 4:** Nicht antworten, nicht zahlen, E-Mail sichern. Personenbezogene Daten sind vermutlich betroffen. Die Frist von 72 Stunden läuft, auch am Wochenende.
 - **Lage 5:** Nur die benannte Person spricht. Bekanntes, Unbekanntes, nächster Zeitpunkt.
 - **Lage 6:** Die Sicherung von Montag liegt vor der ersten *bekannten* Auffälligkeit. Prüft trotzdem, ob es frühere gibt. Spätere Daten einzeln prüfen und nachtragen. Programme neu installieren, nicht zurücksichern.
-- **Teil C:** Nach dem Laden laufen beide Verbindungen unverändert weiter, erst `pfctl -k` beendet sie. Danach bleibt eine einzige Zelle deiner Tabelle offen: SSH von `admin` zu `fw`. Ein anderer Rechner im LAN bekommt keine Antwort mehr. Bist du selbst ausgesperrt, hat `admin` eine andere Adresse als in der Datei.
+- **Teil C:** Nach dem Laden laufen beide Verbindungen unverändert weiter, erst `pfctl -k` beendet sie. Danach bleiben zwei Zellen deiner Tabelle offen: SSH von `admin` zu `fw` und zu `wacht`. Ein anderer Rechner im LAN bekommt keine Antwort mehr. Bist du selbst ausgesperrt, hat `admin` eine andere Adresse als in der Datei.
 
 Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer geblieben ist.
 

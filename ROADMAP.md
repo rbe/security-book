@@ -34,7 +34,7 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 
 Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil es einen Widerspruch im Buch auflöst, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf.
+**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. Von 8 bis 11 kommt 8 zuerst, weil `@ueberwachen` die Regel schon anwendet, danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf.
 
 ## Eingang
 
@@ -692,7 +692,7 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 
 **Was das Buch schon sagt.** `@firewalls-planen` erklärt Zonen und DMZ, plant nur, wer eine Verbindung *beginnen* darf, und verbietet der DMZ jede Verbindung ins interne Netz. `@hochschulnetz` zeigt elf Zonen mit Sprungrechner und eigener Zone für Datenbanken. Es fehlen die allgemeine Regel dahinter, der Umgang mit Ausnahmen und mehr als eine DMZ. Zwei Firewalls hintereinander haben einen Absatz, aber keine Regeln.
 
-**Ein Widerspruch im Buch.** In `@ueberwachen` schickt `web` aus der DMZ seine Protokolle an `wacht`, und `wacht` steht im LAN. Der Text nennt das die erste erlaubte Verbindung aus der DMZ heraus und begrenzt sie auf eine Adresse und einen Port. Dass sie in die falsche Richtung läuft, sagt er nicht. Laut Prüfliste in `@firewalls-planen` führt von der DMZ keine Regel ins LAN.
+**Ein Beispiel steht schon im Buch.** In `@ueberwachen` hat die Sammelstelle `wacht` eine eigene Zone. Alle dürfen dort Protokolle abliefern, und von dort beginnt keine Verbindung. Das ist der zweite Ausweg unten, im Labor gebaut. Die Regel dahinter spricht das Buch noch nicht aus.
 
 ### Kern
 
@@ -721,25 +721,16 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 ### Platz im Buch
 
 - **`@firewalls-planen`**, neuer Abschnitt nach den vier Grundsätzen: die Regel, die drei Auswege, mehrere DMZ.
-- **`@ueberwachen`**: `wacht` bekommt eine eigene Zone, oder der Text benennt die Ausnahme und begründet sie.
+- **`@ueberwachen`**: Verweis auf die Regel, sobald sie in `@firewalls-planen` steht.
 - **`@hochschulnetz`**: Verweis bei Regel 11, dem Weg vom Webproxy zur Datenbank.
 
 ### Übung und Nachweis
 
-`wacht` zieht in ein viertes Labornetz um. Erwartet:
-
-1. `web` erreicht `wacht` nur auf Port 514 und `admin` gar nicht.
-2. `wacht` kann weder zu `admin` noch zu `web` eine Verbindung beginnen.
-3. `admin` erreicht `wacht` per SSH.
-4. Gegenprobe: Eine Testmeldung von `web` kommt an.
-
-Zusatzaufgabe: in der eigenen Matrix jeden Eintrag markieren, der von unten nach oben führt, und einen der drei Auswege zuordnen.
+Der Nachweis für die Protokollzone steht in `@ueberwachen`. Für `@firewalls-planen` bleibt eine Aufgabe auf Papier: in der eigenen Matrix jeden Eintrag markieren, der von unten nach oben führt, und einen der drei Auswege zuordnen.
 
 ### Offen
 
-- Nichts davon ist ausgeführt. Das Abholen mit `systemd-journal-remote` ist nur in der Handbuchseite nachgelesen.
-- Eine vierte Brücke ändert `@labor`, die Matrix und das Regelwerk „Notfall“ in `@reagieren`. **Vorschlag:** das Netz erst in `@ueberwachen` anlegen.
-- Der Alarm verlässt `wacht` per E-Mail. Dieser Weg nach draußen braucht in der neuen Zone eine eigene Regel.
+- Das Abholen mit `systemd-journal-remote` ist nur in der Handbuchseite nachgelesen.
 - Ob das Buch zwei Firewalls hintereinander als Regelwerk zeigt.
 
 ### Quellen
