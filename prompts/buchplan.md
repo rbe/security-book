@@ -191,7 +191,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Das Büro in der Cloud
 - Datei: chapters/buero-cloud/content/buero-cloud.md
 - Lernziel: Der Leser weiß, was der Cloud-Anbieter übernimmt und was nicht, ordnet Verwaltungskonten und Freigaben und hat eine Kopie der Daten außerhalb des Dienstes.
-- Inhalte: geteilte Verantwortung; Alltags-, Verwaltungs- und Notfallkonto; Sicherheitsstandards, App-Berechtigungen, Gerätecodes; Freigaben mit Enddatum; Ausscheiden; Fristen der Papierkörbe, eigene Kopie; übernommenes Postfach; Fragen vor dem Kauf, Data Act, Übermittlung in die USA
+- Inhalte: geteilte Verantwortung; Alltags-, Verwaltungs- und Notfallkonto; Sicherheitsstandards, App-Berechtigungen, Gerätecodes; Freigaben mit Enddatum; Ausscheiden; Fristen der Papierkörbe, eigene Kopie; übernommenes Postfach; Fragen vor dem Kauf, Prüfbericht nach C5, Data Act, Übermittlung in die USA
 - Voraussetzungen: Kapitel @datenschutz, @arbeitsplaetze, @sicherung-buero
 - Übung: Zugriffe und Freigaben am eigenen Konto prüfen, Fristen an einem Fall ausrechnen, einen Mandanten durchsehen
 - Diagramme: wer-macht-was.svg zeigt sieben Schichten und wer sich darum kümmert
@@ -414,7 +414,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 | Firewall: Kommandozeile | @pf-einrichten, @pf-betreiben, @hochschulnetz (OpenBSD), @host-firewalls (Linux, Windows, macOS), @systeme-haerten (Server) |
 | Datensicherung | @fotos-weg (zu Hause), @sicherung-buero und @buero-cloud (Büro), @datensicherung (Server) |
 | Arbeitsplätze, Telefone, E-Mail | @arbeitsplaetze |
-| Cloud-Dienste | @fotos-weg (zu Hause), @buero-cloud (Büro), @owasp (Prüfberichte) |
+| Cloud-Dienste | @fotos-weg (zu Hause), @buero-cloud (Büro, Prüfberichte) |
 | Wo anfangen, Notfall, Notbetrieb | @ist-passiert (zu Hause), @notfall (Büro), @reagieren (Server) |
 | Zentrale Anmeldung | @zentrale-anmeldung |
 | VPN | @vpn, @hochschulnetz |

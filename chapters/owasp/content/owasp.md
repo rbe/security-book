@@ -232,23 +232,7 @@ Nicht enthalten ist die Härtung der Server dahinter. Sie gehört in einen IS-Pe
 
 Wiederhole die Prüfung nach größeren Änderungen, spätestens alle drei Jahre.
 
-### Cloud-Dienste einkaufen: BSI C5
-
-Läuft die Anwendung bei einem Cloud-Anbieter, kannst du dessen Rechenzentrum nicht selbst prüfen. Dafür gibt es den **C5** (Cloud Computing Compliance Criteria Catalogue) des BSI. Er legt Mindestanforderungen an Cloud-Dienste fest. Ein Wirtschaftsprüfer untersucht, ob der Anbieter sie erfüllt, und stellt ein *Testat* aus, kein Zertifikat. Zwei Arten solltest du unterscheiden [8]:
-
-- **Typ 1:** Die Schutzmaßnahmen sind zu einem *Stichtag* angemessen geplant.
-- **Typ 2:** Sie haben über einen *Zeitraum* nachweislich gewirkt. Das ist deutlich mehr wert.
-
-Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben und lies vier Stellen:
-
-1. Gilt er für genau den Dienst und die Region, die du nutzt?
-2. Ist es Typ 2, und welcher Zeitraum wurde geprüft?
-3. Welche Abweichungen hat der Prüfer festgestellt?
-4. Was muss *der Kunde* selbst tun? Der Bericht nennt das „korrespondierende Kontrollen der Cloud-Kunden“, auf Englisch *Complementary User Entity Controls* (CUEC).
-
-Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [8]. Maßgeblich ist der Bericht zu deinem Dienst. Der Anbieter schützt Gebäude, Hardware und Plattform. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
-
-Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [8]. Welche Fragen ein Büro vor der Unterschrift stellt und was es danach einstellt, steht in Kapitel @buero-cloud. Den Aufbau eigener Server und Netze bei einem Cloud-Anbieter behandelt dieses Buch nicht.
+Läuft die Anwendung bei einem Cloud-Anbieter, kannst du dessen Rechenzentrum nicht selbst prüfen. Dann liest du den Bericht seines Prüfers nach dem C5 des BSI, wie in Abschnitt @einkaufen-und-wieder-ausziehen beschrieben. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
 
 ### Schutz davor: der Webproxy
 
@@ -295,7 +279,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 - Injection verschwindet, wenn Befehl und Daten getrennt übergeben werden.
 - Im Fehlerfall wird verweigert, nicht durchgelassen.
 - Scanner finden Einstellungen, keine Denkfehler.
-- Wer einkauft, stellt Anforderungen mit dem ASVS, bevor er unterschreibt, und liest bei Cloud-Diensten den C5-Bericht.
+- Wer einkauft, stellt Anforderungen mit dem ASVS, bevor er unterschreibt.
 
 ### Kontrollfragen
 
@@ -316,7 +300,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 ### Neue Begriffe
 
-OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, SBOM, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck, C5. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, SBOM, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -331,4 +315,3 @@ Die zehn Risiken sind die Landkarte. Kapitel @fremde-eingaben geht an die Stelle
 5. OWASP Application Security Verification Standard 5.0.0, <https://github.com/OWASP/ASVS>
 6. OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 7. BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
-8. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>

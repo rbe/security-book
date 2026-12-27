@@ -41,9 +41,7 @@ not help.
 - Wenn du nicht selbst programmierst
   ASVS in the contract, six questions to every vendor.
   - Prüfen lassen: der IS-Webcheck
-    From the BSI.
-  - Cloud-Dienste einkaufen: BSI C5
-    Reading a C5 report (type 1 and 2, duties of the customer).
+    From the BSI. One paragraph on cloud providers points to the C5 report in chapter @buero-cloud.
   - Schutz davor: der Webproxy
     And the web application firewall.
 - Übung: Juice Shop
@@ -75,7 +73,7 @@ Injection (injection), Cross-Site-Scripting (cross-site scripting, XSS), Fehlkon
 (security misconfiguration), Software-Lieferkette (software supply chain), SBOM (software bill of materials), Unsicherer
 Entwurf (insecure design), Sitzung (session), Web Application Firewall (web application
 firewall, WAF), ASVS (Application Security Verification Standard), IS-Webcheck (web security
-check), C5 (Cloud Computing Compliance Criteria Catalogue).
+check).
 
 ## Sources
 - OWASP Top 10:2025, <https://top10.owasp.org/2025/>
@@ -85,4 +83,3 @@ check), C5 (Cloud Computing Compliance Criteria Catalogue).
 - OWASP Application Security Verification Standard 5.0.0, <https://github.com/OWASP/ASVS>
 - OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 - BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
-- BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>

@@ -51,6 +51,8 @@ her photos.
 - Einkaufen und wieder ausziehen
   Seven questions with a good and a bad answer. Data Act for leaving. Data protection: transfer
   to the USA and the report from Hesse, with the state of the law on the day of writing.
+  - Den Prüfbericht lesen: BSI C5
+    Type 1 and 2, four places to read, duties of the customer.
 - Übung: Aufräumen am eigenen Konto
 
 ## Figures
@@ -70,7 +72,7 @@ the periods. Part E only for people who look after a tenant; it is reading, not 
 
 ## Take care
 - No tenant at Microsoft or Google was used. Everything comes from the documentation of the makers;
-  say so at the start and at the end.
+  say so in the box "Zum Stand".
 - Name a setting and its purpose, not the path through the menu. The menus change too often.
 - Check periods, prices and defaults again before publishing, and also the state of case C-703/25 P
   (transfer of data to the USA).
@@ -83,7 +85,8 @@ the periods. Part E only for people who look after a tenant; it is reading, not 
 Geteilte Verantwortung (shared responsibility), Mandant (tenant), Verwaltungskonto
 (administrator account), Notfallkonto (emergency access account, break-glass account),
 Sicherheitsstandards (security defaults), App-Berechtigung (app consent, OAuth), Gerätecode
-(device code), Gastkonto (guest account), Data Act.
+(device code), Gastkonto (guest account), Data Act, C5 (Cloud Computing
+Compliance Criteria Catalogue).
 
 ## Sources
 - BSI: Secure use of cloud services, Abschnitt 2.5 (englische Fassung von „Sichere Nutzung von Cloud-Diensten“), <https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/SecureUseOfCloudServices/SecureUseOfCloudServices.pdf?__blob=publicationFile&v=6>
@@ -114,3 +117,4 @@ Sicherheitsstandards (security defaults), App-Berechtigung (app consent, OAuth),
 - Gericht der Europäischen Union: Urteil vom 3. September 2025, Latombe/Kommission, T-553/23, <http://data.europa.eu/eli/C/2025/5446/oj>
 - Gerichtshof der Europäischen Union: Rechtsmittel vom 31. Oktober 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. Ein Urteil war im Dezember 2026 nicht zu finden
 - Der Hessische Beauftragte für Datenschutz und Informationsfreiheit: Bericht zum Einsatz von Microsoft 365, 15. November 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
+- BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>

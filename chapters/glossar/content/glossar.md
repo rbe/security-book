@@ -104,7 +104,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### C
 
-**C5** (Cloud Computing Compliance Criteria Catalogue). Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum. *Kapitel @owasp*
+**C5** (Cloud Computing Compliance Criteria Catalogue). Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum. *Kapitel @buero-cloud*
 
 **CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Kapitel @pf-betreiben*
 
