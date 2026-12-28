@@ -108,6 +108,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **C5** (Cloud Computing Compliance Criteria Catalogue). Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum. *Kapitel @buero-cloud*
 
+**Capability** (capability). Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann. *Kapitel @dienste-einsperren*
+
 **CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Kapitel @pf-betreiben*
 
 **CERT** (Computer Emergency Response Team). Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI. *Kapitel @schwachstellen*
@@ -332,6 +334,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### L
 
+**Landlock**. Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt. *Kapitel @dienste-einsperren*
+
 **LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Kapitel @zentrale-anmeldung*
 
 **Laterale Bewegung** (lateral movement). Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor. *Kapitel @host-firewalls*
@@ -442,6 +446,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Kapitel @eilige-mail*
 
+**pledge**. Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird. *Kapitel @dienste-einsperren*
+
 **Pod** (pod). Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse. *Kapitel @kubernetes*
 
 **Pod Security Standards** (pod security standards). Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf. *Kapitel @kubernetes*
@@ -532,6 +538,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **SDM-Würfel** (SDM cube). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Kapitel @vorgaben*
 
+**seccomp**. Filter im Linux-Kernel, der einem Programm nur bestimmte Systemaufrufe lässt. *Kapitel @dienste-einsperren*
+
 **Service Mesh** (service mesh). Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt. *Kapitel @kubernetes*
 
 **Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel @systeme-haerten*
@@ -582,6 +590,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **SYN-Scan** (SYN scan). Portscan, der den TCP-Handshake nicht abschließt. *Kapitel @nmap*
 
+**Systemaufruf** (system call). Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen. *Kapitel @dienste-einsperren*
+
 ### T
 
 **Tabelle** (table). Adressliste in pf, die sich im laufenden Betrieb ändern lässt. *Kapitel @pf-einrichten*
@@ -607,6 +617,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **UDP** (User Datagram Protocol). Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung. *Kapitel @netzwerk-und-kommandozeile*
 
 **Unsicherer Entwurf** (insecure design). Fehler im Plan, den auch sauberes Programmieren nicht behebt. *Kapitel @owasp*
+
+**unveil**. Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht. *Kapitel @dienste-einsperren*
 
 **Update** (update). Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken. *Kapitel @dein-rechner*
 

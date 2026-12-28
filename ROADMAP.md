@@ -26,16 +26,16 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 8 | Zonen: Wer darf die Verbindung beginnen? | im Buch | `@firewalls-planen`, Verweise in `@ueberwachen` und `@hochschulnetz` |
 | 9 | Physische Sicherheit | im Buch | Kapitel `@besuch-und-dienstleister`, dazu `@hochschulnetz` |
 | 10 | Dienstleister und Fernwartung | im Buch | Kapitel `@besuch-und-dienstleister`, dazu `@vpn` |
-| 11 | [Container und Virtualisierung](#11-container-und-virtualisierung-sicher-betreiben) | ausgearbeitet | Teil III: `@systeme-haerten` |
+| 11 | Container und Virtualisierung | im Buch | Kapitel `@dienste-einsperren` |
 | 12 | [nftables neben pf](#12-nftables-neben-pf-jedes-beispiel-auch-für-linux) | ausgearbeitet | Teil III: `@pf-einrichten` und `@pf-betreiben` |
-| 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
+| 13 | Das System unter der Firewall | im Buch | Kapitel `@dienste-einsperren`, dazu `@pf-einrichten` |
 | 14 | [Online verkaufen, ohne dass der Shop die Kunden kennt](#14-online-verkaufen-ohne-dass-der-shop-die-kunden-kennt) | ausgearbeitet | Teil III: neues Kapitel nach dem Webproxy (Nr. 5 und 7) |
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
 | 16 | Netzzonen planen | im Buch | `@firewalls-planen` und `@wlan` |
 
-Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen außerdem: Dienste und Container einsperren (Nr. 11 und 13), der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
+Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen außerdem: der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
 
-**Reihenfolge:** 11 und 13, 5 und 7, 12, 14, zuletzt der Eingang.
+**Reihenfolge:** 5 und 7, 12, 14, zuletzt der Eingang.
 
 ## Eingang
 
@@ -247,79 +247,6 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 
 ---
 
-## 11. Container und Virtualisierung sicher betreiben
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@labor` vergleicht virtuelle Maschine und Container, rät zu Containern ohne Administratorrechte und stellt die verwundbare Anwendung in eine eigene Maschine. `@zentrale-anmeldung` ordnet den Proxmox-Host der Ebene 0 zu und legt persönliche Konten an, `@datensicherung` sichert ganze Maschinen. `@owasp` nennt Images als Teil der Lieferkette. Es fehlt der Betrieb: Woher kommen Images, wer aktualisiert sie, was darf ein Container, und von wo ist der Host erreichbar?
-
-### Kern
-
-**Was ein paar Schalter ändern.** Ausprobiert am 27. Dezember 2026 mit Docker 29.10 und Alpine 3.25. Podman kennt dieselben Schalter [1]:
-
-| Im Container | Voreinstellung | Eingeschränkt |
-|---|---|---|
-| Benutzer | root (0) | 1000 |
-| Programme verändern | geht | „Read-only file system“ |
-| Besitzer einer Datei ändern | geht | „Operation not permitted“ |
-| Sonderrechte (capabilities) | eine Auswahl | keine |
-| nach `/tmp` schreiben | geht | geht |
-
-Eingeschränkt heißt:
-
-```console
-$ podman run --read-only --tmpfs /tmp --cap-drop=all \
-    --security-opt no-new-privileges --user 1000:1000 \
-    --memory 128m --pids-limit 50 IMAGE
-```
-
-Nicht jede Anwendung startet so. Dann nimmt man einzelne Schalter zurück und schreibt auf, welche. `--privileged` hebt den Schutz fast ganz auf und ist keine Lösung.
-
-**Sechs Regeln für Container**
-
-1. Images nur aus bekannter Quelle und mit fester Version (SYS.1.6.A6) [2].
-2. Ein Image bekommt keine Updates von selbst. Neu holen und neu starten gehört in den Updateplan aus `@schwachstellen`. Podman kann das mit `AutoUpdate=registry` übernehmen [3].
-3. Keine Passwörter ins Image (SYS.1.6.A8). Podman reicht sie mit `--secret` hinein.
-4. Nur die Verzeichnisse einbinden, die gebraucht werden, wenn möglich nur lesend.
-5. Grenzen für Speicher und Prozesse, damit ein Container nicht alle anderen mitreißt.
-6. Ports an eine bestimmte Adresse binden. Ohne Adresse lauscht der Port auf allen [1].
-
-**Eine Falle bei der Host-Firewall.** Veröffentlicht Docker einen Port, wird der Verkehr umgeleitet, bevor ufw ihn sieht. Die Sperre in ufw wirkt dann nicht [4]. Der Nachweis von außen mit nmap findet das, der Blick in die Regeln nicht.
-
-**Der Host.** Wer ihn übernimmt, hat alle Maschinen.
-
-- Die Verwaltung (bei Proxmox Port 8006 und SSH) ist nur aus der Technikverwaltung erreichbar (SYS.1.5.A5) [2].
-- Die eingebaute Firewall von Proxmox ist nach der Installation aus. Vor dem Einschalten eine SSH-Verbindung offen halten und die eigenen Adressen in die Gruppe `management` eintragen, sonst droht die Aussperrung aus der Geschichte in `@pf-einrichten` [5].
-- Der Host selbst betreibt keine Anwendungen.
-- Eine Maschine mit Karten in zwei Zonen ist eine Brücke an der Firewall vorbei (SYS.1.5.A4) [2].
-- Zonen mit sehr verschiedenem Schutzbedarf auf demselben Host: eine Entscheidung, die aufgeschrieben gehört (SYS.1.5.A15) [2].
-
-### Platz im Buch
-
-**`@systeme-haerten`**, zwei neue Abschnitte nach „Die Host-Firewall auf Servern“. Wird das Kapitel zu lang, ein eigenes danach. `@labor` bleibt, wie es ist, und verweist darauf. Kubernetes gehört zu Nr. 6.
-
-### Übung und Nachweis
-
-1. Die Tabelle oben auf `web` mit Podman nachmessen.
-2. Den Juice Shop so eng wie möglich starten. Welche Schalter verträgt er?
-3. Einen Port einmal ohne und einmal mit Adresse veröffentlichen und beide von `admin` und `gast` aus messen.
-4. Port 8006 aus LAN, Gastnetz und DMZ prüfen. Erwartet: überall `filtered`.
-
-### Offen
-
-- Alles mit Podman auf Debian 13 wiederholen, auch ohne Administratorrechte. Ob Podman die Host-Firewall ebenso umgeht wie Docker, ist nicht geprüft.
-- Die Firewall von Proxmox ist nur nachgelesen.
-- Das Labor hat keinen Zugang zum Internet. Ein Image neu zu holen, geht dort nur über die Vorlage.
-
-### Quellen
-
-1. Debian: podman-run(1), <https://manpages.debian.org/trixie/podman/podman-run.1.en.html>
-2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine SYS.1.5 und SYS.1.6, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
-3. Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
-4. Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
-5. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
----
-
 ## 12. nftables neben pf: jedes Beispiel auch für Linux
 
 *Nachgesehen am 27. Dezember 2026.*
@@ -432,115 +359,6 @@ Ausprobiert am 27. Dezember 2026 mit nftables 1.0.9 in vier Netzwerk-Namensräum
 4. Debian 13, <https://www.debian.org/releases/trixie/>
 5. Alpine-Pakete: nftables, <https://pkgs.alpinelinux.org/package/v3.24/main/armv7/nftables>, und keepalived, <https://pkgs.alpinelinux.org/package/v3.24/community/x86_64/keepalived>
 
----
-
-## 13. Das System unter der Firewall: was OpenBSD mitbringt und Linux dir überlässt
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@pf-einrichten` benutzt OpenBSD, begründet die Wahl aber nicht. `@systeme-haerten` nennt es „schon sparsam eingerichtet“, erwähnt AppArmor und SELinux in einer Zeile und `systemd-analyze security` in einem Satz. `pledge` und `unveil` kommen nicht vor.
-
-### Kern
-
-**Wie OpenBSD entsteht**
-
-- **Ein Ganzes.** Kernel und Grundsystem (base system) gehören zusammen und werden gemeinsam aktuell gehalten [1]. pf ist ein Teil davon, ebenso OpenSSH [2]. Eine Linux-Distribution setzt Kernel, Bibliotheken und Programme aus vielen Projekten zusammen.
-- **Ständige Durchsicht.** Seit 1996 liest eine Gruppe von meist sechs bis zwölf Leuten den Code Datei für Datei. Sie sucht einfache Fehler, denn aus manchem wird später eine Lücke [3].
-- **Sicher ab Werk (secure by default).** Nicht benötigte Dienste sind aus [3].
-- **Schutz ohne Schalter.** Speicher ist entweder beschreibbar oder ausführbar (W^X), Adressen sind zufällig verteilt, und Dienste laufen in getrennten Teilen mit wenig Rechten [2].
-- **Kurze Versorgung.** Etwa alle sechs Monate erscheint eine Ausgabe [1], und nur die zwei neuesten bekommen Korrekturen [4]. Wer nicht aktualisiert, verliert den Vorteil.
-
-**Zwei Grenzen gehören dazu.** Nachinstallierte Pakete durchlaufen diese gründliche Prüfung nicht [5]. Und eine Durchsicht findet nicht jeden Fehler.
-
-**Programme, die sich selbst einsperren.** Mit `pledge` verspricht ein Programm, was es noch tun wird, etwa nur lesen und rechnen. Bricht es das Versprechen, beendet der Kernel es. Zurücknehmen lässt sich das Versprechen nicht [6]. Mit `unveil` nennt es die Pfade, die es braucht, und der Rest des Dateisystems ist für das Programm nicht mehr da [7]. Übernimmt ein Angreifer das Programm, steckt er im selben Käfig.
-
-Das gilt für viele Programme des Grundsystems, aber nicht für alle. Bei der Einführung in OpenBSD 5.9 waren es 453 von 707 [8]. Auf dem Rechner eines Entwicklers liefen 2023 86 Prozent der Prozesse mit `pledge` und 39 Prozent mit `unveil` [9].
-
-**Was du unter Linux selbst tust**
-
-| OpenBSD | Linux | Wer kümmert sich? |
-|---|---|---|
-| `pledge` | seccomp: Der Kernel lässt nur bestimmte Systemaufrufe zu | das Programm oder du, über `SystemCallFilter=` in systemd |
-| `unveil` | Landlock, seit Linux 5.13 [10] | das Programm; von außen `ProtectSystem=`, `ProtectHome=` |
-| getrennte Rechte in Diensten | eigener Benutzer je Dienst, `CapabilityBoundingSet=`, `NoNewPrivileges=` [11] | du, je Dienst |
-| – | AppArmor oder SELinux: Regeln je Programm von außen | die Distribution, soweit es Profile gibt |
-| Dienste ab Werk aus | wenige Pakete, `ss -tulpn` durchsehen | du |
-| `syspatch` | automatische Updates | du schaltest sie ein und prüfst sie |
-
-**So geht es, in dieser Reihenfolge**
-
-1. **Weniger installieren.** Was fehlt, braucht keinen Käfig.
-2. **Sicherheitsupdates automatisch,** mit einem festen Termin für den Neustart, denn einen neuen Kernel gibt es erst danach.
-3. **AppArmor oder SELinux eingeschaltet lassen.** Bei Debian ist AppArmor seit Version 10 ab Werk an [12].
-4. **Dienste einzäunen,** zuerst die, die aus dem Netz erreichbar sind:
-
-   ```text
-   # /etc/systemd/system/DIENST.service.d/zaun.conf
-   [Service]
-   NoNewPrivileges=yes
-   ProtectSystem=strict
-   ProtectHome=yes
-   PrivateTmp=yes
-   PrivateDevices=yes
-   ProtectKernelTunables=yes
-   ProtectKernelModules=yes
-   ProtectControlGroups=yes
-   CapabilityBoundingSet=
-   RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
-   MemoryDenyWriteExecute=yes
-   SystemCallArchitectures=native
-   SystemCallFilter=@system-service
-   ```
-
-   Danach den Dienst neu starten und benutzen. Was er schreiben muss, gibt `ReadWritePaths=` frei. Was er zu Recht braucht, nimmt man einzeln zurück und schreibt auf, warum.
-5. **Kernel-Einstellungen mit `sysctl`,** sparsam und jede begründet. Lange Listen aus dem Netz schalten gern etwas ab, das eine Firewall braucht, zum Beispiel die Weiterleitung.
-6. **Nachmessen** mit `systemd-analyze security` und mit nmap von außen.
-
-**Ausprobiert** am 27. Dezember 2026:
-
-- `systemd-analyze security --offline=true` (systemd 255) gab einem Dienst, der nur einen eigenen Benutzer hatte, 9.0 „UNSAFE“, mit den Zeilen oben 3.0 „OK“. Die Zahl zählt Schalter. Ob der Dienst noch läuft oder sicher ist, sagt sie nicht.
-- Ein kleines Programm sperrte sich mit seccomp den Aufruf `socket` und rief ihn dann auf. Der Kernel beendete es mit „Bad system call“, ähnlich wie bei `pledge`.
-- Dasselbe Programm erlaubte sich mit Landlock nur `/usr/share`. `/etc/passwd` meldete danach „Permission denied“, `/usr/share` ging noch auf.
-
-**Der Unterschied bleibt.** Bei OpenBSD baut der Entwickler den Käfig, der das Programm kennt, und er kommt mit jedem Update mit. Unter Linux baust du ihn oft von außen, rätst, was das Programm braucht, und pflegst ihn selbst. Weggelassen wird er meist dort, wo etwas nicht auf Anhieb lief.
-
-**Was das für Nr. 12 heißt.** Das Buch zeigt beide Wege. Die Schalter aus Schritt 4 gehören zu systemd, also zu Debian. Alpine startet Dienste mit OpenRC. Dessen `supervise-daemon` kann Benutzer, Capabilities, `no-new-privs` und `chroot` setzen, kennt laut Handbuch aber keinen Filter für Systemaufrufe und kein schreibgeschütztes Dateisystem [13]. AppArmor muss man dort selbst installieren und beim Start des Kernels einschalten [14]. Alpine ist von sich aus kleiner, Debian lässt sich mit weniger eigener Arbeit einzäunen. Auf einer Firewall mit nur SSH und nftables wiegt das wenig, auf einem Server mit vielen Diensten mehr.
-
-### Platz im Buch
-
-- **`@pf-einrichten`**, kurzer Abschnitt vor „Wie pf denkt“: warum OpenBSD, wie es entsteht, die zwei Grenzen.
-- **`@systeme-haerten`**, neuer Abschnitt nach „Besonderheiten der Systeme“: `pledge` und `unveil`, die Tabelle, die sechs Schritte. Nr. 11 will in dasselbe Kapitel. Kommen beide, wird ein eigenes Kapitel über das Einzäunen von Diensten und Containern sinnvoll.
-- **`@glossar`**: pledge, unveil, seccomp, Landlock.
-
-### Übung und Nachweis
-
-1. Auf `fw` mit `ps -ax -o stat,command` nachsehen, welche Prozesse mit `pledge` (`p`) und `unveil` (`U`) laufen.
-2. Auf `web` einen Dienst vor und nach dem Einzäunen mit `systemd-analyze security` messen.
-3. Gegenprobe: Der Dienst arbeitet noch, kann aber nicht mehr nach `/etc` schreiben.
-4. Zu weit gehen: `AF_INET` streichen, den Fehler mit `journalctl -u DIENST` finden und zurücknehmen.
-
-### Offen
-
-- Kein echter Dienst wurde mit den Zeilen aus Schritt 4 betrieben. Auf Debian 13 und auf OpenBSD ist nichts davon ausgeführt.
-- Ob Debian 13 automatische Updates schon bei der Installation einschaltet, ist nicht geprüft.
-- AppArmor-Profile selbst zu schreiben, wäre ein eigenes Thema. **Vorschlag:** weglassen und nur vorhandene Profile benutzen.
-
-### Quellen
-
-1. OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
-2. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
-3. OpenBSD: Security, <https://www.openbsd.org/security.html>
-4. OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>
-5. OpenBSD FAQ: Package Management, <https://www.openbsd.org/faq/faq15.html>
-6. OpenBSD: pledge(2), <https://man.openbsd.org/pledge.2>
-7. OpenBSD: unveil(2), <https://man.openbsd.org/unveil.2>
-8. OpenBSD 5.9, <https://www.openbsd.org/59.html>
-9. Alexander Bluhm: Vortrag auf der EuroBSDCon 2023, <https://www.openbsd.org/papers/eurobsdcon2023-bluhm-mitigations.pdf>
-10. Linux-Kernel: Landlock, <https://docs.kernel.org/userspace-api/landlock.html>
-11. Debian: systemd.exec(5), <https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html>
-12. Debian 10: Release Notes, Abschnitt 2.2.2, <https://www.debian.org/releases/buster/amd64/release-notes>
-13. OpenRC: supervise-daemon(8), <https://manpages.debian.org/trixie/openrc/supervise-daemon.8.en.html>
-14. Alpine Linux: AppArmor, <https://wiki.alpinelinux.org/wiki/AppArmor>
 ---
 
 ## 14. Online verkaufen, ohne dass der Shop die Kunden kennt

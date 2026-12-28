@@ -12,6 +12,16 @@ Jonas sitzt zu Hause und ändert per SSH eine Regel auf der Firewall im Büro. E
 
 Das passiert fast jedem einmal. Danach entwickelt man Gewohnheiten, die es verhindern. Du bekommst sie in diesem Kapitel gleich mitgeliefert, *bevor* du die erste Regel schreibst.
 
+## Warum OpenBSD
+
+Firewalls gibt es auch für Linux, und viele Büros haben ein fertiges Gerät. Für die Maschine zwischen allen Netzen spricht bei OpenBSD einiges:
+
+- **Alles aus einer Hand.** Kernel und Grundsystem gehören zusammen und werden gemeinsam aktualisiert [5]. pf ist ein Teil davon, ebenso der SSH-Dienst. Eine Linux-Distribution setzt dasselbe aus vielen Projekten zusammen.
+- **Durchgesehener Code.** Seit 1996 lesen Entwickler den Quelltext Datei für Datei und suchen nach einfachen Fehlern, denn aus manchem wird später eine Lücke [6].
+- **Sicher ab Werk** (secure by default). Dienste, die du nicht brauchst, sind aus [6]. Viele Programme schränken sich selbst ein, wie Kapitel @dienste-einsperren zeigt.
+
+Es gibt auch Grenzen. Pakete, die du nachinstallierst, werden nicht so gründlich geprüft [7]. Und die Versorgung ist kurz: Etwa alle sechs Monate erscheint eine Ausgabe, und nur die zwei neuesten bekommen Korrekturen [7]. Nach spätestens einem Jahr musst du also umsteigen, sonst ist der Vorteil dahin. Trag dir den Termin gleich ein.
+
 ## Wie pf denkt
 
 **pf** steht für *packet filter* und ist seit vielen Jahren fester Bestandteil von OpenBSD. Es wird über eine einzige Textdatei gesteuert, `/etc/pf.conf`, und über einen einzigen Befehl, `pfctl`. pf ist nach der Installation eingeschaltet.
@@ -532,5 +542,8 @@ Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, 
 2. OpenBSD-Handbuchseite pf.conf(5), <https://man.openbsd.org/pf.conf.5>
 3. OpenBSD-Handbuchseite pfctl(8), <https://man.openbsd.org/pfctl.8>
 4. OpenBSD-Handbuchseite unbound.conf(5), <https://man.openbsd.org/unbound.conf.5>
+5. OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
+6. OpenBSD: Security, <https://www.openbsd.org/security.html>
+7. OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, und Package Management, <https://www.openbsd.org/faq/faq15.html>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

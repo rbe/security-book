@@ -314,6 +314,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
 - Umfang: 12 Seiten
 
+### Dienste und Container einsperren
+- Datei: chapters/dienste-einsperren/content/dienste-einsperren.md
+- Lernziel: Der Leser kann einen Dienst und einen Container so einengen, dass ein Einbrecher darin wenig anfangen kann, und prüfen, ob beide danach noch arbeiten und von wo sie erreichbar sind.
+- Inhalte: Vier Zäune um einen Dienst; pledge und unveil; Schalter von systemd an nginx; Podman eng gestellt, sechs Regeln, Container als Dienst; Docker, Podman und die Host-Firewall; der Proxmox-Host
+- Voraussetzungen: Kapitel @labor, @pf-einrichten, @systeme-haerten
+- Übung: nginx einzäunen und absichtlich zu weit gehen, Juice Shop enger stellen, einen Port ohne Adresse veröffentlichen
+- Diagramme: vier-zaeune.svg zeigt, woran ein Zaun ansetzt; weg-zum-container.svg zeigt, warum ufw den Container nicht sieht
+- Umfang: 13 Seiten
+
 ### Kubernetes: viele Container, ein Cluster
 - Datei: chapters/kubernetes/content/kubernetes.md
 - Lernziel: Der Leser kann entscheiden, ob er Kubernetes braucht, und in einem kleinen Cluster festlegen, welcher Dienst welchen rufen darf, was ein Container darf und wer den Cluster bedient.

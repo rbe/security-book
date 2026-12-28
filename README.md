@@ -16,6 +16,7 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Die Befehle für Windows (Kapitel `netzwerk-und-kommandozeile`, `host-firewalls`, `arbeitsplaetze`, `sicherung-buero` und `ueberwachen`) liefen auf Windows 11 oder Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. LAPS (Kapitel `zentrale-anmeldung`) ist nicht ausprobiert.
 - Ein echtes NAS, USB-Platten im Wechsel und Telefone mit Arbeitsprofil oder Geräteverwaltung (Kapitel `arbeitsplaetze` und `sicherung-buero`) sind nicht ausprobiert. Die Freigabe für das NAS lief im Nachbau des Büronetzes.
 - Kapitel `buero-cloud` beruht auf den Anleitungen von Microsoft und Google. In einem echten Büro bei einem der beiden ist nichts davon ausprobiert.
+- Kapitel `dienste-einsperren` lief auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Die Firewall von Proxmox VE ist nur nachgelesen.
 - Kapitel `kubernetes` lief mit K3s auf einer einzelnen Testmaschine, nicht im Labor auf Proxmox VE.
 - Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in Containern, nicht im Labor auf Proxmox VE.
 - Die Übungsseite aus Kapitel `fremde-eingaben` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.

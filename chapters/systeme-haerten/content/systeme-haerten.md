@@ -236,7 +236,7 @@ In unserem Nachbau ergab dieses Regelwerk auf `gast` genau das geplante Ergebnis
 | `admin` (10.10.10.10) | open | filtered |
 | `web` (10.10.30.10) | filtered | filtered |
 
-> **Container umgehen die Host-Firewall.** Docker und in manchen Betriebsarten auch Podman legen eigene Regeln an, die *vor* deinen greifen. Ein Container mit veröffentlichtem Port kann erreichbar sein, obwohl `ufw` ihn angeblich sperrt. Verlass dich nicht auf `ufw status`, sondern miss mit nmap von außen. Binde Ports gezielt an eine Adresse, so wie in Kapitel @labor mit `-p 10.10.30.10:3000:3000`.
+> **Container können die Host-Firewall umgehen.** Docker leitet Pakete für einen veröffentlichten Port um, bevor `ufw` sie prüft. Der Container ist dann erreichbar, obwohl `ufw` ihn angeblich sperrt. Die Kette `forward` im Regelwerk oben hält ihn auf, wie Abschnitt @container-und-die-host-firewall zeigt. Verlass dich nicht auf `ufw status`, sondern miss von außen. Binde Ports gezielt an eine Adresse, so wie in Kapitel @labor mit `-p 10.10.30.10:3000:3000`.
 
 ### pf und nft nebeneinander
 
@@ -385,7 +385,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 - Sicherheitsupdates laufen automatisch, auch der Neustart gehört dazu.
 - Persönliche Konten, kein Passwort zweimal, Ausgeschiedene sofort sperren.
 - Rechte nur so weit, wie die Aufgabe reicht.
-- Auf Linux-Servern steht die Host-Firewall in einer nftables-Datei: `inet` für beide IP-Versionen, bestehende Verbindungen ausdrücklich erlaubt. Container können sie umgehen, also wird von außen gemessen.
+- Auf Linux-Servern steht die Host-Firewall in einer nftables-Datei: `inet` für beide IP-Versionen, bestehende Verbindungen ausdrücklich erlaubt. Docker umgeht `ufw`, also wird von außen gemessen.
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
 
@@ -416,7 +416,7 @@ Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, nftables, Setgid. 
 
 ### Ausblick
 
-Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn alles andere versagt, entscheidet die Datensicherung, ob aus dem Vorfall eine Anekdote wird oder das Ende. In der Fallstudie hat sie die Hochschule gerettet. Kapitel @datensicherung baut eine, die auch ein Administrator auf dem Server nicht löschen kann. Vorher kommt ein Kapitel für alle, die viele Container auf einmal betreiben: Kapitel @kubernetes. Wer keinen Cluster hat, überspringt es.
+Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn alles andere versagt, entscheidet die Datensicherung, ob aus dem Vorfall eine Anekdote wird oder das Ende. In der Fallstudie hat sie die Hochschule gerettet. Kapitel @datensicherung baut eine, die auch ein Administrator auf dem Server nicht löschen kann. Vorher geht es um die Programme, die auf dem gehärteten Server laufen müssen: Kapitel @dienste-einsperren legt einen Zaun um jeden Dienst und jeden Container.
 
 ## Quellen {-}
 
