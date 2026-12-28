@@ -196,7 +196,7 @@ phishing, shock call, code word, card blocking hotline. Short explanations are i
 
 ### What comes next
 
-Mira's bank has blocked the card, and a new one is coming by post. The real package has arrived too. In it is a new microfiber cloth for the notebook, which is just showing the window again that Mira has been clicking away since March.
+Mira's bank has blocked the card, and a new one is coming in the mail. The real package has arrived too. In it is a new microfiber cloth for the notebook, which is just showing the window again that Mira has been clicking away since March.
 
 How an office writes down the same rule for transfers is in section @email-technology-and-one-rule-for-people.
 

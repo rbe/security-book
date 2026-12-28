@@ -190,7 +190,7 @@ For part A, get permission from the management, best of all in writing (chapter 
 <summary>Answers</summary>
 
 1. Because they can end up at the wrong devices, even without meaning to, and because afterwards you know what was changed.
-2. If the program or the service provider is taken over, the way to all customers is open, to you too. Demand a second factor and separate accounts, and check if you really need permanent access.
+2. If the program or the service provider is taken over, the way to all customers is open, to you too. Demand a second factor and separate accounts, and check whether you really need permanent access.
 3. It films workplaces permanently, and as a rule that is not permitted. Better: lock up valuables and find out how the thief got in. If that is not enough, the question belongs with somebody who knows data protection.
 4. Ask for the documents a few weeks beforehand, while the contract is still in force. The access is blocked on the last day, not some time after it.
 
@@ -202,7 +202,7 @@ physical access control, remote maintenance, managed service provider. Short exp
 
 ### What comes next
 
-Doors, computers and contracts are in order. Sooner or later, somebody will click all the same, or a disk dies without anybody's help. Then it matters if there is a copy and if somebody has ever brought it back. Chapter @office-backup builds it, with network storage, two USB disks and a free Friday afternoon.
+Doors, computers and contracts are in order. Sooner or later, somebody will click all the same, or a disk dies without anybody's help. Then it matters whether there is a copy and whether somebody has ever brought it back. Chapter @office-backup builds it, with network storage, two USB disks and a free Friday afternoon.
 
 ## Sources {-}
 

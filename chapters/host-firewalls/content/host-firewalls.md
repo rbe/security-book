@@ -79,7 +79,7 @@ The Windows firewall has been switched on by default for a long time and blocks 
 
 ### Profiles
 
-Windows distinguishes between three **firewall profiles**: *Domain*, *Private* and *Public*. Different rules apply depending on how a network is classified. Almost everybody has answered the question if their PC should be discoverable in this network without knowing that they were choosing the profile.
+Windows distinguishes between three **firewall profiles**: *Domain*, *Private* and *Public*. Different rules apply depending on how a network is classified. Almost everybody has answered the question whether their PC should be discoverable in this network without knowing that they were choosing the profile.
 
 ```console {on="Windows 11"}
 PS> Get-NetConnectionProfile
@@ -174,7 +174,7 @@ Attempt 2 is the counter-check. On macOS, you replace the exception by address w
 <details>
 <summary>Hints</summary>
 
-**Part B:** On Linux, the exception is `ufw allow from ADDRESS to any port 8000 proto tcp`, on Windows a rule as in section @windows with `-LocalPort 8000`. If something arrives in attempt 1 all the same, check on Windows if PowerShell already has an exception of its own. It is created when you answer the firewall's question with "Allow", and it holds for all senders. If attempt 2 stays silent, check the phone's address: some devices change it from network to network.
+**Part B:** On Linux, the exception is `ufw allow from ADDRESS to any port 8000 proto tcp`, on Windows a rule as in section @windows with `-LocalPort 8000`. If something arrives in attempt 1 all the same, check on Windows whether PowerShell already has an exception of its own. It is created when you answer the firewall's question with "Allow", and it holds for all senders. If attempt 2 stays silent, check the phone's address: some devices change it from network to network.
 
 **Part C:** Between workplaces, the table mostly stays empty. What is filled in are the columns for printers and servers and the row of the computer that looks after the others.
 

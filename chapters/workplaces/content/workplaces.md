@@ -63,7 +63,7 @@ Expect one program that supposedly needs administrator rights. Often it only wan
 
 ### Checking the virus protection instead of believing it
 
-With Defender, Windows comes with usable virus protection. If it really steps in, a harmless test file shows you, the EICAR file. The makers have agreed on its content, and almost all programs react to it [2]. Here it is in two parts, otherwise this book might be reported:
+With Defender, Windows comes with usable virus protection. Whether it really steps in, a harmless test file shows you, the EICAR file. The makers have agreed on its content, and almost all programs react to it [2]. Here it is in two parts, otherwise this book might be reported:
 
 ```console {on="Windows 11"}
 PS> $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' +
@@ -231,7 +231,7 @@ When a phone is lost, the order counts:
 1. **End the sessions and change the password,** in the office account and from another device. That works at once, even if the phone is switched off.
 2. **Delete the office area** through the device management. That works only when the phone is online again.
 3. **Have the SIM card blocked** and locate, lock and erase the device, as in section @gone-now-what.
-4. **Write down** what was on it, if the lock was on, and since when it has been missing. From that you decide if the loss has to be reported to the data protection authority (section @whom-you-call-and-what-you-report).
+4. **Write down** what was on it, whether the lock was on, and since when it has been missing. From that you decide whether the loss has to be reported to the data protection authority (section @whom-you-call-and-what-you-report).
 
 > **The proof:** Take an old phone, set up the office area and save a private photo beside it. Then remove the office area through the management. What you expect: the office mail is gone, the photo is still there. Only after that do you promise your colleagues that this is how it works.
 
@@ -270,7 +270,7 @@ Sit down at Mira's computer, sign in as Mira and do what ransomware would do: ov
 | Delete a file | refused |
 | The same steps in Mira's own project, South | all work |
 
-The last line is the counter-check. Without it you do not know if the permissions are working or if the whole drive just happens to be stuck.
+The last line is the counter-check. Without it you do not know whether the permissions are working or whether the whole drive just happens to be stuck.
 
 ### Closing projects
 
@@ -339,7 +339,7 @@ DMARC was revised in May 2026 [12]. Older instructions recommend increasing the 
 
 ### Protecting the path: DNSSEC, DANE and MTA-STS
 
-SPF, DKIM and DMARC say *who* a mail comes from. If somebody reads along on the way is a different question. Mail servers encrypt between themselves if both offer it. But whoever sits in between can strike out the offer, and then the mail travels on in the open without anybody noticing. Three methods close the gap:
+SPF, DKIM and DMARC say *who* a mail comes from. Whether somebody reads along on the way is a different question. Mail servers encrypt between themselves if both offer it. But whoever sits in between can strike out the offer, and then the mail travels on in the open without anybody noticing. Three methods close the gap:
 
 | Method | What it does | What it needs |
 |---|---|---|
@@ -388,9 +388,9 @@ Signature of the boss
 
 The promise is the most important sentence. Fraudsters play on the fear of disturbing the boss. If the boss herself has signed that she *wants* to be disturbed, that lever is gone. The police also advise checking unusual payments by calling back [13]. Always make the call yourself. An incoming call proves nothing, because phone numbers can be forged, and so can voices.
 
-What people used to learn as telltale signs no longer holds. Bad spelling and strange forms of address have been disappearing since fraudsters began to have their texts written by an AI. From recordings of a voice, a fake can be made that, according to the BSI, sounds like the real person to people and to automatic recognition, and faces in videos can be swapped too [14]. A boss with talks on the internet delivers the material free of charge. So do not teach anybody to *hear* fakes. The rule does not ask if the call sounds genuine. It demands hanging up and dialing the known number, even after a video conference.
+What people used to learn as telltale signs no longer holds. Bad spelling and strange forms of address have been disappearing since fraudsters began to have their texts written by an AI. From recordings of a voice, a fake can be made that, according to the BSI, sounds like the real person to people and to automatic recognition, and faces in videos can be swapped too [14]. A boss with talks on the internet delivers the material free of charge. So do not teach anybody to *hear* fakes. The rule does not ask whether the call sounds genuine. It demands hanging up and dialing the known number, even after a video conference.
 
-You practice the rule once every six months. Ask the boss to write a suitable mail, and see if the phone rings. Announce *that* there are such tests, but not when. Evaluate if the rule works, and not who was taken in. If there is a works council or a data protection officer, talk to them beforehand.
+You practice the rule once every six months. Ask the boss to write a suitable mail, and see whether the phone rings. Announce *that* there are such tests, but not when. Evaluate whether the rule works, and not who was taken in. If there is a works council or a data protection officer, talk to them beforehand.
 
 ### Practicing instead of lecturing
 
@@ -409,7 +409,7 @@ Keep a list with date, topic and names. Whoever is covered by the BSI Act (BSIG)
 
 ### When somebody has clicked after all
 
-It will happen. What matters is if you find out after five minutes or after six days. Give everybody a phone number for this case, and say thank you for every call. After that: disconnect the computer from the network, but do *not* switch it off, change the password from a clean device, end the running sessions. Chapter @emergency tells you how it goes on.
+It will happen. What matters is whether you find out after five minutes or after six days. Give everybody a phone number for this case, and say thank you for every call. After that: disconnect the computer from the network, but do *not* switch it off, change the password from a clean device, end the running sessions. Chapter @emergency tells you how it goes on.
 
 ## Accounts outside the house
 
@@ -434,7 +434,7 @@ Go through every line with five questions:
 4. **Is there a second person?** If Jonas is in the hospital, somebody else has to be able to act, with an account of *their own*.
 5. **Can the domain be locked?** Many registrars offer a lock against transfers and changes (transfer lock). Switch it on.
 
-**When somebody leaves,** you work through the same list. No central sign-in knows accounts outside the house, and nobody blocks them automatically. Take away the access, end running sessions, change shared passwords, and check if forwarding rules have been set up in the mailbox. A forgotten forwarding rule keeps sending copies to the outside for years. With mailboxes in the cloud, the order matters (section @when-somebody-leaves).
+**When somebody leaves,** you work through the same list. No central sign-in knows accounts outside the house, and nobody blocks them automatically. Take away the access, end running sessions, change shared passwords, and check whether forwarding rules have been set up in the mailbox. A forgotten forwarding rule keeps sending copies to the outside for years. With mailboxes in the cloud, the order matters (section @when-somebody-leaves).
 
 > **Tip:** Enter the expiration date of your domains in the calendar and pay several years in advance. A domain that becomes free because a payment failed can be bought by anybody, along with all the mail that is still sent to it.
 
