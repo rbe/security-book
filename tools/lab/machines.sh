@@ -48,10 +48,28 @@ machine() {  # machine NAME BRIDGE ADDRESS/PREFIX [GATEWAY]: starts a computer w
         : > /etc/resolv.conf  # nobody waits for a name server that cannot be reached"
 }
 
+cable() {  # cable MACHINE INTERFACE BRIDGE ADDRESS/PREFIX: one more network for this computer
+    bridge "$3"
+    ip link add "p-$1-$2" type veth peer name "$2" netns "${PID[$1]}"
+    ip link set "p-$1-$2" master "$3" up
+    on "$1" sh -c "ip addr add $4 dev $2; ip link set $2 up"
+}
+
+stop_machines() {  # ends all computers, so that the next test can use their names again
+    local name
+    disown -a  # no messages about the services that end now
+    for name in "${!PID[@]}"; do
+        kill -9 "${PID[$name]}" 2>/dev/null
+        umount -R "/tmp/machines/$name/root"
+        rm -rf "/tmp/machines/${name:?}"
+    done
+    PID=()
+}
+
 on() {  # on MACHINE COMMAND...: runs a command there, also on the virtual machines
     local name=$1
     shift
-    if [ -n "${SSH_PORT[$name]:-}" ]; then openbsd "$name" "$@"; return; fi
+    if [ -z "${PID[$name]:-}" ] && [ -n "${SSH_PORT[$name]:-}" ]; then openbsd "$name" "$@"; return; fi
     nsenter -t "${PID[$name]}" --mount --uts --net --pid --ipc --root env -i -C /root HOME=/root LANG=C.UTF-8 PATH="$PATH" "$@"
 }
 
@@ -62,7 +80,7 @@ put() {  # put MACHINE FILE: writes standard input into a file there
 background() {  # background MACHINE COMMAND...: starts a service there
     local name=$1
     shift
-    on "$name" sh -c 'mkdir -p /var/log; exec "$@" >> /var/log/test.log 2>&1' sh "$@" </dev/null &
+    on "$name" sh -c 'mkdir -p /var/log; exec "$@" >> /var/log/test.log 2>&1' sh "$@" </dev/null 2>/dev/null &
 }
 
 ports() {  # ports MACHINE ADDRESS PORTS: "22 open, 3000 filtered", scanned with nmap

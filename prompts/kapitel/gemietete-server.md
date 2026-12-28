@@ -48,6 +48,11 @@ cloud-init and the source NoCloud. A small web server plays the metadata service
 Hetzner and AWS are examples from their documentation, no recommendation. Ready-made services
 stay in chapter @buero-cloud. The file in the exercise must equal the printed one.
 
+## Tests
+- `debian.sh`: cloud-init accepts the file for the first start and finds a mistyped name, the
+  firewall in it loads, only port 22 is open, and only root reaches the metadata service. Not
+  covered: a real first start (cloud-init needs systemd for it), a cloud provider.
+
 ## New terms
 cloud-init, Metadatendienst (metadata service).
 

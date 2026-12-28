@@ -97,6 +97,10 @@ networks inside one machine; `ntpd` and `cron` were not part of that test. Valid
 8.0 with an own signed zone.
 
 ## Tests
+- `debian.sh`: the boxes for nftables with fw as a Debian machine: every field of the proof
+  table, false senders, the lifeline, translation and publishing, the way out with the proof
+  table, IPv6. Not covered: Alpine, rule 20 over two weeks, a real internet line. IPv6 is only
+  checked where the kernel of the container has it.
 - `lab.sh`: the rule set and every field of the proof table, the lifeline, parts B to D of the
   exercise, the rules for the way into the internet, IPv6, validation and blocking in unbound. Not
   covered: a real internet line, ntpd, cron, dnssec.works, a filtering DNS provider.

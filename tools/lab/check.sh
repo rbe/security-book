@@ -54,6 +54,8 @@ wait_for() {  # wait_for SECONDS COMMAND...: repeats a command until it succeeds
 cut_blocks() {  # cut_blocks CHAPTER.md DIRECTORY: writes every code block into a file of its own
     mkdir -p "$2"
     awk -v dir="$2" '
+        file == "" { quoted = /^> *```/ }
+        quoted     { sub(/^> ?/, "") }  # a code block inside a box
         /^ *```/ { if (file) { close(file); file = "" }
                    else { match($0, /^ */); indent = RLENGTH; file = sprintf("%s/%03d", dir, ++n); printf "" > file }
                    next }

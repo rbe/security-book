@@ -79,6 +79,8 @@ The rule set of `fw` stops a port scan from `admin` before Suricata sees it. For
 one more rule from `admin` to `web` into memory only, and load the right file again afterwards.
 
 ## Tests
+- `debian.sh`: a login with the name of the decoy leaves the line on web that the alarm rule on
+  wacht finds. Not covered: the mail (lab.sh sends one for another alarm).
 - `lab.sh`: the log zone with its rules, central collection, both rules for Suricata, the whole way
   of one alarm from a blocked packet to a mailbox, the daily report. The log forwarding on fw is
   started by cron, as printed. Not covered: Wazuh, Zeek, a mail provider, the commands on the

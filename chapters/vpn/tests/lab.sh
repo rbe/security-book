@@ -19,7 +19,7 @@ secret=$(fw openssl rand -base64 32)
 fw sh -c "$(commands 'chmod 640 /etc/hostname.wg0')" > wgpubkey
 has "fw shows its public key" 'wgpubkey' cat wgpubkey
 server=$(awk '/wgpubkey/ { print $2 }' wgpubkey)
-{ lab_rules; block '# (7)'; block '# (15)'; } | rules "rules 7, 8 and the empty anchor 15"
+{ lab_rules; block 'port 51820                    # (7)'; block '# (15)'; } | rules "rules 7, 8 and the empty anchor 15"
 
 connect() {  # connect KEYFILE ADDRESS: connects gast with this key
     on gast sh -c 'wg-quick down buero 2>/dev/null'

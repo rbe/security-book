@@ -76,6 +76,9 @@ Only the remote access can be tested in the lab. Say that the site-to-site examp
 WireGuard and IPsec, were checked for syntax only.
 
 ## Tests
+- `debian.sh`: the boxes for nftables: rules 7 and 8, the line against hanging pages, opening
+  and closing the maintenance door while someone is connected. Not covered: WireGuard itself
+  under Linux: a cable with the name wg0 stands for the tunnel.
 - `lab.sh`: remote access with WireGuard and its three proofs, what an eavesdropper sees, the stolen
   laptop, the maintenance zone with an open session, the MTU rule, valid site-to-site files. Not
   covered: a tunnel between two sites, IPsec with a real partner, clients on Windows, macOS and

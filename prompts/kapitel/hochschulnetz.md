@@ -97,6 +97,9 @@ counter-check. Say that assigning VPN addresses by group was not tested, unless 
 it. Use only facts from the public report for the case.
 
 ## Tests
+- `debian.sh`: the box for nftables with two stages: the core stays closed whatever an institute
+  writes into its chain, and the chain of an institute only opens the way into its own network.
+  Not covered: real VLANs (cables with their names stand for them), 802.1X.
 - `lab.sh`: VLANs, the flat network against the zones, what an institute can and cannot decide in
   its anchor, the script for expired rules, the trap in the guest rules, the pair of firewalls with
   a running transfer. Not covered: 802.1X and RADIUS, addresses by group in the VPN, real switches

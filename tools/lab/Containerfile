@@ -5,12 +5,12 @@ RUN echo "wireshark-common wireshark-common/install-setuid boolean false" | debc
  && apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       apache2-utils at bind9 bind9-dnsutils bind9-utils ca-certificates chromium chromium-driver \
-      curl debsecan e2fsprogs expect file firefox-esr firewalld gcc git gnupg iproute2 iptables iputils-ping jq \
-      krb5-user libc6-dev libnss-winbind libpam-winbind lynis mmdebstrap ndiff netcat-openbsd nftables \
+      clamav-daemon clamdscan cloud-init conntrack c-icap curl debsecan e2fsprogs expect file firefox-esr firewalld gcc git gnupg iproute2 iptables iputils-ping jq \
+      krb5-user libc-icap-mod-virus-scan libc6-dev libnss-winbind libpam-winbind lynis mmdebstrap ndiff netcat-openbsd nftables \
       nginx-light nmap openssh-client openssh-server opensmtpd openssl \
       podman postgresql procps \
       python3 python3-jinja2 python3-requests python3-selenium qemu-system-x86 qemu-utils restic \
-      restic-rest-server rsync rsyslog samba samba-ad-dc samba-ad-provision samba-vfs-modules signify-openbsd \
-      skopeo smbclient sudo suricata tcpdump tdb-tools tshark ufw winbind wireguard-go wireguard-tools xorriso \
+      restic-rest-server rsync rsyslog samba samba-ad-dc samba-ad-provision samba-vfs-modules shellcheck signify-openbsd \
+      skopeo smbclient squid-openssl sudo suricata tcpdump tdb-tools tshark ufw winbind wireguard-go wireguard-tools xorriso \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /root

@@ -1,0 +1,45 @@
+# Proves: the boxes for nftables: containing web, and the rule set "Notfall" that ends every
+#   connection except the ones of the administration.
+# Not covered: Alpine.
+
+start_linux_fw
+cable fw ens22 vmbr50 10.10.50.1/24
+machine wacht vmbr50 10.10.50.20/24 10.10.50.1
+listen wacht 22
+try() { on "$1" nc -z -w 2 "$2" "$3" 2>/dev/null && echo open || echo closed; }
+
+nft_lab > ruleset
+nft_rules "the rule set of the lab"
+echo_on web 3000
+echo_on fw 22
+
+echo "--- Containing"
+session admin 10.10.30.10 3000 admin.log
+sleep 2
+is "admin works on web" some answers admin.log
+commands 'nft insert rule inet fw forward ip daddr 10.10.30.10 drop' > contain.sh
+on fw sh -c "$(sed -n 1p contain.sh)"
+on web timeout 8 tcpdump -lnc 1 -i ens18 'tcp[tcpflags] == tcp-syn and dst port 22' > way.log 2>/dev/null &
+sleep 2; try admin 10.10.30.10 22 > /dev/null; wait $!
+has "the list alone leaves the way to web open" 'Flags \[S\]' cat way.log
+on fw sh -c "$(sed 1d contain.sh)" > /dev/null 2>&1
+is "the open connection gets no answer" none answers admin.log
+is "no new connection to web" closed try admin 10.10.30.10 22
+is "none from web" closed try web 10.10.10.10 22
+
+echo "--- The rule set for the emergency"
+nft_rules "the rule set of the lab again"
+session gast 10.10.30.10 3000 gast.log
+session admin 10.10.10.1 22 fw.log
+sleep 2
+is "gast works on web" some answers gast.log
+is "admin works on fw" some answers fw.log
+block 'ip saddr 10.10.50.20 ct state established accept' | put fw /etc/nftables.notfall
+works "nftables loads it" on fw sh -c 'nft -c -f /etc/nftables.notfall && nft -f /etc/nftables.notfall'
+is "the connection of gast ends without conntrack" none answers gast.log
+is "a new one doesn't start" closed try gast 10.10.30.10 3000
+is "admin still reaches fw" open try admin 10.10.10.1 22
+is "and wacht" open try admin 10.10.50.20 22
+is "but no longer web" closed try admin 10.10.30.10 22
+is "wacht can't start a connection to admin" closed try wacht 10.10.10.10 22
+is "nor to fw" closed try wacht 10.10.50.1 22

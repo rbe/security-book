@@ -45,6 +45,12 @@ Not a chapter on secure programming in general. The topic is the few dozen lines
 administrator writes. Handling foreign input stays in chapter @fremde-eingaben. Nobody starts
 the bad script.
 
+## Tests
+- `debian.sh`: what other users see of a secret, the errors that run on without "set -euo
+  pipefail", what ShellCheck finds in the inherited script, the report with its three faults,
+  the unit files. Not covered: the fence and the credentials of systemd itself, the timer. A
+  directory made here stands for the one that systemd hands to the service.
+
 ## New terms
 Credential (credential), ShellCheck.
 
