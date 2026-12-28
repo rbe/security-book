@@ -66,6 +66,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `wlan` | WLAN und Router im Büro |
 | `host-firewalls` | Die Firewall auf jedem Rechner |
 | `arbeitsplaetze` | Arbeitsplätze, E-Mail und Konten |
+| `besuch-und-dienstleister` | Besuch, Schlüssel und Dienstleister |
 | `sicherung-buero` | Datensicherung im kleinen Büro |
 | `buero-cloud` | Das Büro in der Cloud |
 | `notfall` | Wo anfangen, und was im Notfall |
@@ -240,6 +241,7 @@ office, without the lab.
 | 9 | LAN, guests, DMZ | `wacht` | TCP 514 (chapter @ueberwachen) |
 | 10 to 13 | university zones | | chapter @hochschulnetz |
 | 14 | `admin` | `wacht` | SSH (chapter @ueberwachen) |
+| 15 | maintenance zone | `web` | SSH, only while the anchor `wartung` is loaded (chapter @vpn) |
 | 20 | LAN | internet | everything, logged, for two weeks (section @vom-labor-zum-echten-anschluss) |
 | 21, 22 | LAN | firewall | DNS, time (section @vom-labor-zum-echten-anschluss) |
 | 23 to 25 | LAN | internet | web, mail at the provider (section @vom-labor-zum-echten-anschluss) |
@@ -637,7 +639,9 @@ transfers to the USA (chapter @buero-cloud), who owns which mail provider and th
 Privacy Framework (chapters @buero-cloud and @andere-wissen), the addresses of DNS4EU (chapters
 @dein-telefon and @wlan), Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
-`setHTML()` (chapter @fremde-eingaben), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+`setHTML()` (chapter @fremde-eingaben), the guidance of the
+Datenschutzkonferenz on cameras (chapter @besuch-und-dienstleister), the versions of K3s, Kubernetes and
+Istio (chapter @kubernetes), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**

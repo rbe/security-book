@@ -125,6 +125,7 @@ vpn|Fernzugang|remote access|VPN-Verbindung eines einzelnen Geräts ins Netz.
 vpn|Standortkopplung|site-to-site VPN|VPN-Verbindung zwischen zwei Netzen.
 vpn|Geteilter Tunnel|split tunneling|Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt.
 vpn|Mehr-Faktor-Authentisierung|multi-factor authentication|Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz.
+vpn|Wartungszone|maintenance zone|Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache.
 wlan|Zugangspunkt|access point|Gerät, das WLAN-Clients mit dem Kabelnetz verbindet.
 wlan|WPA2|Wi-Fi Protected Access 2|Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen.
 wlan|WPA3|Wi-Fi Protected Access 3|Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen.
@@ -320,3 +321,6 @@ kubernetes|Service Mesh|service mesh|Schicht aus Proxys, die Verbindungen zwisch
 kubernetes|Dienstkonto|service account|Konto, mit dem sich ein Programm ausweist, nicht ein Mensch.
 kubernetes|Pod Security Standards|pod security standards|Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf.
 kubernetes|Rollenbasierte Zugriffskontrolle|role-based access control, RBAC|Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen.
+besuch-und-dienstleister|Zutrittskontrolle|physical access control|Regelt, wer einen Raum oder ein Gebäude betreten darf.
+besuch-und-dienstleister|Fernwartung|remote maintenance|Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma.
+besuch-und-dienstleister|Managed Service Provider|managed service provider, MSP|Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat.

@@ -42,6 +42,10 @@ desktop to three computers. The story plays before chapter @firewalls-planen.
   One key per device, lost devices, clearing up.
   - Wenn der Tunnel steht, aber Seiten hängen
     MTU.
+- Ein Zugang, der nur auf Zuruf offen ist
+  Maintenance zone 10.10.41.0/24 (rule 15) and an anchor that is empty until the technician
+  calls. The end is planned first with `at`. `pfctl -F rules` alone leaves the open session
+  alive, `pfctl -k` ends it.
 - Clients für Linux, Windows und macOS
 - Übung: Der begrenzte Tunnel
 
@@ -56,12 +60,14 @@ desktop to three computers. The story plays before chapter @firewalls-planen.
 
 ## Exercise
 Part B captures the traffic inside and outside the tunnel. Part C locks out a stolen laptop
-against the clock. Part D explains it to the boss.
+against the clock. Part D opens and closes the maintenance access, with a session left open. Part E explains the
+limits of the tunnel to the boss.
 
 - Teil A: Aufbauen (60 Minuten)
 - Teil B: Mitschneiden (15 Minuten)
 - Teil C: Der Ernstfall (15 Minuten)
-- Teil D: Nachdenken (10 Minuten)
+- Teil D: Auf Zuruf (45 Minuten)
+- Teil E: Nachdenken (10 Minuten)
 
 ## Take care
 Only the remote access can be tested in the lab. Say that the site-to-site examples,
@@ -71,7 +77,8 @@ WireGuard and IPsec, were checked for syntax only.
 VPN (virtual private network), Tunnel (tunnel), WireGuard, IPsec (Internet Protocol
 Security), IKEv2 (Internet Key Exchange version 2), Fernzugang (remote access),
 Standortkopplung (site-to-site VPN), Geteilter Tunnel (split tunneling),
-Mehr-Faktor-Authentisierung (multi-factor authentication).
+Mehr-Faktor-Authentisierung (multi-factor authentication),
+Wartungszone (maintenance zone).
 
 ## Sources
 - OpenBSD-Handbuchseite wg(4), <https://man.openbsd.org/wg.4>

@@ -64,7 +64,7 @@ calendar.
 
 ## New terms
 Cookie (cookie), Werbe-ID (advertising ID), Auskunft (right of access),
-Inhaltsblocker (content blocker)
+Inhaltsblocker (content blocker).
 
 ## Sources
 - Google Drive-Hilfe: Dateien in Google Drive freigeben, abgerufen am 24. Dezember 2026, <https://support.google.com/drive/answer/2494822?hl=de-CH&co=GENIE.Platform%3DAndroid>

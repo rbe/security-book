@@ -53,7 +53,7 @@ unused programs.
 
 ## New terms
 Update, Administratorkonto (administrator account), Virenschutz (antivirus),
-Geräteverschlüsselung (device encryption), Wiederherstellungsschlüssel (recovery key)
+Geräteverschlüsselung (device encryption), Wiederherstellungsschlüssel (recovery key).
 
 ## Sources
 - BSI: Wichtige Softwareupdates, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Updates-Browser-Open-Source-Software/Wichtige-Softwareupdates/wichtige-softwareupdates_node.html>

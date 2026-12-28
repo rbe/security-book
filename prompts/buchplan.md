@@ -179,6 +179,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: keines, weil Tabellen den Rundgang besser abbilden
 - Umfang: 18 Seiten
 
+### Besuch, Schlüssel und Dienstleister
+- Datei: chapters/besuch-und-dienstleister/content/besuch-und-dienstleister.md
+- Lernziel: Der Leser weiß, wer an die Geräte seines Büros herankommt, kann einen Dienstleister aussuchen, hereinlassen, beaufsichtigen und verabschieden und wählt den passenden Weg der Fernwartung.
+- Inhalte: Besuch, Schlüssel, Netzschrank, Feuer und Wasser, Kameras; Kaseya als Beispiel; zehn Fragen vor dem Vertrag, Liste für den letzten Tag; vier Wege der Fernwartung
+- Voraussetzungen: Kapitel @datenschutz, @wlan, @arbeitsplaetze
+- Übung: Rundgang eines Fremden, freie Netzwerkdosen messen, Schlüssel zählen, Dienstleister mit echten Konten vergleichen
+- Diagramme: fuenf-abschnitte.svg zeigt die Zusammenarbeit als Ablauf, weil das Ende meist vergessen wird
+- Umfang: 11 Seiten
+
 ### Datensicherung im kleinen Büro
 - Datei: chapters/sicherung-buero/content/sicherung-buero.md
 - Lernziel: Der Leser hat drei Kopien der Bürodaten, eine davon in einem anderen Haus, und hat daraus etwas zurückgeholt.
@@ -272,7 +281,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### VPN einrichten und betreiben
 - Datei: chapters/vpn/content/vpn.md
 - Lernziel: Der Leser kann einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
-- Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [PRÜFEN]
+- Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Wartungszone für Dienstleister mit einem Anker auf Zuruf; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [PRÜFEN]
 - Voraussetzungen: Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten, @pf-betreiben
 - Übung: Einen Laptop per WireGuard mit dem Labor verbinden, nur SSH zu einer Maschine erlauben und mit nmap durch den Tunnel nachweisen, dass alles andere gesperrt ist
 - Diagramme: tunnel.svg zeigt, auf welcher Strecke Daten verschlüsselt sind und wo der Schutz endet; vpn-arten.svg vergleicht Fernzugang und Standortkopplung

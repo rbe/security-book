@@ -24,8 +24,8 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 6 | Welcher Dienst darf welchen rufen? | im Buch | `@schluessel-und-zertifikate` und Kapitel `@kubernetes` |
 | 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@fremde-eingaben`, zusammen mit Nr. 5 |
 | 8 | Zonen: Wer darf die Verbindung beginnen? | im Buch | `@firewalls-planen`, Verweise in `@ueberwachen` und `@hochschulnetz` |
-| 9 | [Physische Sicherheit](#9-türen-schränke-besucher-physische-sicherheit) | ausgearbeitet | Teil II: neues Kapitel nach `@arbeitsplaetze` |
-| 10 | [Dienstleister und Fernwartung](#10-dienstleister-und-fernwartung) | ausgearbeitet | Teil II: neues Kapitel; Teil III: `@vpn` |
+| 9 | Physische Sicherheit | im Buch | Kapitel `@besuch-und-dienstleister`, dazu `@hochschulnetz` |
+| 10 | Dienstleister und Fernwartung | im Buch | Kapitel `@besuch-und-dienstleister`, dazu `@vpn` |
 | 11 | [Container und Virtualisierung](#11-container-und-virtualisierung-sicher-betreiben) | ausgearbeitet | Teil III: `@systeme-haerten` |
 | 12 | [nftables neben pf](#12-nftables-neben-pf-jedes-beispiel-auch-für-linux) | ausgearbeitet | Teil III: `@pf-einrichten` und `@pf-betreiben` |
 | 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
@@ -33,9 +33,9 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
 | 16 | Netzzonen planen | im Buch | `@firewalls-planen` und `@wlan` |
 
-Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen außerdem: Besucher und Dienstleister (Nr. 9 und 10), Dienste und Container einsperren (Nr. 11 und 13), der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
+Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen außerdem: Dienste und Container einsperren (Nr. 11 und 13), der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
 
-**Reihenfolge:** 9 und 10, 11 und 13, 5 und 7, 12, 14, zuletzt der Eingang.
+**Reihenfolge:** 11 und 13, 5 und 7, 12, 14, zuletzt der Eingang.
 
 ## Eingang
 
@@ -244,120 +244,6 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 4. OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>
 5. GitLab Advisory Database: CVE-2026-40575, <https://advisories.gitlab.com/golang/github.com/oauth2-proxy/oauth2-proxy/v7/CVE-2026-40575/>
 6. nginx: Module ngx_http_oidc_module, <https://nginx.org/en/docs/http/ngx_http_oidc_module.html>
-
----
-
-## 9. Türen, Schränke, Besucher: physische Sicherheit
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** Wenig. `@risiken` erwähnt den Serverraum unter der Wasserleitung und die Eingangstür, `@haeufige-angriffe` den verschlossenen Schrank, `@notfall` behandelt den Stromausfall mit einer USV. Datenträger verschlüsseln und vernichten ist abgedeckt. Wer an die Geräte herankommt und was Feuer und Wasser anrichten, steht nirgends.
-
-### Kern
-
-Im Katalog von Grundschutz++ gehören 75 der 1.014 Anforderungen zum Gebäudemanagement [1]. Für ein Büro mit zwölf Leuten bleiben fünf Fragen:
-
-| Frage | Einfache Maßnahme | Anforderung [1] |
-|---|---|---|
-| Wer kommt herein? | Besuch wird empfangen, begleitet und verabschiedet | GEB.3.2, GEB.3.3.3, SENS.8.7 |
-| Wer hat einen Schlüssel? | Liste mit Ausgabe und Rückgabe, einmal im Jahr zählen | GEB.7.1, GEB.7.3 |
-| Wer kommt an Server, Switch und Router? | abschließbarer Raum oder Schrank, der kein Abstellraum ist | GEB.6.2, GEB.6.3, GEB.9.7 |
-| Was liegt offen herum? | Bildschirm sperren, Papier und Datenträger wegschließen | SENS.8.1, SENS.8.2, GEB.8.1 |
-| Was tun Feuer, Wasser und Hitze? | Rauchmelder, kein Server unter Leitungen, Temperatur messen | GEB.10.1.2, GEB.10.2.5, GEB.10.3 |
-
-**Was ein Fremder in fünf Minuten kann:** ein Gerät an eine freie Netzwerkdose stecken, einen Router auf Werkseinstellungen zurücksetzen, eine Sicherungsplatte mitnehmen. Gegen das Erste hilft Technik, die das Buch schon hat: ungenutzte Dosen abschalten oder ins Gästenetz legen, 802.1X (beides `@hochschulnetz`). Gegen das Zweite hilft nur der Schrank, gegen das Dritte zusätzlich Verschlüsselung.
-
-**Oft vergessen**
-
-- Der Reinigungsdienst hat den Generalschlüssel und ist allein im Haus.
-- Der Drucker steht im Flur, und die Personalakte liegt darin.
-- Vom Gehweg aus lässt sich der Bildschirm lesen (GEB.2.3 verlangt Hör- und Sehschutz).
-- Fluchtwege und Brandschutz gehen vor. Eine Tür, die Einbrecher aufhält, darf niemanden einsperren.
-
-**Kameras** sind kein harmloser Zusatz. Sie zeichnen Menschen auf, und das ist ein Fall für `@datenschutz`.
-
-### Platz im Buch
-
-**Vorschlag:** ein kurzes Kapitel in Teil II nach `@arbeitsplaetze`, erzählt als Rundgang mit Schlüsselbund. Größere Vorhaben bekommen in `@hochschulnetz` einen Absatz zu Technikräumen und Verteilern. In den Kalender von `@notfall` kommen „Schlüssel zählen“ und „Rauchmelder prüfen“.
-
-### Übung und Nachweis
-
-1. Rundgang als Fremder, mit Erlaubnis der Leitung: Wie weit kommst du, ohne dass dich jemand anspricht? Vorher aufschreiben, was du erwartest.
-2. Jede freie Netzwerkdose ausprobieren. Erwartet: keine Adresse oder das Gästenetz.
-3. Schlüssel zählen und mit der Liste vergleichen.
-4. Nach Feierabend: Welche Bildschirme sind offen, was liegt im Drucker?
-
-### Offen
-
-- Brandschutz, Fluchtwege und Arbeitsstätten haben eigene Vorschriften. Sie sind nicht nachgesehen.
-- Regeln für Kameras am Arbeitsplatz und an der Tür (DSGVO, Betriebsrat) sind nicht nachgesehen.
-- Einbruchhemmende Türen, Tresore und Alarmanlagen: Das Buch kann Fragen für das Angebot liefern, aber keine Klassen empfehlen, solange die Normen nicht vorliegen.
-
-### Quellen
-
-1. BSI: Grundschutz++, Anwenderkatalog, Stand 18. Dezember 2026, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>
-
----
-
-## 10. Dienstleister und Fernwartung
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@datenschutz` erklärt den Vertrag zur Auftragsverarbeitung, `@buero-cloud` die Fragen beim Einkaufen und Ausziehen, `@arbeitsplaetze` die Liste der Konten außer Haus. `@haeufige-angriffe` beschreibt den Umweg über den Lieferanten. `@wlan` hat eine Tabellenzeile zu Fernwartungsprogrammen, `@pf-betreiben` lässt mit `authpf` einen Techniker auf Zeit zu. `@vorgaben` sagt zur Lieferkette in NIS-2 selbst: „nur teilweise“. Es fehlt der Dienstleister als Ganzes: aussuchen, hereinlassen, beaufsichtigen, verabschieden.
-
-### Kern
-
-**Warum das wichtig ist.** Am 2. Juli 2021 nutzten Angreifer eine Lücke in Kaseya VSA, einem Programm, mit dem IT-Dienstleister die Rechner ihrer Kunden verwalten. Die Schadsoftware kam über genau das Werkzeug, dem die Rechner vertrauten. Sophos zählte damals über 70 betroffene Dienstleister und dahinter mehr als 350 Unternehmen [1].
-
-| Abschnitt | Was zu klären ist |
-|---|---|
-| **Aussuchen** | Was darf er sehen, was verwalten? Wer arbeitet für ihn (Unterauftrag)? |
-| **Vereinbaren** | Vorfälle unverzüglich melden, Meldeweg, Lücken beheben, Recht auf Prüfung, Daten zurückgeben und löschen [2] |
-| **Hereinlassen** | eigenes Konto je Person, zweiter Faktor, nur die nötigen Systeme |
-| **Beaufsichtigen** | jemand sieht zu, der Zugriff wird aufgezeichnet, einmal im Jahr wird die Liste geprüft |
-| **Verabschieden** | Zugänge am letzten Tag sperren, Unterlagen und Passwörter übergeben |
-
-Grundschutz++ verlangt für den letzten Punkt, die Berechtigungen bei Vertragsende unverzüglich zu deaktivieren (DLS.4.1.2) [2]. Die Geschichte vom vergessenen SSH-Schlüssel in `@schluessel-und-zertifikate` handelt davon.
-
-**Fernwartung: vier Wege**
-
-| Weg | Bewertung |
-|---|---|
-| Programm mit Zustimmung am Bildschirm | gut für einzelne Hilfe, danach beenden |
-| Programm mit dauerhaftem Zugang | ein zweiter Eingang am eigenen VPN vorbei; nur mit zweitem Faktor und nur, wo es nötig ist |
-| VPN in eine eigene Zone, von dort nur zu benannten Systemen | gut für regelmäßige Wartung |
-| freigegebener Port im Router | nein (`@wlan`) |
-
-Das BSI beschreibt dieselbe Richtung: Zugänge auf das Nötige beschränken und nach dem Zugriff trennen (OPS.1.2.5.A3), Mehr-Faktor-Anmeldung (A17), bei Externen zusehen und aufzeichnen (A19) [3].
-
-**Ein Zugang, der nur auf Zuruf offen ist,** passt zum Buch: Die Zone „Wartung“ hat Regeln in einem Anker, der im Normalfall leer ist. Jonas lädt ihn, wenn der Techniker anruft, und leert ihn danach. Laufende Verbindungen muss er eigens beenden, denn pf lässt sie sonst weiterlaufen.
-
-**Der Haken:** Ruft jemand an und sagt, er sei der Dienstleister, gilt die Rückrufregel aus `@arbeitsplaetze`.
-
-### Platz im Buch
-
-- **Teil II, `@arbeitsplaetze`** oder ein eigenes kurzes Kapitel: die fünf Abschnitte als Tabelle, dazu eine Vorlage mit zehn Fragen. **Vorschlag:** ein eigenes Kapitel, weil `@arbeitsplaetze` schon eines der längsten ist.
-- **`@vpn`**: die Zone „Wartung“ mit Anker und Ablaufdatum.
-- **`@vorgaben`**: In der Tabelle zu § 30 BSIG wird aus „nur teilweise“ ein Verweis.
-
-### Übung und Nachweis
-
-1. Alle Dienstleister auflisten, die ein Konto, einen Schlüssel oder ein Fernwartungsprogramm haben. Mit den Konten auf Server, Router und Cloud vergleichen. Erwartung: Mindestens einer steht nur auf einer Seite.
-2. Im Labor den Anker laden: `gast` spielt den Techniker und erreicht nur `web` auf Port 22.
-3. Anker leeren und Verbindungen beenden. Erwartet: Die offene Sitzung stirbt, eine neue kommt nicht zustande.
-
-### Offen
-
-- Der Anker für die Wartung ist nicht ausprobiert.
-- Wer als Dienstleister selbst unter NIS-2 fällt und was er seinen Kunden dann schuldet, ist nicht nachgesehen.
-- Aufzeichnen einer Sitzung betrifft auch den Datenschutz. Wie lange aufheben?
-- Zu Kaseya gibt es spätere und höhere Zahlen. Vor dem Schreiben den Abschlussbericht suchen.
-
-### Quellen
-
-1. Sophos: Kaseya VSA Supply-Chain Ransomware Attack, Juli 2021, <https://www.sophos.com/de-de/blog/kaseya-vsa-supply-chain-ransomware-attack>
-2. BSI: Grundschutz++, Anwenderkatalog, Stand 18. Dezember 2026, Gruppen BES.5 und DLS, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>
-3. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein OPS.1.2.5, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
 ---
 

@@ -60,7 +60,7 @@ C: the same case with the card, phone and computer out of use.
 
 ## New terms
 Rückbuchung (chargeback), Mail-Weiterleitung (mail forwarding), Identitätsdiebstahl (identity theft),
-Notfallkarte (emergency card)
+Notfallkarte (emergency card).
 
 ## Sources
 - Verbraucherzentrale: Internet-Betrug, so können Sie versuchen, Ihr Geld zurückzuholen, Stand 3. August 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/internetbetrug-so-koennen-sie-versuchen-ihr-geld-zurueckzuholen-33155>

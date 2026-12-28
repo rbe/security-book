@@ -57,7 +57,7 @@ refused, counter-check with both. Part C: sign out unknown devices.
 
 ## New terms
 Datenleck (data breach), Passwortmanager (password manager), Masterpasswort (master password),
-Zwei-Faktor-Anmeldung (two-factor authentication), Ersatzcode (recovery code), Passkey
+Zwei-Faktor-Anmeldung (two-factor authentication), Ersatzcode (recovery code), Passkey.
 
 ## Sources
 - BSI: Sichere Passwörter erstellen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Sichere-Passwoerter-erstellen/sichere-passwoerter-erstellen_node.html>

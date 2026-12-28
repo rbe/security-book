@@ -232,6 +232,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fehlkonfiguration** (security misconfiguration). Unsichere Einrichtung eines an sich brauchbaren Systems. *Kapitel @owasp*
 
+**Fernwartung** (remote maintenance). Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma. *Kapitel @besuch-und-dienstleister*
+
 **Fernzugang** (remote access). VPN-Verbindung eines einzelnen Geräts ins Netz. *Kapitel @vpn*
 
 **FIDO2**. Offener Standard zur Anmeldung mit Schlüsselpaaren. Die Unterschrift gilt nur für die echte Website und widersteht so dem Phishing. *Kapitel @kryptografie*
@@ -349,6 +351,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Makro** (macro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Kapitel @pf-einrichten*
 
 **Man-in-the-Middle-Angriff** (man-in-the-middle attack). Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung. *Kapitel @kryptografie*
+
+**Managed Service Provider** (managed service provider, MSP). Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat. *Kapitel @besuch-und-dienstleister*
 
 **Mandant** (tenant). Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen. *Kapitel @buero-cloud*
 
@@ -650,6 +654,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Warnmeldung** (advisory). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Kapitel @schwachstellen*
 
+**Wartungszone** (maintenance zone). Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache. *Kapitel @vpn*
+
 **Web Application Firewall** (web application firewall, WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Kapitel @owasp*
 
 **Werbe-ID** (advertising ID). Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen. *Kapitel @andere-wissen*
@@ -695,6 +701,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zustandstabelle** (state table). Verzeichnis der Verbindungen, die pf gerade erlaubt hat. *Kapitel @pf-einrichten*
 
 **Zustandsverfolgung** (stateful inspection). Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch. *Kapitel @firewalls-planen*
+
+**Zutrittskontrolle** (physical access control). Regelt, wer einen Raum oder ein Gebäude betreten darf. *Kapitel @besuch-und-dienstleister*
 
 **Zweckbindung** (purpose limitation). Daten werden nur für den Zweck benutzt, der vor dem Sammeln festgelegt wurde. *Kapitel @datenschutz*
 

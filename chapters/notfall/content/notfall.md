@@ -203,6 +203,7 @@ Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Damit 
 | | Testdatei auf einem Arbeitsplatz: Schlägt der Virenschutz an? | @arbeitsplaetze |
 | | Konten Ausgeschiedener und alte Geräte am Postfach entfernen | @arbeitsplaetze |
 | | Mit dem Notfallkonto der Cloud anmelden, Liste der Verwalter ansehen | @buero-cloud |
+| | Liste der Dienstleister mit den fremden Konten vergleichen | @besuch-und-dienstleister |
 | | Freigaben nach außen, Gäste und App-Berechtigungen durchsehen | @buero-cloud |
 | | Mappe für den Notbetrieb erneuern | @notfall |
 | | Löschfristen prüfen: Wie alt ist der älteste Eintrag? | @datenschutz |
@@ -214,6 +215,7 @@ Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Damit 
 | | Verzeichnis der Verarbeitungen durchsehen | @datenschutz |
 | | Vorfall am Tisch durchspielen, Notfallkarte erneuern | @notfall |
 | | Geräte ohne künftige Updates ersetzen | @arbeitsplaetze |
+| | Schlüssel zählen, Alarm im Netzschrank und Rauchmelder prüfen | @besuch-und-dienstleister |
 | | Stecker der USV ziehen, Batterie prüfen | @notfall |
 
 Für ein Büro mit zwölf Leuten sind das nach der Einrichtung einige Stunden im Monat. Trage sie als feste Termine ein, mit Namen. Was nur in einem Dokument steht, findet nicht statt.

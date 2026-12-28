@@ -51,7 +51,7 @@ set a date.
 - The password of the disk also belongs on paper.
 
 ## New terms
-Datensicherung (backup), Abgleich (synchronization), Onlinespeicher (cloud storage)
+Datensicherung (backup), Abgleich (synchronization), Onlinespeicher (cloud storage).
 
 ## Sources
 - Apple: Fotos und Videos teilen und sie über iCloud auf dem aktuellen Stand halten, abgerufen am 24. Dezember 2026, <https://support.apple.com/de-ch/guide/icloud/mm8b32f3ae27/1.0/icloud/1.0>

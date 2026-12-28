@@ -114,7 +114,7 @@ Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identif
 Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM)),
 DANE (DNS-based Authentication of Named Entities),
 MTA-STS (Mail Transfer Agent Strict Transport Security),
-DS-Eintrag (delegation signer)
+DS-Eintrag (delegation signer).
 
 ## Sources
 - Microsoft: Administrator protection, <https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection>

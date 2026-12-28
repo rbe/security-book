@@ -261,7 +261,7 @@ Ein bekannter Fall ist `xz`, ein kleines Programm zum Komprimieren, das in viele
 
 **Woran du es merkst:** meist aus den Nachrichten oder vom Hersteller. Deshalb musst du wissen, welche Programme bei dir laufen.
 
-**Was schützt:** ein Bestandsverzeichnis (Kapitel @nmap), wenige Programme, nur Quellen, denen du vertraust, und Dienstleister, die nur dort hineindürfen, wo sie arbeiten. Mehr dazu steht in Abschnitt @die-zehn-risiken.
+**Was schützt:** ein Bestandsverzeichnis (Kapitel @nmap), wenige Programme, nur Quellen, denen du vertraust, und Dienstleister (Kapitel @besuch-und-dienstleister), die nur dort hineindürfen, wo sie arbeiten. Mehr dazu steht in Abschnitt @die-zehn-risiken.
 
 ## Angriffe auf die Erreichbarkeit
 

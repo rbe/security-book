@@ -96,7 +96,7 @@ Geteilte Verantwortung (shared responsibility), Mandant (tenant), Verwaltungskon
 Sicherheitsstandards (security defaults), App-Berechtigung (app consent, OAuth), Gerätecode
 (device code), Gastkonto (guest account), Data Act, C5 (Cloud Computing
 Compliance Criteria Catalogue),
-CLOUD Act (Clarifying Lawful Overseas Use of Data Act)
+CLOUD Act (Clarifying Lawful Overseas Use of Data Act).
 
 ## Sources
 - BSI: Secure use of cloud services, Abschnitt 2.5 (englische Fassung von „Sichere Nutzung von Cloud-Diensten“), <https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/SecureUseOfCloudServices/SecureUseOfCloudServices.pdf?__blob=publicationFile&v=6>

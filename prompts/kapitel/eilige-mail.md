@@ -57,7 +57,7 @@ password manager offers the password on the real page and stays silent on anothe
 - A matching name in the payee check says nothing about honesty.
 
 ## New terms
-Phishing, Schockanruf (shock call), Codewort (code word), Sperr-Notruf (card blocking hotline)
+Phishing, Schockanruf (shock call), Codewort (code word), Sperr-Notruf (card blocking hotline).
 
 ## Sources
 - BSI: Passwortdiebstahl durch Phishing, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Spam-Phishing-Co/Passwortdiebstahl-durch-Phishing/passwortdiebstahl-durch-phishing_node.html>

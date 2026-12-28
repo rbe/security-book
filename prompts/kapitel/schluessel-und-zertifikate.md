@@ -71,7 +71,7 @@ The YubiKey commands were checked only against the manuals, not with a device. S
 SSH-Schlüssel (SSH key), Client-Zertifikat (client certificate), Gegenseitiges TLS (mutual TLS,
 mTLS), Sperrliste (certificate revocation list, CRL),
 Autorisierung (authorization),
-Verwirrter Stellvertreter (confused deputy)
+Verwirrter Stellvertreter (confused deputy).
 
 ## Sources
 - OpenBSD-Handbuchseite httpd.conf(5), <https://man.openbsd.org/httpd.conf>
