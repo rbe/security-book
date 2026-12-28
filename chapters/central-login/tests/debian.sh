@@ -160,5 +160,5 @@ fails "a change by root on accounts itself is not" on accounts grep -i 'Group Ch
 echo "--- When the login itself fails"
 has "the backup" 'Backup succeeded' run accounts "$(typed 'samba-tool domain backup offline')"
 on accounts pkill -x samba
-is "the emergency account works without accounts" ja login admin rescue "$envelope"
-is "mira does not" nein login office mira
+is "the emergency account works without accounts" yes login admin rescue "$envelope"
+is "mira does not" no login office mira
