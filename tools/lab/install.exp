@@ -1,0 +1,17 @@
+# Starts the installer on the serial line and points it at the answers in install.conf
+set timeout 2400
+spawn {*}$argv
+expect "boot>"
+send "set tty com0\r"
+expect "boot>"
+send "boot\r"
+expect "or (S)hell?"
+send "A\r"
+expect "Response file location?*]"
+send "http://10.0.2.2:8900/install.conf\r"
+expect {
+    "CONGRATULATIONS" {}
+    "failed*(S)hell?" { exit 1 }
+    timeout { exit 1 }
+}
+expect eof

@@ -1,0 +1,16 @@
+# The machine that runs the tests of the chapters: Debian with every program that the
+# chapters use, and QEMU for the virtual machines. Services do not start by themselves.
+FROM docker.io/library/debian:13
+RUN echo "wireshark-common wireshark-common/install-setuid boolean false" | debconf-set-selections \
+ && apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      apache2-utils at bind9 bind9-dnsutils bind9-utils ca-certificates chromium chromium-driver \
+      curl debsecan e2fsprogs expect file firefox-esr firewalld gcc git gnupg iproute2 iptables iputils-ping jq \
+      krb5-user libc6-dev libnss-winbind libpam-winbind lynis mmdebstrap ndiff netcat-openbsd nftables \
+      nginx-light nmap openssh-client openssh-server opensmtpd openssl \
+      podman postgresql procps \
+      python3 python3-jinja2 python3-requests python3-selenium qemu-system-x86 qemu-utils restic \
+      restic-rest-server rsync rsyslog samba samba-ad-dc samba-ad-provision samba-vfs-modules signify-openbsd \
+      skopeo smbclient sudo suricata tcpdump tdb-tools tshark ufw winbind wireguard-go wireguard-tools xorriso \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /root
