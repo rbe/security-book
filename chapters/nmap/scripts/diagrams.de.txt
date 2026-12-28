@@ -1,0 +1,15 @@
+Port states in nmap = Portzustände bei nmap
+A table as a picture: SYN is followed by SYN-ACK, nmap reports open. SYN is followed by RST, nmap reports closed. SYN is followed by nothing, nmap reports filtered. = Tabelle in Bildform: Auf SYN folgt SYN-ACK, nmap meldet open. Auf SYN folgt RST, nmap meldet closed. Auf SYN folgt nichts, nmap meldet filtered.
+nmap asks = nmap fragt
+Answer = Antwort
+nmap reports = nmap meldet
+SYN-ACK from the target = SYN-ACK vom Ziel
+open = open
+a program is listening = Programm lauscht
+RST from the target = RST vom Ziel
+closed = closed
+no program = kein Programm
+none, or an error message = keine oder Fehlermeldung
+filtered = filtered
+something is in front = etwas steht davor
+SYN = SYN

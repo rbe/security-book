@@ -44,53 +44,53 @@ risks|risk|Risiko|Combination of how likely something is and how great the damag
 risks|residual risk|Restrisiko|What is left after all measures and is carried knowingly.|Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird.
 risks|threat model|Bedrohungsmodell|Ordered answer to the questions: what do we protect, from whom, and what can go wrong?|Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?.
 risks|defense in depth|Gestaffelte Verteidigung|Several independent layers of protection, so that the failure of a single one is not enough.|Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt.
-permission|permission to test|Testerlaubnis||Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum.
-permission|scope|Testumfang||Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht.|en
+permission|permission to test|Testerlaubnis|Written consent of the person entitled to give it to a security test, with scope and period.|Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum.
+permission|scope|Testumfang|Statement of which systems and methods belong to a test and which do not.|Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht.|en
 lab|isolated lab|Isoliertes Labor||Testumgebung ohne Verbindung zum produktiven Netz und zum Internet.
 lab|virtual machine|Virtuelle Maschine||Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel.
 lab|snapshot|Sicherungspunkt||Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung.
 lab|hypervisor|Hypervisor||Software, die virtuelle Maschinen betreibt und voneinander trennt.
 lab|container|Container||Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen.|en
-network-and-command-line|OSI model|OSI-Modell||Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7).
-network-and-command-line|encapsulation|Kapselung||Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag.
-network-and-command-line|PDU (protocol data unit)|PDU||Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2).
-network-and-command-line|MAC address (media access control address)|MAC-Adresse||Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz.
-network-and-command-line|gateway|Gateway||Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll.|en
-network-and-command-line|port|Port||Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet.|en
-network-and-command-line|protocol|Protokoll||Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung.|en
-network-and-command-line|TCP handshake|TCP-Handshake||Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.
-network-and-command-line|UDP (User Datagram Protocol)|UDP||Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung.
-network-and-command-line|listening service|Lauschender Dienst||Programm, das auf einem Port auf Verbindungen wartet.
-network-and-command-line|route|Route||Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird.|both
-network-and-command-line|DNS (Domain Name System)|DNS||System, das Namen in Adressen übersetzt.
-network-and-command-line|IPv6 (Internet Protocol version 6)|IPv6||Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln.
-network-and-command-line|loopback|Loopback||Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`.
-cryptography|symmetric encryption|Symmetrische Verschlüsselung||Ver- und Entschlüsselung mit demselben Schlüssel. Schnell, aber der Schlüssel muss sicher übergeben werden.
-cryptography|asymmetric encryption|Asymmetrische Verschlüsselung||Verfahren mit einem öffentlichen und einem privaten Schlüssel.
-cryptography|hash function|Hashfunktion||Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt.
-cryptography|salt|Salt||Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben.
-cryptography|digital signature|Digitale Signatur||Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten.
-cryptography|certificate|Zertifikat||Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört.|en
-cryptography|certificate authority (CA)|Zertifizierungsstelle||Stelle, die Zertifikate ausstellt und signiert.
-cryptography|chain of trust|Vertrauenskette||Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel.
-cryptography|SNI (Server Name Indication)|SNI||Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar.
-cryptography|TLS (Transport Layer Security)|TLS||Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS.
+network-and-command-line|OSI model|OSI-Modell|Division of the tasks in a network into seven layers, from Physical (1) to Application (7).|Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7).
+network-and-command-line|encapsulation|Kapselung|Each layer packs the data of the layer above into an envelope of its own.|Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag.
+network-and-command-line|PDU (protocol data unit)|PDU|Data unit of a layer: segment or datagram (4), packet (3), frame (2).|Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2).
+network-and-command-line|MAC address (media access control address)|MAC-Adresse|Hardware address of a network card. It is valid only within the same network.|Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz.
+network-and-command-line|gateway|Gateway|Computer or router that receives everything that is to leave its own network.|Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll.|en
+network-and-command-line|port|Port|Number from 0 to 65535 that stands for a service on a computer.|Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet.|en
+network-and-command-line|protocol|Protokoll|Agreement by which two computers exchange data.|Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung.|en
+network-and-command-line|TCP handshake|TCP-Handshake|Three packets (SYN, SYN-ACK, ACK) with which a TCP connection begins.|Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt.
+network-and-command-line|UDP (User Datagram Protocol)|UDP|Transport protocol without a connection setup and without acknowledgment.|Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung.
+network-and-command-line|listening service|Lauschender Dienst|Program that waits for connections on a port.|Programm, das auf einem Port auf Verbindungen wartet.
+network-and-command-line|route|Route|Entry that states by which way a destination network is reached.|Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird.|both
+network-and-command-line|DNS (Domain Name System)|DNS|System that translates names into addresses.|System, das Namen in Adressen übersetzt.
+network-and-command-line|IPv6 (Internet Protocol version 6)|IPv6|Successor of IPv4 with addresses that are 128 bits long. It needs firewall rules of its own.|Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln.
+network-and-command-line|loopback|Loopback|Interface of a computer to itself, `127.0.0.1` and `::1`.|Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`.
+cryptography|symmetric encryption|Symmetrische Verschlüsselung|Encrypting and decrypting with the same key. Fast, but the key must be handed over safely.|Ver- und Entschlüsselung mit demselben Schlüssel. Schnell, aber der Schlüssel muss sicher übergeben werden.
+cryptography|asymmetric encryption|Asymmetrische Verschlüsselung|Method with a public key and a private key.|Verfahren mit einem öffentlichen und einem privaten Schlüssel.
+cryptography|hash function|Hashfunktion|Calculates from any data a short fingerprint that cannot be calculated back.|Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt.
+cryptography|salt|Salt|Random value that is added to a password before hashing, so that equal passwords give different hashes.|Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben.
+cryptography|digital signature|Digitale Signatur|Proof of the origin and integrity of data, made with a private key.|Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten.
+cryptography|certificate|Zertifikat|Signed statement that a public key belongs to a name.|Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört.|en
+cryptography|certificate authority (CA)|Zertifizierungsstelle|Body that issues and signs certificates.|Stelle, die Zertifikate ausstellt und signiert.
+cryptography|chain of trust|Vertrauenskette|Series of signatures from the server certificate up to a root that is already trusted.|Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel.
+cryptography|SNI (Server Name Indication)|SNI|Name of the wanted website in the first TLS message. It can usually be read in plain text.|Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar.
+cryptography|TLS (Transport Layer Security)|TLS|Protocol that encrypts connections and proves the identity of the server, for example with HTTPS.|Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS.
 keys-and-certificates|SSH key|SSH-Schlüssel||Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts.
-cryptography|man-in-the-middle attack|Man-in-the-Middle-Angriff||Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung.
+cryptography|man-in-the-middle attack|Man-in-the-Middle-Angriff|Somebody places themselves unnoticed between two sides and reads or changes their connection.|Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung.
 traffic-analysis|packet|Paket||Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt.|both
 traffic-analysis|packet capture|Mitschnitt||Aufzeichnung von Netzverkehr zur späteren Auswertung.
 traffic-analysis|capture filter|Mitschnittfilter||Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren.
 traffic-analysis|display filter|Anzeigefilter||Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren.
 traffic-analysis|promiscuous mode|Promiscuous Mode||Betriebsart, in der eine Netzkarte auch Pakete annimmt, die nicht an sie gerichtet sind.
 traffic-analysis|metadata|Metadaten||Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar.|en
-nmap|host discovery|Hosterkennung||Feststellen, welche Adressen in einem Netz antworten.
-nmap|port scan|Portscan||Systematisches Prüfen, welche Ports eines Rechners offen sind.
-nmap|SYN scan|SYN-Scan||Portscan, der den TCP-Handshake nicht abschließt.
-nmap|version detection|Versionserkennung||Ermitteln, welches Programm in welcher Version hinter einem offenen Port steht.
-nmap|OS detection|Betriebssystemerkennung||Schätzung des Betriebssystems aus Eigenheiten der Netzantworten.
-nmap|Nmap Scripting Engine (NSE)|Nmap Scripting Engine||Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen.
-nmap|filtered port|Gefilterter Port||Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall.
-nmap|asset inventory|Bestandsverzeichnis||Liste aller Geräte und Dienste mit Zweck und zuständiger Person.
+nmap|host discovery|Hosterkennung|Finding out which addresses in a network answer.|Feststellen, welche Adressen in einem Netz antworten.
+nmap|port scan|Portscan|Systematically checking which ports of a computer are open.|Systematisches Prüfen, welche Ports eines Rechners offen sind.
+nmap|SYN scan|SYN-Scan|Port scan that does not complete the TCP handshake.|Portscan, der den TCP-Handshake nicht abschließt.
+nmap|version detection|Versionserkennung|Finding out which program in which version stands behind an open port.|Ermitteln, welches Programm in welcher Version hinter einem offenen Port steht.
+nmap|OS detection|Betriebssystemerkennung|Estimating the operating system from peculiarities of its network answers.|Schätzung des Betriebssystems aus Eigenheiten der Netzantworten.
+nmap|Nmap Scripting Engine (NSE)|Nmap Scripting Engine|Extension of nmap with which scripts carry out further checks.|Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen.
+nmap|filtered port|Gefilterter Port|Port that gives no usable answer, usually because of a firewall.|Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall.
+nmap|asset inventory|Bestandsverzeichnis|List of all devices and services with their purpose and the person responsible.|Liste aller Geräte und Dienste mit Zweck und zuständiger Person.
 planning-firewalls|packet filter|Paketfilter||Firewall, die nach Adressen, Ports und Protokollen entscheidet.
 planning-firewalls|stateful inspection|Zustandsverfolgung||Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch.
 planning-firewalls|application-layer firewall|Application-Layer-Firewall||Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet.
@@ -99,8 +99,8 @@ planning-firewalls|zone|Zone||Netzbereich, dessen Systeme denselben Schutz brauc
 planning-firewalls|DMZ (demilitarized zone)|DMZ||Eigene Zone für Dienste, die von außen erreichbar sind.
 planning-firewalls|network segmentation|Netzsegmentierung||Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird.
 planning-firewalls|NAT (network address translation)|NAT||Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln.
-wifi|port forwarding|Portweiterleitung||Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter.
-wifi|UPnP (Universal Plug and Play)|UPnP||Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten.
+wifi|port forwarding|Portweiterleitung|Passes connections to a port of the router or the firewall on to an internal computer.|Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter.
+wifi|UPnP (Universal Plug and Play)|UPnP|Method by which devices and programs set up a port forwarding in the router by themselves.|Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten.
 planning-firewalls|rule matrix|Regelmatrix||Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf.
 setting-up-pf|ruleset|Regelwerk||Gesamtheit aller Regeln einer Firewall.|de
 setting-up-pf|macro|Makro||Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse.|both
@@ -128,22 +128,22 @@ vpn|site-to-site VPN|Standortkopplung||VPN-Verbindung zwischen zwei Netzen.
 vpn|split tunneling|Geteilter Tunnel||Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt.
 vpn|multi-factor authentication|Mehr-Faktor-Authentisierung||Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz.
 vpn|maintenance zone|Wartungszone||Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache.
-wifi|access point|Zugangspunkt||Gerät, das WLAN-Clients mit dem Kabelnetz verbindet.
-wifi|WPA2 (Wi-Fi Protected Access 2)|WPA2||Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen.
-wifi|WPA3 (Wi-Fi Protected Access 3)|WPA3||Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen.
-wifi|SAE (Simultaneous Authentication of Equals)|SAE||Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt.
-wifi|protected management frames|Geschützte Verwaltungsrahmen||Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen.
+wifi|access point|Zugangspunkt|Device that connects Wi-Fi clients to the wired network.|Gerät, das WLAN-Clients mit dem Kabelnetz verbindet.
+wifi|WPA2 (Wi-Fi Protected Access 2)|WPA2|Older standard for protecting Wi-Fi. Recorded sign-ins can be attacked offline.|Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen.
+wifi|WPA3 (Wi-Fi Protected Access 3)|WPA3|Current standard for protecting Wi-Fi, with SAE and protected management frames.|Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen.
+wifi|SAE (Simultaneous Authentication of Equals)|SAE|Sign-in method in WPA3 with which a recording does not allow offline guessing of the password.|Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt.
+wifi|protected management frames|Geschützte Verwaltungsrahmen|Protection of the Wi-Fi control messages, for example against forged disconnections.|Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen.
 university-network|IEEE 802.1X|802.1X||Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort.
 university-network|RADIUS (Remote Authentication Dial-In User Service)|RADIUS||Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt.
-wifi|SSID (service set identifier)|SSID||Name, unter dem ein WLAN sichtbar ist.
-wifi|evil twin|Falscher Zugangspunkt||Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
-wifi|DNS filter|DNS-Filter||Namensserver, der für Adressen auf einer Sperrliste keine Auskunft gibt.
-wifi|DNS over TLS (DoT)|DNS over TLS||Verschlüsselte Fragen an einen Namensserver. Unterwegs kann niemand sie lesen oder ändern.
-host-firewalls|host-based firewall|Host-Firewall||Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
+wifi|SSID (service set identifier)|SSID|Name under which a Wi-Fi network is visible.|Name, unter dem ein WLAN sichtbar ist.
+wifi|evil twin|Falscher Zugangspunkt|Strange Wi-Fi network that carries the name of a known one. Also called a fake access point.|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
+wifi|DNS filter|DNS-Filter|Name server that gives no answer for addresses on a blocklist.|Namensserver, der für Adressen auf einer Sperrliste keine Auskunft gibt.
+wifi|DNS over TLS (DoT)|DNS over TLS|Encrypted questions to a name server. Nobody on the way can read or change them.|Verschlüsselte Fragen an einen Namensserver. Unterwegs kann niemand sie lesen oder ändern.
+host-firewalls|host-based firewall|Host-Firewall|Firewall on the computer itself. It also protects within a zone.|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
 hardening-servers|nftables|nftables||Paketfilter des Linux-Kernels, gesteuert mit `nft`.
-host-firewalls|firewall profile|Profil||Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.|de
-host-firewalls|Group Policy|Gruppenrichtlinie||Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt.
-host-firewalls|lateral movement|Laterale Bewegung||Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
+host-firewalls|firewall profile|Profil|Set of rules that applies depending on the connected network, for example private or public.|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.|de
+host-firewalls|Group Policy|Gruppenrichtlinie|Setting that a domain controller hands out to Windows computers.|Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt.
+host-firewalls|lateral movement|Laterale Bewegung|An attacker works their way from one computer they took over to the next.|Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
 university-network|VLAN (virtual LAN)|VLAN||Logisch getrenntes Netz auf gemeinsamer Hardware.
 risks|protection requirement|Schutzbedarf|Rating of how bad a violation of the security objectives would be.|Einstufung, wie schwer eine Verletzung der Schutzziele wöge.
 university-network|jump host|Sprungrechner||Einziger, streng gesicherter Weg in die Technikverwaltung.
@@ -157,17 +157,17 @@ hardening-servers|attack surface|Angriffsfläche||Alle Stellen, an denen ein Ang
 hardening-servers|least privilege|Minimale Rechte||Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind.
 hardening-servers|privilege escalation|Rechteausweitung||Jemand verschafft sich mehr Rechte, als ihm zustehen.
 hardening-servers|setgid|Setgid||Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen.
-workplaces|CEO fraud|Chef-Betrug||Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung.
-workplaces|SPF (Sender Policy Framework)|SPF||DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
-workplaces|DKIM (DomainKeys Identified Mail)|DKIM||Digitale Signatur der absendenden Domain in einer E-Mail.
-workplaces|DMARC (Domain-based Message Authentication, Reporting and Conformance)|DMARC||DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
+workplaces|CEO fraud|Chef-Betrug|Fraudsters pose as management or as a business partner and get somebody to make a payment.|Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung.
+workplaces|SPF (Sender Policy Framework)|SPF|DNS entry that states which servers may send email for a domain.|DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
+workplaces|DKIM (DomainKeys Identified Mail)|DKIM|Digital signature of the sending domain in an email.|Digitale Signatur der absendenden Domain in einer E-Mail.
+workplaces|DMARC (Domain-based Message Authentication, Reporting and Conformance)|DMARC|DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM.|DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
 central-login|LAPS (Local Administrator Password Solution)|LAPS||Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
-office-backup|3-2-1 rule|3-2-1-Regel||Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
-office-backup|RPO (recovery point objective)|RPO||Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung.
-office-backup|RTO (recovery time objective)|RTO||Wie lange die Wiederherstellung höchstens dauern darf.
-office-backup|deduplication|Deduplizierung||Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
+office-backup|3-2-1 rule|3-2-1-Regel|Three copies on two kinds of storage, one of them in another place.|Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
+office-backup|RPO (recovery point objective)|RPO|How much work may be lost at most in an outage, measured as the time since the last backup.|Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung.
+office-backup|RTO (recovery time objective)|RTO|How long restoring may take at most.|Wie lange die Wiederherstellung höchstens dauern darf.
+office-backup|deduplication|Deduplizierung|Equal parts of several versions are stored only once.|Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
 server-backup|append-only|Nur-Hinzufügen||Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert.
-office-backup|restore|Rücksicherung||Wiederherstellen von Daten aus einer Datensicherung.|en
+office-backup|restore|Rücksicherung|Bringing data back from a backup.|Wiederherstellen von Daten aus einer Datensicherung.|en
 central-login|directory service|Verzeichnisdienst||Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle.
 central-login|domain|Domäne||Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet.|en
 central-login|domain controller|Domänencontroller||Server, der die Domäne führt und Anmeldungen prüft.
@@ -190,7 +190,7 @@ vulnerabilities|KEV (Known Exploited Vulnerabilities)|KEV||Katalog der amerikani
 vulnerabilities|EPSS (Exploit Prediction Scoring System)|EPSS||Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird.
 vulnerabilities|advisory|Warnmeldung||Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe.|en
 vulnerabilities|errata|Errata||Nummerierte Korrekturen zu einer OpenBSD-Version.
-common-attacks|zero-day|Zero-Day-Lücke||Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
+common-attacks|zero-day|Zero-Day-Lücke|Vulnerability that is exploited before a fix exists.|Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
 vulnerabilities|CERT (Computer Emergency Response Team)|CERT||Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI.
 vulnerabilities|vulnerability scan|Schwachstellenscan||Automatischer Vergleich von Systemen mit bekannten Schwachstellen.
 vulnerabilities|backport|Backport||Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich.
@@ -218,38 +218,38 @@ responding|security incident|Sicherheitsvorfall||Ereignis, bei dem ein Schutzzie
 responding|containment|Eindämmung||Maßnahmen, damit ein Vorfall sich nicht ausbreitet.|en
 responding|evidence preservation|Beweissicherung||Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.
 responding|lessons learned|Nachbereitung||Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen.
-emergency|fallback operation|Notbetrieb||Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt.
+emergency|fallback operation|Notbetrieb|The most important work goes on with prepared means while the IT is down.|Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt.
 requirements|NIS-2 (NIS 2 Directive)|NIS-2||EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um.
 requirements|IT-Grundschutz|IT-Grundschutz||Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst.
-permission|IS penetration test|IS-Penetrationstest||Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
+permission|IS penetration test|IS-Penetrationstest|Commissioned security test of IT systems by specialists, following the guide of the BSI.|Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
 owasp|IS web check|IS-Webcheck||Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
 risks|protection class|Schutzklasse|Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed.|Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind.
 risks|security level|Sicherheitsstufe|Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be.|Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein.
 requirements|Grundschutz++|Grundschutz++||Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen.
-data-protection|data protection|Datenschutz||Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann.
-data-protection|personal data|Personenbezogene Daten||Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen.
-data-protection|pseudonymization|Pseudonymisierung||Ersetzen von Namen durch Kennungen. Mit der getrennt verwahrten Zuordnung bleibt der Bezug herstellbar.
-data-protection|GDPR (General Data Protection Regulation)|DSGVO||Datenschutz-Grundverordnung der EU. Sie gilt in allen Mitgliedstaaten unmittelbar.
-data-protection|BDSG (Federal Data Protection Act)|BDSG||Bundesdatenschutzgesetz. Es ergänzt die DSGVO für Bundesbehörden und private Stellen in Deutschland.
-data-protection|purpose limitation|Zweckbindung||Daten werden nur für den Zweck benutzt, der vor dem Sammeln festgelegt wurde.
-data-protection|data minimization|Datenminimierung||Nur so viele Daten verarbeiten, wie der Zweck verlangt.
-data-protection|protection goal|Gewährleistungsziel||Eines der sieben Ziele, in die das Standard-Datenschutzmodell die Anforderungen der DSGVO übersetzt.
-data-protection|Standard Data Protection Model (SDM)|Standard-Datenschutzmodell||Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten.
+data-protection|data protection|Datenschutz|Protecting people from the consequences that handling their data can have.|Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann.
+data-protection|personal data|Personenbezogene Daten|All information that relates to an identified or identifiable person.|Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen.
+data-protection|pseudonymization|Pseudonymisierung|Replacing names with identifiers. With the key list, which is kept separately, the link to the person can be restored.|Ersetzen von Namen durch Kennungen. Mit der getrennt verwahrten Zuordnung bleibt der Bezug herstellbar.
+data-protection|GDPR (General Data Protection Regulation)|DSGVO|General Data Protection Regulation of the EU. It applies directly in all member states.|Datenschutz-Grundverordnung der EU. Sie gilt in allen Mitgliedstaaten unmittelbar.
+data-protection|BDSG (Federal Data Protection Act)|BDSG|The German Federal Data Protection Act. It supplements the GDPR for federal authorities and private bodies in Germany.|Bundesdatenschutzgesetz. Es ergänzt die DSGVO für Bundesbehörden und private Stellen in Deutschland.
+data-protection|purpose limitation|Zweckbindung|Data is used only for the purpose that was set before it was collected.|Daten werden nur für den Zweck benutzt, der vor dem Sammeln festgelegt wurde.
+data-protection|data minimization|Datenminimierung|Processing only as much data as the purpose requires.|Nur so viele Daten verarbeiten, wie der Zweck verlangt.
+data-protection|protection goal|Gewährleistungsziel|One of the seven goals into which the Standard Data Protection Model translates the requirements of the GDPR.|Eines der sieben Ziele, in die das Standard-Datenschutzmodell die Anforderungen der DSGVO übersetzt.
+data-protection|Standard Data Protection Model (SDM)|Standard-Datenschutzmodell|Method of the German Data Protection Conference for deriving technical and organizational measures from legal rules.|Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten.
 requirements|SDM cube|SDM-Würfel||Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele.
 requirements|catalog of reference measures|Referenzmaßnahmen-Katalog||Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren.
 requirements|target value|Sollwert||Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert.
-data-protection|records of processing activities|Verzeichnis von Verarbeitungstätigkeiten||Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen.
-data-protection|technical and organizational measures (TOM)|TOM||Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen.
-data-protection|processing on behalf of a controller|Auftragsverarbeitung||Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig.
-data-protection|informational self-determination|Informationelle Selbstbestimmung||Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet.
-data-protection|special categories of personal data|Besondere Kategorien personenbezogener Daten||Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift.
-data-protection|anonymization|Anonymisierung||Verändern von Daten, bis niemand den Bezug zu einer Person mit vertretbarem Aufwand wiederherstellen kann.
-data-protection|authorization concept|Berechtigungskonzept||Festlegung, welche Rolle welche Daten lesen oder ändern darf.
-data-protection|encryption in transit|Transportverschlüsselung||Schützt Daten auf dem Weg zwischen zwei Rechnern, etwa mit TLS. An beiden Enden liegen sie offen.
-data-protection|encryption at rest|Verschlüsselung ruhender Daten||Schützt gespeicherte Daten, etwa auf einem gestohlenen Datenträger. Ein laufendes System gibt sie trotzdem an Angemeldete heraus.
-data-protection|data protection by design (privacy by design)|Datenschutz durch Technikgestaltung||Pflicht nach Art. 25 DSGVO, die Grundsätze des Datenschutzes schon beim Entwurf einzubauen. Dazu gehören sparsame Voreinstellungen.
-data-protection|deletion concept|Löschkonzept||Legt für jede Datenart fest, ab wann welche Frist läuft und wie danach gelöscht wird.
-data-protection|DSK (German Data Protection Conference)|Datenschutzkonferenz||Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder.
+data-protection|records of processing activities|Verzeichnis von Verarbeitungstätigkeiten|List of all processing of personal data with purpose, kinds of data, recipients and deletion periods.|Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen.
+data-protection|technical and organizational measures (TOM)|TOM|Technical and organizational measures that protect data in a way that fits the risk.|Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen.
+data-protection|processing on behalf of a controller|Auftragsverarbeitung|A service provider processes data on instructions. This needs a contract under Art. 28 GDPR.|Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig.
+data-protection|informational self-determination|Informationelle Selbstbestimmung|The right to decide for yourself, in principle, who gets your data and for what. In Germany it is derived from the constitution.|Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet.
+data-protection|special categories of personal data|Besondere Kategorien personenbezogener Daten|Especially sensitive details under Art. 9 GDPR, for example on health, religion or trade union membership. Processing them is forbidden unless an exception applies.|Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift.
+data-protection|anonymization|Anonymisierung|Changing data until nobody can restore the link to a person with reasonable effort.|Verändern von Daten, bis niemand den Bezug zu einer Person mit vertretbarem Aufwand wiederherstellen kann.
+data-protection|authorization concept|Berechtigungskonzept|Statement of which role may read or change which data.|Festlegung, welche Rolle welche Daten lesen oder ändern darf.
+data-protection|encryption in transit|Transportverschlüsselung|Protects data on the way between two computers, for example with TLS. At both ends it lies open.|Schützt Daten auf dem Weg zwischen zwei Rechnern, etwa mit TLS. An beiden Enden liegen sie offen.
+data-protection|encryption at rest|Verschlüsselung ruhender Daten|Protects stored data, for example on a stolen disk. A running system still hands it to people who are signed in.|Schützt gespeicherte Daten, etwa auf einem gestohlenen Datenträger. Ein laufendes System gibt sie trotzdem an Angemeldete heraus.
+data-protection|data protection by design (privacy by design)|Datenschutz durch Technikgestaltung|Duty under Art. 25 GDPR to build in the principles of data protection from the design on. Sparing default settings are part of it.|Pflicht nach Art. 25 DSGVO, die Grundsätze des Datenschutzes schon beim Entwurf einzubauen. Dazu gehören sparsame Voreinstellungen.
+data-protection|deletion concept|Löschkonzept|States for each kind of data when which period begins and how the data is deleted afterwards.|Legt für jede Datenart fest, ab wann welche Frist läuft und wie danach gelöscht wird.
+data-protection|DSK (German Data Protection Conference)|Datenschutzkonferenz|Association of the German data protection authorities, federal and state. Its decisions bind only its members.|Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder.
 requirements|data protection impact assessment (DPIA)|Datenschutz-Folgenabschätzung||Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko.
 requirements|threshold analysis|Schwellwertanalyse||Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist.
 keys-and-certificates|client certificate|Client-Zertifikat||Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist.
@@ -257,49 +257,49 @@ keys-and-certificates|mutual TLS (mTLS)|Gegenseitiges TLS||TLS-Verbindung, bei d
 keys-and-certificates|certificate revocation list (CRL)|Sperrliste||Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate.
 keys-and-certificates|authorization|Autorisierung||Prüfung, was jemand darf, nachdem feststeht, wer er ist.|en
 keys-and-certificates|confused deputy|Verwirrter Stellvertreter||Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus.
-cryptography|GPG (GNU Privacy Guard)|GPG||Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP.
-cryptography|OpenPGP|OpenPGP||Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst.
-cryptography|fingerprint|Fingerabdruck||Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen.|both
-cryptography|revocation certificate|Widerrufszertifikat||Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt.
-cryptography|S/MIME|S/MIME||Standard für signierte und verschlüsselte E-Mails mit Zertifikaten einer Zertifizierungsstelle.
-cryptography|security key|Sicherheitsschlüssel||Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt.
-cryptography|YubiKey|YubiKey||Verbreiteter Sicherheitsschlüssel von Yubico für FIDO2, Zertifikate, OpenPGP und Einmalcodes.
-cryptography|FIDO2|FIDO2||Offener Standard zur Anmeldung mit Schlüsselpaaren. Die Unterschrift gilt nur für die echte Website und widersteht so dem Phishing.
-common-attacks|social engineering|Social Engineering||Menschen durch Täuschung dazu bringen, etwas preiszugeben oder zu tun.
-common-attacks|malware|Schadsoftware||Programm, das gegen den Willen des Besitzers arbeitet.
-common-attacks|ransomware|Erpressungssoftware||Schadsoftware, die Daten verschlüsselt und Geld für den Schlüssel verlangt.
-common-attacks|ClickFix|ClickFix||Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten.
-common-attacks|brute force|Brute Force||Durchprobieren vieler Passwörter für ein Konto oder einen gestohlenen Hash.
-common-attacks|password spraying|Password Spraying||Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift.
-common-attacks|credential stuffing|Credential Stuffing||Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden.
-common-attacks|ARP (Address Resolution Protocol)|ARP||Protokoll, mit dem ein Rechner im eigenen Netz zu einer IP-Adresse die Hardwareadresse findet.
-common-attacks|ARP spoofing (ARP cache poisoning)|ARP-Spoofing||Gefälschte ARP-Antworten, die den Verkehr im eigenen Netz über den Angreifer lenken.
-common-attacks|DNS spoofing|DNS-Spoofing||Falsche Antwort auf eine DNS-Frage, die zu einer fremden Adresse führt.
-common-attacks|DNSSEC (DNS Security Extensions)|DNSSEC||Erweiterung von DNS um digitale Signaturen, mit der sich gefälschte Antworten erkennen lassen.
-common-attacks|buffer overflow|Pufferüberlauf||Eine Eingabe ist länger als der vorgesehene Speicherplatz und überschreibt, was dahinter liegt.
-common-attacks|denial of service (DoS)|Denial of Service||Angriff, der einen Dienst durch Überlastung oder Absturz unerreichbar macht.
-common-attacks|DDoS (distributed denial of service)|DDoS||Überlastung eines Dienstes von vielen Rechnern zugleich.
-common-attacks|botnet|Botnetz||Viele übernommene Geräte, die ein Angreifer gemeinsam steuert.
-workplaces|BYOD (bring your own device)|BYOD||Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit.
-workplaces|work profile|Arbeitsprofil||Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit.
-workplaces|mobile device management (MDM)|Geräteverwaltung||Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht.
-workplaces|DANE (DNS-based Authentication of Named Entities)|DANE||Eintrag im signierten DNS, der festlegt, welches Zertifikat ein Mailserver vorzeigen muss.
-workplaces|MTA-STS (Mail Transfer Agent Strict Transport Security)|MTA-STS||Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden.
-workplaces|DS record (delegation signer)|DS-Eintrag||Fingerabdruck des Schlüssels einer signierten Domain, hinterlegt bei der übergeordneten Stelle.
-office-backup|RAID (redundant array of independent disks)|RAID||Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung.
-office-backup|NAS (network attached storage)|NAS||Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt.
-emergency|UPS (uninterruptible power supply)|USV||Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt.
-office-cloud|shared responsibility|Geteilte Verantwortung||Der Cloud-Anbieter kümmert sich um Gebäude, Geräte und Programme, der Kunde um Einstellungen, Konten und Daten.
-office-cloud|tenant|Mandant||Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen.|en
-office-cloud|cloud administrator account|Verwaltungskonto||Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person.
-office-cloud|emergency access account (break-glass account)|Notfallkonto||Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen.
-office-cloud|security defaults|Sicherheitsstandards||Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt.
-office-cloud|app consent (OAuth)|App-Berechtigung||Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft.
-office-cloud|device code|Gerätecode||Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen.
-office-cloud|guest account|Gastkonto||Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter.
-office-cloud|Data Act|Data Act||EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
-office-cloud|C5 (Cloud Computing Compliance Criteria Catalogue)|C5||Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.
-office-cloud|CLOUD Act (Clarifying Lawful Overseas Use of Data Act)|CLOUD Act||US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen.
+cryptography|GPG (GNU Privacy Guard)|GPG|Free program for encrypting and signing files and email by the OpenPGP standard.|Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP.
+cryptography|OpenPGP|OpenPGP|Open standard for encrypted and signed messages. The users themselves check that the keys are genuine.|Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst.
+cryptography|fingerprint|Fingerabdruck|Hash of a public key, with which people compare whether it is genuine.|Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen.|both
+cryptography|revocation certificate|Widerrufszertifikat|Statement, prepared in advance, that declares an OpenPGP key invalid.|Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt.
+cryptography|S/MIME|S/MIME|Standard for signed and encrypted email with certificates from a certificate authority.|Standard für signierte und verschlüsselte E-Mails mit Zertifikaten einer Zertifizierungsstelle.
+cryptography|security key|Sicherheitsschlüssel|Small device that keeps private keys and signs only after a touch or a PIN.|Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt.
+cryptography|YubiKey|YubiKey|Widely used security key from Yubico for FIDO2, certificates, OpenPGP and one-time codes.|Verbreiteter Sicherheitsschlüssel von Yubico für FIDO2, Zertifikate, OpenPGP und Einmalcodes.
+cryptography|FIDO2|FIDO2|Open standard for signing in with key pairs. The signature is valid only for the real website and so resists phishing.|Offener Standard zur Anmeldung mit Schlüsselpaaren. Die Unterschrift gilt nur für die echte Website und widersteht so dem Phishing.
+common-attacks|social engineering|Social Engineering|Deceiving people so that they give something away or do something.|Menschen durch Täuschung dazu bringen, etwas preiszugeben oder zu tun.
+common-attacks|malware|Schadsoftware|Program that works against the will of the owner.|Programm, das gegen den Willen des Besitzers arbeitet.
+common-attacks|ransomware|Erpressungssoftware|Malware that encrypts data and demands money for the key.|Schadsoftware, die Daten verschlüsselt und Geld für den Schlüssel verlangt.
+common-attacks|ClickFix|ClickFix|Trick in which a website gets you to paste and start a harmful command yourself.|Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten.
+common-attacks|brute force|Brute Force|Trying many passwords for one account or one stolen hash.|Durchprobieren vieler Passwörter für ein Konto oder einen gestohlenen Hash.
+common-attacks|password spraying|Password Spraying|Trying one common password on many accounts, so that no lockout is triggered.|Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift.
+common-attacks|credential stuffing|Credential Stuffing|Trying sign-in details that were stolen from another service.|Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden.
+common-attacks|ARP (Address Resolution Protocol)|ARP|Protocol with which a computer finds the hardware address for an IP address in its own network.|Protokoll, mit dem ein Rechner im eigenen Netz zu einer IP-Adresse die Hardwareadresse findet.
+common-attacks|ARP spoofing (ARP cache poisoning)|ARP-Spoofing|Forged ARP answers that lead the traffic in the same network through the attacker.|Gefälschte ARP-Antworten, die den Verkehr im eigenen Netz über den Angreifer lenken.
+common-attacks|DNS spoofing|DNS-Spoofing|False answer to a DNS question that leads to a strange address.|Falsche Antwort auf eine DNS-Frage, die zu einer fremden Adresse führt.
+common-attacks|DNSSEC (DNS Security Extensions)|DNSSEC|Extension of DNS with digital signatures, by which forged answers can be recognized.|Erweiterung von DNS um digitale Signaturen, mit der sich gefälschte Antworten erkennen lassen.
+common-attacks|buffer overflow|Pufferüberlauf|An input is longer than the memory set aside for it and overwrites what lies behind.|Eine Eingabe ist länger als der vorgesehene Speicherplatz und überschreibt, was dahinter liegt.
+common-attacks|denial of service (DoS)|Denial of Service|Attack that makes a service unreachable by overload or by a crash.|Angriff, der einen Dienst durch Überlastung oder Absturz unerreichbar macht.
+common-attacks|DDoS (distributed denial of service)|DDoS|Overloading a service from many computers at once.|Überlastung eines Dienstes von vielen Rechnern zugleich.
+common-attacks|botnet|Botnetz|Many devices that were taken over and that an attacker controls together.|Viele übernommene Geräte, die ein Angreifer gemeinsam steuert.
+workplaces|BYOD (bring your own device)|BYOD|Staff also use their own device for work.|Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit.
+workplaces|work profile|Arbeitsprofil|Separate area on a phone for the apps and data of work.|Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit.
+workplaces|mobile device management (MDM)|Geräteverwaltung|Service with which a business sets rules on phones and computers and deletes work data remotely.|Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht.
+workplaces|DANE (DNS-based Authentication of Named Entities)|DANE|Entry in signed DNS that states which certificate a mail server must show.|Eintrag im signierten DNS, der festlegt, welches Zertifikat ein Mailserver vorzeigen muss.
+workplaces|MTA-STS (Mail Transfer Agent Strict Transport Security)|MTA-STS|Rule on a website that lets mail to a domain be delivered only encrypted.|Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden.
+workplaces|DS record (delegation signer)|DS-Eintrag|Fingerprint of the key of a signed domain, kept at the level above it.|Fingerabdruck des Schlüssels einer signierten Domain, hinterlegt bei der übergeordneten Stelle.
+office-backup|RAID (redundant array of independent disks)|RAID|Several disks joined together, one of which may fail. It does not replace a backup.|Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung.
+office-backup|NAS (network attached storage)|NAS|Storage device in the network that offers folders to several computers.|Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt.
+emergency|UPS (uninterruptible power supply)|USV|A battery that keeps devices running for some minutes during a power cut.|Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt.
+office-cloud|shared responsibility|Geteilte Verantwortung|The cloud provider takes care of buildings, devices and programs, the customer of settings, accounts and data.|Der Cloud-Anbieter kümmert sich um Gebäude, Geräte und Programme, der Kunde um Einstellungen, Konten und Daten.
+office-cloud|tenant|Mandant|Closed area of one customer at a cloud provider, with its own accounts and settings.|Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen.|en
+office-cloud|cloud administrator account|Verwaltungskonto|Separate account only for administration, apart from the everyday account of the same person.|Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person.
+office-cloud|emergency access account (break-glass account)|Notfallkonto|Account for the case that the usual administrator accounts or the central sign-in fail.|Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen.
+office-cloud|security defaults|Sicherheitsstandards|Switch in Microsoft 365 that requires a second factor from everybody and blocks old sign-in methods.|Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt.
+office-cloud|app consent (OAuth)|App-Berechtigung|Permission for an outside program to access a mailbox or files without a password. It stays until somebody withdraws it.|Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft.
+office-cloud|device code|Gerätecode|Code for signing in a device without a keyboard. Fraudsters send codes of their own to get into other people's accounts.|Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen.
+office-cloud|guest account|Gastkonto|Entry for a person from outside in your own area at the cloud provider.|Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter.
+office-cloud|Data Act|Data Act|EU regulation that, among other things, governs changing the cloud provider.|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
+office-cloud|C5 (Cloud Computing Compliance Criteria Catalogue)|C5|Criteria catalog of the BSI for cloud services. A type 2 report proves that the measures worked over a period.|Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.
+office-cloud|CLOUD Act (Clarifying Lawful Overseas Use of Data Act)|CLOUD Act|US law under which providers must hand over data they control, even if it is stored in another country.|US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen.
 untrusted-input|input validation|Eingabeprüfung||Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
 untrusted-input|output encoding|Ausgabeumwandlung||Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
 untrusted-input|sanitization|Bereinigung||Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|de
@@ -323,9 +323,9 @@ kubernetes|service mesh|Service Mesh||Schicht aus Proxys, die Verbindungen zwisc
 kubernetes|service account|Dienstkonto||Konto, mit dem sich ein Programm ausweist, nicht ein Mensch.
 kubernetes|pod security standards|Pod Security Standards||Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf.
 kubernetes|role-based access control (RBAC)|Rollenbasierte Zugriffskontrolle||Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen.
-visitors-and-providers|physical access control|Zutrittskontrolle||Regelt, wer einen Raum oder ein Gebäude betreten darf.
-visitors-and-providers|remote maintenance|Fernwartung||Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma.
-visitors-and-providers|managed service provider (MSP)|Managed Service Provider||Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat.
+visitors-and-providers|physical access control|Zutrittskontrolle|Controls who may enter a room or a building.|Regelt, wer einen Raum oder ein Gebäude betreten darf.
+visitors-and-providers|remote maintenance|Fernwartung|Working on a device over the network instead of on site, often by an outside company.|Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma.
+visitors-and-providers|managed service provider (MSP)|Managed Service Provider|Service provider that looks after the IT of its customers all the time and has access for this.|Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat.
 confining-services|pledge|pledge||Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird.
 confining-services|unveil|unveil||Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht.
 confining-services|seccomp|seccomp||Filter im Linux-Kernel, der einem Programm nur bestimmte Systemaufrufe lässt.

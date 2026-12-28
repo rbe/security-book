@@ -301,3 +301,5 @@ Du weißt jetzt, welche Geräte du prüfen darfst. Bevor die Technik beginnt, fe
 11. BSI: Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2, November 2016, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Sicherheitsberatung/Pentest_Webcheck/Leitfaden_Penetrationstest.pdf>
 12. § 3 TDDDG, <https://www.gesetze-im-internet.de/ttdsg/__3.html>
 13. BSI: Schwachstelle melden, <https://www.bsi.bund.de/Schwachstellenmeldung>; Rechtsgrundlage ist § 5 BSIG, <https://www.gesetze-im-internet.de/bsig_2025/__5.html>
+
+<!-- translated from 54c2109105c5adaf6fe1e55b710821606785072c -->

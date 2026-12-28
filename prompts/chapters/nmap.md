@@ -1,12 +1,12 @@
-# Was ist in meinem Netz? Bestandsaufnahme mit nmap
+# What Is in My Network? Taking Stock with nmap
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du dein eigenes Netz absuchen, daraus ein
-  Bestandsverzeichnis erstellen und jeden von nmap gemeldeten Portzustand deuten.
-- **Prerequisites:** Kapitel @permission und @network-and-command-line. Gescannt wird nur, was
-  dir gehört oder wofür du eine schriftliche Erlaubnis hast. Halte deshalb die Geräteliste und
-  die Testerlaubnis aus Kapitel @permission bereit.
+- **Learning goal:** After this chapter you can scan your own network, build an inventory from the
+  result, and interpret every port state that nmap reports.
+- **Prerequisites:** Chapters @permission and @network-and-command-line. You scan only what
+  belongs to you or what you have written permission for. So keep the device list and the
+  permission to test from chapter @permission at hand.
 
 ## Opening scene
 For the insurance Jonas writes down sixteen devices. A scan, this time only of the own
@@ -14,39 +14,39 @@ network and with the boss's consent, finds thirty-one: phones, a television, the
 control, a forgotten repeater and the previous tenant's camera.
 
 ## Outline and content
-- Wie viele Geräte hast du?
+- How many devices do you have?
   Also how to install nmap on each system.
-- Was ein Portscan tut
+- What a port scan does
   The states open, closed, filtered and open|filtered.
-- Erster Schritt: Wer ist da?
+- Step one: who is there?
   `-sL`, `-sn`. The maker behind the MAC address, and why phones show none. The office
   server is a Dell, not the NAS.
-- Zweiter Schritt: Welche Türen gibt es?
+- Step two: which doors are there?
   `-sS`, `-sT`, `-p`, `-sU`. Use `--reason` and `-oA` along the way.
-  - Scanarten
-  - Welche Ports?
-  - Der schwierige Fall UDP
-- Dritter Schritt: Was steckt dahinter?
+  - Kinds of scans
+  - Which ports?
+  - The difficult case of UDP
+- Step three: what is behind them?
   `-sV`, `-O`.
-- Vierter Schritt: genauer nachfragen mit Skripten
+- Step four: a closer look with scripts
   The Nmap Scripting Engine, with `smb-protocols` as the example.
-- Rücksicht nehmen
+- Being considerate
   Speed, old devices, time of day, announcing it.
-- Vom Scan zum Bestandsverzeichnis
+- From the scan to the inventory
   A table, and comparing two scans with `ndiff`.
-- Übung: Dein Netz auf einem Blatt
+- Exercise: Your network on one sheet
 
 ## Figures
-- `port-states.svg`: Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert.
-  Caption: „nmap sieht nur die Antwort. Der Zustand ist eine Schlussfolgerung.“
+- `port-states.svg`: Request and answer in the states open, closed and filtered Caption: "nmap
+  sees only the answer. The state is a conclusion."
 
 ## Exercise
 The reader's own network, at home or in the office, with the permission from chapter @permission.
 
-- Teil A: Schätzen und zählen (20 Minuten)
-- Teil B: Namen finden (30 Minuten)
-- Teil C: Türen zählen (30 Minuten)
-- Teil D: Innen und außen vergleichen (15 Minuten)
+- Part A: Estimating and counting (20 minutes)
+- Part B: Finding names (30 minutes)
+- Part C: Counting doors (30 minutes)
+- Part D: Comparing inside and outside (15 minutes)
 
 ## Take care
 The view from the other side (a capture of a scan) is in chapter @traffic-analysis.
@@ -56,9 +56,8 @@ The view from the other side (a capture of a scan) is in chapter @traffic-analys
   ndiff. Not covered: makers behind hardware addresses, printers and other sensitive devices.
 
 ## New terms
-Hosterkennung (host discovery), Portscan (port scan), SYN-Scan (SYN scan), Versionserkennung
-(version detection), Betriebssystemerkennung (OS detection), Nmap Scripting Engine (NSE),
-Gefilterter Port (filtered port), Bestandsverzeichnis (asset inventory).
+host discovery, port scan, SYN scan, version detection, OS detection, Nmap Scripting Engine,
+filtered port, asset inventory.
 
 ## Sources
 - Nmap Reference Guide, Port Scanning Basics, <https://nmap.org/book/man-port-scanning-basics.html>

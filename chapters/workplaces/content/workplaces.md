@@ -456,7 +456,7 @@ On the first day, everything should work at once, on the last day nothing any mo
 
 The order for cloud accounts is in section @when-somebody-leaves, and you find SSH keys and certificates in the register from chapter @keys-and-certificates.
 
-## At home, on the road, and the USB stick you found
+## At home, on the road and the USB stick you found
 
 In technical terms, an encrypted laptop with a VPN is as secure at home as in the office. The rest depends on the room and the people in it.
 

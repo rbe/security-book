@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Two views of the same data</title>
+<desc id="d">On the left, IT security asks about the damage to the organization, on the right, data protection asks about the damage to people. In the middle are shared measures.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="140" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">IT security</text>
+<text x="450" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Shared</text>
+<text x="760" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Data protection</text>
+<rect x="20" y="50" width="240" height="90" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="140" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Protects the organization</text>
+<text x="140" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">What happens to us?</text>
+<rect x="640" y="50" width="240" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="760" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Protects people</text>
+<text x="760" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">What happens to them?</text>
+<rect x="330" y="50" width="240" height="150" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="98.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">The same data</text>
+<text x="450" y="119.75" font-size="15" text-anchor="middle" fill="#0f172a">Confidentiality</text>
+<text x="450" y="140.75" font-size="15" text-anchor="middle" fill="#0f172a">Integrity</text>
+<text x="450" y="161.75" font-size="15" text-anchor="middle" fill="#0f172a">Availability</text>
+<polyline points="260,95 326,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="640,95 574,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="20" y="230" width="240" height="130" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="140" y="279.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Only here</text>
+<text x="140" y="300.25" font-size="15" text-anchor="middle" fill="#0f172a">Building plans, recipes</text>
+<text x="140" y="321.25" font-size="15" text-anchor="middle" fill="#0f172a">Damage to the business</text>
+<rect x="330" y="230" width="240" height="130" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="450" y="268.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">The same measures</text>
+<text x="450" y="289.75" font-size="15" text-anchor="middle" fill="#0f172a">Encryption</text>
+<text x="450" y="310.75" font-size="15" text-anchor="middle" fill="#0f172a">Access rights</text>
+<text x="450" y="331.75" font-size="15" text-anchor="middle" fill="#0f172a">Backup</text>
+<rect x="640" y="230" width="240" height="130" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="760" y="268.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Only here</text>
+<text x="760" y="289.75" font-size="15" text-anchor="middle" fill="#0f172a">Purpose, minimization</text>
+<text x="760" y="310.75" font-size="15" text-anchor="middle" fill="#0f172a">Transparency</text>
+<text x="760" y="331.75" font-size="15" text-anchor="middle" fill="#0f172a">Rights of the persons</text>
+</svg>

@@ -452,3 +452,5 @@ Du weißt jetzt, welche Türen es gibt. Kapitel @cryptography beschäftigt sich 
 4. IETF: RFC 1122, Requirements for Internet Hosts, Communication Layers, Abschnitte 1.1.3 und 1.3.3, Oktober 1989, <https://datatracker.ietf.org/doc/html/rfc1122>
 
 Zum Weiterlesen: OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>.
+
+<!-- translated from d3278ab556804316ac1179623de823d03c0aa52b -->

@@ -1,12 +1,12 @@
-# Die Firewall auf jedem Rechner
+# The Firewall on Every Computer
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du auf Linux und Windows eingehenden Verkehr
-  sperren, eine Ausnahme für ein einzelnes Gerät anlegen und beides nachweisen, und du weißt,
-  was die Firewall von macOS kann und was nicht.
-- **Prerequisites:** Kapitel @network-and-command-line und @nmap. Für die Übung brauchst du
-  deinen eigenen Rechner und ein zweites Gerät im selben Netz.
+- **Learning goal:** After this chapter you can block incoming traffic on Linux and Windows,
+  create an exception for a single device and prove both, and you know what the firewall of macOS
+  can and cannot do.
+- **Prerequisites:** Chapters @network-and-command-line and @nmap. For the exercise you need your
+  own computer and a second device in the same network.
 
 ## Opening scene
 Malware runs on one office computer. The router does its duty: nobody comes in from outside, and
@@ -14,40 +14,40 @@ the guest network is separate. So the program looks around in its own network. B
 computers are infected, and no packet went through the firewall.
 
 ## Outline and content
-- Zwei Schreibtische weiter
-- Dieselbe Aufgabe für alle
+- Two desks away
+- The same task for all
   SSH only from Jonas's computer, everything else incoming blocked. Note how each system decides
   which rule wins.
 - Linux
   `ufw` only, with the measured result from three places. nftables and firewalld are in section
   @the-host-firewall-on-servers.
 - Windows
-  - Profile
-  - Die Aufgabe lösen
+  - Profiles
+  - Solving the task
     `New-NetFirewallRule`, finding wider rules that already exist, why a block rule for "all
     others" is wrong.
-  - Protokoll
-  - Was auf jedem Windows-Arbeitsplatz lohnt
+  - Log
+  - What pays off on every Windows workplace
     Which ports to close between workplaces.
 - macOS
   `socketfilterfw`, and what it cannot do. `--blockapp` has no effect and gives no error when
   the program is not in the list yet. pf is in section @pf-is-not-always-the-same-pf.
-- Dieselben Aufgaben im Vergleich
+- The same tasks compared
   One table for the three systems.
-- Übung: Die Firewall auf deinem Rechner
+- Exercise: The firewall on your computer
 
 ## Figures
-- `network-and-host.svg`: Die Firewall im Router sieht nur Verkehr zwischen den Netzen, die
-  Host-Firewalls schützen innerhalb des Büronetzes. Caption: „Zwischen zwei Rechnern im selben
-  Netz steht keine Netzfirewall. Dort zählt nur die Firewall auf dem Rechner.“
+- `network-and-host.svg`: The firewall in the router sees only traffic between the networks, the
+  host-based firewalls protect within the office network Caption: "Between two computers in the
+  same network, there is no network firewall. There, only the firewall on the computer counts."
 
 ## Exercise
 Works without the lab: the port from chapter @network-and-command-line, tested from a second
 device with and without an exception.
 
-- Teil A: Bestandsaufnahme (20 Minuten)
-- Teil B: Die eigene Tür (30 Minuten)
-- Teil C: Wer muss wen erreichen? (15 Minuten)
+- Part A: Taking stock (20 minutes)
+- Part B: Your own door (30 minutes)
+- Part C: Who has to reach whom? (15 minutes)
 
 ## Take care
 Run Windows and macOS commands on real systems or mark them. State that the effect was not
@@ -63,10 +63,9 @@ measured from a second machine if it was not.
   computer.
 
 ## New terms
-Host-Firewall (host-based firewall), Profil (firewall profile), Gruppenrichtlinie (Group
-Policy), Laterale Bewegung (lateral movement).
+host-based firewall, firewall profile, Group Policy, lateral movement.
 
 ## Sources
 - Microsoft: Windows Firewall rules, <https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/rules>
 - Microsoft: New-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule>
-- Apple Community: Protokollschalter von socketfilterfw unter macOS 26, <https://discussions.apple.com/thread/256159586>
+- Apple Community: log switches of socketfilterfw on macOS 26, <https://discussions.apple.com/thread/256159586>

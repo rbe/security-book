@@ -48,7 +48,7 @@ Two points are often misunderstood:
 
 **"Closed" is not protection, it is chance.** Nobody is listening *at the moment*. If somebody starts a program at this port tomorrow, it is open. With "filtered", somebody is standing in front of it. You need this difference in chapter @host-firewalls to prove that your firewall works.
 
-## Step one: Who is there?
+## Step one: who is there?
 
 **Host discovery** looks for computers without checking any ports:
 
@@ -81,7 +81,7 @@ If you only want to see beforehand *which* addresses would be affected, use `-sL
 $ nmap -sL -n 192.168.10.0/28
 ```
 
-## Step two: Which doors are there?
+## Step two: which doors are there?
 
 ```console {on="Debian 13, nmap"}
 # nmap -sS --reason -p 22,80,443,445 192.168.10.10
@@ -133,7 +133,7 @@ PORT    STATE  SERVICE REASON
 
 Here it was clear, because the computer explicitly reported that the ports cannot be reached. If that message does not come, you see `open|filtered`. UDP scans also take a long time, because many systems send only a limited number of such messages. Limit yourself to a few important ports, such as 53 (DNS), 123 (time, NTP), 161 (managing network devices, SNMP) and 1194 or 51820 (VPN).
 
-## Step three: What is behind them?
+## Step three: what is behind them?
 
 **Version detection** talks to the service and compares its answers with a database:
 

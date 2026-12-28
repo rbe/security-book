@@ -301,3 +301,5 @@ Du weißt jetzt, was in deinem Netz steht. Einige der Geräte hängen dort nur, 
 2. Nmap Reference Guide, Port Scanning Techniques, <https://nmap.org/book/man-port-scanning-techniques.html>
 3. Nmap Reference Guide, Options Summary, <https://nmap.org/book/man-briefoptions.html>
 4. Nmap Network Scanning, Legal Issues, <https://nmap.org/book/legal-issues.html>
+
+<!-- translated from 03f3f505dc572e4130a64d6201399396890f908d -->

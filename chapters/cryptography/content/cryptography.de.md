@@ -399,3 +399,5 @@ Phishing-Seite, Angreifer in der Mitte, durchprobierte Passwörter: In diesem Ka
 3. BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen, Version 2026-01, <https://www.bsi.bund.de>
 4. Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
 5. OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
+
+<!-- translated from cd5c8d19bccd10330228ee449a5bdd7c21a8577a -->

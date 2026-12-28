@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">A ransomware attack</title>
+<desc id="d">Five steps: getting in, spreading, copying data, deleting the backup, encrypting. Below each step is what stops it.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<rect x="12" y="40" width="155" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="89.5" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Getting in</text>
+<text x="89.5" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">email, account,</text>
+<text x="89.5" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">vulnerability</text>
+<polyline points="167,87 186,87" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="12" y="200" width="155" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="89.5" y="232.25" font-size="15" text-anchor="middle" fill="#0f172a">Filters, updates,</text>
+<text x="89.5" y="253.25" font-size="15" text-anchor="middle" fill="#0f172a">second factor</text>
+<polyline points="89,200 89,139" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="190" y="40" width="155" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="267.5" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Spreading</text>
+<text x="267.5" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">from computer</text>
+<text x="267.5" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">to computer</text>
+<polyline points="345,87 364,87" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="190" y="200" width="155" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="267.5" y="232.25" font-size="15" text-anchor="middle" fill="#0f172a">Zones, separate</text>
+<text x="267.5" y="253.25" font-size="15" text-anchor="middle" fill="#0f172a">passwords</text>
+<polyline points="267,200 267,139" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="368" y="40" width="155" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="445.5" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Copying</text>
+<text x="445.5" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">data flows</text>
+<text x="445.5" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">out</text>
+<polyline points="523,87 542,87" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="368" y="200" width="155" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="445.5" y="232.25" font-size="15" text-anchor="middle" fill="#0f172a">outgoing: only</text>
+<text x="445.5" y="253.25" font-size="15" text-anchor="middle" fill="#0f172a">what is needed</text>
+<polyline points="445,200 445,139" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="546" y="40" width="155" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="623.5" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4. Backup</text>
+<text x="623.5" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">find it and</text>
+<text x="623.5" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">delete it</text>
+<polyline points="701,87 720,87" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="546" y="200" width="155" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="623.5" y="232.25" font-size="15" text-anchor="middle" fill="#0f172a">A copy that</text>
+<text x="623.5" y="253.25" font-size="15" text-anchor="middle" fill="#0f172a">nobody deletes</text>
+<polyline points="623,200 623,139" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="724" y="40" width="155" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="801.5" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5. Encrypting</text>
+<text x="801.5" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">and demanding</text>
+<text x="801.5" y="113.75" font-size="15" text-anchor="middle" fill="#0f172a">money</text>
+<rect x="724" y="200" width="155" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="801.5" y="232.25" font-size="15" text-anchor="middle" fill="#0f172a">Restore,</text>
+<text x="801.5" y="253.25" font-size="15" text-anchor="middle" fill="#0f172a">practiced before</text>
+<polyline points="801,200 801,139" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="12,312 700,312" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<text x="356" y="335" font-size="15" text-anchor="middle" fill="#0f172a">often days: time to notice</text>
+<text x="802" y="317" font-size="15" text-anchor="middle" fill="#9b2c1f" font-weight="bold">often only hours</text>
+</svg>

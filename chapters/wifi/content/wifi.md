@@ -1,4 +1,4 @@
-# Wi-Fi and the Router in the Office
+# Wi-Fi and Router in the Office
 
 **Learning goal:** After this chapter you can set up a Wi-Fi with a separate guest network, switch off obsolete methods, close the router to the outside, and prove both.
 
@@ -51,7 +51,7 @@ Besides the data, Wi-Fi devices also exchange management messages, such as "I am
 - **MAC filters.** The hardware addresses of permitted devices can be read along and imitated.
 - **Lower transmitting power** as protection. With a better antenna, the network can be received from farther away than you think.
 
-## One password for all or a login per person?
+## One password for all, or a login per person?
 
 A shared password (pre-shared key, PSK) has a design flaw: you cannot take it away from anybody again. When a person leaves, it would have to be changed on all devices. That is why it never happens.
 
@@ -267,7 +267,7 @@ What you expect is that all ports are `filtered`. Every open one belongs to a po
 
 ### New terms
 
-access point, WPA2, WPA3, SAE, protected management frames, SSID, fake access point, port forwarding, UPnP, DNS filter, DNS over TLS. Short explanations are in the glossary (chapter @glossary).
+access point, WPA2, WPA3, SAE, protected management frames, SSID, evil twin, port forwarding, UPnP, DNS filter, DNS over TLS. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 

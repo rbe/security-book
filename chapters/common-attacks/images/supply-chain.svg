@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Attack through the supply chain</title>
+<desc id="d">The attacker changes a component. The maker builds it in and distributes a genuine update to three customers.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="370" fill="#ffffff"/>
+<rect x="20" y="40" width="160" height="75" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="100" y="82.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Attacker</text>
+<rect x="20" y="200" width="160" height="85" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="100" y="237.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Component</text>
+<text x="100" y="258.25" font-size="15" text-anchor="middle" fill="#0f172a">changed</text>
+<polyline points="100,115 100,196" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="270" y="200" width="170" height="85" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="355" y="237.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Maker</text>
+<text x="355" y="258.25" font-size="15" text-anchor="middle" fill="#0f172a">builds it in</text>
+<polyline points="180,242 266,242" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="520" y="200" width="130" height="85" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="585" y="237.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Update</text>
+<text x="585" y="258.25" font-size="15" text-anchor="middle" fill="#0f172a">genuinely signed</text>
+<polyline points="440,242 516,242" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="740" y="60" width="145" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="812.5" y="100.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Planning office</text>
+<polyline points="650,242 695,242 695,95 736,95" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="740" y="170" width="145" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="812.5" y="210.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">University</text>
+<polyline points="650,242 695,242 695,205 736,205" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="740" y="280" width="145" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="812.5" y="320.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">City utility</text>
+<polyline points="650,242 695,242 695,315 736,315" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="270" y="40" width="380" height="75" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="460" y="72.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Defense at the customer</text>
+<text x="460" y="93.25" font-size="15" text-anchor="middle" fill="#0f172a">know what is running; install little; zones</text>
+</svg>

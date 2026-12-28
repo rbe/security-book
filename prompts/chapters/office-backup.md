@@ -1,12 +1,11 @@
-# Datensicherung im kleinen Büro
+# Backup in the Small Office
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel hat dein Büro drei Kopien seiner Daten, eine davon in
-  einem anderen Haus, und du hast eine Datei und einen ganzen Ordner daraus zurückgeholt.
-- **Prerequisites:** Kapitel @network-and-command-line und @workplaces. Für die Übung
-  brauchst du deinen eigenen Rechner und einen USB-Stick oder eine USB-Platte, die leer sein
-  darf.
+- **Learning goal:** After this chapter your office has three copies of its data, one of them in a
+  different building, and you have brought back a file and a whole folder from them.
+- **Prerequisites:** Chapters @network-and-command-line and @workplaces. For the exercise you need
+  your own computer and a USB stick or USB disk that may be erased.
 
 ## Opening scene
 The office moved its file server, and the backup kept saving the old folder, now empty. Every
@@ -14,55 +13,55 @@ morning it reported "Erfolgreich, 0 Fehler". After eight months Jonas deletes a 
 mistake and finds out what the report was worth.
 
 ## Outline and content
-- Acht Monate Erfolg
-- Was eine Sicherung aushalten muss
+- Eight months of success
+- What a backup must survive
   3-2-1-0, one copy offline. A table: six kinds of damage and which copy survives each. RAID is
   no backup. Two numbers for the management: how much work may be lost, how long the restore may
   take.
-- Was hineingehört
+- What belongs in it
   A table with the people who work with the data. Programs with a database export first. Nothing
   lives on the desktop.
-- Die tägliche Kopie: das NAS holt ab
+- The daily copy: the NAS fetches it
   The NAS logs in at the server and reads. The server has no access to the NAS.
-  - Ein Konto, das nur lesen kann
+  - An account that can only read
     A second, read-only Samba share with its own account, allowed only from the address of the
     NAS. Counter-check: writing and deleting are refused, other accounts and other addresses
     too.
-  - Das NAS selbst
+  - The NAS itself
     Own password that is in no browser, second factor, updates, versions for 90 days, no way in
     from the internet. Locked versions (WriteOnce) as an extra.
-- Die wöchentliche Kopie: zwei USB-Platten
+- The weekly copy: two USB disks
   One disk in the cupboard, one at the home of the boss. `restic`, the same commands on Linux,
   Windows and macOS.
-  - Einmal einrichten
+  - Setting it up once
     The password goes on paper.
-  - Jeden Freitag
+  - Every Friday
     Back up, check, forget with `--keep-within`, unplug, swap.
-  - Oder über das Internet?
+  - Or over the internet?
     Three questions: duration, who may delete, contract.
-- Zurückholen
+- Getting it back
   `snapshots`, `diff`, `find`, `restore` to a new place, never over the original.
-  - Üben in drei Stufen
+  - Practicing at three levels
     A table: monthly, twice a year, yearly.
-  - Wer merkt, wenn nichts passiert?
+  - Who notices when nothing happens?
     A mail every night, also on success, and a paper list next to the cupboard.
-- Übung: Der kaputte Freitag
+- Exercise: The broken Friday
 
 ## Figures
-- `three-places.svg`: the office server, the NAS that fetches the data and the two disks that
-  change places. Caption: „Drei Kopien an zwei Orten. Der Server hat keinen Weg zum NAS, und die
-  Platte zu Hause hat zu niemandem einen.“
+- `three-places.svg`: The NAS fetches the data from the office server, one of two USB disks is
+  always in a different building Caption: "Three copies in two places. The server has no way to
+  the NAS, and the disk at home has no way to anybody."
 
 ## Exercise
 On the reader's own computer with a USB stick: back up a small folder, damage it, find the last
 good version, restore it and prove it with checksums.
 
-- Teil A: Die Liste (30 Minuten)
-- Teil B: Sichern (30 Minuten)
-- Teil C: Der Schaden (10 Minuten)
-- Teil D: Zurück (20 Minuten)
-- Teil E: Der Dieb (10 Minuten)
-- Teil F: Papier (15 Minuten)
+- Part A: The list (30 minutes)
+- Part B: Backing up (30 minutes)
+- Part C: The damage (10 minutes)
+- Part D: Back (20 minutes)
+- Part E: The thief (10 minutes)
+- Part F: Paper (15 minutes)
 
 ## Take care
 - The outputs of `restic` are real, from Debian 13 with restic 0.18.0. The three versions were made on
@@ -83,11 +82,9 @@ good version, restore it and prove it with checksums.
   folder stands for the USB disk. Not covered: online storage.
 
 ## New terms
-3-2-1-Regel (3-2-1 rule), RPO (recovery point objective), RTO (recovery time objective),
-Deduplizierung (deduplication), Rücksicherung (restore), RAID (redundant array of independent
-disks), NAS (network attached storage).
+3-2-1 rule, RAID, NAS, RPO, RTO, deduplication, restore.
 
 ## Sources
-- BSI: Top 10 Ransomware-Maßnahmen, Maßnahme 8, abgerufen am 25. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Top-10-Ransomware-Massnahmen/top-10-ransomware-massnahmen.html>
-- Synology: WriteOnce White Paper für DSM 7.2, <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/7.2/enu/WriteOnce_White_Paper_enu.pdf>
-- restic: Handbuch, Backing up, <https://restic.readthedocs.io/en/stable/040_backup.html>
+- BSI: Top 10 Ransomware-Maßnahmen (top 10 measures against ransomware, in German), measure 8, retrieved on December 25, 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Top-10-Ransomware-Massnahmen/top-10-ransomware-massnahmen.html>
+- Synology: WriteOnce White Paper for DSM 7.2, <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/7.2/enu/WriteOnce_White_Paper_enu.pdf>
+- restic: manual, Backing up, <https://restic.readthedocs.io/en/stable/040_backup.html>
