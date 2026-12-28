@@ -1,4 +1,4 @@
-# Teil I: Sicher im Alltag
+# Part I: Safe in Everyday Life | Teil I: Sicher im Alltag
 nothing-to-steal
 one-password
 urgent-mail
@@ -9,7 +9,7 @@ photos-gone
 what-others-know
 it-happened
 
-# Teil II: Das kleine Büro
+# Part II: The Small Office | Teil II: Das kleine Büro
 risks
 permission
 data-protection
@@ -25,7 +25,7 @@ office-backup
 office-cloud
 emergency
 
-# Teil III: Netze und Server
+# Part III: Networks and Servers | Teil III: Netze und Server
 requirements
 lab
 keys-and-certificates

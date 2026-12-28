@@ -21,7 +21,7 @@ number=0
 for name in config dienste regeln mesh zuviel pdf-streng; do  # the YAML files in the order of the chapter
     number=$((number + 1))
     awk -v wanted=$number '/^```yaml/ { on = (++n == wanted); next } /^```/ { on = 0 } on' \
-        "$BOOK/chapters/$LABEL/content/$LABEL.md" > $name.yaml
+        "$(chapter)" > $name.yaml
     put server /root/k3s/$name.yaml < $name.yaml
 done
 put server /etc/rancher/k3s/config.yaml < config.yaml

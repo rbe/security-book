@@ -130,7 +130,7 @@ The files in `prompts/`, the plan included, use the same labels.
 - Take syntax, versions, numbers and legal statements from the original sources named in
   the chapter file. Open each source again and check whether there is a newer version. An
   article about a source is not enough, because it is often older than the source.
-- Where you cannot check something, write `[PRÜFEN: what and where]` in the text, because
+- Where you cannot check something, write `[CHECK: what and where]` in the text, because
   a visible gap is better than a confident mistake.
 - Do not state in the text that something was run, unless you ran it. The box "Zum Stand"
   says what ran on which version, what was checked only for syntax or against a manual,
@@ -416,7 +416,7 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
 | `test` | runs the tests of all chapters, or of those in `LABEL="vpn nmap"`; `OPENBSD=8.1` tries another version |
-| `open-marks` | lists open `[PRÜFEN` marks |
+| `open-marks` | lists open `[CHECK` marks |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
 | `glossary` | rebuilds chapter @glossary and checks its terms |
@@ -626,7 +626,7 @@ umfassend überprüfen lässt."
 
 **Report also**
 - which commands you ran on which system, and which you only took from sources
-- the open `[PRÜFEN]` marks and what each one needs
+- the open `[CHECK]` marks and what each one needs
 - what later chapters must know: recurring checks for the calendar in chapter @emergency (part II) or the yearly plan in
   chapter @responding (part III), with the
   section, changes to the lab or the rules, and added tools

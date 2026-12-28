@@ -74,7 +74,7 @@ juice
 wait_for 240 on gast curl -sf -m 5 -o /dev/null http://10.10.30.10:3000
 is "it answers" 200 status 10.10.30.10:3000 gast
 is "it has no capabilities" "[]" \
-    as_jonas "$(grep -o "podman inspect systemd-juice --format '[^']*'" "$BOOK/chapters/$LABEL/content/$LABEL.md")"
+    as_jonas "$(grep -o "podman inspect systemd-juice --format '[^']*'" "$(chapter)")"
 block 'Description=Juice Shop' | sed 's/^# ReadOnly=true.*/ReadOnly=true/' | put server $unit
 juice
 refused() { on server sh -c "journalctl -q --no-pager -o cat _UID=1000 | grep -m1 -i -E 'EROFS|read-only file system'"; }

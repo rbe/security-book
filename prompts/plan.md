@@ -1,6 +1,6 @@
 # Buchplan: IT-Sicherheit für das eigene Netz
 
-Stand: 25. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[PRÜFEN]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
+Stand: 25. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[CHECK]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
 
 Der Weg durch das Buch: erst verstehen, dann sehen, dann schützen, dann überwachen, testen und reagieren.
 
@@ -119,7 +119,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wifi` meint das Kapitel in `c
 ### Netzwerk und Kommandozeile
 - Datei: chapters/network-and-command-line/content/network-and-command-line.md
 - Lernziel: Der Leser kann auf jedem der vier Systeme Adressen, Routen, offene Ports und zugehörige Prozesse anzeigen.
-- Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [PRÜFEN]; Adressplan des Büronetzes 192.168.10.0/24, das Teil II benutzt
+- Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [CHECK]; Adressplan des Büronetzes 192.168.10.0/24, das Teil II benutzt
 - Voraussetzungen: Kapitel @permission; ein eigener Rechner und ein Telefon
 - Übung: Alle lauschenden Dienste des eigenen Rechners auflisten, selbst einen Port öffnen und ihn vom Telefon aus besuchen, dann jeden Dienst als nötig oder unnötig einstufen
 - Diagramme: layers.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-model.svg stellt die sieben OSI-Schichten mit englischen Namen und Dateneinheiten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
@@ -281,7 +281,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wifi` meint das Kapitel in `c
 ### VPN einrichten und betreiben
 - Datei: chapters/vpn/content/vpn.md
 - Lernziel: Der Leser kann einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
-- Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Wartungszone für Dienstleister mit einem Anker auf Zuruf; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [PRÜFEN]
+- Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Wartungszone für Dienstleister mit einem Anker auf Zuruf; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [CHECK]
 - Voraussetzungen: Kapitel @keys-and-certificates, @traffic-analysis, @setting-up-pf, @running-pf
 - Übung: Einen Laptop per WireGuard mit dem Labor verbinden, nur SSH zu einer Maschine erlauben und mit nmap durch den Tunnel nachweisen, dass alles andere gesperrt ist
 - Diagramme: tunnel.svg zeigt, auf welcher Strecke Daten verschlüsselt sind und wo der Schutz endet; vpn-types.svg vergleicht Fernzugang und Standortkopplung
@@ -308,7 +308,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wifi` meint das Kapitel in `c
 ### Server härten
 - Datei: chapters/hardening-servers/content/hardening-servers.md
 - Lernziel: Der Leser kann einen Server nach einer Checkliste härten und die Verbesserung messen.
-- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Prüfung mit Lynis, Host-Firewall auf Servern mit `nft` und `firewall-cmd`, Freigabe mit Gruppenrechten (Samba), Besonderheiten je System [PRÜFEN]
+- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Prüfung mit Lynis, Host-Firewall auf Servern mit `nft` und `firewall-cmd`, Freigabe mit Gruppenrechten (Samba), Besonderheiten je System [CHECK]
 - Voraussetzungen: Kapitel @keys-and-certificates, @host-firewalls, @setting-up-pf
 - Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen; auf `gast` mit nftables nur SSH aus dem LAN erlauben und aus zwei Zonen messen
 - Diagramme: attack-surface.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
@@ -371,7 +371,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wifi` meint das Kapitel in `c
 ### Überwachen und erkennen
 - Datei: chapters/monitoring/content/monitoring.md
 - Lernziel: Der Leser kann Protokolle zentral sammeln und eine Alarmregel anlegen, die nachweislich auslöst.
-- Inhalte: Was sich zu protokollieren lohnt, `syslogd`, Ereignisanzeige, einheitliches Protokoll von macOS [PRÜFEN]; Angriffserkennung im Netz (Suricata, Zeek) und auf Hosts (Wazuh); Normalzustand, Fehlalarme, Zeitabgleich, Aufbewahrung
+- Inhalte: Was sich zu protokollieren lohnt, `syslogd`, Ereignisanzeige, einheitliches Protokoll von macOS [CHECK]; Angriffserkennung im Netz (Suricata, Zeek) und auf Hosts (Wazuh); Normalzustand, Fehlalarme, Zeitabgleich, Aufbewahrung
 - Voraussetzungen: Kapitel @traffic-analysis, @nmap, @running-pf, @hardening-servers
 - Übung: Eine Regel für Portscans einrichten, mit nmap auslösen und die Schwelle anpassen, bis der Alltagsverkehr keinen Alarm mehr erzeugt
 - Diagramme: log-paths.svg zeigt den Weg vom Gerät zum Alarm; sensor-position.svg vergleicht Sensoren vor und hinter der Firewall
@@ -380,7 +380,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wifi` meint das Kapitel in `c
 ### Schwachstellen und Warnmeldungen
 - Datei: chapters/vulnerabilities/content/vulnerabilities.md
 - Lernziel: Der Leser kann eine Warnmeldung lesen und begründet entscheiden, ob er sofort, später oder nicht handelt.
-- Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Nachrichtenquellen, Datenbanken für Schwachstellen und Vorfälle, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [PRÜFEN]
+- Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Nachrichtenquellen, Datenbanken für Schwachstellen und Vorfälle, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [CHECK]
 - Voraussetzungen: Kapitel @risks, @nmap, @hardening-servers
 - Übung: Eine Labormaschine scannen, drei Funde von Hand bestätigen oder widerlegen und nach Risiko ordnen
 - Diagramme: decision.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
@@ -510,26 +510,26 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 | nmap | Analyse | Hosts, Ports, Dienste finden | Linux, Windows, macOS, OpenBSD | NPSL | @nmap |
 | tcpdump | Analyse | Mitschnitt auf der Kommandozeile | Linux, macOS, OpenBSD | BSD | @traffic-analysis |
 | Wireshark, tshark | Analyse | Mitschnitte auswerten | Linux, Windows, macOS | GPL | @traffic-analysis |
-| Lynis | Analyse | Systemhärtung prüfen | Linux, macOS, OpenBSD [PRÜFEN] | GPL | @hardening-servers |
-| Greenbone Community Edition | Analyse | Schwachstellen suchen | Linux [PRÜFEN] | [PRÜFEN] | @vulnerabilities |
-| OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [PRÜFEN] | [PRÜFEN] | @cryptography, @keys-and-certificates |
+| Lynis | Analyse | Systemhärtung prüfen | Linux, macOS, OpenBSD [CHECK] | GPL | @hardening-servers |
+| Greenbone Community Edition | Analyse | Schwachstellen suchen | Linux [CHECK] | [CHECK] | @vulnerabilities |
+| OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [CHECK] | [CHECK] | @cryptography, @keys-and-certificates |
 | GnuPG (gpg) | Kryptografie | Dateien und E-Mails verschlüsseln und signieren | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | @cryptography |
-| ykman | Kryptografie | YubiKey einrichten | [PRÜFEN] | [PRÜFEN] | @keys-and-certificates |
+| ykman | Kryptografie | YubiKey einrichten | [CHECK] | [CHECK] | @keys-and-certificates |
 | restic, rest-server | Datensicherung | Verschlüsselte Versionen, zweite Kopie nur zum Hinzufügen | Linux, Windows, macOS, OpenBSD; hier Debian | BSD | @office-backup, @server-backup |
 | Samba | Anmeldung | Domänencontroller, Freigaben | Linux | GPL | @hardening-servers, @central-login |
-| pflog, pflogd | Überwachung | Entscheidungen von pf aufzeichnen | OpenBSD | [PRÜFEN] | @running-pf |
-| syslogd | Überwachung | Protokolle sammeln | OpenBSD; Linux mit Varianten [PRÜFEN] | [PRÜFEN] | @monitoring |
-| Suricata | Überwachung | Angriffe im Netzverkehr erkennen | [PRÜFEN] | [PRÜFEN] | @monitoring |
-| Zeek | Überwachung | Netzverkehr als Ereignisse protokollieren | [PRÜFEN] | BSD | @monitoring |
-| Wazuh | Überwachung | Hosts überwachen, Alarme auswerten | Agenten: Linux, Windows, macOS [PRÜFEN] | GPLv2 [PRÜFEN] | @monitoring |
-| ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [PRÜFEN] | Apache 2.0 [PRÜFEN] | @owasp |
-| OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [PRÜFEN] | [PRÜFEN] | @owasp |
-| pf, pfctl | Firewall | Paketfilter, Hauptbeispiel | OpenBSD; abweichend FreeBSD, macOS | [PRÜFEN] | @setting-up-pf, @running-pf |
-| ufw | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | @host-firewalls |
-| nft, firewall-cmd | Firewall | Paketfilter steuern | Linux | [PRÜFEN] | @hardening-servers |
+| pflog, pflogd | Überwachung | Entscheidungen von pf aufzeichnen | OpenBSD | [CHECK] | @running-pf |
+| syslogd | Überwachung | Protokolle sammeln | OpenBSD; Linux mit Varianten [CHECK] | [CHECK] | @monitoring |
+| Suricata | Überwachung | Angriffe im Netzverkehr erkennen | [CHECK] | [CHECK] | @monitoring |
+| Zeek | Überwachung | Netzverkehr als Ereignisse protokollieren | [CHECK] | BSD | @monitoring |
+| Wazuh | Überwachung | Hosts überwachen, Alarme auswerten | Agenten: Linux, Windows, macOS [CHECK] | GPLv2 [CHECK] | @monitoring |
+| ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [CHECK] | Apache 2.0 [CHECK] | @owasp |
+| OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [CHECK] | [CHECK] | @owasp |
+| pf, pfctl | Firewall | Paketfilter, Hauptbeispiel | OpenBSD; abweichend FreeBSD, macOS | [CHECK] | @setting-up-pf, @running-pf |
+| ufw | Firewall | Paketfilter steuern | Linux | [CHECK] | @host-firewalls |
+| nft, firewall-cmd | Firewall | Paketfilter steuern | Linux | [CHECK] | @hardening-servers |
 | New-NetFirewallRule, netsh advfirewall | Firewall | Windows-Firewall steuern | Windows | Teil von Windows | @host-firewalls |
 | socketfilterfw | Firewall | Application Firewall steuern | macOS | Teil von macOS | @host-firewalls |
-| wg, ifconfig | VPN | WireGuard-Tunnel | OpenBSD; Clients für Linux, Windows, macOS [PRÜFEN] | [PRÜFEN] | @vpn |
-| iked, ikectl | VPN | IPsec mit IKEv2 | OpenBSD | [PRÜFEN] | @vpn |
-| Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [PRÜFEN] | @lab |
-| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [PRÜFEN] | @lab, @owasp |
+| wg, ifconfig | VPN | WireGuard-Tunnel | OpenBSD; Clients für Linux, Windows, macOS [CHECK] | [CHECK] | @vpn |
+| iked, ikectl | VPN | IPsec mit IKEv2 | OpenBSD | [CHECK] | @vpn |
+| Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [CHECK] | @lab |
+| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [CHECK] | @lab, @owasp |

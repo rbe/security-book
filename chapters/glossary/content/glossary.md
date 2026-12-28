@@ -1,821 +1,823 @@
-# Glossar
+# Glossary
 
-**Lernziel:** Nach diesem Kapitel kannst du jeden Fachbegriff des Buches nachschlagen und ähnliche Begriffe voneinander abgrenzen.
+**Learning goal:** After this chapter you can look up every technical term of the book and tell similar terms apart.
 
-**Voraussetzungen:** keine. Du kannst jederzeit hierher blättern.
+**Prerequisites:** none. You can turn to this chapter at any time.
 
-Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kapitel mit der ausführlichen Erklärung. Die englische Form brauchst du, sobald du Handbücher oder Warnmeldungen liest. Umlaute sind wie der Grundbuchstabe einsortiert.
+Each entry names the term, a second name where there is one, the German term where it differs, and the chapter with the full explanation. You need the German term as soon as you talk to an authority, a lawyer or a colleague in Germany.
 
-## Begriffe von A bis Z {#terms-from-a-to-z}
+## Terms from A to Z
 
 ### 0–9
 
-**3-2-1-Regel** (3-2-1 rule). Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort. *Kapitel @office-backup*
-
-**802.1X** (IEEE 802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Kapitel @university-network*
+**3-2-1 rule** (3-2-1-Regel). Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort. *Chapter @office-backup*
 
 ### A
 
-**Abbruchkriterium** (stop criterion). Vorher festgelegtes Ereignis, bei dem ein Test sofort endet. *Kapitel @simulating-attacks*
+**access control** (Zugriffskontrolle). Prüfung, ob eine angemeldete Person etwas darf. *Chapter @owasp*
 
-**Abgleich** (synchronization). Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall. *Kapitel @photos-gone*
+**access point** (Zugangspunkt). Gerät, das WLAN-Clients mit dem Kabelnetz verbindet. *Chapter @wifi*
 
-**Active Directory** (Active Directory, AD). Verzeichnisdienst von Microsoft für Windows-Netze. *Kapitel @central-login*
+**Active Directory** (AD). Verzeichnisdienst von Microsoft für Windows-Netze. *Chapter @central-login*
 
-**Administratorkonto** (administrator account). Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf. *Kapitel @your-computer*
+**ad filter** (Werbefilter). Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können. *Chapter @your-phone*
 
-**Adressfälschung** (spoofing). Versenden von Paketen mit falscher Absenderadresse. *Kapitel @setting-up-pf*
+**administrator account** (Administratorkonto). Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf. *Chapter @your-computer*
 
-**Angriffserkennung** (intrusion detection, IDS). Beobachtet Verkehr oder Rechner und meldet Auffälliges. *Kapitel @monitoring*
+**advertising ID** (Werbe-ID). Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen. *Chapter @what-others-know*
 
-**Angriffsfläche** (attack surface). Alle Stellen, an denen ein Angriff ansetzen könnte. *Kapitel @hardening-servers*
+**advisory** (Warnmeldung). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Chapter @vulnerabilities*
 
-**Angriffskette** (kill chain). Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen. *Kapitel @simulating-attacks*
+**anchor** (Anker). Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann. *Chapter @running-pf*
 
-**Angriffssimulation** (attack simulation). Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen. *Kapitel @simulating-attacks*
+**anonymization** (Anonymisierung). Verändern von Daten, bis niemand den Bezug zu einer Person mit vertretbarem Aufwand wiederherstellen kann. *Chapter @data-protection*
 
-**Angriffsverhinderung** (intrusion prevention, IPS). Sitzt im Weg des Verkehrs und kann ihn unterbrechen. *Kapitel @monitoring*
+**antispoofing**. Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen. *Chapter @setting-up-pf*
 
-**Anker** (anchor). Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann. *Kapitel @running-pf*
+**antivirus** (Virenschutz). Programm, das bekannte Schadsoftware erkennt und aufhält. *Chapter @your-computer*
 
-**Anonymisierung** (anonymisation). Verändern von Daten, bis niemand den Bezug zu einer Person mit vertretbarem Aufwand wiederherstellen kann. *Kapitel @data-protection*
+**app consent** (OAuth; App-Berechtigung). Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft. *Chapter @office-cloud*
 
-**Antispoofing** (antispoofing). Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen. *Kapitel @setting-up-pf*
+**append-only** (Nur-Hinzufügen). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Chapter @server-backup*
 
-**Anzeigefilter** (display filter). Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren. *Kapitel @traffic-analysis*
+**application-layer firewall** (Application-Layer-Firewall). Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet. *Chapter @planning-firewalls*
 
-**App-Berechtigung** (app consent, OAuth). Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft. *Kapitel @office-cloud*
+**ARP** (Address Resolution Protocol). Protokoll, mit dem ein Rechner im eigenen Netz zu einer IP-Adresse die Hardwareadresse findet. *Chapter @common-attacks*
 
-**Application-Layer-Firewall** (application-layer firewall). Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet. *Kapitel @planning-firewalls*
+**ARP spoofing** (ARP cache poisoning; ARP-Spoofing). Gefälschte ARP-Antworten, die den Verkehr im eigenen Netz über den Angreifer lenken. *Chapter @common-attacks*
 
-**Arbeitsprofil** (work profile). Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit. *Kapitel @workplaces*
+**asset inventory** (Bestandsverzeichnis). Liste aller Geräte und Dienste mit Zweck und zuständiger Person. *Chapter @nmap*
 
-**ARP** (Address Resolution Protocol). Protokoll, mit dem ein Rechner im eigenen Netz zu einer IP-Adresse die Hardwareadresse findet. *Kapitel @common-attacks*
+**ASVS** (Application Security Verification Standard). Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen. *Chapter @owasp*
 
-**ARP-Spoofing** (ARP spoofing, ARP cache poisoning). Gefälschte ARP-Antworten, die den Verkehr im eigenen Netz über den Angreifer lenken. *Kapitel @common-attacks*
+**asymmetric encryption** (Asymmetrische Verschlüsselung). Verfahren mit einem öffentlichen und einem privaten Schlüssel. *Chapter @cryptography*
 
-**ASVS** (Application Security Verification Standard). Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen. *Kapitel @owasp*
+**attack simulation** (Angriffssimulation). Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen. *Chapter @simulating-attacks*
 
-**Asymmetrische Verschlüsselung** (asymmetric encryption). Verfahren mit einem öffentlichen und einem privaten Schlüssel. *Kapitel @cryptography*
+**attack surface** (Angriffsfläche). Alle Stellen, an denen ein Angriff ansetzen könnte. *Chapter @hardening-servers*
 
-**Auftragsverarbeitung** (processing on behalf of a controller). Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig. *Kapitel @data-protection*
+**authenticity** (Authentizität). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Chapter @risks*
 
-**Ausgabeumwandlung** (output encoding). Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl. *Kapitel @untrusted-input*
+**authorization** (Autorisierung). Prüfung, was jemand darf, nachdem feststeht, wer er ist. *Chapter @keys-and-certificates*
 
-**Auskunft** (right of access). Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat. *Kapitel @what-others-know*
+**authorization concept** (Berechtigungskonzept). Festlegung, welche Rolle welche Daten lesen oder ändern darf. *Chapter @data-protection*
 
-**Ausnahme mit Ablaufdatum** (time-limited exception). Sonderregel, die ohne erneute Begründung von selbst endet. *Kapitel @university-network*
-
-**Authentizität** (authenticity). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Kapitel @risks*
-
-**Autorisierung** (authorization). Prüfung, was jemand darf, nachdem feststeht, wer er ist. *Kapitel @keys-and-certificates*
+**availability** (Verfügbarkeit). Daten und Dienste sind nutzbar, wenn sie gebraucht werden. *Chapter @risks*
 
 ### B
 
-**Backport** (backport). Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich. *Kapitel @vulnerabilities*
+**backport**. Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich. *Chapter @vulnerabilities*
 
-**BDSG** (Federal Data Protection Act). Bundesdatenschutzgesetz. Es ergänzt die DSGVO für Bundesbehörden und private Stellen in Deutschland. *Kapitel @data-protection*
+**backup** (Datensicherung). Zweite Fassung von Daten, die den Verlust der ersten übersteht. *Chapter @photos-gone*
 
-**Bedrohung** (threat). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Kapitel @risks*
+**baseline** (Normalzustand). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Chapter @monitoring*
 
-**Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?. *Kapitel @risks*
+**BDSG** (Federal Data Protection Act). Bundesdatenschutzgesetz. Es ergänzt die DSGVO für Bundesbehörden und private Stellen in Deutschland. *Chapter @data-protection*
 
-**Befehlsinjektion** (command injection). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Kapitel @untrusted-input*
+**botnet** (Botnetz). Viele übernommene Geräte, die ein Angreifer gemeinsam steuert. *Chapter @common-attacks*
 
-**Berechtigung** (permission). Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen. *Kapitel @your-phone*
+**brute force**. Durchprobieren vieler Passwörter für ein Konto oder einen gestohlenen Hash. *Chapter @common-attacks*
 
-**Berechtigungskonzept** (authorization concept). Festlegung, welche Rolle welche Daten lesen oder ändern darf. *Kapitel @data-protection*
+**buffer overflow** (Pufferüberlauf). Eine Eingabe ist länger als der vorgesehene Speicherplatz und überschreibt, was dahinter liegt. *Chapter @common-attacks*
 
-**Bereinigung** (sanitization). Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen. *Kapitel @untrusted-input*
-
-**Besondere Kategorien personenbezogener Daten** (special categories of personal data). Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift. *Kapitel @data-protection*
-
-**Bestandsverzeichnis** (asset inventory). Liste aller Geräte und Dienste mit Zweck und zuständiger Person. *Kapitel @nmap*
-
-**Betriebssystemerkennung** (OS detection). Schätzung des Betriebssystems aus Eigenheiten der Netzantworten. *Kapitel @nmap*
-
-**Beweissicherung** (evidence preservation). Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien. *Kapitel @responding*
-
-**Bildschirmsperre** (screen lock). Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen. *Kapitel @your-phone*
-
-**Botnetz** (botnet). Viele übernommene Geräte, die ein Angreifer gemeinsam steuert. *Kapitel @common-attacks*
-
-**Brute Force** (brute force). Durchprobieren vieler Passwörter für ein Konto oder einen gestohlenen Hash. *Kapitel @common-attacks*
-
-**BYOD** (bring your own device). Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit. *Kapitel @workplaces*
+**BYOD** (bring your own device). Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit. *Chapter @workplaces*
 
 ### C
 
-**C5** (Cloud Computing Compliance Criteria Catalogue). Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum. *Kapitel @office-cloud*
+**C5** (Cloud Computing Compliance Criteria Catalogue). Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum. *Chapter @office-cloud*
 
-**Capability** (capability). Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann. *Kapitel @confining-services*
+**capability**. Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann. *Chapter @confining-services*
 
-**CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Kapitel @running-pf*
+**capture filter** (Mitschnittfilter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Chapter @traffic-analysis*
 
-**CERT** (Computer Emergency Response Team). Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI. *Kapitel @vulnerabilities*
+**card blocking hotline** (Sperr-Notruf). Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen. *Chapter @urgent-mail*
 
-**Chef-Betrug** (CEO fraud). Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung. *Kapitel @workplaces*
+**CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Chapter @running-pf*
 
-**ClickFix**. Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten. *Kapitel @common-attacks*
+**catalog of reference measures** (Referenzmaßnahmen-Katalog). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Chapter @requirements*
 
-**Clickjacking** (clickjacking). Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten. *Kapitel @untrusted-input*
+**CEO fraud** (Chef-Betrug). Betrüger geben sich als Leitung oder Geschäftspartner aus und veranlassen eine Zahlung. *Chapter @workplaces*
 
-**Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @keys-and-certificates*
+**CERT** (Computer Emergency Response Team). Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI. *Chapter @vulnerabilities*
 
-**CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen. *Kapitel @office-cloud*
+**certificate** (Zertifikat). Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört. *Chapter @cryptography*
 
-**cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Kapitel @rented-servers*
+**certificate authority** (CA; Zertifizierungsstelle). Stelle, die Zertifikate ausstellt und signiert. *Chapter @cryptography*
 
-**Cluster** (cluster). Alle Rechner, die Kubernetes gemeinsam verwaltet. *Kapitel @kubernetes*
+**certificate revocation list** (CRL; Sperrliste). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Chapter @keys-and-certificates*
 
-**Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @urgent-mail*
+**chain** (Kette). Liste von Regeln in nftables, die nacheinander geprüft werden. *Chapter @setting-up-pf*
 
-**Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @lab*
+**chain of trust** (Vertrauenskette). Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel. *Chapter @cryptography*
 
-**Content Security Policy** (content security policy, CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Kapitel @untrusted-input*
+**chargeback** (Rückbuchung). Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt. *Chapter @it-happened*
 
-**Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @what-others-know*
+**ClickFix**. Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten. *Chapter @common-attacks*
 
-**Core Rule Set** (core rule set, CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Kapitel @web-proxy*
+**clickjacking**. Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten. *Chapter @untrusted-input*
 
-**Credential** (credential). Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht. *Kapitel @own-scripts*
+**client certificate** (Client-Zertifikat). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Chapter @keys-and-certificates*
 
-**Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @common-attacks*
+**CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen. *Chapter @office-cloud*
 
-**Cross-Site-Scripting** (cross-site scripting, XSS). Eingeschleuster Programmcode läuft im Browser anderer Besucher. *Kapitel @owasp*
+**cloud administrator account** (Verwaltungskonto). Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person. *Chapter @office-cloud*
 
-**CSRF** (cross-site request forgery, XSRF). Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte. *Kapitel @untrusted-input*
+**cloud storage** (Onlinespeicher). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Chapter @photos-gone*
 
-**CSRF-Token** (CSRF token). Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt. *Kapitel @untrusted-input*
+**cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Chapter @rented-servers*
 
-**CVE** (Common Vulnerabilities and Exposures). Eindeutige Nummer für eine bekannte Schwachstelle. *Kapitel @vulnerabilities*
+**cluster**. Alle Rechner, die Kubernetes gemeinsam verwaltet. *Chapter @kubernetes*
 
-**CVSS** (Common Vulnerability Scoring System). Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko. *Kapitel @vulnerabilities*
+**code word** (Codewort). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Chapter @urgent-mail*
+
+**command injection** (Befehlsinjektion). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Chapter @untrusted-input*
+
+**confidentiality** (Vertraulichkeit). Nur Berechtigte können Informationen lesen. *Chapter @risks*
+
+**confused deputy** (Verwirrter Stellvertreter). Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus. *Chapter @keys-and-certificates*
+
+**connection limit** (Verbindungsgrenze). Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle. *Chapter @running-pf*
+
+**container**. Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Chapter @lab*
+
+**containment** (Eindämmung). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Chapter @responding*
+
+**content blocker** (Inhaltsblocker). Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt. *Chapter @what-others-know*
+
+**content security policy** (CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Chapter @untrusted-input*
+
+**cookie**. Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Chapter @what-others-know*
+
+**core rule set** (CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Chapter @web-proxy*
+
+**credential**. Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht. *Chapter @own-scripts*
+
+**credential stuffing**. Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Chapter @common-attacks*
+
+**cross-site scripting** (XSS; Cross-Site-Scripting). Eingeschleuster Programmcode läuft im Browser anderer Besucher. *Chapter @owasp*
+
+**CSRF** (cross-site request forgery, XSRF). Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte. *Chapter @untrusted-input*
+
+**CSRF token** (CSRF-Token). Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt. *Chapter @untrusted-input*
+
+**customer registry** (Kundenkartei). Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus. *Chapter @online-shop*
+
+**CVE** (Common Vulnerabilities and Exposures). Eindeutige Nummer für eine bekannte Schwachstelle. *Chapter @vulnerabilities*
+
+**CVSS** (Common Vulnerability Scoring System). Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko. *Chapter @vulnerabilities*
 
 ### D
 
-**DANE** (DNS-based Authentication of Named Entities). Eintrag im signierten DNS, der festlegt, welches Zertifikat ein Mailserver vorzeigen muss. *Kapitel @workplaces*
+**DANE** (DNS-based Authentication of Named Entities). Eintrag im signierten DNS, der festlegt, welches Zertifikat ein Mailserver vorzeigen muss. *Chapter @workplaces*
 
-**Data Act**. EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt. *Kapitel @office-cloud*
+**Data Act**. EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt. *Chapter @office-cloud*
 
-**Datenabfluss** (exfiltration). Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz. *Kapitel @simulating-attacks*
+**data breach** (Datenleck). Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern. *Chapter @one-password*
 
-**Datenleck** (data breach). Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern. *Kapitel @one-password*
+**data minimization** (Datenminimierung). Nur so viele Daten verarbeiten, wie der Zweck verlangt. *Chapter @data-protection*
 
-**Datenminimierung** (data minimisation). Nur so viele Daten verarbeiten, wie der Zweck verlangt. *Kapitel @data-protection*
+**data protection** (Datenschutz). Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann. *Chapter @data-protection*
 
-**Datenschutz** (data protection). Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann. *Kapitel @data-protection*
+**data protection by design** (privacy by design; Datenschutz durch Technikgestaltung). Pflicht nach Art. 25 DSGVO, die Grundsätze des Datenschutzes schon beim Entwurf einzubauen. Dazu gehören sparsame Voreinstellungen. *Chapter @data-protection*
 
-**Datenschutz durch Technikgestaltung** (data protection by design, privacy by design). Pflicht nach Art. 25 DSGVO, die Grundsätze des Datenschutzes schon beim Entwurf einzubauen. Dazu gehören sparsame Voreinstellungen. *Kapitel @data-protection*
+**data protection impact assessment** (DPIA; Datenschutz-Folgenabschätzung). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Chapter @requirements*
 
-**Datenschutz-Folgenabschätzung** (data protection impact assessment, DPIA). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Kapitel @requirements*
+**DDoS** (distributed denial of service). Überlastung eines Dienstes von vielen Rechnern zugleich. *Chapter @common-attacks*
 
-**Datenschutzkonferenz** (German Data Protection Conference, DSK). Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder. *Kapitel @data-protection*
+**deduplication** (Deduplizierung). Gleiche Teile mehrerer Versionen werden nur einmal gespeichert. *Chapter @office-backup*
 
-**Datensicherung** (backup). Zweite Fassung von Daten, die den Verlust der ersten übersteht. *Kapitel @photos-gone*
+**default deny**. Grundregel: Alles ist verboten, was nicht ausdrücklich erlaubt ist. *Chapter @planning-firewalls*
 
-**DDoS** (distributed denial of service). Überlastung eines Dienstes von vielen Rechnern zugleich. *Kapitel @common-attacks*
+**defense in depth** (Gestaffelte Verteidigung). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Chapter @risks*
 
-**Deduplizierung** (deduplication). Gleiche Teile mehrerer Versionen werden nur einmal gespeichert. *Kapitel @office-backup*
+**delegated administration** (Delegierte Regelpflege). Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen. *Chapter @university-network*
 
-**Default Deny** (default deny). Grundregel: Alles ist verboten, was nicht ausdrücklich erlaubt ist. *Kapitel @planning-firewalls*
+**deletion concept** (Löschkonzept). Legt für jede Datenart fest, ab wann welche Frist läuft und wie danach gelöscht wird. *Chapter @data-protection*
 
-**Delegierte Regelpflege** (delegated administration). Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen. *Kapitel @university-network*
+**denial of service** (DoS). Angriff, der einen Dienst durch Überlastung oder Absturz unerreichbar macht. *Chapter @common-attacks*
 
-**Denial of Service** (denial of service, DoS). Angriff, der einen Dienst durch Überlastung oder Absturz unerreichbar macht. *Kapitel @common-attacks*
+**detection signature** (Signatur). Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur. *Chapter @monitoring*
 
-**Dienstkonto** (service account). Konto, mit dem sich ein Programm ausweist, nicht ein Mensch. *Kapitel @kubernetes*
+**device code** (Gerätecode). Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen. *Chapter @office-cloud*
 
-**Digitale Signatur** (digital signature). Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten. *Kapitel @cryptography*
+**device encryption** (Geräteverschlüsselung). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Chapter @your-computer*
 
-**DKIM** (DomainKeys Identified Mail). Digitale Signatur der absendenden Domain in einer E-Mail. *Kapitel @workplaces*
+**digital signature** (Digitale Signatur). Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten. *Chapter @cryptography*
 
-**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen. *Kapitel @workplaces*
+**directory service** (Verzeichnisdienst). Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle. *Chapter @central-login*
 
-**DMZ** (demilitarized zone). Eigene Zone für Dienste, die von außen erreichbar sind. *Kapitel @planning-firewalls*
+**display filter** (Anzeigefilter). Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren. *Chapter @traffic-analysis*
 
-**DNS** (Domain Name System). System, das Namen in Adressen übersetzt. *Kapitel @network-and-command-line*
+**DKIM** (DomainKeys Identified Mail). Digitale Signatur der absendenden Domain in einer E-Mail. *Chapter @workplaces*
 
-**DNS over TLS** (DNS over TLS (DoT)). Verschlüsselte Fragen an einen Namensserver. Unterwegs kann niemand sie lesen oder ändern. *Kapitel @wifi*
+**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen. *Chapter @workplaces*
 
-**DNS-Filter** (DNS filter). Namensserver, der für Adressen auf einer Sperrliste keine Auskunft gibt. *Kapitel @wifi*
+**DMZ** (demilitarized zone). Eigene Zone für Dienste, die von außen erreichbar sind. *Chapter @planning-firewalls*
 
-**DNS-Spoofing** (DNS spoofing). Falsche Antwort auf eine DNS-Frage, die zu einer fremden Adresse führt. *Kapitel @common-attacks*
+**DNS** (Domain Name System). System, das Namen in Adressen übersetzt. *Chapter @network-and-command-line*
 
-**DNSSEC** (DNS Security Extensions). Erweiterung von DNS um digitale Signaturen, mit der sich gefälschte Antworten erkennen lassen. *Kapitel @common-attacks*
+**DNS filter** (DNS-Filter). Namensserver, der für Adressen auf einer Sperrliste keine Auskunft gibt. *Chapter @wifi*
 
-**Domäne** (domain). Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet. *Kapitel @central-login*
+**DNS over TLS** (DoT). Verschlüsselte Fragen an einen Namensserver. Unterwegs kann niemand sie lesen oder ändern. *Chapter @wifi*
 
-**Domänencontroller** (domain controller). Server, der die Domäne führt und Anmeldungen prüft. *Kapitel @central-login*
+**DNS spoofing** (DNS-Spoofing). Falsche Antwort auf eine DNS-Frage, die zu einer fremden Adresse führt. *Chapter @common-attacks*
 
-**DS-Eintrag** (delegation signer). Fingerabdruck des Schlüssels einer signierten Domain, hinterlegt bei der übergeordneten Stelle. *Kapitel @workplaces*
+**DNSSEC** (DNS Security Extensions). Erweiterung von DNS um digitale Signaturen, mit der sich gefälschte Antworten erkennen lassen. *Chapter @common-attacks*
 
-**DSGVO** (General Data Protection Regulation, GDPR). Datenschutz-Grundverordnung der EU. Sie gilt in allen Mitgliedstaaten unmittelbar. *Kapitel @data-protection*
+**domain** (Domäne). Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet. *Chapter @central-login*
+
+**domain controller** (Domänencontroller). Server, der die Domäne führt und Anmeldungen prüft. *Chapter @central-login*
+
+**DS record** (delegation signer; DS-Eintrag). Fingerabdruck des Schlüssels einer signierten Domain, hinterlegt bei der übergeordneten Stelle. *Chapter @workplaces*
+
+**DSK** (German Data Protection Conference; Datenschutzkonferenz). Zusammenschluss der Datenschutzaufsichtsbehörden von Bund und Ländern. Ihre Beschlüsse binden nur die Mitglieder. *Chapter @data-protection*
 
 ### E
 
-**Ebenenmodell** (tier model). Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an. *Kapitel @central-login*
+**emergency access account** (break-glass account; Notfallkonto). Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen. *Chapter @office-cloud*
 
-**Eindämmung** (containment). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Kapitel @responding*
+**emergency card** (Notfallkarte). Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall. *Chapter @it-happened*
 
-**Eingabeprüfung** (input validation). Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer. *Kapitel @untrusted-input*
+**encapsulation** (Kapselung). Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag. *Chapter @network-and-command-line*
 
-**EPSS** (Exploit Prediction Scoring System). Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. *Kapitel @vulnerabilities*
+**encryption at rest** (Verschlüsselung ruhender Daten). Schützt gespeicherte Daten, etwa auf einem gestohlenen Datenträger. Ein laufendes System gibt sie trotzdem an Angemeldete heraus. *Chapter @data-protection*
 
-**Erpressungssoftware** (ransomware). Schadsoftware, die Daten verschlüsselt und Geld für den Schlüssel verlangt. *Kapitel @common-attacks*
+**encryption in transit** (Transportverschlüsselung). Schützt Daten auf dem Weg zwischen zwei Rechnern, etwa mit TLS. An beiden Enden liegen sie offen. *Chapter @data-protection*
 
-**Errata** (errata). Nummerierte Korrekturen zu einer OpenBSD-Version. *Kapitel @vulnerabilities*
+**EPSS** (Exploit Prediction Scoring System). Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. *Chapter @vulnerabilities*
 
-**Ersatzcode** (recovery code). Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist. *Kapitel @one-password*
+**errata**. Nummerierte Korrekturen zu einer OpenBSD-Version. *Chapter @vulnerabilities*
 
-**EUVD** (European Vulnerability Database). Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA. *Kapitel @vulnerabilities*
+**EUVD** (European Vulnerability Database). Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA. *Chapter @vulnerabilities*
 
-**Exploit** (exploit). Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt. *Kapitel @simulating-attacks*
+**evidence preservation** (Beweissicherung). Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien. *Chapter @responding*
+
+**evil twin** (Falscher Zugangspunkt). Fremdes WLAN, das den Namen eines bekannten Netzes trägt. *Chapter @wifi*
+
+**exfiltration** (Datenabfluss). Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz. *Chapter @simulating-attacks*
+
+**exploit**. Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt. *Chapter @simulating-attacks*
 
 ### F
 
-**Falscher Zugangspunkt** (evil twin). Fremdes WLAN, das den Namen eines bekannten Netzes trägt. *Kapitel @wifi*
+**factory reset** (Zurücksetzen). Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten. *Chapter @your-phone*
 
-**Fehlalarm** (false positive). Alarm, obwohl nichts vorliegt. *Kapitel @monitoring*
+**fallback operation** (Notbetrieb). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Chapter @emergency*
 
-**Fehlkonfiguration** (security misconfiguration). Unsichere Einrichtung eines an sich brauchbaren Systems. *Kapitel @owasp*
+**false negative** (Übersehener Angriff). Kein Alarm, obwohl ein Angriff stattfindet. *Chapter @monitoring*
 
-**Fernwartung** (remote maintenance). Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma. *Kapitel @visitors-and-providers*
+**false positive** (Fehlalarm). Alarm, obwohl nichts vorliegt. *Chapter @monitoring*
 
-**Fernzugang** (remote access). VPN-Verbindung eines einzelnen Geräts ins Netz. *Kapitel @vpn*
+**FIDO2**. Offener Standard zur Anmeldung mit Schlüsselpaaren. Die Unterschrift gilt nur für die echte Website und widersteht so dem Phishing. *Chapter @cryptography*
 
-**FIDO2**. Offener Standard zur Anmeldung mit Schlüsselpaaren. Die Unterschrift gilt nur für die echte Website und widersteht so dem Phishing. *Kapitel @cryptography*
+**filtered port** (Gefilterter Port). Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall. *Chapter @nmap*
 
-**Fingerabdruck** (fingerprint). Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen. *Kapitel @cryptography*
+**fingerprint** (Fingerabdruck). Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen. *Chapter @cryptography*
 
-**Forward Proxy** (forward proxy). Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann. *Kapitel @web-proxy*
+**firewall profile** (Profil). Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich. *Chapter @host-firewalls*
+
+**forward proxy**. Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann. *Chapter @web-proxy*
 
 ### G
 
-**Gastkonto** (guest account). Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter. *Kapitel @office-cloud*
+**gateway**. Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll. *Chapter @network-and-command-line*
 
-**Gastnetz** (guest network). Eigenes Netz für Besucher, das nur ins Internet führt. *Kapitel @pinboard*
+**GDPR** (General Data Protection Regulation; DSGVO). Datenschutz-Grundverordnung der EU. Sie gilt in allen Mitgliedstaaten unmittelbar. *Chapter @data-protection*
 
-**Gateway** (gateway). Rechner oder Router, an den alles geht, was das eigene Netz verlassen soll. *Kapitel @network-and-command-line*
+**GPG** (GNU Privacy Guard). Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP. *Chapter @cryptography*
 
-**Gefilterter Port** (filtered port). Port, von dem keine verwertbare Antwort kommt, meist wegen einer Firewall. *Kapitel @nmap*
+**Group Policy** (Gruppenrichtlinie). Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt. *Chapter @host-firewalls*
 
-**Gegenseitiges TLS** (mutual TLS, mTLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Kapitel @keys-and-certificates*
+**Grundschutz++**. Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen. *Chapter @requirements*
 
-**Gerätecode** (device code). Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen. *Kapitel @office-cloud*
+**guest account** (Gastkonto). Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter. *Chapter @office-cloud*
 
-**Geräteverschlüsselung** (device encryption). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Kapitel @your-computer*
-
-**Geräteverwaltung** (mobile device management (MDM)). Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht. *Kapitel @workplaces*
-
-**Geschützte Verwaltungsrahmen** (protected management frames). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Kapitel @wifi*
-
-**Gestaffelte Verteidigung** (defense in depth). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Kapitel @risks*
-
-**Geteilte Verantwortung** (shared responsibility). Der Cloud-Anbieter kümmert sich um Gebäude, Geräte und Programme, der Kunde um Einstellungen, Konten und Daten. *Kapitel @office-cloud*
-
-**Geteilter Tunnel** (split tunneling). Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt. *Kapitel @vpn*
-
-**Gewährleistungsziel** (protection goal). Eines der sieben Ziele, in die das Standard-Datenschutzmodell die Anforderungen der DSGVO übersetzt. *Kapitel @data-protection*
-
-**GPG** (GNU Privacy Guard). Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP. *Kapitel @cryptography*
-
-**Grundschutz++**. Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen. *Kapitel @requirements*
-
-**Gruppenrichtlinie** (Group Policy). Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt. *Kapitel @host-firewalls*
+**guest network** (Gastnetz). Eigenes Netz für Besucher, das nur ins Internet führt. *Chapter @pinboard*
 
 ### H
 
-**Haken** (hook). Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft. *Kapitel @setting-up-pf*
+**hardening** (Härtung). Entfernen und Einschränken von allem, was ein System nicht braucht. *Chapter @hardening-servers*
 
-**Härtung** (hardening). Entfernen und Einschränken von allem, was ein System nicht braucht. *Kapitel @hardening-servers*
+**hash function** (Hashfunktion). Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt. *Chapter @cryptography*
 
-**Hashfunktion** (hash function). Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt. *Kapitel @cryptography*
+**HMAC** (hash-based message authentication code). Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen. *Chapter @online-shop*
 
-**Heimnetz** (home network). Netz für die Geräte der Menschen, die in einer Wohnung leben. *Kapitel @pinboard*
+**home network** (Heimnetz). Netz für die Geräte der Menschen, die in einer Wohnung leben. *Chapter @pinboard*
 
-**Herkunft** (origin). Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server. *Kapitel @untrusted-input*
+**hook** (Haken). Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft. *Chapter @setting-up-pf*
 
-**HMAC** (hash-based message authentication code). Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen. *Kapitel @online-shop*
+**host discovery** (Hosterkennung). Feststellen, welche Adressen in einem Netz antworten. *Chapter @nmap*
 
-**Host-Firewall** (host-based firewall). Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone. *Kapitel @host-firewalls*
+**host-based firewall** (Host-Firewall). Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone. *Chapter @host-firewalls*
 
-**Hosterkennung** (host discovery). Feststellen, welche Adressen in einem Netz antworten. *Kapitel @nmap*
+**HttpOnly**. Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann. *Chapter @untrusted-input*
 
-**HttpOnly**. Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann. *Kapitel @untrusted-input*
-
-**Hypervisor** (hypervisor). Software, die virtuelle Maschinen betreibt und voneinander trennt. *Kapitel @lab*
+**hypervisor**. Software, die virtuelle Maschinen betreibt und voneinander trennt. *Chapter @lab*
 
 ### I
 
-**ICAP** (Internet Content Adaptation Protocol). Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht. *Kapitel @web-proxy*
+**ICAP** (Internet Content Adaptation Protocol). Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht. *Chapter @web-proxy*
 
-**Identitätsdiebstahl** (identity theft). Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen. *Kapitel @it-happened*
+**identity theft** (Identitätsdiebstahl). Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen. *Chapter @it-happened*
 
-**IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Kapitel @vpn*
+**IEEE 802.1X** (802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Chapter @university-network*
 
-**IMEI** (International Mobile Equipment Identity). Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl. *Kapitel @your-phone*
+**IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Chapter @vpn*
 
-**Informationelle Selbstbestimmung** (informational self-determination). Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet. *Kapitel @data-protection*
+**IMEI** (International Mobile Equipment Identity). Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl. *Chapter @your-phone*
 
-**Inhaltsblocker** (content blocker). Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt. *Kapitel @what-others-know*
+**informational self-determination** (Informationelle Selbstbestimmung). Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet. *Chapter @data-protection*
 
-**Injection** (injection). Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt. *Kapitel @owasp*
+**injection**. Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt. *Chapter @owasp*
 
-**Integrität** (integrity). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Kapitel @risks*
+**input validation** (Eingabeprüfung). Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer. *Chapter @untrusted-input*
 
-**IPsec** (Internet Protocol Security). Standardfamilie zum Verschlüsseln und Prüfen von IP-Paketen. *Kapitel @vpn*
+**insecure design** (Unsicherer Entwurf). Fehler im Plan, den auch sauberes Programmieren nicht behebt. *Chapter @owasp*
 
-**IPv6** (Internet Protocol version 6). Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln. *Kapitel @network-and-command-line*
+**integrity** (Integrität). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Chapter @risks*
 
-**IS-Penetrationstest** (penetration test). Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI. *Kapitel @permission*
+**intrusion detection** (IDS; Angriffserkennung). Beobachtet Verkehr oder Rechner und meldet Auffälliges. *Chapter @monitoring*
 
-**IS-Webcheck** (web security check). Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI. *Kapitel @owasp*
+**intrusion prevention** (IPS; Angriffsverhinderung). Sitzt im Weg des Verkehrs und kann ihn unterbrechen. *Chapter @monitoring*
 
-**Isoliertes Labor** (isolated lab). Testumgebung ohne Verbindung zum produktiven Netz und zum Internet. *Kapitel @lab*
+**IP forwarding** (Paketweiterleitung). Einstellung, die einen Rechner zum Router macht. *Chapter @setting-up-pf*
 
-**IT-Grundschutz**. Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst. *Kapitel @requirements*
+**IPsec** (Internet Protocol Security). Standardfamilie zum Verschlüsseln und Prüfen von IP-Paketen. *Chapter @vpn*
+
+**IPv6** (Internet Protocol version 6). Nachfolger von IPv4 mit 128 Bit langen Adressen. Braucht eigene Firewallregeln. *Chapter @network-and-command-line*
+
+**IS penetration test** (IS-Penetrationstest). Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI. *Chapter @permission*
+
+**IS web check** (IS-Webcheck). Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI. *Chapter @owasp*
+
+**isolated lab** (Isoliertes Labor). Testumgebung ohne Verbindung zum produktiven Netz und zum Internet. *Chapter @lab*
+
+**IT-Grundschutz**. Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst. *Chapter @requirements*
+
+### J
+
+**jump host** (Sprungrechner). Einziger, streng gesicherter Weg in die Technikverwaltung. *Chapter @university-network*
 
 ### K
 
-**Kapselung** (encapsulation). Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag. *Kapitel @network-and-command-line*
+**Kerberos**. Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht. *Chapter @central-login*
 
-**Kerberos**. Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht. *Kapitel @central-login*
+**KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Chapter @vulnerabilities*
 
-**Kette** (chain). Liste von Regeln in nftables, die nacheinander geprüft werden. *Kapitel @setting-up-pf*
+**kill chain** (Angriffskette). Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen. *Chapter @simulating-attacks*
 
-**KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel @vulnerabilities*
-
-**Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Kapitel @kubernetes*
-
-**Kundenkartei** (customer registry). Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus. *Kapitel @online-shop*
+**Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Chapter @kubernetes*
 
 ### L
 
-**Landlock**. Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt. *Kapitel @confining-services*
+**Landlock**. Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt. *Chapter @confining-services*
 
-**LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Kapitel @central-login*
+**LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Chapter @central-login*
 
-**Laterale Bewegung** (lateral movement). Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor. *Kapitel @host-firewalls*
+**lateral movement** (Laterale Bewegung). Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor. *Chapter @host-firewalls*
 
-**Lauschender Dienst** (listening service). Programm, das auf einem Port auf Verbindungen wartet. *Kapitel @network-and-command-line*
+**least privilege** (Minimale Rechte). Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind. *Chapter @hardening-servers*
 
-**Loopback** (loopback). Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`. *Kapitel @network-and-command-line*
+**lessons learned** (Nachbereitung). Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen. *Chapter @responding*
 
-**Löschkonzept** (deletion concept). Legt für jede Datenart fest, ab wann welche Frist läuft und wie danach gelöscht wird. *Kapitel @data-protection*
+**listening service** (Lauschender Dienst). Programm, das auf einem Port auf Verbindungen wartet. *Chapter @network-and-command-line*
+
+**logging** (Protokollierung). Aufzeichnen von Ereignissen auf Systemen und im Netz. *Chapter @monitoring*
+
+**loopback**. Schnittstelle eines Rechners zu sich selbst, `127.0.0.1` und `::1`. *Chapter @network-and-command-line*
 
 ### M
 
-**MAC-Adresse** (media access control address). Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz. *Kapitel @network-and-command-line*
+**MAC address** (media access control address; MAC-Adresse). Hardwareadresse einer Netzwerkkarte. Sie gilt nur im selben Netz. *Chapter @network-and-command-line*
 
-**Mail-Weiterleitung** (mail forwarding). Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt. *Kapitel @it-happened*
+**macro** (Makro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Chapter @setting-up-pf*
 
-**Makro** (macro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Kapitel @setting-up-pf*
+**mail forwarding** (Mail-Weiterleitung). Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt. *Chapter @it-happened*
 
-**Man-in-the-Middle-Angriff** (man-in-the-middle attack). Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung. *Kapitel @cryptography*
+**maintenance zone** (Wartungszone). Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache. *Chapter @vpn*
 
-**Managed Service Provider** (managed service provider, MSP). Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat. *Kapitel @visitors-and-providers*
+**malware** (Schadsoftware). Programm, das gegen den Willen des Besitzers arbeitet. *Chapter @common-attacks*
 
-**Mandant** (tenant). Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen. *Kapitel @office-cloud*
+**man-in-the-middle attack** (Man-in-the-Middle-Angriff). Jemand schaltet sich unbemerkt zwischen zwei Seiten und liest oder verändert ihre Verbindung. *Chapter @cryptography*
 
-**Masterpasswort** (master password). Das eine Passwort, das den Passwortmanager öffnet. *Kapitel @one-password*
+**managed service provider** (MSP). Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat. *Chapter @visitors-and-providers*
 
-**Mehr-Faktor-Authentisierung** (multi-factor authentication). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Kapitel @vpn*
+**master password** (Masterpasswort). Das eine Passwort, das den Passwortmanager öffnet. *Chapter @one-password*
 
-**Metadaten** (metadata). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Kapitel @traffic-analysis*
+**metadata** (Metadaten). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Chapter @traffic-analysis*
 
-**Metadatendienst** (metadata service). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Kapitel @rented-servers*
+**metadata service** (Metadatendienst). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Chapter @rented-servers*
 
-**Minimale Rechte** (least privilege). Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind. *Kapitel @hardening-servers*
+**MITRE ATT&CK**. Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken. *Chapter @simulating-attacks*
 
-**MITRE ATT&CK**. Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken. *Kapitel @simulating-attacks*
+**mobile device management** (MDM; Geräteverwaltung). Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht. *Chapter @workplaces*
 
-**Mitschnitt** (packet capture). Aufzeichnung von Netzverkehr zur späteren Auswertung. *Kapitel @traffic-analysis*
+**MTA-STS** (Mail Transfer Agent Strict Transport Security). Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden. *Chapter @workplaces*
 
-**Mitschnittfilter** (capture filter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Kapitel @traffic-analysis*
+**multi-factor authentication** (Mehr-Faktor-Authentisierung). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Chapter @vpn*
 
-**MTA-STS** (Mail Transfer Agent Strict Transport Security). Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden. *Kapitel @workplaces*
+**mutual TLS** (mTLS; Gegenseitiges TLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Chapter @keys-and-certificates*
 
 ### N
 
-**Nachbereitung** (lessons learned). Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen. *Kapitel @responding*
+**NAS** (network attached storage). Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt. *Chapter @office-backup*
 
-**NAS** (network attached storage). Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt. *Kapitel @office-backup*
+**NAT** (network address translation). Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln. *Chapter @planning-firewalls*
 
-**NAT** (network address translation). Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln. *Kapitel @planning-firewalls*
+**network policy** (NetworkPolicy). Regel in Kubernetes, welche Pods einander über das Netz erreichen dürfen. *Chapter @kubernetes*
 
-**NetworkPolicy** (network policy). Regel in Kubernetes, welche Pods einander über das Netz erreichen dürfen. *Kapitel @kubernetes*
+**network segmentation** (Netzsegmentierung). Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird. *Chapter @planning-firewalls*
 
-**Netzsegmentierung** (network segmentation). Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird. *Kapitel @planning-firewalls*
+**nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Chapter @hardening-servers*
 
-**nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Kapitel @hardening-servers*
+**NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Chapter @requirements*
 
-**NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Kapitel @requirements*
-
-**Nmap Scripting Engine** (NSE). Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen. *Kapitel @nmap*
-
-**Normalzustand** (baseline). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Kapitel @monitoring*
-
-**Notbetrieb** (fallback operation). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Kapitel @emergency*
-
-**Notfallkarte** (emergency card). Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall. *Kapitel @it-happened*
-
-**Notfallkonto** (emergency access account, break-glass account). Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen. *Kapitel @office-cloud*
-
-**Nur-Hinzufügen** (append-only). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Kapitel @server-backup*
+**Nmap Scripting Engine** (NSE). Erweiterung von nmap, mit der Skripte weitere Prüfungen ausführen. *Chapter @nmap*
 
 ### O
 
-**Offene Weiterleitung** (open redirect). Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat. *Kapitel @untrusted-input*
+**open redirect** (Offene Weiterleitung). Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat. *Chapter @untrusted-input*
 
-**Onlinespeicher** (cloud storage). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Kapitel @photos-gone*
+**OpenID Connect** (OIDC). Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist. *Chapter @web-proxy*
 
-**OpenID Connect** (OpenID Connect, OIDC). Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist. *Kapitel @web-proxy*
+**OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Chapter @cryptography*
 
-**OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel @cryptography*
+**origin** (Herkunft). Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server. *Chapter @untrusted-input*
 
-**OSI-Modell** (OSI model). Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7). *Kapitel @network-and-command-line*
+**OS detection** (Betriebssystemerkennung). Schätzung des Betriebssystems aus Eigenheiten der Netzantworten. *Chapter @nmap*
 
-**OWASP** (Open Worldwide Application Security Project). Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10. *Kapitel @owasp*
+**OSI model** (OSI-Modell). Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7). *Chapter @network-and-command-line*
+
+**output encoding** (Ausgabeumwandlung). Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl. *Chapter @untrusted-input*
+
+**OWASP** (Open Worldwide Application Security Project). Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10. *Chapter @owasp*
 
 ### P
 
-**Paket** (packet). Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt. *Kapitel @traffic-analysis*
+**packet** (Paket). Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt. *Chapter @traffic-analysis*
 
-**Paketfilter** (packet filter). Firewall, die nach Adressen, Ports und Protokollen entscheidet. *Kapitel @planning-firewalls*
+**packet capture** (Mitschnitt). Aufzeichnung von Netzverkehr zur späteren Auswertung. *Chapter @traffic-analysis*
 
-**Paketweiterleitung** (IP forwarding). Einstellung, die einen Rechner zum Router macht. *Kapitel @setting-up-pf*
+**packet filter** (Paketfilter). Firewall, die nach Adressen, Ports und Protokollen entscheidet. *Chapter @planning-firewalls*
 
-**Passkey** (passkey). Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert. *Kapitel @one-password*
+**passkey**. Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert. *Chapter @one-password*
 
-**Password Spraying** (password spraying). Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift. *Kapitel @common-attacks*
+**password guessing** (Passwortraten). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Chapter @simulating-attacks*
 
-**Passwortmanager** (password manager). Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt. *Kapitel @one-password*
+**password manager** (Passwortmanager). Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt. *Chapter @one-password*
 
-**Passwortraten** (password guessing). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Kapitel @simulating-attacks*
+**password spraying**. Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift. *Chapter @common-attacks*
 
-**PCI DSS** (Payment Card Industry Data Security Standard). Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet. *Kapitel @online-shop*
+**patch management** (Updateplan). Fester Ablauf mit Fristen für das Einspielen von Korrekturen. *Chapter @vulnerabilities*
 
-**PDU** (protocol data unit). Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2). *Kapitel @network-and-command-line*
+**path traversal** (Pfadausbruch). Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien. *Chapter @untrusted-input*
 
-**Penetrationstest** (penetration test). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Kapitel @simulating-attacks*
+**PCI DSS** (Payment Card Industry Data Security Standard). Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet. *Chapter @online-shop*
 
-**Personenbezogene Daten** (personal data). Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen. *Kapitel @data-protection*
+**PDU** (protocol data unit). Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2). *Chapter @network-and-command-line*
 
-**Pfadausbruch** (path traversal). Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien. *Kapitel @untrusted-input*
+**penetration test** (Penetrationstest). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Chapter @simulating-attacks*
 
-**pflog**. Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet. *Kapitel @running-pf*
+**permission** (Berechtigung). Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen. *Chapter @your-phone*
 
-**pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Kapitel @running-pf*
+**permission to test** (Testerlaubnis). Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum. *Chapter @permission*
 
-**Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Kapitel @urgent-mail*
+**personal data** (Personenbezogene Daten). Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen. *Chapter @data-protection*
 
-**PKCE** (Proof Key for Code Exchange). Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen. *Kapitel @web-proxy*
+**pflog**. Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet. *Chapter @running-pf*
 
-**pledge**. Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird. *Kapitel @confining-services*
+**pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Chapter @running-pf*
 
-**Pod** (pod). Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse. *Kapitel @kubernetes*
+**phishing**. Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Chapter @urgent-mail*
 
-**Pod Security Standards** (pod security standards). Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf. *Kapitel @kubernetes*
+**physical access control** (Zutrittskontrolle). Regelt, wer einen Raum oder ein Gebäude betreten darf. *Chapter @visitors-and-providers*
 
-**Port** (port). Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet. *Kapitel @network-and-command-line*
+**PKCE** (Proof Key for Code Exchange). Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen. *Chapter @web-proxy*
 
-**Portscan** (port scan). Systematisches Prüfen, welche Ports eines Rechners offen sind. *Kapitel @nmap*
+**pledge**. Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird. *Chapter @confining-services*
 
-**Portweiterleitung** (port forwarding). Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter. *Kapitel @wifi*
+**pod**. Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse. *Chapter @kubernetes*
 
-**Profil** (firewall profile). Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich. *Kapitel @host-firewalls*
+**pod security standards**. Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf. *Chapter @kubernetes*
 
-**Promiscuous Mode** (promiscuous mode). Betriebsart, in der eine Netzkarte auch Pakete annimmt, die nicht an sie gerichtet sind. *Kapitel @traffic-analysis*
+**port**. Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet. *Chapter @network-and-command-line*
 
-**Prompt Injection** (prompt injection). Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll. *Kapitel @untrusted-input*
+**port forwarding** (Portweiterleitung). Leitet Verbindungen an einen Port des Routers oder der Firewall zu einem internen Rechner weiter. *Chapter @wifi*
 
-**Protokoll** (protocol). Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung. *Kapitel @network-and-command-line*
+**port scan** (Portscan). Systematisches Prüfen, welche Ports eines Rechners offen sind. *Chapter @nmap*
 
-**Protokollierung** (logging). Aufzeichnen von Ereignissen auf Systemen und im Netz. *Kapitel @monitoring*
+**privilege escalation** (Rechteausweitung). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Chapter @hardening-servers*
 
-**Pseudonymisierung** (pseudonymisation). Ersetzen von Namen durch Kennungen. Mit der getrennt verwahrten Zuordnung bleibt der Bezug herstellbar. *Kapitel @data-protection*
+**processing on behalf of a controller** (Auftragsverarbeitung). Ein Dienstleister verarbeitet Daten nach Weisung. Dafür ist ein Vertrag nach Art. 28 DSGVO nötig. *Chapter @data-protection*
 
-**Pufferüberlauf** (buffer overflow). Eine Eingabe ist länger als der vorgesehene Speicherplatz und überschreibt, was dahinter liegt. *Kapitel @common-attacks*
+**promiscuous mode**. Betriebsart, in der eine Netzkarte auch Pakete annimmt, die nicht an sie gerichtet sind. *Chapter @traffic-analysis*
+
+**prompt injection**. Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll. *Chapter @untrusted-input*
+
+**protected management frames** (Geschützte Verwaltungsrahmen). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Chapter @wifi*
+
+**protection class** (Schutzklasse). Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind. *Chapter @risks*
+
+**protection goal** (Gewährleistungsziel). Eines der sieben Ziele, in die das Standard-Datenschutzmodell die Anforderungen der DSGVO übersetzt. *Chapter @data-protection*
+
+**protection requirement** (Schutzbedarf). Einstufung, wie schwer eine Verletzung der Schutzziele wöge. *Chapter @risks*
+
+**protocol** (Protokoll). Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung. *Chapter @network-and-command-line*
+
+**pseudonymization** (Pseudonymisierung). Ersetzen von Namen durch Kennungen. Mit der getrennt verwahrten Zuordnung bleibt der Bezug herstellbar. *Chapter @data-protection*
+
+**purpose limitation** (Zweckbindung). Daten werden nur für den Zweck benutzt, der vor dem Sammeln festgelegt wurde. *Chapter @data-protection*
 
 ### R
 
-**RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel @university-network*
+**RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Chapter @university-network*
 
-**RAID** (redundant array of independent disks). Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung. *Kapitel @office-backup*
+**RAID** (redundant array of independent disks). Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung. *Chapter @office-backup*
 
-**Rate Limiting** (rate limiting). Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf. *Kapitel @web-proxy*
+**ransomware** (Erpressungssoftware). Schadsoftware, die Daten verschlüsselt und Geld für den Schlüssel verlangt. *Chapter @common-attacks*
 
-**Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel @hardening-servers*
+**rate limiting**. Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf. *Chapter @web-proxy*
 
-**Referenzmaßnahmen-Katalog** (catalogue of reference measures). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Kapitel @requirements*
+**records of processing activities** (Verzeichnis von Verarbeitungstätigkeiten). Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen. *Chapter @data-protection*
 
-**Regelmatrix** (rule matrix). Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf. *Kapitel @planning-firewalls*
+**recovery code** (Ersatzcode). Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist. *Chapter @one-password*
 
-**Regelwerk** (ruleset). Gesamtheit aller Regeln einer Firewall. *Kapitel @setting-up-pf*
+**recovery key** (Wiederherstellungsschlüssel). Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht. *Chapter @your-computer*
 
-**Restrisiko** (residual risk). Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird. *Kapitel @risks*
+**remote access** (Fernzugang). VPN-Verbindung eines einzelnen Geräts ins Netz. *Chapter @vpn*
 
-**Risiko** (risk). Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe. *Kapitel @risks*
+**remote maintenance** (Fernwartung). Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma. *Chapter @visitors-and-providers*
 
-**Rollenbasierte Zugriffskontrolle** (role-based access control, RBAC). Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen. *Kapitel @kubernetes*
+**residual risk** (Restrisiko). Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird. *Chapter @risks*
 
-**Route** (route). Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Kapitel @network-and-command-line*
+**restore** (Rücksicherung). Wiederherstellen von Daten aus einer Datensicherung. *Chapter @office-backup*
 
-**Router** (router). Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet. *Kapitel @pinboard*
+**reverse proxy** (Vorgeschalteter Webproxy). Nimmt Webanfragen an und reicht sie an interne Anwendungen weiter. *Chapter @university-network*
 
-**RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Kapitel @office-backup*
+**revocation certificate** (Widerrufszertifikat). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Chapter @cryptography*
 
-**RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Kapitel @office-backup*
+**right of access** (Auskunft). Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat. *Chapter @what-others-know*
 
-**Rückbuchung** (chargeback). Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt. *Kapitel @it-happened*
+**risk** (Risiko). Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe. *Chapter @risks*
 
-**Rückfallplan** (rollback plan). Vorbereiteter Weg zurück zum letzten funktionierenden Zustand. *Kapitel @running-pf*
+**role-based access control** (RBAC; Rollenbasierte Zugriffskontrolle). Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen. *Chapter @kubernetes*
 
-**Rücksicherung** (restore). Wiederherstellen von Daten aus einer Datensicherung. *Kapitel @office-backup*
+**rollback plan** (Rückfallplan). Vorbereiteter Weg zurück zum letzten funktionierenden Zustand. *Chapter @running-pf*
+
+**route**. Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Chapter @network-and-command-line*
+
+**router**. Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet. *Chapter @pinboard*
+
+**RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Chapter @office-backup*
+
+**RTO** (recovery time objective). Wie lange die Wiederherstellung höchstens dauern darf. *Chapter @office-backup*
+
+**rule matrix** (Regelmatrix). Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf. *Chapter @planning-firewalls*
+
+**ruleset** (Regelwerk). Gesamtheit aller Regeln einer Firewall. *Chapter @setting-up-pf*
 
 ### S
 
-**S/MIME**. Standard für signierte und verschlüsselte E-Mails mit Zertifikaten einer Zertifizierungsstelle. *Kapitel @cryptography*
+**S/MIME**. Standard für signierte und verschlüsselte E-Mails mit Zertifikaten einer Zertifizierungsstelle. *Chapter @cryptography*
 
-**SAE** (Simultaneous Authentication of Equals). Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt. *Kapitel @wifi*
+**SAE** (Simultaneous Authentication of Equals). Anmeldeverfahren in WPA3, bei dem ein Mitschnitt kein Offline-Raten des Passworts erlaubt. *Chapter @wifi*
 
-**Salt** (salt). Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. *Kapitel @cryptography*
+**salt**. Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. *Chapter @cryptography*
 
-**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?. *Kapitel @untrusted-input*
+**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?. *Chapter @untrusted-input*
 
-**SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Kapitel @owasp*
+**sanitization** (Bereinigung). Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen. *Chapter @untrusted-input*
 
-**Schadsoftware** (malware). Programm, das gegen den Willen des Besitzers arbeitet. *Kapitel @common-attacks*
+**SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Chapter @owasp*
 
-**Schockanruf** (shock call). Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt. *Kapitel @urgent-mail*
+**Science DMZ**. Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen. *Chapter @university-network*
 
-**Schutzbedarf** (protection requirement). Einstufung, wie schwer eine Verletzung der Schutzziele wöge. *Kapitel @risks*
+**scope** (Testumfang). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Chapter @permission*
 
-**Schutzklasse** (protection class). Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind. *Kapitel @risks*
+**screen lock** (Bildschirmsperre). Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen. *Chapter @your-phone*
 
-**Schutzziel** (security objective). Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit. *Kapitel @risks*
+**SDM cube** (SDM-Würfel). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Chapter @requirements*
 
-**Schwachstelle** (vulnerability). Eine Lücke, durch die eine Bedrohung wirksam werden kann. *Kapitel @risks*
+**seccomp**. Filter im Linux-Kernel, der einem Programm nur bestimmte Systemaufrufe lässt. *Chapter @confining-services*
 
-**Schwachstellenscan** (vulnerability scan). Automatischer Vergleich von Systemen mit bekannten Schwachstellen. *Kapitel @vulnerabilities*
+**security defaults** (Sicherheitsstandards). Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt. *Chapter @office-cloud*
 
-**Schwellwertanalyse** (threshold analysis). Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist. *Kapitel @requirements*
+**security incident** (Sicherheitsvorfall). Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde. *Chapter @responding*
 
-**Science DMZ**. Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen. *Kapitel @university-network*
+**security key** (Sicherheitsschlüssel). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Chapter @cryptography*
 
-**SDM-Würfel** (SDM cube). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Kapitel @requirements*
+**security level** (Sicherheitsstufe). Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein. *Chapter @risks*
 
-**seccomp**. Filter im Linux-Kernel, der einem Programm nur bestimmte Systemaufrufe lässt. *Kapitel @confining-services*
+**security misconfiguration** (Fehlkonfiguration). Unsichere Einrichtung eines an sich brauchbaren Systems. *Chapter @owasp*
 
-**Service Mesh** (service mesh). Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt. *Kapitel @kubernetes*
+**security objective** (Schutzziel). Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit. *Chapter @risks*
 
-**Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel @hardening-servers*
+**service account** (Dienstkonto). Konto, mit dem sich ein Programm ausweist, nicht ein Mensch. *Chapter @kubernetes*
 
-**ShellCheck**. Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen. *Kapitel @own-scripts*
+**service mesh**. Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt. *Chapter @kubernetes*
 
-**Sicherheitsschlüssel** (security key). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Kapitel @cryptography*
+**session** (Sitzung). Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden. *Chapter @owasp*
 
-**Sicherheitsstandards** (security defaults). Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt. *Kapitel @office-cloud*
+**setgid**. Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Chapter @hardening-servers*
 
-**Sicherheitsstufe** (security level). Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein. *Kapitel @risks*
+**shared responsibility** (Geteilte Verantwortung). Der Cloud-Anbieter kümmert sich um Gebäude, Geräte und Programme, der Kunde um Einstellungen, Konten und Daten. *Chapter @office-cloud*
 
-**Sicherheitsvorfall** (security incident). Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde. *Kapitel @responding*
+**ShellCheck**. Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen. *Chapter @own-scripts*
 
-**Sicherungspunkt** (snapshot). Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung. *Kapitel @lab*
+**shock call** (Schockanruf). Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt. *Chapter @urgent-mail*
 
-**SIEM** (Security Information and Event Management). Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle. *Kapitel @monitoring*
+**SIEM** (Security Information and Event Management). Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle. *Chapter @monitoring*
 
-**Signatur** (detection signature). Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur. *Kapitel @monitoring*
+**site-to-site VPN** (Standortkopplung). VPN-Verbindung zwischen zwei Netzen. *Chapter @vpn*
 
-**Sitzung** (session). Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden. *Kapitel @owasp*
+**snapshot** (Sicherungspunkt). Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung. *Chapter @lab*
 
-**SNI** (Server Name Indication). Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar. *Kapitel @cryptography*
+**SNI** (Server Name Indication). Name der gewünschten Website in der ersten TLS-Nachricht. Er ist meist im Klartext lesbar. *Chapter @cryptography*
 
-**Social Engineering** (social engineering). Menschen durch Täuschung dazu bringen, etwas preiszugeben oder zu tun. *Kapitel @common-attacks*
+**social engineering**. Menschen durch Täuschung dazu bringen, etwas preiszugeben oder zu tun. *Chapter @common-attacks*
 
-**Software-Lieferkette** (software supply chain). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Kapitel @owasp*
+**software supply chain** (Software-Lieferkette). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Chapter @owasp*
 
-**Sollwert** (target value). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Kapitel @requirements*
+**special categories of personal data** (Besondere Kategorien personenbezogener Daten). Besonders heikle Angaben nach Art. 9 DSGVO, etwa zu Gesundheit, Religion oder Gewerkschaft. Ihre Verarbeitung ist verboten, außer eine Ausnahme greift. *Chapter @data-protection*
 
-**Sperr-Notruf** (card blocking hotline). Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen. *Kapitel @urgent-mail*
+**SPF** (Sender Policy Framework). DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen. *Chapter @workplaces*
 
-**Sperrliste** (certificate revocation list, CRL). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Kapitel @keys-and-certificates*
+**split tunneling** (Geteilter Tunnel). Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt. *Chapter @vpn*
 
-**SPF** (Sender Policy Framework). DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen. *Kapitel @workplaces*
+**spoofing** (Adressfälschung). Versenden von Paketen mit falscher Absenderadresse. *Chapter @setting-up-pf*
 
-**Sprungrechner** (jump host). Einziger, streng gesicherter Weg in die Technikverwaltung. *Kapitel @university-network*
+**SSH key** (SSH-Schlüssel). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Chapter @keys-and-certificates*
 
-**SSH-Schlüssel** (SSH key). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Kapitel @keys-and-certificates*
+**SSID** (service set identifier). Name, unter dem ein WLAN sichtbar ist. *Chapter @wifi*
 
-**SSID** (service set identifier). Name, unter dem ein WLAN sichtbar ist. *Kapitel @wifi*
+**SSRF** (server-side request forgery). Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht. *Chapter @untrusted-input*
 
-**SSRF** (server-side request forgery). Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht. *Kapitel @untrusted-input*
+**Standard Data Protection Model** (SDM; Standard-Datenschutzmodell). Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten. *Chapter @data-protection*
 
-**Standard-Datenschutzmodell** (Standard Data Protection Model, SDM). Methode der Datenschutzkonferenz, um aus Rechtsvorschriften technische und organisatorische Maßnahmen abzuleiten. *Kapitel @data-protection*
+**state table** (Zustandstabelle). Verzeichnis der Verbindungen, die pf gerade erlaubt hat. *Chapter @setting-up-pf*
 
-**Standortkopplung** (site-to-site VPN). VPN-Verbindung zwischen zwei Netzen. *Kapitel @vpn*
+**stateful inspection** (Zustandsverfolgung). Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch. *Chapter @planning-firewalls*
 
-**Symmetrische Verschlüsselung** (symmetric encryption). Ver- und Entschlüsselung mit demselben Schlüssel. Schnell, aber der Schlüssel muss sicher übergeben werden. *Kapitel @cryptography*
+**stop criterion** (Abbruchkriterium). Vorher festgelegtes Ereignis, bei dem ein Test sofort endet. *Chapter @simulating-attacks*
 
-**SYN-Scan** (SYN scan). Portscan, der den TCP-Handshake nicht abschließt. *Kapitel @nmap*
+**symmetric encryption** (Symmetrische Verschlüsselung). Ver- und Entschlüsselung mit demselben Schlüssel. Schnell, aber der Schlüssel muss sicher übergeben werden. *Chapter @cryptography*
 
-**Systemaufruf** (system call). Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen. *Kapitel @confining-services*
+**SYN scan** (SYN-Scan). Portscan, der den TCP-Handshake nicht abschließt. *Chapter @nmap*
+
+**synchronization** (Abgleich). Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall. *Chapter @photos-gone*
+
+**system call** (Systemaufruf). Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen. *Chapter @confining-services*
 
 ### T
 
-**Tabelle** (table). Adressliste in pf, die sich im laufenden Betrieb ändern lässt. *Kapitel @setting-up-pf*
+**table** (Tabelle). Adressliste in pf, die sich im laufenden Betrieb ändern lässt. *Chapter @setting-up-pf*
 
-**TCP-Handshake** (TCP handshake). Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt. *Kapitel @network-and-command-line*
+**target value** (Sollwert). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Chapter @requirements*
 
-**Testerlaubnis** (permission to test). Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum. *Kapitel @permission*
+**TCP handshake** (TCP-Handshake). Drei Pakete (SYN, SYN-ACK, ACK), mit denen eine TCP-Verbindung beginnt. *Chapter @network-and-command-line*
 
-**Testumfang** (scope). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Kapitel @permission*
+**technical and organizational measures** (TOM). Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen. *Chapter @data-protection*
 
-**TLS** (Transport Layer Security). Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS. *Kapitel @cryptography*
+**tenant** (Mandant). Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen. *Chapter @office-cloud*
 
-**TLS Inspection** (TLS inspection). Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen. *Kapitel @web-proxy*
+**threat** (Bedrohung). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Chapter @risks*
 
-**TOM** (technical and organisational measures). Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen. *Kapitel @data-protection*
+**threat model** (Bedrohungsmodell). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?. *Chapter @risks*
 
-**Transportverschlüsselung** (encryption in transit). Schützt Daten auf dem Weg zwischen zwei Rechnern, etwa mit TLS. An beiden Enden liegen sie offen. *Kapitel @data-protection*
+**threshold analysis** (Schwellwertanalyse). Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist. *Chapter @requirements*
 
-**Tunnel** (tunnel). Verpacken von Paketen in andere Pakete für den Transport. *Kapitel @vpn*
+**tier model** (Ebenenmodell). Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an. *Chapter @central-login*
+
+**time synchronization** (Zeitabgleich). Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle. *Chapter @monitoring*
+
+**time-limited exception** (Ausnahme mit Ablaufdatum). Sonderregel, die ohne erneute Begründung von selbst endet. *Chapter @university-network*
+
+**TLS** (Transport Layer Security). Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS. *Chapter @cryptography*
+
+**TLS inspection**. Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen. *Chapter @web-proxy*
+
+**tunnel**. Verpacken von Paketen in andere Pakete für den Transport. *Chapter @vpn*
+
+**two-factor authentication** (Zwei-Faktor-Anmeldung). Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon. *Chapter @one-password*
 
 ### U
 
-**Übersehener Angriff** (false negative). Kein Alarm, obwohl ein Angriff stattfindet. *Kapitel @monitoring*
+**UDP** (User Datagram Protocol). Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung. *Chapter @network-and-command-line*
 
-**UDP** (User Datagram Protocol). Transportprotokoll ohne Verbindungsaufbau und ohne Bestätigung. *Kapitel @network-and-command-line*
+**unveil**. Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht. *Chapter @confining-services*
 
-**Unsicherer Entwurf** (insecure design). Fehler im Plan, den auch sauberes Programmieren nicht behebt. *Kapitel @owasp*
+**update**. Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken. *Chapter @your-computer*
 
-**unveil**. Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht. *Kapitel @confining-services*
+**UPnP** (Universal Plug and Play). Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten. *Chapter @wifi*
 
-**Update** (update). Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken. *Kapitel @your-computer*
+**UPS** (uninterruptible power supply; USV). Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt. *Chapter @emergency*
 
-**Updateplan** (patch management). Fester Ablauf mit Fristen für das Einspielen von Korrekturen. *Kapitel @vulnerabilities*
-
-**UPnP** (Universal Plug and Play). Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten. *Kapitel @wifi*
-
-**uRPF** (unicast reverse path forwarding). Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt. *Kapitel @setting-up-pf*
-
-**USV** (uninterruptible power supply). Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt. *Kapitel @emergency*
+**uRPF** (unicast reverse path forwarding). Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt. *Chapter @setting-up-pf*
 
 ### V
 
-**Verbindungsgrenze** (connection limit). Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle. *Kapitel @running-pf*
+**version detection** (Versionserkennung). Ermitteln, welches Programm in welcher Version hinter einem offenen Port steht. *Chapter @nmap*
 
-**Verfügbarkeit** (availability). Daten und Dienste sind nutzbar, wenn sie gebraucht werden. *Kapitel @risks*
+**virtual machine** (Virtuelle Maschine). Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel. *Chapter @lab*
 
-**Verschlüsselung ruhender Daten** (encryption at rest). Schützt gespeicherte Daten, etwa auf einem gestohlenen Datenträger. Ein laufendes System gibt sie trotzdem an Angemeldete heraus. *Kapitel @data-protection*
+**VLAN** (virtual LAN). Logisch getrenntes Netz auf gemeinsamer Hardware. *Chapter @university-network*
 
-**Versionserkennung** (version detection). Ermitteln, welches Programm in welcher Version hinter einem offenen Port steht. *Kapitel @nmap*
+**VPN** (virtual private network). Verschlüsselte Verbindung, die entfernte Geräte oder Netze über ein fremdes Netz verbindet. *Chapter @vpn*
 
-**Vertrauenskette** (chain of trust). Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel. *Kapitel @cryptography*
+**vulnerability** (Schwachstelle). Eine Lücke, durch die eine Bedrohung wirksam werden kann. *Chapter @risks*
 
-**Vertraulichkeit** (confidentiality). Nur Berechtigte können Informationen lesen. *Kapitel @risks*
-
-**Verwaltungskonto** (administrator account). Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person. *Kapitel @office-cloud*
-
-**Verwirrter Stellvertreter** (confused deputy). Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus. *Kapitel @keys-and-certificates*
-
-**Verzeichnis von Verarbeitungstätigkeiten** (records of processing activities). Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen. *Kapitel @data-protection*
-
-**Verzeichnisdienst** (directory service). Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle. *Kapitel @central-login*
-
-**Virenschutz** (antivirus). Programm, das bekannte Schadsoftware erkennt und aufhält. *Kapitel @your-computer*
-
-**Virtuelle Maschine** (virtual machine). Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel. *Kapitel @lab*
-
-**VLAN** (virtual LAN). Logisch getrenntes Netz auf gemeinsamer Hardware. *Kapitel @university-network*
-
-**Vorgeschalteter Webproxy** (reverse proxy). Nimmt Webanfragen an und reicht sie an interne Anwendungen weiter. *Kapitel @university-network*
-
-**VPN** (virtual private network). Verschlüsselte Verbindung, die entfernte Geräte oder Netze über ein fremdes Netz verbindet. *Kapitel @vpn*
+**vulnerability scan** (Schwachstellenscan). Automatischer Vergleich von Systemen mit bekannten Schwachstellen. *Chapter @vulnerabilities*
 
 ### W
 
-**Warnmeldung** (advisory). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Kapitel @vulnerabilities*
+**web application firewall** (WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Chapter @owasp*
 
-**Wartungszone** (maintenance zone). Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache. *Kapitel @vpn*
+**Wi-Fi** (WLAN). Funknetz, über das sich Geräte ohne Kabel verbinden. *Chapter @pinboard*
 
-**Web Application Firewall** (web application firewall, WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Kapitel @owasp*
+**WireGuard**. Schlankes VPN-Protokoll mit festen, modernen Verfahren. *Chapter @vpn*
 
-**Werbe-ID** (advertising ID). Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen. *Kapitel @what-others-know*
+**work profile** (Arbeitsprofil). Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit. *Chapter @workplaces*
 
-**Werbefilter** (DNS filter). Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können. *Kapitel @your-phone*
+**WPA2** (Wi-Fi Protected Access 2). Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen. *Chapter @wifi*
 
-**Widerrufszertifikat** (revocation certificate). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Kapitel @cryptography*
-
-**Wiederherstellungsschlüssel** (recovery key). Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht. *Kapitel @your-computer*
-
-**WireGuard**. Schlankes VPN-Protokoll mit festen, modernen Verfahren. *Kapitel @vpn*
-
-**WLAN** (Wi-Fi). Funknetz, über das sich Geräte ohne Kabel verbinden. *Kapitel @pinboard*
-
-**WPA2** (Wi-Fi Protected Access 2). Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen. *Kapitel @wifi*
-
-**WPA3** (Wi-Fi Protected Access 3). Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen. *Kapitel @wifi*
+**WPA3** (Wi-Fi Protected Access 3). Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen. *Chapter @wifi*
 
 ### Y
 
-**YubiKey**. Verbreiteter Sicherheitsschlüssel von Yubico für FIDO2, Zertifikate, OpenPGP und Einmalcodes. *Kapitel @cryptography*
+**YubiKey**. Verbreiteter Sicherheitsschlüssel von Yubico für FIDO2, Zertifikate, OpenPGP und Einmalcodes. *Chapter @cryptography*
 
 ### Z
 
-**Zeitabgleich** (time synchronization). Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle. *Kapitel @monitoring*
+**zero trust**. Grundsatz, bei dem der Standort im Netz kein Vertrauen begründet. Jeder Zugriff wird geprüft. *Chapter @university-network*
 
-**Zero Trust** (zero trust). Grundsatz, bei dem der Standort im Netz kein Vertrauen begründet. Jeder Zugriff wird geprüft. *Kapitel @university-network*
+**zero-day** (Zero-Day-Lücke). Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt. *Chapter @common-attacks*
 
-**Zero-Day-Lücke** (zero-day). Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt. *Kapitel @common-attacks*
+**zone**. Netzbereich, dessen Systeme denselben Schutz brauchen. *Chapter @planning-firewalls*
 
-**Zertifikat** (certificate). Signierte Bescheinigung, dass ein öffentlicher Schlüssel zu einem Namen gehört. *Kapitel @cryptography*
+## Self-test: twenty pairs that are easy to confuse
 
-**Zertifizierungsstelle** (certificate authority, CA). Stelle, die Zertifikate ausstellt und signiert. *Kapitel @cryptography*
+Cover the answers and explain the difference for each pair in one or two sentences. Take the parts you have read. If you miss no more than one pair in six, you know your stuff.
 
-**Zone** (zone). Netzbereich, dessen Systeme denselben Schutz brauchen. *Kapitel @planning-firewalls*
+**Part I**
 
-**Zugangspunkt** (access point). Gerät, das WLAN-Clients mit dem Kabelnetz verbindet. *Kapitel @wifi*
+1. Synchronization and backup
+2. Wi-Fi password and router password
+3. Master password and passkey
+4. Screen lock and device encryption
 
-**Zugriffskontrolle** (access control). Prüfung, ob eine angemeldete Person etwas darf. *Kapitel @owasp*
+**Part II**
 
-**Zurücksetzen** (factory reset). Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten. *Kapitel @your-phone*
+5. Vulnerability and risk
+6. Protection requirement and protection class
+7. Integrity and authenticity
+8. IT security and data protection
+9. Encryption and hash function
+10. Closed port and filtered port
+11. RPO and RTO
+12. Administrator account and emergency account
 
-**Zustandstabelle** (state table). Verzeichnis der Verbindungen, die pf gerade erlaubt hat. *Kapitel @setting-up-pf*
+**Part III**
 
-**Zustandsverfolgung** (stateful inspection). Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch. *Kapitel @planning-firewalls*
-
-**Zutrittskontrolle** (physical access control). Regelt, wer einen Raum oder ein Gebäude betreten darf. *Kapitel @visitors-and-providers*
-
-**Zweckbindung** (purpose limitation). Daten werden nur für den Zweck benutzt, der vor dem Sammeln festgelegt wurde. *Kapitel @data-protection*
-
-**Zwei-Faktor-Anmeldung** (two-factor authentication). Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon. *Kapitel @one-password*
-
-## Selbsttest: Zwanzig Paare zum Verwechseln {#self-test-twenty-pairs-that-are-easy-to-confuse}
-
-Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Unterschied. Nimm die Teile, die du gelesen hast. Fehlt dir höchstens jedes sechste Paar, sitzt der Stoff.
-
-**Teil I**
-
-1. Abgleich und Datensicherung
-2. WLAN-Passwort und Router-Passwort
-3. Masterpasswort und Passkey
-4. Bildschirmsperre und Geräteverschlüsselung
-
-**Teil II**
-
-5. Schwachstelle und Risiko
-6. Schutzbedarf und Schutzklasse
-7. Integrität und Authentizität
-8. IT-Sicherheit und Datenschutz
-9. Verschlüsselung und Hashfunktion
-10. Geschlossener und gefilterter Port
-11. RPO und RTO
-12. Verwaltungskonto und Notfallkonto
-
-**Teil III**
-
-13. Digitale Signatur und Signatur in der Angriffserkennung
-14. NAT und Firewallregel
-15. Netzfirewall und Host-Firewall
-16. Anmeldung und Zugriffskontrolle
-17. Angriffserkennung und Angriffsverhinderung
-18. Fehlalarm und übersehener Angriff
-19. CVE und CVSS
-20. Schwachstellenscan und Penetrationstest
+13. Digital signature and detection signature
+14. NAT and firewall rule
+15. Network firewall and host firewall
+16. Authentication and access control
+17. Intrusion detection and intrusion prevention
+18. False positive and false negative
+19. CVE and CVSS
+20. Vulnerability scan and penetration test
 
 <details>
-<summary>Antworten</summary>
+<summary>Answers</summary>
 
-1. Ein Abgleich hält alle Geräte gleich, auch beim Löschen. Eine Datensicherung bewahrt den alten Stand auf. (Kapitel @photos-gone)
-2. Das WLAN-Passwort lässt ein Gerät ins Netz. Mit dem Router-Passwort ändert man die Einstellungen, auch das WLAN-Passwort. (Kapitel @pinboard)
-3. Das Masterpasswort merkst du dir, es öffnet den Passwortmanager. Der Passkey ist ein Schlüssel im Gerät und ersetzt das Passwort bei einem einzelnen Dienst. (Kapitel @one-password)
-4. Die Sperre hält auf, wer das eingeschaltete Gerät in der Hand hat. Die Verschlüsselung schützt auch dann, wenn jemand den Datenträger ausbaut. (Kapitel @your-computer)
-5. Die Schwachstelle ist die Lücke. Das Risiko berücksichtigt zusätzlich, wie wahrscheinlich sie ausgenutzt wird und was der Schaden wäre. (Kapitel @risks)
-6. Der Schutzbedarf stuft ein, wie schlimm eine Verletzung wäre. Die Schutzklasse legt fest, wie gründlich der Datenträger vernichtet wird. (Kapitel @risks)
-7. Integrität: Die Nachricht ist unverändert. Authentizität: Sie stammt wirklich von der angegebenen Person. (Kapitel @risks)
-8. IT-Sicherheit schützt die Organisation und alle ihre Daten. Datenschutz schützt die Menschen, auf die sich Daten beziehen, auch vor der Organisation selbst. (Kapitel @data-protection)
-9. Verschlüsseltes lässt sich mit dem Schlüssel zurückverwandeln, ein Hash gar nicht. (Kapitel @cryptography)
-10. Ein geschlossener Port antwortet mit einer Ablehnung, der Rechner ist also da. Bei einem gefilterten Port kommt keine verwertbare Antwort. (Kapitel @nmap)
-11. RPO sagt, wie viel Arbeit höchstens verloren gehen darf. RTO sagt, wie lange die Wiederherstellung höchstens dauern darf. (Kapitel @office-backup)
-12. Mit dem Verwaltungskonto arbeitet jemand regelmäßig. Das Notfallkonto liegt im Schrank, bis die anderen nicht mehr funktionieren. (Kapitel @office-cloud)
-13. Die digitale Signatur beweist Herkunft und Unversehrtheit. Die andere beschreibt ein bekanntes Angriffsmuster. (Kapitel @cryptography und @monitoring)
-14. NAT schreibt Adressen um. Ob eine Verbindung erlaubt ist, entscheidet die Regel. (Kapitel @planning-firewalls)
-15. Die Netzfirewall kontrolliert den Verkehr zwischen Zonen, die Host-Firewall auch den innerhalb einer Zone. (Kapitel @host-firewalls)
-16. Die Anmeldung klärt, *wer* jemand ist. Die Zugriffskontrolle klärt, *was* diese Person darf. (Kapitel @owasp)
-17. Die Erkennung sieht zu und meldet. Die Verhinderung sitzt im Weg und kann unterbrechen, auch versehentlich. (Kapitel @monitoring)
-18. Fehlalarm: Es wird gemeldet, obwohl nichts ist. Übersehen: Es ist etwas, aber nichts wird gemeldet. (Kapitel @monitoring)
-19. CVE ist der Name einer Schwachstelle, CVSS eine Bewertung ihrer Schwere. (Kapitel @vulnerabilities)
-20. Der Scan vergleicht automatisch mit bekannten Lücken. Beim Penetrationstest versuchen Menschen, mit Auftrag so weit wie möglich zu kommen. (Kapitel @vulnerabilities und @simulating-attacks)
+1. Synchronization keeps all devices the same, deletions included. A backup keeps the old state. (Chapter @photos-gone)
+2. The Wi-Fi password lets a device into the network. The router password lets you change the settings, the Wi-Fi password among them. (Chapter @pinboard)
+3. You remember the master password, and it opens the password manager. The passkey is a key inside the device and replaces the password of a single service. (Chapter @one-password)
+4. The lock stops anyone who holds the device while it is switched on. The encryption still protects you when somebody takes out the disk. (Chapter @your-computer)
+5. The vulnerability is the hole. The risk also counts how likely it is that somebody uses it, and what the damage would be. (Chapter @risks)
+6. The protection requirement says how bad a violation would be. The protection class says how thoroughly the data carrier is destroyed. (Chapter @risks)
+7. Integrity: the message is unchanged. Authenticity: it really comes from the person it names. (Chapter @risks)
+8. IT security protects the organization and all its data. Data protection protects the people the data is about, even from the organization itself. (Chapter @data-protection)
+9. With the key, you can turn encrypted data back. A hash cannot be turned back at all. (Chapter @cryptography)
+10. A closed port answers with a refusal, so the computer is there. A filtered port gives no usable answer. (Chapter @nmap)
+11. RPO says how much work you may lose at most. RTO says how long the recovery may take at most. (Chapter @office-backup)
+12. Somebody works with the administrator account regularly. The emergency account stays in the cupboard until the others no longer work. (Chapter @office-cloud)
+13. The digital signature proves origin and integrity. The other one describes a known attack pattern. (Chapters @cryptography and @monitoring)
+14. NAT rewrites addresses. The rule decides whether a connection is allowed. (Chapter @planning-firewalls)
+15. The network firewall controls the traffic between zones, the host firewall also the traffic inside a zone. (Chapter @host-firewalls)
+16. Authentication settles *who* somebody is. Access control settles *what* this person may do. (Chapter @owasp)
+17. Detection watches and reports. Prevention stands in the way and can cut a connection, by mistake too. (Chapter @monitoring)
+18. False positive: there is an alarm, but nothing is wrong. False negative: something is wrong, but there is no alarm. (Chapter @monitoring)
+19. CVE is the name of a vulnerability, CVSS a rating of its severity. (Chapter @vulnerabilities)
+20. The scan compares automatically with known holes. In a penetration test, people with a contract try to get as far as they can. (Chapters @vulnerabilities and @simulating-attacks)
 
 </details>
 
-### So prüfst du deine Lösung
+### How to check your solution
 
-- Du hast jeden Unterschied mit eigenen Worten erklärt, bevor du nachgesehen hast.
-- Zu jedem verwechselten Paar hast du das genannte Kapitel noch einmal aufgeschlagen.
+- You explained every difference in your own words before you looked.
+- For every pair you mixed up, you opened the chapter again.
 
-## Wie es weitergeht {#where-to-go-from-here}
+## Where to go from here
 
-Fang klein an. Eine einzige umgesetzte Maßnahme ist mehr wert als ein ganzes gelesenes Buch. Wenn du nicht weißt, womit: Spiele heute eine Datei aus deiner Datensicherung zurück. Danach weißt du etwas Wichtiges über dein Netz, das du vorher nur gehofft hast.
+Start small. A single measure that you carry out is worth more than a whole book that you read. If you do not know where to begin, restore one file from your backup today. After that, you know something important about your network that you had only hoped before.

@@ -2,12 +2,14 @@
 
 Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die Rechner, Telefon und WLAN benutzen, „Das kleine Büro“ und „Netze und Server“ für Administratoren und technisch versierte Leser in Hochschulen, kleinen Firmen und Heimlaboren. Das Hauptbeispiel ist pf auf OpenBSD, dazu kommen Linux, Windows und macOS.
 
+Das Buch bekommt zwei Ausgaben aus diesem Repository: Englisch wird die Quelle, Deutsch die Übersetzung. Bisher ist nur der deutsche Text da. Solange ein Kapitel nicht übersetzt ist, zeigt die englische Ausgabe den deutschen Text mit einem Hinweis.
+
 ## Stand
 
 - Alle Kapitel sind geschrieben. Das Labor (Kapitel `lab`) braucht nur Teil III.
 - Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit echten Telefonen, privaten Rechnern, einem Router und Konten bestimmter Anbieter sind sie nicht ausprobiert.
 - Kapitel `simulating-attacks` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `common-attacks` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `simulating-attacks` ist noch nicht im Labor durchgespielt.
-- Mit `[PRÜFEN: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
+- Mit `[CHECK: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was in einem Kapitel ausprobiert wurde und was nicht, steht immer am Anfang unter „Zum Stand“.
 - Die Tests dazu liegen beim Kapitel in `tests/` und lassen sich wiederholen (Abschnitt [Testen](#testen)). Kapitel `lab` hat keine, weil sie einen Rechner mit Proxmox VE bräuchten.
 - Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wifi` sind an keinem echten Router ausprobiert.
@@ -35,10 +37,13 @@ Nötig sind nur `make` und [Podman](https://podman.io). Alle anderen Werkzeuge (
 Der erste Aufruf baut das Image. Das dauert einige Minuten und belegt rund 1 GB. Danach arbeitet der Bau ohne Netz.
 
 ```console
-$ make            # HTML, Word, LibreOffice und PDF nach build/, dazu ein PDF je Teil
-$ make pdf        # nur ein Format
+$ make            # beide Ausgaben als HTML, Word, LibreOffice und PDF nach build/, dazu ein PDF je Teil
+$ make en         # nur die englische Ausgabe: build/it-security.*
+$ make de         # nur die deutsche Ausgabe: build/it-security-de.*
+$ make pdf        # nur ein Format, in beiden Sprachen
 $ make parts      # ein PDF je Teil, jeweils mit einem Glossar seiner Begriffe
 $ make check      # Kapitel, Quellen, Bilder und erzeugte Dateien prüfen
+$ make status     # welche Kapitel noch in einer Sprache fehlen oder hinterher sind
 $ make open-marks # offene Prüfstellen anzeigen
 $ make diagrams   # Diagramme neu zeichnen
 $ make glossary   # Glossar neu erzeugen
@@ -48,7 +53,7 @@ $ make help       # alle Ziele
 $ make -j4        # alles, vier Formate gleichzeitig
 ```
 
-`make release` bricht ab, solange noch Prüfstellen offen sind.
+`make release` bricht ab, solange noch Prüfstellen offen sind oder Übersetzungen fehlen. `make release LANGS=en` baut nur die englische Ausgabe und achtet nur auf die Prüfstellen.
 
 Das Image beruht auf Ubuntu 26.04 LTS mit den normalen Paketen dieser Version. Damit bleiben die Versionen von pandoc und LaTeX gleich, und Ubuntu liefert nur Fehlerkorrekturen nach. Wer sie holen will, löscht das Image und ruft `make image` auf. Nach jeder Änderung am `Containerfile` baut `make` ein neues Image. Alte Images zeigt `podman images`, `podman rmi` löscht sie.
 
@@ -87,9 +92,11 @@ Alles, was zu einem Kapitel gehört, liegt in einem Verzeichnis:
 
 ```text
 chapters/setting-up-pf/
-├── content/setting-up-pf.md       Text mit Übung, Kontrollfragen und Quellen
-├── images/                        Diagramme, im Text als ../images/router.svg verlinkt
+├── content/setting-up-pf.md       englischer Text mit Übung, Kontrollfragen und Quellen
+├── content/setting-up-pf.de.md    deutscher Text
+├── images/                        Diagramme: router.svg und router.de.svg
 ├── scripts/diagrams.py            zeichnet die Diagramme dieses Kapitels
+├── scripts/diagrams.de.txt        die deutschen Wörter darin, sobald es den englischen Text gibt
 └── tests/lab.sh                   prüft die Befehle dieses Kapitels
 ```
 
@@ -97,10 +104,11 @@ chapters/setting-up-pf/
 |---|---|
 | `chapters/` | Die Kapitel, je eines in einem Verzeichnis |
 | `chapters/order.txt` | Reihenfolge der Kapitel und die Teile des Buchs |
+| `metadata*.yaml` | Titel beider Ausgaben und Einstellungen für die Formate |
 | `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
 | `ROADMAP.md` | Ideen für weitere Themen, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt, und der Buchplan `plan.md` |
-| `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py`, Prüfung `check.py` |
+| `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py`, Prüfungen `check.py` und `translation.py` |
 | `tools/lab/` | Was die Tests gemeinsam nutzen: Container-Image, virtuelle Maschinen, Vergleiche |
 
 ### Reihenfolge, Teile und Nummern
