@@ -93,15 +93,24 @@ END
 monitor() { printf '%s\n' "$1" | nc -N -U "$WORK/fw.monitor" >/dev/null 2>&1; sleep 1; }
 
 boot() {  # boot NAME DISK OPTIONS...: starts QEMU and waits for SSH
-    local name=$1 disk=$2
+    local name=$1 disk=$2 start
     shift 2
-    # shellcheck disable=SC2086
-    qemu-system-x86_64 $accel -m ${memory:-1024} -smp 2 -display none -drive "file=$disk,if=virtio,format=qcow2" \
-        -serial "file:$WORK/$name.console" -monitor "unix:$WORK/$name.monitor,server=on,wait=off" "$@" &
-    QEMU[$name]=$!
-    wait_for 400 on "$name" true
+    # Without KVM, QEMU 10 now and then aborts while a machine starts ("iotlb_to_section"). Then start again
+    for start in 1 2 3; do
+        # shellcheck disable=SC2086
+        qemu-system-x86_64 $accel -m ${memory:-1024} -smp 2 -display none -drive "file=$disk,if=virtio,format=qcow2" \
+            -serial "file:$WORK/$name.console" -monitor "unix:$WORK/$name.monitor,server=on,wait=off" "$@" &
+        QEMU[$name]=$!
+        wait_for 400 up_or_dead "$name"
+        kill -0 ${QEMU[$name]} 2>/dev/null && break
+        echo "      QEMU stopped, start $start of $name"
+    done
+    on "$name" true
 }
 
+up_or_dead() { on "$1" true || ! kill -0 ${QEMU[$1]} 2>/dev/null; }
+
+# shellcheck disable=SC2120
 start_fw() {  # start_fw [fw2|clients]: a firewall in the state right after its installation in chapter "labor"
     local name=${1:-fw} disk=$CACHE/openbsd-$OPENBSD.qcow2
     if [ ! -f "$disk" ]; then
@@ -122,6 +131,7 @@ start_lab() {  # fw and the three Debian computers of chapter "labor"
     machine admin vmbr10 10.10.10.10/24 10.10.10.1
     machine gast vmbr20 10.10.20.10/24 10.10.20.1
     machine web vmbr30 10.10.30.10/24 10.10.30.1
+    # shellcheck disable=SC2119
     start_fw
 }
 
@@ -133,6 +143,7 @@ install_debian() {  # Debian with a kernel of its own: systemd, AppArmor and con
         passt podman ufw uidmap" \
         trixie "$root" "deb https://deb.debian.org/debian trixie main" \
         "deb https://deb.debian.org/debian-security trixie-security main" || return 1
+    # shellcheck disable=SC2174
     mkdir -p -m 700 "$root/root/.ssh"
     cp "$KEY.pub" "$root/root/.ssh/authorized_keys"
     echo server > "$root/etc/hostname"

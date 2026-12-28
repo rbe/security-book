@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @datenschutz, @arbeitsplaetze und @sicherung-buero. Für die Übung genügt dein eigenes Konto bei einem Onlinedienst. Wer ein Büro bei Microsoft oder Google verwaltet, kann mehr davon machen.
 
-> **Zum Stand:** Die Angaben stammen aus den Anleitungen von Microsoft und Google, abgerufen am 24. und 25. Dezember 2026. Beide Firmen benennen ihre Menüs gern um. Deshalb nennt das Kapitel die Einstellung und ihren Zweck, den Weg dorthin findest du über die Suche der Verwaltungsseite. An echten Büros wurde nichts davon ausprobiert, auch nicht das Sicherungsprogramm eines NAS für Cloud-Dienste die Anmeldung mit einem Notfallkonto, der Wechsel eines Anbieters und der Umzug eines Postfachs. Fristen, Preise und Voreinstellungen sind Angaben der Hersteller. Prüfe sie für deinen Tarif, bevor du dich auf sie verlässt. Der Text zu Verträgen und Datenschutz ersetzt keine Rechtsberatung.
+> **Zum Stand:** Die Angaben stammen aus den Anleitungen von Microsoft und Google, abgerufen am 24. und 25. Dezember 2026. Beide Firmen benennen ihre Menüs gern um. Deshalb nennt das Kapitel die Einstellung und ihren Zweck, den Weg dorthin findest du über die Suche der Verwaltungsseite. An echten Büros wurde nichts davon ausprobiert, auch nicht das Sicherungsprogramm eines NAS für Cloud-Dienste, die Anmeldung mit einem Notfallkonto, der Wechsel eines Anbieters und der Umzug eines Postfachs. Fristen, Preise und Voreinstellungen sind Angaben der Hersteller. Prüfe sie für deinen Tarif, bevor du dich auf sie verlässt. Der Text zu Verträgen und Datenschutz ersetzt keine Rechtsberatung.
 
 ## Der Link vom vorletzten Jahr
 
