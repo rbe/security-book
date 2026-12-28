@@ -25,7 +25,7 @@ if [ "$names" != macos ]; then
     . "$BOOK/tools/lab/vm.sh"
 fi
 
-failed=0
+failed=0 checks=
 for name in $names; do
     [ -f "$TESTS/$name.sh" ] || continue
     echo "=== $LABEL: $name"
@@ -33,6 +33,7 @@ for name in $names; do
     . "$TESTS/$name.sh"
     [ $checks -gt 0 ] || { echo "FAIL  $name.sh checked nothing"; failed=$((failed + 1)); }
 done
+[ -n "$checks" ] || { echo "Chapter $LABEL has no test for this machine"; exit 2; }
 [ -f missing ] && while IFS= read -r line; do result "$line" failed; done < missing
 [ $failed -eq 0 ] && echo "=== $LABEL: all good" && exit 0
 echo "=== $LABEL: $failed failed"

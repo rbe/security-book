@@ -71,6 +71,11 @@ installation without internet follows the K3s manual and was not played through 
 so. Extract the YAML from the chapter and run it again after every change. Show what a pod with
 too many rights reaches only in the reader's own lab.
 
+## Tests
+- `lab.sh`: the installation of K3s without internet, all files of the chapter, who reaches whom
+  before and after the rules, the levels of Pod Security, the roles of the exercise. Not covered:
+  the service mesh with Istio, more than one computer, the commands on the Proxmox host.
+
 ## New terms
 Kubernetes, Cluster (cluster), Pod (pod), NetworkPolicy (network policy), Service Mesh (service
 mesh), Dienstkonto (service account), Pod Security Standards (pod security standards),

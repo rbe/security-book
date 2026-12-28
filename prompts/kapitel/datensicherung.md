@@ -83,6 +83,11 @@ checksums and timed.
 - Chapter @ueberwachen brings the messages of the backup to a person. Chapter @reagieren has the restores in
   its yearly plan.
 
+## Tests
+- `lab.sh`: the read-only access, both scripts, the way back with checksums, the empty folder, and
+  that "tresor" cannot delete on "fern". The firewall fw stands between LAN and DMZ. Not covered:
+  Proxmox VE (vzdump, qmrestore), dumps of databases, cron, a copy to another place.
+
 ## New terms
 Nur-Hinzufügen (append-only).
 

@@ -105,6 +105,12 @@ button on the page itself.
 - Web application firewall and virus scanner get one line each, because the roadmap plans a chapter on
   the web proxy.
 
+## Tests
+- `debian.sh`: the short examples in Python, the table of the exercise with "testseite.py" and the
+  tables about XSS, CSRF, frames and cookies, all in Chromium. Not covered: Firefox (Debian has no
+  driver for it), Safari, DOMPurify and setHTML, XML references, pickle, redirects to internal
+  addresses, Juice Shop.
+
 ## New terms
 Eingabeprüfung (input validation), Ausgabeumwandlung (output encoding), Bereinigung (sanitization),
 Befehlsinjektion (command injection), Prompt Injection, SameSite, HttpOnly, Content Security Policy (CSP),

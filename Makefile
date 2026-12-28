@@ -21,9 +21,17 @@ COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_pa
 DEPS     := $(CHAPTERS) chapters/order.txt chapters/glossar/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
 
 PDF      := $(RUN) pandoc $(COMMON) --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.tex
+# The tests run in a container of their own, which holds the virtual machines and may change its own
+# network. build/lab keeps what takes long: disks and downloads. PODMAN_OPTIONS adds options, for
+# example the certificate of a proxy.
+TESTS    := $(foreach label,$(LABELS),$(if $(wildcard chapters/$(label)/tests/debian.sh chapters/$(label)/tests/lab.sh),$(label)))
+LABEL    ?= $(TESTS)
+OPENBSD  ?= 8.0
+LAB      := localhost/$(NAME)-lab:$(firstword $(shell cksum < tools/lab/Containerfile))
+
 MARKS    := grep -nE '\[PRÜFEN' $(CHAPTERS)
 
-.PHONY: all image html docx odt pdf parts check open-marks diagrams glossary release clean help
+.PHONY: all image html docx odt pdf parts check test open-marks diagrams glossary release clean help
 .DELETE_ON_ERROR:
 
 all: html docx odt pdf parts  ## Build all four formats, and one PDF per part
@@ -61,6 +69,15 @@ check: image                  ## Check the order of chapters, sources, images an
 	  for svg in $(IMAGES); do rsvg-convert "$$svg" >/dev/null || { echo "Broken SVG: $$svg"; fail=1; }; done; \
 	  exit $$fail'
 
+test:                         ## Run the tests of the chapters: all, or LABEL="vpn nmap"
+	@podman image exists $(LAB) || podman build -t $(LAB) - < tools/lab/Containerfile
+	@mkdir -p $(OUT)/lab
+	@failed=; for label in $(LABEL); do \
+	  podman run --rm --init --privileged $(PODMAN_OPTIONS) -v "$(CURDIR)":/book:ro -v "$(CURDIR)/$(OUT)/lab":/cache \
+	    $(LAB) /book/tools/lab/run.sh "$$label" $(OPENBSD) || failed="$$failed $$label"; \
+	done; \
+	[ -z "$$failed" ] || { echo "Failed:$$failed"; exit 1; }
+
 open-marks:                   ## List open [PRÜFEN] marks
 	@$(MARKS) || echo "No open marks"
 
@@ -74,7 +91,7 @@ release: check                ## Like all, but stops at open [PRÜFEN] marks
 	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi
 	$(MAKE) all
 
-clean:                        ## Delete the results
+clean:                        ## Delete the results, and the disks of the tests
 	rm -rf $(OUT)
 
 help:                         ## This overview

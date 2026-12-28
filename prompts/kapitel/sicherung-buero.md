@@ -72,6 +72,16 @@ good version, restore it and prove it with checksums.
   change of disks and online storage were not tried; say so.
 - A copy that nobody can delete belongs to chapter @datensicherung. Here the disk in the cupboard does that job.
 
+## Tests
+- `debian.sh`: the share that only the NAS can read, and the restic commands from the first copy to
+  the way back with checksums. A folder stands for the USB disk. Not covered: Windows and macOS (own
+  files), a real NAS, changing disks, online storage.
+- `windows.ps1`: restic from the first copy to the way back, also for a file that is open, and the
+  folder for the drive letter. A folder stands for the USB disk. Not covered: installing with
+  winget, online storage, a share on a Windows server.
+- `macos.sh`: installing restic with Homebrew, and restic from the first copy to the way back. A
+  folder stands for the USB disk. Not covered: online storage.
+
 ## New terms
 3-2-1-Regel (3-2-1 rule), RPO (recovery point objective), RTO (recovery time objective),
 Deduplizierung (deduplication), Rücksicherung (restore), RAID (redundant array of independent

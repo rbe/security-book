@@ -122,6 +122,11 @@ D is a table with proof and date; empty fields go to the list of risks from chap
 - The outputs in sections @angriffe-auf-den-weg and @angriffe-auf-programme come from own runs
   under Linux.
 
+## Tests
+- `debian.sh`: the output for the neighbour table and for the program with the too small buffer, and
+  that the corrected line does not fail. Not covered: everything else. The chapter explains attacks,
+  this test does not carry any out.
+
 ## New terms
 Zero-Day-Lücke (zero-day), Social Engineering (social engineering), Schadsoftware (malware),
 Erpressungssoftware (ransomware), ClickFix, Brute Force (brute force), Password Spraying

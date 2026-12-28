@@ -152,13 +152,14 @@ The files in `prompts/`, the plan included, use the same labels.
 - Names of technical terms follow the next section.
 
 **Files**
-- Everything of a chapter (content, images, scripts) lies in its folder.
+- Everything of a chapter (content, images, scripts, tests) lies in its folder.
 - File names, folders, comments and messages in scripts and in the Makefile are in
   English, except that chapter names, figure names and the book's own words stay German.
 - Change generated files at their source: figures in `diagrams.py`, chapter @glossar in
   `glossary.txt`, `intro.md` or `self-test.md`.
 - Change a term everywhere: text, figures, glossary, plan.
-- Keep keys, addresses of real systems and test workflows out of the repository.
+- Keep keys, passwords of real accounts, addresses of real systems and test workflows out of the
+  repository. A test makes its own keys while it runs.
 
 ## The idea that runs through the book
 A measure without proof is a hope. Every measure ends with a proof (*Nachweis*), the
@@ -222,11 +223,14 @@ office, without the lab.
 ### Reference versions and how to test
 | System | Version (December 2026) | Tests |
 |---|---|---|
-| OpenBSD | 8.0 | pf, httpd, WireGuard, anchors, VLANs, CARP and pfsync in virtual machines, scanned with nmap from every zone |
+| OpenBSD | 8.0 | `lab.sh`: pf, httpd, WireGuard, anchors, VLANs, CARP and pfsync in virtual machines, scanned with nmap from every zone |
 | Proxmox VE | 9.3 | the `qm` commands, inside a virtual machine |
-| Debian | 13 | everything on Linux, in a copy of the lab network |
-| Windows | 11 (25H2) and Server 2025 | GitHub's test machines. A temporary workflow is allowed; remove it afterwards |
-| macOS | 26 | the same |
+| Debian | 13 | `debian.sh` and `lab.sh`: everything on Linux, in a copy of the lab network |
+| Windows | 11 (25H2) and Server 2025 | `windows.ps1` on GitHub's test machines. A temporary workflow is allowed; remove it afterwards |
+| macOS | 26 | `macos.sh`, the same |
+
+Every chapter whose setup can be tested has its tests in `chapters/LABEL/tests/`. Step 2 says how
+they run.
 
 ## The rule matrix (planned in @firewalls-planen, built in @pf-einrichten, extended later)
 | No. | From | To | Allowed |
@@ -373,12 +377,14 @@ chapters/LABEL/
   content/LABEL.md      the text
   images/*.svg          the figures
   scripts/diagrams.py   draws the figures of this chapter
+  tests/                debian.sh, lab.sh, windows.ps1, macos.sh: the tests, named after the machine
 chapters/glossar/scripts/
   glossary.txt, glossary.py, intro.md, self-test.md
 tools/                  shared: svg.py, check.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
+tools/lab/              what the tests share: container image, virtual machines, checks
 prompts/                the prompts, and the plan in buchplan.md
-build/                  results, not in Git
+build/                  results, and in build/lab/ the disks of the tests, not in Git
 ```
 `.gitignore`: `build/`, `__pycache__/`, `*.ppm`.
 
@@ -401,6 +407,7 @@ recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommende
 | `docx`, `odt` | with the style templates `tools/reference.*` |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
+| `test` | runs the tests of all chapters, or of those in `LABEL="vpn nmap"`; `OPENBSD=8.1` tries another version |
 | `open-marks` | lists open `[PRÜFEN` marks |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
@@ -464,9 +471,39 @@ Stops with a list of everything that is out of order:
 - an image that is missing, or that no text shows
 - an outline in `kapitel/LABEL.md` that names other sections than the chapter, or in another order
 - a learning goal, prerequisites or a source that `kapitel/LABEL.md` does not have word for word
+- a test that does not say what it proves, a helper that no test uses, and a test that is missing
+  in `kapitel/LABEL.md`, or the other way round
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
+
+## The tests
+A test does what the chapter tells the reader and compares the result with what the chapter
+promises. It takes commands, files and tables out of the chapter's own code blocks instead of
+repeating them, so that a change in the text is tested too. It starts with a comment `Proves: ...`
+and, where needed, `Not covered: ...`.
+
+`make test` starts `tools/lab/run.sh LABEL` in a container per chapter: Debian 13 with all programs,
+`--privileged`, the repository read-only at `/book`, and `build/lab` at `/cache` for disks and
+downloads. The container has two kinds of machines:
+- `debian.sh`: every computer is a set of Linux namespaces on a bridge, with its own addresses and
+  file system. `start_office` builds the office network.
+- `lab.sh`: OpenBSD runs in QEMU, installed without help from the signed image of the official mirror
+  and checked with `signify`. `start_lab` builds the lab with `fw` and the namespaces `admin`, `gast`
+  and `web`. A Debian machine `server` runs in QEMU where a test needs systemd or containers.
+  KVM is used if it is there.
+
+`windows.ps1` and `macos.sh` run on a machine that is thrown away afterwards, with
+`tools/lab/run.ps1 -Label LABEL -Throwaway` and `tools/lab/run.sh LABEL --throwaway`. Without the
+switch they refuse, because they change accounts and firewall settings.
+
+| File | Holds |
+|---|---|
+| `check.sh`, `check.ps1` | `is`, `has`, `works`, `fails`, `wait_for`; `block 'text'` prints the code block that holds the text, `commands` its commands without prompt and output, `table` the rows of a table |
+| `machines.sh` | the namespaces: `machine`, `on NAME COMMAND`, `put`, services such as Samba |
+| `vm.sh`, `install.conf`, `install.exp` | the virtual machines, and the installation of OpenBSD |
+
+A missing or ambiguous block and a test without a single check count as failures.
 
 ## Glossary generator
 `glossary.txt` has one term per line: `chapter label|German|English|explanation`, and `|everyday`
@@ -481,14 +518,16 @@ list "Neue Begriffe" of its chapter, or the other way round.
 2. `make check` reports nothing, and it does report a broken link, an uncited source and an
    edited figure when you put them in as a test.
 3. You looked at several PDF pages: no command, table or heading runs over the margin.
-4. No file from `build/` and no test image is in Git.
+4. `make test LABEL=pf-einrichten` fails when you change a rule in the chapter as a trial.
+5. No file from `build/` and no test image is in Git.
 
 # Step 3: the chapters
 
 Write chapter `[LABEL]` in German from `kapitel/LABEL.md`. Draw its figures with
 `chapters/LABEL/scripts/diagrams.py` and `tools/svg.py`. Add its terms to `glossary.txt`,
 each with one German sentence that a newcomer understands without the chapter.
-Run the commands while you write, and mark what you could not run.
+Write its tests from the section **Tests** of the file, run them while you write, and mark what you
+could not run.
 
 ## Order and subagents
 - Write chapter @risiken yourself first and show it to me. After my approval, it is the model for
@@ -514,6 +553,7 @@ Run the commands while you write, and mark what you could not run.
 - **Exercise**: the parts are printed with their titles and minutes. The text above them says
   what the titles do not.
 - **Take care** lists mistakes to avoid and facts that are easy to get wrong.
+- **Tests**: one entry for each file in `tests/`, with what it proves and what it leaves out.
 - **New terms**: the English word is in brackets where it differs from the German one.
 - **Sources** are those of the first edition, in the order of the chapter. Sources that only the
   prompt needs come with them.
@@ -574,6 +614,7 @@ umfassend überprüfen lässt."
 3. Everything in the chapter file is covered.
 4. The terms under "Neue Begriffe" are the terms in `glossary.txt` for the chapter.
 5. `make check glossary html` runs without an error, and you looked at every figure.
+6. `make test LABEL=LABEL` reports no failure, and the box "Zum Stand" says what the tests leave out.
 
 **Report also**
 - which commands you ran on which system, and which you only took from sources
@@ -623,8 +664,8 @@ it, and the text says openly what was not checked.
    web, OpenBSD, Proxmox, Windows, macOS, special hardware, or a person.
 2. Resolve them one by one: check, correct the text where it is wrong, then remove the mark.
    Remove a mark only after you read the original source or ran the example.
-3. Run every example of the firewall chapters that has not run in its present form, not only
-   the marked ones, because the rule set carries the rest of the book.
+3. Run `make test`, and the tests for Windows and macOS on machines that are thrown away. Then run by
+   hand what the tests leave out and what has not run in its present form.
 4. Ask me about every mark that you cannot resolve, once and all together, with a
    recommendation for each.
 

@@ -53,6 +53,15 @@ device with and without an exception.
 Run Windows and macOS commands on real systems or mark them. State that the effect was not
 measured from a second machine if it was not.
 
+## Tests
+- `debian.sh`: ufw as printed, measured from three places, and the three attempts of the exercise.
+  Not covered: Windows and macOS (own files), a restart.
+- `windows.ps1`: the commands for the Windows firewall and what they set. Not covered: the effect of
+  the rules, measured from a second computer.
+- `macos.sh`: the commands of the Application Firewall, and that blocking a program that is not in
+  the list has no effect and reports no error. Not covered: the effect, measured from a second
+  computer.
+
 ## New terms
 Host-Firewall (host-based firewall), Profil (firewall profile), Gruppenrichtlinie (Group
 Policy), Laterale Bewegung (lateral movement).

@@ -71,6 +71,18 @@ pflog is not sent along by `syslogd`; say so and close the gap openly in section
 path, restart the firewall and trigger the alarm again. A line in `/etc/rc.local` did not
 survive the restart in the test. Chapter @angriffe-simulieren checks this path and uses a missing forwarding
 as its example finding.
+The rule set of `fw` stops a port scan from `admin` before Suricata sees it. For the attempt, load
+one more rule from `admin` to `web` into memory only, and load the right file again afterwards.
+
+## Tests
+- `lab.sh`: the log zone with its rules, central collection, both rules for Suricata, the whole way
+  of one alarm from a blocked packet to a mailbox, the daily report. The log forwarding on fw is
+  started by cron, as printed. Not covered: Wazuh, Zeek, a mail provider, the commands on the
+  Proxmox host, a restart of fw.
+- `windows.ps1`: a failed login appears under number 4625, a successful one under 4624. Not covered:
+  everything else in the chapter, see lab.sh.
+- `macos.sh`: a failed login appears in the unified log, only with --info and under "sshd-session".
+  Not covered: everything else in the chapter, see lab.sh.
 
 ## New terms
 Protokollierung (logging), Angriffserkennung (intrusion detection, IDS),

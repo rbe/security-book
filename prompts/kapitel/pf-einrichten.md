@@ -89,6 +89,11 @@ line in section @vom-labor-zum-echten-anschluss, except the IPv6 rules and rules
 networks inside one machine; `ntpd` and `cron` were not part of that test. Validation and blocking in `unbound` ran on OpenBSD
 8.0 with an own signed zone.
 
+## Tests
+- `lab.sh`: the rule set and every field of the proof table, the lifeline, parts B to D of the
+  exercise, the rules for the way into the internet, IPv6, validation and blocking in unbound. Not
+  covered: a real internet line, ntpd, cron, dnssec.works, a filtering DNS provider.
+
 ## New terms
 Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table),
 Antispoofing (antispoofing), Adressfälschung (spoofing), uRPF (unicast reverse path

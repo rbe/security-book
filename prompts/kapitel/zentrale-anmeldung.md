@@ -75,6 +75,12 @@ the domain.
   13, three machines in containers. Windows, LAPS and Entra come from Microsoft's documentation; say
   that they were not tried.
 
+## Tests
+- `debian.sh`: the domain with Samba, password rules, Protected Users, joining with an account that
+  can do nothing else, who may log in where, the back door with SSH keys and how it is closed, the
+  emergency account, the backup, both messages in the log. Not covered: Windows, LAPS, Entra ID,
+  Proxmox VE, a restart, loginctl.
+
 ## New terms
 LAPS (Local Administrator Password Solution), Verzeichnisdienst (directory service), Domäne
 (domain), Domänencontroller (domain controller), Active Directory (Active Directory, AD),

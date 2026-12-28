@@ -75,6 +75,12 @@ Say at the end of the chapter what was tested. In the first edition:
 - The share ran with Samba 4.22 on Debian 13.
 - Workplaces, phones, email and outside accounts belong to chapter @arbeitsplaetze.
 
+## Tests
+- `debian.sh`: the SSH settings, locking an account, the nftables file and the order of its rules,
+  the share with group rights and closing a project, the zones of firewalld. Not covered: Lynis
+  scores (they differ with every machine), restarts, disk encryption. "admin" stands for the
+  management network, "web" for every other one.
+
 ## New terms
 nftables, Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least
 privilege), Rechteausweitung (privilege escalation), Setgid (setgid).

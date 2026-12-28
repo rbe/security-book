@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzverkehr-analysieren, @nmap, @pf-betreiben und @systeme-haerten. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt @daten-die-du-nebenbei-siehst, denn Überwachung betrifft immer auch Menschen.
 
-> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Ubuntu 24.04. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt.
+> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit den Versionen 7.0.3 und 7.0.10 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Debian 13. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt.
 
 ## Die Warnung, die niemand sah
 

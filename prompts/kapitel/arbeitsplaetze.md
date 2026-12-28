@@ -108,6 +108,15 @@ Say at the end of the chapter what was tested. In the first edition:
   No phone was set up.
 - No legal advice: agreements about private phones touch labour law and data protection.
 
+## Tests
+- `windows.ps1`: the measurements, a second account for administration, the test file for the virus
+  protection with and without an exclusion, the rule for Office in the settings, BitLocker with a
+  recovery key on a virtual disk. Not covered: the Office rule with a real macro, Windows Home,
+  administrator protection. A Windows Server does not have BitLocker until it is installed: those
+  checks are left out there.
+- `macos.sh`: the four commands for the Mac, and taking the rights of an administrator away. Not
+  covered: switching on FileVault, "fdesetup changerecovery", phones.
+
 ## New terms
 Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC
 (Domain-based Message Authentication, Reporting and Conformance), BYOD (bring your own device),

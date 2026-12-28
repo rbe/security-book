@@ -112,6 +112,10 @@ the EU Digital Omnibus (national DSFA lists), the list and the versions of the S
 blocks, and whether the SDM covers Grundschutz++ by now. Keep the licence notes for the SDM and
 the catalogue. Say which standards were available only as a description (ISO).
 
+## Tests
+- `debian.sh`: the two queries of the BSI catalogue Grundschutz++ with jq. If the first check fails,
+  the BSI has moved or changed the catalogue: look at the chapter again.
+
 ## New terms
 NIS-2 (NIS 2 Directive), Grundschutz++, IT-Grundschutz, Datenschutz-Folgenabschätzung (data
 protection impact assessment, DPIA), Schwellwertanalyse (threshold analysis), SDM-Würfel (SDM

@@ -51,6 +51,10 @@ The reader's own network, at home or in the office, with the permission from cha
 ## Take care
 The view from the other side (a capture of a scan) is in chapter @netzverkehr-analysieren.
 
+## Tests
+- `debian.sh`: every scan of the chapter in a copy of the office network, and the comparison with
+  ndiff. Not covered: makers behind hardware addresses, printers and other sensitive devices.
+
 ## New terms
 Hosterkennung (host discovery), Portscan (port scan), SYN-Scan (SYN scan), Versionserkennung
 (version detection), Betriebssystemerkennung (OS detection), Nmap Scripting Engine (NSE),
