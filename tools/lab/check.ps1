@@ -40,7 +40,7 @@ function Commands([string]$Text) {
     if ($blocks.Count -ne 1) { Write-Result "one code block contains: $Text" $false "found: $($blocks.Count)"; return '' }
     $more = $false
     $typed = foreach ($line in $blocks[0] -split '\r?\n') {
-        if ($line -match '^PS> ') { $line = $line.Substring(5) } elseif (-not $more) { continue }
+        if ($line -match '^PS> ') { $line = $line.Substring(4) } elseif (-not $more) { continue }
         $more = $line -match '[|`,+]\s*$'
         $line
     }

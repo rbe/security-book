@@ -4,6 +4,7 @@
 param([Parameter(Mandatory)][string]$Label, [switch]$Throwaway)
 
 if (-not $Throwaway) { throw 'This test changes the computer. Use one that you throw away, and add -Throwaway.' }
+$ErrorActionPreference = 'Continue'
 $Book = Split-Path (Split-Path $PSScriptRoot)
 $Chapter = "$Book/chapters/$Label/content/$Label.md"
 . "$PSScriptRoot/check.ps1"
