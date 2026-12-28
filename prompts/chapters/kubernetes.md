@@ -30,9 +30,9 @@ Nobody made a mistake; nobody set anything.
     K3s with its image archive, one nginx image that plays all three services.
   - Schritt 3: Umziehen und starten
   - Schritt 4: Drei Dienste
-    Print `dienste.yaml` in full: `pdf`, `buchhaltung`, `webshop`.
+    Print `services.yaml` in full: `pdf`, `accounting`, `webshop`.
 - Wer darf wen erreichen?
-  Measure, then print `regeln.yaml` in full: block all, allow DNS, allow the one way on both
+  Measure, then print `rules.yaml` in full: block all, allow DNS, allow the one way on both
   ends.
   - Angenommen heißt nicht durchgesetzt
     It happened to us: without `ipset` K3s skipped the controller, accepted the rules and

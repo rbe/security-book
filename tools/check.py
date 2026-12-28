@@ -126,7 +126,7 @@ def check_translation(label, english, german):
     if [section_label(name) for name in sections(english, "en")] != [section_label(name) for name in sections(german, "de")]:
         problems.append(f"{label}: the German sections differ from the English ones. "
                         "A German heading names the English label: ## Titel {#english-label}")
-    code = [[block for block in re.findall(r"^```.*?^```", text, re.M | re.S) if not block.startswith("```text")]
+    code = [[block for block, language in re.findall(r"^((?:> | +)?```(\w*).*?^(?:> | +)?```$)", text, re.M | re.S) if language != "text"]
             for text in (english, german)]
     if code[0] != code[1]:
         problems.append(f"{label}: the code in the German chapter differs from the English one")

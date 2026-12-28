@@ -4,7 +4,7 @@
 accel="-accel tcg,thread=multi"
 [ -w /dev/kvm ] && accel="-accel kvm -cpu host"
 KEY=$CACHE/ssh-key
-SSH="ssh -q -i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5"
+SSH="ssh -q -i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=20"  # without KVM the machines answer slowly
 
 fetch() {  # fetch URL FILE: downloads into the cache
     [ -f "$2" ] || { curl -fsSL -o "$2.part" "$1" && mv "$2.part" "$2"; }
@@ -130,7 +130,7 @@ start_fw() {  # start_fw [fw2|clients]: a firewall in the state right after its 
 
 start_lab() {  # fw and the three Debian computers of chapter "lab"
     machine admin vmbr10 10.10.10.10/24 10.10.10.1
-    machine gast vmbr20 10.10.20.10/24 10.10.20.1
+    machine guest vmbr20 10.10.20.10/24 10.10.20.1
     machine web vmbr30 10.10.30.10/24 10.10.30.1
     # shellcheck disable=SC2119
     start_fw
@@ -215,7 +215,7 @@ rules() {  # rules TEXT: checks the rule set from standard input, loads it on fw
 
 lab_rules() {  # the rule set of chapter "setting-up-pf", with forwarding
     fw sysctl -q net.inet.ip.forwarding=1
-    block '# Plan: Regelmatrix aus Kapitel @planning-firewalls' setting-up-pf
+    block '# Plan: rule matrix from chapter @planning-firewalls' setting-up-pf
 }
 
 prove() {  # prove FROM TO ADDRESS PORT EXPECTED: one field of a proof table
@@ -228,7 +228,7 @@ proof_table() {  # every field of the proof table in chapter "setting-up-pf"
         case $to in
             fw) address=$(on "$from" sh -c "ip route | awk '/default/ { print \$3 }'") ;;
             admin) address=10.10.10.10 ;;
-            gast) address=10.10.20.10 ;;
+            guest) address=10.10.20.10 ;;
             web) address=10.10.30.10 ;;
         esac
         prove "$from" "$to" "$address" 22 "$ssh"

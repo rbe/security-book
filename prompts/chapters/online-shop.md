@@ -42,7 +42,7 @@ second example company and appears only here.
   meldet Bestellungen. Namen bekommt er nie zu sehen.“
 
 ## Exercise
-On `web`, with the two users `kartei` and `shop`. The reader plays the burglar who owns the
+On `web`, with the two users `registry` and `shop`. The reader plays the burglar who owns the
 shop.
 
 - Teil A: Entwerfen (30 Minuten)

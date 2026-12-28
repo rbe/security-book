@@ -21,7 +21,7 @@ cost nothing, and a way back.
   - Virtuelle Maschine oder Container?
     And why vulnerable apps run in a VM.
 - Der Aufbau
-  Keep the label `das-labor-aufbau`; many chapters use it. Six steps on Proxmox VE. Commands
+  Keep the label `das-lab-aufbau`; many chapters use it. Six steps on Proxmox VE. Commands
   with `qm`.
   - Schritt 1: Drei Netze ohne Ausgang
     IPv6 switched off on the host.
@@ -35,7 +35,7 @@ cost nothing, and a way back.
   - Schritt 6: Der Weg zurück
     Snapshots.
   - Ab Kapitel @central-login: ein Arbeitsplatz mit Browser
-    The optional fifth machine `buero`. It is installed on `vmbr0` and then moved to the LAN.
+    The optional fifth machine `office`. It is installed on `vmbr0` and then moved to the LAN.
 - Die Trennung nachweisen
   Three pings with a counter-check, and a look at the bridges from the host.
   - Wenn etwas nicht stimmt

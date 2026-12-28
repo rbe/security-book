@@ -62,7 +62,7 @@ with the same weak password. Whoever had it on the first had the other two for f
   „Dasselbe System vor und nach der Härtung. Kein einzelner Schritt ist groß, die Summe schon.“
 
 ## Exercise
-Part E uses nftables on `gast` and tests from two zones, predicts the rule order, and fills the
+Part E uses nftables on `guest` and tests from two zones, predicts the rule order, and fills the
 diagonal of the rule matrix.
 
 - Teil A: Messen (20 Minuten)

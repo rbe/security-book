@@ -178,7 +178,7 @@ Für die DMZ schreibt das auch das BSI vor [3]. Für alle anderen Zonen ist es e
 
 Irgendwann muss der Webserver doch nach innen. Prüfe dann drei Auswege, in dieser Reihenfolge:
 
-1. **Umdrehen.** Die sichere Seite holt ab. So arbeitet die Datensicherung in Kapitel @server-backup: `tresor` holt die Daten, und `web` hat keinen Weg zu ihm.
+1. **Umdrehen.** Die sichere Seite holt ab. So arbeitet die Datensicherung in Kapitel @server-backup: `vault` holt die Daten, und `web` hat keinen Weg zu ihm.
 2. **Dazwischenstellen.** Eine Vermittlung steht in einer eigenen Zone, und beide Seiten verbinden sich nur mit ihr. So arbeitet die Sammelstelle für Protokolle in Kapitel @monitoring. Umdrehen wäre hier schlechter: Was zwischen zwei Abholungen geschieht, könnte ein Einbrecher vorher löschen.
 3. **Eng erlauben.** Eine Quelle, ein Ziel, ein Port, dazu Begründung, Ablaufdatum und ein Alarm. Beispiel: Eine Webanwendung braucht ihre Datenbank. Dann steht die Datenbank in einer eigenen Zone und nicht bei den Arbeitsplätzen.
 
@@ -273,13 +273,13 @@ Jedes Feld der Matrix ist eine Behauptung, und du weißt schon, wie man sie prü
 |---|---|---|---|
 | `admin` | `fw` `10.10.10.1` | 22 | open |
 | `admin` | `web` | 22, 3000 | open |
-| `admin` | `gast` | 22 | filtered |
-| `gast` | `web` | 3000 | open |
-| `gast` | `web` | 22 | filtered |
-| `gast` | `admin` | 22 | filtered |
-| `gast` | `fw` `10.10.20.1` | 22 | filtered |
+| `admin` | `guest` | 22 | filtered |
+| `guest` | `web` | 3000 | open |
+| `guest` | `web` | 22 | filtered |
+| `guest` | `admin` | 22 | filtered |
+| `guest` | `fw` `10.10.20.1` | 22 | filtered |
 | `web` | `admin` | 22 | filtered |
-| `web` | `gast` | 22 | filtered |
+| `web` | `guest` | 22 | filtered |
 | `web` | `fw` `10.10.30.1` | 22 | filtered |
 
 Diese Tabelle ist der wertvollste Teil des Plans. Wer sie *vorher* schreibt, prüft später gegen die Absicht. Wer erst scannt und dann überlegt, findet zu jedem Ergebnis eine Erklärung.
@@ -322,7 +322,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 ## Übung: Deine Regelmatrix {#exercise-your-rule-matrix}
 
-**Teil A: Labor (20 Minuten).** Übernimm die Matrix aus Abschnitt @from-the-need-to-the-rule-matrix und ergänze eine Anforderung: Vom LAN aus soll `gast` per SSH verwaltet werden können. Passe Matrix, Begründung und Nachweistabelle an.
+**Teil A: Labor (20 Minuten).** Übernimm die Matrix aus Abschnitt @from-the-need-to-the-rule-matrix und ergänze eine Anforderung: Vom LAN aus soll `guest` per SSH verwaltet werden können. Passe Matrix, Begründung und Nachweistabelle an.
 
 **Teil B: Dein Netz (60 Minuten).** Plane die Zonen für dein eigenes Netz, dein Büro oder das Planungsbüro. Verwende dein Bestandsverzeichnis aus Kapitel @nmap. Beginne mit den acht Zonen und streiche, was du nicht brauchst oder nicht pflegen kannst, jeweils mit einem Satz Begründung. Die Firewall bekommt eine eigene Spalte.
 
@@ -335,7 +335,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil A:** Neu ist Regel 6, vom LAN zum Gastnetz, TCP 22. In der Nachweistabelle wird aus `filtered` bei `admin` nach `gast` ein `open`. Überlege, ob die Regel für das ganze Gastnetz oder nur für die eine Adresse gelten soll. Die engere Fassung ist die bessere.
+**Teil A:** Neu ist Regel 6, vom LAN zum Gastnetz, TCP 22. In der Nachweistabelle wird aus `filtered` bei `admin` nach `guest` ein `open`. Überlege, ob die Regel für das ganze Gastnetz oder nur für die eine Adresse gelten soll. Die engere Fassung ist die bessere.
 
 **Teil C:** Erreicht der rote Punkt die Datensicherung, brauchst du für sie eine eigene Zone oder einen Rechner, der selbst holt. Einträge ohne Ausweg sind meist solche, die schon immer da waren. Frag, wer sie verlangt hat.
 

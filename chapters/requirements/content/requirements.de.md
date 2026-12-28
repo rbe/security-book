@@ -69,7 +69,7 @@ Schön klingt das nicht, aber es lässt sich lesen: `BER` ist die Praktik *Berec
 | **SOLLTE** | zu erfüllen; wer dauerhaft abweicht, bewertet und begründet das Risiko | 637 |
 | **KANN** | freiwillig | 227 |
 
-Dazu trägt jede Anforderung ein *Sicherheitsniveau*: `normal-SdT` für den Stand der Technik bei normalem Schutzbedarf (784 Anforderungen) oder `erhöht` für mehr (230). Die Einstufung kennst du aus Abschnitt @what-to-protect-the-security-goals: Bei hohem Schutzbedarf verlangt die Methode zusätzlich eine eigene Risikobetrachtung.
+Dazu trägt jede Anforderung ein *Sicherheitsniveau*: `normal-SdT` für den Stand der Technik bei normalem Schutzbedarf (784 Anforderungen) oder `erhöht` für mehr (230). Die Einstufung kennst du aus Abschnitt @what-to-protect-the-security-objectives: Bei hohem Schutzbedarf verlangt die Methode zusätzlich eine eigene Risikobetrachtung.
 
 Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste für ein einzelnes Thema ist er ausgezeichnet. Lies zuerst das Kapitel in diesem Buch und gehe danach die passende Gruppe durch, erst MUSS, dann SOLLTE:
 
@@ -97,10 +97,10 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL (Open Security Controls Assessment Language), die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
 
 ```console
-$ curl -o katalog.json 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/main/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json'
+$ curl -o catalog.json 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/main/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json'
 $ jq -r '.. | objects
     | select(any(.props[]?; .name=="label" and (.value | startswith("NOT.4."))))
-    | (.props[] | select(.name=="label").value) + "  " + .title' katalog.json
+    | (.props[] | select(.name=="label").value) + "  " + .title' catalog.json
 NOT.4.1  Dokumentation der Quellen
 NOT.4.2  Sicherung des Systems
 NOT.4.3  Sicherung der Anwendung
@@ -112,7 +112,7 @@ Den Wortlaut einer einzelnen Anforderung bekommst du so:
 ```console
 $ jq -r '.. | objects
     | select(any(.props[]?; .name=="label" and .value=="NOT.4.6.1"))
-    | .parts[0].prose' katalog.json
+    | .parts[0].prose' catalog.json
 Notfallplanung SOLLTE die Datensicherung getrennt von den Originaldaten platzieren.
 ```
 

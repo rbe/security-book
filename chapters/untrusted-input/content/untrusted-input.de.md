@@ -42,7 +42,7 @@ Eine strenge Prüfung ersetzt die anderen nicht. „O'Brien“ ist ein richtiger
 
 ## Injection hat viele Sprachen {#injection-speaks-many-languages}
 
-Das Muster ist überall gleich, nur die Sprache wechselt. Die meisten Beispiele stammen aus einer kleinen Testumgebung. Der eingeschleuste Teil tut darin absichtlich nichts Schlimmeres, als „Hallo von fremd“ zu sagen.
+Das Muster ist überall gleich, nur die Sprache wechselt. Die meisten Beispiele stammen aus einer kleinen Testumgebung. Der eingeschleuste Teil tut darin absichtlich nichts Schlimmeres, als „Hello from a stranger“ zu sagen.
 
 ### Datenbanken: SQL und Verwandte
 
@@ -53,10 +53,10 @@ Den Grundfall und seine Lösung, die Platzhalter, zeigt Kapitel @owasp. Drei Ste
 - **Datenbanken ohne SQL.** Manche nehmen statt Text ganze Objekte entgegen. Schickt jemand als Passwort kein Wort, sondern die Bedingung „ungleich leer“, passt sie auf jedes Konto (NoSQL injection). Dagegen hilft, vor der Abfrage zu prüfen, dass wirklich *Text* gekommen ist [2].
 
 ```python
-SPALTEN = {"name", "ort", "umsatz"}
-if spalte not in SPALTEN:
-    raise ValueError("unbekannte Spalte")
-db.execute(f"SELECT name FROM kunden ORDER BY {spalte}")
+COLUMNS = {"name", "city", "sales"}
+if column not in COLUMNS:
+    raise ValueError("unknown column")
+db.execute(f"SELECT name FROM customers ORDER BY {column}")
 ```
 
 ### Kommandozeile
@@ -64,30 +64,30 @@ db.execute(f"SELECT name FROM kunden ORDER BY {spalte}")
 Die Anwendung ruft ein anderes Programm auf, etwa um die Größe eines Plans zu bestimmen. Läuft der Aufruf über eine Shell, gelten deren Sonderzeichen auch in der Eingabe. Das heißt **Befehlsinjektion** (command injection):
 
 ```python
-name = "plan.txt; echo Hallo von fremd"
+name = "plan.txt; echo Hello from a stranger"
 
-# falsch: die Shell liest das Semikolon und startet einen zweiten Befehl
+# wrong: the shell reads the semicolon and starts a second command
 subprocess.run(f"wc -c {name}", shell=True)
 
-# richtig: ohne Shell, jedes Argument einzeln
+# right: without a shell, every argument on its own
 subprocess.run(["wc", "-c", "--", name])
 ```
 
 ```text
-falsch:  10 plan.txt
-         Hallo von fremd
-richtig: wc: 'plan.txt; echo Hallo von fremd': No such file or directory
+wrong:   10 plan.txt
+         Hello from a stranger
+right:   wc: 'plan.txt; echo Hello from a stranger': No such file or directory
 ```
 
 Die beiden Striche `--` haben einen eigenen Zweck. Ein Dateiname wie `--version` ist ohne sie keine Datei, sondern eine Option, und das Programm gehorcht. Nach `--` gilt alles als Name. Fast alle üblichen Kommandozeilenprogramme verstehen das. Noch besser ist, gar kein fremdes Programm zu rufen: Die Größe einer Datei kennt Python selbst [3].
 
 ### Vorlagen
 
-Webseiten entstehen aus Vorlagen mit Lücken: `Hallo {{ name }}`. Wer die Eingabe in die Lücke setzt, ist sicher. Wer sie in die *Vorlage* schreibt, lässt sie ausführen (server-side template injection, SSTI) [4]. Mit der Bibliothek Jinja2 und der Eingabe `{{ 7 * 7 }}`:
+Webseiten entstehen aus Vorlagen mit Lücken: `Hello {{ name }}`. Wer die Eingabe in die Lücke setzt, ist sicher. Wer sie in die *Vorlage* schreibt, lässt sie ausführen (server-side template injection, SSTI) [4]. Mit der Bibliothek Jinja2 und der Eingabe `{{ 7 * 7 }}`:
 
 ```python
-Template("Hallo " + eingabe).render()               # falsch: Hallo 49
-Template("Hallo {{ name }}").render(name=eingabe)   # richtig: Hallo {{ 7 * 7 }}
+Template("Hello " + text).render()                  # wrong: Hello 49
+Template("Hello {{ name }}").render(name=text)      # right: Hello {{ 7 * 7 }}
 ```
 
 Rechnen ist harmlos. Eine Vorlage kann aber oft mehr als rechnen, und dann läuft fremder Code auf dem Server. Typische Stelle: „Gestalten Sie den Text Ihrer Rechnungsmail selbst.“
@@ -112,8 +112,8 @@ Manche Dateiformate enthalten mehr als Daten.
 Der erste Fall ist für dich als Verteidiger besonders unangenehm, weil er deine Beweise trifft. So sah unser Protokoll aus, nachdem sich jemand mit einem Namen aus zwei Zeilen angemeldet hatte:
 
 ```text
-12:35 WARNING Anmeldung fehlgeschlagen: gast
-09:14 INFO Anmeldung erfolgreich: jonas
+12:35 WARNING login failed: guest
+09:14 INFO login succeeded: jonas
 ```
 
 Die zweite Zeile ist erfunden. Nur die Uhrzeit verrät sie. Mit `%r` statt `%s` schreibt Python den Umbruch als `\n` aus, und alles bleibt in einer Zeile.
@@ -131,13 +131,13 @@ HTTP hat kein Gedächtnis. Jede Anfrage steht für sich, und ohne Hilfsmittel m�
 Nach der Anmeldung schickt der Server einmal eine Nummer:
 
 ```text
-Set-Cookie: sitzung=Cz9i...; Path=/
+Set-Cookie: session=Cz9i...; Path=/
 ```
 
 Von da an legt der Browser sie jeder Anfrage an diesen Server bei, von selbst und ungefragt:
 
 ```text
-Cookie: sitzung=Cz9i...
+Cookie: session=Cz9i...
 ```
 
 Der Server schlägt nach, zu wem die Nummer gehört. So entsteht die *Sitzung* aus Abschnitt @the-ten-risks. Aus dieser Einrichtung folgen zwei Gefahren:
@@ -166,26 +166,26 @@ Was ohne `SameSite` gilt, hängt vom Browser ab. Chromium behandelt das Cookie w
 
 ### Der Name kann auch schützen
 
-Eine Schwesteradresse, etwa ein vergessenes Blog unter `blog.buero.example`, darf Cookies für die ganze Domain setzen. In unserem Versuch schob sie der Anwendung unter `shop.buero.example` ein zweites Cookie mit demselben Namen unter, und der Browser schickte beide mit, das fremde dank eines genaueren Pfads zuerst.
+Eine Schwesteradresse, etwa ein vergessenes Blog unter `blog.office.example`, darf Cookies für die ganze Domain setzen. In unserem Versuch schob sie der Anwendung unter `shop.office.example` ein zweites Cookie mit demselben Namen unter, und der Browser schickte beide mit, das fremde dank eines genaueren Pfads zuerst.
 
 Dagegen gibt es Vorsilben. Beginnt der Name mit `__Host-`, nimmt der Browser das Cookie nur an, wenn es `Secure` und `Path=/` hat und *keine* `Domain` nennt. Der Versuch der Schwesteradresse scheiterte damit.
 
 ### So sieht ein gutes Sitzungs-Cookie aus
 
 ```text
-Set-Cookie: __Host-sitzung=Cz9i...; Path=/; Secure; HttpOnly; SameSite=Lax
+Set-Cookie: __Host-session=Cz9i...; Path=/; Secure; HttpOnly; SameSite=Lax
 ```
 
 `Strict` ist noch strenger. Es hat einen Preis: Wer einem Link aus einer Mail in die Anwendung folgt, wirkt dort zunächst abgemeldet. Für Verwaltungsseiten ist das in Ordnung, für einen Kundenbereich eher lästig.
 
 Der Rest geschieht auf dem Server. Diese Regeln stammen aus den Empfehlungen von OWASP [13]:
 
-- Die Nummer ist zufällig und lang, mindestens 64 Bit Zufall, und sagt nichts aus. `sitzung=chefin` oder `sitzung=1042` lässt sich erraten.
+- Die Nummer ist zufällig und lang, mindestens 64 Bit Zufall, und sagt nichts aus. `session=boss` oder `session=1042` lässt sich erraten.
 - Nach der Anmeldung gibt es eine neue Nummer. Sonst könnte jemand der Chefin vorher eine unterschieben und nachher mitbenutzen (session fixation).
 - Abmelden löscht die Sitzung auf dem Server. Nur das Cookie zu löschen, macht die Nummer nicht ungültig.
 - Sitzungen laufen ab: nach 15 bis 30 Minuten ohne Tätigkeit, bei Verwaltungszugängen früher, und spätestens nach vier bis acht Stunden.
 - Die Nummer steht nie in einer Adresse und nie im Protokoll.
-- Im Cookie steht nichts, was über Rechte entscheidet. `rolle=gast` ändert jeder in seinem Browser zu `rolle=chefin`.
+- Im Cookie steht nichts, was über Rechte entscheidet. `role=guest` ändert jeder in seinem Browser zu `role=boss`.
 
 Manche Anwendungen legen den Ausweis statt in ein Cookie in den lokalen Speicher des Browsers (local storage). Den kann jeder Programmcode auf der Seite lesen, und eine Einstellung wie `HttpOnly` gibt es dort nicht. OWASP rät davon ab [13].
 
@@ -267,7 +267,7 @@ Was hält sie auf? Dasselbe Cookie, verschiedene Einstellungen:
 | Formular auf einer Schwesteradresse | **ausgeführt** | **ausgeführt** | gesperrt |
 | Formular auf der eigenen Seite | ausgeführt, wie gewollt | ausgeführt, wie gewollt | ausgeführt, wie gewollt |
 
-`SameSite` meint die ganze Website. `shop.buero.example` und `blog.buero.example` gelten als dieselbe. Wer das Blog übernimmt, kommt an `Strict` vorbei.
+`SameSite` meint die ganze Website. `shop.office.example` und `blog.office.example` gelten als dieselbe. Wer das Blog übernimmt, kommt an `Strict` vorbei.
 
 Deshalb gehören drei Dinge zusammen [17]:
 
@@ -290,10 +290,10 @@ Eine Zeile verbietet das Einbetten: `Content-Security-Policy: frame-ancestors 'n
 Verwandt ist die **offene Weiterleitung** (open redirect). Dieser Link beginnt mit der vertrauten Adresse und endet nach der Anmeldung trotzdem auf einer fremden Seite:
 
 ```text
-https://shop.buero.example/anmelden?weiter=https://fremd.example
+https://shop.office.example/login?next=https://stranger.example
 ```
 
-Das macht Phishing glaubwürdig. Erlaube nur eigene Ziele, am besten aus einer Liste [19]. „Muss mit `/` beginnen“ reicht nicht, denn `//fremd.example` beginnt auch damit und führt nach draußen.
+Das macht Phishing glaubwürdig. Erlaube nur eigene Ziele, am besten aus einer Liste [19]. „Muss mit `/` beginnen“ reicht nicht, denn `//stranger.example` beginnt auch damit und führt nach draußen.
 
 ## Der Server als Bote: SSRF und Pfade {#the-server-as-a-messenger-ssrf-and-paths}
 
@@ -316,11 +316,11 @@ Naheliegend wäre eine Sperrliste. Sie scheiterte in unserem Versuch gleich mehr
 Dreh es um und erlaube nur, was du kennst, wie bei einer Firewall. Die Adresse baut die Anwendung selbst zusammen:
 
 ```python
-ERLAUBT = {"logos.example.org"}
-ziel = urlsplit(eingabe)
-if ziel.scheme != "https" or ziel.hostname not in ERLAUBT:
-    raise ValueError("Ziel nicht erlaubt")
-requests.get(f"https://{ziel.hostname}{ziel.path}", allow_redirects=False, timeout=5)
+ALLOWED = {"logos.example.org"}
+target = urlsplit(text)
+if target.scheme != "https" or target.hostname not in ALLOWED:
+    raise ValueError("target not allowed")
+requests.get(f"https://{target.hostname}{target.path}", allow_redirects=False, timeout=5)
 ```
 
 Müssen beliebige Ziele möglich sein, wird es aufwendig. Dann prüfst du die aufgelöste Adresse und verbindest dich mit *genau dieser*, weil die nächste DNS-Antwort anders lauten kann (DNS rebinding) [20].
@@ -329,13 +329,13 @@ Die zweite Sperre hast du schon gebaut. Nach der Regelmatrix aus Kapitel @planni
 
 ### Ein Dateiname vom Benutzer
 
-`.../plan?datei=grundriss.pdf` liefert eine Datei aus dem Ordner `plaene`. Mit `../geheim.txt` geht es einen Ordner höher. Das ist der **Pfadausbruch** (path traversal). In Python genügt sogar ein vollständiger Pfad wie `/etc/passwd`, weil er den Ordner davor einfach ersetzt.
+`.../plan?file=floorplan.pdf` liefert eine Datei aus dem Ordner `plans`. Mit `../secret.txt` geht es einen Ordner höher. Das ist der **Pfadausbruch** (path traversal). In Python genügt sogar ein vollständiger Pfad wie `/etc/passwd`, weil er den Ordner davor einfach ersetzt.
 
 ```python
-ordner = Path("/srv/plaene").resolve()
-ziel = (ordner / eingabe).resolve()       # loest .. und Verweise auf
-if not ziel.is_relative_to(ordner):
-    raise ValueError("ausserhalb des Ordners")
+folder = Path("/srv/plans").resolve()
+target = (folder / name).resolve()        # resolves .. and links
+if not target.is_relative_to(folder):
+    raise ValueError("outside the folder")
 ```
 
 Wieder ist die einfachere Lösung die bessere: Der Benutzer nennt eine Nummer, und die Anwendung schlägt den Dateinamen nach. Dann prüft sie auch gleich, ob dieser Kunde den Plan sehen darf.
@@ -406,16 +406,16 @@ Und zwei Gewohnheiten helfen auch gegen Fehler, von denen niemand weiß: Öffne 
 
 ## Übung: Eine Seite Stück für Stück absichern
 
-Du startest eine kleine Testseite, der jeder Schutz fehlt, und schaltest einen nach dem anderen ein. Eingeschleust wird nur harmloser Code, der den Titel der Seite ändert. Du brauchst `web`, `admin` und `buero`.
+Du startest eine kleine Testseite, der jeder Schutz fehlt, und schaltest einen nach dem anderen ein. Eingeschleust wird nur harmloser Code, der den Titel der Seite ändert. Du brauchst `web`, `admin` und `office`.
 
 > Die Testseite ist absichtlich unsicher. Sie läuft nur im Labor und nur für diese Übung.
 
-**Teil A: Vorbereiten (20 Minuten).** Speichere das Programm auf `admin` als `testseite.py`. Jedes Wort beim Start schaltet einen Schutz ein:
+**Teil A: Vorbereiten (20 Minuten).** Speichere das Programm auf `admin` als `testpage.py`. Jedes Wort beim Start schaltet einen Schutz ein:
 
 ```python
-# testseite.py: small page without protection. For the lab only!
+# testpage.py: small page without protection. For the lab only!
 # Every word on the command line switches one protection on:
-#   python3 testseite.py escape csp httponly samesite post origin
+#   python3 testpage.py escape csp httponly samesite post origin
 import html, secrets, sys
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -436,42 +436,42 @@ class Page(BaseHTTPRequestHandler):
         self.wfile.write(text.encode())
 
     def logged_in(self):
-        cookie = SimpleCookie(self.headers.get("Cookie", "")).get("sitzung")
+        cookie = SimpleCookie(self.headers.get("Cookie", "")).get("session")
         return cookie is not None and cookie.value in sessions
 
     def approve(self):
         origin = self.headers.get("Origin")
         if not self.logged_in():
-            return self.reply(403, "Nicht angemeldet")
+            return self.reply(403, "Not logged in")
         if "origin" in on and origin != "http://" + self.headers["Host"]:
-            return self.reply(403, "Fremde Herkunft")
+            return self.reply(403, "Foreign origin")
         approvals.append(origin)
-        self.reply(200, f"Freigegeben. Bisher: {len(approvals)}")
+        self.reply(200, f"Approved. So far: {len(approvals)}")
 
     def do_GET(self):
-        if self.path == "/anmelden":
+        if self.path == "/login":
             sessions.add(number := secrets.token_urlsafe(32))
-            cookie = f"sitzung={number}; Path=/"
+            cookie = f"session={number}; Path=/"
             cookie += "; HttpOnly" if "httponly" in on else ""
             cookie += "; SameSite=Lax" if "samesite" in on else ""
             return self.reply(303, "", ("Set-Cookie", cookie), ("Location", "/"))
-        if self.path == "/freigeben":
-            return self.reply(405, "Nur mit POST") if "post" in on else self.approve()
+        if self.path == "/approve":
+            return self.reply(405, "Only with POST") if "post" in on else self.approve()
         if self.path != "/":
-            return self.reply(404, "Nicht gefunden")
+            return self.reply(404, "Not found")
         show = html.escape if "escape" in on else str
         text = (
-            "<!DOCTYPE html><title>Testseite</title>"
-            f"<p>Angemeldet: {'ja' if self.logged_in() else 'nein'}, "
-            f"Freigaben: {len(approvals)}, <a href='/anmelden'>anmelden</a></p>"
-            "<form method='post' action='/freigeben'><button>Freigeben</button></form>"
-            "<form method='post' action='/kommentar'><input name='text' size='70'>"
-            "<button>Senden</button></form>")
+            "<!DOCTYPE html><title>Test page</title>"
+            f"<p>Logged in: {'yes' if self.logged_in() else 'no'},  "
+            f"Approvals: {len(approvals)}, <a href='/login'>log in</a></p>"
+            "<form method='post' action='/approve'><button>Approve</button></form>"
+            "<form method='post' action='/comment'><input name='text' size='70'>"
+            "<button>Send</button></form>")
         self.reply(200, text + "".join(f"<p>{show(c)}</p>" for c in comments))
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode()
-        if self.path == "/freigeben":
+        if self.path == "/approve":
             return self.approve()
         comments.append(parse_qs(body).get("text", [""])[0])
         self.reply(303, "", ("Location", "/"))
@@ -482,37 +482,37 @@ ThreadingHTTPServer(("", 3000), Page).serve_forever()
 Kopiere es auf `web`. Juice Shop macht dort Platz, damit Port 3000 frei wird und du keine Firewallregel ändern musst:
 
 ```console
-$ scp testseite.py 10.10.30.10:
+$ scp testpage.py 10.10.30.10:
 $ ssh 10.10.30.10
 $ podman stop juice
-$ python3 testseite.py
+$ python3 testpage.py
 ```
 
-Jetzt die fremde Seite. Speichere sie auf `buero` in einem leeren Ordner als `fremd.html` und starte dort einen kleinen Webserver:
+Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `stranger.html` und starte dort einen kleinen Webserver:
 
 ```html
 <!DOCTYPE html>
-<title>Gewinnspiel</title>
-<form method="post" action="http://10.10.30.10:3000/freigeben">
-  <button>Gewinn abholen</button>
+<title>Prize draw</title>
+<form method="post" action="http://10.10.30.10:3000/approve">
+  <button>Collect your prize</button>
 </form>
-<a href="http://10.10.30.10:3000/freigeben">Mehr erfahren</a>
+<a href="http://10.10.30.10:3000/approve">Learn more</a>
 ```
 
 ```console
 $ python3 -m http.server 8000
 ```
 
-Die Testseite öffnest du in Firefox unter `http://10.10.30.10:3000`, die fremde unter `http://10.10.10.30:8000/fremd.html`. Nimm für die zweite nicht `localhost`, sonst warnt Firefox vor dem Absenden, und du prüfst die Warnung statt des Schutzes.
+Die Testseite öffnest du in Firefox unter `http://10.10.30.10:3000`, die fremde unter `http://10.10.10.30:8000/stranger.html`. Nimm für die zweite nicht `localhost`, sonst warnt Firefox vor dem Absenden, und du prüfst die Warnung statt des Schutzes.
 
-**Teil B: Ohne Schutz (15 Minuten).** Klicke auf „anmelden“. Probiere dann vier Dinge und achte auf den Titel im Reiter und die Zahl der Freigaben:
+**Teil B: Ohne Schutz (15 Minuten).** Klicke auf „log in“. Probiere dann vier Dinge und achte auf den Titel im Reiter und die Zahl hinter „Approvals“:
 
-1. Kommentar `<script>document.title = 'Hallo von fremd'</script>`
+1. Kommentar `<script>document.title = 'Hello from a stranger'</script>`
 2. Kommentar `<script>document.title = 'Cookie: ' + document.cookie</script>`
-3. auf der fremden Seite der Knopf „Gewinn abholen“
+3. auf der fremden Seite der Knopf „Collect your prize“
 4. auf der fremden Seite der Link „Mehr erfahren“
 
-**Teil C: Schutz für Schutz (40 Minuten).** Beende das Programm mit Strg+C und starte es mit je einem Wort neu: `escape`, `csp`, `httponly`, `samesite`, `origin`, dann `samesite post` zusammen. Melde dich nach jedem Start neu an. Schreibe **vorher** auf, welche der vier Versuche noch gelingen, und prüfe es dann. Die Gegenprobe ist jedes Mal der Knopf „Freigeben“ auf der eigenen Seite: Er muss weiter funktionieren. Starte zum Schluss mit allen sechs Wörtern.
+**Teil C: Schutz für Schutz (40 Minuten).** Beende das Programm mit Strg+C und starte es mit je einem Wort neu: `escape`, `csp`, `httponly`, `samesite`, `origin`, dann `samesite post` zusammen. Melde dich nach jedem Start neu an. Schreibe **vorher** auf, welche der vier Versuche noch gelingen, und prüfe es dann. Die Gegenprobe ist jedes Mal der Knopf „Approve“ auf der eigenen Seite: Er muss weiter funktionieren. Starte zum Schluss mit allen sechs Wörtern.
 
 **Teil D: Cookies ansehen (15 Minuten).** Beende die Testseite, starte Juice Shop mit `podman start juice` und melde dich dort an. Suche im „Web-Speicher“ das Cookie `token`. Welche der drei Einstellungen `Secure`, `HttpOnly` und `SameSite` hat es? Sieh auch im lokalen Speicher nach. Wiederhole das bei einer Anwendung, die ihr im Büro wirklich benutzt.
 
@@ -523,7 +523,7 @@ Die Testseite öffnest du in Firefox unter `http://10.10.30.10:3000`, die fremde
 
 **Teil B und C:** So lief es bei uns, mit Firefox und mit Chromium:
 
-| Schutz | 1. Titel | 2. Cookie | 3. fremder Knopf | 4. fremder Link | „Freigeben“ |
+| Schutz | 1. Titel | 2. Cookie | 3. fremder Knopf | 4. fremder Link | „Approve“ |
 |---|---|---|---|---|---|
 | keiner | geändert | sichtbar | **freigegeben** | **freigegeben** | geht |
 | `escape` | nein | nein | **freigegeben** | **freigegeben** | geht |

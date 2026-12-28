@@ -193,19 +193,19 @@ office, without the lab.
 |---|---|---|
 | `fw` (VM 201) | OpenBSD, 1 GB RAM, 32 GB disk | `vio0` 10.10.10.1, `vio1` 10.10.20.1, `vio2` 10.10.30.1 |
 | `admin` (211) | Debian, administration, in the LAN | 10.10.10.10 |
-| `gast` (221) | Debian, guest network | 10.10.20.10 |
+| `guest` (221) | Debian, guest network | 10.10.20.10 |
 | `web` (231) | Debian with Podman, Juice Shop on port 3000, DMZ | 10.10.30.10 |
-| `buero` (212) | Debian with Xfce and Firefox, in the LAN, from chapter @central-login | 10.10.10.30 |
-| `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter @server-backup | 10.10.10.40, .41 |
-| `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter @central-login | 10.10.10.5 |
-| `wacht` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @monitoring | 10.10.50.20 |
+| `office` (212) | Debian with Xfce and Firefox, in the LAN, from chapter @central-login | 10.10.10.30 |
+| `vault` (213), `fern` (214) | backup hosts, in the LAN, from chapter @server-backup | 10.10.10.40, .41 |
+| `accounts` (215) | Samba domain controller for `ad.lab.example`, only in chapter @central-login | 10.10.10.5 |
+| `loghost` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @monitoring | 10.10.50.20 |
 | `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
 | `proxy` (232) | web proxy in both directions: nginx, OAuth2 Proxy, Dex, Coraza, ClamAV, Squid; in the DMZ, only in chapter @web-proxy | 10.10.30.20 |
-| `miete` (240) | plays the rented server, sets itself up with cloud-init; at `vmbr0`, deleted after the exercise, only in chapter @rented-servers | by DHCP |
+| `rental` (240) | plays the rented server, sets itself up with cloud-init; at `vmbr0`, deleted after the exercise, only in chapter @rented-servers | by DHCP |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
-  the Debian template (900, `debian-vorlage`) beforehand. A tool for the machines of chapter @lab
+  the Debian template (900, `debian-template`) beforehand. A tool for the machines of chapter @lab
   goes into the template in section @building-the-lab. A machine that a later chapter adds gets its own
   packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
 - The Debian interface is `ens18`. The snapshot is called "sauber".
@@ -234,13 +234,13 @@ they run.
 | 3 | LAN | `web` | SSH, also the backup of chapter @server-backup |
 | 4 | LAN | `web` | 3000 |
 | 5 | guests | `web` | 3000 |
-| 6 | LAN | `gast` | SSH (exercise @exercise-your-rule-matrix) |
+| 6 | LAN | `guest` | SSH (exercise @exercise-your-rule-matrix) |
 | 7 | guests | firewall | UDP 51820 (chapter @vpn) |
 | 8 | tunnel | `web` | SSH (chapter @vpn) |
-| 9 | LAN, guests, DMZ | `wacht` | TCP 514 (chapter @monitoring) |
+| 9 | LAN, guests, DMZ | `loghost` | TCP 514 (chapter @monitoring) |
 | 10 to 13 | university zones | | chapter @university-network |
-| 14 | `admin` | `wacht` | SSH (chapter @monitoring) |
-| 15 | maintenance zone | `web` | SSH, only while the anchor `wartung` is loaded (chapter @vpn) |
+| 14 | `admin` | `loghost` | SSH (chapter @monitoring) |
+| 15 | maintenance zone | `web` | SSH, only while the anchor `maintenance` is loaded (chapter @vpn) |
 | 20 | LAN | internet | everything, logged, for two weeks (section @from-the-lab-to-the-real-line) |
 | 21, 22 | LAN | firewall | DNS, time (section @from-the-lab-to-the-real-line) |
 | 23 to 25 | LAN | internet | web, mail at the provider (section @from-the-lab-to-the-real-line) |
@@ -249,9 +249,9 @@ they run.
 Rules 20 to 27 are for a real internet line and are not part of the lab.
 
 Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
-`block log all`, `antispoof`, the table `<gesperrt>` (later also `<rateversuche>`), rule
+`block log all`, `antispoof`, the table `<blocked>` (later also `<guessers>`), rule
 numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section @from-the-lab-to-the-real-line. New
-rules are loaded with a lifeline that restores `pf.conf.gut` after 120 seconds.
+rules are loaded with a lifeline that restores `pf.conf.good` after 120 seconds.
 
 ## Names of technical terms
 Readers meet the English names in tools and manuals, and the German names in German laws, forms and
@@ -518,7 +518,7 @@ downloads. The container has two kinds of machines:
 - `debian.sh`: every computer is a set of Linux namespaces on a bridge, with its own addresses and
   file system. `start_office` builds the office network.
 - `lab.sh`: OpenBSD runs in QEMU, installed without help from the signed image of the official mirror
-  and checked with `signify`. `start_lab` builds the lab with `fw` and the namespaces `admin`, `gast`
+  and checked with `signify`. `start_lab` builds the lab with `fw` and the namespaces `admin`, `guest`
   and `web`. A Debian machine `server` runs in QEMU where a test needs systemd or containers.
   KVM is used if it is there.
 

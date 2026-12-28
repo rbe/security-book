@@ -68,8 +68,8 @@ Mit `and`, `or` und `not` lassen sie sich verbinden. Den letzten Filter brauchst
 | Option | Wirkung |
 |---|---|
 | `-c 20` | Nach 20 Paketen aufhören |
-| `-w datei.pcap` | In eine Datei schreiben statt anzeigen |
-| `-r datei.pcap` | Aus einer Datei lesen |
+| `-w file.pcap` | In eine Datei schreiben statt anzeigen |
+| `-r file.pcap` | Aus einer Datei lesen |
 | `-s 96` | Nur die ersten 96 Bytes je Paket aufheben, also fast nur Kopfdaten (header) |
 | `-A` | Den Inhalt als Text zeigen |
 | `-e` | Auch die Hardwareadressen zeigen |
@@ -174,14 +174,14 @@ In der Ausgabe stehen Anfrage und Antwort zum Mitlesen:
 GET / HTTP/1.1
 Host: 10.10.30.10
 ...
-<h1>Geheime Projektliste</h1>
+<h1>Secret project list</h1>
 ```
 
 Dieselbe Seite über HTTPS abgerufen, ergibt nur unlesbare Zeichen. Eine Suche nach dem Wort „Geheim“ im Mitschnitt findet nichts. Ganz unsichtbar bist du trotzdem nicht. Das Programm `tshark` zerlegt den Mitschnitt:
 
 ```console
 $ tshark -r tls.pcap -Y tls
-    4   0.006523  10.10.10.10 → 10.10.30.10  TLSv1 1649 Client Hello (SNI=web.labor.example)
+    4   0.006523  10.10.10.10 → 10.10.30.10  TLSv1 1649 Client Hello (SNI=web.lab.example)
     6   0.007631  10.10.30.10 → 10.10.10.10  TLSv1.3 1962 Server Hello, Change Cipher Spec, Application Data, ...
     9   0.010405  10.10.10.10 → 10.10.30.10  TLSv1.3 168 Application Data
    11   0.011194  10.10.30.10 → 10.10.10.10  TLSv1.3 581 Application Data, Application Data, Application Data
@@ -301,7 +301,7 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 **Teil C:** Das Paket erscheint auf `admin` und auf `fw` an `vio0`, aber nicht an `vio2`. Es ist bei der Firewall angekommen und dort geblieben. Damit sind Client, Kabel und Server entlastet.
 
-**Teil D:** Zu erwarten sind sechs Adressen: dreimal `fw` (je `.1`) sowie `admin`, `gast` und `web`. Meldet `nmap -sn` im Gastnetz und in der DMZ *jede* Adresse als vorhanden, hat `fw` geantwortet: Das Regelwerk, mit dem OpenBSD ausgeliefert wird, weist unpassende Pakete im Namen des Ziels ab, und nmap hält die Absage für ein Lebenszeichen. Mit `nmap -sn -PE` fragt es nur per Ping, und die Liste stimmt. Auf allen Debian-Maschinen ist SSH offen, auf `web` zusätzlich Port 3000. Auch auf `fw` ist SSH offen, und zwar von *jedem* Netz aus, also auch aus dem Gastnetz. Das ist ein Befund, den du in Kapitel @setting-up-pf behebst. Dienste, die auf `web` nur an `127.0.0.1` lauschen, zeigt `ss`, aber nicht nmap.
+**Teil D:** Zu erwarten sind sechs Adressen: dreimal `fw` (je `.1`) sowie `admin`, `guest` und `web`. Meldet `nmap -sn` im Gastnetz und in der DMZ *jede* Adresse als vorhanden, hat `fw` geantwortet: Das Regelwerk, mit dem OpenBSD ausgeliefert wird, weist unpassende Pakete im Namen des Ziels ab, und nmap hält die Absage für ein Lebenszeichen. Mit `nmap -sn -PE` fragt es nur per Ping, und die Liste stimmt. Auf allen Debian-Maschinen ist SSH offen, auf `web` zusätzlich Port 3000. Auch auf `fw` ist SSH offen, und zwar von *jedem* Netz aus, also auch aus dem Gastnetz. Das ist ein Befund, den du in Kapitel @setting-up-pf behebst. Dienste, die auf `web` nur an `127.0.0.1` lauschen, zeigt `ss`, aber nicht nmap.
 
 **Teil E:** Beim SYN-Scan folgt auf das `[S.]` von `web` ein `[R]` von `admin`, die Verbindung wird abgebrochen. Mit `-sT` kommt der Handshake zustande, erst danach wird getrennt. Außerdem wechseln nun die Quellports.
 

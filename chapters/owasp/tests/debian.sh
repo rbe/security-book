@@ -5,12 +5,12 @@
     cat <<'END'
 import sqlite3
 db = sqlite3.connect(":memory:")
-db.execute("CREATE TABLE nutzer (name, rolle, passwort)")
-db.executemany("INSERT INTO nutzer VALUES (?, ?, ?)", [("jonas", "admin", "a"), ("gast", "gast", "b")])
-eingabe, pw = "' OR 1=1 --", ""
+db.execute("CREATE TABLE users (name, role, password)")
+db.executemany("INSERT INTO users VALUES (?, ?, ?)", [("jonas", "admin", "a"), ("guest", "guest", "b")])
+input_name, pw = "' OR 1=1 --", ""
 END
-    block '# falsch: die Eingabe wird Teil des Befehls'
-    echo 'print("unsicher:", db.execute(abfrage).fetchall())'
-    block '# richtig: die Eingabe bleibt immer Text' | sed 's/^db.execute(\(.*\))$/print("sicher:  ", db.execute(\1).fetchall())/'
+    block '# wrong: the input becomes part of the command'
+    echo 'print("unsafe:", db.execute(query).fetchall())'
+    block '# right: the input always stays text' | sed 's/^db.execute(\(.*\))$/print("safe:   ", db.execute(\1).fetchall())/'
 } > injection.py
-is "the printed results" "$(block 'unsicher: ['; block 'sicher:   []')" python3 injection.py
+is "the printed results" "$(block 'unsafe: ['; block 'safe:    []')" python3 injection.py

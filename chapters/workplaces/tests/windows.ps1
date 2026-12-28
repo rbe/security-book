@@ -17,10 +17,10 @@ Has 'and no forced change' 'Maximum password age \(days\):\s+Unlimited' { net ac
 $pw = ConvertTo-SecureString "Probe-$([guid]::NewGuid())" -AsPlainText -Force
 New-LocalUser mira -Password $pw | Out-Null
 Add-LocalGroupMember -SID S-1-5-32-544 -Member mira
-$accounts = (Commands 'New-LocalUser verwaltung') -split "`n" | Select-Object -Skip 1
+$accounts = (Commands 'New-LocalUser localadmin') -split "`n" | Select-Object -Skip 1
 Works 'the accounts' ([scriptblock]::Create($accounts -join "`n"))
 $members = (Get-LocalGroupMember -SID S-1-5-32-544).Name -join ' '
-Has 'verwaltung is an administrator' 'verwaltung' { $members }
+Has 'localadmin is an administrator' 'localadmin' { $members }
 Is 'mira is not' 'False' { $members -match 'mira' }
 
 $status = Get-MpComputerStatus
@@ -36,7 +36,7 @@ if ($status.RealTimeProtectionEnabled) {
     Has 'the list names it' 'C:\\' (Typed '(Get-MpPreference).ExclusionPath')
     foreach ($path in @('C:\') + $excluded | Where-Object { $_ }) { Remove-MpPreference -ExclusionPath $path }
     Start-Sleep 5
-    Remove-Item -Recurse -Force C:\pruefung
+    Remove-Item -Recurse -Force C:\check
     . ([scriptblock]::Create($create)) 2>&1 | Out-Null
     Start-Sleep 5
     Has 'without it the file cannot be read' 'virus|Cannot find path' ([scriptblock]::Create($read))
@@ -44,7 +44,7 @@ if ($status.RealTimeProtectionEnabled) {
     Has 'the threat' 'EICAR_Test_File' ([scriptblock]::Create($threat))
     Has 'the event 1116' '1116' {
         Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Windows Defender/Operational'; Id = 1116 } -MaxEvents 1 | Format-List Id }
-    Has 'the rule for Office' 'd4f940ab-401b-4efc-aadc-ad5f3c50688a' (Typed 'AttackSurfaceReductionRules_Ids $regel')
+    Has 'the rule for Office' 'd4f940ab-401b-4efc-aadc-ad5f3c50688a' (Typed 'AttackSurfaceReductionRules_Ids $rule')
 }
 
 if (Get-Command Enable-BitLocker -ErrorAction SilentlyContinue) {
@@ -58,7 +58,7 @@ if (Get-Command Enable-BitLocker -ErrorAction SilentlyContinue) {
     $key = ((Get-BitLockerVolume T:).KeyProtector | Where-Object RecoveryPassword).RecoveryPassword
     Has 'manage-bde shows the recovery key' $key { manage-bde -protectors -get T: }
     Has 'locked: the file is not there' '(?m)^False\s*$' ([scriptblock]::Create($lock))
-    Has 'opened with the recovery key alone' '(?m)^hallo\s*$' ([scriptblock]::Create($unlock.Replace('257807-098197-...', $key)))
+    Has 'opened with the recovery key alone' '(?m)^hello\s*$' ([scriptblock]::Create($unlock.Replace('257807-098197-...', $key)))
 }
 if (Get-Command winget -ErrorAction SilentlyContinue) {
     Has 'winget upgrade' '\S' { winget upgrade --accept-source-agreements --disable-interactivity }

@@ -21,7 +21,7 @@ took the credentials of a central administrator. Four days later 252 servers wen
 - Eine Domäne im Labor
   `web` stays outside, because it can be reached from other networks.
   - Der Domänencontroller
-    Samba on `konten`. It also downloads the packages for the members, which have no internet.
+    Samba on `accounts`. It also downloads the packages for the members, which have no internet.
   - Passwortregeln
     Long, no expiry, a brake after ten attempts.
   - Konten und Gruppen
@@ -29,7 +29,7 @@ took the credentials of a central administrator. Four days later 252 servers wen
 - Rechner anschließen
   - Ein Konto nur für den Beitritt
     Never type the password of `Administrator` into a member.
-  - Auf `buero` und `admin`
+  - Auf `office` und `admin`
     winbind.
   - Wer darf wohin?
     `require_membership_of`, and a table with every account on every machine.
@@ -54,7 +54,7 @@ took the credentials of a central administrator. Four days later 252 servers wen
   und vermutlich genau ihn nahm der Angriff aus Kapitel @university-network.“
 
 ## Exercise
-The snapshots of `admin` and `buero` are restored at the end, because later chapters do not use
+The snapshots of `admin` and `office` are restored at the end, because later chapters do not use
 the domain.
 
 - Teil A: Einteilen (20 Minuten)
@@ -66,7 +66,7 @@ the domain.
 
 ## Take care
 - Try every cell of the login table, also the refused ones, with password and with key.
-- By default Samba lets only administrators join machines. The right for `beitritt` is set
+- By default Samba lets only administrators join machines. The right for `joiner` is set
   with `samba-tool dsacl`.
 - Changes that root makes directly on the controller do not reach the audit log. Changes
   through LDAP do.

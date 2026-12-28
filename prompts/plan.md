@@ -307,7 +307,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - Learning goal: The reader can harden a server by a checklist and measure the improvement.
 - Contents: Attack surface, updates, least privilege, `doas` and `sudo`, multi-factor authentication, SSH configuration, check with Lynis, host firewall on servers with `nft` and `firewall-cmd`, share with group permissions (Samba), what is special about each system, changes with a way back
 - Prerequisites: chapters @keys-and-certificates, @host-firewalls, @setting-up-pf
-- Exercise: Run Lynis before and after hardening and justify the differences; allow only SSH from the LAN on `gast` with nftables and measure from two zones
+- Exercise: Run Lynis before and after hardening and justify the differences; allow only SSH from the LAN on `guest` with nftables and measure from two zones
 - Figures: attack-surface.svg compares a system before and after, because the effect of many small steps cannot be seen otherwise
 - Pages: 12
 
@@ -352,7 +352,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - Learning goal: The reader can build a backup that an intruder on the server cannot delete, and can prove the restore.
 - Contents: Fetch instead of deliver, account with a single read-only command (`rrsync`), versions with `restic`, second copy with `rest-server` (append only), restoring a whole server, databases, whole machines with `vzdump`
 - Prerequisites: chapters @lab, @office-backup, @keys-and-certificates, @setting-up-pf, @hardening-servers
-- Exercise: Build the backup between `web`, `tresor` and `fern`, destroy data, restore it, and try in vain to delete the second copy
+- Exercise: Build the backup between `web`, `vault` and `offsite`, destroy data, restore it, and try in vain to delete the second copy
 - Figures: backup-path.svg shows who logs in where and which ways do not exist
 - Pages: 13
 

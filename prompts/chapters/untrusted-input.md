@@ -83,7 +83,7 @@ both, and the first check question asks which trace tells them apart.
 A small page in Python (standard library only, about 70 lines) has a login that only sets a cookie, a
 comment field and a button "Freigeben". It starts without any protection. Each word on the command line
 switches one on: `escape`, `csp`, `httponly`, `samesite`, `post`, `origin`. It runs on `web` on port 3000
-in place of Juice Shop, so no firewall rule changes. A second page on `buero`, port 8000, plays the foreign
+in place of Juice Shop, so no firewall rule changes. A second page on `office`, port 8000, plays the foreign
 site with one form and one link. Open it by its address, because Firefox warns when a form goes from
 `localhost` to plain HTTP. The code that is slipped in only changes the title of the page.
 

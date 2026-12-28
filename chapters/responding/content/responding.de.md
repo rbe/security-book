@@ -56,7 +56,7 @@ Dann prüfst du, ob der Alarm stimmt. Der Zettel aus Abschnitt @from-the-alarm-t
 Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel @setting-up-pf:
 
 ```console
-# pfctl -t gesperrt -T add 10.10.30.10
+# pfctl -t blocked -T add 10.10.30.10
 # pfctl -k 10.10.30.10
 # pfctl -k 0.0.0.0/0 -k 10.10.30.10
 ```
@@ -66,7 +66,7 @@ Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und
 > **Dasselbe mit nftables: eindämmen.**
 >
 > ```console
-> # nft add element inet fw gesperrt { 10.10.30.10 }
+> # nft add element inet fw blocked { 10.10.30.10 }
 > # nft insert rule inet fw forward ip daddr 10.10.30.10 drop
 > # conntrack -D -s 10.10.30.10
 > # conntrack -D -d 10.10.30.10
@@ -94,21 +94,21 @@ Die letzte Zeile tut weh. Kläre deshalb *vorher* mit der Leitung, wer sie anord
 1. **Arbeitsspeicher und laufender Zustand.** Bei virtuellen Maschinen ist das einfach. Ein Sicherungspunkt mit Arbeitsspeicher hält alles fest. Auf dem Proxmox-Server:
 
    ```console
-   # qm snapshot 231 vorfall --vmstate 1
+   # qm snapshot 231 incident --vmstate 1
    ```
 
 2. **Netzzustand der Firewall und Protokolle.**
 
    ```console
-   # pfctl -ss > zustaende.txt
-   # cp /var/log/pflog* /var/vorfall/
+   # pfctl -ss > states.txt
+   # cp /var/log/pflog* /var/incident/
    ```
 
 3. **Datenträger.** Eine Kopie des ganzen Datenträgers, bevor jemand etwas aufräumt.
 4. **Prüfsummen** über alles, notiert im Protokoll:
 
    ```console
-   $ sha256sum * > pruefsummen.txt
+   $ sha256sum * > checksums.txt
    ```
 
 Arbeite danach nur noch mit Kopien. Denke an die Aufbewahrung: Protokolle, die nach 90 Tagen automatisch gelöscht werden, müssen jetzt davon ausgenommen werden.
@@ -166,7 +166,7 @@ Beide Meldungen fragen nach Dingen, die nur die Technik weiß: seit wann, welche
 In einem Netz mit eigener Firewall bekommt die Karte aus Abschnitt @the-emergency-card drei Zeilen mehr:
 
 ```text
-   Server:      Tabelle <gesperrt> auf fw + Netzkarte trennen
+   Server:      Tabelle <blocked> auf fw + Netzkarte trennen
    Zonen:       Regelwerk "Notfall" laden: ______________
    Sammelstelle: NICHT abschalten, Löschfrist anhalten
 ```
@@ -174,32 +174,32 @@ In einem Netz mit eigener Firewall bekommt die Karte aus Abschnitt @the-emergenc
 Das Regelwerk für die mittlere Zeile bereitest du an einem ruhigen Tag vor. Es lässt nichts mehr zwischen den Zonen durch. Übrig bleiben dein Zugang zur Firewall und zur Sammelstelle sowie die eigenen Protokolle der Firewall:
 
 ```text
-# /etc/pf.notfall auf fw: nichts zwischen den Zonen, nur admin darf zu wacht
-lan    = "vio0"
-sammel = "vio3"
-admin  = "10.10.10.10"
-wacht  = "10.10.50.20"
+# /etc/pf.emergency on fw: nothing between the zones, only admin may reach loghost
+lan     = "vio0"
+logzone = "vio3"
+admin   = "10.10.10.10"
+loghost = "10.10.50.20"
 
 set block-policy drop
 set skip on lo
 
 block log all
 pass in  on $lan inet proto tcp from $admin to ($lan) port 22
-pass in  on $lan inet proto tcp from $admin to $wacht port 22
-pass out on $sammel inet proto tcp to $wacht port { 22 514 }
+pass in  on $lan inet proto tcp from $admin to $loghost port 22
+pass out on $logzone inet proto tcp to $loghost port { 22 514 }
 ```
 
 Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende sie für das Gastnetz und die DMZ, in beide Richtungen:
 
 ```console
-# pfctl -nf /etc/pf.notfall && pfctl -f /etc/pf.notfall
+# pfctl -nf /etc/pf.emergency && pfctl -f /etc/pf.emergency
 # pfctl -k 10.10.20.0/24
 # pfctl -k 0.0.0.0/0 -k 10.10.20.0/24
 # pfctl -k 10.10.30.0/24
 # pfctl -k 0.0.0.0/0 -k 10.10.30.0/24
 ```
 
-> **Dasselbe mit nftables: das Regelwerk „Notfall“.** Es ist eine zweite Datei, zum Beispiel `/etc/nftables.notfall`:
+> **Dasselbe mit nftables: das Regelwerk „Notfall“.** Es ist eine zweite Datei, zum Beispiel `/etc/nftables.emergency`:
 >
 > ```text
 > flush ruleset
@@ -220,7 +220,7 @@ Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende s
 >
 > Hier fehlt die übliche Zeile `ct state established,related accept` mit Absicht. Dadurch enden alle anderen Verbindungen sofort, ganz ohne `conntrack`.
 
-Deine eigene Sitzung von `admin` aus bleibt dabei stehen. Schreib dazu, was du damit verlierst: Auch `web` und `gast` liefern der Sammelstelle nichts mehr. Hast du die normalen Regeln wieder nötig, lädst du `/etc/pf.conf`.
+Deine eigene Sitzung von `admin` aus bleibt dabei stehen. Schreib dazu, was du damit verlierst: Auch `web` und `guest` liefern der Sammelstelle nichts mehr. Hast du die normalen Regeln wieder nötig, lädst du `/etc/pf.conf`.
 
 ## Der Jahresplan {#the-yearly-plan}
 
@@ -262,7 +262,7 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 
 **Teil B: Lücken notieren (15 Minuten).** Schreibt auf, an welchen Stellen niemand zuständig war oder eine Telefonnummer fehlte.
 
-**Teil C: Das Regelwerk „Notfall“ (45 Minuten).** Lege auf `fw` die Datei aus Abschnitt @reporting-when-the-bsi-act-applies an. Öffne von `admin` und von `gast` aus je eine Verbindung zu `web`, die offen bleibt. Lade das Regelwerk mit der Rettungsleine aus Kapitel @setting-up-pf. Was machen die beiden Verbindungen? Beende dann die Zustände und miss von allen drei Zonen aus. Lade zum Schluss `/etc/pf.conf` und prüfe die Nachweistabelle.
+**Teil C: Das Regelwerk „Notfall“ (45 Minuten).** Lege auf `fw` die Datei aus Abschnitt @reporting-when-the-bsi-act-applies an. Öffne von `admin` und von `guest` aus je eine Verbindung zu `web`, die offen bleibt. Lade das Regelwerk mit der Rettungsleine aus Kapitel @setting-up-pf. Was machen die beiden Verbindungen? Beende dann die Zustände und miss von allen drei Zonen aus. Lade zum Schluss `/etc/pf.conf` und prüfe die Nachweistabelle.
 
 **Teil D: Jahresplan (20 Minuten).** Übertrage die Tabelle aus Abschnitt @the-yearly-plan in den Kalender, in dem schon die Termine aus Kapitel @emergency stehen. Streiche, was nicht passt, und begründe es.
 
@@ -275,7 +275,7 @@ Diese Übung braucht keinen Rechner, aber zwei bis fünf Menschen, darunter jema
 - **Lage 4:** Nicht antworten, nicht zahlen, E-Mail sichern. Personenbezogene Daten sind vermutlich betroffen. Die Frist von 72 Stunden läuft, auch am Wochenende.
 - **Lage 5:** Nur die benannte Person spricht. Bekanntes, Unbekanntes, nächster Zeitpunkt.
 - **Lage 6:** Die Sicherung von Montag liegt vor der ersten *bekannten* Auffälligkeit. Prüft trotzdem, ob es frühere gibt. Spätere Daten einzeln prüfen und nachtragen. Programme neu installieren, nicht zurücksichern.
-- **Teil C:** Nach dem Laden laufen beide Verbindungen unverändert weiter, erst `pfctl -k` beendet sie. Danach bleiben zwei Zellen deiner Tabelle offen: SSH von `admin` zu `fw` und zu `wacht`. Ein anderer Rechner im LAN bekommt keine Antwort mehr. Bist du selbst ausgesperrt, hat `admin` eine andere Adresse als in der Datei.
+- **Teil C:** Nach dem Laden laufen beide Verbindungen unverändert weiter, erst `pfctl -k` beendet sie. Danach bleiben zwei Zellen deiner Tabelle offen: SSH von `admin` zu `fw` und zu `loghost`. Ein anderer Rechner im LAN bekommt keine Antwort mehr. Bist du selbst ausgesperrt, hat `admin` eine andere Adresse als in der Datei.
 
 Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer geblieben ist.
 
@@ -300,7 +300,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 ### Kontrollfragen
 
 1. Warum ist es ein Fehler, einen verdächtigen Server sofort auszuschalten? Wann ist es trotzdem richtig?
-2. Jonas sperrt den Webserver mit der Tabelle `<gesperrt>`. Welche Rechner erreicht der Angreifer von dort aus noch?
+2. Jonas sperrt den Webserver mit der Tabelle `<blocked>`. Welche Rechner erreicht der Angreifer von dort aus noch?
 3. Die erste Auffälligkeit in den Protokollen ist von Dienstag. Warum ist die Sicherung von Montag trotzdem nicht automatisch sauber?
 4. Du hast den Webserver neu aufgesetzt. Warum gehst du trotzdem erst ans Netz, wenn der Weg hinein bekannt ist?
 5. Warum werden die Spuren aus dem Arbeitsspeicher vor denen auf der Platte gesichert?

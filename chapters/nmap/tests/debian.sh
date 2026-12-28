@@ -38,7 +38,7 @@ has "help for a script" 'ssl-enum-ciphers' on jonas sh -c "$(commands 'script-he
 
 echo "--- From the scan to the inventory"
 on jonas sh -c "$(commands 'nmap -sS -sV -oA' | sed 's/2026-12-25/2026-11-25/; s/nmap/nmap -n -F/')" > /dev/null
-is "-oA writes three files" 3 on jonas sh -c 'ls bestand-2026-11-25.* | wc -l'
+is "-oA writes three files" 3 on jonas sh -c 'ls inventory-2026-11-25.* | wc -l'
 on server sh -c 'pkill -x postgres; pkill postgres'
 sleep 2
 on jonas sh -c "$(commands 'nmap -sS -sV -oA' | sed 's/nmap/nmap -n -F/')" > /dev/null

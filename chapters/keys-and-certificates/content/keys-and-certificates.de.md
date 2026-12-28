@@ -119,7 +119,7 @@ Für öffentlich erreichbare Websites stellt zum Beispiel Let's Encrypt kostenlo
 Programme bieten Schalter an, um die Prüfung abzustellen, bei `curl` etwa `-k`. Im Labor ist das in Ordnung. In einem Skript, das im Alltag läuft, macht dieser eine Buchstabe die ganze Verschlüsselung gegenüber einem Angreifer in der Mitte wertlos. Der richtige Weg ist, dem Programm das passende Zertifikat ausdrücklich zu nennen:
 
 ```console
-$ curl --cacert labor-zertifikat.pem https://web.labor.example/
+$ curl --cacert lab-certificate.pem https://web.lab.example/
 ```
 
 ## Client-Zertifikate: Auch der Besucher weist sich aus {#client-certificates-the-visitor-shows-an-id-too}
@@ -143,7 +143,7 @@ Gut geeignet ist das Verfahren, wo du beide Enden verwaltest: Verwaltungsoberfl�
 **Der Server.** In nginx genügen zwei Zeilen im `server`-Block:
 
 ```text
-ssl_client_certificate /etc/nginx/labor-ca.pem;
+ssl_client_certificate /etc/nginx/lab-ca.pem;
 ssl_verify_client      on;
 ```
 
@@ -153,7 +153,7 @@ Der Webserver von OpenBSD kann es ebenfalls. In `/etc/httpd.conf` steht im Absch
 tls {
     certificate "/etc/ssl/web.crt"
     key         "/etc/ssl/private/web.key"
-    client ca   "/etc/ssl/labor-ca.pem" crl "/etc/ssl/labor-ca.crl"
+    client ca   "/etc/ssl/lab-ca.pem" crl "/etc/ssl/lab-ca.crl"
 }
 ```
 
@@ -184,16 +184,16 @@ Client-Zertifikate gibt es auch für Programme. Das Planungsbüro hat einen klei
 Die dritte Zeile ist der verbreitete Fehler. Das Zertifikat sagt, *wer* anruft (Authentisierung, authentication). Ob er *darf*, ist eine zweite Frage (Autorisierung, authorization), und `ssl_verify_client on` stellt sie nicht. In nginx beantwortet sie eine kurze Liste [6]:
 
 ```text
-map $ssl_client_s_dn $darf {
+map $ssl_client_s_dn $allowed {
     default            0;
-    "CN=buchhaltung"   1;
+    "CN=accounting"   1;
 }
 ```
 
 Im `server`-Block steht dann unter `ssl_verify_client on;`:
 
 ```text
-if ($darf = 0) { return 403; }
+if ($allowed = 0) { return 403; }
 ```
 
 Mit nginx 1.24 ausprobiert:
@@ -202,7 +202,7 @@ Mit nginx 1.24 ausprobiert:
 |---|---|---|
 | ohne Zertifikat | 400 | 400 |
 | `webshop`, gültiges Zertifikat | **200** | 403 |
-| `buchhaltung`, gültiges Zertifikat | 200 | 200 |
+| `accounting`, gültiges Zertifikat | 200 | 200 |
 
 Die Handbuchseite von `httpd` auf OpenBSD nennt keine Einstellung für eine solche Liste. Dort entscheidet die Anwendung dahinter.
 
@@ -271,7 +271,7 @@ Prüfe vorher, ob alle Schlüssel in `authorized_keys` von einem Sicherheitsschl
 
 ### GPG-Schlüssel auf dem YubiKey
 
-Mit `gpg --edit-key jonas@buero.example` und dem Befehl `keytocard` verschiebst du einen privaten Schlüssel auf das Gerät. *Verschiebst* ist wörtlich gemeint: Nach dem Speichern liegt er nicht mehr auf der Festplatte und lässt sich vom YubiKey nicht zurückholen. Sichere ihn vorher mit `gpg --armor --export-secret-keys` auf einen Datenträger, den du verschlossen aufbewahrst. Sonst sind mit dem Gerät auch alle verschlüsselten Dateien verloren.
+Mit `gpg --edit-key jonas@office.example` und dem Befehl `keytocard` verschiebst du einen privaten Schlüssel auf das Gerät. *Verschiebst* ist wörtlich gemeint: Nach dem Speichern liegt er nicht mehr auf der Festplatte und lässt sich vom YubiKey nicht zurückholen. Sichere ihn vorher mit `gpg --armor --export-secret-keys` auf einen Datenträger, den du verschlossen aufbewahrst. Sonst sind mit dem Gerät auch alle verschlüsselten Dateien verloren.
 
 Anders als FIDO2 verlangt die OpenPGP-Anwendung ab Werk keine Berührung [4]. Solange das Gerät steckt und die PIN eingegeben ist, könnte ein Schadprogramm es unbemerkt benutzen. Schalte die Berührung für Signatur und Entschlüsselung ein:
 
@@ -287,14 +287,14 @@ Der dritte Eintrag aus der Geschichte am Anfang wäre in einer Liste sofort aufg
 | Schlüssel oder Zertifikat | Wem gehört es? | Wo eingetragen? | Gilt bis | Bei Verlust |
 |---|---|---|---|---|
 | SSH `jonas@admin` | Jonas | `fw`, `web` | jährlich geprüft | Zeile aus `authorized_keys` entfernen |
-| Zertifikat `web.labor.example` | Jonas, Vertretung Mira | `web` | 24.01.2027 | neu ausstellen |
+| Zertifikat `web.lab.example` | Jonas, Vertretung Mira | `web` | 24.01.2027 | neu ausstellen |
 | Client-Zertifikat `jonas` | Jonas | Notebook | 25.03.2027 | auf die Sperrliste setzen |
-| Labor-CA | Jonas | verschlüsselter Datenträger im Schrank | 25.12.2027 | alle Client-Zertifikate neu ausstellen |
+| Lab-CA | Jonas | verschlüsselter Datenträger im Schrank | 25.12.2027 | alle Client-Zertifikate neu ausstellen |
 
 In die Liste kommen Namen und Orte, nie die privaten Schlüssel selbst. Die Spalte *Gilt bis* gehört zusätzlich in einen Kalender, den mehr als eine Person liest. Das Ablaufdatum einer Datei zeigt `openssl`:
 
 ```console
-$ openssl x509 -noout -enddate -in zertifikat.pem
+$ openssl x509 -noout -enddate -in certificate.pem
 ```
 
 Mit `-checkend 1209600` antwortet derselbe Befehl, ob das Zertifikat in 14 Tagen noch gilt. So wird daraus eine Prüfung, die ein Skript jede Nacht erledigt.
@@ -315,25 +315,25 @@ Nachweis 1 ist die Gegenprobe. Ohne ihn wüsstest du bei Nachweis 2 nur, dass *n
 
 ```console
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 \
-    -subj /CN=web.labor.example \
-    -addext "subjectAltName=DNS:web.labor.example,IP:10.10.30.10" \
-    -keyout schluessel.pem -out zertifikat.pem
-$ openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem -www
+    -subj /CN=web.lab.example \
+    -addext "subjectAltName=DNS:web.lab.example,IP:10.10.30.10" \
+    -keyout key.pem -out certificate.pem
+$ openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www
 ```
 
-Öffne auf `web` ein zweites Fenster und trage `10.10.30.10 web.labor.example` in `/etc/hosts` ein. Rufe die Seite dreimal auf und erkläre die Unterschiede:
+Öffne auf `web` ein zweites Fenster und trage `10.10.30.10 web.lab.example` in `/etc/hosts` ein. Rufe die Seite dreimal auf und erkläre die Unterschiede:
 
 ```console
-$ curl https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem https://localhost:8443/
+$ curl https://web.lab.example:8443/
+$ curl --cacert certificate.pem https://web.lab.example:8443/
+$ curl --cacert certificate.pem https://localhost:8443/
 ```
 
 **Teil C: Beide Seiten weisen sich aus (30 Minuten).** Du baust auf `web` eine kleine Zertifizierungsstelle und stellst Jonas ein Client-Zertifikat aus:
 
 ```console
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 365 \
-    -subj /CN=Labor-CA -keyout ca.key -out ca.pem
+    -subj /CN=Lab-CA -keyout ca.key -out ca.pem
 $ openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
     -subj /CN=jonas -keyout jonas.key -out jonas.csr
 $ printf 'basicConstraints=CA:FALSE\nkeyUsage=digitalSignature\nextendedKeyUsage=clientAuth\n' > client.ext
@@ -346,7 +346,7 @@ Der zweite Befehl erzeugt einen *Antrag* (`.csr`), der vierte unterschreibt ihn.
 Starte den Testserver aus Teil B neu, diesmal mit Pflicht zum Client-Zertifikat:
 
 ```console
-$ openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem \
+$ openssl s_server -accept 8443 -key key.pem -cert certificate.pem \
     -CAfile ca.pem -Verify 1 -verify_return_error -www
 ```
 
@@ -354,18 +354,18 @@ Erzeuge als Fälschung noch ein selbst signiertes Zertifikat, das ebenfalls auf 
 
 ```console
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 \
-    -subj /CN=jonas -keyout falsch.key -out falsch.pem
-$ curl --cacert zertifikat.pem https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem --cert jonas.pem  --key jonas.key  https://web.labor.example:8443/
-$ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.labor.example:8443/
+    -subj /CN=jonas -keyout forged.key -out forged.pem
+$ curl --cacert certificate.pem https://web.lab.example:8443/
+$ curl --cacert certificate.pem --cert jonas.pem  --key jonas.key  https://web.lab.example:8443/
+$ curl --cacert certificate.pem --cert forged.pem --key forged.key https://web.lab.example:8443/
 ```
 
-**Teil D: Ausweisen und dürfen (45 Minuten).** Stelle auf `web` mit den Befehlen aus Teil C zwei weitere Client-Zertifikate aus, für `buchhaltung` und `webshop`. Lege eine Datei `ca.cnf` an, mit der die Zertifizierungsstelle eine Sperrliste führt:
+**Teil D: Ausweisen und dürfen (45 Minuten).** Stelle auf `web` mit den Befehlen aus Teil C zwei weitere Client-Zertifikate aus, für `accounting` und `webshop`. Lege eine Datei `ca.cnf` an, mit der die Zertifizierungsstelle eine Sperrliste führt:
 
 ```text
 [ca]
-default_ca = labor
-[labor]
+default_ca = lab
+[lab]
 database         = index.txt
 crlnumber        = crlnumber
 certificate      = ca.pem
@@ -379,29 +379,29 @@ $ touch index.txt && echo 01 > crlnumber
 $ openssl ca -config ca.cnf -gencrl -out ca.crl
 ```
 
-Kopiere `zertifikat.pem`, `schluessel.pem`, `ca.pem` und `ca.crl` nach `/etc/nginx/labor/` und schreibe `/etc/nginx/conf.d/pdf.conf`. Die Datei beginnt mit dem Block `map` aus Abschnitt @which-service-may-call-which. Danach folgt:
+Kopiere `certificate.pem`, `key.pem`, `ca.pem` und `ca.crl` nach `/etc/nginx/lab/` und schreibe `/etc/nginx/conf.d/pdf.conf`. Die Datei beginnt mit dem Block `map` aus Abschnitt @which-service-may-call-which. Danach folgt:
 
 ```text
 server {
     listen 10.10.30.10:8444 ssl;
-    ssl_certificate        /etc/nginx/labor/zertifikat.pem;
-    ssl_certificate_key    /etc/nginx/labor/schluessel.pem;
-    ssl_client_certificate /etc/nginx/labor/ca.pem;
-    ssl_crl                /etc/nginx/labor/ca.crl;
+    ssl_certificate        /etc/nginx/lab/certificate.pem;
+    ssl_certificate_key    /etc/nginx/lab/key.pem;
+    ssl_client_certificate /etc/nginx/lab/ca.pem;
+    ssl_crl                /etc/nginx/lab/ca.crl;
     ssl_verify_client      on;
-    # if ($darf = 0) { return 403; }
-    location / { return 200 "PDF fuer $ssl_client_s_dn\n"; }
+    # if ($allowed = 0) { return 403; }
+    location / { return 200 "PDF for $ssl_client_s_dn\n"; }
 }
 ```
 
-Prüfe mit `nginx -t` und starte mit `systemctl start nginx`. Rufe den Dienst dreimal auf: ohne Zertifikat, als `webshop` und als `buchhaltung`. Entferne dann das `#` vor der Zeile mit `if`, lade neu und wiederhole alle drei Aufrufe. Notiere sechs Ergebnisse. Zum Schluss sperrst du das Zertifikat der Buchhaltung und erneuerst die Liste:
+Prüfe mit `nginx -t` und starte mit `systemctl start nginx`. Rufe den Dienst dreimal auf: ohne Zertifikat, als `webshop` und als `accounting`. Entferne dann das `#` vor der Zeile mit `if`, lade neu und wiederhole alle drei Aufrufe. Notiere sechs Ergebnisse. Zum Schluss sperrst du das Zertifikat der Buchhaltung und erneuerst die Liste:
 
 ```console
-$ openssl ca -config ca.cnf -revoke buchhaltung.pem
+$ openssl ca -config ca.cnf -revoke accounting.pem
 $ openssl ca -config ca.cnf -gencrl -out ca.crl
 ```
 
-Kopiere `ca.crl` wieder nach `/etc/nginx/labor/` und lade nginx neu. Was bekommt die Buchhaltung jetzt? Stelle ihr ein *neues* Zertifikat auf denselben Namen aus und versuche es noch einmal.
+Kopiere `ca.crl` wieder nach `/etc/nginx/lab/` und lade nginx neu. Was bekommt die Buchhaltung jetzt? Stelle ihr ein *neues* Zertifikat auf denselben Namen aus und versuche es noch einmal.
 
 **Teil E: Mit YubiKey (freiwillig, 20 Minuten).** Lege auf deinem eigenen Rechner einen SSH-Schlüssel nach Abschnitt @the-yubikey-in-operation an und trage ihn auf `fw` ein. Weise drei Dinge nach: Die Anmeldung gelingt mit Gerät, sie scheitert ohne Gerät, und sie scheitert, wenn du es nicht berührst.
 
@@ -412,11 +412,11 @@ Kopiere `ca.crl` wieder nach `/etc/nginx/labor/` und lade nginx neu. Was bekommt
 
 **Teil B:** Der erste Aufruf scheitert, weil der Aussteller unbekannt ist. Der zweite gelingt, weil du das Zertifikat ausdrücklich als vertrauenswürdig angegeben hast und der Name passt. Der dritte scheitert, obwohl es *derselbe* Server mit *demselben* Zertifikat ist: `localhost` steht nicht in der Liste der Namen. Genau diese Prüfung verhindert, dass sich ein fremder Server mit einem echten, aber anderen Zertifikat ausweist.
 
-**Teil C:** Der erste Aufruf endet mit `certificate required`, der zweite gelingt, der dritte endet mit `unknown ca`. Der *Name* im Zertifikat hilft dem Fälscher nicht. Entscheidend ist, wer unterschrieben hat. Auf der Seite des zweiten Aufrufs findest du die Angaben `Issuer: CN=Labor-CA` und `Subject: CN=jonas`. Zwei Meldungen lohnen den Vergleich: Bei TLS 1.3 erscheint der Fehler erst beim Lesen der Antwort, weil der Client seinen Teil des Verbindungsaufbaus schon für abgeschlossen hält. nginx beendet die Verbindung nicht hart, sondern antwortet mit dem Fehler 400 und dem Hinweis `No required SSL certificate was sent`.
+**Teil C:** Der erste Aufruf endet mit `certificate required`, der zweite gelingt, der dritte endet mit `unknown ca`. Der *Name* im Zertifikat hilft dem Fälscher nicht. Entscheidend ist, wer unterschrieben hat. Auf der Seite des zweiten Aufrufs findest du die Angaben `Issuer: CN=Lab-CA` und `Subject: CN=jonas`. Zwei Meldungen lohnen den Vergleich: Bei TLS 1.3 erscheint der Fehler erst beim Lesen der Antwort, weil der Client seinen Teil des Verbindungsaufbaus schon für abgeschlossen hält. nginx beendet die Verbindung nicht hart, sondern antwortet mit dem Fehler 400 und dem Hinweis `No required SSL certificate was sent`.
 
 **Teil D:** Die sechs Ergebnisse stehen in der Tabelle in Abschnitt @which-service-may-call-which. Nach dem Sperren bekommt die Buchhaltung den Fehler 400, denn nginx lehnt schon das Zertifikat ab. Das neue Zertifikat wird mit 200 angenommen: Gesperrt ist die Seriennummer, nicht der Name. Für die Praxis heißt das: Willst du einen Dienst ganz aussperren, nimm ihn aus der Liste. Ist nur sein Schlüssel verloren, sperre das Zertifikat. Beende nginx danach mit `systemctl stop nginx`.
 
-**Teil F:** Das Zertifikat aus Teil B gilt 30 Tage, der Befehl meldet dafür `Certificate will expire`. Das Client-Zertifikat aus Teil C gilt 90 Tage und besteht die Prüfung. Vergiss in der Liste `falsch.pem` nicht: Auch Übungsreste gehören eingetragen oder gelöscht.
+**Teil F:** Das Zertifikat aus Teil B gilt 30 Tage, der Befehl meldet dafür `Certificate will expire`. Das Client-Zertifikat aus Teil C gilt 90 Tage und besteht die Prüfung. Vergiss in der Liste `forged.pem` nicht: Auch Übungsreste gehören eingetragen oder gelöscht.
 
 </details>
 

@@ -60,7 +60,7 @@ Ein SSH-Paket passt auf beide Zeilen. Die zweite steht weiter unten, also wird e
 Das Wort `quick` bricht diese Suche ab. Passt eine Regel mit `quick`, gilt sie sofort, und der Rest wird nicht mehr gelesen:
 
 ```text
-block in quick from <gesperrt>
+block in quick from <blocked>
 ```
 
 ![Ein Paket durchläuft die Regeln, einmal ohne und einmal mit quick](../images/rule-evaluation.de.svg)
@@ -131,7 +131,7 @@ Setze in Listen keine verneinten Werte wie `!10.10.10.5`. Weil daraus einzelne R
 **Tabellen** (tables) enthalten viele Adressen und lassen sich im laufenden Betrieb ändern, ohne die Regeln neu zu laden:
 
 ```text
-table <gesperrt> persist file "/etc/pf.gesperrt"
+table <blocked> persist file "/etc/pf.blocked"
 ```
 
 `persist` behält die Tabelle, auch wenn gerade keine Regel sie benutzt. Mit `const` ist sie unveränderlich. In Tabellen dürfen Adressen verneint werden, dort gilt der genaueste Eintrag.
@@ -152,8 +152,8 @@ table <gesperrt> persist file "/etc/pf.gesperrt"
 > | `lan = "vio0"` | `define lan = "ens18"` |
 > | `$lan` | `$lan` |
 > | Liste `{ 22 3000 }` | `{ 22, 3000 }`, mit Komma. Es bleibt *eine* Regel, und Verneinen mit `!=` ist erlaubt |
-> | `table <gesperrt> persist` | `set gesperrt { type ipv4_addr; }`, innerhalb der Tabelle |
-> | `from <gesperrt>` | `ip saddr @gesperrt` |
+> | `table <blocked> persist` | `set blocked { type ipv4_addr; }`, innerhalb der Tabelle |
+> | `from <blocked>` | `ip saddr @blocked` |
 > | `$lan:network` | kein Gegenstück, das Netz schreibst du aus |
 >
 > Das Wort *table* bedeutet etwas anderes: In nftables ist eine Tabelle ein Behälter für Ketten. Was pf eine Tabelle nennt, heißt hier **Set**.
@@ -174,7 +174,7 @@ Die **Paketweiterleitung** (IP forwarding) macht aus dem Rechner einen Router. I
 ### Schritt 2: Die alte Datei aufheben
 
 ```console
-# cp -p /etc/pf.conf /etc/pf.conf.gut
+# cp -p /etc/pf.conf /etc/pf.conf.good
 ```
 
 Diese Kopie ist dein Rückweg. Sie enthält immer das letzte Regelwerk, von dem du *weißt*, dass es funktioniert.
@@ -184,40 +184,40 @@ Diese Kopie ist dein Rückweg. Sie enthält immer das letzte Regelwerk, von dem 
 Ersetze den Inhalt von `/etc/pf.conf`:
 
 ```text
-# /etc/pf.conf auf fw
-# Plan: Regelmatrix aus Kapitel @planning-firewalls, Nummern in Klammern
+# /etc/pf.conf on fw
+# Plan: rule matrix from chapter @planning-firewalls, numbers in brackets
 
-# --- Makros ---
-lan  = "vio0"
-gast = "vio1"
-dmz  = "vio2"
-web  = "10.10.30.10"
+# --- Macros ---
+lan   = "vio0"
+guest = "vio1"
+dmz   = "vio2"
+web   = "10.10.30.10"
 
-# --- Tabellen ---
-table <gesperrt> persist
+# --- Tables ---
+table <blocked> persist
 
-# --- Optionen ---
+# --- Options ---
 set block-policy drop
 set skip on lo
 
-# --- Grundregel: alles sperren und aufzeichnen ---
+# --- Basic rule: block and log everything ---
 block log all
 
-# --- Gefälschte Absender und Sperrliste ---
-antispoof log quick for { $lan $gast $dmz }
-block in log quick from <gesperrt>
+# --- Forged senders and blocklist ---
+antispoof log quick for { $lan $guest $dmz }
+block in log quick from <blocked>
 
-# --- Zur Firewall ---
-pass in on $lan inet proto tcp from $lan:network to ($lan) port 22       # (1)
-pass in inet proto icmp to self icmp-type echoreq                        # (2)
+# --- To the firewall ---
+pass in on $lan inet proto tcp from $lan:network to ($lan) port 22        # (1)
+pass in inet proto icmp to self icmp-type echoreq                         # (2)
 
-# --- LAN zur DMZ ---
+# --- LAN to DMZ ---
 pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 } # (3, 4)
 
-# --- Gastnetz zur DMZ ---
-pass in on $gast inet proto tcp from $gast:network to $web port 3000     # (5)
+# --- Guest network to DMZ ---
+pass in on $guest inet proto tcp from $guest:network to $web port 3000    # (5)
 
-# --- Hinaus darf, was hereindurfte ---
+# --- What was let in may go out ---
 pass out inet
 ```
 
@@ -235,43 +235,43 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 > #!/usr/sbin/nft -f
 > flush ruleset
 >
-> define lan  = "ens18"
-> define gast = "ens19"
-> define dmz  = "ens20"
-> define web  = 10.10.30.10
+> define lan   = "ens18"
+> define guest = "ens19"
+> define dmz   = "ens20"
+> define web   = 10.10.30.10
 >
 > table inet fw {
->   set gesperrt { type ipv4_addr; flags interval; }
+>   set blocked { type ipv4_addr; flags interval; }
 >
->   # --- Gefälschte Absender und Sperrliste ---
->   chain ankunft {
+>   # --- Forged senders and blocklist ---
+>   chain arrival {
 >     type filter hook prerouting priority raw; policy accept;
 >     iif "lo" accept
 >     fib saddr . iif oif missing drop
->     ip saddr @gesperrt drop
+>     ip saddr @blocked drop
 >   }
 >
->   # --- Zur Firewall ---
+>   # --- To the firewall ---
 >   chain input {
 >     type filter hook input priority filter; policy drop;
 >     ct state established,related accept
 >     iif "lo" accept
->     # (1)
+> # (1)
 >     iifname $lan ip saddr 10.10.10.0/24 ip daddr 10.10.10.1 tcp dport 22 accept
->     # (2)
+> # (2)
 >     icmp type echo-request accept
->     limit rate 5/minute log prefix "gesperrt: "
+>     limit rate 5/minute log prefix "blocked: "
 >   }
 >
->   # --- Zwischen den Netzen ---
+>   # --- Between the networks ---
 >   chain forward {
 >     type filter hook forward priority filter; policy drop;
 >     ct state established,related accept
->     # (3, 4)
+> # (3, 4)
 >     iifname $lan  ip saddr 10.10.10.0/24 ip daddr $web tcp dport { 22, 3000 } accept
->     # (5)
->     iifname $gast ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
->     limit rate 5/minute log prefix "gesperrt: "
+> # (5)
+>     iifname $guest ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
+>     limit rate 5/minute log prefix "blocked: "
 >   }
 > }
 > ```
@@ -301,7 +301,7 @@ Keine Ausgabe bedeutet: Die Datei ist fehlerfrei *geschrieben*. Ob sie das Richt
 ### Schritt 5: Laden mit Rettungsleine
 
 ```console
-# (sleep 120; pfctl -f /etc/pf.conf.gut) &
+# (sleep 120; pfctl -f /etc/pf.conf.good) &
 # pfctl -f /etc/pf.conf
 ```
 
@@ -314,7 +314,7 @@ Die erste Zeile wartet zwei Minuten und lädt dann das alte Regelwerk zurück. H
 Erst wenn auch die Nachweise aus Abschnitt @the-proof stimmen, wird die neue Datei zur guten:
 
 ```console
-# cp -p /etc/pf.conf /etc/pf.conf.gut
+# cp -p /etc/pf.conf /etc/pf.conf.good
 ```
 
 Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
@@ -323,8 +323,8 @@ Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
 >
 > ```console
 > # nft -c -f /etc/nftables.conf
-> # cp -p /etc/nftables.conf /etc/nftables.gut
-> # (sleep 120; nft -f /etc/nftables.gut) &
+> # cp -p /etc/nftables.conf /etc/nftables.good
+> # (sleep 120; nft -f /etc/nftables.good) &
 > # nft -f /etc/nftables.conf
 > ```
 >
@@ -338,7 +338,7 @@ Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
 | `pfctl -vsr` | Dazu Zähler, wie oft jede Regel gegriffen hat |
 | `pfctl -ss` | Die **Zustandstabelle** (state table), also bestehende Verbindungen |
 | `pfctl -si` | Allgemeine Zahlen und ob pf eingeschaltet ist |
-| `pfctl -t gesperrt -T show` | Den Inhalt einer Tabelle |
+| `pfctl -t blocked -T show` | Den Inhalt einer Tabelle |
 
 Die Zähler sind nützlicher, als sie aussehen. Eine Regel, deren Zähler nach drei Monaten bei null steht, braucht vermutlich niemand.
 
@@ -352,19 +352,19 @@ Hole die Nachweistabelle aus Kapitel @planning-firewalls hervor und arbeite sie 
 # nmap -n -Pn -sS --reason -p 22 10.10.20.10
 ```
 
-Von `gast` und `web` entsprechend. So sieht das vollständige Ergebnis aus:
+Von `guest` und `web` entsprechend. So sieht das vollständige Ergebnis aus:
 
 | Von | Nach | 22 | 3000 | Stimmt mit dem Plan überein? |
 |---|---|---|---|---|
 | `admin` | `fw` | open | filtered | ja, Regel 1 |
-| `admin` | `gast` | filtered | filtered | ja |
+| `admin` | `guest` | filtered | filtered | ja |
 | `admin` | `web` | open | open | ja, Regeln 3 und 4 |
-| `gast` | `fw` | filtered | filtered | ja |
-| `gast` | `admin` | filtered | filtered | ja |
-| `gast` | `web` | filtered | open | ja, Regel 5 |
+| `guest` | `fw` | filtered | filtered | ja |
+| `guest` | `admin` | filtered | filtered | ja |
+| `guest` | `web` | filtered | open | ja, Regel 5 |
 | `web` | `fw` | filtered | filtered | ja |
 | `web` | `admin` | filtered | filtered | ja |
-| `web` | `gast` | filtered | filtered | ja |
+| `web` | `guest` | filtered | filtered | ja |
 
 Zum Vergleich: In Kapitel @traffic-analysis war SSH noch von jedem Netz aus auf jeder Maschine offen, auch auf der Firewall. Diesen Unterschied hast du jetzt schriftlich.
 
@@ -401,30 +401,30 @@ Eine typische Verwirrung: Aus dem *eigenen* Netz funktioniert die öffentliche A
 > **Dasselbe mit nftables: übersetzen und veröffentlichen.** In dieselbe Tabelle kommen zwei Ketten, und in `forward` eine Zeile vor die mit `limit`:
 >
 > ```text
->   chain hinaus {
+>   chain outgoing {
 >     type nat hook postrouting priority srcnat; policy accept;
->     oifname $aussen masquerade
+>     oifname $outside masquerade
 >   }
->   chain herein {
+>   chain incoming {
 >     type nat hook prerouting priority dstnat; policy accept;
->     iifname $aussen tcp dport { 80, 443 } dnat ip to $web
+>     iifname $outside tcp dport { 80, 443 } dnat ip to $web
 >   }
 > ```
 >
 > ```text
->     iifname $aussen ct status dnat accept
+>     iifname $outside ct status dnat accept
 > ```
 >
-> `$aussen` ist die Schnittstelle zum Internet. `masquerade` nimmt deren aktuelle Adresse. Übersetzen heißt noch nicht erlauben: Ohne die Zeile in `forward` wird das umgeleitete Paket verworfen.
+> `$outside` ist die Schnittstelle zum Internet. `masquerade` nimmt deren aktuelle Adresse. Übersetzen heißt noch nicht erlauben: Ohne die Zeile in `forward` wird das umgeleitete Paket verworfen.
 
 ### Unmögliche Adressen sperren
 
 Private Adressen haben im Internet nichts zu suchen. Kommen sie von außen, sind sie gefälscht oder falsch konfiguriert:
 
 ```text
-table <privat> const { 10/8, 172.16/12, 192.168/16, 127/8, 169.254/16 }
-block in quick on egress from <privat>
-block return out quick on egress to <privat>
+table <private> const { 10/8, 172.16/12, 192.168/16, 127/8, 169.254/16 }
+block in quick on egress from <private>
+block return out quick on egress to <private>
 ```
 
 Vorsicht: Hängt deine Firewall hinter einem anderen Router, etwa der Box des Internetanbieters, ist ihre äußere Adresse selbst privat. Dann musst du die Tabelle anpassen.
@@ -434,13 +434,13 @@ Eine allgemeinere Prüfung bietet `block in quick from urpf-failed`. pf sieht da
 > **Dasselbe mit nftables: unmögliche Adressen.**
 >
 > ```text
->   set privat {
+>   set private {
 >     type ipv4_addr; flags interval;
 >     elements = { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 169.254.0.0/16 }
 >   }
 > ```
 >
-> In `ankunft` genügt dann `iifname $aussen ip saddr @privat drop`. Die Zeile mit `fib` aus dem Regelwerk oben prüft bereits, was `urpf-failed` prüft.
+> In `arrival` genügt dann `iifname $outside ip saddr @private drop`. Die Zeile mit `fib` aus dem Regelwerk oben prüft bereits, was `urpf-failed` prüft.
 
 ### Adressen vergeben und Namen auflösen
 
@@ -484,7 +484,7 @@ Die dritte Zeile gehört dazu: `SERVFAIL` meldet `unbound` auch, wenn die Leitun
 
 ```console
 # grep 'validation failure' /var/log/daemon
-Dec 28 14:19:54 fw unbound: [20228:0] info: validation failure <kaputt.labor.example. A IN>: signature crypto failed from 10.0.2.2
+Dec 28 14:19:54 fw unbound: [20228:0] info: validation failure <broken.lab.example. A IN>: signature crypto failed from 10.0.2.2
 ```
 
 Eine solche Meldung ist selten ein Angriff und meistens ein Fehler des Betreibers. Im Mai 2026 war so die ganze Endung `.de` gestört (Kapitel @responding). Schalte die Prüfung dann nicht für alles ab. Mit `domain-insecure: "name.example"` nimmst du eine einzelne Domain aus, mit Datum und Erinnerung im Kalender.
@@ -492,7 +492,7 @@ Eine solche Meldung ist selten ein Angriff und meistens ein Fehler des Betreiber
 **Filtern.** Derselbe Server kann Namen von Werbenetzen und bekannten Betrugsseiten für unbekannt erklären:
 
 ```text
-        local-zone: "werbung.example." always_nxdomain
+        local-zone: "ads.example." always_nxdomain
 ```
 
 Das gilt auch für alles unterhalb des Namens. Prüfe nach jeder Änderung die Datei, bevor du neu lädst:
@@ -513,25 +513,25 @@ Für einzelne Namen genügt das. Eine Liste mit Zehntausenden Einträgen musst d
 Im Labor hat das LAN kein Ziel außerhalb. Im Büro steht an dieser Stelle fast überall eine Zeile, die alles hinauslässt. Auch der Anhang aus Kapitel @risks nahm diesen Weg. Grundsatz 3 aus Kapitel @planning-firewalls verlangt mehr, und es sind überraschend wenige Regeln:
 
 ```text
-post = "198.51.100.1"        # Mailserver deines Anbieters
-table <intern> const { 10/8, 172.16/12, 192.168/16 }
+mail = "198.51.100.1"        # mail server of your provider
+table <internal> const { 10/8, 172.16/12, 192.168/16 }
 
 # --- LAN ins Internet ---
-pass in on $lan inet proto { tcp udp } from $lan:network to ($lan) port 53     # (21)
-pass in on $lan inet proto udp from $lan:network to ($lan) port 123            # (22)
-pass in on $lan inet proto tcp from $lan:network to ! <intern> port { 80 443 } # (23)
-pass in on $lan inet proto udp from $lan:network to ! <intern> port 443        # (24)
-pass in on $lan inet proto tcp from $lan:network to $post port { 465 993 }     # (25)
+pass in on $lan inet proto { tcp udp } from $lan:network to ($lan) port 53       # (21)
+pass in on $lan inet proto udp from $lan:network to ($lan) port 123              # (22)
+pass in on $lan inet proto tcp from $lan:network to ! <internal> port { 80 443 } # (23)
+pass in on $lan inet proto udp from $lan:network to ! <internal> port 443        # (24)
+pass in on $lan inet proto tcp from $lan:network to $mail port { 465 993 }       # (25)
 ```
 
-Namen und Uhrzeit liefert die Firewall selbst (21, 22). Für die Uhrzeit braucht `ntpd` eine Zeile `listen on 10.10.10.1` in `/etc/ntpd.conf`. Das Web ist offen (23, 24), Post geht nur zum eigenen Anbieter (25). Das Ausrufezeichen heißt „alles außer“. Ohne `! <intern>` hättest du nebenbei das Gastnetz und jeden Webdienst in der DMZ für das LAN geöffnet, denn auch die sind „irgendwohin, Port 80“.
+Namen und Uhrzeit liefert die Firewall selbst (21, 22). Für die Uhrzeit braucht `ntpd` eine Zeile `listen on 10.10.10.1` in `/etc/ntpd.conf`. Das Web ist offen (23, 24), Post geht nur zum eigenen Anbieter (25). Das Ausrufezeichen heißt „alles außer“. Ohne `! <internal>` hättest du nebenbei das Gastnetz und jeden Webdienst in der DMZ für das LAN geöffnet, denn auch die sind „irgendwohin, Port 80“.
 
 Alles andere fällt auf `block log all`. Das trifft den Drucker, der beim Hersteller anruft, und das Schadprogramm, das auf Port 25 Werbung verschickt.
 
 **Und wenn dabei etwas kaputtgeht?** Das wird es. Irgendwo läuft ein Programm für Zeiterfassung, das Port 8443 braucht. Finde es, *bevor* du sperrst. Setze dafür zwei Wochen lang eine Zeile vor die anderen:
 
 ```text
-pass in log on $lan inet from $lan:network to ! <intern>                       # (20)
+pass in log on $lan inet from $lan:network to ! <internal>                     # (20)
 ```
 
 Sie erlaubt alles und schreibt mit. Weil in pf die letzte passende Regel gewinnt, greift sie nur dort, wo keine der Regeln 21 bis 25 passt. Im Protokoll steht deshalb genau das, was du später sperren würdest:
@@ -566,14 +566,14 @@ Verbindungen, die beim Laden schon bestanden, laufen weiter. In unserem Test bli
 >
 > ```text
 >     # forward
->     # (23)
->     iifname $lan oifname $aussen tcp dport { 80, 443 } accept
->     # (24)
->     iifname $lan oifname $aussen udp dport 443 accept
->     # (25)
->     iifname $lan oifname $aussen ip daddr 198.51.100.1 tcp dport { 465, 993 } accept
->     # (20)
->     iifname $lan oifname $aussen log prefix "hinaus: " accept
+> # (23)
+>     iifname $lan oifname $outside tcp dport { 80, 443 } accept
+> # (24)
+>     iifname $lan oifname $outside udp dport 443 accept
+> # (25)
+>     iifname $lan oifname $outside ip daddr 198.51.100.1 tcp dport { 465, 993 } accept
+> # (20)
+>     iifname $lan oifname $outside log prefix "outgoing: " accept
 > ```
 >
 > Regel 20 steht bei nftables am *Ende*, weil die erste passende entscheidet. Nach den zwei Wochen löschst du sie. Alte Verbindungen beendet `conntrack -F`.
@@ -604,22 +604,22 @@ Für das Labor ergänzt du das Regelwerk aus Abschnitt @from-the-matrix-to-the-r
 ```text
 web6 = "fd10:10:30::10"
 
-# Nachbarn finden: ohne diese Zeile geht nichts
+# Find neighbors: nothing works without this line
 pass inet6 proto icmp6 icmp6-type { neighbrsol neighbradv }
 pass in inet6 proto icmp6 to self icmp6-type echoreq
 
-pass in on $lan  inet6 proto tcp from $lan:network  to ($lan) port 22          # (1)
-pass in on $lan  inet6 proto tcp from $lan:network  to $web6 port { 22 3000 }  # (3, 4)
-pass in on $gast inet6 proto tcp from $gast:network to $web6 port 3000         # (5)
+pass in on $lan  inet6 proto tcp from $lan:network  to ($lan) port 22         # (1)
+pass in on $lan  inet6 proto tcp from $lan:network  to $web6 port { 22 3000 } # (3, 4)
+pass in on $guest inet6 proto tcp from $guest:network to $web6 port 3000      # (5)
 pass out inet6
 ```
 
 Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwarding=1`, dauerhaft in `/etc/sysctl.conf`. Danach gehst du die Nachweistabelle noch einmal mit `nmap -6` durch. Das Beispiel setzt feste Adressen voraus. Sollen die Rechner ihre Adressen selbst bilden, brauchst du zusätzlich Router-Ankündigungen (router advertisements), siehe rad(8).
 
-> **Dasselbe mit nftables: IPv6.** Die Tabelle heißt `inet` und gilt schon für beide Fassungen. Nötig sind diese Zeilen, die erste in `ankunft` *vor* `fib`:
+> **Dasselbe mit nftables: IPv6.** Die Tabelle heißt `inet` und gilt schon für beide Fassungen. Nötig sind diese Zeilen, die erste in `arrival` *vor* `fib`:
 >
 > ```text
->     # ankunft
+>     # arrival
 >     icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
 > ```
 >
@@ -633,7 +633,7 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 > ```text
 >     # forward
 >     iifname $lan  ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:30::10 tcp dport { 22, 3000 } accept
->     iifname $gast ip6 saddr fd10:10:20::/64 ip6 daddr fd10:10:30::10 tcp dport 3000 accept
+>     iifname $guest ip6 saddr fd10:10:20::/64 ip6 daddr fd10:10:30::10 tcp dport 3000 accept
 > ```
 >
 > Eingeschaltet wird die Weiterleitung mit `net.ipv6.conf.all.forwarding=1`.
@@ -643,7 +643,7 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 | Beobachtung | Ursache | Abhilfe |
 |---|---|---|
 | Regel wirkt nicht | Eine spätere Regel passt auch und überstimmt sie | Reihenfolge prüfen, `pfctl -vsr` ansehen |
-| Gesperrt, aber die Verbindung läuft weiter | Der Zustand besteht noch | Mit neuer Verbindung testen oder mit `pfctl -k ADRESSE` beenden |
+| Gesperrt, aber die Verbindung läuft weiter | Der Zustand besteht noch | Mit neuer Verbindung testen oder mit `pfctl -k ADDRESS` beenden |
 | Nichts geht zwischen den Netzen | Weiterleitung ausgeschaltet | `sysctl net.inet.ip.forwarding` |
 | Hinein geht es, hinaus nicht | `pass out` fehlt | Regel ergänzen |
 | `syntax error` in Zeile 12 | Tippfehler oft in der Zeile davor | `pfctl -nf`, Zeilen auskommentieren |
@@ -654,11 +654,11 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 
 **Teil A: Umsetzen (45 Minuten).** Lege Sicherungspunkte an. Führe die sechs Schritte aus Abschnitt @from-the-matrix-to-the-rule-set durch und arbeite danach die Nachweistabelle ab.
 
-**Teil B: Erweitern (20 Minuten).** Setze die zusätzliche Anforderung aus Übung @exercise-your-rule-matrix, Teil A, um: SSH vom LAN zu `gast`. Halte die Reihenfolge ein: Matrix, Nachweistabelle, Regel, Laden mit Rettungsleine, Test.
+**Teil B: Erweitern (20 Minuten).** Setze die zusätzliche Anforderung aus Übung @exercise-your-rule-matrix, Teil A, um: SSH vom LAN zu `guest`. Halte die Reihenfolge ein: Matrix, Nachweistabelle, Regel, Laden mit Rettungsleine, Test.
 
 **Teil C: Aussperren üben (15 Minuten).** Entferne absichtlich Regel 1 und lade mit Rettungsleine. Beobachte: Funktioniert deine offene Sitzung noch? Gelingt eine neue Anmeldung? Was geschieht nach zwei Minuten?
 
-**Teil D: Reihenfolge (15 Minuten).** Setze `block in on $gast from $gast:network` ganz ans Ende der Datei. Sage *vorher* schriftlich voraus, was sich ändert. Prüfe dann mit nmap. Wiederhole das mit der Zeile an zweiter Stelle, einmal ohne und einmal mit `quick`.
+**Teil D: Reihenfolge (15 Minuten).** Setze `block in on $guest from $guest:network` ganz ans Ende der Datei. Sage *vorher* schriftlich voraus, was sich ändert. Prüfe dann mit nmap. Wiederhole das mit der Zeile an zweiter Stelle, einmal ohne und einmal mit `quick`.
 
 **Teil E: Dieselbe Matrix mit Linux (60 Minuten, freiwillig).** Fahre `fw` herunter und baue aus der Vorlage eine Maschine `fw2` mit drei Karten an `vmbr10`, `vmbr20` und `vmbr30`, mit denselben Adressen. Lade das Regelwerk aus dem Kasten und arbeite die Nachweistabelle noch einmal ab. Lösche danach in `forward` die Zeile mit `ct state`. Was geht noch? Setze sie wieder ein und lade zusätzlich eine zweite Tabelle mit einer leeren Kette am Haken `forward` und `policy drop`. Finde den Fehler nur mit `nft list ruleset`.
 
@@ -701,7 +701,7 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 1. In einer Datei steht nur `pass in on vio0`. Was geschieht mit einem Paket an `vio1`?
 2. Du nimmst einem Rechner die Erlaubnis, lädst neu, und er arbeitet ungestört weiter. Warum?
 3. Warum ist `pfctl -nf` ohne Fehlermeldung noch kein Beweis?
-4. Weshalb steht in Regel 5 `from $gast:network`, obwohl schon `on $gast` dort steht?
+4. Weshalb steht in Regel 5 `from $guest:network`, obwohl schon `on $guest` dort steht?
 
 <details>
 <summary>Antworten</summary>

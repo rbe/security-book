@@ -92,7 +92,7 @@ Steht bei `DefaultInboundAction` der Wert `NotConfigured`, ist nichts eigens fes
 
 ```console
 PS> Set-NetFirewallProfile -All -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow
-PS> New-NetFirewallRule -DisplayName "SSH von Jonas" -Direction Inbound `
+PS> New-NetFirewallRule -DisplayName "SSH from Jonas" -Direction Inbound `
       -Protocol TCP -LocalPort 22 -RemoteAddress 192.168.10.20 -Action Allow
 ```
 
@@ -102,7 +102,7 @@ Die Parameter erklärt die Dokumentation von Microsoft [2]. Legt der installiert
 PS> Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True |
       Where-Object { ($_ | Get-NetFirewallPortFilter).LocalPort -contains '22' } |
       Select-Object DisplayName, Profile
-PS> Disable-NetFirewallRule -DisplayName "NAME DER ALTEN REGEL"
+PS> Disable-NetFirewallRule -DisplayName "NAME OF THE OLD RULE"
 ```
 
 Der Reflex, stattdessen eine zusätzliche *Sperrregel* für „alle anderen“ anzulegen, führt in die Irre. Sperren gewinnt immer, also wäre auch Jonas ausgesperrt.
@@ -122,7 +122,7 @@ Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen*
 Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktioniert weiterhin:
 
 ```console
-PS> netsh advfirewall firewall add rule name="SSH von Jonas" dir=in action=allow protocol=TCP localport=22 remoteip=192.168.10.20
+PS> netsh advfirewall firewall add rule name="SSH from Jonas" dir=in action=allow protocol=TCP localport=22 remoteip=192.168.10.20
 ```
 
 ## macOS {#macos}
@@ -137,7 +137,7 @@ Die **Application Firewall** (Programmfirewall) von macOS entscheidet nach *Prog
 # $FW --listapps
 ```
 
-Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `--blockapp PFAD` sperrst du ein einzelnes Programm. Steht es nicht in der Liste von `--listapps`, nimmst du es vorher mit `--add PFAD` auf. Sonst bleibt der Befehl ohne Wirkung und meldet auch keinen Fehler. `--setblockall on` sperrt alles außer den nötigsten Diensten.
+Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `--blockapp PATH` sperrst du ein einzelnes Programm. Steht es nicht in der Liste von `--listapps`, nimmst du es vorher mit `--add PATH` auf. Sonst bleibt der Befehl ohne Wirkung und meldet auch keinen Fehler. `--setblockall on` sperrt alles außer den nötigsten Diensten.
 
 Unsere Musteraufgabe lässt sich damit *nicht* lösen: „nur von `192.168.10.20`“ kann die Application Firewall nicht ausdrücken. Für ein Notebook ist sie trotzdem die richtige Wahl. macOS enthält noch einen zweiten Paketfilter, pf, für Sonderfälle (Abschnitt @pf-is-not-always-the-same-pf). Schalte zusätzlich unter „Freigaben“ alles ab, was du nicht brauchst.
 
@@ -151,9 +151,9 @@ Wer mehrere Macs betreut, verteilt die Einstellung mit einer Geräteverwaltung (
 |---|---|---|---|
 | Ist sie an? | `ufw status verbose` | `Get-NetFirewallProfile` | `$FW --getglobalstate` |
 | Ausnahmen anzeigen | `ufw status numbered` | `Get-NetFirewallRule` | `$FW --listapps` |
-| Ausnahme entfernen | `ufw delete NUMMER` | `Disable-NetFirewallRule` | `$FW --remove PFAD` |
+| Ausnahme entfernen | `ufw delete NUMBER` | `Disable-NetFirewallRule` | `$FW --remove PATH` |
 | Gesperrtes ansehen | `journalctl -k` | `pfirewall.log` | – |
-| Regeln sichern | Ordner `/etc/ufw` kopieren | `netsh advfirewall export DATEI` | – |
+| Regeln sichern | Ordner `/etc/ufw` kopieren | `netsh advfirewall export FILE` | – |
 
 ## Übung: Die Firewall auf deinem Rechner
 
@@ -163,7 +163,7 @@ Wer mehrere Macs betreut, verteilt die Einstellung mit einer Geräteverwaltung (
 
 | Nr. | Zustand | Versuch vom zweiten Gerät | Erwartung |
 |---|---|---|---|
-| 1 | Sperre an, keine Ausnahme | `http://ADRESSE:8000` | nichts kommt an |
+| 1 | Sperre an, keine Ausnahme | `http://ADDRESS:8000` | nichts kommt an |
 | 2 | Ausnahme für das zweite Gerät | dasselbe | Anfrage erscheint im Fenster von `nc` |
 | 3 | Ausnahme für eine *andere* Adresse | dasselbe | nichts kommt an |
 
@@ -174,7 +174,7 @@ Versuch 2 ist die Gegenprobe. Auf macOS ersetzt du die Ausnahme nach Adresse dur
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil B:** Auf Linux ist die Ausnahme `ufw allow from ADRESSE to any port 8000 proto tcp`, auf Windows eine Regel wie in Abschnitt @windows mit `-LocalPort 8000`. Kommt bei Versuch 1 trotzdem etwas an, sieh unter Windows nach, ob PowerShell schon eine eigene Ausnahme hat. Sie entsteht, wenn du die Nachfrage der Firewall mit „Zulassen“ beantwortet hast, und gilt für alle Absender. Bleibt Versuch 2 stumm, prüfe die Adresse des Telefons: Manche Geräte wechseln sie von Netz zu Netz.
+**Teil B:** Auf Linux ist die Ausnahme `ufw allow from ADDRESS to any port 8000 proto tcp`, auf Windows eine Regel wie in Abschnitt @windows mit `-LocalPort 8000`. Kommt bei Versuch 1 trotzdem etwas an, sieh unter Windows nach, ob PowerShell schon eine eigene Ausnahme hat. Sie entsteht, wenn du die Nachfrage der Firewall mit „Zulassen“ beantwortet hast, und gilt für alle Absender. Bleibt Versuch 2 stumm, prüfe die Adresse des Telefons: Manche Geräte wechseln sie von Netz zu Netz.
 
 **Teil C:** Zwischen Arbeitsplätzen bleibt die Tabelle meist leer. Gefüllt sind die Spalten für Drucker und Server und die Zeile des Rechners, der die anderen betreut.
 

@@ -162,7 +162,7 @@ Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für 
 
 **Speichern.** `>` schreibt die Ausgabe in eine Datei: `ss -tuln > ports.txt`. Vorsicht, eine vorhandene Datei wird dabei ersetzt. `>>` hängt an.
 
-**Vergleichen.** `diff alt.txt neu.txt` zeigt, was sich geändert hat. Zusammen mit dem Speichern wird daraus eine einfache, aber wirksame Überwachung.
+**Vergleichen.** `diff old.txt new.txt` zeigt, was sich geändert hat. Zusammen mit dem Speichern wird daraus eine einfache, aber wirksame Überwachung.
 
 > **Praxistipp:** Kopiere keinen Befehl, den du nicht verstehst, in ein Fenster mit Administratorrechten. Das gilt auch für Befehle aus diesem Buch.
 
@@ -256,7 +256,7 @@ Auf Windows zeigt die Ausgabe nur die Nummer des Prozesses. Mit einer kleinen Er
 ```console
 PS> Get-NetTCPConnection -State Listen |
       Select-Object LocalAddress, LocalPort,
-        @{n='Programm'; e={(Get-Process -Id $_.OwningProcess).ProcessName}} |
+        @{n='Program'; e={(Get-Process -Id $_.OwningProcess).ProcessName}} |
       Sort-Object LocalPort
 ```
 
@@ -350,7 +350,7 @@ Mach das niemals auf einem Server, über dessen Fernzugang du gerade arbeitest, 
 
 **Schritt 2: Eigener Rechner (15 Minuten).** Führe den Befehl aus Frage 3 aus und trage jeden Dienst ein:
 
-```markdown
+```text
 | Port | Protokoll | Adresse | Programm | Wozu? | Nötig? | Von wo erreichbar? |
 |------|-----------|---------|----------|-------|--------|--------------------|
 |      |           |         |          |       |        |                    |
@@ -372,7 +372,7 @@ PS> $tuer.Start()
 PS> $tuer.Pending()
 ```
 
-`Pending()` antwortet mit `True`, sobald jemand vor der Tür steht. Suche die neue Tür in einem zweiten Fenster mit dem Befehl aus Frage 3. Tippe danach auf einem Telefon im selben WLAN `http://ADRESSE:8000` in den Browser, mit der Adresse deines Rechners. Eine Seite erscheint nicht, denn niemand antwortet. Was siehst du im Fenster von `nc`?
+`Pending()` antwortet mit `True`, sobald jemand vor der Tür steht. Suche die neue Tür in einem zweiten Fenster mit dem Befehl aus Frage 3. Tippe danach auf einem Telefon im selben WLAN `http://ADDRESS:8000` in den Browser, mit der Adresse deines Rechners. Eine Seite erscheint nicht, denn niemand antwortet. Was siehst du im Fenster von `nc`?
 
 **Schritt 4: Dieselbe Tür, nur für dich (10 Minuten).** Beende `nc` mit Strg+C und lass es nur auf Loopback lauschen:
 

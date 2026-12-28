@@ -18,7 +18,7 @@ root "$(commands 'V=https://github.com/k3s-io/k3s' | sed '1,/^sha256sum/d')"
 image docker.io/nginxinc/nginx-unprivileged:alpine
 root "$(commands 'podman save -o' | sed 1d)" 2> /dev/null
 number=0
-for name in config dienste regeln mesh zuviel pdf-streng; do  # the YAML files in the order of the chapter
+for name in config services rules mesh too-much pdf-strict; do  # the YAML files in the order of the chapter
     number=$((number + 1))
     awk -v wanted=$number '/^```yaml/ { on = (++n == wanted); next } /^```/ { on = 0 } on' \
         "$(chapter)" > $name.yaml
@@ -32,43 +32,43 @@ works "the node is ready and coredns is running" wait_for 900 ready
 fails "the cluster reaches nothing outside" on server ping -c 1 -W 2 10.10.10.1
 
 echo "--- Who reaches whom?"
-root "$(commands 'kubectl apply -f dienste.yaml')" > /dev/null
-running() { root 'kubectl -n dienste wait --for=condition=Ready pod --all --timeout=240s'; }
+root "$(commands 'kubectl apply -f services.yaml')" > /dev/null
+running() { root 'kubectl -n services wait --for=condition=Ready pod --all --timeout=240s'; }
 works "three pods are running" running
-from() { root "kubectl -n dienste exec $1 -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf" 2>&1; }
-is "before: buchhaltung" 200 from buchhaltung
+from() { root "kubectl -n services exec $1 -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf" 2>&1; }
+is "before: accounting" 200 from accounting
 is "before: webshop" 200 from webshop
 is "every pod has a token" "ca.crt namespace token" root \
-    'kubectl -n dienste exec webshop -- ls /var/run/secrets/kubernetes.io/serviceaccount | xargs'
-root 'kubectl apply -f regeln.yaml' > /dev/null
+    'kubectl -n services exec webshop -- ls /var/run/secrets/kubernetes.io/serviceaccount | xargs'
+root 'kubectl apply -f rules.yaml' > /dev/null
 sleep 10
-is "with the rules: buchhaltung" 200 from buchhaltung
+is "with the rules: accounting" 200 from accounting
 has "with the rules: webshop" "$(block 'curl: (7) Failed to connect to pdf:80' | sed -n 's/^curl: (7) \(Failed to connect to pdf\).*/\1/p')" from webshop
-root 'kubectl -n dienste delete networkpolicy buchhaltung-ruft-pdf' > /dev/null
+root 'kubectl -n services delete networkpolicy accounting-calls-pdf' > /dev/null
 sleep 10
-has "without buchhaltung-ruft-pdf nobody" 'Failed to connect' from buchhaltung
-root 'kubectl apply -f regeln.yaml' > /dev/null
+has "without accounting-calls-pdf nobody" 'Failed to connect' from accounting
+root 'kubectl apply -f rules.yaml' > /dev/null
 
 echo "--- What may a pod do?"
-root 'kubectl apply -f zuviel.yaml && kubectl wait --for=condition=Ready pod zuviel --timeout=240s' > /dev/null
-has "zuviel sees the master key" 'k3s.yaml' root 'kubectl exec zuviel -- ls /host/etc/rancher/k3s'
-root 'kubectl delete pod zuviel --now; kubectl label namespace dienste pod-security.kubernetes.io/enforce=restricted' > /dev/null 2>&1
+root 'kubectl apply -f too-much.yaml && kubectl wait --for=condition=Ready pod too-much --timeout=240s' > /dev/null
+has "too-much sees the master key" 'k3s.yaml' root 'kubectl exec too-much -- ls /host/etc/rancher/k3s'
+root 'kubectl delete pod too-much --now; kubectl label namespace services pod-security.kubernetes.io/enforce=restricted' > /dev/null 2>&1
 root "$(commands 'pod-security.kubernetes.io/enforce=restricted' | tail -1)" > answer 2>&1
-has "refused in dienste" 'Forbidden.*violates PodSecurity "restricted:latest"' cat answer
+has "refused in services" 'Forbidden.*violates PodSecurity "restricted:latest"' cat answer
 has "because of the folder" 'hostPath' cat answer
 has "and because of the user" 'runAsUser=0' cat answer
-root "$(commands 'kubectl -n dienste delete pod pdf')" > /dev/null
+root "$(commands 'kubectl -n services delete pod pdf')" > /dev/null
 works "the strict PDF service starts" running
-is "and answers" 200 from buchhaltung
-has "no file can be created" 'Read-only file system' root 'kubectl -n dienste exec pdf -- touch /x'
+is "and answers" 200 from accounting
+has "no file can be created" 'Read-only file system' root 'kubectl -n services exec pdf -- touch /x'
 
 echo "--- Who may operate the cluster?"
 root "$(commands 'create serviceaccount jonas')" > /dev/null
 is "the three questions" "$(block 'auth can-i get secrets' | grep -v '^#')" root "$(commands 'auth can-i get secrets'); true"
-may() { root 'kubectl -n dienste auth can-i list secrets --as=system:serviceaccount:dienste:default; true'; }
+may() { root 'kubectl -n services auth can-i list secrets --as=system:serviceaccount:services:default; true'; }
 is "the account default may not read secrets" no may
-root "$(commands 'create clusterrolebinding bequem' | sed '$d')" > /dev/null
+root "$(commands 'create clusterrolebinding convenient' | sed '$d')" > /dev/null
 is "with cluster-admin it may" yes may
-root "$(commands 'create clusterrolebinding bequem' | tail -1)" > /dev/null
+root "$(commands 'create clusterrolebinding convenient' | tail -1)" > /dev/null
 is "afterwards no longer" no may
 has "secrets are stored encrypted" 'Encryption Status: Enabled' root 'k3s secrets-encrypt status'

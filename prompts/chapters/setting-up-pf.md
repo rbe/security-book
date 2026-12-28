@@ -31,7 +31,7 @@ that allows remote access, and the office is forty minutes away.
 - Die Matrix wird zum Regelwerk
   - Schritt 1: Weiterleitung dauerhaft einschalten
   - Schritt 2: Die alte Datei aufheben
-    As `pf.conf.gut`.
+    As `pf.conf.good`.
   - Schritt 3: Das Regelwerk schreiben
     Print the whole file.
   - Schritt 4: Prüfen, ohne zu laden
@@ -57,7 +57,7 @@ that allows remote access, and the office is forty minutes away.
     always_nxdomain`; a filtering provider as `forward-zone` can lead to `SERVFAIL`. Port 853 is
     closed, DoH on 443 gets through.
   - Der Weg vom Büro ins Internet
-    Rules 21 to 25 for DNS, time, web and mail, with `! <intern>`. For two weeks rule 20
+    Rules 21 to 25 for DNS, time, web and mail, with `! <internal>`. For two weeks rule 20
     allows and logs the rest; it stands first, so it only matches what no other rule covers.
     Then a proof table, and `pfctl -F states`, because connections that exist when the rules
     are loaded go on. Servers reach only DNS and their update sources (rules 26 and 27),

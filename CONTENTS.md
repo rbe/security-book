@@ -118,7 +118,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 `risks`, German: Risiken einschätzen
 
 - Why a firewall alone is not enough
-- What to protect: the security goals
+- What to protect: the security objectives
 - Threat, vulnerability, risk
 - Who attacks?
 - The threat model: four questions

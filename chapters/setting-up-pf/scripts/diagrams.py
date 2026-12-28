@@ -3,8 +3,8 @@ from svg import Drawing
 
 pic = Drawing(900, 420, "Regelauswertung in pf", "Links ohne quick: Alle vier Regeln werden gelesen, die letzte passende entscheidet und lässt durch. Rechts mit quick: Bei der zweiten Regel endet die Suche und das Paket wird gesperrt.")
 for x, t in ((225, "ohne quick"), (675, "mit quick")): pic.text(x, 28, t, 17, True)
-for x, r, e in ((25, (("block all", "passt", "yellow"), ("block from gesperrt", "passt", "yellow"), ("pass to port 22", "passt, letzte", "green"), ("pass to port 3000", "passt nicht", "gray")), ("durchgelassen", "green")),
-                (475, (("block all", "passt", "yellow"), ("block quick from gesperrt", "passt, Ende", "red"), ("pass to port 22", "nicht gelesen", "gray"), ("pass to port 3000", "nicht gelesen", "gray")), ("gesperrt", "red"))):
+for x, r, e in ((25, (("block all", "passt", "yellow"), ("block from blocked", "passt", "yellow"), ("pass to port 22", "passt, letzte", "green"), ("pass to port 3000", "passt nicht", "gray")), ("durchgelassen", "green")),
+                (475, (("block all", "passt", "yellow"), ("block quick from blocked", "passt, Ende", "red"), ("pass to port 22", "nicht gelesen", "gray"), ("pass to port 3000", "nicht gelesen", "gray")), ("gesperrt", "red"))):
     for i, (n, s, c) in enumerate(r):
         y = 48 + i * 72
         pic.box(x, y, 235, 50, n, c, 0, dashed=s == "nicht gelesen"); pic.text(x + 250, y + 31, s, anchor="start", italic=True)

@@ -34,7 +34,7 @@ and it hangs on the password set in a hurry.
   Verkehr von außen, die andere auch den vom Nachbarn. Das Konto kann beide abschalten.“
 
 ## Exercise
-In the lab, without an account at a provider: `miete` (240) at `vmbr0` sets itself up with
+In the lab, without an account at a provider: `rental` (240) at `vmbr0` sets itself up with
 cloud-init and the source NoCloud. A small web server plays the metadata service.
 
 - Teil A: Die Matrix (20 Minuten)

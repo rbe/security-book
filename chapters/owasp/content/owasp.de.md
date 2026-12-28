@@ -8,7 +8,7 @@
 
 ## Eine Zahl in der Adresszeile {#a-number-in-the-address-bar}
 
-Das Planungsbüro bekommt von einem Dienstleister eine kleine Webanwendung. Kunden melden sich an und laden ihre Rechnung herunter. Eine Kundin sieht in der Adresszeile `.../rechnung?nr=1041`. Aus Neugier ersetzt sie die 1041 durch 1040 und hat die Rechnung eines anderen Kunden vor sich.
+Das Planungsbüro bekommt von einem Dienstleister eine kleine Webanwendung. Kunden melden sich an und laden ihre Rechnung herunter. Eine Kundin sieht in der Adresszeile `.../invoice?nr=1041`. Aus Neugier ersetzt sie die 1041 durch 1040 und hat die Rechnung eines anderen Kunden vor sich.
 
 Der Server war aktuell. Die Firewall war richtig eingestellt. Die Verbindung war verschlüsselt, das Zertifikat gültig, der Schwachstellenscan ohne Befund. Alles, was du bisher in diesem Buch gelernt hast, hat hier nichts genützt. Die Anwendung hat genau das getan, was man ihr gesagt hatte. Es fehlte nur eine Frage: *Darf diese Person das?*
 
@@ -46,11 +46,11 @@ Eine Einsicht hilft bei allen zehn Punkten: **Alles, was vom Browser kommt, kann
 **Was hilft:** Standardmäßig verweigern. **Zugriffskontrolle** (access control) an *einer* Stelle auf dem Server umsetzen und überall benutzen. Bei jedem Datensatz prüfen, wem er gehört. Verweigerte Zugriffe aufzeichnen. Dieselbe Frage stellt sich zwischen Programmen (Abschnitt @which-service-may-call-which).
 
 ```python
-# falsch: jede angemeldete Person bekommt jede Rechnung
-rechnung = lade_rechnung(nr)
+# wrong: everybody who is logged in gets every invoice
+invoice = load_invoice(nr)
 
-# richtig: nur die eigene, sonst "nicht gefunden"
-rechnung = lade_rechnung(nr, kunde=sitzung.kunde)
+# right: only their own, otherwise "not found"
+invoice = load_invoice(nr, customer=session.customer)
 ```
 
 Du kennst das Prinzip: Es ist Default Deny aus Kapitel @planning-firewalls, nur eine Schicht höher.
@@ -84,26 +84,26 @@ Du kennst das Prinzip: Es ist Default Deny aus Kapitel @planning-firewalls, nur 
 **Was es ist:** Eine Eingabe wird nicht als Text behandelt, sondern als Teil eines Befehls (Abbildung @injection). **Injection** betrifft Datenbankabfragen, Kommandozeilen, aber auch HTML-Seiten. Ein Beispiel mit einer Anmeldung:
 
 ```python
-# falsch: die Eingabe wird Teil des Befehls
-abfrage = f"SELECT name, rolle FROM nutzer WHERE name = '{eingabe}' AND passwort = '{pw}'"
+# wrong: the input becomes part of the command
+query = f"SELECT name, role FROM users WHERE name = '{input_name}' AND password = '{pw}'"
 ```
 
 Gibt jemand als Namen `' OR 1=1 --` ein, lautet die Abfrage: „Name ist leer *oder* 1 ist gleich 1“, und alles danach gilt als Kommentar. Unser Versuch mit einer Testdatenbank lieferte ohne gültiges Passwort sämtliche Benutzer:
 
 ```text
-unsicher: [('jonas', 'admin'), ('gast', 'gast')]
+unsafe: [('jonas', 'admin'), ('guest', 'guest')]
 ```
 
 Die Lösung ist einfach und seit Jahrzehnten bekannt. Befehl und Daten werden getrennt übergeben:
 
 ```python
-# richtig: die Eingabe bleibt immer Text
-abfrage = "SELECT name, rolle FROM nutzer WHERE name = ? AND passwort = ?"
-db.execute(abfrage, (eingabe, pw))
+# right: the input always stays text
+query = "SELECT name, role FROM users WHERE name = ? AND password = ?"
+db.execute(query, (input_name, pw))
 ```
 
 ```text
-sicher:   []
+safe:    []
 ```
 
 Dieselbe Eingabe, kein Treffer. (Dass hier Passwörter im Klartext verglichen werden, wäre für sich schon ein Fall für A04.)
@@ -132,7 +132,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 ### A08: Software or Data Integrity Failures (fehlende Prüfung auf Unversehrtheit)
 
-**Was es ist:** Die Anwendung vertraut Daten oder Programmteilen, ohne ihre Herkunft zu prüfen: ein Update ohne Signatur, ein Cookie, in dem `rolle=gast` steht und das niemand gegen Änderungen schützt.
+**Was es ist:** Die Anwendung vertraut Daten oder Programmteilen, ohne ihre Herkunft zu prüfen: ein Update ohne Signatur, ein Cookie, in dem `role=guest` steht und das niemand gegen Änderungen schützt.
 
 **Was hilft:** Signaturen prüfen (Kapitel @cryptography), dem Browser nichts anvertrauen, was über Rechte entscheidet.
 
@@ -150,10 +150,10 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 ```python
 try:
-    erlaubt = pruefe_recht(person, akte)
-except Zeitueberschreitung:
-    erlaubt = False      # im Zweifel nein, und aufzeichnen
-    protokoll.warning("Rechtepruefung nicht erreichbar")
+    allowed = check_right(person, record)
+except TimeoutError:
+    allowed = False      # if in doubt no, and write it down
+    log.warning("rights check cannot be reached")
 ```
 
 **Was hilft:** Fehler dort behandeln, wo sie auftreten. Im Zweifel verweigern. Halb erledigte Vorgänge vollständig zurücknehmen. Nach außen eine knappe Meldung, nach innen eine ausführliche.
@@ -191,9 +191,9 @@ $ podman pull ghcr.io/zaproxy/zaproxy:stable
 Dann von `admin` aus:
 
 ```console
-$ mkdir -m 777 bericht
-$ podman run --rm -v ./bericht:/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable \
-    zap-baseline.py -t http://10.10.30.10:3000 -r bericht.html
+$ mkdir -m 777 report
+$ podman run --rm -v ./report:/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable \
+    zap-baseline.py -t http://10.10.30.10:3000 -r report.html
 ```
 
 Die Kurzprüfung folgt etwa eine Minute lang allen Links und schreibt einen Bericht [3]. Bei unserem Lauf gegen Juice Shop blieben 59 Prüfungen ohne Befund, drei ergaben eine Warnung, darunter eine fehlende *Content Security Policy*. Mit dieser Angabe schreibt eine Website dem Browser vor, woher er Programmcode laden darf. Endet der Befehl mit dem Rückgabewert 2, ist nichts kaputt: Es gab Warnungen.
@@ -240,7 +240,7 @@ Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel @universit
 
 ## Übung: Juice Shop
 
-Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast. Den Browser benutzt du auf `buero`, dem Arbeitsplatz im LAN des Labors (Einrichtung in Abschnitt @building-the-lab).
+Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast. Den Browser benutzt du auf `office`, dem Arbeitsplatz im LAN des Labors (Einrichtung in Abschnitt @building-the-lab).
 
 > Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel @permission). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
 
@@ -250,7 +250,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 **Teil C: Prüfen lassen (30 Minuten).** Führe die Kurzprüfung mit ZAP aus. Ordne zwei Funde einer Kategorie zu. Welche deiner eigenen Funde hat ZAP *nicht* entdeckt?
 
-**Teil D: Spuren suchen (30 Minuten).** Welche deiner Versuche finden sich in Protokollen wieder? Sieh auf `web` mit `podman logs juice` nach, dazu bei Suricata und auf `wacht`. Was müsste die Anwendung zusätzlich aufzeichnen?
+**Teil D: Spuren suchen (30 Minuten).** Welche deiner Versuche finden sich in Protokollen wieder? Sieh auf `web` mit `podman logs juice` nach, dazu bei Suricata und auf `loghost`. Was müsste die Anwendung zusätzlich aufzeichnen?
 
 **Teil E: Anbieter prüfen (20 Minuten).** Stelle die sechs Fragen aus Abschnitt @if-you-do-not-write-the-program-yourself zu einer Anwendung, die du wirklich benutzt. Suche die Antworten in Dokumentation und Vertrag.
 

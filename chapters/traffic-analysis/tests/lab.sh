@@ -3,8 +3,8 @@
 # Not covered: Wireshark with its windows.
 
 start_lab
-for name in admin gast web; do sshd_on $name; done
-on web sh -c 'mkdir -p /srv/seite && echo "<h1>Geheime Projektliste</h1>" > /srv/seite/index.html'
+for name in admin guest web; do sshd_on $name; done
+on web sh -c 'mkdir -p /srv/seite && echo "<h1>Secret project list</h1>" > /srv/seite/index.html'
 background web python3 -m http.server --directory /srv/seite 3000
 wait_for 10 on web nc -z 127.0.0.1 3000
 
@@ -30,7 +30,7 @@ is "it never leaves at vio2" "" fw cat /tmp/vio2
 echo "--- Forwarding on: cases 1 and 2"
 has "sysctl as printed" 'net.inet.ip.forwarding: 0 -> 1' fw sh -c "$(commands 'net.inet.ip.forwarding: 0 -> 1')"
 capture admin /root/http.pcap host 10.10.30.10
-has "case 1: the page arrives" 'Projektliste' on admin curl -s http://10.10.30.10:3000/
+has "case 1: the page arrives" 'project list' on admin curl -s http://10.10.30.10:3000/
 fails "case 2: nobody listens" on admin curl -s http://10.10.30.10:8080/
 sleep 11
 on admin sh -c 'tcpdump -nr http.pcap -w fall1.pcap tcp port 3000; tcpdump -nr http.pcap -w fall2.pcap tcp port 8080' 2>/dev/null
@@ -38,24 +38,24 @@ has "case 1: handshake, data, end" '^\[S\]\[S\.\]\[\.\]\[P\.\].*\[FP?\.\].*\[F\.
 is "case 2: [S], then [R.]" "[S][R.]" flags admin /root/fall2.pcap
 
 echo "--- What an eavesdropper sees"
-has "HTTP: the page can be read" 'Geheime Projektliste' on admin tcpdump -Anr fall1.pcap
+has "HTTP: the page can be read" 'Secret project list' on admin tcpdump -Anr fall1.pcap
 has "HTTP: the software can be read" 'Server: SimpleHTTP' on admin tcpdump -Anr fall1.pcap
-on web sh -c "$(commands 'openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem -www' keys-and-certificates | sed '/s_server/d')" 2> /dev/null
-background web openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem -WWW
-on web cp /srv/seite/index.html liste.html
+on web sh -c "$(commands 'openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www' keys-and-certificates | sed '/s_server/d')" 2> /dev/null
+background web openssl s_server -accept 8443 -key key.pem -cert certificate.pem -WWW
+on web cp /srv/seite/index.html list.html
 capture admin /root/tls.pcap tcp port 8443
-has "HTTPS: the client gets the page" 'Projektliste' \
-    on admin curl -sk --resolve web.labor.example:8443:10.10.30.10 https://web.labor.example:8443/liste.html
+has "HTTPS: the client gets the page" 'project list' \
+    on admin curl -sk --resolve web.lab.example:8443:10.10.30.10 https://web.lab.example:8443/list.html
 sleep 11
-has "HTTPS: the name can be read" 'Client Hello \(SNI=web.labor.example\)' on admin tshark -r tls.pcap -d tcp.port==8443,tls -Y tls
-fails "HTTPS: the page cannot" on admin sh -c 'tcpdump -Anr tls.pcap 2>/dev/null | grep -i -e Projektliste -e liste.html'
+has "HTTPS: the name can be read" 'Client Hello \(SNI=web.lab.example\)' on admin tshark -r tls.pcap -d tcp.port==8443,tls -Y tls
+fails "HTTPS: the page cannot" on admin sh -c 'tcpdump -Anr tls.pcap 2>/dev/null | grep -i -e project list -e list.html'
 
 echo "--- Part D: the lab before there are rules"
 found() { on admin sh -c 'for net in 10 20 30; do nmap -n -sn $1 -oG - 10.10.$net.0/24; done' sh "${1:-}" | awk '/Status: Up/ { print $2 }' | sort | tr '\n' ' '; }
 is "six addresses" "10.10.10.1 10.10.10.10 10.10.20.1 10.10.20.10 10.10.30.1 10.10.30.10 " found -PE
 has "without -PE the firewall answers for addresses that do not exist" '10.10.20.77' found
 is "web: SSH and the application" "22 open, 3000 open" ports admin 10.10.30.10 22,3000
-prove gast fw 10.10.20.1 22 open
+prove guest fw 10.10.20.1 22 open
 
 echo "--- Part E: both sides of a scan"
 capture web /root/scan.pcap host 10.10.10.10

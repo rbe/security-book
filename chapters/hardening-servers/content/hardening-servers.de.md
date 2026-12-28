@@ -49,7 +49,7 @@ Du kennst das Vorgehen aus Kapitel @network-and-command-line: lauschende Dienste
 ```console
 # ss -tulpn
 # systemctl list-unit-files --type=service --state=enabled
-# apt purge PAKET
+# apt purge PACKAGE
 # apt autoremove --purge
 ```
 
@@ -69,11 +69,11 @@ Du kennst das Vorgehen aus Kapitel @network-and-command-line: lauschende Dienste
 Nützlich ist eine eigene Datei für die SSH-Einstellungen. Auf Debian liest `sshd` alles aus `/etc/ssh/sshd_config.d/`:
 
 ```text
-# /etc/ssh/sshd_config.d/10-haertung.conf
+# /etc/ssh/sshd_config.d/10-hardening.conf
 PermitRootLogin no
 PasswordAuthentication no
 KbdInteractiveAuthentication no
-AllowGroups ssh-nutzer
+AllowGroups ssh-users
 MaxAuthTries 3
 X11Forwarding no
 ```
@@ -81,8 +81,8 @@ X11Forwarding no
 `AllowGroups` ist dabei der stärkste Eintrag: Wer nicht in der Gruppe ist, kommt nicht hinein, auch nicht mit einem vergessenen Konto. Trage dich selbst ein, *bevor* du die Datei aktivierst:
 
 ```console
-# groupadd ssh-nutzer
-# usermod -aG ssh-nutzer jonas
+# groupadd ssh-users
+# usermod -aG ssh-users jonas
 # sshd -t && systemctl reload ssh
 ```
 
@@ -92,10 +92,10 @@ Arbeite als normaler Benutzer und hole dir Administratorrechte nur für einzelne
 
 ```text
 permit persist jonas as root
-permit nopass sicherung as root cmd /usr/local/bin/sichern
+permit nopass backup-reader as root cmd /usr/local/bin/send-backup
 ```
 
-Der Benutzer `sicherung` darf damit genau *einen* Befehl. Bearbeite die entsprechende Datei für `sudo` immer mit `visudo`. Das Programm prüft sie, bevor es speichert. Ein Tippfehler dort kann dir sonst alle Administratorrechte nehmen.
+Der Benutzer `backup-reader` darf damit genau *einen* Befehl. Bearbeite die entsprechende Datei für `sudo` immer mit `visudo`. Das Programm prüft sie, bevor es speichert. Ein Tippfehler dort kann dir sonst alle Administratorrechte nehmen.
 
 Suche anschließend nach Dateien, die jeder verändern darf:
 
@@ -172,9 +172,9 @@ Der Paketfilter im Linux-Kernel heißt **nftables**. Der ältere Befehl `iptable
 Fedora und Red Hat setzen auf `firewalld`. Es ordnet Netzwerkkarten Zonen zu:
 
 ```console
-# firewall-cmd --permanent --new-zone=verwaltung
-# firewall-cmd --permanent --zone=verwaltung --add-source=10.10.10.0/24
-# firewall-cmd --permanent --zone=verwaltung --add-service=ssh
+# firewall-cmd --permanent --new-zone=management
+# firewall-cmd --permanent --zone=management --add-source=10.10.10.0/24
+# firewall-cmd --permanent --zone=management --add-service=ssh
 # firewall-cmd --permanent --zone=public --remove-service=ssh
 # firewall-cmd --reload
 # firewall-cmd --list-all-zones
@@ -199,7 +199,7 @@ table inet filter {
     ip protocol icmp accept
     meta l4proto ipv6-icmp accept
     ip saddr 10.10.10.0/24 tcp dport 22 accept
-    limit rate 5/minute log prefix "gesperrt: "
+    limit rate 5/minute log prefix "blocked: "
   }
   chain forward {
     type filter hook forward priority 0; policy drop;
@@ -229,7 +229,7 @@ Prüfen, laden, dauerhaft einschalten:
 
 Die Rettungsleine leert hier nach zwei Minuten das gesamte Regelwerk. Im Labor ist das in Ordnung. Auf einem echten Server lädst du stattdessen die vorige Datei. Brich sie mit `kill %1` ab, sobald die neue Anmeldung gelingt.
 
-In unserem Nachbau ergab dieses Regelwerk auf `gast` genau das geplante Ergebnis:
+In unserem Nachbau ergab dieses Regelwerk auf `guest` genau das geplante Ergebnis:
 
 | Von | Port 22 | Port 3000 |
 |---|---|---|
@@ -243,8 +243,8 @@ In unserem Nachbau ergab dieses Regelwerk auf `gast` genau das geplante Ergebnis
 | Aufgabe | OpenBSD (pf) | Linux (nft) |
 |---|---|---|
 | Regeln anzeigen | `pfctl -sr` | `nft list ruleset` |
-| Datei prüfen | `pfctl -nf DATEI` | `nft -c -f DATEI` |
-| Laden | `pfctl -f DATEI` | `nft -f DATEI` |
+| Datei prüfen | `pfctl -nf FILE` | `nft -c -f FILE` |
+| Laden | `pfctl -f FILE` | `nft -f FILE` |
 | Verbindungen anzeigen | `pfctl -ss` | `conntrack -L` |
 | Protokoll lesen | `tcpdump -i pflog0` | `journalctl -k` |
 | Regeln sichern | Datei kopieren | Datei kopieren |
@@ -259,14 +259,14 @@ Das Beispiel zeigt einen Linux-Server mit Samba, dem Programm, das Dateien für 
 
 ```console
 # apt install samba smbclient
-# groupadd buero
-# groupadd p-nord
-# groupadd p-sued
-# usermod -aG buero,p-nord jonas
-# useradd --create-home --shell /usr/sbin/nologin --groups buero,p-sued mira
-# install -d -m 0750 -o root -g buero /srv/projekte
-# install -d -m 2775 -o root -g p-nord /srv/projekte/nord
-# install -d -m 2775 -o root -g p-sued /srv/projekte/sued
+# groupadd office
+# groupadd p-north
+# groupadd p-south
+# usermod -aG office,p-north jonas
+# useradd --create-home --shell /usr/sbin/nologin --groups office,p-south mira
+# install -d -m 0750 -o root -g office /srv/projects
+# install -d -m 2775 -o root -g p-north /srv/projects/north
+# install -d -m 2775 -o root -g p-south /srv/projects/south
 ```
 
 Mira darf Dateien ablegen, sich aber nicht auf dem Server anmelden. Dafür sorgt `nologin`. Die Zahl `2775` liest sich so: Besitzer und Gruppe dürfen schreiben, alle anderen nur lesen. Die `2` vorn heißt **Setgid**. Sie sorgt dafür, dass neue Dateien der *Projektgruppe* gehören und nicht der privaten Gruppe dessen, der sie angelegt hat. Ohne sie könnten die Kollegen sie nicht bearbeiten. Ein Ordner wie „Personal“ bekommt `2770`. Dann sehen alle anderen nicht einmal den Inhalt.
@@ -284,9 +284,9 @@ Ersetze den Inhalt von `/etc/samba/smb.conf`:
     smb ports = 445
     load printers = no
 
-[projekte]
-    path = /srv/projekte
-    valid users = @buero
+[projects]
+    path = /srv/projects
+    valid users = @office
     read only = no
     inherit permissions = yes
     map archive = no
@@ -310,16 +310,16 @@ Port 445 gehört in die Regelmatrix, von den Arbeitsplätzen zum Dateiserver. Au
 Dieselbe Prüfung wie am Arbeitsplatz geht auch ohne zweiten Rechner, mit `smbclient`. Melde dich als Mira an und versuche zu überschreiben, umzubenennen und zu löschen. Jonas hat vorher `plan.txt` in seinen Ordner gelegt.
 
 ```console
-$ smbclient //127.0.0.1/projekte -U mira
-smb: \> cd nord
-smb: \nord\> get plan.txt
-getting file \nord\plan.txt of size 5 as plan.txt
-smb: \nord\> put plan.txt
-NT_STATUS_ACCESS_DENIED opening remote file \nord\plan.txt
-smb: \nord\> rename plan.txt plan.txt.locked
-NT_STATUS_ACCESS_DENIED renaming files \nord\plan.txt -> \nord\plan.txt.locked
-smb: \nord\> del plan.txt
-NT_STATUS_ACCESS_DENIED deleting remote file \nord\plan.txt
+$ smbclient //127.0.0.1/projects -U mira
+smb: \> cd north
+smb: \north\> get plan.txt
+getting file \north\plan.txt of size 5 as plan.txt
+smb: \north\> put plan.txt
+NT_STATUS_ACCESS_DENIED opening remote file \north\plan.txt
+smb: \north\> rename plan.txt plan.txt.locked
+NT_STATUS_ACCESS_DENIED renaming files \north\plan.txt -> \north\plan.txt.locked
+smb: \north\> del plan.txt
+NT_STATUS_ACCESS_DENIED deleting remote file \north\plan.txt
 ```
 
 Lesen geht, ändern nicht. Hätte Mira den Anhang geöffnet, wäre das Projekt Süd verschlüsselt und das Projekt Nord unversehrt.
@@ -329,8 +329,8 @@ Lesen geht, ändern nicht. Hätte Mira den Anhang geöffnet, wäre das Projekt S
 So nimmst du allen die Schreibrechte an einem fertigen Projekt:
 
 ```console
-# chown -R root:p-nord /srv/projekte/nord
-# chmod -R g-w /srv/projekte/nord
+# chown -R root:p-north /srv/projects/north
+# chmod -R g-w /srv/projects/north
 ```
 
 Beide Zeilen sind nötig. Mit `chmod` allein dürfte jeder die Dateien weiter ändern, die er selbst angelegt hat, denn sie gehören ihm noch.
@@ -374,15 +374,15 @@ Eine normale Änderung hat sechs Schritte:
 Eine richtige Schreibweise heißt noch nicht, dass du danach hineinkommst. Für Änderungen am eigenen Zugang stellst du deshalb einen Wecker, der alles zurücksetzt, wenn du ihn nicht abstellst:
 
 ```console
-# cp -p /etc/ssh/sshd_config /root/sshd_config.alt
-# systemd-run --on-active=10min --unit=rueckweg \
-    sh -c 'cp -p /root/sshd_config.alt /etc/ssh/sshd_config; systemctl restart ssh'
+# cp -p /etc/ssh/sshd_config /root/sshd_config.old
+# systemd-run --on-active=10min --unit=way-back \
+    sh -c 'cp -p /root/sshd_config.old /etc/ssh/sshd_config; systemctl restart ssh'
 ```
 
 Jetzt änderst du die Datei, prüfst mit `sshd -t`, startest `ssh` neu und meldest dich in einem *zweiten* Fenster an. Klappt das, stellst du den Wecker ab:
 
 ```console
-# systemctl stop rueckweg.timer
+# systemctl stop way-back.timer
 ```
 
 Klappt es nicht, wartest du zehn Minuten.
@@ -392,7 +392,7 @@ Klappt es nicht, wartest du zehn Minuten.
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
 ```console
-# lynis audit system --quick --no-colors > lynis-vorher.txt
+# lynis audit system --quick --no-colors > lynis-before.txt
 # ss -tuln | tail -n +2 | wc -l
 # systemctl list-unit-files --type=service --state=enabled | grep -c enabled
 # grep -vE '(nologin|false)$' /etc/passwd
@@ -404,14 +404,14 @@ Klappt es nicht, wartest du zehn Minuten.
 
 **Teil D: Das gemeinsame Laufwerk (45 Minuten).** Richte auf `web` die Freigabe aus Abschnitt @a-share-with-group-permissions ein. Damit sie nur auf der Maschine selbst erreichbar ist, ergänze im Abschnitt `[global]` die Zeilen `interfaces = lo` und `bind interfaces only = yes`. Führe den Beweis als Mira. Schließe dann das Projekt Nord und zeige, dass auch Jonas dort nichts mehr ändern kann. Entferne Samba am Ende wieder.
 
-**Teil E: Die Host-Firewall (60 Minuten).** Setze die Aufgabe aus Abschnitt @the-host-firewall-on-servers auf `gast` mit nftables um. Damit du die Wirkung der Host-Firewall siehst, musst du auf `fw` vorübergehend den Weg freigeben: von LAN und DMZ zum Gastnetz, Port 22. Führe die Nachweise von `admin` und von `web`. Setze danach in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung @exercise-from-the-matrix-to-the-passed-test, Teil D. Ergänze zum Schluss deine Regelmatrix aus Kapitel @planning-firewalls um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
+**Teil E: Die Host-Firewall (60 Minuten).** Setze die Aufgabe aus Abschnitt @the-host-firewall-on-servers auf `guest` mit nftables um. Damit du die Wirkung der Host-Firewall siehst, musst du auf `fw` vorübergehend den Weg freigeben: von LAN und DMZ zum Gastnetz, Port 22. Führe die Nachweise von `admin` und von `web`. Setze danach in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung @exercise-from-the-matrix-to-the-passed-test, Teil D. Ergänze zum Schluss deine Regelmatrix aus Kapitel @planning-firewalls um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
 
 **Teil F: Der Wecker (20 Minuten).** Stelle auf `web` den Rückweg aus Abschnitt @changing-with-a-way-back auf zwei Minuten und lege den SSH-Dienst absichtlich auf Port 2222. Stelle den Wecker *nicht* ab. Weise mit `ss -tln` nach, dass Port 22 von allein wiederkommt.
 
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil D:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `buero` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projekte` und `userdel -r mira`.
+**Teil D:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `office` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projects` und `userdel -r mira`.
 
 **Teil E:** Vergiss nicht, die vorübergehende Regel auf `fw` wieder zu entfernen und die Nachweistabelle aus Kapitel @setting-up-pf noch einmal zu prüfen. Steht die Sperre vor der Erlaubnis, ist SSH gesperrt, denn die erste passende Regel entscheidet. Dahinter hat sie für die Verwaltung keine Wirkung. Bei pf war es genau umgekehrt. Was Geräte derselben Zone voneinander müssen, lautet bei Arbeitsplätzen meist „nichts“. Bei Servern können es Datenbankverbindungen oder Datensicherungen sein, und zwar benannte zwischen bestimmten Rechnern.
 
@@ -422,9 +422,9 @@ Klappt es nicht, wartest du zehn Minuten.
 ### So prüfst du deine Lösung
 
 - Vorher und Nachher stehen in Zahlen nebeneinander.
-- Du kannst dich nach der Härtung noch anmelden, ein Konto außerhalb der Gruppe `ssh-nutzer` nicht.
+- Du kannst dich nach der Härtung noch anmelden, ein Konto außerhalb der Gruppe `ssh-users` nicht.
 - Ein Neustart ändert nichts am Ergebnis.
-- `admin` erreicht auf `gast` Port 22, `web` nicht. Auch nach einem Neustart.
+- `admin` erreicht auf `guest` Port 22, `web` nicht. Auch nach einem Neustart.
 - Mira kann in einem fremden Projekt lesen, aber nichts ändern, umbenennen oder löschen.
 
 ## Zusammenfassung

@@ -72,10 +72,10 @@ users:
     lock_passwd: true
     sudo: "ALL=(ALL) NOPASSWD:ALL"
     ssh_authorized_keys:
-      - ssh-ed25519 AAAA…DEIN-SCHLUESSEL… jonas@admin
+      - ssh-ed25519 AAAA…YOUR-KEY… jonas@admin
 
 write_files:
-  - path: /etc/ssh/sshd_config.d/10-miete.conf
+  - path: /etc/ssh/sshd_config.d/10-rental.conf
     content: |
       PermitRootLogin no
   - path: /etc/nftables.conf
@@ -134,7 +134,7 @@ Der Dienst fragt nicht, *welches* Programm fragt. Ruft deine Webanwendung Adress
 - **Speicher für Dateien** (object storage, „Bucket“). Ein Häkchen macht den Inhalt für alle lesbar. Prüfe ihn von einem fremden Netz ohne Anmeldung.
 - **Datenbanken mit öffentlicher Adresse.** Sie gehören ins private Netz, und dort braucht es trotzdem die Host-Firewall.
 - **Der vergessene Testserver.** Gib jedem Server bei der Bestellung einen Namen, eine zuständige Person und ein Enddatum als Etikett mit.
-- **DNS-Einträge ohne Server.** Du kündigst den Server, `modell.planungsbuero.example` zeigt weiter auf seine Adresse, und die bekommt der nächste Kunde. Dessen Seite erscheint unter deinem Namen. Lösche zuerst den Eintrag und dann den Server.
+- **DNS-Einträge ohne Server.** Du kündigst den Server, `model.planning-office.example` zeigt weiter auf seine Adresse, und die bekommt der nächste Kunde. Dessen Seite erscheint unter deinem Namen. Lösche zuerst den Eintrag und dann den Server.
 - **Alte Schnappschüsse.** Sie enthalten alles, was damals auf dem Datenträger lag.
 
 **Personenbezogene Daten** auf einem gemieteten Server brauchen einen Vertrag zur Auftragsverarbeitung. Die Fragen dazu und zum Umzug stehen in Abschnitt @buying-in-and-moving-out-again.
@@ -145,25 +145,25 @@ Im Labor spielt Proxmox den Anbieter. Die Datei liegt statt im Metadatendienst i
 
 **Teil A: Die Matrix (20 Minuten).** Trage den gemieteten Server für das Schulmodell in deine Matrix aus Kapitel @planning-firewalls ein: Wer darf zu ihm, wohin darf er? Schreibe zu jeder Regel, welche der beiden Firewalls sie umsetzt.
 
-**Teil B: Bestellen (30 Minuten).** Erzeuge aus der Vorlage eine Maschine `miete` mit der Nummer 240 und lass sie an `vmbr0`, denn sie braucht das Internet. Installiere cloud-init:
+**Teil B: Bestellen (30 Minuten).** Erzeuge aus der Vorlage eine Maschine `rental` mit der Nummer 240 und lass sie an `vmbr0`, denn sie braucht das Internet. Installiere cloud-init:
 
 ```console
-# qm clone 900 240 --name miete --full
+# qm clone 900 240 --name rental --full
 # qm start 240
 ```
 
 ```console
-miete# apt update && apt install cloud-init
-miete# mkdir -p /var/lib/cloud/seed/nocloud
-miete# printf 'instance-id: miete-1\nlocal-hostname: miete\n' \
+rental# apt update && apt install cloud-init
+rental# mkdir -p /var/lib/cloud/seed/nocloud
+rental# printf 'instance-id: rental-1\nlocal-hostname: rental\n' \
     > /var/lib/cloud/seed/nocloud/meta-data
 ```
 
 Speichere die Datei aus Abschnitt @born-hardened-cloud-init mit *deinem* öffentlichen Schlüssel als `/var/lib/cloud/seed/nocloud/user-data`. Prüfe sie und starte neu:
 
 ```console
-miete# cloud-init schema --config-file /var/lib/cloud/seed/nocloud/user-data
-miete# reboot
+rental# cloud-init schema --config-file /var/lib/cloud/seed/nocloud/user-data
+rental# reboot
 ```
 
 **Teil C: Nachweisen (20 Minuten).** Warte an der Konsole mit `cloud-init status --wait` und vergleiche bei der ersten Anmeldung den Fingerabdruck. Weise von deinem Rechner aus nach: Anmeldung als `jonas` mit Schlüssel gelingt, mit Passwort und als `root` nicht, und nmap findet nur Port 22.
@@ -171,14 +171,14 @@ miete# reboot
 **Teil D: Der Metadatendienst (20 Minuten).** Spiele den Dienst auf der Maschine selbst und frage ihn als `root` und als normaler Benutzer:
 
 ```console
-miete# ip address add 169.254.169.254/32 dev lo
-miete# mkdir /tmp/meta && echo geheim > /tmp/meta/user-data
-miete# python3 -m http.server 80 --bind 169.254.169.254 --directory /tmp/meta &
-miete# curl -s -m 3 http://169.254.169.254/user-data
-miete# su nobody -s /bin/sh -c 'curl -s -m 3 http://169.254.169.254/user-data; echo $?'
+rental# ip address add 169.254.169.254/32 dev lo
+rental# mkdir /tmp/meta && echo secret > /tmp/meta/user-data
+rental# python3 -m http.server 80 --bind 169.254.169.254 --directory /tmp/meta &
+rental# curl -s -m 3 http://169.254.169.254/user-data
+rental# su nobody -s /bin/sh -c 'curl -s -m 3 http://169.254.169.254/user-data; echo $?'
 ```
 
-**Teil E: Neu geboren (15 Minuten).** Ändere in der Datei eine Regel, setze die Maschine mit `cloud-init clean --reboot` zurück und miss noch einmal. Lösche `miete` am Ende.
+**Teil E: Neu geboren (15 Minuten).** Ändere in der Datei eine Regel, setze die Maschine mit `cloud-init clean --reboot` zurück und miss noch einmal. Lösche `rental` am Ende.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -187,7 +187,7 @@ miete# su nobody -s /bin/sh -c 'curl -s -m 3 http://169.254.169.254/user-data; e
 
 **Teil C:** Meldet `cloud-init status` den Zustand `error`, steht der Grund in `/var/log/cloud-init.log` und die Ausgabe der Befehle in `/var/log/cloud-init-output.log`.
 
-**Teil D:** `root` liest `geheim`. Der Benutzer `nobody` bekommt nichts, und `curl` endet mit dem Fehler 7.
+**Teil D:** `root` liest `secret`. Der Benutzer `nobody` bekommt nichts, und `curl` endet mit dem Fehler 7.
 
 **Teil E:** cloud-init arbeitet die Datei sonst nur einmal je Maschine ab, erkennbar an der `instance-id`. `clean` löscht dieses Gedächtnis. Beim echten Anbieter ist der ehrlichere Weg, den Server zu löschen und neu zu bestellen.
 
@@ -195,7 +195,7 @@ miete# su nobody -s /bin/sh -c 'curl -s -m 3 http://169.254.169.254/user-data; e
 
 ### So prüfst du deine Lösung
 
-- Du hast auf `miete` nach dem Neustart nichts mehr von Hand eingestellt.
+- Du hast auf `rental` nach dem Neustart nichts mehr von Hand eingestellt.
 - Die drei Anmeldeversuche enden wie vorhergesagt.
 - Zu jeder Regel steht in der Matrix, welche Firewall sie umsetzt.
 - Der Metadatendienst antwortet nur `root`.

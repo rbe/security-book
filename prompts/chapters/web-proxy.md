@@ -44,7 +44,7 @@ somebody in front of it.
 - Dateien von Fremden prüfen
   What ClamAV reports as OK. One signature of our own shows how a scanner works.
   - Eine Annahme, die prüft
-    `annahme.py` whole, as a fenced service. No scanner, no upload.
+    `intake.py` whole, as a fenced service. No scanner, no upload.
 - Den ausgehenden Verkehr prüfen
   Forward proxy that opens TLS.
   - Lohnt sich das?

@@ -4,8 +4,8 @@
 
 start_linux_fw
 cable fw ens22 vmbr50 10.10.50.1/24
-machine wacht vmbr50 10.10.50.20/24 10.10.50.1
-listen wacht 22
+machine loghost vmbr50 10.10.50.20/24 10.10.50.1
+listen loghost 22
 try() { on "$1" nc -z -w 2 "$2" "$3" 2>/dev/null && echo open || echo closed; }
 
 nft_lab > ruleset
@@ -29,17 +29,17 @@ is "none from web" closed try web 10.10.10.10 22
 
 echo "--- The rule set for the emergency"
 nft_rules "the rule set of the lab again"
-session gast 10.10.30.10 3000 gast.log
+session guest 10.10.30.10 3000 guest.log
 session admin 10.10.10.1 22 fw.log
 sleep 2
-is "gast works on web" some answers gast.log
+is "guest works on web" some answers guest.log
 is "admin works on fw" some answers fw.log
-block 'ip saddr 10.10.50.20 ct state established accept' | put fw /etc/nftables.notfall
-works "nftables loads it" on fw sh -c 'nft -c -f /etc/nftables.notfall && nft -f /etc/nftables.notfall'
-is "the connection of gast ends without conntrack" none answers gast.log
-is "a new one doesn't start" closed try gast 10.10.30.10 3000
+block 'ip saddr 10.10.50.20 ct state established accept' | put fw /etc/nftables.emergency
+works "nftables loads it" on fw sh -c 'nft -c -f /etc/nftables.emergency && nft -f /etc/nftables.emergency'
+is "the connection of guest ends without conntrack" none answers guest.log
+is "a new one doesn't start" closed try guest 10.10.30.10 3000
 is "admin still reaches fw" open try admin 10.10.10.1 22
-is "and wacht" open try admin 10.10.50.20 22
+is "and loghost" open try admin 10.10.50.20 22
 is "but no longer web" closed try admin 10.10.30.10 22
-is "wacht can't start a connection to admin" closed try wacht 10.10.10.10 22
-is "nor to fw" closed try wacht 10.10.50.1 22
+is "loghost can't start a connection to admin" closed try loghost 10.10.10.10 22
+is "nor to fw" closed try loghost 10.10.50.1 22
