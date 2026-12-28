@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt @vom-bedarf-zur-regelmatrix.
 
-> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Abschnitt @pf-ist-nicht-gleich-pf. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Die Prüfung und die Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen, unterschriebenen Übungszone, die Meldung im Protokoll stammt daher. `dnssec.works` und die Weiterleitung an einen filternden Anbieter wurden dabei nicht abgefragt. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
+> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Abschnitt @pf-ist-nicht-gleich-pf. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Die Prüfung und die Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen, unterschriebenen Übungszone, die Meldung im Protokoll stammt daher. `dnssec.works` und die Weiterleitung an einen filternden Anbieter wurden dabei nicht abgefragt. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen. Das Regelwerk der Matrix wurde außerdem mit den Werkzeugen von Alpine 3.24 (nftables 1.1.6) geladen und ergab dieselbe Nachweistabelle. Ein ganzes Alpine haben wir nicht gestartet.
 
 ## Fünf Sekunden Stille
 
@@ -79,6 +79,36 @@ Das hat eine Folge, die viele überrascht: **Lädst du strengere Regeln, laufen 
 
 Will `admin` zu `web`, läuft das Paket an `vio0` *hinein* und an `vio2` wieder *hinaus*. pf prüft es beide Male. Man kann an beiden Stellen filtern, übersichtlicher ist aber eine klare Arbeitsteilung: **Entschieden wird beim Eingang.** Was hineindarf, darf auch hinaus. Dafür genügt eine allgemeine Regel `pass out`.
 
+### Und unter Linux?
+
+Alle Beispiele in diesem Teil gibt es auch für **nftables**, den Paketfilter von Linux. Sie stehen in Kästen mit der Überschrift „Dasselbe mit nftables“. Betreibst du nur OpenBSD, überspringe sie. Kapitel @systeme-haerten benutzt nftables später für einzelne Server.
+
+nftables sortiert Regeln in **Ketten** (chains). Jede Kette hängt an einem **Haken** (hook), einer Stelle auf dem Weg des Pakets:
+
+| Haken | Welche Pakete kommen vorbei? |
+|---|---|
+| `prerouting` | alle, die ankommen |
+| `input` | die an die Firewall selbst gerichtet sind |
+| `forward` | die durch sie hindurch in ein anderes Netz wollen |
+| `postrouting` | alle, die hinausgehen |
+
+Vier Unterschiede zu pf solltest du kennen, bevor du etwas überträgst:
+
+- **Die erste passende Regel entscheidet,** ein `quick` gibt es nicht. Wer Regeln eins zu eins überträgt, dreht ihre Bedeutung um.
+- **Antworten brauchen eine eigene Zeile,** `ct state established,related accept`.
+- **`accept` gilt nur für die eigene Kette.** Eine zweite Kette am selben Haken darf das Paket noch verwerfen. `drop` ist sofort endgültig [8].
+- **Neu laden leert alles,** auch Sperrlisten, die du von Hand gefüllt hast.
+
+Eines ist gleich: Auch hier laufen bestehende Verbindungen nach strengeren Regeln weiter.
+
+Als Linux für eine Firewall passt **Alpine** am besten neben OpenBSD: klein, mit wenigen Diensten. **Debian** kennst du aus dem Labor. Es hat die längere Versorgung und lässt sich mit systemd enger einzäunen (Kapitel @dienste-einsperren). Das Regelwerk ist auf beiden dasselbe:
+
+| | Alpine | Debian |
+|---|---|---|
+| Installieren | `apk add nftables` | `apt install nftables` |
+| Datei | `/etc/nftables.nft` | `/etc/nftables.conf` |
+| Beim Start laden | `rc-update add nftables boot` [9] | `systemctl enable nftables` |
+
 ## Bausteine für lesbare Regeln
 
 **Makros** (macros) geben Dingen einen Namen. Steht eine Adresse an zehn Stellen und ändert sich, änderst du sie einmal:
@@ -114,6 +144,19 @@ table <gesperrt> persist file "/etc/pf.gesperrt"
 | `($lan)` | Die aktuelle Adresse der Schnittstelle, auch wenn sie sich ändert |
 | `self` | Alle Adressen der Firewall |
 | `egress` | Die Schnittstellen mit der Standardroute, also der Weg ins Internet |
+
+> **Dasselbe mit nftables: Bausteine.**
+>
+> | pf | nftables |
+> |---|---|
+> | `lan = "vio0"` | `define lan = "ens18"` |
+> | `$lan` | `$lan` |
+> | Liste `{ 22 3000 }` | `{ 22, 3000 }`, mit Komma. Es bleibt *eine* Regel, und Verneinen mit `!=` ist erlaubt |
+> | `table <gesperrt> persist` | `set gesperrt { type ipv4_addr; }`, innerhalb der Tabelle |
+> | `from <gesperrt>` | `ip saddr @gesperrt` |
+> | `$lan:network` | kein Gegenstück, das Netz schreibst du aus |
+>
+> Das Wort *table* bedeutet etwas anderes: In nftables ist eine Tabelle ein Behälter für Ketten. Was pf eine Tabelle nennt, heißt hier **Set**.
 
 ## Die Matrix wird zum Regelwerk
 
@@ -186,6 +229,55 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 - **IPv6** ist vollständig gesperrt, weil alle `pass`-Regeln `inet` enthalten. Das ist die ausdrückliche Entscheidung aus dem Plan.
 - **`pass out inet`** erlaubt auch der Firewall selbst alle ausgehenden Verbindungen. Im Labor ist das in Ordnung. In einem echten Netz solltest du auch das eingrenzen.
 
+> **Dasselbe mit nftables: das ganze Regelwerk.**
+>
+> ```text
+> #!/usr/sbin/nft -f
+> flush ruleset
+>
+> define lan  = "ens18"
+> define gast = "ens19"
+> define dmz  = "ens20"
+> define web  = 10.10.30.10
+>
+> table inet fw {
+>   set gesperrt { type ipv4_addr; flags interval; }
+>
+>   # --- Gefälschte Absender und Sperrliste ---
+>   chain ankunft {
+>     type filter hook prerouting priority raw; policy accept;
+>     iif "lo" accept
+>     fib saddr . iif oif missing drop
+>     ip saddr @gesperrt drop
+>   }
+>
+>   # --- Zur Firewall ---
+>   chain input {
+>     type filter hook input priority filter; policy drop;
+>     ct state established,related accept
+>     iif "lo" accept
+>     # (1)
+>     iifname $lan ip saddr 10.10.10.0/24 ip daddr 10.10.10.1 tcp dport 22 accept
+>     # (2)
+>     icmp type echo-request accept
+>     limit rate 5/minute log prefix "gesperrt: "
+>   }
+>
+>   # --- Zwischen den Netzen ---
+>   chain forward {
+>     type filter hook forward priority filter; policy drop;
+>     ct state established,related accept
+>     # (3, 4)
+>     iifname $lan  ip saddr 10.10.10.0/24 ip daddr $web tcp dport { 22, 3000 } accept
+>     # (5)
+>     iifname $gast ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
+>     limit rate 5/minute log prefix "gesperrt: "
+>   }
+> }
+> ```
+>
+> Bei pf gibt es *eine* Liste für alles. Hier sind Verkehr *an* die Firewall und Verkehr *durch* sie zwei Ketten, und ein Paket kommt nur an einer von beiden vorbei. `fib saddr . iif oif missing` ist das Gegenstück zu `antispoof`: Führt der Rückweg zum Absender nicht über dieselbe Schnittstelle, ist das Paket gefälscht. Die Weiterleitung schaltest du mit `net.ipv4.ip_forward=1` in `/etc/sysctl.d/fw.conf` ein.
+
 Vergleiche Regel 1 mit dieser bequemeren Fassung:
 
 ```text
@@ -227,6 +319,17 @@ Erst wenn auch die Nachweise aus Abschnitt @der-nachweis stimmen, wird die neue 
 
 Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
 
+> **Dasselbe mit nftables: prüfen und laden.**
+>
+> ```console
+> # nft -c -f /etc/nftables.conf
+> # cp -p /etc/nftables.conf /etc/nftables.gut
+> # (sleep 120; nft -f /etc/nftables.gut) &
+> # nft -f /etc/nftables.conf
+> ```
+>
+> Kopiere den funktionierenden Stand, *bevor* du die Datei änderst. Die Rettungsleine `nft flush ruleset`, die Kapitel @systeme-haerten für einzelne Server zeigt, ist hier falsch: Auf einer Firewall öffnet sie alle Wege zwischen den Netzen.
+
 ### Schritt 6: Ansehen, was gilt
 
 | Befehl | Zeigt |
@@ -267,6 +370,8 @@ Zum Vergleich: In Kapitel @netzverkehr-analysieren war SSH noch von jedem Netz a
 
 Vergiss die Gegenprobe nicht. Stünde überall `filtered`, hättest du vielleicht nur die Weiterleitung vergessen. Die offenen Felder beweisen, dass der Weg grundsätzlich funktioniert.
 
+Auch das Regelwerk für nftables haben wir so geprüft, auf Debian 13 zwischen vier nachgebildeten Netzen. Es ergab Feld für Feld dieselbe Tabelle.
+
 ## Vom Labor zum echten Anschluss
 
 Dem Labor fehlt das Internet. Ein Router für ein kleines Büro braucht zusätzlich die Adressübersetzung, eventuell eine Portweiterleitung und zwei Dienste. Die folgenden Ausschnitte orientieren sich am Beispiel im PF User’s Guide.
@@ -293,6 +398,25 @@ Anfragen an die eigene öffentliche Adresse werden an `web` weitergereicht. Sei 
 
 Eine typische Verwirrung: Aus dem *eigenen* Netz funktioniert die öffentliche Adresse nicht. Die Regel gilt nur an der äußeren Schnittstelle, und dort kommen interne Pakete nie vorbei. Die einfachste Lösung ist ein interner DNS-Eintrag, der direkt auf die Adresse in der DMZ zeigt.
 
+> **Dasselbe mit nftables: übersetzen und veröffentlichen.** In dieselbe Tabelle kommen zwei Ketten, und in `forward` eine Zeile vor die mit `limit`:
+>
+> ```text
+>   chain hinaus {
+>     type nat hook postrouting priority srcnat; policy accept;
+>     oifname $aussen masquerade
+>   }
+>   chain herein {
+>     type nat hook prerouting priority dstnat; policy accept;
+>     iifname $aussen tcp dport { 80, 443 } dnat ip to $web
+>   }
+> ```
+>
+> ```text
+>     iifname $aussen ct status dnat accept
+> ```
+>
+> `$aussen` ist die Schnittstelle zum Internet. `masquerade` nimmt deren aktuelle Adresse. Übersetzen heißt noch nicht erlauben: Ohne die Zeile in `forward` wird das umgeleitete Paket verworfen.
+
 ### Unmögliche Adressen sperren
 
 Private Adressen haben im Internet nichts zu suchen. Kommen sie von außen, sind sie gefälscht oder falsch konfiguriert:
@@ -306,6 +430,17 @@ block return out quick on egress to <privat>
 Vorsicht: Hängt deine Firewall hinter einem anderen Router, etwa der Box des Internetanbieters, ist ihre äußere Adresse selbst privat. Dann musst du die Tabelle anpassen.
 
 Eine allgemeinere Prüfung bietet `block in quick from urpf-failed`. pf sieht dabei in der Routingtabelle nach, ob ein Paket überhaupt an dieser Schnittstelle ankommen *dürfte*. Das Verfahren heißt **uRPF** (unicast reverse path forwarding) und setzt voraus, dass Hin- und Rückweg gleich sind.
+
+> **Dasselbe mit nftables: unmögliche Adressen.**
+>
+> ```text
+>   set privat {
+>     type ipv4_addr; flags interval;
+>     elements = { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 169.254.0.0/16 }
+>   }
+> ```
+>
+> In `ankunft` genügt dann `iifname $aussen ip saddr @privat drop`. Die Zeile mit `fib` aus dem Regelwerk oben prüft bereits, was `urpf-failed` prüft.
 
 ### Adressen vergeben und Namen auflösen
 
@@ -419,6 +554,30 @@ Zu jeder Zeile gibt es drei mögliche Antworten: eine neue Regel mit genau diese
 
 Verbindungen, die beim Laden schon bestanden, laufen weiter. In unserem Test blieb eine auf Port 8443 offen, obwohl die Regel dafür weg war. Beende sie mit `pfctl -F states`, wenn niemand gerade eine große Datei überträgt.
 
+> **Dasselbe mit nftables: der Weg hinaus.** Diese Zeilen gehören in `forward`, die beiden für Namen und Uhrzeit nach `input`:
+>
+> ```text
+>     # input
+>     # (21)
+>     iifname $lan ip daddr 10.10.10.1 meta l4proto { tcp, udp } th dport 53 accept
+>     # (22)
+>     iifname $lan ip daddr 10.10.10.1 udp dport 123 accept
+> ```
+>
+> ```text
+>     # forward
+>     # (23)
+>     iifname $lan oifname $aussen tcp dport { 80, 443 } accept
+>     # (24)
+>     iifname $lan oifname $aussen udp dport 443 accept
+>     # (25)
+>     iifname $lan oifname $aussen ip daddr 198.51.100.1 tcp dport { 465, 993 } accept
+>     # (20)
+>     iifname $lan oifname $aussen log prefix "hinaus: " accept
+> ```
+>
+> Regel 20 steht bei nftables am *Ende*, weil die erste passende entscheidet. Nach den zwei Wochen löschst du sie. Alte Verbindungen beendet `conntrack -F`.
+
 **Server bekommen noch weniger.** `web` braucht Namen und seine Updates, sonst nichts. Wer dort einbricht, kann dann weder Werkzeuge nachladen noch Daten abliefern:
 
 ```text
@@ -457,6 +616,28 @@ pass out inet6
 
 Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwarding=1`, dauerhaft in `/etc/sysctl.conf`. Danach gehst du die Nachweistabelle noch einmal mit `nmap -6` durch. Das Beispiel setzt feste Adressen voraus. Sollen die Rechner ihre Adressen selbst bilden, brauchst du zusätzlich Router-Ankündigungen (router advertisements), siehe rad(8).
 
+> **Dasselbe mit nftables: IPv6.** Die Tabelle heißt `inet` und gilt schon für beide Fassungen. Nötig sind diese Zeilen, die erste in `ankunft` *vor* `fib`:
+>
+> ```text
+>     # ankunft
+>     icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
+> ```
+>
+> ```text
+>     # input
+>     icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, echo-request } accept
+>     # (1)
+>     iifname $lan ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:10::1 tcp dport 22 accept
+> ```
+>
+> ```text
+>     # forward
+>     iifname $lan  ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:30::10 tcp dport { 22, 3000 } accept
+>     iifname $gast ip6 saddr fd10:10:20::/64 ip6 daddr fd10:10:30::10 tcp dport 3000 accept
+> ```
+>
+> Eingeschaltet wird die Weiterleitung mit `net.ipv6.conf.all.forwarding=1`.
+
 ## Häufige Fehler
 
 | Beobachtung | Ursache | Abhilfe |
@@ -479,6 +660,8 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 
 **Teil D: Reihenfolge (15 Minuten).** Setze `block in on $gast from $gast:network` ganz ans Ende der Datei. Sage *vorher* schriftlich voraus, was sich ändert. Prüfe dann mit nmap. Wiederhole das mit der Zeile an zweiter Stelle, einmal ohne und einmal mit `quick`.
 
+**Teil E: Dieselbe Matrix mit Linux (60 Minuten, freiwillig).** Fahre `fw` herunter und baue aus der Vorlage eine Maschine `fw2` mit drei Karten an `vmbr10`, `vmbr20` und `vmbr30`, mit denselben Adressen. Lade das Regelwerk aus dem Kasten und arbeite die Nachweistabelle noch einmal ab. Lösche danach in `forward` die Zeile mit `ct state`. Was geht noch? Setze sie wieder ein und lade zusätzlich eine zweite Tabelle mit einer leeren Kette am Haken `forward` und `policy drop`. Finde den Fehler nur mit `nft list ruleset`.
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -491,6 +674,8 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 **Teil C:** Die bestehende Sitzung läuft weiter, weil ihr Zustand noch in der Tabelle steht. Die neue Anmeldung hängt. Nach zwei Minuten lädt die Rettungsleine das alte Regelwerk, und die Anmeldung gelingt wieder. Ohne diese Vorkehrung wärst du mit dem Schließen des Fensters ausgesperrt gewesen.
 
 **Teil D:** Am Ende der Datei sperrt die Zeile das Gastnetz vollständig, denn sie ist nun die letzte passende Regel. An zweiter Stelle ohne `quick` hat sie keine Wirkung: Spätere `pass`-Regeln überstimmen sie. Mit `quick` an zweiter Stelle sperrt sie wieder alles, weil danach nicht weitergelesen wird.
+
+**Teil E:** Die Nachweistabelle ist dieselbe. Ohne `ct state` kommt das erste Paket an, die Antwort aber nicht zurück, also hängt jede Verbindung. Die zweite Tabelle sperrt alles, was die erste erlaubt: Ein Paket muss an *jeder* Kette desselben Hakens vorbei. Umgekehrt könnte eine zweite Tabelle mit `accept` nichts öffnen.
 
 </details>
 
@@ -530,7 +715,7 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 
 ### Neue Begriffe
 
-Regelwerk, Makro, Tabelle, Zustandstabelle, Antispoofing, Adressfälschung, uRPF, Paketweiterleitung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Regelwerk, Makro, Tabelle, Zustandstabelle, Antispoofing, Adressfälschung, uRPF, Paketweiterleitung, Kette, Haken. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -545,5 +730,7 @@ Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, 
 5. OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
 6. OpenBSD: Security, <https://www.openbsd.org/security.html>
 7. OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, und Package Management, <https://www.openbsd.org/faq/faq15.html>
+8. nftables: Dokumentation der Anweisungen, Abschnitt „Verdict statement“, <https://git.netfilter.org/nftables/tree/doc/statements.txt>
+9. Alpine Linux: Nftables, <https://wiki.alpinelinux.org/wiki/Nftables>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

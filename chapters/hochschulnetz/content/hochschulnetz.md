@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @risiken, @wlan, @host-firewalls und @firewalls-planen bis @vpn.
 
-> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1].
+> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1]. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen.
 
 ## Sechs Tage im Februar
 
@@ -204,6 +204,27 @@ Geprüft und geladen wird jeder Anker einzeln, ohne die übrigen zu berühren:
 # pfctl -a institut/physik -nf /etc/pf.institut.physik
 # pfctl -a institut/physik -f /etc/pf.institut.physik
 ```
+
+> **Dasselbe mit nftables: zwei Stufen.** Aus Ankern werden Ketten, und die Sperre zum Kern steht *vor* den Sprüngen:
+>
+> ```text
+>   chain forward {
+>     type filter hook forward priority filter; policy drop;
+>     ct state established,related accept
+>     iifname $nutzer ip daddr @kern drop
+>     iifname $nutzer ip daddr $proxy tcp dport 443 accept
+>     iifname { "vlan130", "vlan140", "vlan200" } ip daddr @labore jump labore_ziel
+>     iifname "vlan190" tcp dport 22 accept
+>   }
+>   chain labore_ziel {
+>     oifname "vlan130" jump physik
+>     oifname "vlan140" jump informatik
+>   }
+>   chain physik { }
+>   chain informatik { }
+> ```
+>
+> Das Institut ist für `physik` zuständig und kann damit nur Verkehr erlauben, der in sein eigenes Netz geht. Seine Datei beginnt mit `flush chain inet fw physik`. Prüfe vor dem Laden, dass sie keine andere Kette nennt, denn nftables würde das nicht verhindern. `pfctl -a` kann das von sich aus.
 
 Direkten Zugang zur Firewall braucht das Institut dafür nicht. Besser reicht es Änderungen über eine Versionsverwaltung ein. Eine zweite Person liest gegen, ein Skript prüft und lädt. So hast du Freigabe, Protokoll und Rückweg in einem.
 

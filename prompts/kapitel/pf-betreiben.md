@@ -57,6 +57,9 @@ file.
 - Aufgabe (60 Minuten)
 
 ## Take care
+Each pf example has a box with nftables: log, states, blocking, connection limit, chains instead of
+anchors, way back. `keepalived` and `conntrackd` are only named, and the box says they are untested.
+
 The third fault shows only after the first two are fixed. Test the faulty rule set before
 you print it. `authpf`, `syspatch` and `sysupgrade` were not run; say so.
 

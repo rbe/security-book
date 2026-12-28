@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
 
-> **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle. Die Wartungszone lief auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine.
+> **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle. Die Wartungszone lief auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen. An der Stelle des Tunnels stand dabei eine gewöhnliche Verbindung mit dem Namen `wg0`.
 
 ## Der bequeme Fernzugang
 
@@ -157,6 +157,20 @@ pass in on wg0 inet proto tcp from $fern to $web port 22                 # (8)
 
 Auf einer echten Firewall steht in Regel 7 statt `$gast` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel @pf-einrichten.
 
+> **Dasselbe mit nftables: der Tunnel.** WireGuard gibt es für beide Systeme. Unter Linux steht die Konfiguration von `fw` in `/etc/wireguard/wg0.conf`, aufgebaut wie die des Laptops. Die Regeln:
+>
+> ```text
+>     # input
+>     # (7)
+>     iifname $gast udp dport 51820 accept
+> ```
+>
+> ```text
+>     # forward
+>     # (8)
+>     iifname "wg0" ip saddr 10.10.40.0/24 ip daddr $web tcp dport 22 accept
+> ```
+
 Widerstehe der Versuchung, `set skip on wg0` zu schreiben. Das findet man in vielen Anleitungen. Es nimmt den Tunnel von *allen* Regeln aus und macht aus dem Fernzugang einen Generalschlüssel.
 
 ### Schritt 6: Verbinden und nachweisen
@@ -272,6 +286,12 @@ Kleine Anfragen gehen, große Dateien oder manche Websites bleiben stehen. Meist
 match on wg0 scrub (max-mss 1360)
 ```
 
+> **Dasselbe mit nftables: hängende Seiten.** Diese Zeile steht in `forward` als erste, noch vor `ct state`:
+>
+> ```text
+>     oifname "wg0" tcp flags syn tcp option maxseg size set 1360
+> ```
+
 ## Ein Zugang, der nur auf Zuruf offen ist
 
 Die Firma, die `web` betreut, braucht zweimal im Jahr einen Zugang. Den Rest der Zeit soll er zu sein. Dafür bekommt sie eine eigene **Wartungszone** (maintenance zone) im Tunnel, `10.10.41.0/24`, und die Regeln dazu liegen in einem Anker, der im Alltag leer ist (Abschnitt @ordnen-anker).
@@ -310,7 +330,15 @@ Ist er früher fertig, schließt du von Hand:
 # pfctl -k 10.10.41.2
 ```
 
-Die zweite Zeile ist nötig. In unserem Test auf OpenBSD 8.0 kam nach der ersten keine *neue* Verbindung mehr zustande, die offene Sitzung lief aber weiter. Erst `pfctl -k` beendete sie. `pfctl -a wartung -sr` zeigt jederzeit, ob die Tür offen steht. Was der Techniker *auf* `web` getan hat, steht nicht im Protokoll von pf. Dafür brauchst du sein eigenes Konto dort.
+> **Dasselbe mit nftables: die Wartungstür.** In `forward` steht `iifname "wg0" ip saddr 10.10.41.0/24 jump wartung`, und die Kette `wartung` ist leer. Öffnen und schließen:
+>
+> ```console
+> # nft add rule inet fw wartung ip saddr 10.10.41.2 ip daddr 10.10.30.10 tcp dport 22 accept
+> # nft flush chain inet fw wartung
+> # conntrack -D -s 10.10.41.2
+> ```
+
+Die Verbindung eigens zu beenden, ist nötig. In unserem Test auf OpenBSD 8.0 kam nach der ersten keine *neue* Verbindung mehr zustande, die offene Sitzung lief aber weiter. Erst `pfctl -k` beendete sie. `pfctl -a wartung -sr` zeigt jederzeit, ob die Tür offen steht. Was der Techniker *auf* `web` getan hat, steht nicht im Protokoll von pf. Dafür brauchst du sein eigenes Konto dort.
 
 ## Clients für Linux, Windows und macOS
 

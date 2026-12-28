@@ -282,6 +282,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### H
 
+**Haken** (hook). Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft. *Kapitel @pf-einrichten*
+
 **Härtung** (hardening). Entfernen und Einschränken von allem, was ein System nicht braucht. *Kapitel @systeme-haerten*
 
 **Hashfunktion** (hash function). Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt. *Kapitel @kryptografie*
@@ -333,6 +335,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Kapselung** (encapsulation). Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag. *Kapitel @netzwerk-und-kommandozeile*
 
 **Kerberos**. Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht. *Kapitel @zentrale-anmeldung*
+
+**Kette** (chain). Liste von Regeln in nftables, die nacheinander geprüft werden. *Kapitel @pf-einrichten*
 
 **KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel @schwachstellen*
 

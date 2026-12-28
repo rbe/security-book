@@ -148,6 +148,8 @@ The files in `prompts/`, the plan included, use the same labels.
 **Wording**
 - Use your own structure, words, examples and diagrams, because books and standards are
   protected by copyright. Name the licence where you use an open catalogue.
+- Beside every pf example stands a box "Dasselbe mit nftables" with the same rule numbers, for
+  Debian and Alpine. pf stays the main text.
 - Name the operating system for every pf example, because pf on OpenBSD differs from pf on
   FreeBSD and macOS.
 - Names of technical terms follow the next section.

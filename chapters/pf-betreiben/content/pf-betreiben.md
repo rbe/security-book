@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzverkehr-analysieren, @nmap und @pf-einrichten. Das Regelwerk aus Kapitel @pf-einrichten läuft auf `fw`.
 
-> **Zum Stand:** Befehle und Syntax folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0. Alle Beispiele gelten für pf auf **OpenBSD**. Protokoll, Tabellen, Verbindungsgrenze, Fehlersuche und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt, `authpf` und die Systemaktualisierung nicht.
+> **Zum Stand:** Befehle und Syntax folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0. Alle Beispiele gelten für pf auf **OpenBSD**. Protokoll, Tabellen, Verbindungsgrenze, Fehlersuche und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt, `authpf` und die Systemaktualisierung nicht. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen. `keepalived` und `conntrackd` sind nicht ausprobiert.
 
 ## „Seit gestern geht nichts mehr“
 
@@ -46,6 +46,15 @@ Zu den Filtern aus Kapitel @netzverkehr-analysieren kommen einige besondere hinz
 # tcpdump -n -e -ttt -r /var/log/pflog host 10.10.20.10 and port 22
 ```
 
+> **Dasselbe mit nftables: das Protokoll.** Die Zeilen mit `log prefix` landen im Protokoll des Kernels:
+>
+> ```console
+> # journalctl -k -f -g 'gesperrt: '
+> # journalctl -k --since today -g 'SRC=10.10.20.10.*DPT=22 '
+> ```
+>
+> Auf Alpine steht dasselbe in `/var/log/messages`. Eine Regelnummer gibt es nicht. Willst du wissen, welche Regel sperrt, gib ihr einen eigenen Text hinter `prefix`. Und `limit rate 5/minute` heißt auch: Von hundert gesperrten Paketen siehst du nur ein paar. Nimm es während einer Fehlersuche heraus.
+
 ### Was soll man aufzeichnen?
 
 Zu wenig hilft nicht, zu viel auch nicht. Ein brauchbarer Anfang:
@@ -80,6 +89,23 @@ Willst du einem Rechner sofort alle Verbindungen nehmen, etwa weil er sich verd�
 
 Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von dieser Adresse ausgehen. Verbindungen *zu* ihr beendest du mit `pfctl -k 0.0.0.0/0 -k 10.10.20.10`.
 
+> **Dasselbe mit nftables: Zustände und Zähler.**
+>
+> | Frage | Befehl |
+> |---|---|
+> | Wer spricht gerade mit wem? | `conntrack -L` |
+> | Nur `gast`? | `conntrack -L -s 10.10.20.10` |
+> | Welche Regeln werden benutzt? | `nft list ruleset`, aber nur für Regeln mit dem Wort `counter` vor `accept` |
+> | Wie voll ist die Tabelle? | `conntrack -C` |
+>
+> ```console
+> # nft add element inet fw gesperrt { 10.10.20.10 }
+> # conntrack -D -s 10.10.20.10
+> # conntrack -D -d 10.10.20.10
+> ```
+>
+> `conntrack` ist unter Debian ein eigenes Paket.
+
 ## Handeln: Tabellen und Grenzen
 
 ### Adressen ohne Neuladen sperren
@@ -93,6 +119,16 @@ Die Tabelle `<gesperrt>` aus Kapitel @pf-einrichten ist dein Schnellschalter:
 ```
 
 Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine Datei, die du beim Anlegen der Tabelle mit `file` angibst.
+
+> **Dasselbe mit nftables: Adressen sperren.**
+>
+> ```console
+> # nft add element inet fw gesperrt { 203.0.113.7 }
+> # nft list set inet fw gesperrt
+> # nft delete element inet fw gesperrt { 203.0.113.7 }
+> ```
+>
+> Mit `flush ruleset` am Anfang der Datei ist die Liste nach jedem Laden leer. In unserem Versuch war eine gesperrte Adresse danach wieder frei. Was bleiben soll, schreibst du mit `elements = { ... }` in die Datei.
 
 ### Übermäßige Verbindungen automatisch sperren
 
@@ -114,6 +150,26 @@ Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeil
 ```text
 0 * * * * /sbin/pfctl -t rateversuche -T expire 86400
 ```
+
+> **Dasselbe mit nftables: Verbindungsgrenze.**
+>
+> ```text
+>   set zaehler { type ipv4_addr; flags dynamic; timeout 1m; }
+>   set rateversuche { type ipv4_addr; flags dynamic,timeout; timeout 1d; }
+> ```
+>
+> ```text
+>     # ankunft
+>     ip saddr @rateversuche drop
+> ```
+>
+> ```text
+>     # input, vor der Regel, die SSH erlaubt
+>     tcp dport 22 ct state new add @zaehler { ip saddr limit rate over 5/minute } \
+>         add @rateversuche { ip saddr } drop
+> ```
+>
+> Der sechste Versuch innerhalb einer Minute sperrt die Adresse. `timeout 1d` lässt sie nach einem Tag von selbst verfallen, ein Eintrag in der `crontab` ist nicht nötig. Weil die Sperre in `ankunft` steht, trifft sie auch offene Verbindungen.
 
 > **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel @schluessel-und-zertifikate).
 
@@ -140,6 +196,30 @@ Anker helfen dir auf mehrere Arten:
 - **Zuständigkeiten.** Verschiedene Personen pflegen verschiedene Anker. Das wird in Kapitel @hochschulnetz wichtig.
 
 Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du musst sie dort erneut festlegen. Auch in Ankern gilt „die letzte passende Regel entscheidet“. Eine spätere Regel im Hauptregelwerk kann den Anker also überstimmen, wenn dort kein `quick` steht.
+
+> **Dasselbe mit nftables: eigene Ketten statt Anker.** Eine Kette ohne Haken läuft nur, wenn eine andere sie aufruft:
+>
+> ```text
+>   chain gastnetz { }
+> ```
+>
+> ```text
+>     # forward
+>     iifname $gast jump gastnetz
+> ```
+>
+> Den Inhalt lädst du allein, aus einer eigenen Datei:
+>
+> ```text
+> flush chain inet fw gastnetz
+> add rule inet fw gastnetz ip daddr 10.10.30.10 tcp dport 443 accept
+> ```
+>
+> ```console
+> # nft -c -f /etc/nftables.gastnetz && nft -f /etc/nftables.gastnetz
+> ```
+>
+> Ein `accept` in dieser Kette ist endgültig, keine spätere Zeile in `forward` kann es überstimmen. Was nie erlaubt sein darf, muss also *vor* dem `jump` stehen. Für `authpf` haben wir kein direktes Gegenstück gefunden.
 
 ### authpf: Regeln für angemeldete Personen
 
@@ -194,6 +274,8 @@ Ein **Rückfallplan** (rollback plan) beantwortet *vor* der Änderung drei Frage
 # pfctl -f /etc/pf.conf.gut
 ```
 
+> **Dasselbe mit nftables: zurück.** `nft -f /etc/nftables.gut`. nftables lädt eine Datei ganz oder gar nicht: Steckt in Zeile 40 ein Fehler, gilt weiter das alte Regelwerk.
+
 ### Aufräumen gehört dazu
 
 Setze dir zweimal im Jahr einen Termin:
@@ -247,6 +329,8 @@ pass on $sync proto pfsync
 ```
 
 Beachte dazu den PF User’s Guide: Regeln beziehen sich auf die *echte* Schnittstelle (`vio0`), nicht auf `carp0`. Und pfsync ist von sich aus nicht geschützt: Verbinde die beiden Geräte dafür über ein eigenes Kabel oder sichere die Strecke mit IPsec.
+
+> **Dasselbe mit nftables: zwei Firewalls.** Unter Linux teilen sich zwei Geräte eine Adresse mit `keepalived` (Protokoll VRRP), und `conntrackd` überträgt die Zustände. Beides sind eigene Programme mit eigener Konfiguration. Wir haben sie nicht ausprobiert. Wer ein Paar braucht und die Wahl hat, ist mit CARP und pfsync schneller am Ziel.
 
 Für ein kleines Büro ist ein Paar oft übertrieben. Eine zweite, vorbereitete Maschine im Schrank und eine aktuelle Kopie der Konfiguration bringen dich in einer halben Stunde zurück. Wichtig ist, dass du diese halbe Stunde einmal geübt hast. In Kapitel @hochschulnetz baust du das Paar im Labor auf.
 

@@ -27,15 +27,15 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 9 | Physische Sicherheit | im Buch | Kapitel `@besuch-und-dienstleister`, dazu `@hochschulnetz` |
 | 10 | Dienstleister und Fernwartung | im Buch | Kapitel `@besuch-und-dienstleister`, dazu `@vpn` |
 | 11 | Container und Virtualisierung | im Buch | Kapitel `@dienste-einsperren` |
-| 12 | [nftables neben pf](#12-nftables-neben-pf-jedes-beispiel-auch-für-linux) | ausgearbeitet | Teil III: `@pf-einrichten` und `@pf-betreiben` |
+| 12 | nftables neben pf | im Buch | Kästen in `@pf-einrichten`, `@pf-betreiben`, `@vpn`, `@hochschulnetz` und `@reagieren` |
 | 13 | Das System unter der Firewall | im Buch | Kapitel `@dienste-einsperren`, dazu `@pf-einrichten` |
 | 14 | [Online verkaufen, ohne dass der Shop die Kunden kennt](#14-online-verkaufen-ohne-dass-der-shop-die-kunden-kennt) | ausgearbeitet | Teil III: neues Kapitel nach dem Webproxy (Nr. 5 und 7) |
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
 | 16 | Netzzonen planen | im Buch | `@firewalls-planen` und `@wlan` |
 
-Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Ein neues Kapitel bekommt außerdem der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf.
+Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Ein neues Kapitel bekommt außerdem der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel.
 
-**Reihenfolge:** 12, 14, zuletzt der Eingang.
+**Reihenfolge:** 14, zuletzt der Eingang.
 
 ## Eingang
 
@@ -54,120 +54,6 @@ Diese fünf wurden am 24. Dezember 2026 zuerst weggelassen. Seit dem 28. Dezembe
 - **Gemietete Server in der Cloud:** Firewallregeln und Rechte beim Anbieter. `@buero-cloud` behandelt nur fertige Dienste.
 - **Köder (honeypots):** ein Konto oder eine Adresse, die niemand benutzt. Jeder Zugriff ist ein Alarm.
 - **Industrie- und Gebäudetechnik (OT),** eine Seite: warum sie anders ist und in eine eigene Zone gehört.
-
----
-
-## 12. nftables neben pf: jedes Beispiel auch für Linux
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@systeme-haerten` zeigt nftables auf einem einzelnen Server, mit einer Tabelle „pf und nft nebeneinander“. `@host-firewalls` behandelt `ufw` und `firewalld`. Die Firewall *zwischen* den Netzen gibt es nur mit pf. Es fehlen Weiterleitung, Adressübersetzung, veröffentlichte Dienste, Sperrlisten und der Betrieb mit nftables.
-
-### Kern
-
-**Welche Beispiele ein Gegenstück brauchen**
-
-| Beispiel mit pf | Kapitel | Gegenstück unter Linux |
-|---|---|---|
-| Regelwerk aus der Matrix | `@pf-einrichten` | Ketten `input` und `forward` mit `policy drop` |
-| Makros, Tabellen | `@pf-einrichten` | `define`, `set` |
-| `antispoof`, `urpf-failed` | `@pf-einrichten` | `fib saddr . iif oif missing drop` |
-| `nat-to`, `rdr-to` | `@pf-einrichten` | `masquerade` oder `snat`, `dnat` |
-| Regeln für IPv6 | `@pf-einrichten` | `table inet` für beide, ICMPv6 eigens erlauben |
-| Protokoll über `pflog0` | `@pf-betreiben` | `log prefix`, gelesen mit `journalctl -k` |
-| Zustände ansehen und beenden | `@pf-betreiben`, `@reagieren` | `conntrack -L`, `conntrack -D` |
-| zu viele Verbindungen sperren | `@pf-betreiben` | `limit rate over` und ein `set` mit Ablaufzeit |
-| Anker | `@pf-betreiben`, `@hochschulnetz` | eigene Ketten, `include` |
-| `authpf` | `@pf-betreiben` | kein direktes Gegenstück gefunden |
-| zwei Firewalls mit CARP und `pfsync` | `@pf-betreiben` | `keepalived` und `conntrackd` |
-| `max-mss` im Tunnel | `@vpn` | `tcp option maxseg size set rt mtu` |
-| Regelwerk „Notfall“ | `@reagieren` | zweite Datei, danach `conntrack -D` |
-
-**Die Matrix aus `@firewalls-planen`, übersetzt:**
-
-```text
-flush ruleset
-define lan  = "vio0"
-define gast = "vio1"
-define web  = 10.10.30.10
-
-table inet fw {
-  chain eingang_pruefen {
-    type filter hook prerouting priority raw; policy accept;
-    iif "lo" accept
-    fib saddr . iif oif missing drop
-  }
-  chain input {
-    type filter hook input priority filter; policy drop;
-    ct state established,related accept
-    iif "lo" accept
-    iifname $lan ip saddr 10.10.10.0/24 ip daddr 10.10.10.1 tcp dport 22 accept
-    icmp type echo-request accept
-    limit rate 5/minute log prefix "gesperrt: "
-  }
-  chain forward {
-    type filter hook forward priority filter; policy drop;
-    ct state established,related accept
-    iifname $lan ip saddr 10.10.10.0/24 ip daddr $web tcp dport { 22, 3000 } accept
-    iifname $gast ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
-    limit rate 5/minute log prefix "gesperrt: "
-  }
-}
-```
-
-Ausprobiert am 27. Dezember 2026 mit nftables 1.0.9 in vier Netzwerk-Namensräumen auf einem Rechner. Ohne Regeln war alles offen, danach kam die erwartete Nachweistabelle heraus:
-
-| Von | Firewall 22 / 3000 | `admin` 22 / 3000 | `gast` 22 / 3000 | `web` 22 / 3000 |
-|---|---|---|---|---|
-| `admin` | open / filtered | – | filtered / filtered | open / open |
-| `gast` | filtered / filtered | filtered / filtered | – | filtered / open |
-| `web` | filtered / filtered | filtered / filtered | filtered / filtered | – |
-
-**Worin sich beide unterscheiden**
-
-1. **Reihenfolge.** Bei pf gewinnt die letzte passende Regel, außer bei `quick`. Bei nftables entscheidet die erste. Wer Regeln eins zu eins überträgt, dreht ihre Bedeutung um.
-2. **`accept` gilt nur für die eigene Kette.** Eine spätere Kette am selben Haken (hook) darf das Paket noch verwerfen. `drop` gilt sofort und endgültig [1]. Im Versuch sperrte eine zweite Tabelle mit `policy drop` die erlaubte Verbindung, und eine zweite Tabelle mit `accept` öffnete nichts. Das ist wichtig, wenn Docker oder `firewalld` eigene Tabellen anlegen.
-3. **Antworten.** pf merkt sich erlaubte Verbindungen und lässt Antworten durch. Bei nftables steht dafür eine Zeile mit `ct state` in jeder Kette.
-4. **An die Firewall oder durch sie hindurch.** pf sieht ein weitergeleitetes Paket zweimal, einmal herein und einmal hinaus. nftables trennt nach Ziel: `input` für die Firewall selbst, `forward` für alles dazwischen.
-5. **Neu laden beendet nichts.** Eine offene Verbindung lief im Versuch nach strengeren Regeln weiter, neue wurden gesperrt. Beendet werden alte Verbindungen eigens, wie bei pf.
-6. **`flush ruleset` leert auch die Sperrliste.** Eine von Hand gesperrte Adresse war nach dem Neuladen wieder frei. Sperrlisten gehören in eine Datei, die mitgeladen wird.
-7. **Die Rettungsleine aus `@systeme-haerten` passt hier nicht.** `nft flush ruleset` öffnet auf einer Firewall alle Wege zwischen den Netzen. Zurück geht es nur mit der vorigen Datei.
-
-**Welches Linux?** Entschieden von Ralf am 27. Dezember 2026: Alpine Linux ist das Gegenstück zu OpenBSD, und Debian wird ebenfalls gezeigt. Ein Linux, das OpenBSD ganz entspricht, gibt es nicht (Nr. 13).
-
-| | Alpine Linux | Debian (stable) |
-|---|---|---|
-| Nähe zu OpenBSD | klein, wenige Teile, Programme mit Speicherschutz übersetzt [2] | größer, dafür schon im Labor |
-| Updates | rund zwei Jahre je Ausgabe, 3.25 bis 1. November 2028 [3] | Debian 13 bis 9. August 2028, danach LTS bis 30. Juni 2030 [4] |
-| Pakete | `nftables` in `main`; `keepalived` in `community`, nur bis zur nächsten Ausgabe versorgt [3, 5] | `nftables`, `keepalived` und `conntrackd` alle in `main` |
-| Betrieb aus dem Arbeitsspeicher | eingebaut (diskless) [2] | nur mit eigener Arbeit |
-| Dienste einzäunen | OpenRC, wenige Schalter | systemd, viele Schalter |
-
-**Umsetzung:** Die Beispiele laufen auf Alpine, weil es OpenBSD im Aufbau am nächsten kommt. Das Regelwerk ist auf Debian dasselbe. Wo sich etwas unterscheidet, stehen beide nebeneinander: Installation, Ort der Datei, Start des Dienstes, Updates. Für Debian sprechen die längere Versorgung, die Schalter von systemd aus Nr. 13 und dass das Labor es schon benutzt.
-
-### Platz im Buch
-
-**Vorschlag:** pf bleibt der Hauptweg. In `@pf-einrichten` und `@pf-betreiben` steht nach jedem Beispiel ein Kasten „Dasselbe mit nftables“. Den Einstieg in Ketten und Haken bekommt ein kurzer Abschnitt nach „Wie pf denkt“. `@vpn`, `@hochschulnetz` und `@reagieren` bekommen nur die Regeln, die sich unterscheiden. Die Alternative ist ein eigenes Kapitel nach `@pf-betreiben`. Es stört den Lesefluss weniger, reißt Beispiel und Gegenstück aber auseinander.
-
-### Übung und Nachweis
-
-1. Eine zweite Firewall `fw2` mit Alpine anlegen und `fw` ausschalten. Dieselbe Nachweistabelle muss herauskommen. Danach dasselbe Regelwerk auf Debian laden und noch einmal messen.
-2. Die Zeile mit `ct state` in `forward` löschen. Was geht noch, und warum?
-3. Eine zweite Tabelle mit `policy drop` laden und den Fehler nur mit `nft list ruleset` finden.
-
-### Offen
-
-- Kasten neben jedem Beispiel oder eigenes Kapitel.
-- Der Versuch lief auf Ubuntu 24.04 und weder auf Alpine noch auf Debian. Regeln für NAT, `maxseg` und die automatische Sperre sind nur auf Schreibfehler geprüft (`nft -c`). IPv6, `keepalived` und `conntrackd` sind nicht ausprobiert.
-- Ob `@glossar` und die Figuren in `@pf-einrichten` eine zweite Fassung brauchen.
-
-### Quellen
-
-1. nftables: Dokumentation der Anweisungen, Abschnitt „Verdict statement“, <https://git.netfilter.org/nftables/tree/doc/statements.txt>, gelesen in der Kopie bei CentOS
-2. Alpine Linux: Overview, <https://wiki.alpinelinux.org/wiki/Alpine_Linux:Overview>
-3. Alpine Linux: Releases, <https://alpinelinux.org/releases/>
-4. Debian 13, <https://www.debian.org/releases/trixie/>
-5. Alpine-Pakete: nftables, <https://pkgs.alpinelinux.org/package/v3.24/main/armv7/nftables>, und keepalived, <https://pkgs.alpinelinux.org/package/v3.24/community/x86_64/keepalived>
 
 ---
 

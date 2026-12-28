@@ -85,6 +85,9 @@ to break out of an anchor, in part E they switch one firewall off.
 - Teil E: Ausfall (60 Minuten, für Fortgeschrittene)
 
 ## Take care
+A box with nftables shows the two stages as chains, and says that nothing stops a file from naming
+another chain.
+
 Build the zones, the anchors and the firewall pair and measure them. Check that `antispoof`
 drops a staff address that arrives from the student VPN, and run the scan once without pf as
 counter-check. Say that assigning VPN addresses by group was not tested, unless you tested

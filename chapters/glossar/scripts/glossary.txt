@@ -110,6 +110,8 @@ pf-einrichten|Antispoofing|antispoofing|Regeln, die Pakete mit unmöglicher Abse
 pf-einrichten|Adressfälschung|spoofing|Versenden von Paketen mit falscher Absenderadresse.
 pf-einrichten|uRPF|unicast reverse path forwarding|Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt.
 pf-einrichten|Paketweiterleitung|IP forwarding|Einstellung, die einen Rechner zum Router macht.
+pf-einrichten|Kette|chain|Liste von Regeln in nftables, die nacheinander geprüft werden.
+pf-einrichten|Haken|hook|Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft.
 pf-betreiben|Anker|anchor|Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann.
 pf-betreiben|pflog|pflog|Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet.
 pf-betreiben|Verbindungsgrenze|connection limit|Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle.
