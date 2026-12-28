@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ROOT / "chapters"
-PROMPTS = ROOT / "prompts" / "kapitel"
+PROMPTS = ROOT / "prompts" / "chapters"
 # What every chapter ends with, in this order. A chapter without new terms leaves out that list.
 ENDING = ["## Übung", "## Zusammenfassung", "### Kontrollfragen", "### Neue Begriffe", "### Ausblick", "## Quellen {-}"]
 OPTIONAL = "### Neue Begriffe"
@@ -38,6 +38,11 @@ def check_shape(label, text):
     ending = [start for heading in headings(text) for start in ENDING if heading.startswith(start)]
     if ending not in (ENDING, [start for start in ENDING if start != OPTIONAL]):
         problems.append(f"{label}: the ending must be {', '.join(ENDING)}")
+    for heading in headings(text):
+        if heading.startswith("## Übung"):
+            break
+        if heading.startswith("## ") and not re.search(r" \{#[a-z][a-z0-9-]*\}$", heading):
+            problems.append(f"{label}: a section needs its English label, ## Titel {{#english-label}}: {heading}")
 
 
 def check_sources(label, text):
@@ -65,7 +70,7 @@ def check_tests(label):
             problems.append(f"{label}: tests/{name} must start with what it proves")
     section = re.search(r"^## Tests\n(.+?)(?=^## )", read(PROMPTS / f"{label}.md"), re.M | re.S)
     listed = set(re.findall(r"^- `([^`]+)`: ", section[1], re.M)) if section else set()
-    compare(f"{label}, tests in prompts/kapitel/{label}.md", tests, listed)
+    compare(f"{label}, tests in prompts/chapters/{label}.md", tests, listed)
 
 
 def check_prompt(label, text):
@@ -75,15 +80,15 @@ def check_prompt(label, text):
     for german, english in (("Lernziel", "Learning goal"), ("Voraussetzungen", "Prerequisites")):
         wanted = re.search(rf"^\*\*{german}:\*\* (.+)", text, re.M)[1]
         if f"**{english}:** {' '.join(wanted.split())}" not in prompt:
-            problems.append(f"{label}: **{english}** in prompts/kapitel/{label}.md differs from the chapter")
+            problems.append(f"{label}: **{english}** in prompts/chapters/{label}.md differs from the chapter")
     for source in re.findall(r"^\d+\. (.+)", text.split("## Quellen {-}")[1], re.M):
         if f"- {' '.join(source.split())}" not in prompt:
-            problems.append(f"{label}: source missing in prompts/kapitel/{label}.md: {source[:60]}")
+            problems.append(f"{label}: source missing in prompts/chapters/{label}.md: {source[:60]}")
     sections = [heading[3:].split(" {")[0] for heading in headings(text) if heading.startswith("## ")]
     sections = sections[:next(i for i, title in enumerate(sections) if title.startswith("Übung"))]
     outline = [line for line in re.findall(r"^- (.+)", read(PROMPTS / f"{label}.md"), re.M) if line in sections]
     if outline != sections:
-        problems.append(f"{label}: the outline in prompts/kapitel/{label}.md differs from the chapter")
+        problems.append(f"{label}: the outline in prompts/chapters/{label}.md differs from the chapter")
 
 
 lines = [line for line in read(CHAPTERS / "order.txt").splitlines() if line]
@@ -92,13 +97,13 @@ for name in labels:
     if not re.fullmatch(r"[a-z][a-z0-9-]*", name):
         problems.append(f"order.txt: not a label: {name!r}")
 compare("chapters/", set(labels), {path.name for path in CHAPTERS.iterdir() if path.is_dir()})
-compare("prompts/kapitel/", set(labels) - {"glossar"}, {path.stem for path in PROMPTS.glob("*.md")})
+compare("prompts/chapters/", set(labels) - {"glossary"}, {path.stem for path in PROMPTS.glob("*.md")})
 
 if not problems:
     for name in labels:
         chapter = read(CHAPTERS / name / "content" / f"{name}.md")
         check_images(name, chapter)
-        if name != "glossar":
+        if name != "glossary":
             check_shape(name, chapter)
             check_sources(name, chapter)
             check_prompt(name, chapter)

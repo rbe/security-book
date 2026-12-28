@@ -2,11 +2,11 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du entscheiden, ob du Kubernetes brauchst, und in einem kleinen Cluster festlegen, welcher Dienst welchen rufen darf, was ein Container darf und wer den Cluster bedient.
 
-**Voraussetzungen:** Kapitel @labor, @schluessel-und-zertifikate, @firewalls-planen und @systeme-haerten. Du brauchst auf dem Proxmox-Host weitere 4 GB Arbeitsspeicher und 20 GB Platz.
+**Voraussetzungen:** Kapitel @lab, @keys-and-certificates, @planning-firewalls und @hardening-servers. Du brauchst auf dem Proxmox-Host weitere 4 GB Arbeitsspeicher und 20 GB Platz.
 
 > **Zum Stand:** Die Beispiele liefen im Dezember 2026 mit K3s 1.37.4 in einem Cluster aus einem einzigen Rechner. Das war eine virtuelle Testmaschine mit Debian 13 und nicht das Labor auf Proxmox. Auch die Installation ohne Internet lief dort. Das Beispiel mit Istio 1.32.2 lief in der Betriebsart mit einem Proxy je Pod, allerdings unter Ubuntu 24.04. Die neuere Betriebsart „Ambient“ ist nur nachgelesen.
 
-## Ein Cluster für drei Programme
+## Ein Cluster für drei Programme {#a-cluster-for-three-programs}
 
 Die neue Website des Planungsbüros kommt von einem Dienstleister, und sie läuft „in einem Kubernetes-Cluster, wie man das heute macht“. Im selben Cluster hat der Dienstleister gleich den Dienst untergebracht, der die Rechnungen als PDF erzeugt, und dazu das Programm der Buchhaltung.
 
@@ -14,7 +14,7 @@ Jonas fragt, was passiert, wenn jemand das Bestellformular der Website übernimm
 
 Niemand hat etwas falsch eingestellt. Es hat nur niemand etwas eingestellt.
 
-## Was Kubernetes tut
+## Was Kubernetes tut {#what-kubernetes-does}
 
 Ein paar Container startest du mit Podman von Hand. Bei fünfzig auf sechs Rechnern willst du nicht mehr selbst entscheiden, welcher wo läuft und wer ihn nachts neu startet. **Kubernetes** nimmt dir das ab. Du beschreibst in Dateien den gewünschten Zustand, und es sorgt dafür, dass er eintritt und bleibt.
 
@@ -33,11 +33,11 @@ Mit den Namespaces für Netzwerke, die Linux-Kernel und Labor benutzen, hat der 
 
 Für drei Programme auf einem Server nicht. Dort genügt Podman, und systemd startet die Container neu. Kubernetes lohnt sich, wenn viele Dienste auf mehreren Rechnern laufen, wenn sie oft geändert werden und wenn es Menschen gibt, die sich um den Cluster selbst kümmern. Eine Minor-Version bekommt etwa 14 Monate lang Korrekturen [1]. Einmal im Jahr musst du also umsteigen, und wer das vergisst, betreibt eine Zentrale mit bekannten Lücken.
 
-Oft hast du die Wahl gar nicht, weil ein Dienstleister oder ein Produkt den Cluster mitbringt. Dann hilft dir dieses Kapitel, die richtigen Fragen zu stellen. Sie stehen am Ende in Abschnitt @fünf-fragen-an-einen-fremden-cluster.
+Oft hast du die Wahl gar nicht, weil ein Dienstleister oder ein Produkt den Cluster mitbringt. Dann hilft dir dieses Kapitel, die richtigen Fragen zu stellen. Sie stehen am Ende in Abschnitt @five-questions-for-somebody-elses-cluster.
 
-## Vier Grenzen, und wer sie zieht
+## Vier Grenzen, und wer sie zieht {#four-borders-and-who-draws-them}
 
-![Vier Grenzen in einem Cluster: Netz, Zertifikat, Pod und API](../images/vier-grenzen.svg)
+![Vier Grenzen in einem Cluster: Netz, Zertifikat, Pod und API](../images/four-borders.svg)
 
 *Abbildung: Vier Grenzen in einem Cluster. Ab Werk steht keine von ihnen so, wie du sie brauchst.*
 
@@ -50,13 +50,13 @@ Oft hast du die Wahl gar nicht, weil ein Dienstleister oder ein Produkt den Clus
 
 Der Rest des Kapitels geht diese vier Zeilen durch. Den Anfang macht ein Cluster, an dem du es ausprobieren kannst.
 
-## Ein kleiner Cluster im Labor
+## Ein kleiner Cluster im Labor {#a-small-cluster-in-the-lab}
 
 **K3s** ist ein vollständiges Kubernetes in einer einzigen Datei. Für das Labor genügt ein Rechner, der Zentrale und Knoten zugleich ist.
 
 ### Schritt 1: Ein Netz für sich allein
 
-Auf dem Cluster laufen gleich absichtlich offene Dienste. Er bekommt deshalb eine eigene Brücke `vmbr60`, an der sonst nichts hängt, auch nicht `fw`. Lege sie auf dem Proxmox-Host mit denselben Zeilen an wie `vmbr30` in Abschnitt @das-labor-aufbau. Erzeuge dann die Maschine aus der Vorlage. Sie bleibt zunächst an `vmbr0`, weil sie Programme laden muss:
+Auf dem Cluster laufen gleich absichtlich offene Dienste. Er bekommt deshalb eine eigene Brücke `vmbr60`, an der sonst nichts hängt, auch nicht `fw`. Lege sie auf dem Proxmox-Host mit denselben Zeilen an wie `vmbr30` in Abschnitt @building-the-lab. Erzeuge dann die Maschine aus der Vorlage. Sie bleibt zunächst an `vmbr0`, weil sie Programme laden muss:
 
 ```console
 # ifreload -a
@@ -95,7 +95,7 @@ secrets-encryption: true
 disable: [traefik, servicelb, metrics-server, local-storage]
 ```
 
-Die erste Zeile hält den Generalschlüssel des Clusters geheim, die zweite verschlüsselt gespeicherte Passwörter. Beide erklärt Abschnitt @wer-darf-den-cluster-bedienen. Die dritte lässt weg, was die Übung nicht braucht.
+Die erste Zeile hält den Generalschlüssel des Clusters geheim, die zweite verschlüsselt gespeicherte Passwörter. Beide erklärt Abschnitt @who-may-operate-the-cluster. Die dritte lässt weg, was die Übung nicht braucht.
 
 Das Installationsskript richtet nur noch den Dienst ein. Lies es, bevor du es als `root` startest:
 
@@ -109,7 +109,7 @@ Lege jetzt auch die Dateien aus den nächsten Abschnitten an. Solange die Maschi
 
 ### Schritt 3: Umziehen und starten
 
-Trage die feste Adresse `10.10.60.10/24` und das Gateway `10.10.60.1` ein, wie in Abschnitt @das-labor-aufbau. Das Gateway gibt es nicht. K3s braucht trotzdem eine Standardroute, um seine eigene Adresse zu bestimmen [2]. Fahre die Maschine herunter und hänge sie um:
+Trage die feste Adresse `10.10.60.10/24` und das Gateway `10.10.60.1` ein, wie in Abschnitt @building-the-lab. Das Gateway gibt es nicht. K3s braucht trotzdem eine Standardroute, um seine eigene Adresse zu bestimmen [2]. Fahre die Maschine herunter und hänge sie um:
 
 ```console
 # qm shutdown 217
@@ -187,7 +187,7 @@ spec:
 # kubectl -n dienste get pods
 ```
 
-## Wer darf wen erreichen?
+## Wer darf wen erreichen? {#who-may-reach-whom}
 
 Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist Absicht und macht den Betrieb einfach. Miss es:
 
@@ -198,7 +198,7 @@ Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist
 200
 ```
 
-Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @firewalls-planen: erst alles sperren, dann einzeln erlauben. Die Datei `regeln.yaml`:
+Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `regeln.yaml`:
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -291,13 +291,13 @@ level=warning msg="Skipping network policy controller start, ipset unavailable: 
 
 Glaube deshalb nur der Messung, mit Gegenprobe: `webshop` muss scheitern, und `buchhaltung` muss gelingen.
 
-Zwei weitere Grenzen: Die Regeln protokollieren nicht, was sie sperren [3]. Und sie gelten für Pods. Den Knoten selbst schützt weiterhin seine Host-Firewall (Kapitel @systeme-haerten).
+Zwei weitere Grenzen: Die Regeln protokollieren nicht, was sie sperren [3]. Und sie gelten für Pods. Den Knoten selbst schützt weiterhin seine Host-Firewall (Kapitel @hardening-servers).
 
-## Wer ist der Anrufer?
+## Wer ist der Anrufer? {#who-is-calling}
 
 Eine NetworkPolicy vertraut den Schildern. Ein Label ist aber nur Text. Ein Tippfehler oder ein falsch kopiertes `app: buchhaltung` öffnet den Weg. Außerdem ist die Verbindung unverschlüsselt, und der PDF-Dienst erfährt nicht, wer anruft.
 
-Besser wird es mit dem Verfahren aus Abschnitt @welcher-dienst-darf-welchen-rufen: ein Zertifikat je Dienst und eine Liste, wer rufen darf. Bei dreißig Diensten stellt die niemand mehr von Hand aus. Ein **Service Mesh** (service mesh) übernimmt das. Es setzt jedem Pod einen kleinen Proxy vor, der die Zertifikate holt, laufend erneuert und beide Seiten prüft. Das Programm im Pod merkt davon nichts.
+Besser wird es mit dem Verfahren aus Abschnitt @which-service-may-call-which: ein Zertifikat je Dienst und eine Liste, wer rufen darf. Bei dreißig Diensten stellt die niemand mehr von Hand aus. Ein **Service Mesh** (service mesh) übernimmt das. Es setzt jedem Pod einen kleinen Proxy vor, der die Zertifikate holt, laufend erneuert und beide Seiten prüft. Das Programm im Pod merkt davon nichts.
 
 Jeder Dienst bekommt dafür ein eigenes **Dienstkonto** (service account), im Pod mit `serviceAccountName: buchhaltung` eingetragen. Auf diesen Namen lautet das Zertifikat. Bei Istio, einem verbreiteten Mesh, sieht die Liste so aus [4]:
 
@@ -342,11 +342,11 @@ Die mittlere Spalte ist die Falle: Das Mesh läuft, überall gibt es Zertifikate
 - Neuere Installationen kommen ohne Proxy je Pod aus (Ambient). Ihr Verkehr läuft über Port 15008. NetworkPolicies müssen diesen Port erlauben, sonst sperren sie das Mesh aus [5].
 - Das Mesh ist selbst Software mit Lücken und Updates und hat Zugriff auf jede Verbindung.
 
-Für drei Dienste ist ein Mesh zu viel. Dort genügt nginx mit der Liste aus Kapitel @schluessel-und-zertifikate.
+Für drei Dienste ist ein Mesh zu viel. Dort genügt nginx mit der Liste aus Kapitel @keys-and-certificates.
 
-## Was darf ein Pod?
+## Was darf ein Pod? {#what-may-a-pod-do}
 
-Ein Container teilt sich den Kernel mit seinem Knoten (Kapitel @labor). Wie dicht er ist, hängt davon ab, womit er gestartet wird. Die folgende Datei `zuviel.yaml` ist gültig, und ein Cluster ohne weitere Regeln führt sie aus:
+Ein Container teilt sich den Kernel mit seinem Knoten (Kapitel @lab). Wie dicht er ist, hängt davon ab, womit er gestartet wird. Die folgende Datei `zuviel.yaml` ist gültig, und ein Cluster ohne weitere Regeln führt sie aus:
 
 ```yaml
 apiVersion: v1
@@ -417,7 +417,7 @@ spec:
 
 Drei Angaben gehen über `restricted` hinaus. `readOnlyRootFilesystem` nimmt einem Eindringling den Platz, um etwas abzulegen. `limits` verhindert, dass ein Dienst alle anderen aushungert. `automountServiceAccountToken: false` hält die Zugangsdaten aus dem Pod, um die es im nächsten Abschnitt geht.
 
-## Wer darf den Cluster bedienen?
+## Wer darf den Cluster bedienen? {#who-may-operate-the-cluster}
 
 Jeder Befehl geht an den API-Server auf Port 6443. Er prüft, wer du bist, und dann über **Rollen** (role-based access control, RBAC), was du darfst. Eine Rolle zählt Erlaubnisse auf, eine Bindung gibt sie einem Menschen oder einem Dienstkonto:
 
@@ -443,16 +443,16 @@ Auf vier Dinge achtest du besonders:
 - **Der Generalschlüssel.** `/etc/rancher/k3s/k3s.yaml` enthält die Zugangsdaten des Administrators. Wer die Datei liest, hat alles. Sie gehört nicht in ein Projektverzeichnis und nicht in eine E-Mail.
 - **Pods haben auch Zugangsdaten.** Kubernetes legt jedem Pod einen Ausweis seines Dienstkontos in den Ordner `/var/run/secrets`. Ab Werk darf er fast nichts. Viele Anleitungen geben dem Konto `default` aber die Rolle `cluster-admin`, „damit es geht“. Danach ist jede Lücke in irgendeinem Programm eine Lücke im ganzen Cluster.
 - **Ein Secret ist nur umgeschrieben.** Kubernetes speichert Passwörter als **Secret**. Was `kubectl get secret -o yaml` zeigt, ist Base64 und damit für jeden lesbar, der es abrufen darf. `secrets-encryption` schützt die Datenbank auf der Festplatte und ihre Sicherungen. Gegen jemanden mit der passenden Rolle hilft es nicht. Und wer in einem Namespace Pods anlegen darf, kann sich auch jedes Secret darin geben lassen.
-- **Die Ports.** 6443 und 10250 auf dem Knoten gehören nur der Administration. In der Regelmatrix aus Kapitel @firewalls-planen ist der Cluster eine eigene Zone.
+- **Die Ports.** 6443 und 10250 auf dem Knoten gehören nur der Administration. In der Regelmatrix aus Kapitel @planning-firewalls ist der Cluster eine eigene Zone.
 
 ### Was sonst noch dazugehört
 
 - **Abbilder.** Nimm sie aus bekannten Quellen und lege eine feste Version oder besser den Fingerabdruck fest (`image: ...@sha256:...`). Ein Schild wie `alpine` zeigt morgen auf etwas anderes. Mehr dazu steht in Kapitel @owasp unter A03.
 - **Updates.** Es sind drei: Kubernetes, das Betriebssystem der Knoten und deine Abbilder. Letztere vergisst man, denn ein laufender Container sieht gesund aus.
-- **Protokolle.** Schicke sie aus dem Cluster hinaus (Kapitel @ueberwachen). Mit dem Pod verschwinden sonst auch seine Meldungen.
-- **Sicherung.** Hebe die YAML-Dateien in einer Versionsverwaltung auf, ohne Secrets. Damit baust du einen Cluster neu. Die Daten der Anwendungen brauchen eine eigene Sicherung (Kapitel @datensicherung).
+- **Protokolle.** Schicke sie aus dem Cluster hinaus (Kapitel @monitoring). Mit dem Pod verschwinden sonst auch seine Meldungen.
+- **Sicherung.** Hebe die YAML-Dateien in einer Versionsverwaltung auf, ohne Secrets. Damit baust du einen Cluster neu. Die Daten der Anwendungen brauchen eine eigene Sicherung (Kapitel @server-backup).
 
-## Fünf Fragen an einen fremden Cluster
+## Fünf Fragen an einen fremden Cluster {#five-questions-for-somebody-elses-cluster}
 
 Betreibt ihn jemand für dich, stellst du diese Fragen und lässt dir die Antworten *zeigen*:
 
@@ -466,7 +466,7 @@ Betreibt ihn jemand für dich, stellst du diese Fragen und lässt dir die Antwor
 
 **Ziel:** Nur die Buchhaltung erreicht den PDF-Dienst, kein Pod kommt an den Knoten, und du kannst beides beweisen.
 
-**Teil A: Bauen (60 Minuten).** Baue den Cluster nach Abschnitt @ein-kleiner-cluster-im-labor. Prüfe zum Schluss, dass `cluster` nichts außerhalb erreicht: `ping -c 3 10.10.10.1` muss scheitern.
+**Teil A: Bauen (60 Minuten).** Baue den Cluster nach Abschnitt @a-small-cluster-in-the-lab. Prüfe zum Schluss, dass `cluster` nichts außerhalb erreicht: `ping -c 3 10.10.10.1` muss scheitern.
 
 **Teil B: Alle reden mit allen (15 Minuten).** Starte die drei Dienste und miss von `buchhaltung` und `webshop` aus. Notiere auch die Ausgabe von `kubectl -n dienste exec webshop -- ls /var/run/secrets/kubernetes.io/serviceaccount`. Was liegt da?
 
@@ -481,7 +481,7 @@ Betreibt ihn jemand für dich, stellst du diese Fragen und lässt dir die Antwor
 
 Wiederhole die Messung aus Teil C und versuche, mit `kubectl -n dienste exec pdf -- touch /x` eine Datei anzulegen.
 
-**Teil E: Rechte (20 Minuten).** Lege `jonas` mit der Rolle `lesen` an und stelle die drei Fragen aus Abschnitt @wer-darf-den-cluster-bedienen. Frage danach, was der Ausweis der Pods darf: `kubectl -n dienste auth can-i list secrets --as=system:serviceaccount:dienste:default`. Gib dem Konto wie in vielen Anleitungen die Rolle `cluster-admin` und frage noch einmal:
+**Teil E: Rechte (20 Minuten).** Lege `jonas` mit der Rolle `lesen` an und stelle die drei Fragen aus Abschnitt @who-may-operate-the-cluster. Frage danach, was der Ausweis der Pods darf: `kubectl -n dienste auth can-i list secrets --as=system:serviceaccount:dienste:default`. Gib dem Konto wie in vielen Anleitungen die Rolle `cluster-admin` und frage noch einmal:
 
 ```console
 # kubectl create clusterrolebinding bequem --clusterrole=cluster-admin \
@@ -539,11 +539,11 @@ Die zweite Zeile nimmt sie wieder weg. Fahre `cluster` danach herunter oder setz
 
 ### Neue Begriffe
 
-Kubernetes, Cluster, Pod, NetworkPolicy, Service Mesh, Dienstkonto, Pod Security Standards, Rollenbasierte Zugriffskontrolle. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Kubernetes, Cluster, Pod, NetworkPolicy, Service Mesh, Dienstkonto, Pod Security Standards, Rollenbasierte Zugriffskontrolle. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
-Ein Cluster startet abgestürzte Dienste von allein neu. Wer keine eigenen Rechner dafür hat, mietet welche. Worauf es dabei ankommt, zeigt Kapitel @gemietete-server.
+Ein Cluster startet abgestürzte Dienste von allein neu. Wer keine eigenen Rechner dafür hat, mietet welche. Worauf es dabei ankommt, zeigt Kapitel @rented-servers.
 
 ## Quellen {-}
 

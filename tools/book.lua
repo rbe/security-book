@@ -43,7 +43,7 @@ end
 -- The glossary marks them in its last field.
 local function read_everyday()
   local everyday = {}
-  for line in io.lines('chapters/glossar/scripts/glossary.txt') do
+  for line in io.lines('chapters/glossary/scripts/glossary.txt') do
     local term = line:match('^[^|]*|([^|]*)|.*|everyday$')
     if term then everyday[term] = true end
   end
@@ -53,7 +53,7 @@ end
 -- The glossary of a single part: an unnumbered chapter with the terms that this part explains or uses.
 local function part_glossary(blocks, text, bold, chapters, only)
   local out, letter, everyday = pandoc.Blocks{}, nil, read_everyday()
-  out:insert(pandoc.Header(1, 'Glossar', pandoc.Attr('glossar', {'unnumbered'})))
+  out:insert(pandoc.Header(1, 'Glossar', pandoc.Attr('glossary', {'unnumbered'})))
   out:insert(pandoc.Para(pandoc.Inlines(
     'Hier stehen die Begriffe, die in diesem Teil vorkommen, mit der englischen Bezeichnung und dem ' ..
     'Kapitel, das sie erklärt. Die Kapitelnummern gelten für das ganze Buch.')))
@@ -158,13 +158,13 @@ local function number(doc)
   if only then
     local function part(el)
       local label = el and el.t == 'Cite' and el.citations[1].id
-      return label and label ~= 'glossar' and part_of[label]
+      return label and label ~= 'glossary' and part_of[label]
     end
     local filter = {Inlines = function(list)
       -- "im Glossar (Kapitel @glossar)." becomes "im Glossar am Ende."
       for i = #list - 3, 1, -1 do
         if str(list[i]) == '(Kapitel' and list[i + 2].t == 'Cite'
-           and list[i + 2].citations[1].id == 'glossar' then
+           and list[i + 2].citations[1].id == 'glossary' then
           list[i] = pandoc.Str('am Ende' .. str(list[i + 3]):gsub('^%)', ''))
           for _ = 1, 3 do list:remove(i + 1) end
         end
@@ -173,7 +173,7 @@ local function number(doc)
     end}
     for i, b in ipairs(doc.blocks) do
       local chapter = chapters[chapter_of[i]]
-      if chapter.part == only and chapter.label ~= 'glossar' then doc.blocks[i] = pandoc.Blocks{b}:walk(filter)[1] end
+      if chapter.part == only and chapter.label ~= 'glossary' then doc.blocks[i] = pandoc.Blocks{b}:walk(filter)[1] end
     end
   end
   local blocks = doc.blocks:walk{
@@ -194,7 +194,7 @@ local function number(doc)
   for i, b in ipairs(blocks) do
     local n = chapter_of[i]
     local wanted = not only or chapters[n].part == only
-    if only and chapters[n].label == 'glossar' then
+    if only and chapters[n].label == 'glossary' then
       glossary:insert(b)
       wanted = false
     elseif only and wanted then

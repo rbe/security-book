@@ -2,11 +2,11 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du dein eigenes Netz absuchen, daraus ein Bestandsverzeichnis erstellen und jeden von nmap gemeldeten Portzustand deuten.
 
-**Voraussetzungen:** Kapitel @erlaubnis und @netzwerk-und-kommandozeile. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast. Halte deshalb die Geräteliste und die Testerlaubnis aus Kapitel @erlaubnis bereit.
+**Voraussetzungen:** Kapitel @permission und @network-and-command-line. Gescannt wird nur, was dir gehört oder wofür du eine schriftliche Erlaubnis hast. Halte deshalb die Geräteliste und die Testerlaubnis aus Kapitel @permission bereit.
 
 > **Zum Stand:** Die gezeigten Ausgaben stammen aus einem Nachbau des Büronetzes mit nmap 7.95 auf Debian 13 vom Dezember 2026. Sie sind gekürzt.
 
-## Wie viele Geräte hast du?
+## Wie viele Geräte hast du? {#how-many-devices-do-you-have}
 
 Jonas soll für die Versicherung des Planungsbüros angeben, wie viele Geräte im Netz sind. Zwölf Rechner, ein Server, zwei Drucker, der Router: sechzehn, schreibt er. Zur Sicherheit scannt er das Büronetz, diesmal nur das eigene und mit Zustimmung der Chefin. Es antworten einunddreißig.
 
@@ -25,11 +25,11 @@ nmap gehört nicht zur Grundausstattung. Du installierst es auf dem Rechner, *vo
 
 Steht vor einem Befehl in diesem Kapitel ein `#`, braucht er Administratorrechte. Unter Windows öffnest du dafür PowerShell als Administrator.
 
-## Was ein Portscan tut
+## Was ein Portscan tut {#what-a-port-scan-does}
 
-Ein **Portscan** (port scan) fragt der Reihe nach viele Ports eines Rechners ab. Du kennst das Prinzip aus Kapitel @netzwerk-und-kommandozeile. Eine Verbindungsanfrage hat drei mögliche Verläufe. nmap macht daraus **Portzustände**:
+Ein **Portscan** (port scan) fragt der Reihe nach viele Ports eines Rechners ab. Du kennst das Prinzip aus Kapitel @network-and-command-line. Eine Verbindungsanfrage hat drei mögliche Verläufe. nmap macht daraus **Portzustände**:
 
-![Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert](../images/portzustaende.svg)
+![Anfrage und Antwort bei den Zuständen offen, geschlossen und gefiltert](../images/port-states.svg)
 
 *Abbildung: nmap sieht nur die Antwort. Der Zustand ist eine Schlussfolgerung.*
 
@@ -48,7 +48,7 @@ Zwei Punkte werden oft missverstanden:
 
 **„Geschlossen“ ist kein Schutz, sondern Zufall.** Niemand lauscht *gerade*. Startet morgen jemand ein Programm an diesem Port, ist er offen. Bei „gefiltert“ (filtered) steht jemand davor. Diesen Unterschied brauchst du in Kapitel @host-firewalls, um die Wirkung deiner Firewall zu belegen.
 
-## Erster Schritt: Wer ist da?
+## Erster Schritt: Wer ist da? {#step-one-who-is-there}
 
 Die **Hosterkennung** (host discovery) sucht Rechner, ohne Ports zu prüfen:
 
@@ -67,7 +67,7 @@ MAC Address: 00:1B:A9:C4:02:6F (Brother industries)
 Nmap done: 256 IP addresses (5 hosts up) scanned in 28.01 seconds
 ```
 
-Welches Netz du angeben musst, weißt du aus Frage 1 in Kapitel @netzwerk-und-kommandozeile: die eigene Adresse, am Ende eine Null und dahinter `/24`, wenn dein Netz so groß ist wie dieses.
+Welches Netz du angeben musst, weißt du aus Frage 1 in Kapitel @network-and-command-line: die eigene Adresse, am Ende eine Null und dahinter `/24`, wenn dein Netz so groß ist wie dieses.
 
 In der Zeile `MAC Address` steht in Klammern, welchem Hersteller diese Hardwareadresse zugeteilt ist. Das ist oft der beste Hinweis, worum es sich handelt: Ein Druckerhersteller verkauft selten Kameras. Telefone und Tablets melden sich dagegen häufig mit einer zufälligen Adresse, die zu keinem Hersteller passt. Sie tun das, damit man sie nicht wiedererkennt.
 
@@ -81,7 +81,7 @@ Willst du vorher nur sehen, *welche* Adressen betroffen wären, benutze `-sL`. D
 $ nmap -sL -n 192.168.10.0/28
 ```
 
-## Zweiter Schritt: Welche Türen gibt es?
+## Zweiter Schritt: Welche Türen gibt es? {#step-two-which-doors-are-there}
 
 ```console
 # nmap -sS --reason -p 22,80,443,445 192.168.10.10
@@ -133,7 +133,7 @@ PORT    STATE  SERVICE REASON
 
 Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Ports nicht erreichbar sind. Bleibt die Meldung aus, steht dort `open|filtered`. UDP-Scans dauern außerdem lange, weil viele Systeme solche Meldungen nur in begrenzter Zahl verschicken. Beschränke dich auf wenige wichtige Ports, etwa 53 (DNS), 123 (Zeit, NTP), 161 (Verwaltung von Netzgeräten, SNMP) und 1194 oder 51820 (VPN).
 
-## Dritter Schritt: Was steckt dahinter?
+## Dritter Schritt: Was steckt dahinter? {#step-three-what-is-behind-them}
 
 Die **Versionserkennung** (version detection) spricht mit dem Dienst und vergleicht seine Antworten mit einer Datenbank:
 
@@ -145,13 +145,13 @@ PORT     STATE SERVICE     VERSION
 5432/tcp open  postgresql  PostgreSQL DB 9.6.0 or later
 ```
 
-Aus „irgendetwas an Port 22“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Bei den beiden anderen weiß nmap das Programm, aber die Version nur ungefähr. Und an Port 5432 steht sie wieder, die Datenbank des Praktikanten. Mit solchen Angaben sucht man nach bekannten Schwachstellen. Wie das geht, zeigt Kapitel @schwachstellen.
+Aus „irgendetwas an Port 22“ ist ein bestimmtes Programm in einer bestimmten Version geworden. Bei den beiden anderen weiß nmap das Programm, aber die Version nur ungefähr. Und an Port 5432 steht sie wieder, die Datenbank des Praktikanten. Mit solchen Angaben sucht man nach bekannten Schwachstellen. Wie das geht, zeigt Kapitel @vulnerabilities.
 
 Vertraue der Version nicht blind. Linux-Distributionen übernehmen Fehlerbehebungen oft in ältere Versionen, ohne die Hauptnummer zu ändern. Ein OpenSSH 10.0 mit dem Zusatz `7+deb13u4` kann also Korrekturen enthalten, die nach der Nummer 10.0 fehlen müssten.
 
 Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen (OS detection). Das Ergebnis ist eine Schätzung und bei Geräten hinter einer Firewall oft falsch.
 
-## Vierter Schritt: genauer nachfragen mit Skripten
+## Vierter Schritt: genauer nachfragen mit Skripten {#step-four-a-closer-look-with-scripts}
 
 nmap bringt rund 600 kleine Programme mit, die gezielte Fragen stellen. Sie heißen zusammen **Nmap Scripting Engine** (NSE). `-sC` führt eine Standardauswahl aus, mit `--script` wählst du selbst:
 
@@ -187,9 +187,9 @@ Die Skripte sind in Kategorien eingeteilt. Harmlos sind `default` und `safe`. Vo
 $ nmap --script-help ssl-enum-ciphers
 ```
 
-## Rücksicht nehmen
+## Rücksicht nehmen {#being-considerate}
 
-Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel @erlaubnis seinen Drucker. Das Handbuch von nmap nennt solche Abstürze selten, aber möglich, und rät, sich vorher eine Erlaubnis zu holen [4].
+Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ungewohnte Anfragen mit einem Absturz reagieren: alte Drucker, Steuerungen von Maschinen, Medizintechnik, Laborgeräte. So verlor das Haus in Kapitel @permission seinen Drucker. Das Handbuch von nmap nennt solche Abstürze selten, aber möglich, und rät, sich vorher eine Erlaubnis zu holen [4].
 
 - **Taste dich heran.** Erst `-sn`, dann wenige Ports, dann mehr, zuletzt Skripte.
 - **Nimm empfindliche Geräte aus.** `--exclude 192.168.10.50` lässt eine Adresse aus.
@@ -197,7 +197,7 @@ Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ung
 - **Kündige an.** Wer die Überwachung betreut, sollte Zeitpunkt und Herkunft kennen.
 - **Sei erreichbar,** solange der Scan läuft.
 
-## Vom Scan zum Bestandsverzeichnis
+## Vom Scan zum Bestandsverzeichnis {#from-the-scan-to-the-inventory}
 
 Ein einzelner Scan ist ein Schnappschuss. Wertvoll wird er durch Wiederholung. Speichere die Ergebnisse deshalb immer:
 
@@ -239,7 +239,7 @@ Ziel ist ein Bestandsverzeichnis deines eigenen Netzes, zu Hause oder im Büro. 
 
 **Teil C: Türen zählen (30 Minuten).** Prüfe die Geräte aus Teil B, die deine Erlaubnis abdeckt, mit `nmap -F`, eines nach dem anderen. Empfindliche nimmst du aus. Wiederhole den Scan mit `-sV` bei den zwei Geräten mit den meisten offenen Ports. Trage alles in das Verzeichnis ein und beantworte die Spalte *Nötig?*.
 
-**Teil D: Innen und außen vergleichen (15 Minuten).** Scanne deinen eigenen Rechner von einem *zweiten* aus. Vergleiche das Ergebnis mit der Liste aus Kapitel @netzwerk-und-kommandozeile, die du dort *auf* dem Rechner erstellt hast. Stimmen sie überein? Wenn nicht, warum?
+**Teil D: Innen und außen vergleichen (15 Minuten).** Scanne deinen eigenen Rechner von einem *zweiten* aus. Vergleiche das Ergebnis mit der Liste aus Kapitel @network-and-command-line, die du dort *auf* dem Rechner erstellt hast. Stimmen sie überein? Wenn nicht, warum?
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -283,17 +283,17 @@ Ziel ist ein Bestandsverzeichnis deines eigenen Netzes, zu Hause oder im Büro. 
 1. Nein. So soll es sein, wenn eine Firewall den Dienst nach außen abschirmt.
 2. Geschlossen ist der Port nur, solange dort kein Programm läuft. Ein gefilterter Port bleibt auch dann unerreichbar, wenn jemand versehentlich einen Dienst startet.
 3. Ohne `-sV` gar nicht. nmap hat nur die übliche Bedeutung der Portnummer nachgeschlagen.
-4. Auf dem Server mit `ss -tulpn` das zugehörige Programm bestimmen und die fünf Fragen aus Abschnitt @nötig-oder-unnötig stellen. Findet sich das Programm dort nicht, ist das ein ernster Hinweis auf einen Einbruch.
+4. Auf dem Server mit `ss -tulpn` das zugehörige Programm bestimmen und die fünf Fragen aus Abschnitt @needed-or-not stellen. Findet sich das Programm dort nicht, ist das ein ernster Hinweis auf einen Einbruch.
 
 </details>
 
 ### Neue Begriffe
 
-Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, Nmap Scripting Engine, Gefilterter Port, Bestandsverzeichnis. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Hosterkennung, Portscan, SYN-Scan, Versionserkennung, Betriebssystemerkennung, Nmap Scripting Engine, Gefilterter Port, Bestandsverzeichnis. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
-Du weißt jetzt, was in deinem Netz steht. Einige der Geräte hängen dort nur, weil es für alles dasselbe WLAN gibt. In Kapitel @wlan bekommen sie eigene Netze, und du siehst nach, welche Türen der Router nach draußen offen lässt.
+Du weißt jetzt, was in deinem Netz steht. Einige der Geräte hängen dort nur, weil es für alles dasselbe WLAN gibt. In Kapitel @wifi bekommen sie eigene Netze, und du siehst nach, welche Türen der Router nach draußen offen lässt.
 
 ## Quellen {-}
 

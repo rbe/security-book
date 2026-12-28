@@ -7,4 +7,4 @@ for i, (a, z1, c, e, f) in enumerate((("SYN-ACK vom Ziel", "open", "green", "Pro
     y = 50 + i * 102
     pic.box(20, y, 180, 80, "SYN", "blue"); pic.box(320, y, 240, 80, a, c, 0, dashed=i == 2); pic.box(660, y, 190, 80, [z1, e], c)
     pic.line((200, y + 40), (316, y + 40)); pic.line((560, y + 40), (656, y + 40), color=f)
-pic.save("portzustaende.svg")
+pic.save("port-states.svg")

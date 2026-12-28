@@ -15,4 +15,4 @@ pic.line((160, 95), (286, 95), color="green"); pic.line((160, 265), (286, 265), 
 pic.box(480, 60, 160, 70, ["Netz Büro", "10.10.10.0/24"], "blue"); pic.box(480, 230, 160, 70, ["Firewall", "Büro"], "red"); pic.box(720, 60, 160, 70, ["Netz Zweigstelle", "10.20.10.0/24"], "blue"); pic.box(720, 230, 160, 70, ["Firewall", "Zweigstelle"], "red")
 pic.line((560, 134), (560, 226), both=True); pic.line((800, 134), (800, 226), both=True); pic.line((644, 265), (716, 265), both=True, color="green"); pic.text(680, 252, "Tunnel")
 pic.text(215, 340, "Geräte verbinden sich einzeln", italic=True); pic.text(680, 340, "Rechner merken nichts davon", italic=True)
-pic.save("vpn-arten.svg")
+pic.save("vpn-types.svg")

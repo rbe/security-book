@@ -58,7 +58,7 @@ install_openbsd() {  # leaves a stopped machine with a saved, running state call
     sed "s|PUBLIC_KEY|$(cat "$KEY.pub")|" $BOOK/tools/lab/install.conf > "$WORK/www/install.conf"
     python3 -m http.server --bind 127.0.0.1 --directory "$WORK/www" 8900 >/dev/null 2>&1 &
     local server=$!
-    qemu-img create -q -f qcow2 "$disk.part" 32G  # with 16 GB, /usr is too small (chapter "labor")
+    qemu-img create -q -f qcow2 "$disk.part" 32G  # with 16 GB, /usr is too small (chapter "lab")
     # shellcheck disable=SC2086
     expect $BOOK/tools/lab/install.exp qemu-system-x86_64 $accel -m 1024 -smp 2 -nographic -no-reboot \
         -drive "file=$disk.part,if=virtio" -cdrom "$CACHE/install$short.iso" -boot d \
@@ -112,7 +112,7 @@ boot() {  # boot NAME DISK OPTIONS...: starts QEMU and waits for SSH
 up_or_dead() { on "$1" true || ! kill -0 ${QEMU[$1]} 2>/dev/null; }
 
 # shellcheck disable=SC2120
-start_fw() {  # start_fw [fw2|clients]: a firewall in the state right after its installation in chapter "labor"
+start_fw() {  # start_fw [fw2|clients]: a firewall in the state right after its installation in chapter "lab"
     local name=${1:-fw} disk=$CACHE/openbsd-$OPENBSD.qcow2
     if [ ! -f "$disk" ]; then
         echo "      Installing OpenBSD $OPENBSD, once"
@@ -128,7 +128,7 @@ start_fw() {  # start_fw [fw2|clients]: a firewall in the state right after its 
     connect_nics "$name"
 }
 
-start_lab() {  # fw and the three Debian computers of chapter "labor"
+start_lab() {  # fw and the three Debian computers of chapter "lab"
     machine admin vmbr10 10.10.10.10/24 10.10.10.1
     machine gast vmbr20 10.10.20.10/24 10.10.20.1
     machine web vmbr30 10.10.30.10/24 10.10.30.1
@@ -213,16 +213,16 @@ rules() {  # rules TEXT: checks the rule set from standard input, loads it on fw
     else result "pf loads $1" failed "$(cat "$WORK/pfctl")"; fi
 }
 
-lab_rules() {  # the rule set of chapter "pf-einrichten", with forwarding
+lab_rules() {  # the rule set of chapter "setting-up-pf", with forwarding
     fw sysctl -q net.inet.ip.forwarding=1
-    block '# Plan: Regelmatrix aus Kapitel @firewalls-planen' pf-einrichten
+    block '# Plan: Regelmatrix aus Kapitel @planning-firewalls' setting-up-pf
 }
 
 prove() {  # prove FROM TO ADDRESS PORT EXPECTED: one field of a proof table
     is "$1 to $2, port $4: $5" "$4 $5" ports "$1" "$3" "$4"
 }
 
-proof_table() {  # every field of the proof table in chapter "pf-einrichten"
+proof_table() {  # every field of the proof table in chapter "setting-up-pf"
     local from to ssh app rest address
     while IFS='|' read -r from to ssh app rest; do
         case $to in
@@ -233,7 +233,7 @@ proof_table() {  # every field of the proof table in chapter "pf-einrichten"
         esac
         prove "$from" "$to" "$address" 22 "$ssh"
         prove "$from" "$to" "$address" 3000 "$app"
-    done < <(table '| Von | Nach | 22 | 3000 |' pf-einrichten)
+    done < <(table '| Von | Nach | 22 | 3000 |' setting-up-pf)
 }
 
 pflog() {  # pflog [FILTER]: what pf logged. pflogd writes only once a minute, unless it is told to

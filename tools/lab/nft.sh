@@ -1,6 +1,6 @@
 # The firewall of the lab with Linux: the boxes "Dasselbe mit nftables". Sourced by run.sh.
 
-start_linux_fw() {  # the computers of chapter "labor" with fw as a Debian machine: ens18 LAN, ens19 guests, ens20 DMZ, ens21 internet
+start_linux_fw() {  # the computers of chapter "lab" with fw as a Debian machine: ens18 LAN, ens19 guests, ens20 DMZ, ens21 internet
     local name
     machine fw vmbr10 10.10.10.1/24
     cable fw ens19 vmbr20 10.10.20.1/24
@@ -14,8 +14,8 @@ start_linux_fw() {  # the computers of chapter "labor" with fw as a Debian machi
     for name in fw admin gast web; do listen $name 22 3000; done
 }
 
-nft_lab() {  # the rule set of chapter "pf-einrichten", with the name of the interface to the internet
-    block '#!/usr/sbin/nft -f' pf-einrichten | sed 's/^define web /define aussen = "ens21"\n&/'
+nft_lab() {  # the rule set of chapter "setting-up-pf", with the name of the interface to the internet
+    block '#!/usr/sbin/nft -f' setting-up-pf | sed 's/^define web /define aussen = "ens21"\n&/'
 }
 
 nft_add() {  # nft_add first|last|table CHAIN: puts standard input into a rule set in the file "ruleset"

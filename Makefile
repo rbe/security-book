@@ -7,7 +7,7 @@ PARTS    := $(shell awk '/^[^a-z]/ {n++} /^[a-z]/ && !seen[n]++ {print n}' chapt
 CHAPTERS := $(foreach label,$(LABELS),chapters/$(label)/content/$(label).md)
 IMAGES   := $(sort $(wildcard chapters/*/images/*.svg))
 DIAGRAMS := $(sort $(wildcard chapters/*/scripts/diagrams.py))
-GLOSSARY := chapters/glossar/scripts/glossary.py
+GLOSSARY := chapters/glossary/scripts/glossary.py
 
 # Every tool runs in a container. The tag follows the content of the Containerfile,
 # so a change there builds a new image. "make RUN=" uses the tools of this machine instead.
@@ -18,7 +18,7 @@ RUN      := podman run --rm --network=none --security-opt label=disable -v "$(CU
 COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_paths \
             --metadata-file=metadata.yaml --lua-filter=tools/book.lua \
             --standalone
-DEPS     := $(CHAPTERS) chapters/order.txt chapters/glossar/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
+DEPS     := $(CHAPTERS) chapters/order.txt chapters/glossary/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
 
 PDF      := $(RUN) pandoc $(COMMON) --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.tex
 # The tests run in a container of their own, which holds the virtual machines and may change its own
