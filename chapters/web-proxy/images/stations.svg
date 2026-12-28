@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Four stations in front of an application</title>
+<desc id="d">A request goes through the web proxy: limit, sign in, recognize patterns. Files go to the intake with the virus scanner. Only then comes the application. The direct way from the visitor to the application is blocked.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="960" height="380" fill="#ffffff"/>
+<rect x="20" y="130" width="130" height="70" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="85" y="159.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Visitor</text>
+<text x="85" y="180.75" font-size="15" text-anchor="middle" fill="#0f172a">or attacker</text>
+<rect x="190" y="60" width="550" height="230" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="465" y="86" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">proxy</text>
+<rect x="210" y="130" width="150" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="285" y="159.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Limit</text>
+<text x="285" y="180.75" font-size="15" text-anchor="middle" fill="#0f172a">nginx</text>
+<rect x="390" y="130" width="150" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="465" y="159.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Sign in</text>
+<text x="465" y="180.75" font-size="15" text-anchor="middle" fill="#0f172a">OAuth2 Proxy</text>
+<rect x="570" y="205" width="150" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="645" y="234.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Patterns</text>
+<text x="645" y="255.75" font-size="15" text-anchor="middle" fill="#0f172a">Coraza with CRS</text>
+<rect x="570" y="105" width="150" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="645" y="134.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Files</text>
+<text x="645" y="155.75" font-size="15" text-anchor="middle" fill="#0f172a">ClamAV</text>
+<rect x="790" y="205" width="150" height="70" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="865" y="234.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Application</text>
+<text x="865" y="255.75" font-size="15" text-anchor="middle" fill="#0f172a">web, port 3000</text>
+<rect x="790" y="105" width="150" height="70" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="865" y="134.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Storage</text>
+<text x="865" y="155.75" font-size="15" text-anchor="middle" fill="#0f172a">new name</text>
+<polyline points="150,165 206,165" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="360,165 386,165" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="540,155 555,155 555,140 566,140" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="540,175 555,175 555,240 566,240" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="720,140 786,140" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="720,240 786,240" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="85,200 85,335 865,335 865,310" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M854 289 L876 311 M876 289 L854 311" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<text x="465" y="360" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">the way around: blocked by the host firewall on web</text>
+</svg>

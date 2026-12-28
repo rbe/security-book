@@ -13,7 +13,7 @@
 <text x="480" y="134.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">offener Text</text>
 <text x="480" y="155.75" font-size="15" text-anchor="middle" fill="#0f172a">Virenscanner liest mit</text>
 <rect x="790" y="105" width="150" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
-<text x="865" y="145.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">laden.example</text>
+<text x="865" y="145.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">store.example</text>
 <rect x="790" y="210" width="150" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
 <text x="865" y="250.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">bank.example</text>
 <polyline points="170,140 386,140" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
