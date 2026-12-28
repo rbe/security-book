@@ -11,8 +11,9 @@ has "the first copy" 'Files: +5 new' restic backup projekte
 echo neu > projekte/nord/plan1.txt
 rm projekte/nord/plan5.txt
 has "the damage shows in the numbers" 'Files: +0 new, +1 changed, +3 unmodified' restic backup projekte
-good=$(restic snapshots --json | python3 -c 'import json, sys; print(json.load(sys.stdin)[0]["short_id"])')
-has "restic diff" '^- .*/projekte/nord/plan5.txt' restic diff "$good" latest
+snapshot() { restic snapshots --json | python3 -c "import json, sys; print(json.load(sys.stdin)[$1]['short_id'])"; }
+good=$(snapshot 0)
+has "restic diff" '^- .*/projekte/nord/plan5.txt' restic diff "$good" "$(snapshot 1)"
 has "restic find" "snapshot $good" restic find plan5.txt
 has "restic restore" 'Restored' restic restore "$good" --target zurueck
 is "the file is back" "Plan 5" sh -c 'cat "$(find zurueck -name plan5.txt)"'

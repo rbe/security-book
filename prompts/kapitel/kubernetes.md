@@ -66,9 +66,8 @@ the reader gives the default account too many rights and takes them away again.
 - Teil E: Rechte (20 Minuten)
 
 ## Take care
-The examples ran with K3s 1.37.4 on one Ubuntu machine, with Istio 1.32.2 in sidecar mode. The
-installation without internet follows the K3s manual and was not played through on Proxmox. Say
-so. Extract the YAML from the chapter and run it again after every change. Show what a pod with
+The examples ran with K3s 1.37.4 on one Debian 13 machine without internet, not on Proxmox, and
+with Istio 1.32.2 in sidecar mode on Ubuntu 24.04. Say so. Extract the YAML from the chapter and run it again after every change. Show what a pod with
 too many rights reaches only in the reader's own lab.
 
 ## Tests

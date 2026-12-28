@@ -22,7 +22,7 @@ lab_key() {
 
 declare -A SSH_PORT=([fw]=2201 [fw2]=2202 [clients]=2203 [server]=2204) QEMU
 
-test_nic() { echo "-nic user,model=virtio-net-pci,mac=52:54:00:00:00:1f,hostfwd=tcp:127.0.0.1:${SSH_PORT[$1]}-:22"; }
+test_nic() { echo "-nic user${2:+,$2},model=virtio-net-pci,mac=52:54:00:00:00:1f,hostfwd=tcp:127.0.0.1:${SSH_PORT[$1]}-:22"; }
 
 lab_nics() {  # lab_nics NAME: creates NAME0 to NAME3, not connected yet
     local number
@@ -159,9 +159,10 @@ start_debian() {  # the virtual machine "server", in the place of "web" in the l
     ip tuntap add server0 mode tap
     bridge vmbr30
     ip link set server0 master vmbr30 up
+    # Like the lab, it has no way to the internet: restrict=on
     # shellcheck disable=SC2046
     memory=4096 boot server "$WORK/server.qcow2" -kernel "$CACHE/debian-kernel" -initrd "$CACHE/debian-initrd" \
-        -append "root=/dev/vda rw console=ttyS0 quiet" $(test_nic server) \
+        -append "root=/dev/vda rw console=ttyS0 quiet" $(test_nic server restrict=on) \
         -nic tap,ifname=server0,script=no,downscript=no,model=virtio-net-pci,mac=52:54:00:00:00:10 ||
         { result "server starts" failed "$(tail -5 "$WORK/server.console")"; return 1; }
 }

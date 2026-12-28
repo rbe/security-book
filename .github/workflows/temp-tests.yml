@@ -4,19 +4,6 @@ on:
     branches: [feature/project-thread-25fecv]
 permissions: {}
 jobs:
-  windows:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2025, windows-11-arm]
-        label: [netzwerk-und-kommandozeile, host-firewalls, arbeitsplaetze, sicherung-buero, ueberwachen]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-        with: {persist-credentials: false}
-      - run: ./tools/lab/run.ps1 -Label ${{ matrix.label }} -Throwaway
-        shell: pwsh
   mac:
     runs-on: macos-26-intel
     timeout-minutes: 30
@@ -25,7 +12,7 @@ jobs:
         with: {persist-credentials: false}
       - run: |
           rc=0
-          for label in netzwerk-und-kommandozeile host-firewalls arbeitsplaetze sicherung-buero ueberwachen; do
+          for label in sicherung-buero; do
             bash tools/lab/run.sh $label --throwaway || rc=1
           done
           exit $rc

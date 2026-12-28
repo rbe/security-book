@@ -85,8 +85,8 @@ as_jonas 'systemctl --user stop juice'
 echo "--- Containers and the host firewall"
 image docker.io/library/nginx:alpine
 on server sh -c 'systemctl start docker; docker load -q -i /tmp/image.tar; docker tag docker.io/library/nginx:alpine nginx:alpine' > /dev/null 2>&1
-on server sh -c 'docker run -d --name d -p 8082:80 nginx:alpine; podman run -d --name p -p 8081:80 docker.io/library/nginx:alpine' > /dev/null
-as_jonas 'podman run -d --name r -p 8083:80 docker.io/library/nginx:alpine' > /dev/null 2>&1
+on server sh -c 'docker run -d --name docker -p 8082:80 nginx:alpine; podman run -d --name podman -p 8081:80 docker.io/library/nginx:alpine' > /dev/null
+as_jonas 'podman run -d --name rootless -p 8083:80 docker.io/library/nginx:alpine' > /dev/null 2>&1
 wait_for 60 on server curl -sf -o /dev/null http://127.0.0.1:8083
 reached() { [ "$(status "10.10.30.10:$1" gast)" = 200 ] && echo erreichbar || echo gesperrt; }
 column() {  # column NUMBER TEXT: all three containers against one column of the table
