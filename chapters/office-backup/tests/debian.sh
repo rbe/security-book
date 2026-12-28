@@ -6,7 +6,7 @@ start_office
 
 echo "--- The NAS fetches"
 on server sh -c 'groupadd p-north; install -d -m 2770 -g p-north /srv/projects/north; cd /srv/projects/north
-    for i in 1 2 3 4 5; do head -c 200000 /dev/urandom > plan$i.txt; done; chmod 600 *; sha256sum * > /root/summen.txt'
+    for i in 1 2 3 4 5; do head -c 200000 /dev/urandom > plan$i.txt; done; chmod 600 *; sha256sum * > /root/sums.txt'
 { printf '[global]\nserver min protocol = SMB3\n'; block 'valid users = backup-reader'; } | put server /etc/samba/smb.conf
 on server sh -c "$(commands 'smbpasswd -a backup-reader' | sed 's/^smbpasswd -a/printf "test\\ntest\\n" | smbpasswd -s -a/; /systemctl/d')" > /dev/null 2>&1
 works "testparm accepts the share" on server testparm -s
@@ -38,6 +38,6 @@ run "$(commands 'restic diff a902e6f7' | sed "s/a902e6f7/$good/; s/2249a03e/$bad
 has "restic diff" '^- +/srv/projects/north/plan5.txt' cat back
 has "restic find" "snapshot $good" cat back
 has "restore" 'Restored' run "$(commands 'restic restore a902e6f7' | sed "s/a902e6f7/$good/")"
-is "all five checksums are right" 5 run 'cd /srv/restored/srv/projects/north && sha256sum -c /root/summen.txt | grep -c OK'
+is "all five checksums are right" 5 run 'cd /srv/restored/srv/projects/north && sha256sum -c /root/sums.txt | grep -c OK'
 is "the disk shows no file name" 0 run 'find /media/disk-a | grep -c plan'
 fails "without the password there is nothing" run 'RESTIC_PASSWORD=wrong restic snapshots'

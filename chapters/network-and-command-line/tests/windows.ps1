@@ -10,11 +10,11 @@ foreach ($row in Rows '| ' | Where-Object { $_.Count -eq 5 -and $_[2] -match '^[
 }
 Has 'the list with programs' 'svchost' ([scriptblock]::Create((Commands 'Select-Object LocalAddress, LocalPort')))
 
-. ([scriptblock]::Create(((Commands '$tuer.Start()') -split "`n" | Select-Object -First 2) -join "`n"))
-Is 'nobody at the door' 'False' { $tuer.Pending() }
+. ([scriptblock]::Create(((Commands '$door.Start()') -split "`n" | Select-Object -First 2) -join "`n"))
+Is 'nobody at the door' 'False' { $door.Pending() }
 Has 'the port is open' 'True' { (Test-NetConnection 127.0.0.1 -Port 8000).TcpTestSucceeded }
 $visitor = [Net.Sockets.TcpClient]::new('127.0.0.1', 8000)
-Is 'somebody at the door' 'True' { $tuer.Pending() }
+Is 'somebody at the door' 'True' { $door.Pending() }
 $visitor.Dispose()
-$tuer.Stop()
+$door.Stop()
 Has 'the port is closed' 'False' { (Test-NetConnection 127.0.0.1 -Port 8000 -WarningAction SilentlyContinue).TcpTestSucceeded }

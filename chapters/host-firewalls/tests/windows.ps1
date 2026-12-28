@@ -18,5 +18,5 @@ Works 'the log' (Typed 'Set-NetFirewallProfile -All -LogBlocked True')
 Is 'it is on in all profiles' 'True True True' { (Get-NetFirewallProfile).LogBlocked -join ' ' }
 Is 'in the printed place' '%systemroot%\system32\LogFiles\Firewall\pfirewall.log' { (Get-NetFirewallProfile -Name Public).LogFileName }
 Has 'the older command' 'Ok\.' (Typed 'netsh advfirewall firewall add rule')
-Has 'saving the rules' 'Ok\.' { netsh advfirewall export "$env:TEMP\regeln.wfw" }
+Has 'saving the rules' 'Ok\.' { netsh advfirewall export "$env:TEMP\rules.wfw" }
 Remove-NetFirewallRule -DisplayName 'SSH from Jonas', 'SSH old'

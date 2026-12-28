@@ -1,7 +1,7 @@
 # Proves: the commands for macOS about addresses, routes, ports and programs, and the own door.
 # Not covered: ping, a second device.
 
-mac() { sed -n 's/^| macOS | `\([^`]*\)`\( als `root`\)\{0,1\}.*/\1/p' "$(chapter)"; }
+mac() { sed -n 's/^| macOS | `\([^`]*\)`\( as `root`\)\{0,1\}.*/\1/p' "$(chapter)"; }
 mac > list
 while IFS= read -r line; do has "$line" . sudo sh -c "$line"; done < list
 has "the way to an address" 'interface: ' route -n get 192.0.2.10

@@ -17,7 +17,7 @@ Has 'an open file is a problem' 'plan1.txt' { restic backup C:\Projects }
 Has 'not with --use-fs-snapshot' 'creating VSS snapshot|Files:\s+[0-9]+ new' { restic backup --use-fs-snapshot C:\Projects }
 $open.Close()
 Has 'all five files are in it' 'plan1.txt[\s\S]*plan5.txt' { restic ls latest }
-'verschluesselt' | Set-Content C:\Projects\North\plan2.txt
+'encrypted' | Set-Content C:\Projects\North\plan2.txt
 Remove-Item C:\Projects\North\plan5.txt
 Has 'the damage shows in the numbers' 'Files:\s+0 new,\s+1 changed' { restic backup --use-fs-snapshot C:\Projects }
 $snapshots = restic snapshots --json | ConvertFrom-Json

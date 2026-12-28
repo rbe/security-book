@@ -369,9 +369,9 @@ $ nc -l 8000
 Auf Windows übernimmt das PowerShell. Fragt die Firewall dabei nach, erlaube den Zugriff für *private* Netze:
 
 ```console {on="Windows 11"}
-PS> $tuer = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Any, 8000)
-PS> $tuer.Start()
-PS> $tuer.Pending()
+PS> $door = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Any, 8000)
+PS> $door.Start()
+PS> $door.Pending()
 ```
 
 `Pending()` antwortet mit `True`, sobald jemand vor der Tür steht. Suche die neue Tür in einem zweiten Fenster mit dem Befehl aus Frage 3. Tippe danach auf einem Telefon im selben WLAN `http://ADDRESS:8000` in den Browser, mit der Adresse deines Rechners. Eine Seite erscheint nicht, denn niemand antwortet. Was siehst du im Fenster von `nc`?
@@ -382,7 +382,7 @@ PS> $tuer.Pending()
 $ nc -l 127.0.0.1 8000
 ```
 
-Auf Windows schließt du zuerst mit `$tuer.Stop()` und ersetzt dann `Any` durch `Loopback`. Schreibe auf, was du erwartest. Versuche es dann erneut mit dem Telefon und danach im Browser des Rechners selbst mit `http://127.0.0.1:8000`. Schließe die Tür am Ende.
+Auf Windows schließt du zuerst mit `$door.Stop()` und ersetzt dann `Any` durch `Loopback`. Schreibe auf, was du erwartest. Versuche es dann erneut mit dem Telefon und danach im Browser des Rechners selbst mit `http://127.0.0.1:8000`. Schließe die Tür am Ende.
 
 **Schritt 5: Entscheiden (10 Minuten).** Beantworte die fünf Fragen aus Abschnitt @needed-or-not für die drei Dienste, die dich am meisten überrascht haben.
 
