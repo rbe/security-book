@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Forged request (CSRF)</title>
+<desc id="d">The foreign page triggers a request in the boss's browser. The browser adds the cookie. The application checks the origin and rejects it.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<rect x="20" y="40" width="230" height="90" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="135" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Foreign page</text>
+<text x="135" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">“office chairs”</text>
+<rect x="330" y="130" width="220" height="130" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="440" y="179.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">The boss's browser</text>
+<text x="440" y="200.25" font-size="15" text-anchor="middle" fill="#0f172a">has the cookie</text>
+<text x="440" y="221.25" font-size="15" text-anchor="middle" fill="#0f172a">of the application</text>
+<rect x="650" y="130" width="230" height="130" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="765" y="179.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Application</text>
+<text x="765" y="200.25" font-size="15" text-anchor="middle" fill="#0f172a">Cookie valid?</text>
+<text x="765" y="221.25" font-size="15" text-anchor="middle" fill="#0f172a">Its own origin?</text>
+<polyline points="250,85 440,85 440,126" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="345" y="72" font-size="15" text-anchor="middle" fill="#9b2c1f">1. triggers request</text>
+<polyline points="550,195 646,195" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="598" y="160" font-size="14" text-anchor="middle" fill="#9b2c1f">2. order</text>
+<text x="598" y="180" font-size="14" text-anchor="middle" fill="#9b2c1f">+ cookie</text>
+<rect x="20" y="220" width="230" height="90" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="135" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Own page</text>
+<text x="135" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">button “Approve”</text>
+<polyline points="250,265 290,265 290,225 326,225" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="765,260 765,306" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="330" y="310" width="550" height="70" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="605" y="339.75" font-size="15" text-anchor="middle" fill="#0f172a">Cookie valid, origin foreign: reject</text>
+<text x="605" y="360.75" font-size="15" text-anchor="middle" fill="#0f172a">Cookie valid, origin its own: execute</text>
+</svg>

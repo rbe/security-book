@@ -9,10 +9,10 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 CERTIFICATE, KEY, POLICY = sys.argv[1:]
-RUN = "document.title='fremd'"
+RUN = "document.title='foreign'"
 SCRIPT = f"<script>{RUN}</script>"
 
-# The rows of the table "Auf die Stelle kommt es an", in the same order
+# The rows of the table "It depends on the place", in the same order
 PLACES = [
     f"<p>{SCRIPT}</p>",
     f"<p>{html.escape(SCRIPT)}</p>",
@@ -32,34 +32,34 @@ class Site(BaseHTTPRequestHandler):
         for name, value in headers:
             self.send_header(name, value)
         self.end_headers()
-        self.wfile.write(f"<!DOCTYPE html><title>Seite</title>{text}".encode())
+        self.wfile.write(f"<!DOCTYPE html><title>Page</title>{text}".encode())
 
     def order(self):
         """An order that changes something: cookie, then the origin if the address asks for it."""
         if "session=boss" not in self.headers.get("Cookie", ""):
-            return self.reply("gesperrt")
-        if self.path.endswith("pruefen") and self.headers.get("Sec-Fetch-Site") != "same-origin":
-            return self.reply("gesperrt")
-        return self.reply("ausgeführt")
+            return self.reply("blocked")
+        if self.path.endswith("check") and self.headers.get("Sec-Fetch-Site") != "same-origin":
+            return self.reply("blocked")
+        return self.reply("executed")
 
     def do_GET(self):
         path, _, value = self.path.partition("?")
         if path == "/cookie":  # sets the cookie from the query
-            return self.reply("gesetzt", ("Set-Cookie", value.replace("%20", " ")))
-        if path.startswith("/auftrag"):
+            return self.reply("set", ("Set-Cookie", value.replace("%20", " ")))
+        if path.startswith("/order"):
             return self.order()
-        if path == "/ausloeser":  # a form and a link to an order in the shop
-            order = f"https://shop.office.example/auftrag{value}"
-            return self.reply(f"<form method=post action={order}><button>Los</button></form><a href={order}>Los</a>")
-        if path == "/rahmen":
+        if path == "/trigger":  # a form and a link to an order in the shop
+            order = f"https://shop.office.example/order{value}"
+            return self.reply(f"<form method=post action={order}><button>Go</button></form><a href={order}>Go</a>")
+        if path == "/frame":
             return self.reply(f"<iframe src=https://shop.office.example/{value}></iframe>")
         if path == "/csp":
-            return self.reply(PLACES[0] + "inhalt", ("Content-Security-Policy", POLICY))
+            return self.reply(PLACES[0] + "content", ("Content-Security-Policy", POLICY))
         if path == "/self":
-            return self.reply("inhalt", ("Content-Security-Policy", "frame-ancestors 'self'"))
-        if path.startswith("/stelle"):
+            return self.reply("content", ("Content-Security-Policy", "frame-ancestors 'self'"))
+        if path.startswith("/place"):
             return self.reply(PLACES[int(path[-1])])
-        return self.reply(f"inhalt {self.headers.get('Cookie', '')}")
+        return self.reply(f"content {self.headers.get('Cookie', '')}")
 
     def do_POST(self):
         self.order()

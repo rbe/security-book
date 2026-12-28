@@ -12,7 +12,7 @@ from selenium.webdriver.common.by import By
 
 SHOP, BLOG, FOREIGN = "https://shop.office.example", "https://blog.office.example", "https://stranger.example"
 PAGE = "http://10.10.30.10:3000"
-RUN = "%3Cimg%20src=x%20onerror=%22document.title='fremd'%22%3E"
+RUN = "%3Cimg%20src=x%20onerror=%22document.title='foreign'%22%3E"
 
 options = webdriver.ChromeOptions()
 for option in ("--headless=new", "--no-sandbox", "--disable-gpu", "--ignore-certificate-errors",
@@ -39,22 +39,22 @@ def comment(code):
 
 def page():
     def answer():
-        for words, result in (("Approved", "freigegeben"), ("Not logged in", "nicht angemeldet")):
+        for words, result in (("Approved", "approved"), ("Not logged in", "not signed in")):
             if words in text():
                 return result
-        return "abgelehnt"
+        return "refused"
 
     browser.get(PAGE + "/login")
-    results = ["geändert" if comment("<script>document.title = 'Hello from a stranger'</script>") == "Hello from a stranger" else "nein"]
+    results = ["changed" if comment("<script>document.title = 'Hello from a stranger'</script>") == "Hello from a stranger" else "no"]
     title = comment("<script>document.title = 'Cookie: ' + document.cookie</script>")
-    results.append("sichtbar" if "session=" in title else "leer" if title.startswith("Cookie:") else "nein")
+    results.append("visible" if "session=" in title else "empty" if title.startswith("Cookie:") else "no")
     for tag in ("button", "a"):
         browser.get("http://10.10.10.30:8000/stranger.html")
         click(tag)
         results.append(answer())
     browser.get(PAGE)
     click("button")
-    results.append("geht" if answer() == "freigegeben" else "geht nicht")
+    results.append("works" if answer() == "approved" else "fails")
     print("|".join(results))
 
 
@@ -64,40 +64,40 @@ def cookie(site, value):
 
 def tables():
     for number in range(8):
-        browser.get(f"{SHOP}/stelle{number}#{RUN}")
+        browser.get(f"{SHOP}/place{number}#{RUN}")
         time.sleep(0.5)
         if number == 4:
             click("a")
-        print(f"place {number + 1}:", "ja" if browser.title == "fremd" else "nein")
+        print(f"place {number + 1}:", "yes" if browser.title == "foreign" else "no")
     for name, site, tag in (("foreign form", FOREIGN, "button"), ("foreign link", FOREIGN, "a"),
                             ("form on the sister", BLOG, "button"), ("own form", SHOP, "button")):
         results = []
-        for value, check in (("Lax", ""), ("Strict", ""), ("None", "/pruefen")):
+        for value, check in (("Lax", ""), ("Strict", ""), ("None", "/check")):
             cookie(SHOP, f"session=boss; Path=/; Secure; SameSite={value}")
-            browser.get(f"{site}/ausloeser?{check}")
+            browser.get(f"{site}/trigger?{check}")
             click(tag)
             results.append(text())
         print(f"{name}:", " ".join(results))
     browser.delete_all_cookies()
 
     browser.get(f"{SHOP}/csp")
-    print("csp stops the code:", "nein" if browser.title == "fremd" else "ja")
+    print("csp stops the code:", "no" if browser.title == "foreign" else "yes")
     for name, site, frame in (("frame without a rule, foreign", FOREIGN, ""), ("frame with none, foreign", FOREIGN, "csp"),
                               ("frame with self, foreign", FOREIGN, "self"), ("frame with self, own", SHOP, "self")):
-        browser.get(f"{site}/rahmen?{frame}")
+        browser.get(f"{site}/frame?{frame}")
         browser.switch_to.frame(0)
-        print(f"{name}:", "geladen" if "inhalt" in text() else "leer")
+        print(f"{name}:", "loaded" if "content" in text() else "empty")
         browser.switch_to.default_content()
 
-    cookie(SHOP, "session=echt; Path=/; Secure")
-    cookie(BLOG, "session=fremd; Path=/konto; Secure; Domain=office.example")
-    browser.get(f"{SHOP}/konto")
+    cookie(SHOP, "session=real; Path=/; Secure")
+    cookie(BLOG, "session=foreign; Path=/account; Secure; Domain=office.example")
+    browser.get(f"{SHOP}/account")
     print("cookie of the sister:", text())
     browser.delete_all_cookies()
-    browser.get(f"{SHOP}/konto")
+    browser.get(f"{SHOP}/account")
     browser.delete_all_cookies()
-    cookie(BLOG, "__Host-session=fremd; Path=/; Secure; Domain=office.example")
-    browser.get(f"{SHOP}/konto")
+    cookie(BLOG, "__Host-session=foreign; Path=/; Secure; Domain=office.example")
+    browser.get(f"{SHOP}/account")
     print("with __Host-:", text())
 
 
@@ -105,7 +105,7 @@ def default():
     cookie(SHOP, "session=boss; Path=/; Secure")
     for wait in (0, 125):
         time.sleep(wait)
-        browser.get(f"{FOREIGN}/ausloeser")
+        browser.get(f"{FOREIGN}/trigger")
         click("button")
         print(f"after {wait} seconds:", text())
 

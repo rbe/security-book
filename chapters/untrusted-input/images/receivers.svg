@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">One input, five receivers</title>
+<desc id="d">On the left the input, in the middle the application. Arrows lead to five receivers. Next to each one are the attack and the protection.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<rect x="10" y="185" width="130" height="100" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="75" y="219.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Input</text>
+<text x="75" y="240.25" font-size="15" text-anchor="middle" fill="#0f172a">text from</text>
+<text x="75" y="261.25" font-size="15" text-anchor="middle" fill="#0f172a">strangers</text>
+<rect x="185" y="185" width="140" height="100" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="255" y="219.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Application</text>
+<text x="255" y="240.25" font-size="15" text-anchor="middle" fill="#0f172a">checks whether</text>
+<text x="255" y="261.25" font-size="15" text-anchor="middle" fill="#0f172a">it makes sense</text>
+<polyline points="140,235 181,235" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="465" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Receiver</text>
+<text x="730" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Attack and protection</text>
+<polyline points="325,235 386,79" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="390" y="45" width="150" height="68" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="465" y="84.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Database</text>
+<polyline points="540,79 571,79" fill="none" stroke="#334155" stroke-width="2.5"/>
+<rect x="575" y="45" width="310" height="68" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="730" y="73.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">SQL injection</text>
+<text x="730" y="94.75" font-size="15" text-anchor="middle" fill="#0f172a">placeholders</text>
+<polyline points="325,235 386,163" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="390" y="129" width="150" height="68" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="465" y="168.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Command line</text>
+<polyline points="540,163 571,163" fill="none" stroke="#334155" stroke-width="2.5"/>
+<rect x="575" y="129" width="310" height="68" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="730" y="157.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Command injection</text>
+<text x="730" y="178.75" font-size="15" text-anchor="middle" fill="#0f172a">no shell, arguments one by one</text>
+<polyline points="325,235 386,247" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="390" y="213" width="150" height="68" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="465" y="252.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Template</text>
+<polyline points="540,247 571,247" fill="none" stroke="#334155" stroke-width="2.5"/>
+<rect x="575" y="213" width="310" height="68" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="730" y="241.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Template injection</text>
+<text x="730" y="262.75" font-size="15" text-anchor="middle" fill="#0f172a">input only as a value</text>
+<polyline points="325,235 386,331" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="390" y="297" width="150" height="68" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="465" y="336.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">File system</text>
+<polyline points="540,331 571,331" fill="none" stroke="#334155" stroke-width="2.5"/>
+<rect x="575" y="297" width="310" height="68" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="730" y="325.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Path traversal</text>
+<text x="730" y="346.75" font-size="15" text-anchor="middle" fill="#0f172a">number instead of name, check the path</text>
+<polyline points="325,235 386,415" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="390" y="381" width="150" height="68" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="465" y="420.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Browser</text>
+<polyline points="540,415 571,415" fill="none" stroke="#334155" stroke-width="2.5"/>
+<rect x="575" y="381" width="310" height="68" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="730" y="409.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Cross-site scripting (XSS)</text>
+<text x="730" y="430.75" font-size="15" text-anchor="middle" fill="#0f172a">encode, to suit the place</text>
+</svg>
