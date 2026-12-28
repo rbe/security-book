@@ -233,7 +233,7 @@ Am Postfach hängen alle anderen Konten, denn dorthin gehen die Links zum Zurüc
 4. Das alte Postfach einige Wochen täglich ansehen. Manche Absender merken sich den alten Weg eine Weile.
 5. Den alten Anbieter aus SPF und DKIM streichen, Daten sichern, kündigen.
 
-Wer bisher eine Adresse *beim Anbieter* benutzt, etwa `planungsbuero@gmx.de`, muss jedem Kunden Bescheid sagen. Behalte das alte Postfach dann mindestens ein Jahr und melde dich regelmäßig dort an. GMX und WEB.DE dürfen eine Adresse nach zwölf Monaten ohne Anmeldung an jemand anderen vergeben [34]. Der bekommt dann eure Rechnungen und die Links zum Zurücksetzen. Mit einer eigenen Domain passiert das nicht, solange ihr sie bezahlt.
+Wer bisher eine Adresse *beim Anbieter* benutzt, etwa `planning-office@gmx.de`, muss jedem Kunden Bescheid sagen. Behalte das alte Postfach dann mindestens ein Jahr und melde dich regelmäßig dort an. GMX und WEB.DE dürfen eine Adresse nach zwölf Monaten ohne Anmeldung an jemand anderen vergeben [34]. Der bekommt dann eure Rechnungen und die Links zum Zurücksetzen. Mit einer eigenen Domain passiert das nicht, solange ihr sie bezahlt.
 
 ### Den Prüfbericht lesen: BSI C5
 

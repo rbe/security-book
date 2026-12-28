@@ -128,19 +128,19 @@ Der Knoten muss `Ready` zeigen und der Pod `coredns` den Zustand `Running`. Lege
 
 ### Schritt 4: Drei Dienste
 
-Die Datei `dienste.yaml` beschreibt den Namespace `dienste` mit drei Pods und dem Service `pdf`:
+Die Datei `services.yaml` beschreibt den Namespace `services` mit drei Pods und dem Service `pdf`:
 
 ```yaml
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: dienste
+  name: services
 ---
 apiVersion: v1
 kind: Pod
 metadata:
   name: pdf
-  namespace: dienste
+  namespace: services
   labels: {app: pdf}
 spec:
   containers:
@@ -151,7 +151,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: pdf
-  namespace: dienste
+  namespace: services
 spec:
   selector: {app: pdf}
   ports:
@@ -160,9 +160,9 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: buchhaltung
-  namespace: dienste
-  labels: {app: buchhaltung}
+  name: accounting
+  namespace: services
+  labels: {app: accounting}
 spec:
   containers:
   - name: web
@@ -172,7 +172,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: webshop
-  namespace: dienste
+  namespace: services
   labels: {app: webshop}
 spec:
   containers:
@@ -183,8 +183,8 @@ spec:
 `webshop` ist das Bestellformular. Im Alltag schreibst du statt einzelner Pods meist ein Deployment, das sie bei Bedarf neu anlegt. Für die Sicherheit ändert das nichts.
 
 ```console
-# kubectl apply -f dienste.yaml
-# kubectl -n dienste get pods
+# kubectl apply -f services.yaml
+# kubectl -n services get pods
 ```
 
 ## Wer darf wen erreichen? {#who-may-reach-whom}
@@ -192,20 +192,20 @@ spec:
 Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist Absicht und macht den Betrieb einfach. Miss es:
 
 ```console
-# kubectl -n dienste exec buchhaltung -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
+# kubectl -n services exec accounting -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
 200
-# kubectl -n dienste exec webshop -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
+# kubectl -n services exec webshop -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
 200
 ```
 
-Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `regeln.yaml`:
+Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `rules.yaml`:
 
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: alles-zu
-  namespace: dienste
+  namespace: services
 spec:
   podSelector: {}
   policyTypes: [Ingress, Egress]
@@ -213,8 +213,8 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: namen-aufloesen
-  namespace: dienste
+  name: resolve-names
+  namespace: services
 spec:
   podSelector: {}
   policyTypes: [Egress]
@@ -231,8 +231,8 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: pdf-nimmt-buchhaltung
-  namespace: dienste
+  name: pdf-accepts-accounting
+  namespace: services
 spec:
   podSelector:
     matchLabels: {app: pdf}
@@ -240,18 +240,18 @@ spec:
   ingress:
   - from:
     - podSelector:
-        matchLabels: {app: buchhaltung}
+        matchLabels: {app: accounting}
     ports:
     - {protocol: TCP, port: 8080}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: buchhaltung-ruft-pdf
-  namespace: dienste
+  name: accounting-calls-pdf
+  namespace: services
 spec:
   podSelector:
-    matchLabels: {app: buchhaltung}
+    matchLabels: {app: accounting}
   policyTypes: [Egress]
   egress:
   - to:
@@ -265,17 +265,17 @@ So liest du sie:
 
 - `podSelector: {}` meint alle Pods im Namespace. `alles-zu` erlaubt nichts und sperrt deshalb beide Richtungen, eingehend (Ingress) und ausgehend (Egress).
 - Mehrere Regeln addieren sich. Es gibt nur Erlaubnisse und keine Reihenfolge, anders als bei pf.
-- `namen-aufloesen` brauchst du immer. Ohne sie findet kein Pod mehr einen Namen, und alles sieht kaputt aus.
+- `resolve-names` brauchst du immer. Ohne sie findet kein Pod mehr einen Namen, und alles sieht kaputt aus.
 - Der erlaubte Weg steht zweimal da, einmal beim Empfänger und einmal beim Absender. Fehlt eine Hälfte, bleibt er zu.
 - Der Port ist der des Containers (8080) und nicht der des Service (80).
 
 Lade die Datei und gib dem Cluster ein paar Sekunden, bis er die Regeln umgesetzt hat:
 
 ```console
-# kubectl apply -f regeln.yaml
-# kubectl -n dienste exec buchhaltung -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
+# kubectl apply -f rules.yaml
+# kubectl -n services exec accounting -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
 200
-# kubectl -n dienste exec webshop -- curl -sS -m 5 http://pdf
+# kubectl -n services exec webshop -- curl -sS -m 5 http://pdf
 curl: (7) Failed to connect to pdf:80 after 0 ms: Could not connect to server
 ```
 
@@ -289,23 +289,23 @@ Beim Schreiben dieses Kapitels ist uns genau das passiert. Beide Dienste bekamen
 level=warning msg="Skipping network policy controller start, ipset unavailable: ipset utility not found"
 ```
 
-Glaube deshalb nur der Messung, mit Gegenprobe: `webshop` muss scheitern, und `buchhaltung` muss gelingen.
+Glaube deshalb nur der Messung, mit Gegenprobe: `webshop` muss scheitern, und `accounting` muss gelingen.
 
 Zwei weitere Grenzen: Die Regeln protokollieren nicht, was sie sperren [3]. Und sie gelten für Pods. Den Knoten selbst schützt weiterhin seine Host-Firewall (Kapitel @hardening-servers).
 
 ## Wer ist der Anrufer? {#who-is-calling}
 
-Eine NetworkPolicy vertraut den Schildern. Ein Label ist aber nur Text. Ein Tippfehler oder ein falsch kopiertes `app: buchhaltung` öffnet den Weg. Außerdem ist die Verbindung unverschlüsselt, und der PDF-Dienst erfährt nicht, wer anruft.
+Eine NetworkPolicy vertraut den Schildern. Ein Label ist aber nur Text. Ein Tippfehler oder ein falsch kopiertes `app: accounting` öffnet den Weg. Außerdem ist die Verbindung unverschlüsselt, und der PDF-Dienst erfährt nicht, wer anruft.
 
 Besser wird es mit dem Verfahren aus Abschnitt @which-service-may-call-which: ein Zertifikat je Dienst und eine Liste, wer rufen darf. Bei dreißig Diensten stellt die niemand mehr von Hand aus. Ein **Service Mesh** (service mesh) übernimmt das. Es setzt jedem Pod einen kleinen Proxy vor, der die Zertifikate holt, laufend erneuert und beide Seiten prüft. Das Programm im Pod merkt davon nichts.
 
-Jeder Dienst bekommt dafür ein eigenes **Dienstkonto** (service account), im Pod mit `serviceAccountName: buchhaltung` eingetragen. Auf diesen Namen lautet das Zertifikat. Bei Istio, einem verbreiteten Mesh, sieht die Liste so aus [4]:
+Jeder Dienst bekommt dafür ein eigenes **Dienstkonto** (service account), im Pod mit `serviceAccountName: accounting` eingetragen. Auf diesen Namen lautet das Zertifikat. Bei Istio, einem verbreiteten Mesh, sieht die Liste so aus [4]:
 
 ```yaml
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
-  name: nur-mit-zertifikat
+  name: only-with-certificate
   namespace: mesh
 spec:
   mtls:
@@ -314,7 +314,7 @@ spec:
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: pdf-nur-buchhaltung
+  name: pdf-only-accounting
   namespace: mesh
 spec:
   selector:
@@ -324,14 +324,14 @@ spec:
   rules:
   - from:
     - source:
-        principals: ["cluster.local/ns/mesh/sa/buchhaltung"]
+        principals: ["cluster.local/ns/mesh/sa/accounting"]
 ```
 
 Gemessen mit denselben drei Diensten und einem vierten Pod außerhalb des Mesh:
 
 | Anrufer | ohne die beiden Regeln | mit beiden |
 |---|---|---|
-| `buchhaltung` | 200 | 200 |
+| `accounting` | 200 | 200 |
 | `webshop` | **200** | 403, `RBAC: access denied` |
 | Pod ohne Mesh | **200** | Verbindung bricht ab |
 
@@ -346,13 +346,13 @@ Für drei Dienste ist ein Mesh zu viel. Dort genügt nginx mit der Liste aus Kap
 
 ## Was darf ein Pod? {#what-may-a-pod-do}
 
-Ein Container teilt sich den Kernel mit seinem Knoten (Kapitel @lab). Wie dicht er ist, hängt davon ab, womit er gestartet wird. Die folgende Datei `zuviel.yaml` ist gültig, und ein Cluster ohne weitere Regeln führt sie aus:
+Ein Container teilt sich den Kernel mit seinem Knoten (Kapitel @lab). Wie dicht er ist, hängt davon ab, womit er gestartet wird. Die folgende Datei `too-much.yaml` ist gültig, und ein Cluster ohne weitere Regeln führt sie aus:
 
 ```yaml
 apiVersion: v1
 kind: Pod
 metadata:
-  name: zuviel
+  name: too-much
 spec:
   containers:
   - name: web
@@ -378,21 +378,21 @@ Die **Pod Security Standards** beschreiben drei Stufen [6]:
 Eingeschaltet wird eine Stufe mit einem Label am Namespace:
 
 ```console
-# kubectl label namespace dienste pod-security.kubernetes.io/enforce=restricted
-# kubectl -n dienste apply -f zuviel.yaml
+# kubectl label namespace services pod-security.kubernetes.io/enforce=restricted
+# kubectl -n services apply -f too-much.yaml
 Error from server (Forbidden): ... violates PodSecurity "restricted:latest": ...
 ```
 
 Die Meldung zählt jeden Verstoß einzeln auf und liest sich wie eine Aufgabenliste. Pods, die schon laufen, bleiben stehen. Kubernetes warnt nur, und erst beim nächsten Start scheitern sie. Prüfe also vorher mit `warn` statt `enforce`, was betroffen wäre.
 
-So sieht der PDF-Dienst aus, wenn er die strengste Stufe besteht. Die Datei heißt `pdf-streng.yaml`:
+So sieht der PDF-Dienst aus, wenn er die strengste Stufe besteht. Die Datei heißt `pdf-strict.yaml`:
 
 ```yaml
 apiVersion: v1
 kind: Pod
 metadata:
   name: pdf
-  namespace: dienste
+  namespace: services
   labels: {app: pdf}
 spec:
   automountServiceAccountToken: false
@@ -422,19 +422,19 @@ Drei Angaben gehen über `restricted` hinaus. `readOnlyRootFilesystem` nimmt ein
 Jeder Befehl geht an den API-Server auf Port 6443. Er prüft, wer du bist, und dann über **Rollen** (role-based access control, RBAC), was du darfst. Eine Rolle zählt Erlaubnisse auf, eine Bindung gibt sie einem Menschen oder einem Dienstkonto:
 
 ```console
-# kubectl -n dienste create serviceaccount jonas
-# kubectl -n dienste create role lesen --verb=get,list --resource=pods,pods/log
-# kubectl -n dienste create rolebinding jonas-liest --role=lesen --serviceaccount=dienste:jonas
+# kubectl -n services create serviceaccount jonas
+# kubectl -n services create role reader --verb=get,list --resource=pods,pods/log
+# kubectl -n services create rolebinding jonas-reads --role=reader --serviceaccount=services:jonas
 ```
 
 Für einen Menschen nimmst du im Betrieb ein Konto aus der zentralen Anmeldung. Das Dienstkonto steht hier nur, weil das Labor keine hat. Ob die Rolle stimmt, fragst du den Cluster selbst:
 
 ```console
-# kubectl -n dienste auth can-i list pods --as=system:serviceaccount:dienste:jonas
+# kubectl -n services auth can-i list pods --as=system:serviceaccount:services:jonas
 yes
-# kubectl -n dienste auth can-i get secrets --as=system:serviceaccount:dienste:jonas
+# kubectl -n services auth can-i get secrets --as=system:serviceaccount:services:jonas
 no
-# kubectl -n kube-system auth can-i get pods --as=system:serviceaccount:dienste:jonas
+# kubectl -n kube-system auth can-i get pods --as=system:serviceaccount:services:jonas
 no
 ```
 
@@ -468,25 +468,25 @@ Betreibt ihn jemand für dich, stellst du diese Fragen und lässt dir die Antwor
 
 **Teil A: Bauen (60 Minuten).** Baue den Cluster nach Abschnitt @a-small-cluster-in-the-lab. Prüfe zum Schluss, dass `cluster` nichts außerhalb erreicht: `ping -c 3 10.10.10.1` muss scheitern.
 
-**Teil B: Alle reden mit allen (15 Minuten).** Starte die drei Dienste und miss von `buchhaltung` und `webshop` aus. Notiere auch die Ausgabe von `kubectl -n dienste exec webshop -- ls /var/run/secrets/kubernetes.io/serviceaccount`. Was liegt da?
+**Teil B: Alle reden mit allen (15 Minuten).** Starte die drei Dienste und miss von `accounting` und `webshop` aus. Notiere auch die Ausgabe von `kubectl -n services exec webshop -- ls /var/run/secrets/kubernetes.io/serviceaccount`. Was liegt da?
 
-**Teil C: Regeln (30 Minuten).** Lade `regeln.yaml` und wiederhole die Messung. Lösche dann nur die Regel `buchhaltung-ruft-pdf` mit `kubectl -n dienste delete networkpolicy buchhaltung-ruft-pdf`. Sage vorher voraus, was geschieht. Stelle sie wieder her.
+**Teil C: Regeln (30 Minuten).** Lade `rules.yaml` und wiederhole die Messung. Lösche dann nur die Regel `accounting-calls-pdf` mit `kubectl -n services delete networkpolicy accounting-calls-pdf`. Sage vorher voraus, was geschieht. Stelle sie wieder her.
 
-**Teil D: Einsperren (30 Minuten).** Versuche `zuviel.yaml` zuerst im Namespace `default` und sieh dir mit `kubectl exec zuviel -- ls /host/etc/rancher/k3s` an, was dort liegt. Lösche den Pod. Schalte dann in `dienste` die Stufe `restricted` ein und versuche es dort noch einmal. Ersetze zum Schluss den PDF-Dienst durch die strenge Fassung:
+**Teil D: Einsperren (30 Minuten).** Versuche `too-much.yaml` zuerst im Namespace `default` und sieh dir mit `kubectl exec too-much -- ls /host/etc/rancher/k3s` an, was dort liegt. Lösche den Pod. Schalte dann in `services` die Stufe `restricted` ein und versuche es dort noch einmal. Ersetze zum Schluss den PDF-Dienst durch die strenge Fassung:
 
 ```console
-# kubectl -n dienste delete pod pdf
-# kubectl apply -f pdf-streng.yaml
+# kubectl -n services delete pod pdf
+# kubectl apply -f pdf-strict.yaml
 ```
 
-Wiederhole die Messung aus Teil C und versuche, mit `kubectl -n dienste exec pdf -- touch /x` eine Datei anzulegen.
+Wiederhole die Messung aus Teil C und versuche, mit `kubectl -n services exec pdf -- touch /x` eine Datei anzulegen.
 
-**Teil E: Rechte (20 Minuten).** Lege `jonas` mit der Rolle `lesen` an und stelle die drei Fragen aus Abschnitt @who-may-operate-the-cluster. Frage danach, was der Ausweis der Pods darf: `kubectl -n dienste auth can-i list secrets --as=system:serviceaccount:dienste:default`. Gib dem Konto wie in vielen Anleitungen die Rolle `cluster-admin` und frage noch einmal:
+**Teil E: Rechte (20 Minuten).** Lege `jonas` mit der Rolle `reader` an und stelle die drei Fragen aus Abschnitt @who-may-operate-the-cluster. Frage danach, was der Ausweis der Pods darf: `kubectl -n services auth can-i list secrets --as=system:serviceaccount:services:default`. Gib dem Konto wie in vielen Anleitungen die Rolle `cluster-admin` und frage noch einmal:
 
 ```console
-# kubectl create clusterrolebinding bequem --clusterrole=cluster-admin \
-    --serviceaccount=dienste:default
-# kubectl delete clusterrolebinding bequem
+# kubectl create clusterrolebinding convenient --clusterrole=cluster-admin \
+    --serviceaccount=services:default
+# kubectl delete clusterrolebinding convenient
 ```
 
 Die zweite Zeile nimmt sie wieder weg. Fahre `cluster` danach herunter oder setze die Maschine zurück.
@@ -496,9 +496,9 @@ Die zweite Zeile nimmt sie wieder weg. Fahre `cluster` danach herunter oder setz
 
 **Teil B:** Beide bekommen 200. Im Ordner liegen `ca.crt`, `namespace` und `token`. Das Token ist der Ausweis des Dienstkontos `default`.
 
-**Teil C:** Mit allen Regeln bekommt `buchhaltung` 200, `webshop` keine Verbindung. Ohne `buchhaltung-ruft-pdf` scheitert auch die Buchhaltung: Der Empfänger würde sie annehmen, aber sie darf nicht mehr hinaus. Bekommt `webshop` trotz der Regeln eine Antwort, suche im Protokoll: `journalctl -u k3s | grep -i 'network policy'`.
+**Teil C:** Mit allen Regeln bekommt `accounting` 200, `webshop` keine Verbindung. Ohne `accounting-calls-pdf` scheitert auch die Buchhaltung: Der Empfänger würde sie annehmen, aber sie darf nicht mehr hinaus. Bekommt `webshop` trotz der Regeln eine Antwort, suche im Protokoll: `journalctl -u k3s | grep -i 'network policy'`.
 
-**Teil D:** Im Ordner liegt `k3s.yaml`, der Generalschlüssel. In `dienste` lehnt der Cluster den Pod ab. Die Meldung nennt unter anderem `hostPath` und `runAsUser=0`. Der strenge PDF-Dienst antwortet weiter mit 200, und `touch` meldet `Read-only file system`.
+**Teil D:** Im Ordner liegt `k3s.yaml`, der Generalschlüssel. In `services` lehnt der Cluster den Pod ab. Die Meldung nennt unter anderem `hostPath` und `runAsUser=0`. Der strenge PDF-Dienst antwortet weiter mit 200, und `touch` meldet `Read-only file system`.
 
 **Teil E:** Vor der Bindung lautet die Antwort `no`, danach `yes`. Ab diesem Moment könnte ein Eindringling in `webshop` mit dem Token aus Teil B alle Passwörter im Cluster lesen, wenn das Netz ihn zum API-Server lässt.
 
@@ -507,9 +507,9 @@ Die zweite Zeile nimmt sie wieder weg. Fahre `cluster` danach herunter oder setz
 ### So prüfst du deine Lösung
 
 - Die Messung vor und nach den Regeln steht mit Datum nebeneinander, jeweils mit Gegenprobe.
-- `zuviel` läuft in `dienste` nicht.
+- `too-much` läuft in `services` nicht.
 - Du kannst sagen, welche der vier Grenzen einen Pod mit falschem Label aufhält und welche nicht.
-- `kubectl get clusterrolebinding bequem` meldet `NotFound`.
+- `kubectl get clusterrolebinding convenient` meldet `NotFound`.
 
 ## Zusammenfassung
 

@@ -102,16 +102,16 @@ Der Shop steht in der DMZ, die Kundenkartei in einer Zone dahinter. Nach dem Mer
 
 Für die neue Anschrift genügt ein öffentlicher Schlüssel. Die Eingabeseite verschlüsselt damit und kann danach selbst nicht mehr lesen, was sie abgelegt hat (Kapitel @cryptography).
 
-Die Ausnahme bekommt eine Regel mit *einer* Quelle, *einem* Ziel und *einem* Port. Dazu gehört ein Eintrag im Protokoll. In pf, mit `$kartei` für die Adresse der Kundenkartei:
+Die Ausnahme bekommt eine Regel mit *einer* Quelle, *einem* Ziel und *einem* Port. Dazu gehört ein Eintrag im Protokoll. In pf, mit `$registry` für die Adresse der Kundenkartei:
 
 ```text
-pass in log quick on $dmz inet proto tcp from $web to $kartei port 8445
+pass in log quick on $dmz inet proto tcp from $web to $registry port 8445
 ```
 
 > **Dasselbe mit nftables: die eine Ausnahme.** In der Kette `forward`:
 >
 > ```text
-> iifname $dmz ip saddr $web ip daddr $kartei tcp dport 8445 log prefix "kartei: " accept
+> iifname $dmz ip saddr $web ip daddr $registry tcp dport 8445 log prefix "registry: " accept
 > ```
 
 Beide Regeln erlauben nur den Weg. Wer am anderen Ende spricht, prüft das Client-Zertifikat, und was er fragen darf, eine Liste (Kapitel @keys-and-certificates).
@@ -276,21 +276,21 @@ Aus 11 000 Datensätzen würden so die paar Dutzend, deren Paket gerade unterweg
 
 ## Übung: Spiel den gestohlenen Shop
 
-Du richtest auf `web` zwei Benutzer ein, die einander nicht in die Dateien sehen: `kartei` und `shop`. Danach übernimmst du die Rolle des Einbrechers im Shop. Im echten Betrieb wären es zwei Maschinen in zwei Zonen.
+Du richtest auf `web` zwei Benutzer ein, die einander nicht in die Dateien sehen: `registry` und `shop`. Danach übernimmst du die Rolle des Einbrechers im Shop. Im echten Betrieb wären es zwei Maschinen in zwei Zonen.
 
 **Teil A: Entwerfen (30 Minuten).** Nimm einen Shop, den du kennst, und fülle die Tabelle aus Abschnitt @who-knows-what für ihn aus. Streiche dann in jeder Zeile einen Eintrag aus der Spalte „Kennt“. Schreibe daneben, welche Frage ihn ersetzt.
 
-**Teil B: Aufbauen (30 Minuten).** Lege die Benutzer an und speichere das Programm als `/home/kartei/registry.py`:
+**Teil B: Aufbauen (30 Minuten).** Lege die Benutzer an und speichere das Programm als `/home/registry/registry.py`:
 
 ```console
 web# apt install curl openssl python3
-web# useradd -m -s /bin/bash kartei
+web# useradd -m -s /bin/bash registry
 web# useradd -m -s /bin/bash shop
-web# chmod 700 /home/kartei /home/shop
-web# su - kartei
+web# chmod 700 /home/registry /home/shop
+web# su - registry
 ```
 
-Erzeuge als `kartei` eine Zertifizierungsstelle und drei Zertifikate:
+Erzeuge als `registry` eine Zertifizierungsstelle und drei Zertifikate:
 
 ```console
 $ K="-newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes"
@@ -307,7 +307,7 @@ $ for n in registry shop shipping; do
 Trage zwei Kunden ein, eine davon minderjährig, und notiere die ausgegebenen Kennungen. Lege dann drei Zahlungen an und starte die Kundenkartei:
 
 ```console
-$ python3 registry.py add "Tante Helga" "Deichweg 3" 1950-04-02
+$ python3 registry.py add "Aunt Helga" "Deichweg 3" 1950-04-02
 $ python3 registry.py add "Lena" "Hafenstr. 1" 2012-06-01
 $ printf 'pay-1,1290\npay-2,100\npay-3,890\n' > paid.csv
 $ python3 registry.py
@@ -316,29 +316,29 @@ $ python3 registry.py
 Der Shop bekommt in einem zweiten Fenster nur, was er braucht:
 
 ```console
-web# cd /home/kartei
+web# cd /home/registry
 web# install -o shop -m 600 ca.pem shop.pem shop.key /home/shop/
 web# su - shop
 $ ask() { curl -s -w '%{http_code}\n' --cacert ca.pem --cert shop.pem \
     --key shop.key -d "$2" "https://localhost:8445/$1"; }
 ```
 
-**Teil C: Verkaufen (20 Minuten).** Setze für `KENNUNG` Helgas Kennung aus der Zeile `shop` ein und führe die Aufrufe nacheinander aus. Notiere vor jedem, was du erwartest:
+**Teil C: Verkaufen (20 Minuten).** Setze für `IDENTIFIER` Helgas Kennung aus der Zeile `shop` ein und führe die Aufrufe nacheinander aus. Notiere vor jedem, was du erwartest:
 
 ```console
-$ ask adult '{"id":"KENNUNG"}'
-$ ask adult '{"id":"LENAS KENNUNG"}'
-$ ask adult '{"id":"gibt-es-nicht"}'
-$ ask order '{"id":"KENNUNG","item":"wine-0815","payment":"pay-1"}'
-$ ask order '{"id":"KENNUNG","item":"wine-0815","payment":"pay-1"}'
-$ ask order '{"id":"KENNUNG","item":"wine-0815","payment":"pay-2"}'
-$ ask label '{"id":"KENNUNG"}'
-$ echo "KENNUNG,wine-0815,pay-1" >> orders.csv
+$ ask adult '{"id":"IDENTIFIER"}'
+$ ask adult '{"id":"IDENTIFIER-OF-LENA"}'
+$ ask adult '{"id":"does-not-exist"}'
+$ ask order '{"id":"IDENTIFIER","item":"wine-0815","payment":"pay-1"}'
+$ ask order '{"id":"IDENTIFIER","item":"wine-0815","payment":"pay-1"}'
+$ ask order '{"id":"IDENTIFIER","item":"wine-0815","payment":"pay-2"}'
+$ ask label '{"id":"IDENTIFIER"}'
+$ echo "IDENTIFIER,wine-0815,pay-1" >> orders.csv
 ```
 
 **Teil D: Einbrechen (30 Minuten).** Der Shop gehört jetzt dir. Du bist Benutzer `shop` und hast alles, was er hat.
 
-1. Durchsuche dein Heimatverzeichnis nach „Helga“ und „Deichweg“. Versuche, `/home/kartei/registry.db` zu lesen.
+1. Durchsuche dein Heimatverzeichnis nach „Helga“ und „Deichweg“. Versuche, `/home/registry/registry.db` zu lesen.
 2. Frage 40-mal nach *verschiedenen* Kennungen. Ab welcher Anfrage bremst die Kartei?
 3. Starte die Kundenkartei neu, damit die Zähler leer sind, und frage dann achtmal nach *derselben*.
 4. Was erscheint währenddessen im Fenster der Kundenkartei?
@@ -346,16 +346,16 @@ $ echo "KENNUNG,wine-0815,pay-1" >> orders.csv
 
 ```console
 $ for i in $(seq 40); do ask adult "{\"id\":\"probe-$i\"}"; done | grep -E '^[0-9]+$' | uniq -c
-$ for i in $(seq 8); do ask adult '{"id":"KENNUNG"}'; done
+$ for i in $(seq 8); do ask adult '{"id":"IDENTIFIER"}'; done
 ```
 
-**Teil E: Vergessen (20 Minuten).** Lösche Helga als Benutzer `kartei` und sieh in jeder Datei nach, was von ihr übrig ist:
+**Teil E: Vergessen (20 Minuten).** Lösche Helga als Benutzer `registry` und sieh in jeder Datei nach, was von ihr übrig ist:
 
 ```console
-$ python3 registry.py forget KENNUNG
+$ python3 registry.py forget IDENTIFIER
 $ grep -a -c Helga registry.db
 $ cat invoices.csv
-$ cp registry.db kopie.db
+$ cp registry.db copy.db
 ```
 
 Begründe zu jedem Rest, warum er bleiben darf. Was wäre, wenn du die Kopie *vor* dem Löschen angelegt hättest?

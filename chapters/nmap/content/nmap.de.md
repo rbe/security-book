@@ -202,13 +202,13 @@ Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ung
 Ein einzelner Scan ist ein Schnappschuss. Wertvoll wird er durch Wiederholung. Speichere die Ergebnisse deshalb immer:
 
 ```console
-# nmap -sS -sV -oA bestand-2026-12-25 192.168.10.0/24
+# nmap -sS -sV -oA inventory-2026-12-25 192.168.10.0/24
 ```
 
 `-oA` schreibt drei Dateien: eine zum Lesen (`.nmap`), eine zum Durchsuchen (`.gnmap`) und eine für Programme (`.xml`). Zwei Zeitpunkte vergleichst du mit `ndiff`. Auf Debian steckt es in einem eigenen Paket:
 
 ```console
-$ ndiff bestand-2026-11-25.xml bestand-2026-12-25.xml
+$ ndiff inventory-2026-11-25.xml inventory-2026-12-25.xml
  192.168.10.10, 18:66:DA:7C:19:D4:
 -Not shown: 996 closed ports
 +Not shown: 997 closed ports

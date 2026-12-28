@@ -72,7 +72,7 @@ WireGuard antwortet außerdem nur auf Pakete, die mit einem bekannten Schlüssel
 
 ## Fernzugang einrichten {#setting-up-remote-access}
 
-Im Labor spielt `gast` den Laptop in einem fremden Netz. Das passt gut, denn vom Gastnetz aus ist nach Kapitel @setting-up-pf fast alles gesperrt. Der Tunnel bekommt ein eigenes Netz, `10.10.40.0/24`.
+Im Labor spielt `guest` den Laptop in einem fremden Netz. Das passt gut, denn vom Gastnetz aus ist nach Kapitel @setting-up-pf fast alles gesperrt. Der Tunnel bekommt ein eigenes Netz, `10.10.40.0/24`.
 
 ### Schritt 1: Plan ergänzen
 
@@ -95,7 +95,7 @@ Der private Schlüssel ist eine zufällige Folge von 32 Bytes:
 Lege damit die Datei `/etc/hostname.wg0` an:
 
 ```text
-wgkey PRIVATER_SCHLUESSEL_FW
+wgkey PRIVATE_KEY_FW
 wgport 51820
 inet 10.10.40.1 255.255.255.0
 ```
@@ -110,22 +110,22 @@ Schalte die Schnittstelle ein und lies den öffentlichen Schlüssel ab:
 
 ### Schritt 3: Schlüssel und Datei auf dem Laptop
 
-Auf `gast`. Das Paket `wireguard-tools` ist aus der Vorlage schon vorhanden:
+Auf `guest`. Das Paket `wireguard-tools` ist aus der Vorlage schon vorhanden:
 
 ```console
 # umask 077
-# wg genkey | tee /etc/wireguard/privat | wg pubkey
+# wg genkey | tee /etc/wireguard/private | wg pubkey
 ```
 
-Ausgegeben wird der *öffentliche* Schlüssel. Der private bleibt in der Datei. Lege nun `/etc/wireguard/buero.conf` an:
+Ausgegeben wird der *öffentliche* Schlüssel. Der private bleibt in der Datei. Lege nun `/etc/wireguard/office.conf` an:
 
 ```text
 [Interface]
-PrivateKey = PRIVATER_SCHLUESSEL_LAPTOP
+PrivateKey = PRIVATE_KEY_LAPTOP
 Address = 10.10.40.2/32
 
 [Peer]
-PublicKey = OEFFENTLICHER_SCHLUESSEL_FW
+PublicKey = PUBLIC_KEY_FW
 Endpoint = 10.10.20.1:51820
 AllowedIPs = 10.10.10.0/24, 10.10.30.0/24
 PersistentKeepalive = 25
@@ -138,7 +138,7 @@ PersistentKeepalive = 25
 Ergänze `/etc/hostname.wg0` um eine Zeile vor `inet`:
 
 ```text
-wgpeer OEFFENTLICHER_SCHLUESSEL_LAPTOP wgaip 10.10.40.2/32 wgdescr "jonas-laptop"
+wgpeer PUBLIC_KEY_LAPTOP wgaip 10.10.40.2/32 wgdescr "jonas-laptop"
 ```
 
 Die Beschreibung am Ende hilft dir, wenn du in zwei Jahren wissen willst, wem dieser Schlüssel gehört. Lade die Schnittstelle neu mit `sh /etc/netstart wg0`.
@@ -148,21 +148,21 @@ Die Beschreibung am Ende hilft dir, wenn du in zwei Jahren wissen willst, wem di
 In `/etc/pf.conf`, bei den übrigen Regeln:
 
 ```text
-fern = "10.10.40.0/24"
+remote = "10.10.40.0/24"
 
-# --- Fernzugang ---
-pass in on $gast inet proto udp to ($gast) port 51820                    # (7)
-pass in on wg0 inet proto tcp from $fern to $web port 22                 # (8)
+# --- Remote access ---
+pass in on $guest inet proto udp to ($guest) port 51820    # (7)
+pass in on wg0 inet proto tcp from $remote to $web port 22 # (8)
 ```
 
-Auf einer echten Firewall steht in Regel 7 statt `$gast` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel @setting-up-pf.
+Auf einer echten Firewall steht in Regel 7 statt `$guest` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel @setting-up-pf.
 
 > **Dasselbe mit nftables: der Tunnel.** WireGuard gibt es für beide Systeme. Unter Linux steht die Konfiguration von `fw` in `/etc/wireguard/wg0.conf`, aufgebaut wie die des Laptops. Die Regeln:
 >
 > ```text
 >     # input
 >     # (7)
->     iifname $gast udp dport 51820 accept
+>     iifname $guest udp dport 51820 accept
 > ```
 >
 > ```text
@@ -176,11 +176,11 @@ Widerstehe der Versuchung, `set skip on wg0` zu schreiben. Das findet man in vie
 ### Schritt 6: Verbinden und nachweisen
 
 ```console
-# wg-quick up buero
+# wg-quick up office
 # wg show
 ```
 
-Die Zeile *latest handshake* zeigt, ob beide Seiten einander erkannt haben. Fehlt sie, ist fast immer ein Schlüssel vertauscht oder Port 51820 gesperrt. Führe dann die Nachweise auf `gast`:
+Die Zeile *latest handshake* zeigt, ob beide Seiten einander erkannt haben. Fehlt sie, ist fast immer ein Schlüssel vertauscht oder Port 51820 gesperrt. Führe dann die Nachweise auf `guest`:
 
 | Versuch durch den Tunnel | Erwartung | Regel |
 |---|---|---|
@@ -226,7 +226,7 @@ Das Büro eröffnet eine Zweigstelle mit dem Netz `10.20.10.0/24`.
 Beide Firewalls tragen einander als `wgpeer` ein. Bei `wgaip` steht jetzt nicht eine einzelne Adresse, sondern das ganze Netz der Gegenseite samt ihrer Tunneladresse:
 
 ```text
-wgpeer SCHLUESSEL_ZWEIGSTELLE wgendpoint 198.51.100.7 51820 wgaip 10.10.41.2/32 wgaip 10.20.10.0/24 wgdescr "zweigstelle"
+wgpeer PUBLIC_KEY_BRANCH wgendpoint 198.51.100.7 51820 wgaip 10.10.41.2/32 wgaip 10.20.10.0/24 wgdescr "branch"
 !route add -inet 10.20.10.0/24 10.10.41.2
 ```
 
@@ -237,10 +237,10 @@ Die zweite Zeile legt beim Einschalten die Route an. In die andere Richtung gilt
 Ist die Gegenseite ein fremdes Gerät, führt oft kein Weg an IPsec vorbei. OpenBSD bringt dafür `iked` mit. Die beiden Seiten tauschen ihre öffentlichen Schlüssel aus, `iked` legt sie unter `/etc/iked/pubkeys/` ab. Die Konfiguration in `/etc/iked.conf` ist kurz:
 
 ```text
-ikev2 "zweigstelle" active esp \
+ikev2 "branch" active esp \
         from 10.10.10.0/24 to 10.20.10.0/24 \
         peer 198.51.100.7 \
-        srcid buero.example.org
+        srcid office.example.org
 ```
 
 ```console
@@ -267,7 +267,7 @@ Technisch verschmelzen die Netze. Organisatorisch solltest du sie weiter als get
 **Verlorene Geräte sperren.** Das geht sofort und ohne die anderen zu stören:
 
 ```console
-# ifconfig wg0 -wgpeer OEFFENTLICHER_SCHLUESSEL_LAPTOP
+# ifconfig wg0 -wgpeer PUBLIC_KEY_LAPTOP
 ```
 
 Entferne danach auch die Zeile aus `/etc/hostname.wg0`, sonst ist der Schlüssel nach dem nächsten Neustart wieder gültig. Übe diesen Ablauf, bevor du ihn brauchst.
@@ -300,17 +300,17 @@ In `/etc/hostname.wg0` kommen eine zweite Adresse und der Schlüssel des Technik
 
 ```text
 inet alias 10.10.41.1 255.255.255.0
-wgpeer OEFFENTLICHER_SCHLUESSEL_TECHNIKER wgaip 10.10.41.2/32
+wgpeer PUBLIC_KEY_TECHNICIAN wgaip 10.10.41.2/32
 ```
 
 In `/etc/pf.conf` steht hinter Regel 8 nur der leere Platz:
 
 ```text
-wartung = "10.10.41.0/24"
-anchor "wartung" in on wg0 from $wartung                                 # (15)
+maintenance = "10.10.41.0/24"
+anchor "maintenance" in on wg0 from $maintenance                         # (15)
 ```
 
-Die eigentliche Regel wartet in `/etc/pf.wartung`:
+Die eigentliche Regel wartet in `/etc/pf.maintenance`:
 
 ```text
 pass in log on wg0 inet proto tcp from 10.10.41.2 to 10.10.30.10 port 22
@@ -319,30 +319,30 @@ pass in log on wg0 inet proto tcp from 10.10.41.2 to 10.10.30.10 port 22
 Der Techniker ruft an, du rufst zurück und öffnest für zwei Stunden. Den Schluss planst du gleich mit, bevor du öffnest:
 
 ```console
-# echo 'pfctl -a wartung -F rules; pfctl -k 10.10.41.2' | at now + 2 hours
-# pfctl -a wartung -f /etc/pf.wartung
+# echo 'pfctl -a maintenance -F rules; pfctl -k 10.10.41.2' | at now + 2 hours
+# pfctl -a maintenance -f /etc/pf.maintenance
 ```
 
 Ist er früher fertig, schließt du von Hand:
 
 ```console
-# pfctl -a wartung -F rules
+# pfctl -a maintenance -F rules
 # pfctl -k 10.10.41.2
 ```
 
-> **Dasselbe mit nftables: die Wartungstür.** In `forward` steht `iifname "wg0" ip saddr 10.10.41.0/24 jump wartung`, und die Kette `wartung` ist leer. Öffnen und schließen:
+> **Dasselbe mit nftables: die Wartungstür.** In `forward` steht `iifname "wg0" ip saddr 10.10.41.0/24 jump maintenance`, und die Kette `maintenance` ist leer. Öffnen und schließen:
 >
 > ```console
-> # nft add rule inet fw wartung ip saddr 10.10.41.2 ip daddr 10.10.30.10 tcp dport 22 accept
-> # nft flush chain inet fw wartung
+> # nft add rule inet fw maintenance ip saddr 10.10.41.2 ip daddr 10.10.30.10 tcp dport 22 accept
+> # nft flush chain inet fw maintenance
 > # conntrack -D -s 10.10.41.2
 > ```
 
-Die Verbindung eigens zu beenden, ist nötig. In unserem Test auf OpenBSD 8.0 kam nach der ersten keine *neue* Verbindung mehr zustande, die offene Sitzung lief aber weiter. Erst `pfctl -k` beendete sie. `pfctl -a wartung -sr` zeigt jederzeit, ob die Tür offen steht. Was der Techniker *auf* `web` getan hat, steht nicht im Protokoll von pf. Dafür brauchst du sein eigenes Konto dort.
+Die Verbindung eigens zu beenden, ist nötig. In unserem Test auf OpenBSD 8.0 kam nach der ersten keine *neue* Verbindung mehr zustande, die offene Sitzung lief aber weiter. Erst `pfctl -k` beendete sie. `pfctl -a maintenance -sr` zeigt jederzeit, ob die Tür offen steht. Was der Techniker *auf* `web` getan hat, steht nicht im Protokoll von pf. Dafür brauchst du sein eigenes Konto dort.
 
 ## Clients für Linux, Windows und macOS {#clients-for-linux-windows-and-macos}
 
-Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@buero`. Für Windows, macOS, iOS und Android bietet das WireGuard-Projekt eigene Apps an, die dieselbe Datei einlesen [5]. Auf dem Telefon geht es noch einfacher: Dort kannst du die Konfiguration als QR-Code abfotografieren.
+Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@office`. Für Windows, macOS, iOS und Android bietet das WireGuard-Projekt eigene Apps an, die dieselbe Datei einlesen [5]. Auf dem Telefon geht es noch einfacher: Dort kannst du die Konfiguration als QR-Code abfotografieren.
 
 Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öffentlichen* schicken. Verschickst du fertige Konfigurationsdateien, reist der private Schlüssel mit, oft durch ein ungeschütztes Postfach.
 
@@ -354,7 +354,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 **Teil C: Der Ernstfall (15 Minuten).** Der Laptop ist gestohlen. Stoppe die Zeit, bis der Zugang nachweislich gesperrt ist. Wie weist du es nach? Lade die Schnittstelle danach neu und prüfe noch einmal.
 
-**Teil D: Auf Zuruf (45 Minuten).** `gast` spielt den Techniker. Richte die Wartungszone ein, mit einem zweiten Schlüsselpaar und der Adresse `10.10.41.2`. Miss Port 22 auf `web` dreimal: vor dem Öffnen, danach und nach dem Schließen. Halte beim Schließen eine Sitzung offen und beobachte sie nach jeder der beiden Zeilen.
+**Teil D: Auf Zuruf (45 Minuten).** `guest` spielt den Techniker. Richte die Wartungszone ein, mit einem zweiten Schlüsselpaar und der Adresse `10.10.41.2`. Miss Port 22 auf `web` dreimal: vor dem Öffnen, danach und nach dem Schließen. Halte beim Schließen eine Sitzung offen und beobachte sie nach jeder der beiden Zeilen.
 
 **Teil E: Nachdenken (10 Minuten).** Die Chefin möchte vom Tunnel aus „einfach alles wie im Büro“. Schreibe zwei Sätze, die ihr erklären, warum du nur bestimmte Dienste freigibst.
 

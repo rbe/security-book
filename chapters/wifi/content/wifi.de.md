@@ -152,7 +152,7 @@ Der Filter sieht nur Namen und keine Inhalte. Geräte mit eigenem verschlüsselt
 **Der Nachweis:** Such dir aus der Liste des Dienstes eine gesperrte Adresse, die harmlos ist. Viele Anbieter haben dafür eine Testseite. Frag sie im Büronetz und zur Gegenprobe über das Mobilfunknetz ab, dazu jedes Mal eine gewöhnliche Adresse:
 
 ```console
-$ dig +short testseite.filter.example
+$ dig +short testpage.filter.example
 $ dig +short www.example.org
 ```
 
@@ -185,7 +185,7 @@ Die Oberfläche des Routers zeigt, was eingestellt ist. Ob das stimmt, siehst du
 
 1. Lies in der Oberfläche des Routers die öffentliche IPv4-Adresse ab.
 2. Verbinde das Notebook mit dem Hotspot deines Telefons. Schalte am Telefon das WLAN aus, sonst misst du doch wieder von innen.
-3. Prüfe die eigene Adresse: `nmap -Pn -F ADRESSE`.
+3. Prüfe die eigene Adresse: `nmap -Pn -F ADDRESS`.
 
 Erwartet ist, dass alle Ports `filtered` sind. Jeder offene gehört zu einer Freigabe, die du begründen kannst. Dein VPN siehst du dabei nicht: WireGuard benutzt UDP und antwortet Unbekannten gar nicht.
 
@@ -206,7 +206,7 @@ Erwartet ist, dass alle Ports `filtered` sind. Jeder offene gehört zu einer Fre
 | 1 | Eine Website aufrufen | gelingt, Gegenprobe |
 | 2 | `nmap -Pn -p 22,80,443 GATEWAY` | keine Verwaltungsoberfläche offen |
 | 3 | `nmap -sn` auf das interne Netz | keine Antwort |
-| 4 | `nmap -Pn -p 22,80,443,445 DRUCKER_ODER_SERVER` | alles filtered oder closed |
+| 4 | `nmap -Pn -p 22,80,443,445 PRINTER_OR_SERVER` | alles filtered oder closed |
 | 5 | `ping` zu einem zweiten Gerät im Gastnetz | keine Antwort |
 
 **Schritt 5: Von der Straße aus (20 Minuten).** Streiche zuerst jede Freigabe, die du nicht begründen kannst. Miss dann über den Hotspot deines Telefons, wie in Abschnitt @into-the-office-from-outside beschrieben, und zwar nur deine eigene Adresse. Zur Gegenprobe prüfst du von dort eine Website, zum Beispiel mit `nc -vz -w 3 www.openbsd.org 443`. Gelingt das, funktioniert dein Messplatz.

@@ -40,36 +40,36 @@ has "3: root is refused" 'Permission denied \(publickey\)' jonas 'ssh root@10.10
 
 echo "--- Part B: a certificate of your own"
 openssl_on_web() { commands "$1" | sed "${2:-}" | on web sh -e > openssl.log 2>&1; }
-openssl_on_web 'openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem -www' '/s_server/d'
-on web sh -c 'echo "10.10.30.10 web.labor.example" >> /etc/hosts'
+openssl_on_web 'openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www' '/s_server/d'
+on web sh -c 'echo "10.10.30.10 web.lab.example" >> /etc/hosts'
 serve() {  # serve TEXT: starts the test server of the block with this text
     on web pkill -x openssl
     background web sh -c "exec $(commands "$1" | sed -n '/s_server/,$p')"
     wait_for 10 on web nc -z 127.0.0.1 8443
 }
-serve 'openssl s_server -accept 8443 -key schluessel.pem -cert zertifikat.pem -www'
+serve 'openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www'
 call() { on web sh -c "$(commands "$1" | sed -n "/^curl/p" | sed -n "$2p") 2>&1 | tr -d '\0'"; }
-has "call 1: unknown issuer" 'self-signed certificate' call 'curl https://web.labor.example:8443/' 1
-has "call 2: trusted and the right name" 'Ciphers|Cipher' call 'curl https://web.labor.example:8443/' 2
-has "call 3: wrong name" "no alternative certificate subject name matches" call 'curl https://web.labor.example:8443/' 3
+has "call 1: unknown issuer" 'self-signed certificate' call 'curl https://web.lab.example:8443/' 1
+has "call 2: trusted and the right name" 'Ciphers|Cipher' call 'curl https://web.lab.example:8443/' 2
+has "call 3: wrong name" "no alternative certificate subject name matches" call 'curl https://web.lab.example:8443/' 3
 
 echo "--- Part C: both sides show a certificate"
-openssl_on_web 'subj /CN=Labor-CA'
-openssl_on_web 'keyout falsch.key' '/^curl/d'
+openssl_on_web 'subj /CN=Lab-CA'
+openssl_on_web 'keyout forged.key' '/^curl/d'
 serve '-Verify 1 -verify_return_error'
-has "call 1: without a certificate" 'certificate required' call 'keyout falsch.key' 1
-has "call 2: jonas gets in" 'Subject: ?CN ?= ?jonas' call 'keyout falsch.key' 2
-has "call 3: the forged one" 'unknown ca' call 'keyout falsch.key' 3
+has "call 1: without a certificate" 'certificate required' call 'keyout forged.key' 1
+has "call 2: jonas gets in" 'Subject: ?CN ?= ?jonas' call 'keyout forged.key' 2
+has "call 3: the forged one" 'unknown ca' call 'keyout forged.key' 3
 on web pkill -x openssl
 
 echo "--- Part D: identify and be allowed"
 block 'default_crl_days = 30' | put web /root/ca.cnf
-issue() { openssl_on_web 'subj /CN=Labor-CA' "1,2d; s/jonas/$1/g"; }
-issue buchhaltung; issue webshop
+issue() { openssl_on_web 'subj /CN=Lab-CA' "1,2d; s/jonas/$1/g"; }
+issue accounting; issue webshop
 openssl_on_web 'echo 01 > crlnumber'
-{ block 'map $ssl_client_s_dn $darf'; block 'listen 10.10.30.10:8444 ssl;'; } | put web /etc/nginx/conf.d/pdf.conf
-to_nginx() { on web sh -c 'mkdir -p /etc/nginx/labor; cp zertifikat.pem schluessel.pem ca.pem ca.crl /etc/nginx/labor/; nginx -t && { nginx -s reload || nginx; }' > nginx.log 2>&1; sleep 1; }
-pdf() { on web curl -s -o /dev/null -w '%{http_code}' --cacert zertifikat.pem ${1:+--cert $1.pem --key $1.key} https://web.labor.example:8444/; }
+{ block 'map $ssl_client_s_dn $allowed'; block 'listen 10.10.30.10:8444 ssl;'; } | put web /etc/nginx/conf.d/pdf.conf
+to_nginx() { on web sh -c 'mkdir -p /etc/nginx/lab; cp certificate.pem key.pem ca.pem ca.crl /etc/nginx/lab/; nginx -t && { nginx -s reload || nginx; }' > nginx.log 2>&1; sleep 1; }
+pdf() { on web curl -s -o /dev/null -w '%{http_code}' --cacert certificate.pem ${1:+--cert $1.pem --key $1.key} https://web.lab.example:8444/; }
 on web rm /etc/nginx/sites-enabled/default  # it wants IPv6, which not every host has
 to_nginx
 works "nginx accepts the file" on web nginx -t
@@ -82,33 +82,34 @@ six() {  # six COLUMN TEXT: the three callers against one column of the table in
     done <<< "$results"
 }
 six 2 "without the list"
-on web sed -i 's/# if (\$darf/if ($darf/' /etc/nginx/conf.d/pdf.conf
+on web sed -i 's/# if (\$allowed/if ($allowed/' /etc/nginx/conf.d/pdf.conf
 to_nginx
 six 3 "with the list"
-on web cp buchhaltung.pem gesperrt.pem; on web cp buchhaltung.key gesperrt.key
-openssl_on_web 'revoke buchhaltung.pem'
+on web cp accounting.pem blocked.pem; on web cp accounting.key blocked.key
+openssl_on_web 'revoke accounting.pem'
 to_nginx
-is "the revoked certificate" 400 pdf buchhaltung
-issue buchhaltung
-is "a new one with the same name" 200 pdf buchhaltung
+is "the revoked certificate" 400 pdf accounting
+issue accounting
+is "a new one with the same name" 200 pdf accounting
 
 echo "--- Part F: which certificate is still valid in 60 days"
-has "the one of part B is not" 'Certificate will expire' on web openssl x509 -checkend 5184000 -noout -in zertifikat.pem
+has "the one of part B is not" 'Certificate will expire' on web openssl x509 -checkend 5184000 -noout -in certificate.pem
 has "the one of part C is" 'will not expire' on web openssl x509 -checkend 5184000 -noout -in jonas.pem
 
 echo "--- httpd on OpenBSD"
-for file in zertifikat.pem:web.crt schluessel.pem:private/web.key ca.pem:labor-ca.pem ca.crl:labor-ca.crl; do
+for file in certificate.pem:web.crt key.pem:private/web.key ca.pem:lab-ca.pem ca.crl:lab-ca.crl; do
     on web cat "${file%:*}" | put fw "/etc/ssl/${file#*:}"
 done
-{ echo 'server "web.labor.example" {'; echo 'listen on 10.10.30.1 tls port 8445'; block 'client ca   "/etc/ssl/labor-ca.pem"'
+{ echo 'server "web.lab.example" {'; echo 'listen on 10.10.30.1 tls port 8445'; block 'client ca   "/etc/ssl/lab-ca.pem"'
   echo 'location "*" { block return 200 }'; echo '}'; } | put fw /etc/httpd.conf
 fw chmod 600 /etc/ssl/private/web.key
 set_clock fw
 works "httpd accepts the lines" fw httpd -n
 fw rcctl -f start httpd > /dev/null
-httpd() { on web curl -s -o /dev/null -w '%{http_code}' --cacert zertifikat.pem --resolve web.labor.example:8445:10.10.30.1 \
-    ${1:+--cert $1.pem --key $1.key} https://web.labor.example:8445/; }
+wait_for 20 on web nc -z 10.10.30.1 8445
+httpd() { on web curl -s -o /dev/null -w '%{http_code}' --cacert certificate.pem --resolve web.lab.example:8445:10.10.30.1 \
+    ${1:+--cert $1.pem --key $1.key} https://web.lab.example:8445/; }
 is "a valid certificate" 200 httpd jonas
 is "no certificate" 000 httpd
-is "a forged one" 000 httpd falsch
-is "a revoked one" 000 httpd gesperrt
+is "a forged one" 000 httpd forged
+is "a revoked one" 000 httpd blocked

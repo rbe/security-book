@@ -28,7 +28,7 @@ Unser Labor bildet das Planungsbüro im Kleinen nach. Es hat drei Netze und vier
 |---|---|---|---|---|
 | `fw` | OpenBSD 8.0 | alle drei | jeweils `.1` | Firewall, ab Kapitel @setting-up-pf im Einsatz |
 | `admin` | Debian 13 | LAN (local area network), `10.10.10.0/24` | `10.10.10.10` | Dein Arbeitsplatz mit den Werkzeugen |
-| `gast` | Debian 13 | Gastnetz, `10.10.20.0/24` | `10.10.20.10` | Spielt den Besucher |
+| `guest` | Debian 13 | Gastnetz, `10.10.20.0/24` | `10.10.20.10` | Spielt den Besucher |
 | `web` | Debian 13 mit Podman | DMZ, `10.10.30.0/24` | `10.10.30.10` | Betreibt verwundbare Übungsanwendungen |
 
 Die DMZ ist ein eigenes Netz für Dienste, die von außen erreichbar sein sollen. Warum man sie abtrennt, erklärt Kapitel @planning-firewalls.
@@ -64,7 +64,7 @@ Proxmox verbindet virtuelle Maschinen über **Brücken** (bridges). Eine Brücke
 Sichere zuerst die bestehende Konfiguration:
 
 ```console
-# cp /etc/network/interfaces /root/interfaces.vor-labor
+# cp /etc/network/interfaces /root/interfaces.before-lab
 ```
 
 Hänge dann diese Zeilen an `/etc/network/interfaces` an. Ändere nichts am Abschnitt für `vmbr0`, sonst sperrst du dich womöglich aus.
@@ -76,7 +76,7 @@ iface vmbr10 inet manual
         bridge-stp off
         bridge-fd 0
         post-up sysctl -w net.ipv6.conf.vmbr10.disable_ipv6=1
-# Labor: LAN
+# Lab: LAN
 
 auto vmbr20
 iface vmbr20 inet manual
@@ -84,7 +84,7 @@ iface vmbr20 inet manual
         bridge-stp off
         bridge-fd 0
         post-up sysctl -w net.ipv6.conf.vmbr20.disable_ipv6=1
-# Labor: Gastnetz
+# Lab: guest network
 
 auto vmbr30
 iface vmbr30 inet manual
@@ -92,7 +92,7 @@ iface vmbr30 inet manual
         bridge-stp off
         bridge-fd 0
         post-up sysctl -w net.ipv6.conf.vmbr30.disable_ipv6=1
-# Labor: DMZ
+# Lab: DMZ
 ```
 
 Zwei Einzelheiten machen den Unterschied zwischen „sieht getrennt aus“ und „ist getrennt“:
@@ -171,7 +171,7 @@ Die drei Debian-Maschinen unterscheiden sich kaum. Installiere deshalb eine Vorl
 Lade das Abbild von der Debian-Website, prüfe es wie oben und passe den Dateinamen an:
 
 ```console
-# qm create 900 --name debian-vorlage --ostype l26 --memory 2048 --cores 2 \
+# qm create 900 --name debian-template --ostype l26 --memory 2048 --cores 2 \
     --scsihw virtio-scsi-pci --scsi0 local-lvm:20 \
     --ide2 local:iso/debian-13-amd64-netinst.iso,media=cdrom \
     --net0 virtio,bridge=vmbr0 \
@@ -206,7 +206,7 @@ Fahre die Vorlage herunter und erzeuge drei vollständige Kopien, die direkt ins
 ```console
 # qm shutdown 900
 # qm clone 900 211 --name admin --full
-# qm clone 900 221 --name gast  --full
+# qm clone 900 221 --name guest  --full
 # qm clone 900 231 --name web   --full
 # qm set 211 --net0 virtio,bridge=vmbr10
 # qm set 221 --net0 virtio,bridge=vmbr20
@@ -224,7 +224,7 @@ iface ens18 inet static
         gateway 10.10.10.1
 ```
 
-Heißt die Netzwerkkarte bei dir anders, zeigt `ip -br link` den richtigen Namen. Für `gast` verwendest du `10.10.20.10/24` mit dem Gateway `10.10.20.1`, also `fw` als Weg in andere Netze, für `web` `10.10.30.10/24` mit `10.10.30.1`.
+Heißt die Netzwerkkarte bei dir anders, zeigt `ip -br link` den richtigen Namen. Für `guest` verwendest du `10.10.20.10/24` mit dem Gateway `10.10.20.1`, also `fw` als Weg in andere Netze, für `web` `10.10.30.10/24` mit `10.10.30.1`.
 
 Kopien haben einen Haken: Alle drei besitzen denselben Namen und dieselben SSH-Schlüssel. Ein Angreifer mit dem Schlüssel einer Maschine könnte sich so als jede andere ausgeben. Behebe das auf jeder Kopie, hier am Beispiel `admin`:
 
@@ -260,26 +260,26 @@ Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. M
 Bevor du etwas ausprobierst, legst du einen **Sicherungspunkt** (snapshot) an. Er hält den Zustand einer Maschine fest. Fahre dafür alle vier Maschinen herunter und führe auf dem Proxmox-Host aus:
 
 ```console
-# for vm in 201 211 221 231; do qm snapshot $vm sauber --description "Grundzustand des Labors"; done
+# for vm in 201 211 221 231; do qm snapshot $vm clean --description "Clean state of the lab"; done
 # qm listsnapshot 231
 ```
 
 Zurück geht es so:
 
 ```console
-# qm rollback 231 sauber
+# qm rollback 231 clean
 ```
 
 Alles, was seit dem Sicherungspunkt geschah, ist danach verschwunden. Zwei Hinweise dazu: Nicht jeder Speichertyp von Proxmox beherrscht Sicherungspunkte. Meldet der Befehl einen Fehler, liegt es vermutlich daran. Geeignet sind LVM-thin, ZFS, BTRFS und Ceph RBD. Auf Verzeichnissen, NFS und CIFS geht es nur, wenn die Festplatte der Maschine im Format `qcow2` vorliegt. Gewöhnliches LVM kann es erst seit Proxmox VE 9 und nur mit der Einstellung für verkettete Sicherungspunkte (volume chain) [1]. Und ein Sicherungspunkt ist **keine Datensicherung**. Er liegt auf derselben Platte und geht mit ihr verloren.
 
 ### Ab Kapitel @central-login: ein Arbeitsplatz mit Browser
 
-Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln @monitoring, @owasp und @untrusted-input brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. In Kapitel @central-login spielt dieselbe Maschine einen Arbeitsplatz. Richte dafür eine fünfte Maschine ein, `buero` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
+Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapiteln @monitoring, @owasp und @untrusted-input brauchst du einen Browser *im* Labor, denn dein eigener Rechner hat dorthin absichtlich keinen Weg. In Kapitel @central-login spielt dieselbe Maschine einen Arbeitsplatz. Richte dafür eine fünfte Maschine ein, `office` mit der Adresse `10.10.10.30` im LAN. Du kannst diesen Schritt überspringen, bis es so weit ist.
 
 Die Kopie bleibt zunächst an `vmbr0`, weil sie Programme laden muss. Starte auf ihr nie die Übungsanwendung:
 
 ```console
-# qm clone 900 212 --name buero --full
+# qm clone 900 212 --name office --full
 # qm start 212
 ```
 
@@ -315,7 +315,7 @@ Führe auf `admin` diese drei Tests aus. Ersetze `192.168.1.1` durch die Adresse
 | 2 | `ping -c 3 192.168.1.1` | keine Antwort | Das Produktivnetz ist nicht erreichbar |
 | 3 | `ping -c 3 10.10.20.10` | keine Antwort | `fw` leitet noch nicht zwischen den Netzen weiter |
 
-Wiederhole die Tests 1 und 2 auf `gast` und `web` mit deren jeweiligem Gateway.
+Wiederhole die Tests 1 und 2 auf `guest` und `web` mit deren jeweiligem Gateway.
 
 Prüfe die Grenze zusätzlich von der anderen Seite. Auf dem Proxmox-Host darf keine Labormaschine mehr an `vmbr0` hängen:
 
@@ -338,7 +338,7 @@ In der Ausgabe dürfen nur `vmbr10`, `vmbr20` und `vmbr30` vorkommen.
 
 Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln gelten für alle Laborübungen in diesem Buch:
 
-1. Keine Maschine mit einer verwundbaren Anwendung kommt je an `vmbr0`. Brauchst du Updates, setze sie auf „sauber“ zurück und spiele die Updates in der Vorlage ein.
+1. Keine Maschine mit einer verwundbaren Anwendung kommt je an `vmbr0`. Brauchst du Updates, setze sie auf „clean“ zurück und spiele die Updates in der Vorlage ein.
 2. Keine echten Daten und keine echten Passwörter im Labor, auch nicht „nur kurz zum Testen“.
 3. Keine gemeinsamen Ordner und keine Zwischenablage zwischen Labor und Arbeitsplatz.
 4. Vor jeder Übung ein Sicherungspunkt. Ist etwas schiefgegangen oder hast du etwas absichtlich beschädigt, gehst du dorthin zurück. Was spätere Kapitel brauchen, etwa das Regelwerk aus Kapitel @setting-up-pf, behältst du und hältst es mit einem neuen Sicherungspunkt fest.
@@ -350,7 +350,7 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 
 **Teil A: Aufbauen (etwa 2 bis 3 Stunden).** Baue das Labor nach Abschnitt @building-the-lab auf. Führe die Tests aus Abschnitt @proving-the-separation durch und halte Befehl, Erwartung und Ergebnis in einer Tabelle fest. Diese Tabelle ist dein Nachweis.
 
-**Teil B: Der Rückweg (10 Minuten).** Lösche auf `web` absichtlich etwas Wichtiges, zum Beispiel mit `rm -r /etc/ssh`. Überzeuge dich vorher, dass du wirklich auf `web` bist. Setze die Maschine auf „sauber“ zurück und prüfe, dass alles wieder da ist. Wer das einmal geübt hat, experimentiert danach mutiger.
+**Teil B: Der Rückweg (10 Minuten).** Lösche auf `web` absichtlich etwas Wichtiges, zum Beispiel mit `rm -r /etc/ssh`. Überzeuge dich vorher, dass du wirklich auf `web` bist. Setze die Maschine auf „clean“ zurück und prüfe, dass alles wieder da ist. Wer das einmal geübt hat, experimentiert danach mutiger.
 
 **Teil C: Entscheiden (10 Minuten).** Welche dieser Ideen gehören ins Labor, welche nicht?
 
@@ -388,7 +388,7 @@ Speichere alle Ausgaben mit Datum im Dateinamen.
 - Jeder Test in der Tabelle hat eine Gegenprobe.
 - `qm config` zeigt für keine Labormaschine `vmbr0`.
 - Die Listen aus Teil D sind mit Datum gespeichert.
-- Der Sicherungspunkt „sauber“ existiert für alle vier Maschinen, und du hast mindestens einen davon erfolgreich benutzt.
+- Der Sicherungspunkt „clean“ existiert für alle vier Maschinen, und du hast mindestens einen davon erfolgreich benutzt.
 
 ## Zusammenfassung
 

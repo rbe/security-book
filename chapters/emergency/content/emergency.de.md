@@ -103,7 +103,7 @@ Unter Druck denkt niemand gut. Deshalb entscheidest du heute, was am Montag gilt
 
 Eine Ausnahme gibt es: Läuft die Verschlüsselung gerade und du bekommst einen Rechner nicht schnell genug vom Netz, dann zieh den Netzstecker. Hier zählt die Zeit mehr als die Spuren.
 
-Danach meldest du dich auf dem betroffenen Rechner *nicht* mit dem Konto `verwaltung` an. Auch das BSI rät davon ab [1], denn dieses Passwort wäre dann ebenfalls verloren.
+Danach meldest du dich auf dem betroffenen Rechner *nicht* mit dem Konto `localadmin` an. Auch das BSI rät davon ab [1], denn dieses Passwort wäre dann ebenfalls verloren.
 
 ### Und dann?
 

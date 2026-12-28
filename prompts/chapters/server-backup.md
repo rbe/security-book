@@ -21,18 +21,18 @@ What is left is the disk from Friday, and it is Thursday.
   five kinds of damage and which copy survives each. 3-2-1, RPO and RTO are known from chapter
   @office-backup.
 - Holen statt bringen
-  Why pulling is better is explained in chapter @office-backup; only refer to it. `tresor`
-  pulls from `web`; rule 3 already allows it. `fern` takes the second copy. In a real
-  network `tresor` stands in the Technikverwaltung with its own entry in the matrix, and `fern`
+  Why pulling is better is explained in chapter @office-backup; only refer to it. `vault`
+  pulls from `web`; rule 3 already allows it. `offsite` takes the second copy. In a real
+  network `vault` stands in the Technikverwaltung with its own entry in the matrix, and `offsite`
   in another building behind the tunnel of chapter @vpn.
   - Die beiden Rechner anlegen
-    Clones of the template, on `vmbr0` until their packages are installed. `fern` gets its own
+    Clones of the template, on `vmbr0` until their packages are installed. `offsite` gets its own
     administrator password.
 - Die Sicherung einrichten
   - Auf `web`: ein Konto, das nur lesen kann
-    Account `sicherung`, one forced command (`rrsync -ro /srv` through `sudo`), and a key with
+    Account `backup-reader`, one forced command (`rrsync -ro /srv` through `sudo`), and a key with
     `restrict` and `from`.
-  - Auf `tresor`: die Gegenprobe zuerst
+  - Auf `vault`: die Gegenprobe zuerst
     Reading works; writing and a shell are refused.
   - Versionen aufbewahren mit restic
     `restic` is known from the USB disk; why one copy is not enough. The password goes on the
@@ -42,11 +42,11 @@ What is left is the disk from Friday, and it is Thursday.
     `FAILED`, treats an empty source as an error, deletes after 90 days as in chapter
     @data-protection. An unusually high number of changed files is a cheap alarm for an attack.
 - Die zweite Kopie: nur hinzufügen
-  `rest-server` with `--append-only` and TLS on `fern`, script `copy-backup`.
+  `rest-server` with `--append-only` and TLS on `offsite`, script `copy-backup`.
   - Der Beweis: als Einbrecher löschen
     403, and the number of versions stays the same.
   - Und wer räumt dort auf?
-    `fern` itself, with `--keep-within`, never with a rule that counts versions.
+    `offsite` itself, with `--keep-within`, never with a rule that counts versions.
 - Zurück auf den Server
   `snapshots`, `diff`, `find`, `dump` as a tar archive. Dump the parent folder, or the project
   folder loses its group and setgid.
@@ -58,7 +58,7 @@ What is left is the disk from Friday, and it is Thursday.
 - Übung: Der Schaden und der Weg zurück
 
 ## Figures
-- `backup-path.svg`: Der Rechner tresor holt Daten von web und schickt neue Versionen an fern,
+- `backup-path.svg`: Der Rechner vault holt Daten von web und schickt neue Versionen an offsite,
   das nur Hinzufügen erlaubt. Caption: „Jede Verbindung beginnt beim Sicherungsrechner. Die
   roten Wege gibt es nicht.“
 
@@ -69,7 +69,7 @@ checksums and timed.
 - Teil A: Bauen (90 Minuten)
 - Teil B: Der Schaden (10 Minuten)
 - Teil C: Zurück (30 Minuten)
-- Teil D: Der Einbrecher auf `tresor` (45 Minuten)
+- Teil D: Der Einbrecher auf `vault` (45 Minuten)
 - Teil E: Der leere Ordner (15 Minuten)
 - Teil F: Papier (15 Minuten)
 
@@ -85,7 +85,7 @@ checksums and timed.
 
 ## Tests
 - `lab.sh`: the read-only access, both scripts, the way back with checksums, the empty folder, and
-  that "tresor" cannot delete on "fern". The firewall fw stands between LAN and DMZ. Not covered:
+  that "vault" cannot delete on "offsite". The firewall fw stands between LAN and DMZ. Not covered:
   Proxmox VE (vzdump, qmrestore), dumps of databases, cron, a copy to another place.
 
 ## New terms

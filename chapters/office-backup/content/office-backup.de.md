@@ -72,9 +72,9 @@ Ein **NAS** (network attached storage) ist ein kleiner Rechner mit Platten, der 
 Richte auf dem Server ein eigenes Konto für die Sicherung ein. Auf dem Büroserver, einem Linux-Rechner mit Samba, ist das ein Eintrag in `/etc/samba/smb.conf`:
 
 ```text
-[sicherung]
+[backup]
     path = /srv
-    valid users = sicherung
+    valid users = backup-reader
     hosts allow = 192.168.10.11
     read only = yes
     force user = root
@@ -84,8 +84,8 @@ Richte auf dem Server ein eigenes Konto für die Sicherung ein. Auf dem Büroser
 `force user = root` lässt das Konto jede Datei *lesen*, auch die im Ordner Personal. Deshalb stehen drei Einschränkungen daneben: nur lesen, nur dieses Konto, nur von der Adresse des NAS aus. Auf einem Windows-Server legst du dafür ein Konto an, das im ganzen Datenordner nur das Recht *Lesen* hat.
 
 ```console
-# useradd --system --shell /usr/sbin/nologin sicherung
-# smbpasswd -a sicherung
+# useradd --system --shell /usr/sbin/nologin backup-reader
+# smbpasswd -a backup-reader
 # testparm -s
 # systemctl restart smbd
 ```
@@ -134,14 +134,14 @@ Viele NAS-Geräte haben dafür einen USB-Anschluss und eine Funktion, die beim E
 
 ### Einmal einrichten
 
-Sag `restic` zuerst, wo die Sicherung liegt. Auf dem Linux-Server ist die Platte hier unter `/media/platte-a` eingebunden:
+Sag `restic` zuerst, wo die Sicherung liegt. Auf dem Linux-Server ist die Platte hier unter `/media/disk-a` eingebunden:
 
 ```console
-# export RESTIC_REPOSITORY=/media/platte-a/sicherung
+# export RESTIC_REPOSITORY=/media/disk-a/backup
 # restic init
 enter password for new repository:
 enter password again:
-created restic repository 6abb2a5f39 at /media/platte-a/sicherung
+created restic repository 6abb2a5f39 at /media/disk-a/backup
 
 Please note that knowledge of your password is required to access
 the repository. Losing your password means that your data is
@@ -151,7 +151,7 @@ irrecoverably lost.
 Unter Windows heißt nur die erste Zeile anders, alles Weitere ist gleich:
 
 ```console
-PS> $env:RESTIC_REPOSITORY = 'E:\sicherung'
+PS> $env:RESTIC_REPOSITORY = 'E:\backup'
 ```
 
 > **Vorsicht:** Nimm die Warnung wörtlich. Schreibe das Passwort *jetzt* auf Papier und lege es in den Umschlag mit den Notfallunterlagen, nicht zur Platte in die Tasche. Im Passwortmanager allein nützt es nichts, wenn der auf dem Server lief, den du gerade wiederherstellen willst.
@@ -173,7 +173,7 @@ no errors were found
 
 Der erste Befehl sichert, der zweite liest fünf Prozent der gespeicherten Daten zurück und vergleicht Prüfsummen. So fällt eine sterbende Platte auf, bevor du sie brauchst. Der dritte entfernt Stände, die älter als 90 Tage sind. Die Frist steht im Löschkonzept, denn eine Sicherung, die nie etwas vergisst, bricht jedes Löschversprechen.
 
-Unter Windows sichert `restic backup --use-fs-snapshot C:\Projekte` auch Dateien, die gerade geöffnet sind [3]. Dafür muss die PowerShell als Administrator laufen.
+Unter Windows sichert `restic backup --use-fs-snapshot C:\Projects` auch Dateien, die gerade geöffnet sind [3]. Dafür muss die PowerShell als Administrator laufen.
 
 **Lies die Zahlen mit.** Ein Büro ändert in der Woche vielleicht zweihundert Dateien. Stehen da eines Freitags `48000 changed`, hat jemand oder etwas alle Dateien angefasst. Dann ziehst du die Platte ab, *bevor* du weiterdenkst, und nimmst dir Kapitel @emergency vor. Steht dort `0 new, 0 changed`, obwohl alle gearbeitet haben, sicherst du den falschen Ordner. Jonas erkennt den Fall inzwischen sofort.
 
@@ -203,24 +203,24 @@ Welcher Stand ist der letzte gute? `restic diff` vergleicht zwei, `restic find` 
 
 ```console
 # restic diff a902e6f7 2249a03e
-M    /srv/projekte/nord/plan1.txt
-M    /srv/projekte/nord/plan2.txt
-M    /srv/projekte/nord/plan3.txt
--    /srv/projekte/nord/plan5.txt
+M    /srv/projects/north/plan1.txt
+M    /srv/projects/north/plan2.txt
+M    /srv/projects/north/plan3.txt
+-    /srv/projects/north/plan5.txt
 ...
 # restic find plan5.txt
 Found matching entries in snapshot a902e6f7 from 2026-12-18 15:04:34
-/srv/projekte/nord/plan5.txt
+/srv/projects/north/plan5.txt
 ```
 
 Also `a902e6f7`. Hole den Ordner an einen *neuen* Platz und nie über das Original. Vielleicht ist dort etwas, das du noch brauchst:
 
 ```console
-# restic restore a902e6f7 --target /srv/zurueck --include /srv/projekte/nord
+# restic restore a902e6f7 --target /srv/restored --include /srv/projects/north
 Summary: Restored 8 / 6 files/dirs (976.562 KiB / 976.562 KiB) in 0:00
 ```
 
-Unter `/srv/zurueck` liegt der ganze Pfad noch einmal, also `/srv/zurueck/srv/projekte/nord`. Windows schreibt das Laufwerk als Ordner davor: Aus `C:\Projekte\Nord` wird `C:\zurueck\C\Projekte\Nord`. Sieh nach, öffne einige Dateien, und erst dann tauschst du die Ordner aus. Besitzer, Gruppen und Rechte kommen auf Linux mit zurück.
+Unter `/srv/restored` liegt der ganze Pfad noch einmal, also `/srv/restored/srv/projects/north`. Windows schreibt das Laufwerk als Ordner davor: Aus `C:\Projects\North` wird `C:\restored\C\Projects\North`. Sieh nach, öffne einige Dateien, und erst dann tauschst du die Ordner aus. Besitzer, Gruppen und Rechte kommen auf Linux mit zurück.
 
 Aus dem NAS holst du eine Datei über dessen Weboberfläche. Probiere auch das aus, denn der Weg führt bei jedem Hersteller durch andere Menüs, und am Montagmorgen liest niemand gern Handbücher.
 
@@ -248,7 +248,7 @@ Die Übung läuft auf deinem eigenen Rechner mit Übungsdaten. Nimm dafür einen
 
 **Teil A: Die Liste (30 Minuten).** Fülle die Tabelle aus Abschnitt @what-belongs-in-it für dein Büro, deinen Verein oder deinen Haushalt aus. Frage mindestens eine andere Person, was fehlt. Trage daneben ein, wie viel Arbeit verloren gehen darf.
 
-**Teil B: Sichern (30 Minuten).** Installiere `restic`. Lege einen Ordner `uebung` mit fünf Textdateien an, notiere ihre Prüfsummen (Abschnitt @the-building-blocks), richte die Sicherung auf dem Stick ein und sichere den Ordner zweimal.
+**Teil B: Sichern (30 Minuten).** Installiere `restic`. Lege einen Ordner `exercise` mit fünf Textdateien an, notiere ihre Prüfsummen (Abschnitt @the-building-blocks), richte die Sicherung auf dem Stick ein und sichere den Ordner zweimal.
 
 **Teil C: Der Schaden (10 Minuten).** Überschreibe drei Dateien mit anderem Text, lösche die fünfte und sichere noch einmal, als wäre eine Woche vergangen.
 

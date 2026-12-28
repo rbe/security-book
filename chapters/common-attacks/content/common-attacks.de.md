@@ -197,16 +197,16 @@ Betroffen sind vor allem Programme in C und C++, wo sich das Programm selbst um 
 ```c
 char name[8];
 
-strcpy(name, eingabe);                         /* falsch: kopiert ohne Grenze */
-snprintf(name, sizeof name, "%s", eingabe);    /* richtig: hoert rechtzeitig auf */
+strcpy(name, input);                           /* wrong: copies without a limit */
+snprintf(name, sizeof name, "%s", input);      /* right: stops in time */
 ```
 
 Heutige Compiler legen einen zufälligen Schutzwert (stack canary) hinter den Puffer und prüfen ihn vor dem Rücksprung (return). Ist er verändert, beendet sich das Programm lieber, als dem Angreifer zu gehorchen. Ein Versuch mit dem falschen Code und einem zu langen Namen endet so:
 
 ```console
-$ ./begruessung Jonas
-Hallo Jonas
-$ ./begruessung Jonas-aus-dem-Planungsbuero
+$ ./greeting Jonas
+Hello Jonas
+$ ./greeting Jonas-from-the-planning-office
 *** stack smashing detected ***: terminated
 ```
 
@@ -304,7 +304,7 @@ Am Ende des Nachmittags schickt Jonas den Fragebogen zurück. In den leeren Käs
 
 ## Übung: Die Liste für dein Netz
 
-**Teil A: Welcher Angriff ist das? (20 Minuten).** Ordne jedem Fall einen Angriff zu, nenne das verletzte Schutzziel aus Abschnitt @what-to-protect-the-security-goals und eine Maßnahme, die ihn aufgehalten hätte.
+**Teil A: Welcher Angriff ist das? (20 Minuten).** Ordne jedem Fall einen Angriff zu, nenne das verletzte Schutzziel aus Abschnitt @what-to-protect-the-security-objectives und eine Maßnahme, die ihn aufgehalten hätte.
 
 1. In einer Nacht scheitert bei 180 Konten je eine Anmeldung. Bei einem gelingt sie.
 2. Der Browser warnt im Hotel-WLAN vor dem Zertifikat des Mailanbieters. Zu Hause kam diese Warnung nie.
@@ -327,7 +327,7 @@ Die richtige Adresse steht meist auf dem Aufkleber des Routers oder in seiner We
 
 **Teil D: Deine Liste (45 Minuten).** Fülle für dein Netz diese Tabelle aus. Eine Maßnahme zählt nur mit einem Nachweis und einem Datum:
 
-```markdown
+```text
 | Angriff           | Wo bei uns? | Was stoppt ihn? | Nachweis, Datum | Anzeichen |
 |-------------------|-------------|-----------------|-----------------|-----------|
 | Phishing          |             |                 |                 |           |

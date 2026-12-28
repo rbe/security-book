@@ -50,12 +50,12 @@ Ein Schadprogramm darf, was der angemeldete Mensch darf. Das erste Konto, das Wi
 
 ```console
 PS> $pw = Read-Host -AsSecureString
-PS> New-LocalUser verwaltung -Password $pw
-PS> Add-LocalGroupMember -SID S-1-5-32-544 -Member verwaltung
+PS> New-LocalUser localadmin -Password $pw
+PS> Add-LocalGroupMember -SID S-1-5-32-544 -Member localadmin
 PS> Remove-LocalGroupMember -SID S-1-5-32-544 -Member mira
 ```
 
-Mira meldet sich ab und wieder an. Will ein Programm danach etwas am System ändern, fragt Windows nach Namen und Passwort von `verwaltung`. Kommt diese Frage, ohne dass Mira gerade etwas installiert, ruft sie an.
+Mira meldet sich ab und wieder an. Will ein Programm danach etwas am System ändern, fragt Windows nach Namen und Passwort von `localadmin`. Kommt diese Frage, ohne dass Mira gerade etwas installiert, ruft sie an.
 
 Rechne mit einem Programm, das angeblich Administratorrechte braucht. Oft will es nur in seinen eigenen Ordner schreiben. Gib dem Benutzer Rechte auf diesen einen Ordner, statt ihm den ganzen Rechner zu überlassen.
 
@@ -68,9 +68,9 @@ Windows bringt mit Defender einen brauchbaren Virenschutz mit. Ob er wirklich ei
 ```console
 PS> $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' +
          '-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
-PS> New-Item -ItemType Directory C:\pruefung
-PS> Set-Content C:\pruefung\test.txt $e
-PS> Get-Content C:\pruefung\test.txt
+PS> New-Item -ItemType Directory C:\check
+PS> Set-Content C:\check\test.txt $e
+PS> Get-Content C:\check\test.txt
 Get-Content : Operation did not complete successfully because the file
 contains a virus or potentially unwanted software.
 PS> Get-MpThreat | Format-List ThreatName
@@ -94,8 +94,8 @@ Jeder Fund steht im Ereignisprotokoll `Microsoft-Windows-Windows Defender/Operat
 Ein Makro ist erst gefährlich, wenn es etwas *startet*. Genau das verbietet eine Regel in Defender aus der Gruppe *Attack Surface Reduction* (ASR), unabhängig von der Ausgabe von Windows und Office [3]. Setze sie zuerst auf Beobachten:
 
 ```console
-PS> $regel = 'd4f940ab-401b-4efc-aadc-ad5f3c50688a'
-PS> Add-MpPreference -AttackSurfaceReductionRules_Ids $regel `
+PS> $rule = 'd4f940ab-401b-4efc-aadc-ad5f3c50688a'
+PS> Add-MpPreference -AttackSurfaceReductionRules_Ids $rule `
       -AttackSurfaceReductionRules_Actions AuditMode
 PS> Get-MpPreference | Format-List AttackSurfaceReductionRules_*
 ```
@@ -125,19 +125,19 @@ Ob du mit so einem Schlüssel umgehen kannst, probierst du an einem leeren USB-S
 
 ```console
 PS> Enable-BitLocker T: -UsedSpaceOnly -PasswordProtector -Password $pw
-PS> Set-Content T:\plan.txt hallo
+PS> Set-Content T:\plan.txt hello
 PS> Add-BitLockerKeyProtector T: -RecoveryPasswordProtector
 PS> Lock-BitLocker T: -ForceDismount
 PS> Test-Path T:\plan.txt
 False
 PS> Unlock-BitLocker T: -RecoveryPassword 257807-098197-...
 PS> Get-Content T:\plan.txt
-hallo
+hello
 ```
 
 ### Ein Passwort je Rechner
 
-Das Konto `verwaltung` gibt es jetzt auf zwölf Rechnern. Hat es überall dasselbe Passwort, genügt einem Einbrecher der schwächste von ihnen. Bei zwölf Rechnern reicht dagegen der Passwortmanager: zwölf Einträge, zwölf Zufallspasswörter. In größeren Netzen nimmt dir das eine Funktion von Windows ab. Sie braucht ein zentrales Verzeichnis und steht deshalb in Abschnitt @laps-no-administrator-password-twice.
+Das Konto `localadmin` gibt es jetzt auf zwölf Rechnern. Hat es überall dasselbe Passwort, genügt einem Einbrecher der schwächste von ihnen. Bei zwölf Rechnern reicht dagegen der Passwortmanager: zwölf Einträge, zwölf Zufallspasswörter. In größeren Netzen nimmt dir das eine Funktion von Windows ab. Sie braucht ein zentrales Verzeichnis und steht deshalb in Abschnitt @laps-no-administrator-password-twice.
 
 ### Was Windows nicht aktualisiert
 
@@ -313,9 +313,9 @@ Eine Absenderadresse in einer E-Mail ist so verlässlich wie ein Absender auf ei
 Für das Planungsbüro sehen die Einträge so aus. Die Werte für SPF und DKIM nennt dir dein Hoster:
 
 ```text
-buero.example.                     TXT "v=spf1 include:_spf.hoster.example -all"
-s2026._domainkey.buero.example.    TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkq..."
-_dmarc.buero.example.              TXT "v=DMARC1; p=none; rua=mailto:dmarc@buero.example"
+office.example.                     TXT "v=spf1 include:_spf.hoster.example -all"
+s2026._domainkey.office.example.    TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkq..."
+_dmarc.office.example.              TXT "v=DMARC1; p=none; rua=mailto:dmarc@office.example"
 ```
 
 Das `p=` ist die Bitte an die Empfänger: `none` heißt nur berichten, `quarantine` in den Spamordner legen, `reject` ablehnen. Beginne mit `none`. Lies einige Wochen lang die Berichte. Meist taucht dabei ein Absender auf, den alle vergessen hatten, etwa das Programm für Rechnungen oder der Newsletter. Trage ihn nach und gehe dann über `quarantine` zu `reject`. Das BSI lässt in seiner Technischen Richtlinie nur die beiden strengeren Stufen gelten und nennt `reject` als Ziel [11].
@@ -325,12 +325,12 @@ Vergiss Domains nicht, über die ihr *keine* Post verschickt. Auch sie lassen si
 Was für eine Domain eingetragen ist, kann jeder abfragen, auch du bei deinen Geschäftspartnern:
 
 ```console
-$ dig +short TXT buero.example
-$ dig +short TXT _dmarc.buero.example
+$ dig +short TXT office.example
+$ dig +short TXT _dmarc.office.example
 ```
 
 ```console
-PS> Resolve-DnsName -Type TXT _dmarc.buero.example
+PS> Resolve-DnsName -Type TXT _dmarc.office.example
 ```
 
 DMARC wurde im Mai 2026 neu gefasst [12]. Ältere Anleitungen empfehlen, die Strenge mit `pct=` schrittweise zu erhöhen. Diese Angabe ist überholt.
@@ -356,9 +356,9 @@ Das BSI verlangt von Mailanbietern DANE in beide Richtungen, dazu Berichte über
 Nachsehen kannst du alles von außen. Den Namen des Mailservers aus der ersten Antwort setzt du in die letzte Zeile ein:
 
 ```console
-$ dig +short MX buero.example
+$ dig +short MX office.example
 10 mail.hoster.example.
-$ dig +short DS buero.example
+$ dig +short DS office.example
 $ dig +short TLSA _25._tcp.mail.hoster.example
 ```
 
@@ -479,7 +479,7 @@ Der Stick eines *Kunden* ist der schwierigere Fall, denn er kommt mit freundlich
 
 ## Übung: Der Rundgang
 
-**Teil A: Ein Arbeitsplatz (30 Minuten).** Miss einen Rechner mit den Befehlen aus Abschnitt @windows-workplaces. Lege die Testdatei an und lies die Liste der Ausnahmen. Finde dann den Wiederherstellungsschlüssel dieses Rechners, *ohne* den Rechner zu benutzen. Lösche am Ende den Ordner `C:\pruefung`.
+**Teil A: Ein Arbeitsplatz (30 Minuten).** Miss einen Rechner mit den Befehlen aus Abschnitt @windows-workplaces. Lege die Testdatei an und lies die Liste der Ausnahmen. Finde dann den Wiederherstellungsschlüssel dieses Rechners, *ohne* den Rechner zu benutzen. Lösche am Ende den Ordner `C:\check`.
 
 **Teil B: Der Stick (20 Minuten).** Verschlüssele einen leeren USB-Stick, sperre ihn und öffne ihn nur mit dem Wiederherstellungsschlüssel.
 

@@ -68,7 +68,7 @@ Meistens ziehen sie am selben Strang. An einigen Stellen musst du abwägen:
 
 ### Schutzbedarf aus zwei Richtungen
 
-Auch der **Schutzbedarf** aus Abschnitt @what-to-protect-the-security-goals kann verschieden ausfallen. Die Liste, wer in der Kantine vegetarisch isst, ist für das Büro belanglos: normal. Stehen darin aber auch Unverträglichkeiten oder religiöse Speisevorschriften, geht es um Gesundheit und Religion. Für die Betroffenen kann eine Veröffentlichung ernste Folgen haben.
+Auch der **Schutzbedarf** aus Abschnitt @what-to-protect-the-security-objectives kann verschieden ausfallen. Die Liste, wer in der Kantine vegetarisch isst, ist für das Büro belanglos: normal. Stehen darin aber auch Unverträglichkeiten oder religiöse Speisevorschriften, geht es um Gesundheit und Religion. Für die Betroffenen kann eine Veröffentlichung ernste Folgen haben.
 
 Stufe deshalb zweimal ein, einmal für die Organisation und einmal für die Menschen. Für die Technik gilt am Ende der *höhere* Wert.
 
@@ -237,7 +237,7 @@ Hier findest du die wichtigsten:
 | Verschlüsselte Übertragung | @tls-how-does-the-browser-know-who-it-is-talking-to, @ssh-remote-access-with-a-key und Kapitel @vpn |
 | Verschlüsselte Speicherung | @gpg-protecting-files-and-email, @the-seven-steps und @setting-up-the-backup |
 | Pseudonymisieren, anonymisieren | @the-rules-gdpr-bdsg-and-state-law |
-| Löschen | unten und @what-to-protect-the-security-goals |
+| Löschen | unten und @what-to-protect-the-security-objectives |
 | Protokolle beschränken | @two-views-of-the-same-data und @what-is-worth-recording |
 
 ### Wer darf was? Das Berechtigungskonzept
@@ -356,7 +356,7 @@ Was für den Alltag nicht mehr gebraucht wird, aber noch aufbewahrt werden muss,
 
 Statt zu löschen, darfst du auch anonymisieren, wenn es wirklich anonym ist. Aus drei Jahren Störungsmeldungen wird dann eine Statistik ohne Namen.
 
-**Eine Frist im Dokument löscht nichts.** Richte die Löschung als Programm ein und prüfe sie wie jede andere Maßnahme: Suche einmal im Quartal nach dem ältesten Eintrag. Ist er älter als erlaubt, hast du einen Befund. Denke auch an die Kopien: Datensicherungen, Auszüge auf dem eigenen Rechner, Ausdrucke. Führe eine Liste der gelöschten Kennungen, damit eine Rücksicherung sie nicht wiederbelebt. Für ausgemusterte Datenträger helfen die Schutzklassen aus Abschnitt @what-to-protect-the-security-goals.
+**Eine Frist im Dokument löscht nichts.** Richte die Löschung als Programm ein und prüfe sie wie jede andere Maßnahme: Suche einmal im Quartal nach dem ältesten Eintrag. Ist er älter als erlaubt, hast du einen Befund. Denke auch an die Kopien: Datensicherungen, Auszüge auf dem eigenen Rechner, Ausdrucke. Führe eine Liste der gelöschten Kennungen, damit eine Rücksicherung sie nicht wiederbelebt. Für ausgemusterte Datenträger helfen die Schutzklassen aus Abschnitt @what-to-protect-the-security-objectives.
 
 ### Rechte der Betroffenen
 

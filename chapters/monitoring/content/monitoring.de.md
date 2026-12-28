@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @traffic-analysis, @nmap, @running-pf und @hardening-servers. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt @data-you-see-along-the-way, denn Überwachung betrifft immer auch Menschen.
 
-> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit den Versionen 7.0.3 und 7.0.10 durchgeführt. Der Alarmweg aus Abschnitt @from-the-alarm-to-the-human wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @collecting-centrally kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Debian 13. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt. Der Köder aus Abschnitt @decoys-an-alarm-without-false-alarms lief auf einer einzelnen Maschine mit Debian 13, ohne den Weg über `wacht`.
+> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit den Versionen 7.0.3 und 7.0.10 durchgeführt. Der Alarmweg aus Abschnitt @from-the-alarm-to-the-human wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @collecting-centrally kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Debian 13. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt. Der Köder aus Abschnitt @decoys-an-alarm-without-false-alarms lief auf einer einzelnen Maschine mit Debian 13, ohne den Weg über `loghost`.
 
 ## Die Warnung, die niemand sah {#the-warning-nobody-saw}
 
@@ -80,7 +80,7 @@ Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreif
 
 ### Eine einfache Sammelstelle im Labor
 
-Eine neue Maschine `wacht` genügt. Im LAN hat sie nichts verloren: `web` steht in der DMZ, und von dort führt nach Kapitel @planning-firewalls keine Regel ins LAN. Stünde `wacht` dort, wäre sie für einen Angreifer auf `web` die Brücke zu den Arbeitsplätzen. Sie bekommt deshalb ein viertes Netz für sich allein, die **Protokollzone** `10.10.50.0/24`. Dorthin dürfen alle etwas abliefern. Hinaus darf niemand. Das ist der zweite Ausweg aus Abschnitt @who-may-start-the-connection: eine Vermittlung zwischen einer schwachen und einer starken Zone.
+Eine neue Maschine `loghost` genügt. Im LAN hat sie nichts verloren: `web` steht in der DMZ, und von dort führt nach Kapitel @planning-firewalls keine Regel ins LAN. Stünde `loghost` dort, wäre sie für einen Angreifer auf `web` die Brücke zu den Arbeitsplätzen. Sie bekommt deshalb ein viertes Netz für sich allein, die **Protokollzone** `10.10.50.0/24`. Dorthin dürfen alle etwas abliefern. Hinaus darf niemand. Das ist der zweite Ausweg aus Abschnitt @who-may-start-the-connection: eine Vermittlung zwischen einer schwachen und einer starken Zone.
 
 **Das Netz.** Lege auf dem Proxmox-Host die Brücke `vmbr50` an, mit denselben Zeilen wie für `vmbr30` in Abschnitt @building-the-lab. Danach bekommt `fw` eine vierte Karte:
 
@@ -98,39 +98,39 @@ Auf `fw` heißt die neue Karte `vio3`. Hängt dort noch die Karte aus der Übung
 # sh /etc/netstart vio3
 ```
 
-**Die Maschine.** Erzeuge `wacht` aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt @from-the-alarm-to-the-human. Dann zieht sie mit `qm set 216 --net0 virtio,bridge=vmbr50` um, falls du ihr die Nummer 216 gegeben hast. Sie bekommt die Adresse `10.10.50.20/24` mit dem Gateway `10.10.50.1`.
+**Die Maschine.** Erzeuge `loghost` aus der Vorlage und installiere `opensmtpd`, *solange sie noch an `vmbr0` hängt*. Dieses Mailprogramm brauchst du in Abschnitt @from-the-alarm-to-the-human. Dann zieht sie mit `qm set 216 --net0 virtio,bridge=vmbr50` um, falls du ihr die Nummer 216 gegeben hast. Sie bekommt die Adresse `10.10.50.20/24` mit dem Gateway `10.10.50.1`.
 
 **Die Regeln.** Beginne in der Matrix. Zwei Einträge kommen hinzu:
 
 | Nr. | Von | Nach | Erlaubt | Wozu? |
 |---|---|---|---|---|
-| 9 | LAN, Gastnetz, DMZ | `wacht` | TCP 514 | Protokolle abliefern |
-| 14 | `admin` | `wacht` | SSH | Verwaltung |
+| 9 | LAN, Gastnetz, DMZ | `loghost` | TCP 514 | Protokolle abliefern |
+| 14 | `admin` | `loghost` | SSH | Verwaltung |
 
-In der Zeile für die Protokollzone stehen nur Striche, bis auf den Ping aus Regel 2. In `/etc/pf.conf` ergänzt du die Makros, nimmst `$sammel` in die Zeile mit `antispoof` auf und fügst die beiden Regeln vor `pass out inet` ein:
+In der Zeile für die Protokollzone stehen nur Striche, bis auf den Ping aus Regel 2. In `/etc/pf.conf` ergänzt du die Makros, nimmst `$logzone` in die Zeile mit `antispoof` auf und fügst die beiden Regeln vor `pass out inet` ein:
 
 ```text
-sammel = "vio3"
-admin  = "10.10.10.10"
-wacht  = "10.10.50.20"
+logzone = "vio3"
+admin   = "10.10.10.10"
+loghost = "10.10.50.20"
 
-antispoof log quick for { $lan $gast $dmz $sammel }
+antispoof log quick for { $lan $guest $dmz $logzone }
 
-# --- Zur Protokollzone ---
-pass in on { $lan $gast $dmz } inet proto tcp to $wacht port 514         # (9)
-pass in on $lan inet proto tcp from $admin to $wacht port 22             # (14)
+# --- To the log zone ---
+pass in on { $lan $guest $dmz } inet proto tcp to $loghost port 514 # (9)
+pass in on $lan inet proto tcp from $admin to $loghost port 22      # (14)
 ```
 
 Lade das Regelwerk wie immer mit der Rettungsleine aus Abschnitt @from-the-matrix-to-the-rule-set.
 
-**Der Empfang.** `rsyslog` ist seit Kapitel @lab in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `wacht` die Datei `/etc/rsyslog.d/10-empfang.conf` an:
+**Der Empfang.** `rsyslog` ist seit Kapitel @lab in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `loghost` die Datei `/etc/rsyslog.d/10-receive.conf` an:
 
 ```text
 module(load="imtcp")
 input(type="imtcp" port="514")
-template(name="je_rechner" type="string" string="/var/log/entfernt/%FROMHOST-IP%/%$YEAR%-%$MONTH%-%$DAY%.log")
+template(name="per_host" type="string" string="/var/log/remote/%FROMHOST-IP%/%$YEAR%-%$MONTH%-%$DAY%.log")
 if ($fromhost-ip != "127.0.0.1") then {
-    action(type="omfile" dynaFile="je_rechner")
+    action(type="omfile" dynaFile="per_host")
     stop
 }
 ```
@@ -141,7 +141,7 @@ Auf den Absendern:
 
 | System | Einstellung |
 |---|---|
-| Debian, `/etc/rsyslog.d/90-weiter.conf` | `*.* @@10.10.50.20:514` |
+| Debian, `/etc/rsyslog.d/90-forward.conf` | `*.* @@10.10.50.20:514` |
 | OpenBSD, `/etc/syslog.conf` | `*.*` und, durch Tabulator getrennt, `@tcp://10.10.50.20:514` |
 
 Zwei Klammeraffen bedeuten bei `rsyslog` TCP, einer UDP. Auf OpenBSD übernimmt `rcctl restart syslogd` die Änderung [3].
@@ -150,20 +150,20 @@ Zwei Klammeraffen bedeuten bei `rsyslog` TCP, einer UDP. Auf OpenBSD übernimmt 
 
 | Von | Nach | Port | Erwarteter Zustand |
 |---|---|---|---|
-| `web`, `gast` | `wacht` | 514 | open |
-| `web`, `gast` | `wacht` | 22 | filtered |
-| `admin` | `wacht` | 22, 514 | open |
-| `wacht` | `admin`, `web`, `gast` | 22 | filtered |
-| `wacht` | `fw` `10.10.50.1` | 22 | filtered |
+| `web`, `guest` | `loghost` | 514 | open |
+| `web`, `guest` | `loghost` | 22 | filtered |
+| `admin` | `loghost` | 22, 514 | open |
+| `loghost` | `admin`, `web`, `guest` | 22 | filtered |
+| `loghost` | `fw` `10.10.50.1` | 22 | filtered |
 
-Die vierte Zeile ist der Grund für den ganzen Aufwand: Wer `wacht` übernimmt, kommt von dort nicht weiter.
+Die vierte Zeile ist der Grund für den ganzen Aufwand: Wer `loghost` übernimmt, kommt von dort nicht weiter.
 
 Im Labor läuft das unverschlüsselt. In einem echten Netz benutzt du TLS, bei OpenBSD mit `@tls://`.
 
-> **Prüfe das Ausbleiben.** Ein Rechner, der plötzlich schweigt, ist verdächtiger als einer, der viel meldet. Diese Zeile auf `wacht` listet Verzeichnisse, in denen heute noch nichts angekommen ist:
+> **Prüfe das Ausbleiben.** Ein Rechner, der plötzlich schweigt, ist verdächtiger als einer, der viel meldet. Diese Zeile auf `loghost` listet Verzeichnisse, in denen heute noch nichts angekommen ist:
 >
 > ```console
-> # find /var/log/entfernt -mindepth 1 -maxdepth 1 -type d ! -newermt "$(date +%F)"
+> # find /var/log/remote -mindepth 1 -maxdepth 1 -type d ! -newermt "$(date +%F)"
 > ```
 
 ## Angriffe im Netz erkennen {#detecting-attacks-in-the-network}
@@ -187,11 +187,11 @@ In echten Netzen bekommt der Sensor über einen Spiegelanschluss des Switches ei
 
 ### Eine eigene Regel
 
-Installiere `suricata` in der Vorlage und erzeuge `web` neu, damit die Maschine nicht ans Produktivnetz muss. Schreibe dann `/etc/suricata/rules/labor.rules`:
+Installiere `suricata` in der Vorlage und erzeuge `web` neu, damit die Maschine nicht ans Produktivnetz muss. Schreibe dann `/etc/suricata/rules/lab.rules`:
 
 ```text
-alert tcp any any -> 10.10.30.0/24 any (msg:"LABOR Portscan vermutet"; flags:S,12; threshold: type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
-alert tcp any any -> 10.10.30.0/24 22 (msg:"LABOR viele SSH-Verbindungen"; flags:S,12; threshold: type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000002; rev:1;)
+alert tcp any any -> 10.10.30.0/24 any (msg:"LAB port scan suspected"; flags:S,12; threshold: type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
+alert tcp any any -> 10.10.30.0/24 22 (msg:"LAB many SSH connections"; flags:S,12; threshold: type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000002; rev:1;)
 ```
 
 Gelesen: Melde, wenn eine Quelle innerhalb von 10 Sekunden mindestens 20 Verbindungsanfragen in die DMZ schickt, aber höchstens einmal je Zeitraum. Eigene Regeln bekommen Nummern ab 1000000, damit sie sich nicht mit mitgelieferten überschneiden.
@@ -199,8 +199,8 @@ Gelesen: Melde, wenn eine Quelle innerhalb von 10 Sekunden mindestens 20 Verbind
 Prüfen und starten:
 
 ```console
-# suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/labor.rules
-# suricata -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/labor.rules -i ens18
+# suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/lab.rules
+# suricata -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/lab.rules -i ens18
 ```
 
 ### Auslösen
@@ -214,7 +214,7 @@ fw# (cat /etc/pf.conf; echo 'pass in on vio0 inet from 10.10.10.10 to 10.10.30.1
 Scanne von `admin` aus mit `nmap -F 10.10.30.10`. In `/var/log/suricata/fast.log` erscheint:
 
 ```text
-12/22/2026-15:25:03.356368  [**] [1:1000001:1] LABOR Portscan vermutet [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.10.10.10:64978 -> 10.10.30.10:113
+12/22/2026-15:25:03.356368  [**] [1:1000001:1] LAB port scan suspected [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.10.10.10:64978 -> 10.10.30.10:113
 ```
 
 Eine Zeile für hundert Anfragen, genau so war es gedacht. Und jetzt derselbe Scan, aber langsam, mit einer Anfrage pro Sekunde:
@@ -263,24 +263,24 @@ Schon einer davon hätte in der Fallstudie jemanden früher als am sechsten Tag 
 
 Regeln auf Unmögliches sind die besten. Mit einem **Köder** (honeypot, bei einzelnen Daten honeytoken) stellst du das Unmögliche selbst her: etwas, das niemand braucht und das nur findet, wer herumsucht. Jede Berührung ist ein Alarm.
 
-Der kleinste Köder ist ein Name. Lege in die Freigabe des Büros eine Datei `zugang-alt.txt`:
+Der kleinste Köder ist ein Name. Lege in die Freigabe des Büros eine Datei `old-access.txt`:
 
 ```text
-Archivserver web, Benutzer svc-archiv, Passwort Sommer-Archiv-2019
+Archive server web, user svc-archive, password Summer-Archive-2019
 ```
 
-Das Konto `svc-archiv` gibt es nirgends. Wer es benutzt, hat die Datei gelesen und wollte hinein. Auf `wacht` kommt in `/etc/rsyslog.d/05-alarm.conf` eine zweite Regel dazu, mit derselben Aktion `ommail` wie in Abschnitt @from-the-alarm-to-the-human:
+Das Konto `svc-archive` gibt es nirgends. Wer es benutzt, hat die Datei gelesen und wollte hinein. Auf `loghost` kommt in `/etc/rsyslog.d/05-alarm.conf` eine zweite Regel dazu, mit derselben Aktion `ommail` wie in Abschnitt @from-the-alarm-to-the-human:
 
 ```text
-if ($msg contains "svc-archiv") then {
+if ($msg contains "svc-archive") then {
     action(type="omfile" file="/var/log/alarm.log")
 }
 ```
 
-Ein Versuch mit `ssh svc-archiv@10.10.30.10` hinterlässt auf `web` eine Zeile, die sofort weitergereicht wird:
+Ein Versuch mit `ssh svc-archive@10.10.30.10` hinterlässt auf `web` eine Zeile, die sofort weitergereicht wird:
 
 ```text
-sshd-session[2044]: Invalid user svc-archiv from 10.10.10.30 port 35266
+sshd-session[2044]: Invalid user svc-archive from 10.10.10.30 port 35266
 ```
 
 Damit weißt du zweierlei: Jemand liest Dateien, die ihn nichts angehen, und von welcher Adresse aus.
@@ -318,17 +318,17 @@ Die besten Regeln nützen nichts ohne die letzten beiden Glieder der Kette.
 Ein solcher Zettel für den zweiten Alarm:
 
 ```text
-Alarm:   Verbindung aus der DMZ ins LAN gesperrt
+Alarm:   Verbindung aus der DMZ ins LAN blocked
 Heißt:   Ein Server in der DMZ versucht, was er nie darf.
 Prüfen:  pflog: welche Quelle, welches Ziel, seit wann?
          Hat heute jemand am Server gearbeitet?
-Handeln: Kein geplanter Grund? Server in die Tabelle <gesperrt>,
+Handeln: Kein geplanter Grund? Server in die Tabelle <blocked>,
          Zustände beenden, NICHT ausschalten. Weiter mit Kapitel @responding.
 ```
 
 ### Der ganze Weg an einem Beispiel
 
-Bisher fehlen für diesen Alarm zwei Glieder. Das pflog liegt nur auf `fw`, denn `syslogd` verschickt es nicht von selbst. Und `wacht` sammelt, sagt aber niemandem Bescheid. Beides ergänzt du jetzt.
+Bisher fehlen für diesen Alarm zwei Glieder. Das pflog liegt nur auf `fw`, denn `syslogd` verschickt es nicht von selbst. Und `loghost` sammelt, sagt aber niemandem Bescheid. Beides ergänzt du jetzt.
 
 **1. Das pflog weiterleiten.** `tcpdump` liest es mit, `logger` macht aus jeder Zeile eine gewöhnliche Meldung. Trage auf `fw` mit `crontab -e` als `root` eine Zeile ein:
 
@@ -338,18 +338,18 @@ Bisher fehlen für diesen Alarm zwei Glieder. Das pflog liegt nur auf `fw`, denn
 
 Der Befehl läuft dauerhaft. `cron` versucht trotzdem jede Minute, ihn zu starten, und `-s` verhindert, dass er ein zweites Mal läuft [6]. So kommt die Weiterleitung nach einem Neustart oder Absturz von allein zurück. In unserem Test überlebte eine Startzeile in `/etc/rc.local` den Neustart *nicht*, und niemand hätte es gemerkt.
 
-**2. Die Regel und die Nachricht.** Auf `wacht` entsteht `/etc/rsyslog.d/05-alarm.conf`. Die Nummer 05 sorgt dafür, dass die Datei vor `10-empfang.conf` gelesen wird, denn dort endet die Verarbeitung mit `stop`:
+**2. Die Regel und die Nachricht.** Auf `loghost` entsteht `/etc/rsyslog.d/05-alarm.conf`. Die Nummer 05 sorgt dafür, dass die Datei vor `10-receive.conf` gelesen wird, denn dort endet die Verarbeitung mit `stop`:
 
 ```text
 module(load="ommail")
-template(name="betreff" type="string" string="ALARM: DMZ will ins LAN")
+template(name="subject" type="string" string="ALARM: DMZ wants into the LAN")
 
 if ($programname == "pf" and $msg contains "block in on vio2"
     and $msg contains " > 10.10.10.") then {
     action(type="omfile" file="/var/log/alarm.log")
     action(type="ommail" server="127.0.0.1" port="25"
-           mailfrom="wacht@localhost" mailto="jonas@localhost"
-           subject.template="betreff"
+           mailfrom="loghost@localhost" mailto="jonas@localhost"
+           subject.template="subject"
            action.execOnlyOnceEveryInterval="300")
 }
 ```
@@ -362,34 +362,34 @@ Die letzte Zeile begrenzt die Nachrichten auf eine in fünf Minuten [7]. Ein Sca
 $ nc -z -w 1 10.10.10.10 22
 ```
 
-Wenige Sekunden später liegt auf `wacht` eine Nachricht im Postfach:
+Wenige Sekunden später liegt auf `loghost` eine Nachricht im Postfach:
 
 ```console
 # cat /home/jonas/Maildir/new/*
 ...
-Subject: ALARM: DMZ will ins LAN
+Subject: ALARM: DMZ wants into the LAN
 ...
 2026-12-27T14:24:04+00:00 10.10.50.1 pf: 14:24:03.822235 rule 0/(match) block in
 on vio2: 10.10.30.10.52566 > 10.10.10.10.22: S 3309840430:3309840430(0) win 64240 ...
 ```
 
-**4. Aufs Telefon.** Im Labor endet der Weg in diesem Postfach. In einem echten Netz reicht `wacht` die Nachricht an ein Mailkonto weiter. Nimm dafür einen Anbieter, der vom eigenen Netz unabhängig ist, und lass dir dieses Konto auf dem Telefon mit Ton melden. In `/etc/smtpd.conf` ersetzt du die Zeile `action "relay" relay`:
+**4. Aufs Telefon.** Im Labor endet der Weg in diesem Postfach. In einem echten Netz reicht `loghost` die Nachricht an ein Mailkonto weiter. Nimm dafür einen Anbieter, der vom eigenen Netz unabhängig ist, und lass dir dieses Konto auf dem Telefon mit Ton melden. In `/etc/smtpd.conf` ersetzt du die Zeile `action "relay" relay`:
 
 ```text
-table zugang file:/etc/smtpd-zugang
-action "relay" relay host smtp+tls://buero@mail.anbieter.example:587 auth <zugang>
+table access file:/etc/smtpd-access
+action "relay" relay host smtp+tls://office@mail.provider.example:587 auth <access>
 ```
 
-In `/etc/smtpd-zugang` steht eine Zeile mit `buero`, einem Leerzeichen und den Zugangsdaten in der Form `konto:passwort`. Lesen dürfen sie nur `root` und die Gruppe `opensmtpd`. In der Alarmregel trägst du bei `mailfrom` und `mailto` die echten Adressen ein. Außerdem braucht die Protokollzone dann doch einen Weg nach draußen: eine Regel auf `fw`, die `wacht` genau zwei Dinge erlaubt, TCP 587 zum Mailserver des Anbieters und die Namensauflösung. Diesen Umbau haben wir nur auf gültige Schreibweise geprüft, nicht mit einem Anbieter.
+In `/etc/smtpd-access` steht eine Zeile mit `office`, einem Leerzeichen und den Zugangsdaten in der Form `account:password`. Lesen dürfen sie nur `root` und die Gruppe `opensmtpd`. In der Alarmregel trägst du bei `mailfrom` und `mailto` die echten Adressen ein. Außerdem braucht die Protokollzone dann doch einen Weg nach draußen: eine Regel auf `fw`, die `loghost` genau zwei Dinge erlaubt, TCP 587 zum Mailserver des Anbieters und die Namensauflösung. Diesen Umbau haben wir nur auf gültige Schreibweise geprüft, nicht mit einem Anbieter.
 
 ### Der tägliche Beweis, dass der Weg noch steht
 
-Ein kaputter Alarmweg sieht genauso aus wie ein ruhiger Tag. Lass `wacht` deshalb jeden Morgen schreiben, auch wenn nichts war. Diese Datei liegt ausführbar unter `/etc/cron.daily/report`:
+Ein kaputter Alarmweg sieht genauso aus wie ein ruhiger Tag. Lass `loghost` deshalb jeden Morgen schreiben, auch wenn nichts war. Diese Datei liegt ausführbar unter `/etc/cron.daily/report`:
 
 ```sh
 #!/bin/sh
 # Daily report by mail: proves that the mail path works and names silent hosts
-silent=$(for dir in /var/log/entfernt/*/; do
+silent=$(for dir in /var/log/remote/*/; do
     [ -n "$(find "$dir" -type f -mmin -1440)" ] || basename "$dir"
 done)
 alarms=$(grep -c "^$(date -d yesterday +%F)" /var/log/alarm.log 2>/dev/null)
@@ -405,11 +405,11 @@ Damit ist auch der fünfte Alarm aus Abschnitt @false-alarms-and-the-normal-stat
 
 ## Übung: Ein Alarm, der trifft {#exercise-an-alarm-that-hits}
 
-**Teil A: Sammeln (60 Minuten).** Richte `wacht` in der Protokollzone ein und lass `fw`, `gast` und `web` dorthin protokollieren. Ergänze Matrix und Regeln. Nachweis: Eine fehlgeschlagene SSH-Anmeldung auf `web` erscheint auf `wacht`, und die Tabelle aus Abschnitt @collecting-centrally stimmt mit deinen Messungen überein.
+**Teil A: Sammeln (60 Minuten).** Richte `loghost` in der Protokollzone ein und lass `fw`, `guest` und `web` dorthin protokollieren. Ergänze Matrix und Regeln. Nachweis: Eine fehlgeschlagene SSH-Anmeldung auf `web` erscheint auf `loghost`, und die Tabelle aus Abschnitt @collecting-centrally stimmt mit deinen Messungen überein.
 
 **Teil B: Erkennen (45 Minuten).** Setze die Regel für Portscans um und löse sie aus. Finde dann durch Versuche heraus, ab welcher Geschwindigkeit ein Scan unentdeckt bleibt.
 
-**Teil C: Abwägen (30 Minuten).** Erzeuge Alltagsverkehr: Rufe Juice Shop auf `buero` im Browser auf (Einrichtung in Abschnitt @building-the-lab), klicke zehn Seiten an, kopiere Dateien per SSH. Senke die Schwelle, bis der erste Fehlalarm kommt. Entscheide dich für einen Wert und begründe ihn in zwei Sätzen.
+**Teil C: Abwägen (30 Minuten).** Erzeuge Alltagsverkehr: Rufe Juice Shop auf `office` im Browser auf (Einrichtung in Abschnitt @building-the-lab), klicke zehn Seiten an, kopiere Dateien per SSH. Senke die Schwelle, bis der erste Fehlalarm kommt. Entscheide dich für einen Wert und begründe ihn in zwei Sätzen.
 
 **Teil D: Das Unmögliche melden (30 Minuten).** Schreibe eine Regel ohne Schwelle, die nur bei etwas anschlägt, das laut deiner Matrix nie vorkommen darf. Löse sie aus.
 
@@ -417,7 +417,7 @@ Damit ist auch der fünfte Alarm aus Abschnitt @false-alarms-and-the-normal-stat
 
 **Teil F: Der Zettel (15 Minuten).** Schreibe zu deinem besten Alarm den Zettel aus Abschnitt @from-the-alarm-to-the-human. Gib ihn jemandem, der nicht dabei war. Versteht die Person, was zu tun ist?
 
-**Teil G: Der Köder (20 Minuten).** Lege den Namen aus Abschnitt @decoys-an-alarm-without-false-alarms aus, ergänze die Regel und melde dich von `buero` mit `ssh svc-archiv@10.10.30.10` an. Wie lange dauert es bis zur Zeile in `alarm.log`? Durchsuche danach eine Woche lang nichts mehr und sieh nach, ob der Köder allein geblieben ist.
+**Teil G: Der Köder (20 Minuten).** Lege den Namen aus Abschnitt @decoys-an-alarm-without-false-alarms aus, ergänze die Regel und melde dich von `office` mit `ssh svc-archive@10.10.30.10` an. Wie lange dauert es bis zur Zeile in `alarm.log`? Durchsuche danach eine Woche lang nichts mehr und sieh nach, ob der Köder allein geblieben ist.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -427,12 +427,12 @@ Damit ist auch der fünfte Alarm aus Abschnitt @false-alarms-and-the-normal-stat
 **Teil D:** Ein Beispiel für `web`, das jeden ausgehenden Verbindungsversuch ins LAN meldet:
 
 ```text
-alert tcp 10.10.30.10 any -> 10.10.10.0/24 any (msg:"LABOR DMZ will ins LAN"; flags:S,12; classtype:policy-violation; sid:1000003; rev:1;)
+alert tcp 10.10.30.10 any -> 10.10.10.0/24 any (msg:"LAB DMZ wants into the LAN"; flags:S,12; classtype:policy-violation; sid:1000003; rev:1;)
 ```
 
 Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewall sperrt den Versuch, Suricata meldet ihn trotzdem, weil es auf dem Absender läuft. Auf einem übernommenen Rechner könnte der Angreifer es abschalten. Denselben Alarm liefert unabhängig davon das pflog auf `fw`, wenn du es wie in Abschnitt @from-the-alarm-to-the-human weiterleitest.
 
-**Teil E:** Fange vorn an: Steht die Sperre im pflog? Läuft auf `fw` das `tcpdump` der Weiterleitung? Steht die Zeile auf `wacht` unter `/var/log/entfernt/10.10.50.1`? Steht sie in `alarm.log`? Erst danach suchst du beim Mailprogramm mit `journalctl -u opensmtpd`. Bleibt nur die zweite Nachricht aus, ist nichts kaputt: Innerhalb von fünf Minuten kommt absichtlich keine.
+**Teil E:** Fange vorn an: Steht die Sperre im pflog? Läuft auf `fw` das `tcpdump` der Weiterleitung? Steht die Zeile auf `loghost` unter `/var/log/remote/10.10.50.1`? Steht sie in `alarm.log`? Erst danach suchst du beim Mailprogramm mit `journalctl -u opensmtpd`. Bleibt nur die zweite Nachricht aus, ist nichts kaputt: Innerhalb von fünf Minuten kommt absichtlich keine.
 
 **Teil G:** Es sind Sekunden. Kommt nichts an, prüfe zuerst auf `web`, ob die Zeile mit `Invalid user` im Protokoll steht, und dann den Weg wie in Teil E. Schlägt der Köder ohne dich an, ist das ein Vorfall, bis das Gegenteil feststeht.
 
@@ -440,7 +440,7 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 
 ### So prüfst du deine Lösung
 
-- Die Meldungen von drei Rechnern liegen auf `wacht` und tragen dieselbe Zeit.
+- Die Meldungen von drei Rechnern liegen auf `loghost` und tragen dieselbe Zeit.
 - Für jede Regel gibt es einen Test, der sie auslöst, mit Datum.
 - Eine Woche Alltagsbetrieb erzeugt höchstens zwei Fehlalarme.
 - Der Alarm aus Teil E liegt in einem Postfach, und nach einem Neustart von `fw` funktioniert er noch immer.

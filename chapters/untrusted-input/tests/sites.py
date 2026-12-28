@@ -36,7 +36,7 @@ class Site(BaseHTTPRequestHandler):
 
     def order(self):
         """An order that changes something: cookie, then the origin if the address asks for it."""
-        if "sitzung=chefin" not in self.headers.get("Cookie", ""):
+        if "session=boss" not in self.headers.get("Cookie", ""):
             return self.reply("gesperrt")
         if self.path.endswith("pruefen") and self.headers.get("Sec-Fetch-Site") != "same-origin":
             return self.reply("gesperrt")
@@ -49,10 +49,10 @@ class Site(BaseHTTPRequestHandler):
         if path.startswith("/auftrag"):
             return self.order()
         if path == "/ausloeser":  # a form and a link to an order in the shop
-            order = f"https://shop.buero.example/auftrag{value}"
+            order = f"https://shop.office.example/auftrag{value}"
             return self.reply(f"<form method=post action={order}><button>Los</button></form><a href={order}>Los</a>")
         if path == "/rahmen":
-            return self.reply(f"<iframe src=https://shop.buero.example/{value}></iframe>")
+            return self.reply(f"<iframe src=https://shop.office.example/{value}></iframe>")
         if path == "/csp":
             return self.reply(PLACES[0] + "inhalt", ("Content-Security-Policy", POLICY))
         if path == "/self":

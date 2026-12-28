@@ -33,7 +33,7 @@ Dec 22 15:06:20.891268 rule 0/(match) block in on vio1: 10.10.20.10.42392 > 10.1
 |---|---|
 | `rule 0/(match)` | Regel Nummer 0 hat entschieden |
 | `block in on vio1` | Gesperrt, beim Eingang, an der Schnittstelle zum Gastnetz |
-| `10.10.20.10.42392 > 10.10.10.10.22` | `gast` wollte zu `admin`, Port 22 |
+| `10.10.20.10.42392 > 10.10.10.10.22` | `guest` wollte zu `admin`, Port 22 |
 
 Welche Regel die Nummer 0 trägt, verrät `pfctl -vvsr`. Die Zahl hinter dem `@` ist die Nummer. Sie gilt nur für das aktuell geladene Regelwerk und verschiebt sich, wenn du Zeilen einfügst.
 
@@ -49,7 +49,7 @@ Zu den Filtern aus Kapitel @traffic-analysis kommen einige besondere hinzu:
 > **Dasselbe mit nftables: das Protokoll.** Die Zeilen mit `log prefix` landen im Protokoll des Kernels:
 >
 > ```console
-> # journalctl -k -f -g 'gesperrt: '
+> # journalctl -k -f -g 'blocked: '
 > # journalctl -k --since today -g 'SRC=10.10.20.10.*DPT=22 '
 > ```
 >
@@ -75,7 +75,7 @@ Das Protokoll enthält Adressen und damit personenbezogene Daten. Beschränke de
 | Frage | Befehl |
 |---|---|
 | Wer spricht gerade mit wem? | `pfctl -ss` |
-| Hat `gast` offene Verbindungen? | `pfctl -ss` und mit `grep 10.10.20.10` filtern |
+| Hat `guest` offene Verbindungen? | `pfctl -ss` und mit `grep 10.10.20.10` filtern |
 | Welche Regeln werden benutzt? | `pfctl -vsr` |
 | Wie voll ist die Zustandstabelle? | `pfctl -si` |
 | Eine Übersicht wie bei `top`? | `systat states` |
@@ -83,7 +83,7 @@ Das Protokoll enthält Adressen und damit personenbezogene Daten. Beschränke de
 Willst du einem Rechner sofort alle Verbindungen nehmen, etwa weil er sich verdächtig verhält, brauchst du zwei Schritte in dieser Reihenfolge:
 
 ```console
-# pfctl -t gesperrt -T add 10.10.20.10
+# pfctl -t blocked -T add 10.10.20.10
 # pfctl -k 10.10.20.10
 ```
 
@@ -94,12 +94,12 @@ Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von d
 > | Frage | Befehl |
 > |---|---|
 > | Wer spricht gerade mit wem? | `conntrack -L` |
-> | Nur `gast`? | `conntrack -L -s 10.10.20.10` |
+> | Nur `guest`? | `conntrack -L -s 10.10.20.10` |
 > | Welche Regeln werden benutzt? | `nft list ruleset`, aber nur für Regeln mit dem Wort `counter` vor `accept` |
 > | Wie voll ist die Tabelle? | `conntrack -C` |
 >
 > ```console
-> # nft add element inet fw gesperrt { 10.10.20.10 }
+> # nft add element inet fw blocked { 10.10.20.10 }
 > # conntrack -D -s 10.10.20.10
 > # conntrack -D -d 10.10.20.10
 > ```
@@ -110,12 +110,12 @@ Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von d
 
 ### Adressen ohne Neuladen sperren
 
-Die Tabelle `<gesperrt>` aus Kapitel @setting-up-pf ist dein Schnellschalter:
+Die Tabelle `<blocked>` aus Kapitel @setting-up-pf ist dein Schnellschalter:
 
 ```console
-# pfctl -t gesperrt -T add 203.0.113.7
-# pfctl -t gesperrt -T show
-# pfctl -t gesperrt -T delete 203.0.113.7
+# pfctl -t blocked -T add 203.0.113.7
+# pfctl -t blocked -T show
+# pfctl -t blocked -T delete 203.0.113.7
 ```
 
 Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine Datei, die du beim Anlegen der Tabelle mit `file` angibst.
@@ -123,9 +123,9 @@ Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine D
 > **Dasselbe mit nftables: Adressen sperren.**
 >
 > ```console
-> # nft add element inet fw gesperrt { 203.0.113.7 }
-> # nft list set inet fw gesperrt
-> # nft delete element inet fw gesperrt { 203.0.113.7 }
+> # nft add element inet fw blocked { 203.0.113.7 }
+> # nft list set inet fw blocked
+> # nft delete element inet fw blocked { 203.0.113.7 }
 > ```
 >
 > Mit `flush ruleset` am Anfang der Datei ist die Liste nach jedem Laden leer. In unserem Versuch war eine gesperrte Adresse danach wieder frei. Was bleiben soll, schreibst du mit `elements = { ... }` in die Datei.
@@ -135,12 +135,12 @@ Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine D
 Wer hundertmal pro Minute SSH-Anmeldungen versucht, hat sich nicht vertippt. pf kann neue Verbindungen je Absender zählen und Übertreiber in eine Tabelle stecken. Diese Technik nennt man **Verbindungsgrenze** (connection limit):
 
 ```text
-table <rateversuche> persist
-block in log quick from <rateversuche>
+table <guessers> persist
+block in log quick from <guessers>
 
 pass in log on egress inet proto tcp to (egress) port 22 \
     keep state (max-src-conn 10, max-src-conn-rate 5/60, \
-                overload <rateversuche> flush global)
+                overload <guessers> flush global)
 ```
 
 Gelesen: höchstens 10 gleichzeitige Verbindungen je Absender, höchstens 5 neue in 60 Sekunden. Wer mehr versucht, landet in der Tabelle, und `flush global` beendet alle seine Verbindungen.
@@ -148,28 +148,28 @@ Gelesen: höchstens 10 gleichzeitige Verbindungen je Absender, höchstens 5 neue
 Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeile in der `crontab` von `root` entfernt stündlich alles, was länger als einen Tag nicht aufgefallen ist:
 
 ```text
-0 * * * * /sbin/pfctl -t rateversuche -T expire 86400
+0 * * * * /sbin/pfctl -t guessers -T expire 86400
 ```
 
 > **Dasselbe mit nftables: Verbindungsgrenze.**
 >
 > ```text
->   set zaehler { type ipv4_addr; flags dynamic; timeout 1m; }
->   set rateversuche { type ipv4_addr; flags dynamic,timeout; timeout 1d; }
+>   set attempts { type ipv4_addr; flags dynamic; timeout 1m; }
+>   set guessers { type ipv4_addr; flags dynamic,timeout; timeout 1d; }
 > ```
 >
 > ```text
->     # ankunft
->     ip saddr @rateversuche drop
+>     # arrival
+>     ip saddr @guessers drop
 > ```
 >
 > ```text
->     # input, vor der Regel, die SSH erlaubt
->     tcp dport 22 ct state new add @zaehler { ip saddr limit rate over 5/minute } \
->         add @rateversuche { ip saddr } drop
+>     # input, before the rule that allows SSH
+>     tcp dport 22 ct state new add @attempts { ip saddr limit rate over 5/minute } \
+>         add @guessers { ip saddr } drop
 > ```
 >
-> Der sechste Versuch innerhalb einer Minute sperrt die Adresse. `timeout 1d` lässt sie nach einem Tag von selbst verfallen, ein Eintrag in der `crontab` ist nicht nötig. Weil die Sperre in `ankunft` steht, trifft sie auch offene Verbindungen.
+> Der sechste Versuch innerhalb einer Minute sperrt die Adresse. `timeout 1d` lässt sie nach einem Tag von selbst verfallen, ein Eintrag in der `crontab` ist nicht nötig. Weil die Sperre in `arrival` steht, trifft sie auch offene Verbindungen.
 
 > **Vorsicht:** Die Regel zählt Verbindungen, nicht Fehlversuche. Hinter einer Adresse kann ein ganzes Büro sitzen, und auch ein Sicherungsprogramm baut schnell viele Verbindungen auf. Beginne mit großzügigen Werten, beobachte und verschärfe dann. Und denke daran: Der beste Schutz gegen Passwortraten ist, keine Passwörter anzunehmen (Kapitel @keys-and-certificates).
 
@@ -178,8 +178,8 @@ Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeil
 Ein **Anker** (anchor) ist ein Regelwerk im Regelwerk. An seiner Stelle liest pf eine eigene, getrennt verwaltete Regelsammlung [1]:
 
 ```text
-anchor "gastnetz" on $gast
-load anchor "gastnetz" from "/etc/pf.gastnetz"
+anchor "guestnet" on $guest
+load anchor "guestnet" from "/etc/pf.guestnet"
 ```
 
 Anker helfen dir auf mehrere Arten:
@@ -187,12 +187,12 @@ Anker helfen dir auf mehrere Arten:
 - **Teile getrennt ändern.** Der Inhalt lässt sich allein neu laden, ohne den Rest zu berühren:
 
   ```console
-  # pfctl -a gastnetz -nf /etc/pf.gastnetz
-  # pfctl -a gastnetz -f /etc/pf.gastnetz
-  # pfctl -a gastnetz -sr
+  # pfctl -a guestnet -nf /etc/pf.guestnet
+  # pfctl -a guestnet -f /etc/pf.guestnet
+  # pfctl -a guestnet -sr
   ```
 
-- **Befristete Regeln.** Für eine Veranstaltung lädst du Regeln in einen Anker und leerst ihn danach mit `pfctl -a veranstaltung -Fr`.
+- **Befristete Regeln.** Für eine Veranstaltung lädst du Regeln in einen Anker und leerst ihn danach mit `pfctl -a event -Fr`.
 - **Zuständigkeiten.** Verschiedene Personen pflegen verschiedene Anker. Das wird in Kapitel @university-network wichtig.
 
 Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du musst sie dort erneut festlegen. Auch in Ankern gilt „die letzte passende Regel entscheidet“. Eine spätere Regel im Hauptregelwerk kann den Anker also überstimmen, wenn dort kein `quick` steht.
@@ -200,23 +200,23 @@ Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du muss
 > **Dasselbe mit nftables: eigene Ketten statt Anker.** Eine Kette ohne Haken läuft nur, wenn eine andere sie aufruft:
 >
 > ```text
->   chain gastnetz { }
+>   chain guestnet { }
 > ```
 >
 > ```text
 >     # forward
->     iifname $gast jump gastnetz
+>     iifname $guest jump guestnet
 > ```
 >
 > Den Inhalt lädst du allein, aus einer eigenen Datei:
 >
 > ```text
-> flush chain inet fw gastnetz
-> add rule inet fw gastnetz ip daddr 10.10.30.10 tcp dport 443 accept
+> flush chain inet fw guestnet
+> add rule inet fw guestnet ip daddr 10.10.30.10 tcp dport 443 accept
 > ```
 >
 > ```console
-> # nft -c -f /etc/nftables.gastnetz && nft -f /etc/nftables.gastnetz
+> # nft -c -f /etc/nftables.guestnet && nft -f /etc/nftables.guestnet
 > ```
 >
 > Ein `accept` in dieser Kette ist endgültig, keine spätere Zeile in `forward` kann es überstimmen. Was nie erlaubt sein darf, muss also *vor* dem `jump` stehen. Für `authpf` haben wir kein direktes Gegenstück gefunden.
@@ -249,7 +249,7 @@ Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung (version
 ```console
 # pkg_add git
 # mkdir -m 700 /root/firewall && cd /root/firewall && git init
-# cp /etc/pf.conf . && git add pf.conf && git commit -m "Stand nach Kapitel @setting-up-pf"
+# cp /etc/pf.conf . && git add pf.conf && git commit -m "State after chapter @setting-up-pf"
 ```
 
 Im Labor hat `fw` kein Internet, `pkg_add` scheitert dort also. Führe das Verzeichnis dann auf `admin`, wo `git` aus der Vorlage schon vorhanden ist. Stelle die Datei auf `fw` für dein Konto bereit, hier `jonas`, und hole sie von `admin` aus ab:
@@ -271,10 +271,10 @@ Nimm auch die anderen Dateien auf, die zur Firewall gehören: `/etc/sysctl.conf`
 Ein **Rückfallplan** (rollback plan) beantwortet *vor* der Änderung drei Fragen: Woran merke ich, dass es schiefgegangen ist? Bis wann entscheide ich das? Mit welchem Befehl komme ich zurück? Für pf lautet der Befehl:
 
 ```console
-# pfctl -f /etc/pf.conf.gut
+# pfctl -f /etc/pf.conf.good
 ```
 
-> **Dasselbe mit nftables: zurück.** `nft -f /etc/nftables.gut`. nftables lädt eine Datei ganz oder gar nicht: Steckt in Zeile 40 ein Fehler, gilt weiter das alte Regelwerk.
+> **Dasselbe mit nftables: zurück.** `nft -f /etc/nftables.good`. nftables lädt eine Datei ganz oder gar nicht: Steckt in Zeile 40 ein Fehler, gilt weiter das alte Regelwerk.
 
 ### Aufräumen gehört dazu
 
@@ -318,7 +318,7 @@ Einen Ausschnitt der Einrichtung zeigt dieses Beispiel für die gemeinsame Adres
 
 ```console
 # ifconfig carp0 create
-# ifconfig carp0 vhid 1 pass GEHEIMNIS carpdev vio0 advskew 0 10.10.10.1 netmask 255.255.255.0
+# ifconfig carp0 vhid 1 pass SECRET carpdev vio0 advskew 0 10.10.10.1 netmask 255.255.255.0
 ```
 
 Auf dem zweiten Gerät steht derselbe Befehl mit `advskew 100`. Der höhere Wert macht es zur Reserve. Die Firewallregeln müssen beide Protokolle erlauben:
@@ -381,23 +381,23 @@ Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung (mobile device m
 Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
 
 ```text
-lan  = "vio0"
-gast = "vio1"
-dmz  = "vio2"
-web  = "10.10.30.10"
+lan   = "vio0"
+guest = "vio1"
+dmz   = "vio2"
+web   = "10.10.30.10"
 
-table <gesperrt> persist { 10.10.20.0/24 }
+table <blocked> persist { 10.10.20.0/24 }
 
 set block-policy drop
 set skip on lo
 
 block log all
-antispoof log quick for { $lan $gast $dmz }
-block in log quick from <gesperrt>
+antispoof log quick for { $lan $guest $dmz }
+block in log quick from <blocked>
 
 pass in on $lan inet proto tcp from $lan:network to ($lan) port 22
 pass in inet proto icmp to self icmp-type echoreq
-pass in on $gast inet proto tcp from $gast:network to $web port 3000
+pass in on $guest inet proto tcp from $guest:network to $web port 3000
 pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 }
 block in on $lan proto tcp to port 3000
 pass out inet proto tcp from any to any port 22
@@ -414,7 +414,7 @@ Es liegen drei Beschwerden vor:
 <details>
 <summary>Lösungshinweise</summary>
 
-**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<gesperrt>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Einen bestehenden Zustand, der die Pakete durchließe, gibt es nicht, weil keine Verbindung zustande kommt. Korrektur: den Eintrag in der Datei entfernen *und* mit `pfctl -t gesperrt -T delete 10.10.20.0/24` aus dem Speicher. Das Neuladen allein genügt nicht, denn eine Tabelle mit `persist` behält ihre Einträge.
+**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<blocked>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Einen bestehenden Zustand, der die Pakete durchließe, gibt es nicht, weil keine Verbindung zustande kommt. Korrektur: den Eintrag in der Datei entfernen *und* mit `pfctl -t blocked -T delete 10.10.20.0/24` aus dem Speicher. Das Neuladen allein genügt nicht, denn eine Tabelle mit `persist` behält ihre Einträge.
 
 **Fehler 2:** Die Zeile `block in on $lan proto tcp to port 3000` steht hinter der Erlaubnis und ist damit die letzte passende Regel. pflog zeigt *nichts*, denn dieser Zeile fehlt das `log`. Genau das ist der Hinweis: Im Mitschnitt kommt das Paket an `vio0` an, an `vio2` nicht hinaus, und im Protokoll steht nichts. `pfctl -vsr` verrät die Regel am steigenden Zähler. Korrektur: Zeile löschen.
 

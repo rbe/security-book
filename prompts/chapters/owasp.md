@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
   verwundbaren Anwendung Juice Shop im Labor.
 
 ## Opening scene
-A customer sees `.../rechnung?nr=1041` in the address bar, tries 1040 out of curiosity
+A customer sees `.../invoice?nr=1041` in the address bar, tries 1040 out of curiosity
 and has another customer's invoice. Everything else in this book was in place and did
 not help.
 
@@ -52,7 +52,7 @@ not help.
   einer Anfrage welches der zehn Risiken entsteht.“
 
 ## Exercise
-The browser runs on `buero` in the lab (section @building-the-lab), never on the reader's own computer.
+The browser runs on `office` in the lab (section @building-the-lab), never on the reader's own computer.
 Part A uses Juice Shop as a customer. Part B finds one example each for A01, A02 and A05.
 Part C compares with ZAP.
 

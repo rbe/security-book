@@ -8,14 +8,14 @@ start_linux_fw() {  # the computers of chapter "lab" with fw as a Debian machine
     cable fw ens21 vmbr60 198.51.100.2/24
     on fw sysctl -qw net.ipv4.ip_forward=1
     machine admin vmbr10 10.10.10.10/24 10.10.10.1
-    machine gast vmbr20 10.10.20.10/24 10.10.20.1
+    machine guest vmbr20 10.10.20.10/24 10.10.20.1
     machine web vmbr30 10.10.30.10/24 10.10.30.1
-    machine netz vmbr60 198.51.100.1/24
-    for name in fw admin gast web; do listen $name 22 3000; done
+    machine internet vmbr60 198.51.100.1/24
+    for name in fw admin guest web; do listen $name 22 3000; done
 }
 
 nft_lab() {  # the rule set of chapter "setting-up-pf", with the name of the interface to the internet
-    block '#!/usr/sbin/nft -f' setting-up-pf | sed 's/^define web /define aussen = "ens21"\n&/'
+    block '#!/usr/sbin/nft -f' setting-up-pf | sed 's/^define web /define outside = "ens21"\n&/'
 }
 
 nft_add() {  # nft_add first|last|table CHAIN: puts standard input into a rule set in the file "ruleset"

@@ -207,7 +207,7 @@ Jonas wäre nach Schritt 1 fein heraus gewesen. Kritisch wurde es erst mit der A
 
 **Teil A: Wem gehört was? (20 Minuten).** Nimm die Skizze mit den Zugängen aus der Übung in Kapitel @risks und schreibe jedes Gerät in eine Tabelle. Ein „Weiß ich nicht“ ist ein gültiger Eintrag und eine Aufgabe.
 
-```markdown
+```text
 | Gerät | Gehört | Betreibt | Wessen Daten? | Darf ich prüfen? | Fehlt noch |
 |-------|--------|----------|---------------|------------------|------------|
 |       |        |          |               |                  |            |

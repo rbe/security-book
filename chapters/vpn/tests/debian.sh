@@ -5,15 +5,15 @@
 start_linux_fw
 cable fw wg0 vmbr40 10.10.40.1/24
 on fw ip addr add 10.10.41.1/24 dev wg0
-machine fern vmbr40 10.10.40.2/24 10.10.40.1
-on fern ip addr add 10.10.41.2/24 dev ens18
-try() { on fern nc -z -w 2 -s "$1" 10.10.30.10 "$2" 2>/dev/null && echo open || echo closed; }
+machine remote vmbr40 10.10.40.2/24 10.10.40.1
+on remote ip addr add 10.10.41.2/24 dev ens18
+try() { on remote nc -z -w 2 -s "$1" 10.10.30.10 "$2" 2>/dev/null && echo open || echo closed; }
 
 nft_lab > ruleset
-block 'iifname $gast udp dport 51820 accept' | nft_add last input
+block 'iifname $guest udp dport 51820 accept' | nft_add last input
 block 'iifname "wg0" ip saddr 10.10.40.0/24' | nft_add last forward
-echo '    iifname "wg0" ip saddr 10.10.41.0/24 jump wartung' | nft_add last forward
-echo '  chain wartung { }' | nft_add table forward
+echo '    iifname "wg0" ip saddr 10.10.41.0/24 jump maintenance' | nft_add last forward
+echo '  chain maintenance { }' | nft_add table forward
 nft_rules "the lines of the boxes"
 
 echo "--- The tunnel"
@@ -21,12 +21,12 @@ is "the laptop reaches SSH on web (rule 8)" open try 10.10.40.2 22
 is "and nothing else there" closed try 10.10.40.2 3000
 background fw sh -c 'nc -u -l 51820 > /root/udp'
 sleep 1
-for name in web gast; do on $name sh -c "echo $name | nc -u -w 1 \$(ip route | awk '/default/ { print \$3 }') 51820"; done
-is "only gast reaches the port of WireGuard (rule 7)" gast on fw cat /root/udp
+for name in web guest; do on $name sh -c "echo $name | nc -u -w 1 \$(ip route | awk '/default/ { print \$3 }') 51820"; done
+is "only guest reaches the port of WireGuard (rule 7)" guest on fw cat /root/udp
 
 echo "--- Hanging pages"
 size() {
-    on fern timeout 8 tcpdump -lnc 1 -i ens18 'tcp[tcpflags] & tcp-syn != 0 and src 10.10.30.10' 2>/dev/null | grep -o 'mss [0-9]*' &
+    on remote timeout 8 tcpdump -lnc 1 -i ens18 'tcp[tcpflags] & tcp-syn != 0 and src 10.10.30.10' 2>/dev/null | grep -o 'mss [0-9]*' &
     sleep 2; try 10.10.40.2 22 > /dev/null; wait $!
 }
 is "before" "mss 1460" size
@@ -36,11 +36,11 @@ is "after" "mss 1360" size
 
 echo "--- The maintenance door"
 echo_on web 22
-commands 'nft flush chain inet fw wartung' > door.sh
+commands 'nft flush chain inet fw maintenance' > door.sh
 is "closed" closed try 10.10.41.2 22
 on fw sh -c "$(sed -n 1p door.sh)"
 is "open" open try 10.10.41.2 22
-session fern 10.10.30.10 22 door.log 10.10.41.2
+session remote 10.10.30.10 22 door.log 10.10.41.2
 sleep 2
 on fw sh -c "$(sed -n 2p door.sh)"
 is "after closing, the open connection goes on" some answers door.log

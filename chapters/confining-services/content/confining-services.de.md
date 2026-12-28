@@ -64,7 +64,7 @@ Fang mit den Diensten an, die aus dem Netz erreichbar sind. Vorher sollte erledi
 
 ### Der Zaun
 
-systemd startet unter Debian die Dienste und kann jeden dabei einengen. Den Zaun schreibst du in eine eigene Datei neben die des Pakets, dann überlebt er Updates. Für nginx heißt sie `/etc/systemd/system/nginx.service.d/zaun.conf`:
+systemd startet unter Debian die Dienste und kann jeden dabei einengen. Den Zaun schreibst du in eine eigene Datei neben die des Pakets, dann überlebt er Updates. Für nginx heißt sie `/etc/systemd/system/nginx.service.d/fence.conf`:
 
 ```text
 [Service]
@@ -164,7 +164,7 @@ Der wichtigste Schalter steht gar nicht im Befehl: *wer* ihn eingibt. Startest d
 
 1. **Bekannte Quelle, feste Version.** Ein Image kommt aus einer Quelle, die du kennst, und trägt eine Versionsnummer statt `latest`. Das verlangt auch der IT-Grundschutz (SYS.1.6.A6) [6].
 2. **Updates einplanen.** Ein Image aktualisiert sich nicht. Du holst es neu und startest den Container neu. Das gehört in den Plan aus Kapitel @vulnerabilities. Podman nimmt dir die Arbeit mit `AutoUpdate=registry` ab, wenn du dem Ausgeber traust [7].
-3. **Keine Passwörter im Image** (SYS.1.6.A8) [6]. `podman secret create db datei` legt eines ab, `--secret db` reicht es dem Container als `/run/secrets/db` hinein.
+3. **Keine Passwörter im Image** (SYS.1.6.A8) [6]. `podman secret create db file` legt eines ab, `--secret db` reicht es dem Container als `/run/secrets/db` hinein.
 4. **Nur nötige Ordner einbinden,** wenn möglich lesend (`:ro`). Niemals den Ordner, in dem der Host seine Konfiguration hat, und niemals den Socket von Docker. Wer ihn bedient, ist `root` auf dem Host.
 5. **Grenzen setzen** für Speicher und Prozesse. Ein Container, der durchdreht, soll die anderen nicht mitnehmen.
 6. **Ports an eine Adresse binden,** wie in Kapitel @lab mit `-p 10.10.30.10:3000:3000`. Ohne Adresse lauscht der Port auf allen.
@@ -184,7 +184,7 @@ DropCapability=all
 NoNewPrivileges=true
 PidsLimit=100
 PodmanArgs=--memory=512m
-# ReadOnly=true fehlt: Die Anwendung schreibt Protokolle neben das Programm.
+# ReadOnly=true is missing: the application writes logs next to the program.
 
 [Service]
 Restart=on-failure
@@ -246,7 +246,7 @@ Proxmox bringt eine eigene Firewall mit. Nach der Installation ist sie aus. Scha
 enable: 1
 
 [IPSET management]
-192.168.1.20 # Rechner von Jonas
+192.168.1.20 # computer of Jonas
 ```
 
 Halte vor dem Einschalten eine SSH-Verbindung zum Host offen, das rät auch Proxmox [9]. Sonst wiederholt sich die Szene aus Kapitel @setting-up-pf, nur mit allen Maschinen auf einmal.
@@ -257,30 +257,30 @@ Alles geschieht auf `web`. Lege vorher einen Sicherungspunkt der Maschine an.
 
 **Teil A: Was OpenBSD schon tut (10 Minuten).** Lass dir auf `fw` die Prozesse anzeigen. Wie viele tragen ein `p`, wie viele ein `U`? Suche zwei ohne `p` und überlege, warum.
 
-**Teil B: nginx einzäunen (45 Minuten).** Starte nginx mit `systemctl start nginx` und notiere die Note von `systemd-analyze security nginx`. Lege `zaun.conf` an, starte neu und prüfe die Seite. Dann die Gegenprobe. Dieser Befehl startet eine Shell hinter zwei Zeilen desselben Zauns:
+**Teil B: nginx einzäunen (45 Minuten).** Starte nginx mit `systemctl start nginx` und notiere die Note von `systemd-analyze security nginx`. Lege `fence.conf` an, starte neu und prüfe die Seite. Dann die Gegenprobe. Dieser Befehl startet eine Shell hinter zwei Zeilen desselben Zauns:
 
 ```console
 # systemd-run --quiet --pipe --wait -p ProtectSystem=strict \
     -p ReadWritePaths=/var/log/nginx \
-    sh -c 'touch /etc/probe; touch /var/log/nginx/probe && echo geht'
+    sh -c 'touch /etc/probe; touch /var/log/nginx/probe && echo works'
 ```
 
 Geh danach absichtlich zu weit: Streiche `AF_INET` und `AF_INET6`, starte neu und finde den Fehler nur mit `journalctl`. Nimm die Änderung zurück.
 
 **Teil C: Den Juice Shop enger stellen (45 Minuten).** Halte den Container `juice` an und starte die Anwendung mit der Datei `juice.container` als Dienst. Miss mit nmap und mit `curl` von `admin` aus. Probiere dann `ReadOnly=true`. Woran erkennst du, was schiefgeht?
 
-**Teil D: Der falsche Port (20 Minuten).** Starte einen zweiten Container ohne Adresse, also mit `PublishPort=3001:3000`. Sage voraus, was `ss -tlnp` auf `web` und was nmap von `gast` aus zeigt, bevor du misst. Räum danach auf: Dienste beenden, nginx mit `systemctl stop nginx` anhalten, `podman start juice`.
+**Teil D: Der falsche Port (20 Minuten).** Starte einen zweiten Container ohne Adresse, also mit `PublishPort=3001:3000`. Sage voraus, was `ss -tlnp` auf `web` und was nmap von `guest` aus zeigt, bevor du misst. Räum danach auf: Dienste beenden, nginx mit `systemctl stop nginx` anhalten, `podman start juice`.
 
 <details>
 <summary>Lösungshinweise</summary>
 
 **Teil A:** Die Zahlen hängen davon ab, welche Dienste laufen. Ohne `p` arbeitet zum Beispiel `init`, das alle anderen startet, und der wartende `sshd`.
 
-**Teil B:** Der erste Befehl im Zaun endet mit `Read-only file system`, der zweite meldet `geht`. Ohne die beiden Adressfamilien steht im Protokoll `socket() 0.0.0.0:80 failed (97: Address family not supported by protocol)`.
+**Teil B:** Der erste Befehl im Zaun endet mit `Read-only file system`, der zweite meldet `works`. Ohne die beiden Adressfamilien steht im Protokoll `socket() 0.0.0.0:80 failed (97: Address family not supported by protocol)`.
 
 **Teil C:** Mit `ReadOnly=true` antwortet niemand, und der Dienst startet immer wieder neu. `journalctl --user -u juice` nennt die Protokolldatei, die er nicht anlegen konnte.
 
-**Teil D:** `ss` zeigt für Port 3001 keine einzelne Adresse, der Port lauscht auf allen. Von `gast` aus steht er trotzdem auf `filtered`, weil `fw` nur 3000 durchlässt. Auf einem Rechner ohne `fw` davor wäre er offen.
+**Teil D:** `ss` zeigt für Port 3001 keine einzelne Adresse, der Port lauscht auf allen. Von `guest` aus steht er trotzdem auf `filtered`, weil `fw` nur 3000 durchlässt. Auf einem Rechner ohne `fw` davor wäre er offen.
 
 </details>
 

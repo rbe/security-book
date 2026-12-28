@@ -22,9 +22,9 @@ passed. Detection worked; the way to a person was missing.
   On four systems.
 - Zentral sammeln
   - Eine einfache Sammelstelle im Labor
-    `wacht` gets a zone of its own, because no rule may lead from the DMZ into the LAN: bridge, fourth
-    card of `fw`, rules 9 and 14 in matrix and `pf.conf`, a proof in both directions. rsyslog on `wacht`. Directories on
-    `wacht` are named by sender address, not by the host name in the message.
+    `loghost` gets a zone of its own, because no rule may lead from the DMZ into the LAN: bridge, fourth
+    card of `fw`, rules 9 and 14 in matrix and `pf.conf`, a proof in both directions. rsyslog on `loghost`. Directories on
+    `loghost` are named by sender address, not by the host name in the message.
 - Angriffe im Netz erkennen
   Suricata and Zeek.
   - Wohin mit dem Sensor?
@@ -44,7 +44,7 @@ passed. Detection worked; the way to a person was missing.
   A note that says what to do.
   - Der ganze Weg an einem Beispiel
     One complete, tested path: pflog to syslog on `fw` (a `crontab` line with `-s`, which
-    survives a restart), a rule in rsyslog on `wacht` that writes `alarm.log` and sends at
+    survives a restart), a rule in rsyslog on `loghost` that writes `alarm.log` and sends at
     most one mail in five minutes (`ommail` to a local OpenSMTPD).
   - Der tägliche Beweis, dass der Weg noch steht
     A daily report that names silent hosts and proves that the mail path works.
@@ -80,7 +80,7 @@ one more rule from `admin` to `web` into memory only, and load the right file ag
 
 ## Tests
 - `debian.sh`: a login with the name of the decoy leaves the line on web that the alarm rule on
-  wacht finds. Not covered: the mail (lab.sh sends one for another alarm).
+  loghost finds. Not covered: the mail (lab.sh sends one for another alarm).
 - `lab.sh`: the log zone with its rules, central collection, both rules for Suricata, the whole way
   of one alarm from a blocked packet to a mailbox, the daily report. The log forwarding on fw is
   started by cron, as printed. Not covered: Wazuh, Zeek, a mail provider, the commands on the

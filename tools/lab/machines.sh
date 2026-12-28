@@ -63,6 +63,8 @@ stop_machines() {  # ends all computers, so that the next test can use their nam
         umount -R "/tmp/machines/$name/root"
         rm -rf "/tmp/machines/${name:?}"
     done
+    # The kernel removes the cables of ended machines with a delay, and the names must be free
+    for name in $(ip -o link show type veth | grep -o ' p-[^@:]*'); do ip link del "$name" 2>/dev/null; done
     PID=()
 }
 

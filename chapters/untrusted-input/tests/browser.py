@@ -1,6 +1,6 @@
 """Clicks through the pages of the tests in Chromium and prints one line for each result.
 
-usage: browser.py page        the four attempts and the counter-check with testseite.py
+usage: browser.py page        the four attempts and the counter-check with testpage.py
        browser.py tables      the tables of the chapter with sites.py
        browser.py default     a cookie without SameSite, at once and after 125 seconds
 """
@@ -10,7 +10,7 @@ import time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
-SHOP, BLOG, FOREIGN = "https://shop.buero.example", "https://blog.buero.example", "https://fremd.example"
+SHOP, BLOG, FOREIGN = "https://shop.office.example", "https://blog.office.example", "https://stranger.example"
 PAGE = "http://10.10.30.10:3000"
 RUN = "%3Cimg%20src=x%20onerror=%22document.title='fremd'%22%3E"
 
@@ -39,17 +39,17 @@ def comment(code):
 
 def page():
     def answer():
-        for words, result in (("Freigegeben", "freigegeben"), ("Nicht angemeldet", "nicht angemeldet")):
+        for words, result in (("Approved", "freigegeben"), ("Not logged in", "nicht angemeldet")):
             if words in text():
                 return result
         return "abgelehnt"
 
-    browser.get(PAGE + "/anmelden")
-    results = ["geändert" if comment("<script>document.title = 'Hallo von fremd'</script>") == "Hallo von fremd" else "nein"]
+    browser.get(PAGE + "/login")
+    results = ["geändert" if comment("<script>document.title = 'Hello from a stranger'</script>") == "Hello from a stranger" else "nein"]
     title = comment("<script>document.title = 'Cookie: ' + document.cookie</script>")
-    results.append("sichtbar" if "sitzung=" in title else "leer" if title.startswith("Cookie:") else "nein")
+    results.append("sichtbar" if "session=" in title else "leer" if title.startswith("Cookie:") else "nein")
     for tag in ("button", "a"):
-        browser.get("http://10.10.10.30:8000/fremd.html")
+        browser.get("http://10.10.10.30:8000/stranger.html")
         click(tag)
         results.append(answer())
     browser.get(PAGE)
@@ -73,7 +73,7 @@ def tables():
                             ("form on the sister", BLOG, "button"), ("own form", SHOP, "button")):
         results = []
         for value, check in (("Lax", ""), ("Strict", ""), ("None", "/pruefen")):
-            cookie(SHOP, f"sitzung=chefin; Path=/; Secure; SameSite={value}")
+            cookie(SHOP, f"session=boss; Path=/; Secure; SameSite={value}")
             browser.get(f"{site}/ausloeser?{check}")
             click(tag)
             results.append(text())
@@ -89,20 +89,20 @@ def tables():
         print(f"{name}:", "geladen" if "inhalt" in text() else "leer")
         browser.switch_to.default_content()
 
-    cookie(SHOP, "sitzung=echt; Path=/; Secure")
-    cookie(BLOG, "sitzung=fremd; Path=/konto; Secure; Domain=buero.example")
+    cookie(SHOP, "session=echt; Path=/; Secure")
+    cookie(BLOG, "session=fremd; Path=/konto; Secure; Domain=office.example")
     browser.get(f"{SHOP}/konto")
     print("cookie of the sister:", text())
     browser.delete_all_cookies()
     browser.get(f"{SHOP}/konto")
     browser.delete_all_cookies()
-    cookie(BLOG, "__Host-sitzung=fremd; Path=/; Secure; Domain=buero.example")
+    cookie(BLOG, "__Host-session=fremd; Path=/; Secure; Domain=office.example")
     browser.get(f"{SHOP}/konto")
     print("with __Host-:", text())
 
 
 def default():
-    cookie(SHOP, "sitzung=chefin; Path=/; Secure")
+    cookie(SHOP, "session=boss; Path=/; Secure")
     for wait in (0, 125):
         time.sleep(wait)
         browser.get(f"{FOREIGN}/ausloeser")

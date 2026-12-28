@@ -104,7 +104,7 @@ In Wirklichkeit gibt es Dutzende Labore und größere Netze. Das Muster bleibt d
 **Technikverwaltung ist eine Insel.** Hinein führt nur ein **Sprungrechner** (jump host): ein einzelner, streng gepflegter Rechner, an dem man sich mit persönlichem Konto und zweitem Faktor anmeldet. Von dort geht es weiter. Mit SSH ist das für die Berechtigten kein Umweg:
 
 ```console
-$ ssh -J sprung.hochschule.example admin@10.20.190.20
+$ ssh -J jump.university.example admin@10.20.190.20
 ```
 
 ### VLANs auf OpenBSD
@@ -112,7 +112,7 @@ $ ssh -J sprung.hochschule.example admin@10.20.190.20
 Ein **VLAN** (virtual LAN) ist ein getrenntes Netz, das sich ein Kabel mit anderen teilt. Jedes Paket trägt die Nummer seines VLANs. Diese Markierung (tag) regelt der Standard IEEE 802.1Q. Ein Anschluss für mehrere VLANs heißt am Switch *Trunk*, einer für ein einzelnes *Access Port*. So genügt der Firewall ein schneller Anschluss für alle Zonen. Für jede gibt es eine Datei, hier `/etc/hostname.vlan130`:
 
 ```text
-parent vio0 vnetid 130 description "Labor Physik"
+parent vio0 vnetid 130 description "Lab Physics"
 inet 10.20.130.1 255.255.255.0
 ```
 
@@ -136,73 +136,73 @@ Ein Institut kann damit den zentralen Rahmen enger machen, aber nie weiter.
 Das technische Mittel dafür sind Anker, die du aus Kapitel @running-pf kennst [3]. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
 
 ```text
-# --- Makros (Ausschnitt) ---
-verwaltung = "vlan110"
-studierende = "vlan120"
-physik     = "vlan130"
-informatik = "vlan140"
-server     = "vlan150"
-technik    = "vlan190"
-institute  = "{ vlan130 vlan140 }"
-vpn_besch  = "vlan200"
-vpn_stud   = "vlan210"
-nutzer     = "{ vlan110 vlan120 vlan130 vlan140 vlan200 vlan210 }"
-proxy      = "10.20.150.10"
-datenbank  = "10.20.160.10"
+# --- Macros (excerpt) ---
+administration = "vlan110"
+students       = "vlan120"
+physics        = "vlan130"
+informatics    = "vlan140"
+server         = "vlan150"
+management     = "vlan190"
+institutes     = "{ vlan130 vlan140 }"
+vpn_staff      = "vlan200"
+vpn_students   = "vlan210"
+users          = "{ vlan110 vlan120 vlan130 vlan140 vlan200 vlan210 }"
+proxy          = "10.20.150.10"
+database       = "10.20.160.10"
 
-table <kern>    const { 10.20.110.0/24, 10.20.160.0/24, 10.20.170.0/24, 10.20.190.0/24 }
-table <labore>  const { 10.20.130.0/24, 10.20.140.0/24 }
-table <gesperrt> persist
+table <core>    const { 10.20.110.0/24, 10.20.160.0/24, 10.20.170.0/24, 10.20.190.0/24 }
+table <labs>  const { 10.20.130.0/24, 10.20.140.0/24 }
+table <blocked> persist
 
 set block-policy drop
 set skip on lo
 block log all
 antispoof log quick for { vlan110 vlan120 vlan130 vlan140 vlan150 vlan160 vlan170 vlan180 vlan190 vlan200 vlan210 }
-block in log quick from <gesperrt>
+block in log quick from <blocked>
 
-# --- Stufe 1: zentrale Grenzen, beim Eingang ---
-# Kein Nutzernetz erreicht jemals den Kern
-block in log quick on $nutzer inet from any to <kern>
+# --- Stage 1: central borders, on the way in ---
+# No user network ever reaches the core
+block in log quick on $users inet from any to <core>
 
-# Anwendungen gibt es nur ueber den Webproxy
-pass in on $nutzer inet proto tcp to $proxy port 443                      # (10)
-pass in on $server inet proto tcp from $proxy to $datenbank port 5432     # (11)
+# Applications are available only through the web proxy
+pass in on $users inet proto tcp to $proxy port 443                  # (10)
+pass in on $server inet proto tcp from $proxy to $database port 5432 # (11)
 
-# Zwischen Laboren und vom Fernzugang der Beschaeftigten: grundsaetzlich
-# moeglich, das Zielinstitut entscheidet in Stufe 2
-pass in on { $informatik $vpn_besch } inet proto tcp to <labore>          # (12)
+# Between labs and from the remote access of the staff: possible
+# in principle, the target institute decides in stage 2
+pass in on { $informatics $vpn_staff } inet proto tcp to <labs>      # (12)
 
-# Technikverwaltung darf verwalten
-pass in on $technik inet proto tcp to any port 22                         # (13)
+# The management zone may administer
+pass in on $management inet proto tcp to any port 22                 # (13)
 
-# --- Stufe 2: Ausgang ---
+# --- Stage 2: on the way out ---
 pass out inet
-block out log on $institute inet
-pass out on $institute inet proto tcp from $technik:network to any port 22
-anchor "institut/physik"    out on $physik
-anchor "institut/informatik" out on $informatik
-load anchor "institut/physik"    from "/etc/pf.institut.physik"
-load anchor "institut/informatik" from "/etc/pf.institut.informatik"
+block out log on $institutes inet
+pass out on $institutes inet proto tcp from $management:network to any port 22
+anchor "institute/physics"    out on $physics
+anchor "institute/informatics" out on $informatics
+load anchor "institute/physics"    from "/etc/pf.institute.physics"
+load anchor "institute/informatics" from "/etc/pf.institute.informatics"
 ```
 
-Studierende tauchen in Regel 12 nicht auf, weder mit `$studierende` noch mit `$vpn_stud`. Für sie sind die Labore gesperrt, egal was ein Institut in seine Datei schreibt. Die Physik erlaubt in ihrer eigenen Datei, was sie braucht:
+Studierende tauchen in Regel 12 nicht auf, weder mit `$students` noch mit `$vpn_students`. Für sie sind die Labore gesperrt, egal was ein Institut in seine Datei schreibt. Die Physik erlaubt in ihrer eigenen Datei, was sie braucht:
 
 ```text
-# /etc/pf.institut.physik, zustaendig: Prof. Lind
-messrechner = "10.20.130.10"
-pass out inet proto tcp from 10.20.140.0/24 to $messrechner port 443  # (P1) Auswertung, bis 2027-03-31
+# /etc/pf.institute.physics, in charge: Prof. Lind
+instrument = "10.20.130.10"
+pass out inet proto tcp from 10.20.140.0/24 to $instrument port 443   # (P1) evaluation, until 2027-03-31
 ```
 
 Zwei Einzelheiten machen die Aufteilung sicher:
 
 - Die Sperre zum Kern steht mit `quick` *vor* allem anderen. Kein Anker kann sie überstimmen.
-- Die Anker werden nur für Pakete gelesen, die *zum eigenen Netz* hinausgehen (`out on $physik`). Die Physik kann in ihrer Datei schreiben, was sie will, es betrifft nur Verkehr in ihr eigenes Labor.
+- Die Anker werden nur für Pakete gelesen, die *zum eigenen Netz* hinausgehen (`out on $physics`). Die Physik kann in ihrer Datei schreiben, was sie will, es betrifft nur Verkehr in ihr eigenes Labor.
 
 Geprüft und geladen wird jeder Anker einzeln, ohne die übrigen zu berühren:
 
 ```console
-# pfctl -a institut/physik -nf /etc/pf.institut.physik
-# pfctl -a institut/physik -f /etc/pf.institut.physik
+# pfctl -a institute/physics -nf /etc/pf.institute.physics
+# pfctl -a institute/physics -f /etc/pf.institute.physics
 ```
 
 > **Dasselbe mit nftables: zwei Stufen.** Aus Ankern werden Ketten, und die Sperre zum Kern steht *vor* den Sprüngen:
@@ -211,20 +211,20 @@ Geprüft und geladen wird jeder Anker einzeln, ohne die übrigen zu berühren:
 >   chain forward {
 >     type filter hook forward priority filter; policy drop;
 >     ct state established,related accept
->     iifname $nutzer ip daddr @kern drop
->     iifname $nutzer ip daddr $proxy tcp dport 443 accept
->     iifname { "vlan130", "vlan140", "vlan200" } ip daddr @labore jump labore_ziel
+>     iifname $users ip daddr @core drop
+>     iifname $users ip daddr $proxy tcp dport 443 accept
+>     iifname { "vlan130", "vlan140", "vlan200" } ip daddr @labs jump labs_target
 >     iifname "vlan190" tcp dport 22 accept
 >   }
->   chain labore_ziel {
->     oifname "vlan130" jump physik
->     oifname "vlan140" jump informatik
+>   chain labs_target {
+>     oifname "vlan130" jump physics
+>     oifname "vlan140" jump informatics
 >   }
->   chain physik { }
->   chain informatik { }
+>   chain physics { }
+>   chain informatics { }
 > ```
 >
-> Das Institut ist für `physik` zuständig und kann damit nur Verkehr erlauben, der in sein eigenes Netz geht. Seine Datei beginnt mit `flush chain inet fw physik`. Prüfe vor dem Laden, dass sie keine andere Kette nennt, denn nftables würde das nicht verhindern. `pfctl -a` kann das von sich aus.
+> Das Institut ist für `physics` zuständig und kann damit nur Verkehr erlauben, der in sein eigenes Netz geht. Seine Datei beginnt mit `flush chain inet fw physics`. Prüfe vor dem Laden, dass sie keine andere Kette nennt, denn nftables würde das nicht verhindern. `pfctl -a` kann das von sich aus.
 
 Direkten Zugang zur Firewall braucht das Institut dafür nicht. Besser reicht es Änderungen über eine Versionsverwaltung ein. Eine zweite Person liest gegen, ein Skript prüft und lädt. So hast du Freigabe, Protokoll und Rückweg in einem.
 
@@ -269,20 +269,20 @@ inet 10.10.20.1 255.255.255.0
 In `pf.conf` genügen für das Gastnetz wenige Regeln:
 
 ```text
-gast  = "vlan20"
-table <intern> const { 10/8, 172.16/12, 192.168/16 }
+guest  = "vlan20"
+table <internal> const { 10/8, 172.16/12, 192.168/16 }
 
-pass in on $gast inet proto { tcp udp } to ($gast) port 53
-pass in on $gast inet proto udp from any port 68 to any port 67
-block in log quick on $gast inet from any to <intern>
-pass in on $gast inet proto tcp to any port { 80 443 }
-pass in on $gast inet proto udp to any port 443
+pass in on $guest inet proto { tcp udp } to ($guest) port 53
+pass in on $guest inet proto udp from any port 68 to any port 67
+block in log quick on $guest inet from any to <internal>
+pass in on $guest inet proto tcp to any port { 80 443 }
+pass in on $guest inet proto udp to any port 443
 ```
 
-Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel @setting-up-pf erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<intern>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
+Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel @setting-up-pf erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<internal>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
 
 ```text
-pass in quick on $gast inet proto { tcp udp } to ($gast) port 53
+pass in quick on $guest inet proto { tcp udp } to ($guest) port 53
 ```
 
 ### OpenBSD als Client und Zugangspunkt
@@ -290,8 +290,8 @@ pass in quick on $gast inet proto { tcp udp } to ($gast) port 53
 Um ein OpenBSD-Notebook mit einem WLAN zu verbinden, genügt eine Datei wie `/etc/hostname.iwx0`:
 
 ```text
-join "Buero" wpakey "ein-langes-und-zufaelliges-passwort"
-join "eduroam-gast"
+join "Office" wpakey "a-long-and-random-password"
+join "eduroam-guest"
 inet autoconf
 ```
 
@@ -343,7 +343,7 @@ Auch das ist eine Zone mit eigenen Regeln und gehört in den Plan.
 Eine Firewall für zehntausend Personen darf nicht ausfallen, auch nicht für Updates. In Kapitel @running-pf hast du CARP und pfsync kennengelernt. Für jede Zone gibt es eine gemeinsame Adresse, die als Gateway dient. Beide Geräte brauchen dafür eigene Adressen, zum Beispiel `.2` und `.3`, und teilen sich die `.1`. `/etc/hostname.carp130` auf dem ersten Gerät:
 
 ```text
-inet 10.20.130.1 255.255.255.0 10.20.130.255 vhid 130 carpdev vlan130 pass GEHEIMNIS advskew 0
+inet 10.20.130.1 255.255.255.0 10.20.130.255 vhid 130 carpdev vlan130 pass SECRET advskew 0
 ```
 
 Auf dem zweiten steht `advskew 100`. Ein eigenes Kabel zwischen beiden überträgt die Zustände, `/etc/hostname.pfsync0`:
@@ -361,7 +361,7 @@ pass quick on vlan inet proto carp keep state (no-sync)
 pass quick on vio3 inet proto pfsync keep state (no-sync)
 ```
 
-`vlan` steht hier für alle VLAN-Schnittstellen zusammen. Ohne die erste Zeile hört die Reserve die Meldungen der aktiven Firewall nicht. Dann halten sich *beide* für zuständig. Das `quick` ist nötig, weil sonst die spätere Sperre `block out log on $institute` auch die CARP-Meldungen in die Institutsnetze trifft. Prüfe nach dem Laden mit `ifconfig carp`, dass ein Gerät überall `MASTER` und das andere überall `BACKUP` zeigt.
+`vlan` steht hier für alle VLAN-Schnittstellen zusammen. Ohne die erste Zeile hört die Reserve die Meldungen der aktiven Firewall nicht. Dann halten sich *beide* für zuständig. Das `quick` ist nötig, weil sonst die spätere Sperre `block out log on $institutes` auch die CARP-Meldungen in die Institutsnetze trifft. Prüfe nach dem Laden mit `ifconfig carp`, dass ein Gerät überall `MASTER` und das andere überall `BACKUP` zeigt.
 
 Damit beim Ausfall einer einzelnen Schnittstelle *alle* Zonen gemeinsam wechseln, setzt man auf beiden `net.inet.carp.preempt=1`. Sonst kann ein Gerät für die eine und das andere für die andere Zone zuständig sein, und Antworten kommen an der falschen Firewall an.
 
@@ -376,27 +376,27 @@ Technisch ist das alles lösbar. Schwierig wird es am Dienstag um 14 Uhr, wenn e
 Ausnahmen wird es immer geben. Gefährlich werden sie, wenn sie bleiben. Eine **Ausnahme mit Ablaufdatum** (time-limited exception) hat immer fünf Angaben: Zweck, Person, Quelle und Ziel, Schutzmaßnahme, Ende. Trage das Ende so in die Regel ein, dass ein Programm es findet:
 
 ```text
-pass out inet proto tcp from 10.20.140.0/24 to $messrechner port 443  # (P1) Auswertung, bis 2027-03-31
+pass out inet proto tcp from 10.20.140.0/24 to $instrument port 443   # (P1) evaluation, until 2027-03-31
 ```
 
 Dieses kleine Skript meldet jede Nacht, was abgelaufen ist:
 
 ```sh
 #!/bin/sh
-# abgelaufen.sh: zeigt befristete Regeln, deren Datum ueberschritten ist
-heute=$(date +%Y-%m-%d)
+# expired.sh: shows temporary rules whose date has passed
+today=$(date +%Y-%m-%d)
 for f in "$@"; do
-    awk -v heute="$heute" -v datei="$f" '
-        match($0, /bis [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) {
-            datum = substr($0, RSTART + 4, 10)
-            if (datum < heute)
-                print datei ":" FNR ": abgelaufen am " datum ": " $0
+    awk -v today="$today" -v file="$f" '
+        match($0, /until [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) {
+            date = substr($0, RSTART + 6, 10)
+            if (date < today)
+                print file ":" FNR ": expired on " date ": " $0
         }' "$f"
 done
 ```
 
 ```console
-# sh abgelaufen.sh /etc/pf.conf /etc/pf.institut.*
+# sh expired.sh /etc/pf.conf /etc/pf.institute.*
 ```
 
 Eine Verlängerung ist erlaubt, muss aber beantragt werden. Schon dieser kleine Aufwand lässt die meisten Ausnahmen von selbst verschwinden. Genau solche Reste haben in Abschnitt @six-days-in-february den Weg geebnet.

@@ -8,7 +8,7 @@
 
 ## „Haben wir das je ausprobiert?“ {#have-we-ever-tried-that}
 
-Das Planungsbüro hat ein gutes Jahr hinter sich. Die Firewall steht, die Protokolle laufen auf `wacht` zusammen, sechs Alarme sind eingerichtet. Jonas stellt der Chefin den Stand vor. Sie hört zu und fragt: „Und wenn morgen jemand über den Webserver hereinkommt, was passiert dann?“
+Das Planungsbüro hat ein gutes Jahr hinter sich. Die Firewall steht, die Protokolle laufen auf `loghost` zusammen, sechs Alarme sind eingerichtet. Jonas stellt der Chefin den Stand vor. Sie hört zu und fragt: „Und wenn morgen jemand über den Webserver hereinkommt, was passiert dann?“
 
 „Die Firewall sperrt den Weg ins LAN, und ich bekomme einen Alarm.“
 
@@ -117,7 +117,7 @@ Verwechsle die Karte nicht mit einer Aufgabenliste. Niemand deckt alle Techniken
 
 **Was schützt:** Am besten gibt es nichts zu raten. Mit `PasswordAuthentication no` (Kapitel @keys-and-certificates und @hardening-servers) nimmt SSH keine Passwörter an. Wo sie nötig sind, helfen ein zweiter Faktor und die Verbindungsgrenze mit `overload` (Abschnitt @acting-tables-and-limits).
 
-**Was du belegen solltest:** Der Server bietet keine Anmeldung mit Passwort an. Ein einzelner Fehlversuch erscheint auf `wacht`. Die Tabelle `<rateversuche>` wirkt, und Einträge verfallen wieder.
+**Was du belegen solltest:** Der Server bietet keine Anmeldung mit Passwort an. Ein einzelner Fehlversuch erscheint auf `loghost`. Die Tabelle `<guessers>` wirkt, und Einträge verfallen wieder.
 
 ### Szenario 2: Eine bekannte Schwachstelle wird ausgenutzt
 
@@ -158,7 +158,7 @@ Jede Prüfung läuft gleich ab:
 3. **Gegenprobe vorher:** Das Erlaubte funktioniert.
 4. **Verhalten auslösen,** einmal, mit notierter Uhrzeit.
 5. **Schutz ablesen:** Was meldet der Absender, was die Firewall?
-6. **Erkennung ablesen:** Steht es auf `wacht`? Kam der Alarm an, wann und bei wem?
+6. **Erkennung ablesen:** Steht es auf `loghost`? Kam der Alarm an, wann und bei wem?
 7. **Gegenprobe nachher:** Das Erlaubte funktioniert noch.
 8. **Aufräumen:** Tabellen leeren, Testkonten entfernen, Sicherungspunkt zurückspielen. Kopiere vorher die Protokolle, sonst verschwinden sie mit.
 
@@ -178,7 +178,7 @@ Geh die Kette aus Abbildung @log-paths vom Ereignis zum Menschen ab und suche da
 | Frage | Häufige Ursache |
 |---|---|
 | Wurde es aufgezeichnet? | Der Regel fehlt das Wort `log` |
-| Kam es auf `wacht` an? | Weiterleitung gesperrt oder nicht gestartet |
+| Kam es auf `loghost` an? | Weiterleitung gesperrt oder nicht gestartet |
 | Hat die Regel angeschlagen? | Schwelle zu hoch, Sensor am falschen Platz |
 | Ging eine Nachricht hinaus? | Regel schreibt nur in eine Datei |
 | Hat sie jemand gelesen? | Sammelpostfach, Urlaub ohne Vertretung |
@@ -192,13 +192,13 @@ Ein Test ohne Bericht hat nicht stattgefunden. Er hat zwei Leser: Die Leitung wi
 ```text
 Fund 2: Sperre wirkt, Alarm bleibt aus
 
-Behauptung:   Verbindungen von web nach admin werden gesperrt,
+Behauptung:   Verbindungen von web nach admin werden blocked,
               und Jonas erfährt es innerhalb von fünf Minuten.
 Technik:      T1021 Remote Services (ATT&CK v20.1)
 Durchgeführt: 12.01.2027, 14:05 UTC, von web (10.10.30.10)
 Ergebnis:     Schutz belegt. Erkennung widerlegt.
 Beleg:        pflog auf fw zeigt die Sperre um 14:05.
-              Auf wacht kein Eintrag bis 14:30.
+              Auf loghost kein Eintrag bis 14:30.
 Ursache:      Die Weiterleitung des pflog (Abschnitt @from-the-alarm-to-the-human) fehlt
               seit der Neuinstallation von fw im Dezember.
 Bedeutung:    Ein übernommener Webserver bliebe unbemerkt.
@@ -223,10 +223,10 @@ Du belegst oder widerlegst die Behauptung aus Abschnitt @the-plan-fits-on-one-pa
 **Teil B: Prüfen (45 Minuten).** Lege Sicherungspunkte an. Beobachte auf `fw` das Protokoll mit `tcpdump -n -e -ttt -i pflog0`. Löse dann auf `web` *einen* Verbindungsversuch aus, wie in der Lösung zu Übung @exercise-an-alarm-that-hits:
 
 ```console
-$ date -u; nc -z -w 1 10.10.10.10 22; echo "Ergebnis: $?"
+$ date -u; nc -z -w 1 10.10.10.10 22; echo "Result: $?"
 ```
 
-Halte fest: Was meldet `web`? Was steht im pflog? Was kommt auf `wacht` an, und wann erfährt es ein Mensch?
+Halte fest: Was meldet `web`? Was steht im pflog? Was kommt auf `loghost` an, und wann erfährt es ein Mensch?
 
 **Teil C: Lücken finden (30 Minuten).** Zeichne Abbildung @attack-chain für dein eigenes Netz. Trage in jedes Feld ein, was du hast, und das Datum des letzten Nachweises. Markiere leere Felder und solche ohne Datum.
 

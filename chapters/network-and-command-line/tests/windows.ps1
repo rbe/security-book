@@ -6,7 +6,7 @@ foreach ($row in Rows '| Windows |' | Where-Object { $_[1] -like 'Get-*' }) {
     Has $row[1] '\S' ([scriptblock]::Create($row[1]))
 }
 foreach ($row in Rows '| ' | Where-Object { $_.Count -eq 5 -and $_[2] -match '^[A-Z][a-z]+-' }) {
-    Has "$($row[0]): $($row[2])" '\S' ([scriptblock]::Create($row[2].Replace('NAME', 'www.example.org').Replace('ADRESSE', '127.0.0.1')))
+    Has "$($row[0]): $($row[2])" '\S' ([scriptblock]::Create($row[2].Replace('NAME', 'www.example.org').Replace('ADDRESS', '127.0.0.1')))
 }
 Has 'the list with programs' 'svchost' ([scriptblock]::Create((Commands 'Select-Object LocalAddress, LocalPort')))
 

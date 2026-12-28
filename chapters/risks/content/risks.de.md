@@ -20,7 +20,7 @@ Sicherheit ist deshalb kein Zustand, den man einmal herstellt, und kein Gerät, 
 
 Dieses Kapitel liefert das Handwerkszeug für den ersten Schritt, das Einschätzen. Technik kommt darin kaum vor. Das ist Absicht: Wer nicht weiß, was er wovor schützen will, kann auch mit den besten Werkzeugen der folgenden Kapitel nur raten.
 
-## Was geschützt werden soll: die Schutzziele {#what-to-protect-the-security-goals}
+## Was geschützt werden soll: die Schutzziele {#what-to-protect-the-security-objectives}
 
 „Unsere Daten sollen sicher sein“ klingt vernünftig, lässt sich aber nicht prüfen. Sicher wovor? Vor fremden Augen, vor Veränderung, vor Verlust? Die **Schutzziele** (security objectives) zerlegen den Wunsch in Eigenschaften, über die man reden kann.
 
@@ -305,7 +305,7 @@ Mehr Verfahren braucht ein kleines Büro nicht. Verlangt ein Auftraggeber eine a
 
 Vorlage:
 
-```markdown
+```text
 | Nr. | Risiko | Häufigkeit | Schaden | Einstufung | Maßnahme | Nachweis | Prüfung am |
 |-----|--------|------------|---------|--------|----------|----------|------------|
 | 1   |        |            |         |        |          |          |            |

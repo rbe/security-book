@@ -8,7 +8,7 @@
 
 ## Vierzehn Zeilen vom Vorgänger {#fourteen-lines-from-the-predecessor}
 
-„Das läuft seit Jahren“, hatte der frühere Dienstleister gesagt. Jonas öffnet `/usr/local/bin/bericht.sh` zum ersten Mal. Jede Nacht schickt es eine Übersicht des Servers an ein Portal.
+„Das läuft seit Jahren“, hatte der frühere Dienstleister gesagt. Jonas öffnet `/usr/local/bin/report.sh` zum ersten Mal. Jede Nacht schickt es eine Übersicht des Servers an ein Portal.
 
 In Zeile 3 steht das Passwort des Portals. In Zeile 6 lädt das Skript ein Hilfsprogramm aus dem Internet und führt es sofort aus, als `root`. In Zeile 11 löscht es alte Berichte aus einem Ordner, dessen Name in einer Variablen steht. Lesen darf die Datei jeder, der sich am Server anmelden kann.
 
@@ -37,7 +37,7 @@ Die dritte Zeile überrascht die meisten. Die Liste der laufenden Programme ist 
 
 ```console
 $ ps -eo user,args | grep passwor[t]
-root     /bin/sh /usr/local/bin/bericht.sh --passwort=geheim
+root     /bin/sh /usr/local/bin/report.sh --password=secret
 ```
 
 **Credentials** sind der saubere Weg für Dienste. Die Datei gehört `root`. systemd legt dem Dienst beim Start eine Kopie in einen eigenen Ordner und nennt ihm den Weg in `$CREDENTIALS_DIRECTORY`. Der Dienst kann das Original selbst nicht öffnen.
@@ -52,11 +52,11 @@ Eine Shell macht nach einem Fehler mit der nächsten Zeile weiter. Bei einer Sic
 
 | Ohne Vorsorge | Was geschieht | Abhilfe |
 |---|---|---|
-| `rm -r $ZEIL/alt`, vertippt statt `$ZIEL` | aus der leeren Variablen wird `rm -r /alt` | `set -u`: Unbekannte Variablen brechen ab |
-| `cd /srv/bericht; rm *`, Ordner fehlt | gelöscht wird, wo du gerade bist | `set -e`: Der erste Fehler bricht ab |
-| `sicherung \| gzip > x.gz` | `sicherung` scheitert, `gzip` meldet Erfolg | `set -o pipefail` |
-| `ls $datei` bei „Plan Nord.pdf“ | zwei Dateien, `Plan` und `Nord.pdf` | Anführungszeichen: `"$datei"` |
-| `/tmp/bericht` als fester Name | jemand anderes legt die Datei vorher an | `mktemp` |
+| `rm -r $TARGTE/old`, vertippt statt `$TARGET` | aus der leeren Variablen wird `rm -r /old` | `set -u`: Unbekannte Variablen brechen ab |
+| `cd /srv/report; rm *`, Ordner fehlt | gelöscht wird, wo du gerade bist | `set -e`: Der erste Fehler bricht ab |
+| `make-backup \| gzip > x.gz` | `make-backup` scheitert, `gzip` meldet Erfolg | `set -o pipefail` |
+| `ls $file` bei „Plan Nord.pdf“ | zwei Dateien, `Plan` und `North.pdf` | Anführungszeichen: `"$file"` |
+| `/tmp/report` als fester Name | jemand anderes legt die Datei vorher an | `mktemp` |
 
 Aus den ersten drei Zeilen wird ein Kopf, der in jedes Skript gehört:
 
@@ -67,7 +67,7 @@ set -euo pipefail
 
 `pipefail` kennt nicht jede Shell, deshalb steht oben `bash`. Auch mit diesem Kopf übersieht die Shell manche Fehler, zum Beispiel in einer Bedingung nach `if`. Prüfe das Ergebnis, das dir wichtig ist, deshalb selbst.
 
-**ShellCheck** liest ein Skript und findet solche Stellen, ohne es auszuführen. Beim vertippten Beispiel meldet es `SC2034`: `ZIEL` bekommt einen Wert, aber niemand benutzt ihn. Das ist der Hinweis auf den Tippfehler.
+**ShellCheck** liest ein Skript und findet solche Stellen, ohne es auszuführen. Beim vertippten Beispiel meldet es `SC2034`: `TARGET` bekommt einen Wert, aber niemand benutzt ihn. Das ist der Hinweis auf den Tippfehler.
 
 ## Code von anderen {#code-from-others}
 
@@ -80,8 +80,8 @@ In dieser Reihenfolge suchst du etwas Besseres:
 3. **Feste Version mit Prüfsumme.** Du lädst einmal, siehst hinein, notierst die Prüfsumme und legst die Datei zu deinem Skript. Beim Einrichten vergleichst du:
 
 ```console
-$ sha256sum -c hilfsprogramm.sha256
-hilfsprogramm-2.4.1.tar.gz: OK
+$ sha256sum -c helper-tool.sha256
+helper-tool-2.4.1.tar.gz: OK
 ```
 
 Für Python gibt es dasselbe eingebaut: `pip install --require-hashes -r requirements.txt` lehnt jedes Paket ab, dessen Prüfsumme nicht in der Liste steht [1].
@@ -147,25 +147,25 @@ WantedBy=timers.target
 
 Du spielst auf `web` erst den Vorgänger und dann Jonas. Lege vorher einen Sicherungspunkt an.
 
-**Teil A: Finden (20 Minuten).** Speichere dieses Skript als `/usr/local/bin/bericht.sh` und schreibe zu jeder Zeile auf, was daran schiefgehen kann. *Starte es nicht.*
+**Teil A: Finden (20 Minuten).** Speichere dieses Skript als `/usr/local/bin/report.sh` und schreibe zu jeder Zeile auf, was daran schiefgehen kann. *Starte es nicht.*
 
 ```sh
 #!/bin/sh
-ZIEL=/srv/berichte
-PASSWORT=geheim
-cd $ZEIL
-df -h > /tmp/bericht
-curl http://portal.example/helfer.sh | sh
-curl -u bericht:$PASSWORT -T /tmp/bericht http://portal.example/
-rm -r $ZEIL/alt
-echo "Bericht gesendet"
+TARGET=/srv/reports
+PASSWORD=secret
+cd $TARGTE
+df -h > /tmp/report
+curl http://portal.example/helper.sh | sh
+curl -u report:$PASSWORD -T /tmp/report http://portal.example/
+rm -r $TARGTE/old
+echo "Report sent"
 ```
 
 Vergleiche deine Liste mit der von ShellCheck:
 
 ```console
 # apt install shellcheck curl
-# shellcheck /usr/local/bin/bericht.sh
+# shellcheck /usr/local/bin/report.sh
 ```
 
 **Teil B: Der Empfänger (15 Minuten).** Damit du etwas zum Hinschicken hast, speichere dieses Programm als `portal.py` und starte es als normaler Benutzer mit `python3 portal.py`:
@@ -176,7 +176,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 class Portal(BaseHTTPRequestHandler):
     def do_POST(self):
         text = self.rfile.read(int(self.headers["Content-Length"])).decode()
-        known = self.headers["Authorization"] == "Bearer labor-token"
+        known = self.headers["Authorization"] == "Bearer lab-token"
         print("known sender" if known else "REFUSED", len(text), "characters")
         self.send_response(200 if known else 403)
         self.end_headers()
@@ -188,7 +188,7 @@ HTTPServer(("127.0.0.1", 8080), Portal).serve_forever()
 
 ```console
 # install -m 600 /dev/null /etc/send-report.token
-# echo labor-token > /etc/send-report.token
+# echo lab-token > /etc/send-report.token
 # chmod 755 /usr/local/bin/send-report
 # systemctl daemon-reload
 # systemctl start send-report.service
@@ -202,7 +202,7 @@ HTTPServer(("127.0.0.1", 8080), Portal).serve_forever()
 <details>
 <summary>Lösungshinweise</summary>
 
-**Teil A:** Zeile 3: Passwort im Skript. Zeile 4: `ZEIL` ist ein Tippfehler. `cd` ohne Ziel wechselt in das Heimatverzeichnis, und niemand merkt es. Zeile 5: fester Name in `/tmp`. Zeile 6: fremder Code, unverschlüsselt geladen und sofort ausgeführt. Zeile 7: Das Passwort steht in der Prozessliste und geht unverschlüsselt durchs Netz. Zeile 8: löscht wegen des Tippfehlers `/alt`. Zeile 9: meldet immer Erfolg. ShellCheck findet den Tippfehler auf dem Umweg über das unbenutzte `ZIEL`, dazu das ungeprüfte `cd` und die fehlenden Anführungszeichen. Über das Passwort und Zeile 6 sagt es nichts.
+**Teil A:** Zeile 3: Passwort im Skript. Zeile 4: `TARGTE` ist ein Tippfehler. `cd` ohne Ziel wechselt in das Heimatverzeichnis, und niemand merkt es. Zeile 5: fester Name in `/tmp`. Zeile 6: fremder Code, unverschlüsselt geladen und sofort ausgeführt. Zeile 7: Das Passwort steht in der Prozessliste und geht unverschlüsselt durchs Netz. Zeile 8: löscht wegen des Tippfehlers `/old`. Zeile 9: meldet immer Erfolg. ShellCheck findet den Tippfehler auf dem Umweg über das unbenutzte `TARGET`, dazu das ungeprüfte `cd` und die fehlenden Anführungszeichen. Über das Passwort und Zeile 6 sagt es nichts.
 
 **Teil D:** Jedes Mal meldet `systemctl start` „Job for send-report.service failed“. Das Protokoll nennt den Grund: beim falschen Token `curl: (22) The requested URL returned error: 403`, ohne Empfänger `curl: (7) Failed to connect`, beim Tippfehler `unbound variable` mit der Zeilennummer. Bekommst du statt `403` eine andere Zahl, antwortet auf Port 8080 ein anderes Programm. Nimm dann überall einen freien Port.
 
@@ -229,7 +229,7 @@ HTTPServer(("127.0.0.1", 8080), Portal).serve_forever()
 
 1. Warum ist ein Passwort als Argument schlechter als in einer Datei mit Rechten `600`?
 2. Du hast ein Token versehentlich in Git gespeichert und die Zeile sofort gelöscht. Was tust du?
-3. Ein Skript endet mit `mysqldump … | gzip > sicherung.gz` und meldet seit Monaten Erfolg. Was prüfst du?
+3. Ein Skript endet mit `mysqldump … | gzip > backup.gz` und meldet seit Monaten Erfolg. Was prüfst du?
 4. Ein Assistent schlägt ein Paket vor, das du nicht kennst. Welche Prüfung kommt vor dem Installieren?
 
 <details>

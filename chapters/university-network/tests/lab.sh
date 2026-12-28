@@ -9,7 +9,7 @@ start_fw clients
 echo "--- VLANs and the flat network"
 zones="110 120 130 140 150 160 170 180 190 200 210"
 for zone in $zones; do
-    block 'parent vio0 vnetid 130' | sed "s/130/$zone/g; s/Labor Physik/Zone $zone/" | put fw "/etc/hostname.vlan$zone"
+    block 'parent vio0 vnetid 130' | sed "s/130/$zone/g; s/Lab Physics/Zone $zone/" | put fw "/etc/hostname.vlan$zone"
     fw sh -c "chmod 640 /etc/hostname.vlan$zone; sh /etc/netstart vlan$zone"
 done
 fw ifconfig vio0 up
@@ -28,9 +28,9 @@ done < <(targets)
 
 echo "--- The rule set"
 fw pfctl -q -e
-block 'messrechner = "10.20.130.10"' | put fw /etc/pf.institut.physik
-echo 'pass out inet proto tcp from any to 10.20.140.10 port 22' | put fw /etc/pf.institut.informatik
-block '# --- Makros (Ausschnitt) ---' > campus.conf
+block 'instrument = "10.20.130.10"' | put fw /etc/pf.institute.physics
+echo 'pass out inet proto tcp from any to 10.20.140.10 port 22' | put fw /etc/pf.institute.informatics
+block '# --- Macros (excerpt) ---' > campus.conf
 rules "the rule set as printed" < campus.conf
 while IFS='|' read -r zone flat zoned; do
     for number in 22 443 5432; do
@@ -51,27 +51,27 @@ is "administration never reaches the labs" filtered port 110 10.20.140.10 22
 is "rule 13: technical administration" open port 190 10.20.130.10 22
 
 echo "--- Exercise, part D: physics wants to let everybody in"
-echo 'pass out quick inet from any to any' | put fw /etc/pf.institut.physik
-has "the anchor is loaded on its own" . fw sh -c "$(commands 'pfctl -a institut/physik -nf'); echo done"
+echo 'pass out quick inet from any to any' | put fw /etc/pf.institute.physics
+has "the anchor is loaded on its own" . fw sh -c "$(commands 'pfctl -a institute/physics -nf'); echo done"
 is "students stay outside" filtered port 120 10.20.130.10 443
 is "students in the VPN stay outside" filtered port 210 10.20.130.10 443
 is "VPN of staff now gets in" open port 200 10.20.130.10 443
 is "computer science is not affected" filtered port 130 10.20.140.10 443
 
 echo "--- Expired rules"
-block '# abgelaufen.sh' | put fw /root/abgelaufen.sh
-{ block 'messrechner = "10.20.130.10"'; echo 'pass out proto tcp to port 80 # (P0) Test, bis 2020-01-31'; } | put fw /etc/pf.institut.physik
+block '# expired.sh' | put fw /root/expired.sh
+{ block 'instrument = "10.20.130.10"'; echo 'pass out proto tcp to port 80 # (P0) Test, until 2020-01-31'; } | put fw /etc/pf.institute.physics
 is "the script finds only the expired rule" \
-    "/etc/pf.institut.physik:4: abgelaufen am 2020-01-31: pass out proto tcp to port 80 # (P0) Test, bis 2020-01-31" \
-    fw sh -c "$(commands 'sh abgelaufen.sh')"
+    "/etc/pf.institute.physics:4: expired on 2020-01-31: pass out proto tcp to port 80 # (P0) Test, until 2020-01-31" \
+    fw sh -c "$(commands 'sh expired.sh')"
 
 echo "--- Two firewalls"
 start_fw fw2
 secret=$(openssl rand -hex 12)
 pair() {  # pair MACHINE LAST_NUMBER ADVSKEW
     for zone in $zones; do
-        block 'carpdev vlan130' | sed "s/130/$zone/g; s/GEHEIMNIS/$secret/; s/advskew 0/advskew $3/" | put "$1" "/etc/hostname.carp$zone"
-        { block 'parent vio0 vnetid 130' | sed "s/130/$zone/g; s/Labor Physik/Zone $zone/; s/10.20.$zone.1 /10.20.$zone.$2 /"; } |
+        block 'carpdev vlan130' | sed "s/130/$zone/g; s/SECRET/$secret/; s/advskew 0/advskew $3/" | put "$1" "/etc/hostname.carp$zone"
+        { block 'parent vio0 vnetid 130' | sed "s/130/$zone/g; s/Lab Physics/Zone $zone/; s/10.20.$zone.1 /10.20.$zone.$2 /"; } |
             put "$1" "/etc/hostname.vlan$zone"
     done
     block 'syncdev vio3 up' | put "$1" /etc/hostname.pfsync0
@@ -89,10 +89,10 @@ END
 }
 block 'pass quick on vlan inet proto carp' > carp.lines
 awk '{ print } /^antispoof/ { while ((getline line < "carp.lines") > 0) print line }' campus.conf > pair.conf
-block 'messrechner = "10.20.130.10"' > physics
+block 'instrument = "10.20.130.10"' > physics
 for name in fw fw2; do
-    put $name /etc/pf.institut.physik < physics
-    echo 'pass out inet proto tcp from any to 10.20.140.10 port 22' | put $name /etc/pf.institut.informatik
+    put $name /etc/pf.institute.physics < physics
+    echo 'pass out inet proto tcp from any to 10.20.140.10 port 22' | put $name /etc/pf.institute.informatics
     put $name /etc/pf.conf < pair.conf
 done
 pair fw 2 0

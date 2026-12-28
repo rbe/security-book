@@ -21,10 +21,10 @@ Bei Kryptografie denken die meisten an Geheimhaltung. In der Praxis sind die bei
 Eine **Hashfunktion** (hash function) macht aus beliebig vielen Daten eine kurze Zeichenfolge fester Länge. Dieselben Daten ergeben immer dasselbe Ergebnis. Ändert sich ein einziges Zeichen, sieht das Ergebnis völlig anders aus:
 
 ```console
-$ echo 'Rechnung: 100 Euro' | sha256sum
-722ab7086a570d259a6d9ce3f1b5c056391c1ac1719bd75f2162ec97b8230343  -
-$ echo 'Rechnung: 900 Euro' | sha256sum
-08d3537c1fb5b7121708b503fc034e48b97394f67a8f29c119aaf8bcacc9424e  -
+$ echo 'Invoice: 100 Euro' | sha256sum
+b9f212ed0bae6de44b880daa9f90f8b7afea8349070802afcccd628996695db0  -
+$ echo 'Invoice: 900 Euro' | sha256sum
+6e60a454d0a6130db598f76af862dd4b52cfaa39d3a71092abcfeb1a21dad320  -
 ```
 
 Aus dem Hash lassen sich die Daten nicht zurückrechnen, und es gelingt praktisch nicht, zwei verschiedene Eingaben mit demselben Ergebnis zu finden. Verwende SHA-256 oder neuer. Die älteren Verfahren MD5 und SHA-1 gelten als gebrochen und taugen höchstens noch, um zufällige Übertragungsfehler zu erkennen.
@@ -35,10 +35,10 @@ Das Werkzeug dafür bringt jedes System mit, nur unter anderem Namen:
 
 | System | Prüfsumme einer Datei |
 |---|---|
-| Linux | `sha256sum DATEI` |
-| macOS | `shasum -a 256 DATEI` |
-| Windows | `Get-FileHash DATEI` |
-| OpenBSD | `sha256 DATEI` |
+| Linux | `sha256sum FILE` |
+| macOS | `shasum -a 256 FILE` |
+| Windows | `Get-FileHash FILE` |
+| OpenBSD | `sha256 FILE` |
 
 ### Symmetrische Verschlüsselung: ein Schlüssel für beide
 
@@ -60,15 +60,15 @@ OpenBSD liefert dafür das kleine Programm `signify` [1]. Auf Debian heißt es `
 
 ```console
 $ signify -G -p jonas.pub -s jonas.sec
-$ signify -S -s jonas.sec -m rechnung.txt
-$ signify -V -p jonas.pub -m rechnung.txt
+$ signify -S -s jonas.sec -m invoice.txt
+$ signify -V -p jonas.pub -m invoice.txt
 Signature Verified
 ```
 
-`-G` erzeugt das Schlüsselpaar, `-S` unterschreibt und legt `rechnung.txt.sig` an, `-V` prüft. Ändere jetzt ein Zeichen in der Datei und prüfe erneut:
+`-G` erzeugt das Schlüsselpaar, `-S` unterschreibt und legt `invoice.txt.sig` an, `-V` prüft. Ändere jetzt ein Zeichen in der Datei und prüfe erneut:
 
 ```console
-$ signify -V -p jonas.pub -m rechnung.txt
+$ signify -V -p jonas.pub -m invoice.txt
 signify: signature verification failed
 ```
 
@@ -141,12 +141,12 @@ $ openssl s_client -connect www.openbsd.org:443 -servername www.openbsd.org </de
 Der erste Teil baut die Verbindung auf, der zweite zerlegt das Zertifikat. Wer lieber klickt, findet dieselben Angaben im Browser hinter dem Symbol links neben der Adresse. Viele Geräte im Büro stellen sich ihr Zertifikat selbst aus. Für einen Netzwerkspeicher sieht das Ergebnis dann so aus:
 
 ```console
-subject=CN=nas.buero.example
-issuer=CN=nas.buero.example
+subject=CN=nas.office.example
+issuer=CN=nas.office.example
 notBefore=Dec 25 11:02:35 2026 GMT
 notAfter=Dec 25 11:02:35 2027 GMT
 X509v3 Subject Alternative Name:
-    DNS:nas.buero.example, IP Address:192.168.10.11
+    DNS:nas.office.example, IP Address:192.168.10.11
 ```
 
 So liest du die Ausgabe:
@@ -186,11 +186,11 @@ Auf Debian heißt das Paket `gnupg`, auf OpenBSD ebenfalls (`pkg_add gnupg`), au
 ### Ein Schlüsselpaar anlegen
 
 ```console
-$ gpg --quick-generate-key "Jonas <jonas@buero.example>" default default 2y
+$ gpg --quick-generate-key "Jonas <jonas@office.example>" default default 2y
 $ gpg --list-keys
 pub   ed25519 2026-12-22 [SC] [expires: 2028-12-21]
       D7CB35833AAE5932BBB06F9009462D9E50DD28E3
-uid           [ultimate] Jonas <jonas@buero.example>
+uid           [ultimate] Jonas <jonas@office.example>
 sub   cv25519 2026-12-22 [E]
 ```
 
@@ -204,8 +204,8 @@ Anna bekommt Jonas' öffentlichen Schlüssel, spielt ihn ein und prüft eine sig
 
 ```console
 $ gpg --import jonas.asc
-$ gpg --verify rechnung.txt.asc rechnung.txt
-gpg: Good signature from "Jonas <jonas@buero.example>" [unknown]
+$ gpg --verify invoice.txt.asc invoice.txt
+gpg: Good signature from "Jonas <jonas@office.example>" [unknown]
 gpg: WARNING: This key is not certified with a trusted signature!
 gpg:          There is no indication that the signature belongs to the owner.
 ```
@@ -216,8 +216,8 @@ Anna ruft Jonas unter der Nummer an, die sie schon kennt, und lässt sich den Fi
 
 ```console
 $ gpg --quick-lsign-key D7CB35833AAE5932BBB06F9009462D9E50DD28E3
-$ gpg --verify rechnung.txt.asc rechnung.txt
-gpg: Good signature from "Jonas <jonas@buero.example>" [full]
+$ gpg --verify invoice.txt.asc invoice.txt
+gpg: Good signature from "Jonas <jonas@office.example>" [full]
 ```
 
 Aus `unknown` ist `full` geworden, die Warnung ist weg. Der Buchstabe `l` im Befehl steht für *lokal*: Annas Bestätigung gilt nur auf ihrem Rechner. Ist die Datei verändert, meldet GPG in beiden Fällen `BAD signature`.
@@ -225,8 +225,8 @@ Aus `unknown` ist `full` geworden, die Warnung ist weg. Der Buchstabe `l` im Bef
 ### Verschlüsseln und entschlüsseln
 
 ```console
-$ gpg --armor --encrypt --sign -r anna@buero.example rechnung.txt
-$ gpg --decrypt rechnung.txt.asc
+$ gpg --armor --encrypt --sign -r anna@office.example invoice.txt
+$ gpg --decrypt invoice.txt.asc
 ```
 
 `-r` nennt die Empfängerin. Lesen kann die Datei danach nur sie, auch Jonas selbst nicht mehr. Soll er es können, nennt er sich als zweiten Empfänger. `--armor` erzeugt reinen Text, der sich in eine E-Mail einfügen lässt.
@@ -315,7 +315,7 @@ Kryptografie ist selten das schwächste Glied. Angreifer knacken sie nicht, sie 
 
 ## Übung: Echt oder nicht?
 
-**Teil A: Ein Download auf dem Prüfstand (15 Minuten).** Lade ein Programm herunter, das du ohnehin brauchst und dessen Hersteller eine SHA-256-Prüfsumme angibt. Berechne sie mit dem Befehl für dein System und vergleiche. Mach dann die Gegenprobe: Kopiere die Datei, hänge ein Zeichen an und berechne die Prüfsumme der Kopie. Auf Linux und macOS geht das mit `echo x >> KOPIE`, auf Windows mit `Add-Content KOPIE x`. Lösche die Kopie danach. Woher stammte die Prüfsumme, und wogegen schützt sie also?
+**Teil A: Ein Download auf dem Prüfstand (15 Minuten).** Lade ein Programm herunter, das du ohnehin brauchst und dessen Hersteller eine SHA-256-Prüfsumme angibt. Berechne sie mit dem Befehl für dein System und vergleiche. Mach dann die Gegenprobe: Kopiere die Datei, hänge ein Zeichen an und berechne die Prüfsumme der Kopie. Auf Linux und macOS geht das mit `echo x >> COPY`, auf Windows mit `Add-Content COPY x`. Lösche die Kopie danach. Woher stammte die Prüfsumme, und wogegen schützt sie also?
 
 **Teil B: Zwei Zertifikate (15 Minuten).** Untersuche von deinem eigenen Rechner aus das Zertifikat deiner Bank oder Hochschule, im Browser oder mit `openssl`. Wer hat es ausgestellt, wie lange gilt es noch, für welche Namen? Du rufst dabei nur öffentliche Angaben ab, so wie es jeder Browser tut. Öffne danach die Oberfläche deines Routers oder Druckers mit `https://` und der *Adresse* statt eines Namens. Welche der vier Prüfungen aus Abschnitt @tls-how-does-the-browser-know-who-it-is-talking-to scheitern?
 
@@ -323,14 +323,14 @@ Kryptografie ist selten das schwächste Glied. Angreifer knacken sie nicht, sie 
 
 ```console
 $ mkdir -m 700 gpg-jonas gpg-anna
-$ gpg --homedir gpg-jonas --quick-generate-key "Jonas <jonas@buero.example>" default default 1m
-$ gpg --homedir gpg-anna --quick-generate-key "Anna <anna@buero.example>" default default 1m
+$ gpg --homedir gpg-jonas --quick-generate-key "Jonas <jonas@office.example>" default default 1m
+$ gpg --homedir gpg-anna --quick-generate-key "Anna <anna@office.example>" default default 1m
 $ gpg --homedir gpg-jonas --armor --export > jonas.asc
-$ gpg --homedir gpg-jonas --armor --detach-sign rechnung.txt
+$ gpg --homedir gpg-jonas --armor --detach-sign invoice.txt
 $ gpg --homedir gpg-anna --import jonas.asc
 ```
 
-Schreibe vorher selbst eine kurze `rechnung.txt`. Prüfe sie dann als Anna mit `gpg --homedir gpg-anna --verify rechnung.txt.asc rechnung.txt` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, nach `--quick-lsign-key` und nachdem du ein Zeichen in der Datei geändert hast. Lösche beide Ordner am Ende.
+Schreibe vorher selbst eine kurze `invoice.txt`. Prüfe sie dann als Anna mit `gpg --homedir gpg-anna --verify invoice.txt.asc invoice.txt` in drei Zuständen: vor dem Vergleich des Fingerabdrucks, nach `--quick-lsign-key` und nachdem du ein Zeichen in der Datei geändert hast. Lösche beide Ordner am Ende.
 
 **Teil D: Ein Konto ohne Phishing (20 Minuten).** Nimm dein wichtigstes Konto, meist das Postfach. Richte einen Passkey oder Sicherheitsschlüssel ein, wenn der Anbieter das erlaubt. Prüfe danach den Hintereingang: Wie käme jemand hinein, der behauptet, das Gerät verloren zu haben? Schreibe es auf.
 
