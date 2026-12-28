@@ -292,6 +292,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Herkunft** (origin). Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server. *Kapitel @fremde-eingaben*
 
+**HMAC** (hash-based message authentication code). Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen. *Kapitel @online-shop*
+
 **Host-Firewall** (host-based firewall). Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone. *Kapitel @host-firewalls*
 
 **Hosterkennung** (host discovery). Feststellen, welche Adressen in einem Netz antworten. *Kapitel @nmap*
@@ -341,6 +343,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel @schwachstellen*
 
 **Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Kapitel @kubernetes*
+
+**Kundenkartei** (customer registry). Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus. *Kapitel @online-shop*
 
 ### L
 
@@ -443,6 +447,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Passwortmanager** (password manager). Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt. *Kapitel @ein-passwort*
 
 **Passwortraten** (password guessing). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Kapitel @angriffe-simulieren*
+
+**PCI DSS** (Payment Card Industry Data Security Standard). Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet. *Kapitel @online-shop*
 
 **PDU** (protocol data unit). Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2). *Kapitel @netzwerk-und-kommandozeile*
 

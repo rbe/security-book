@@ -90,6 +90,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `owasp` | Webanwendungen und OWASP |
 | `fremde-eingaben` | Fremde Eingaben und Cookies |
 | `webproxy` | Der Webproxy als Türsteher |
+| `online-shop` | Ein Shop, der seine Kunden nicht kennt |
 | `angriffe-simulieren` | Angriffe im Labor simulieren |
 | `reagieren` | Reagieren und verbessern |
 | `glossar` | Glossar |
@@ -646,7 +647,8 @@ Privacy Framework (chapters @buero-cloud and @andere-wissen), the addresses of D
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
 `setHTML()` (chapter @fremde-eingaben), the guidance of the
 Datenschutzkonferenz on cameras (chapter @besuch-und-dienstleister), the versions of K3s, Kubernetes and
-Istio (chapter @kubernetes), of OAuth2 Proxy, Dex, Coraza and CRS and the law on private use of the internet at work (chapter @webproxy), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+Istio (chapter @kubernetes), of OAuth2 Proxy, Dex, Coraza and CRS and the law on private use of the internet at work (chapter @webproxy),
+the final version of the EDPB recommendations 2/2025 and PCI DSS (chapter @online-shop), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**

@@ -647,7 +647,7 @@ Rate Limiting, OpenID Connect, PKCE, Core Rule Set, Forward Proxy, TLS Inspectio
 
 ### Ausblick
 
-Der Türsteher steht, und die Anwendung dahinter ist noch immer dieselbe. Ob beides zusammen einen Angriff übersteht, zeigt erst ein geplanter Test. Den bereitet Kapitel @angriffe-simulieren vor.
+Der Türsteher steht, und die Anwendung dahinter ist noch immer dieselbe. Wer eine Anwendung selbst entwirft, kann früher anfangen und ihr die lohnenden Daten gar nicht erst geben. Wie das bei einem Online-Shop aussieht, zeigt Kapitel @online-shop.
 
 ## Quellen {-}
 

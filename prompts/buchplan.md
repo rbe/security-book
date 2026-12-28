@@ -395,6 +395,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: stationen.svg zeigt die Reihenfolge und den gesperrten Weg vorbei; tls-oeffnen.svg zeigt, wo der Text offen liegt, weil das der Preis ist
 - Umfang: 22 Seiten
 
+### Ein Shop, der seine Kunden nicht kennt
+- Datei: chapters/online-shop/content/online-shop.md
+- Lernziel: einen Online-Shop so aufteilen, dass ein Einbruch in den Shop wenig verrät
+- Inhalte: wer weiß was; Antworten statt Daten; Kennung je Zweck; Ablauf einer Bestellung; Netz; Modell der Kundenkartei; Grenzen; Gastbestellung, Aufbewahrung, PCI DSS; drei Schritte für kleine Shops
+- Voraussetzungen: @datenschutz, @schluessel-und-zertifikate, @firewalls-planen, @fremde-eingaben
+- Übung: das Modell aufbauen, den Shop übernehmen, Kunden löschen
+- Diagramme: wer-weiss-was.svg
+- Umfang: 12 Seiten
+
 ### Angriffe im Labor simulieren
 - Status: geschrieben ohne Anleitungen zum Eindringen
 - Datei: chapters/angriffe-simulieren/content/angriffe-simulieren.md

@@ -339,3 +339,6 @@ webproxy|Core Rule Set|core rule set, CRS|Freies Regelwerk von OWASP, das einer 
 webproxy|Forward Proxy|forward proxy|Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann.
 webproxy|TLS Inspection|TLS inspection|Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen.
 webproxy|ICAP|Internet Content Adaptation Protocol|Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht.
+online-shop|Kundenkartei|customer registry|Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus.
+online-shop|HMAC|hash-based message authentication code|Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen.
+online-shop|PCI DSS|Payment Card Industry Data Security Standard|Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet.

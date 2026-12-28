@@ -180,6 +180,8 @@ Ein neuer Dienst ist in fünf Minuten gebucht. Diese Fragen brauchen eine Stunde
 | Wie bekommen wir alles heraus? | in einem üblichen Format, selbst auslösbar, schon ausprobiert | „auf Anfrage“ |
 | Was passiert nach der Kündigung? | eine Frist zum Abholen, danach Löschung mit Bestätigung | keine Angabe |
 
+> **Ihr verkauft auch online?** Drei Schritte halten den Schaden bei einem Einbruch klein: zum Bezahlen auf die Seite des Zahlungsdienstes weiterleiten, Gastbestellungen anbieten und Anschriften nach dem Versand löschen, während die Rechnung getrennt aufgehoben wird. Frage vor dem Kauf eines Shop-Programms, ob es das kann. Die Gründe stehen in Kapitel @online-shop.
+
 **Beim Ausziehen** hilft seit dem 12. September 2025 ein Gesetz. Nach dem **Data Act** der EU muss der Vertrag mit einem Cloud-Anbieter den Wechsel regeln [25]: höchstens zwei Monate Kündigungsfrist, danach in der Regel höchstens 30 Tage für den Umzug und mindestens weitere 30 Tage, in denen du deine Daten noch abrufen kannst. Ab dem 12. Januar 2027 darf der Wechsel selbst nichts mehr kosten. Für einzelne Dienste gibt es Ausnahmen. Verlass dich also nicht auf das Gesetz allein und probiere den Export, solange du zufrieden bist.
 
 **Beim Datenschutz** kommt die Frage nach den USA verlässlich. Zwei Punkte dazu, Stand Dezember 2026:
