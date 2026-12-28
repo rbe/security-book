@@ -380,4 +380,20 @@ local function tab(t)
   return t
 end
 
-return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab, CodeBlock = code}}
+-- In print, a long path in a sentence may break after a slash
+local function breakable(b)
+  return b:walk{Code = function(c)
+    if #c.text < 20 or not c.text:find('/.') then return nil end
+    local pieces = pandoc.Inlines{}
+    for piece in c.text:gmatch('[^/]*/*') do
+      if piece ~= '' then
+        if #pieces > 0 then pieces:insert(pandoc.RawInline('latex', '\\allowbreak{}')) end
+        pieces:insert(pandoc.Code(piece, c.attr))
+      end
+    end
+    return pieces
+  end}
+end
+
+return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab, CodeBlock = code},
+        latex and {Para = breakable, Plain = breakable} or {}}
