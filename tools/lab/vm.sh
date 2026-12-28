@@ -1,5 +1,5 @@
 # The virtual machines of the lab. The first start builds the disk image in the cache.
-# With /dev/kvm this takes minutes, without it about a quarter of an hour.
+# With /dev/kvm this takes minutes, without it about ten.
 
 accel="-accel tcg,thread=multi"
 [ -w /dev/kvm ] && accel="-accel kvm -cpu host"
@@ -58,13 +58,14 @@ install_openbsd() {  # leaves a stopped machine with a saved, running state call
     sed "s|PUBLIC_KEY|$(cat "$KEY.pub")|" $BOOK/tools/lab/install.conf > "$WORK/www/install.conf"
     python3 -m http.server --bind 127.0.0.1 --directory "$WORK/www" 8900 >/dev/null 2>&1 &
     local server=$!
-    qemu-img create -q -f qcow2 "$disk.part" 16G
+    qemu-img create -q -f qcow2 "$disk.part" 32G  # with 16 GB, /usr is too small (chapter "labor")
     # shellcheck disable=SC2086
     expect $BOOK/tools/lab/install.exp qemu-system-x86_64 $accel -m 1024 -smp 2 -nographic -no-reboot \
         -drive "file=$disk.part,if=virtio" -cdrom "$CACHE/install$short.iso" -boot d \
         -nic user,model=virtio-net-pci > "$CACHE/install.log" 2>&1
     local rc=$?
     kill $server
+    grep -q 'file system is full' "$CACHE/install.log" && rc=1
     [ $rc -eq 0 ] || { tail -5 "$CACHE/install.log"; return 1; }
 
     # First start with the test interface alone: give the interfaces their addresses

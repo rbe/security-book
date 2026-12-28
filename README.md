@@ -72,7 +72,7 @@ $ make test LABEL=vpn OPENBSD=8.1              # mit einer anderen Version von O
 | `windows.ps1` | Windows 11 oder Windows Server 2025 |
 | `macos.sh` | macOS 26 |
 
-Der Kommentar am Anfang jeder Datei sagt, was sie nachweist und was nicht. `debian.sh` und `lab.sh` ändern nichts an deinem Rechner. Ihr Container braucht `--privileged`, weil er eigene Netze anlegt. Beim ersten Mal lädt er OpenBSD vom offiziellen Server, prüft die Signatur und installiert es ohne Rückfragen. Mit KVM dauert das einige Minuten, ohne KVM eine Viertelstunde. Die fertigen Platten bleiben in `build/lab/`. Ausprobiert ist das auf einem Linux-Rechner mit x86-64, auf ARM und auf macOS nicht. Hinter einem Proxy gibt `PODMAN_OPTIONS` dem Container weitere Optionen mit, etwa ein eigenes Zertifikat.
+Der Kommentar am Anfang jeder Datei sagt, was sie nachweist und was nicht. `debian.sh` und `lab.sh` ändern nichts an deinem Rechner. Ihr Container braucht `--privileged`, weil er eigene Netze anlegt. Beim ersten Mal lädt er OpenBSD vom offiziellen Server, prüft die Signatur und installiert es ohne Rückfragen. Mit KVM dauert das einige Minuten, ohne KVM rund zehn Minuten. Die fertigen Platten bleiben in `build/lab/`. Ausprobiert ist das auf einem Linux-Rechner mit x86-64, auf ARM und auf macOS nicht. Hinter einem Proxy gibt `PODMAN_OPTIONS` dem Container weitere Optionen mit, etwa ein eigenes Zertifikat.
 
 Die Dateien für Windows und macOS legen Konten an und ändern die Firewall. Starte sie nur auf einem Rechner, den du danach wegwirfst, zum Beispiel auf einer Testmaschine von GitHub:
 
