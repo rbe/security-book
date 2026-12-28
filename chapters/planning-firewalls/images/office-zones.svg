@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Eight and nine zones compared</title>
+<desc id="d">Both divisions have a zone of their own for logs, and the administration reaches the workplaces. In the second, HR and finance have a zone of their own that only administration and backup may enter.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="860" height="1400" fill="#ffffff"/>
+<text x="10" y="28" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Eight zones: with logs</text>
+<rect x="10" y="50" width="740" height="74" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="380" y="81.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration</text>
+<text x="380" y="104.45" font-size="17" text-anchor="middle" fill="#0f172a">1 IT computer, manages all zones except guests</text>
+<rect x="765" y="50" width="85" height="74" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="807.5" y="92.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<rect x="10" y="200" width="110" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="65" y="257.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Devices</text>
+<text x="65" y="280.95" font-size="17" text-anchor="middle" fill="#0f172a">printers</text>
+<text x="65" y="303.95" font-size="17" text-anchor="middle" fill="#0f172a">cameras</text>
+<rect x="175" y="200" width="110" height="150" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="230" y="246.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Server</text>
+<text x="230" y="269.45" font-size="17" text-anchor="middle" fill="#0f172a">Files,</text>
+<text x="230" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">also</text>
+<text x="230" y="315.45" font-size="17" text-anchor="middle" fill="#0f172a">salaries</text>
+<rect x="545" y="200" width="120" height="150" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="605" y="280.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Backup</text>
+<rect x="715" y="200" width="135" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="782.5" y="269.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">5 DMZ</text>
+<text x="782.5" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">Web server</text>
+<rect x="10" y="440" width="740" height="74" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="471.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">6 Workplaces (LAN)</text>
+<text x="380" y="494.45" font-size="17" text-anchor="middle" fill="#0f172a">12 computers, HR and finance too</text>
+<rect x="765" y="440" width="85" height="74" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="807.5" y="482.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">7 Guests</text>
+<rect x="10" y="560" width="840" height="74" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="430" y="591.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">8 Logs</text>
+<text x="430" y="614.45" font-size="17" text-anchor="middle" fill="#0f172a">Zones 1 to 6 deliver here. No connection begins from here.</text>
+<polyline points="65,124 65,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="230,124 230,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="605,124 605,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="735,124 735,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="147,124 147,436" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="807,124 807,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="807,440 807,354" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="65,440 65,354" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="61" y="402" font-size="15" text-anchor="end" fill="#0f172a">print</text>
+<polyline points="230,440 230,354" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="240" y="402" font-size="15" text-anchor="start" fill="#0f172a">Files</text>
+<polyline points="735,440 735,354" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="725" y="402" font-size="15" text-anchor="end" fill="#0f172a">Website</text>
+<polyline points="605,440 605,392" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M594 363 L616 385 M616 363 L594 385" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<polyline points="545,325 289,325" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="415" y="318" font-size="15" text-anchor="middle" fill="#0f172a">fetches them</text>
+<polyline points="665,275 711,275" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="689" y="259" font-size="15" text-anchor="middle" fill="#0f172a">fetches</text>
+<polyline points="380,514 380,556" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="392" y="542" font-size="15" text-anchor="start" fill="#0f172a">logs</text>
+<text x="10" y="698" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Nine zones: with HR and finance</text>
+<rect x="10" y="720" width="740" height="74" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="380" y="751.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration</text>
+<text x="380" y="774.45" font-size="17" text-anchor="middle" fill="#0f172a">1 IT computer, manages all zones except guests</text>
+<rect x="765" y="720" width="85" height="74" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="807.5" y="762.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<rect x="10" y="870" width="110" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="65" y="927.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Devices</text>
+<text x="65" y="950.95" font-size="17" text-anchor="middle" fill="#0f172a">printers</text>
+<text x="65" y="973.95" font-size="17" text-anchor="middle" fill="#0f172a">cameras</text>
+<rect x="175" y="870" width="110" height="150" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="230" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Server</text>
+<text x="230" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">Files</text>
+<rect x="335" y="870" width="160" height="98" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="415" y="902.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">9 HR,</text>
+<text x="415" y="924.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">finance</text>
+<text x="415" y="946.6" font-size="16" text-anchor="middle" fill="#0f172a">own server</text>
+<rect x="545" y="870" width="120" height="150" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="605" y="950.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Backup</text>
+<rect x="715" y="870" width="135" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="782.5" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">5 DMZ</text>
+<text x="782.5" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">Web server</text>
+<rect x="10" y="1110" width="740" height="74" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="1141.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">6 Workplaces (LAN)</text>
+<text x="380" y="1164.45" font-size="17" text-anchor="middle" fill="#0f172a">10 computers</text>
+<rect x="765" y="1110" width="85" height="74" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="807.5" y="1152.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">7 Guests</text>
+<rect x="10" y="1230" width="840" height="74" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="430" y="1261.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">8 Logs</text>
+<text x="430" y="1284.45" font-size="17" text-anchor="middle" fill="#0f172a">Zones 1 to 6 and 9 deliver here. No connection begins from here.</text>
+<polyline points="65,794 65,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="230,794 230,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="605,794 605,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="735,794 735,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="415,794 415,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="147,794 147,1106" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="807,794 807,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="807,1110 807,1024" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="65,1110 65,1024" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="61" y="1072" font-size="15" text-anchor="end" fill="#0f172a">print</text>
+<polyline points="230,1110 230,1024" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="240" y="1072" font-size="15" text-anchor="start" fill="#0f172a">Files</text>
+<polyline points="735,1110 735,1024" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="725" y="1072" font-size="15" text-anchor="end" fill="#0f172a">Website</text>
+<polyline points="605,1110 605,1062" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M594 1033 L616 1055 M616 1033 L594 1055" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<polyline points="415,1110 415,1062" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M404 1033 L426 1055 M426 1033 L404 1055" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
+<polyline points="545,920 499,920" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="521" y="904" font-size="15" text-anchor="middle" fill="#0f172a">fetches</text>
+<polyline points="545,995 289,995" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="415" y="988" font-size="15" text-anchor="middle" fill="#0f172a">fetches them</text>
+<polyline points="665,945 711,945" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="689" y="929" font-size="15" text-anchor="middle" fill="#0f172a">fetches</text>
+<polyline points="380,1184 380,1226" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="392" y="1212" font-size="15" text-anchor="start" fill="#0f172a">logs</text>
+<text x="10" y="1338" font-size="16" text-anchor="start" fill="#0f172a" font-style="italic">Arrow: who may begin the connection? Always through the firewall.</text>
+<text x="10" y="1362" font-size="16" text-anchor="start" fill="#0f172a" font-style="italic">No arrow: blocked, except for delivering and managing at zone 8.</text>
+<text x="10" y="1386" font-size="16" text-anchor="start" fill="#0f172a" font-style="italic">Ways from inside to the internet are not shown.</text>
+</svg>

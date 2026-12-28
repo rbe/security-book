@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Shared risk analysis</title>
+<desc id="d">First the project is described and checked legally. After that, shared scenarios are rated separately for organization and people. Both ratings lead to one list of measures. Two different rules apply to the residual risk.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="610" fill="#ffffff"/>
+<rect x="270" y="15" width="360" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="40.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Describe once</text>
+<text x="450" y="61.75" font-size="15" text-anchor="middle" fill="#0f172a">Data, systems, people involved</text>
+<polyline points="450,77 450,101" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="270" y="105" width="360" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="130.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Legally allowed?</text>
+<text x="450" y="151.75" font-size="15" text-anchor="middle" fill="#0f172a">Purpose, Art. 6, if needed Art. 9 and 10</text>
+<polyline points="630,136 696,136" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="662" y="126" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">no</text>
+<rect x="700" y="105" width="185" height="62" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="792.5" y="130.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Stop</text>
+<text x="792.5" y="151.75" font-size="15" text-anchor="middle" fill="#0f172a">change the project</text>
+<polyline points="450,167 450,191" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="464" y="184" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">yes</text>
+<rect x="270" y="195" width="360" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="220.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Collect scenarios</text>
+<text x="450" y="241.75" font-size="15" text-anchor="middle" fill="#0f172a">also: everything runs as planned</text>
+<polyline points="270,226 190,226 190,285" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="630,226 710,226 710,285" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="20" y="289" width="340" height="76" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="190" y="321.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4a. Damage to the organization</text>
+<text x="190" y="342.75" font-size="15" text-anchor="middle" fill="#0f172a">low, medium or high</text>
+<rect x="540" y="289" width="340" height="76" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="710" y="321.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4b. Harm to people</text>
+<text x="710" y="342.75" font-size="15" text-anchor="middle" fill="#0f172a">low, medium or high</text>
+<text x="450" y="332" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">no average</text>
+<polyline points="190,365 190,416 266,416" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="710,365 710,416 634,416" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="270" y="385" width="360" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="410.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5. One list of measures</text>
+<text x="450" y="431.75" font-size="15" text-anchor="middle" fill="#0f172a">Does one of them create a new risk?</text>
+<polyline points="270,435 190,435 190,493" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="630,435 710,435 710,493" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="20" y="497" width="340" height="98" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="190" y="530.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6a. Residual risk of the organization</text>
+<text x="190" y="551.25" font-size="15" text-anchor="middle" fill="#0f172a">Management may accept it,</text>
+<text x="190" y="572.25" font-size="15" text-anchor="middle" fill="#0f172a">in writing and with a date</text>
+<rect x="540" y="497" width="340" height="98" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="710" y="530.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6b. Residual risk of the people</text>
+<text x="710" y="551.25" font-size="15" text-anchor="middle" fill="#0f172a">High: change, give up</text>
+<text x="710" y="572.25" font-size="15" text-anchor="middle" fill="#0f172a">or ask the authority first</text>
+</svg>

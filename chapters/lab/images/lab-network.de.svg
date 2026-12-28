@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
   <title id="t">Aufbau des Labors</title>
-  <desc id="d">Links das Produktivnetz mit Router, Arbeitsplatz und Proxmox-Verwaltung an der Brücke vmbr0. Rechts das Labor: Die Firewall fw ist mit drei Netzen verbunden, LAN mit admin, Gastnetz mit gast und DMZ mit web. Zwischen beiden Seiten besteht keine Verbindung.</desc>
+  <desc id="d">Links das Produktivnetz mit Router, Arbeitsplatz und Proxmox-Verwaltung an der Brücke vmbr0. Rechts das Labor: Die Firewall fw ist mit drei Netzen verbunden, LAN mit admin, Gastnetz mit guest und DMZ mit web. Zwischen beiden Seiten besteht keine Verbindung.</desc>
   <rect width="900" height="530" fill="#ffffff"/>
   <rect x="20" y="20" width="215" height="450" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
   <rect x="300" y="20" width="580" height="450" rx="10" fill="#eef5fc" stroke="#1d4e89" stroke-width="2"/>
@@ -39,7 +39,7 @@
       <text x="605" y="240">Gastnetz</text>
       <text x="605" y="370">DMZ</text>
       <text x="792" y="110">admin</text>
-      <text x="792" y="240">gast</text>
+      <text x="792" y="240">guest</text>
       <text x="792" y="370">web</text>
     </g>
     <g font-size="15">

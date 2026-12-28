@@ -9,7 +9,7 @@ while IFS='|' read -r from to numbers state; do
         fw*) address=${to#fw } ;; admin) address=10.10.10.10 ;; guest) address=10.10.20.10 ;; web) address=10.10.30.10 ;;
     esac
     for number in ${numbers//,/ }; do prove "$from" "$to" "$address" "$number" "$state"; done
-done < <(table '| Von | Nach | Port | Erwarteter Zustand |')
+done < <(table '| From | To | Port | Expected state |')
 
 echo "--- Drop or return"
 lab_rules | sed 's/block-policy drop/block-policy return/' | rules "the rule set with return"

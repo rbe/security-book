@@ -1,0 +1,17 @@
+Mutual TLS = Gegenseitiges TLS
+The server shows its certificate, the client checks it. Then the client shows its certificate, and the server checks it against its own certificate authority. Only after that does the request reach the application. = Der Server zeigt sein Zertifikat, der Client prüft es. Dann zeigt der Client sein Zertifikat, der Server prüft es gegen die eigene Zertifizierungsstelle. Erst danach erreicht die Anfrage die Anwendung.
+Jonas's device = Gerät von Jonas
+checks the name = prüft den
+of the server = Namen des Servers
+asks: did our = fragt: Hat unsere
+own authority = eigene Stelle
+sign this? = unterschrieben?
+Application = Anwendung
+reachable = erst jetzt
+only now = erreichbar
+1. Certificate of the server = 1. Zertifikat des Servers
+2. Certificate of the client = 2. Zertifikat des Clients
+3. Request = 3. Anfrage
+without a certificate: ended = ohne Zertifikat: Abbruch
+Client = Client
+Server = Server

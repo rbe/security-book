@@ -73,12 +73,12 @@ pdf() { on web curl -s -o /dev/null -w '%{http_code}' --cacert certificate.pem $
 on web rm /etc/nginx/sites-enabled/default  # it wants IPv6, which not every host has
 to_nginx
 works "nginx accepts the file" on web nginx -t
-results=$(table '| Anrufer | nur `ssl_verify_client on`' | tr -d '*')
+results=$(table '| Caller | only `ssl_verify_client on`' | tr -d '*')
 six() {  # six COLUMN TEXT: the three callers against one column of the table in the chapter
     local caller name
     while IFS= read -r caller; do
         name=$(echo "$caller" | cut -d'|' -f1 | cut -d, -f1)
-        is "$2: $name" "$(echo "$caller" | cut -d'|' -f"$1")" pdf "$(echo "$name" | sed 's/^ohne.*//')"
+        is "$2: $name" "$(echo "$caller" | cut -d'|' -f"$1")" pdf "$(echo "$name" | sed 's/^without.*//')"
     done <<< "$results"
 }
 six 2 "without the list"
