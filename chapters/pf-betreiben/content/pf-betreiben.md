@@ -414,7 +414,7 @@ Es liegen drei Beschwerden vor:
 <details>
 <summary>Lösungshinweise</summary>
 
-**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<gesperrt>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Einen bestehenden Zustand, der die Pakete durchließe, gibt es nicht, weil keine Verbindung zustande kommt. Korrektur: den Eintrag aus der Tabelle entfernen.
+**Fehler 1:** Das ganze Gastnetz steht in der Tabelle `<gesperrt>`. pflog zeigt Sperren an `vio1` mit der Nummer der `quick`-Regel. Einen bestehenden Zustand, der die Pakete durchließe, gibt es nicht, weil keine Verbindung zustande kommt. Korrektur: den Eintrag in der Datei entfernen *und* mit `pfctl -t gesperrt -T delete 10.10.20.0/24` aus dem Speicher. Das Neuladen allein genügt nicht, denn eine Tabelle mit `persist` behält ihre Einträge.
 
 **Fehler 2:** Die Zeile `block in on $lan proto tcp to port 3000` steht hinter der Erlaubnis und ist damit die letzte passende Regel. pflog zeigt *nichts*, denn dieser Zeile fehlt das `log`. Genau das ist der Hinweis: Im Mitschnitt kommt das Paket an `vio0` an, an `vio2` nicht hinaus, und im Protokoll steht nichts. `pfctl -vsr` verrät die Regel am steigenden Zähler. Korrektur: Zeile löschen.
 

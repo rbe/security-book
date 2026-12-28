@@ -60,6 +60,7 @@ file.
 Each pf example has a box with nftables: log, states, blocking, connection limit, chains instead of
 anchors, way back. `keepalived` and `conntrackd` are only named, and the box says they are untested.
 
+Fault 1 needs two steps: a table with `persist` keeps its entries when the file is loaded again.
 The third fault shows only after the first two are fixed. Test the faulty rule set before
 you print it. `authpf`, `syspatch` and `sysupgrade` were not run; say so.
 
