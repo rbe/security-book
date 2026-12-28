@@ -1331,7 +1331,7 @@ Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-fi
 ### Platz im Buch
 
 - **`@firewalls-planen`**, Ausbau von „Schritt 1: Zonen festlegen“: die sechs Fragen, das Durchspielen, die Tabelle. Danach folgt Nr. 8. Wird das Kapitel zu lang, werden beide zusammen ein eigenes Kapitel davor.
-- **Fünf oder sieben Zonen?** Die Tabelle für das kleine Büro bekäme zwei Zeilen dazu, Verwaltung und Datensicherung. **Vorschlag:** ja, mit dem Hinweis, dass man mit weniger anfangen darf.
+- **Sieben Zonen statt fünf.** Entschieden von Ralf am 28. Dezember 2026: Das Buch empfiehlt dem kleinen Büro sieben Zonen. Die Tabelle bekommt zwei Zeilen dazu, Verwaltung und Datensicherung, mit dem Hinweis, dass man mit weniger anfangen darf.
 - **`@wlan`** (Teil II): ein Kasten mit den sechs Fragen in Kurzform für Büros, deren Router nur ein Gastnetz kann.
 - **`@hochschulnetz`**: nur ein Verweis.
 
