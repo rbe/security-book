@@ -2,19 +2,19 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du auf Linux und Windows eingehenden Verkehr sperren, eine Ausnahme für ein einzelnes Gerät anlegen und beides nachweisen, und du weißt, was die Firewall von macOS kann und was nicht.
 
-**Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile und @nmap. Für die Übung brauchst du deinen eigenen Rechner und ein zweites Gerät im selben Netz.
+**Voraussetzungen:** Kapitel @network-and-command-line und @nmap. Für die Übung brauchst du deinen eigenen Rechner und ein zweites Gerät im selben Netz.
 
 > **Zum Stand:** Die Befehle für Windows liefen im Dezember 2026 auf Windows 11 (25H2) und Windows Server 2025, die für macOS auf macOS 26. Die Wirkung der Regeln unter Windows wurde dabei nicht von einem zweiten Rechner aus gemessen.
 
-## Zwei Schreibtische weiter
+## Zwei Schreibtische weiter {#two-desks-away}
 
 Auf einem Rechner im Planungsbüro läuft seit gestern ein Schadprogramm. Der Router tut seine Pflicht: Von außen kommt niemand herein, und das Gastnetz ist getrennt. Also sieht sich das Programm im eigenen Netz um. Elf andere Arbeitsplätze stehen dort, alle mit derselben Dateifreigabe, alle mit demselben lokalen Administratorpasswort. Am Abend sind es zwölf befallene Rechner. Durch die Firewall im Router ist dabei kein einziges Paket gelaufen.
 
-Was im selben Netz bleibt, geht direkt von Rechner zu Rechner. Du hast das in Kapitel @netzwerk-und-kommandozeile an der Routingtabelle gesehen. Bewegt sich ein Angreifer im Inneren von Rechner zu Rechner, spricht man von **lateraler Bewegung** (lateral movement).
+Was im selben Netz bleibt, geht direkt von Rechner zu Rechner. Du hast das in Kapitel @network-and-command-line an der Routingtabelle gesehen. Bewegt sich ein Angreifer im Inneren von Rechner zu Rechner, spricht man von **lateraler Bewegung** (lateral movement).
 
 Dagegen hilft eine **Host-Firewall** (host-based firewall), also ein Paketfilter auf jedem einzelnen Rechner. Jedes gängige Betriebssystem bringt einen mit.
 
-![Die Firewall im Router sieht nur Verkehr zwischen den Netzen, die Host-Firewalls schützen innerhalb des Büronetzes](../images/netz-und-host.svg)
+![Die Firewall im Router sieht nur Verkehr zwischen den Netzen, die Host-Firewalls schützen innerhalb des Büronetzes](../images/network-and-host.svg)
 
 *Abbildung: Zwischen zwei Rechnern im selben Netz steht keine Netzfirewall. Dort zählt nur die Firewall auf dem Rechner.*
 
@@ -27,7 +27,7 @@ Die Firewall im Router, allgemeiner **Netzfirewall** (network firewall) genannt,
 | Bei einem Einbruch auf dem Rechner | Wirkt weiter | Kann vom Angreifer abgeschaltet werden |
 | Unterwegs im Hotel | Fehlt | Reist mit |
 
-## Dieselbe Aufgabe für alle
+## Dieselbe Aufgabe für alle {#the-same-task-for-all}
 
 Damit du vergleichen kannst, lösen wir auf jedem System dieselbe Aufgabe:
 
@@ -47,7 +47,7 @@ Wer eine Regelsammlung gedankenlos von einem System auf ein anderes überträgt,
 
 > **Vorsicht:** Arbeitest du aus der Ferne an einem Rechner, kannst du dich mit einer einzigen Regel aussperren. Lass die alte Verbindung offen, teste in einer *neuen*, und mach das nur, wenn du notfalls hingehen kannst.
 
-## Linux
+## Linux {#linux}
 
 Der Paketfilter steckt im Linux-Kernel. Zum Bedienen genügt das Programm `ufw` (uncomplicated firewall). Es ist auf Ubuntu vorhanden und auf Debian schnell installiert:
 
@@ -71,9 +71,9 @@ In unserem Nachbau des Büronetzes ergab das genau das geplante Ergebnis, gemess
 
 Die Dateifreigabe an Port 445 ist damit für *alle* gesperrt. Auf einem Arbeitsplatz ist das richtig. Auf dem Büroserver bräuchte sie eine eigene Erlaubnis für das ganze Büronetz: `ufw allow from 192.168.10.0/24 to any port 445 proto tcp`.
 
-Fedora und Red Hat benutzen stattdessen `firewalld`, und auf Servern schreibt man die Regeln oft unmittelbar für `nftables`. Beides zeigt Abschnitt @die-host-firewall-auf-servern. Entscheide dich je Rechner für *ein* Werkzeug. Zwei gleichzeitig führen zu Regeln, die niemand mehr nachvollziehen kann.
+Fedora und Red Hat benutzen stattdessen `firewalld`, und auf Servern schreibt man die Regeln oft unmittelbar für `nftables`. Beides zeigt Abschnitt @the-host-firewall-on-servers. Entscheide dich je Rechner für *ein* Werkzeug. Zwei gleichzeitig führen zu Regeln, die niemand mehr nachvollziehen kann.
 
-## Windows
+## Windows {#windows}
 
 Die Windows-Firewall ist seit Langem eingeschaltet und sperrt eingehende Verbindungen, für die es keine Regel gibt. Das Problem ist selten die Grundeinstellung, sondern die lange Liste von Ausnahmen, die sich im Lauf der Jahre ansammelt.
 
@@ -117,7 +117,7 @@ Die Datei liegt üblicherweise unter `%SystemRoot%\System32\LogFiles\Firewall\pf
 
 ### Was auf jedem Windows-Arbeitsplatz lohnt
 
-Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen* ihnen die Ports für Dateifreigabe (SMB, 445), Fernsteuerung (Remote Desktop, 3389) und Fernverwaltung (WinRM, 5985 und 5986), nimmst du dem Angreifer aus Abschnitt @zwei-schreibtische-weiter die wichtigsten Wege. Erlaubt bleiben sie nur von dem Rechner, der die anderen betreut. In einer Domäne, dem gemeinsam verwalteten Verbund von Windows-Rechnern aus Kapitel @zentrale-anmeldung, verteilst du das zentral über eine **Gruppenrichtlinie** (Group Policy).
+Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen* ihnen die Ports für Dateifreigabe (SMB, 445), Fernsteuerung (Remote Desktop, 3389) und Fernverwaltung (WinRM, 5985 und 5986), nimmst du dem Angreifer aus Abschnitt @two-desks-away die wichtigsten Wege. Erlaubt bleiben sie nur von dem Rechner, der die anderen betreut. In einer Domäne, dem gemeinsam verwalteten Verbund von Windows-Rechnern aus Kapitel @central-login, verteilst du das zentral über eine **Gruppenrichtlinie** (Group Policy).
 
 Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktioniert weiterhin:
 
@@ -125,7 +125,7 @@ Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktion
 PS> netsh advfirewall firewall add rule name="SSH von Jonas" dir=in action=allow protocol=TCP localport=22 remoteip=192.168.10.20
 ```
 
-## macOS
+## macOS {#macos}
 
 Die **Application Firewall** (Programmfirewall) von macOS entscheidet nach *Programmen*, nicht nach Ports und Adressen, und nur für eingehende Verbindungen. In den Systemeinstellungen heißt sie „Firewall“. Auf der Kommandozeile bedienst du sie mit `socketfilterfw`:
 
@@ -139,13 +139,13 @@ Die **Application Firewall** (Programmfirewall) von macOS entscheidet nach *Prog
 
 Der Tarnmodus (*stealth mode*) lässt unverlangte Anfragen unbeantwortet. Mit `--blockapp PFAD` sperrst du ein einzelnes Programm. Steht es nicht in der Liste von `--listapps`, nimmst du es vorher mit `--add PFAD` auf. Sonst bleibt der Befehl ohne Wirkung und meldet auch keinen Fehler. `--setblockall on` sperrt alles außer den nötigsten Diensten.
 
-Unsere Musteraufgabe lässt sich damit *nicht* lösen: „nur von `192.168.10.20`“ kann die Application Firewall nicht ausdrücken. Für ein Notebook ist sie trotzdem die richtige Wahl. macOS enthält noch einen zweiten Paketfilter, pf, für Sonderfälle (Abschnitt @pf-ist-nicht-gleich-pf). Schalte zusätzlich unter „Freigaben“ alles ab, was du nicht brauchst.
+Unsere Musteraufgabe lässt sich damit *nicht* lösen: „nur von `192.168.10.20`“ kann die Application Firewall nicht ausdrücken. Für ein Notebook ist sie trotzdem die richtige Wahl. macOS enthält noch einen zweiten Paketfilter, pf, für Sonderfälle (Abschnitt @pf-is-not-always-the-same-pf). Schalte zusätzlich unter „Freigaben“ alles ab, was du nicht brauchst.
 
 Die Optionen ändern sich zwischen den Versionen. Schalter für das Protokoll zum Beispiel gibt es in neueren Fassungen nicht mehr [3], auch nicht unter macOS 26. `$FW -h` zeigt, was deine Fassung kennt.
 
 Wer mehrere Macs betreut, verteilt die Einstellung mit einer Geräteverwaltung (mobile device management, MDM).
 
-## Dieselben Aufgaben im Vergleich
+## Dieselben Aufgaben im Vergleich {#the-same-tasks-compared}
 
 | Aufgabe | Linux (`ufw`) | Windows | macOS |
 |---|---|---|---|
@@ -159,7 +159,7 @@ Wer mehrere Macs betreut, verteilt die Einstellung mit einer Geräteverwaltung (
 
 **Teil A: Bestandsaufnahme (20 Minuten).** Prüfe die Firewall deines eigenen Systems: Ist sie an? Welche Ausnahmen gibt es? Streiche mindestens eine, deren Zweck du nicht kennst. Notiere vorher, wie sie hieß, damit du sie zurückholen kannst.
 
-**Teil B: Die eigene Tür (30 Minuten).** Öffne wie in der Übung zu Kapitel @netzwerk-und-kommandozeile eine Tür an Port 8000. Rufe sie vom Telefon oder einem zweiten Rechner aus auf, einmal mit eingeschalteter Sperre und einmal mit einer Ausnahme nur für dieses Gerät. Schreibe das Ergebnis vorher auf:
+**Teil B: Die eigene Tür (30 Minuten).** Öffne wie in der Übung zu Kapitel @network-and-command-line eine Tür an Port 8000. Rufe sie vom Telefon oder einem zweiten Rechner aus auf, einmal mit eingeschalteter Sperre und einmal mit einer Ausnahme nur für dieses Gerät. Schreibe das Ergebnis vorher auf:
 
 | Nr. | Zustand | Versuch vom zweiten Gerät | Erwartung |
 |---|---|---|---|
@@ -215,11 +215,11 @@ Versuch 2 ist die Gegenprobe. Auf macOS ersetzt du die Ausnahme nach Adresse dur
 
 ### Neue Begriffe
 
-Host-Firewall, Profil, Gruppenrichtlinie, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Host-Firewall, Profil, Gruppenrichtlinie, Laterale Bewegung. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
-Im Büro schützt sich jetzt jeder Rechner auch vor seinem Nachbarn. Was er sonst noch braucht, nämlich Updates, enge Rechte und eine Kopie an einem anderen Ort, steht in den Kapiteln @arbeitsplaetze und @sicherung-buero. Willst du die Netze selbst mit einer eigenen Firewall trennen, beginnt der Weg dorthin in Kapitel @labor.
+Im Büro schützt sich jetzt jeder Rechner auch vor seinem Nachbarn. Was er sonst noch braucht, nämlich Updates, enge Rechte und eine Kopie an einem anderen Ort, steht in den Kapiteln @workplaces und @office-backup. Willst du die Netze selbst mit einer eigenen Firewall trennen, beginnt der Weg dorthin in Kapitel @lab.
 
 ## Quellen {-}
 

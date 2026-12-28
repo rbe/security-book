@@ -15,4 +15,4 @@ pic.line((615, 165), (615, 65), (424, 65)); pic.text(540, 52, "Ist bezahlt?", 14
 pic.line((710, 185), (740, 185), (740, 125), (766, 125)); pic.line((710, 215), (740, 215), (740, 275), (766, 275))
 pic.line((470, 250), (470, 340), arrow=False, color="red", dashed=True)
 pic.text(325, 340, "am Internet: weiß wenig", 14, italic=True); pic.text(615, 340, "dahinter: weiß, wer es ist", 14, italic=True)
-pic.save("wer-weiss-was.svg")
+pic.save("knowledge.svg")

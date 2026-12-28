@@ -11,4 +11,4 @@ pic.text(420, 125, "1 Netz: NetworkPolicy", bold=True); pic.text(470, 306, "2 An
 pic.box(50, 375, 330, 55, ["Dateien und Kernel des Knotens"], "white"); pic.box(490, 375, 330, 55, ["API-Server (API server), Port 6443"], "red")
 pic.line((100, 320), (100, 345), color="red", dashed=True, arrow=False); pic.cross(100, 352); pic.text(120, 357, "3 Pod: Stufe restricted", bold=True, anchor="start")
 pic.line((790, 255), (790, 340), color="red", dashed=True, arrow=False); pic.cross(790, 352); pic.text(772, 357, "4 Rechte: Rollen (RBAC)", bold=True, anchor="end")
-pic.save("vier-grenzen.svg")
+pic.save("four-borders.svg")

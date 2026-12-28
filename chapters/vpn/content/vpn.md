@@ -2,19 +2,19 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
 
-**Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
+**Voraussetzungen:** Kapitel @keys-and-certificates, @traffic-analysis, @setting-up-pf und @running-pf.
 
 > **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle. Die Wartungszone lief auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen. An der Stelle des Tunnels stand dabei eine gewöhnliche Verbindung mit dem Namen `wg0`.
 
-## Der bequeme Fernzugang
+## Der bequeme Fernzugang {#the-convenient-remote-access}
 
-Die Geschichte spielt vor Kapitel @firewalls-planen, als noch der Dienstleister die Firewall betreute. Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows (Remote Desktop, RDP) und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
+Die Geschichte spielt vor Kapitel @planning-firewalls, als noch der Dienstleister die Firewall betreute. Während eines Schneesturms muss im Planungsbüro plötzlich jeder von zu Hause arbeiten. Der Dienstleister hilft am Telefon: Er öffnet auf der Firewall den Port für die Fernsteuerung von Windows (Remote Desktop, RDP) und leitet ihn auf drei Arbeitsplätze weiter. Zehn Minuten, alles läuft, alle sind dankbar.
 
 Der Schnee schmilzt, die Weiterleitung bleibt. Jeder im Internet kann nun Passwörter an diesen drei Rechnern ausprobieren, Tag und Nacht. Im Protokoll stehen nach einer Woche vierzigtausend Fehlversuche. Zum Glück sieht Jonas irgendwann nach.
 
 Ein VPN wäre in derselben Zeit eingerichtet gewesen. Es stellt eine einzige, gut geprüfte Tür vor alle anderen.
 
-## Was ein VPN ist und was nicht
+## Was ein VPN ist und was nicht {#what-a-vpn-is-and-what-it-is-not}
 
 Ein **VPN** (virtual private network) verbindet Geräte über ein fremdes Netz so, als hingen sie an einem gemeinsamen Kabel. Die Pakete werden verschlüsselt und in andere Pakete verpackt. Diese verpackte Strecke heißt **Tunnel** (tunnel).
 
@@ -31,11 +31,11 @@ Ein **VPN** (virtual private network) verbindet Geräte über ein fremdes Netz s
 
 Die letzte Zeile betrifft kommerzielle Angebote, die mit „anonymem Surfen“ werben. Sie verschieben das Vertrauen nur vom Internetanbieter zum VPN-Anbieter. In diesem Kapitel betreibst du beide Enden selbst.
 
-Am gefährlichsten ist der Satz: „Wer im VPN ist, ist drin.“ Ein VPN beantwortet die Frage, *wer* anklopft. Was diese Person dann darf, regelt weiterhin die Firewall. Wie teuer es wird, das zu vergessen, zeigt die Fallstudie in Kapitel @hochschulnetz.
+Am gefährlichsten ist der Satz: „Wer im VPN ist, ist drin.“ Ein VPN beantwortet die Frage, *wer* anklopft. Was diese Person dann darf, regelt weiterhin die Firewall. Wie teuer es wird, das zu vergessen, zeigt die Fallstudie in Kapitel @university-network.
 
 ### Zwei Arten
 
-![Fernzugang für einzelne Geräte und Standortkopplung zwischen zwei Netzen](../images/vpn-arten.svg)
+![Fernzugang für einzelne Geräte und Standortkopplung zwischen zwei Netzen](../images/vpn-types.svg)
 
 *Abbildung: Beim Fernzugang verbinden sich Geräte, bei der Standortkopplung Netze.*
 
@@ -57,7 +57,7 @@ IPsec steht für Internet Protocol Security, IKEv2 für Internet Key Exchange ve
 
 Faustregel: WireGuard, wenn du beide Enden bestimmst. IPsec, wenn die Gegenseite ein fremdes Gerät oder eine Vorgabe mitbringt.
 
-## WireGuard: die Idee
+## WireGuard: die Idee {#wireguard-the-idea}
 
 WireGuard kennt keine Benutzernamen und keine Einwahl. Jedes Gerät hat ein Schlüsselpaar wie bei SSH. Beide Seiten tragen den öffentlichen Schlüssel der anderen ein und dazu, welche Adressen im Tunnel zu diesem Schlüssel gehören.
 
@@ -70,9 +70,9 @@ Trägst du auf der Firewall für einen Laptop genau eine Adresse ein, kann er si
 
 WireGuard antwortet außerdem nur auf Pakete, die mit einem bekannten Schlüssel erzeugt wurden. Ein Scan bekommt keine Antwort und kann nicht unterscheiden, ob dort ein VPN läuft oder nichts.
 
-## Fernzugang einrichten
+## Fernzugang einrichten {#setting-up-remote-access}
 
-Im Labor spielt `gast` den Laptop in einem fremden Netz. Das passt gut, denn vom Gastnetz aus ist nach Kapitel @pf-einrichten fast alles gesperrt. Der Tunnel bekommt ein eigenes Netz, `10.10.40.0/24`.
+Im Labor spielt `gast` den Laptop in einem fremden Netz. Das passt gut, denn vom Gastnetz aus ist nach Kapitel @setting-up-pf fast alles gesperrt. Der Tunnel bekommt ein eigenes Netz, `10.10.40.0/24`.
 
 ### Schritt 1: Plan ergänzen
 
@@ -155,7 +155,7 @@ pass in on $gast inet proto udp to ($gast) port 51820                    # (7)
 pass in on wg0 inet proto tcp from $fern to $web port 22                 # (8)
 ```
 
-Auf einer echten Firewall steht in Regel 7 statt `$gast` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel @pf-einrichten.
+Auf einer echten Firewall steht in Regel 7 statt `$gast` die äußere Schnittstelle, also `egress`. Prüfen, laden mit Rettungsleine, wie in Kapitel @setting-up-pf.
 
 > **Dasselbe mit nftables: der Tunnel.** WireGuard gibt es für beide Systeme. Unter Linux steht die Konfiguration von `fw` in `/etc/wireguard/wg0.conf`, aufgebaut wie die des Laptops. Die Regeln:
 >
@@ -192,7 +192,7 @@ Beim zweiten Versuch lohnt es sich nachzudenken. Aus dem Gastnetz *ohne* Tunnel 
 
 Schneide zum Schluss mit, was ein Lauscher im Gastnetz sieht: `tcpdump -ni ens18` zeigt nur noch UDP-Pakete an Port 51820.
 
-## Alles durch den Tunnel oder nur das Nötige?
+## Alles durch den Tunnel oder nur das Nötige? {#everything-through-the-tunnel-or-only-what-is-needed}
 
 Beim **geteilten Tunnel** (split tunneling) geht nur der Verkehr zum Büro durch das VPN, alles andere direkt ins Internet. Das Gegenteil erreichst du mit `AllowedIPs = 0.0.0.0/0, ::/0`.
 
@@ -207,17 +207,17 @@ Für ein kleines Büro ist die geteilte Fassung meist angemessen. Vergiss IPv6 n
 
 Ein Sonderfall ist **DNS**. Fragt der Laptop weiter den Namensserver des Hotels, erfährt dieser alle internen Namen, die du aufrufst, und kann sie nicht einmal auflösen. Trage mit `DNS = 10.10.40.1` im Abschnitt `[Interface]` den Namensserver des Büros ein und erlaube Port 53 aus dem Tunnel zur Firewall.
 
-## Der zweite Faktor
+## Der zweite Faktor {#the-second-factor}
 
-WireGuard erkennt ein *Gerät*, keinen *Menschen*. Wer den Laptop oder die Schlüsseldatei stiehlt, ist im VPN. **Mehr-Faktor-Authentisierung** (multi-factor authentication) verlangt zusätzlich etwas anderes, etwa einen Code vom Telefon oder einen Sicherheitsschlüssel wie den YubiKey (Abschnitt @yubikey-schlüssel-zum-anfassen). WireGuard selbst kennt so etwas nicht. Du hast drei Möglichkeiten:
+WireGuard erkennt ein *Gerät*, keinen *Menschen*. Wer den Laptop oder die Schlüsseldatei stiehlt, ist im VPN. **Mehr-Faktor-Authentisierung** (multi-factor authentication) verlangt zusätzlich etwas anderes, etwa einen Code vom Telefon oder einen Sicherheitsschlüssel wie den YubiKey (Abschnitt @yubikey-keys-you-can-touch). WireGuard selbst kennt so etwas nicht. Du hast drei Möglichkeiten:
 
 1. **Dahinter prüfen.** Der Tunnel führt nur zu Diensten, die selbst einen zweiten Faktor verlangen. Für kleine Netze ist das oft die einfachste Lösung.
-2. **Dazwischen prüfen.** Nach dem Verbinden erlaubt die Firewall zunächst nur die Anmeldung, zum Beispiel mit `authpf` aus Kapitel @pf-betreiben. Erst danach öffnen sich weitere Wege.
+2. **Dazwischen prüfen.** Nach dem Verbinden erlaubt die Firewall zunächst nur die Anmeldung, zum Beispiel mit `authpf` aus Kapitel @running-pf. Erst danach öffnen sich weitere Wege.
 3. **Davor prüfen.** VPN-Lösungen, die eine Anmeldung mit zweitem Faktor eingebaut haben, etwa auf der Grundlage von IPsec oder TLS.
 
 Hängt an deinem VPN mehr als eine Handvoll vertrauter Personen, ist der zweite Faktor keine Kür mehr.
 
-## Standorte koppeln
+## Standorte koppeln {#connecting-sites}
 
 Das Büro eröffnet eine Zweigstelle mit dem Netz `10.20.10.0/24`.
 
@@ -256,7 +256,7 @@ ikev2 "zweigstelle" active esp \
 
 Technisch verschmelzen die Netze. Organisatorisch solltest du sie weiter als getrennte Zonen behandeln. Die Zweigstelle bekommt eine eigene Zeile in der Matrix. Wird dort eingebrochen, steht der Einbrecher sonst sofort auch im Hauptbüro.
 
-## Betrieb
+## Betrieb {#operation}
 
 **Ein Schlüssel je Gerät,** nie geteilt, mit Beschreibung. Führe eine Liste:
 
@@ -292,9 +292,9 @@ match on wg0 scrub (max-mss 1360)
 >     oifname "wg0" tcp flags syn tcp option maxseg size set 1360
 > ```
 
-## Ein Zugang, der nur auf Zuruf offen ist
+## Ein Zugang, der nur auf Zuruf offen ist {#an-access-that-opens-only-on-call}
 
-Die Firma, die `web` betreut, braucht zweimal im Jahr einen Zugang. Den Rest der Zeit soll er zu sein. Dafür bekommt sie eine eigene **Wartungszone** (maintenance zone) im Tunnel, `10.10.41.0/24`, und die Regeln dazu liegen in einem Anker, der im Alltag leer ist (Abschnitt @ordnen-anker).
+Die Firma, die `web` betreut, braucht zweimal im Jahr einen Zugang. Den Rest der Zeit soll er zu sein. Dafür bekommt sie eine eigene **Wartungszone** (maintenance zone) im Tunnel, `10.10.41.0/24`, und die Regeln dazu liegen in einem Anker, der im Alltag leer ist (Abschnitt @tidying-anchors).
 
 In `/etc/hostname.wg0` kommen eine zweite Adresse und der Schlüssel des Technikers hinzu:
 
@@ -340,7 +340,7 @@ Ist er früher fertig, schließt du von Hand:
 
 Die Verbindung eigens zu beenden, ist nötig. In unserem Test auf OpenBSD 8.0 kam nach der ersten keine *neue* Verbindung mehr zustande, die offene Sitzung lief aber weiter. Erst `pfctl -k` beendete sie. `pfctl -a wartung -sr` zeigt jederzeit, ob die Tür offen steht. Was der Techniker *auf* `web` getan hat, steht nicht im Protokoll von pf. Dafür brauchst du sein eigenes Konto dort.
 
-## Clients für Linux, Windows und macOS
+## Clients für Linux, Windows und macOS {#clients-for-linux-windows-and-macos}
 
 Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@buero`. Für Windows, macOS, iOS und Android bietet das WireGuard-Projekt eigene Apps an, die dieselbe Datei einlesen [5]. Auf dem Telefon geht es noch einfacher: Dort kannst du die Konfiguration als QR-Code abfotografieren.
 
@@ -348,7 +348,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 ## Übung: Der begrenzte Tunnel
 
-**Teil A: Aufbauen (60 Minuten).** Richte den Fernzugang nach Abschnitt @fernzugang-einrichten ein und führe alle drei Nachweise.
+**Teil A: Aufbauen (60 Minuten).** Richte den Fernzugang nach Abschnitt @setting-up-remote-access ein und führe alle drei Nachweise.
 
 **Teil B: Mitschneiden (15 Minuten).** Baue durch den Tunnel eine SSH-Verbindung zu `web` auf. Schneide gleichzeitig auf `fw` an `vio1` und an `wg0` mit. Erkläre den Unterschied.
 
@@ -406,11 +406,11 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 ### Neue Begriffe
 
-VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung, Wartungszone. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung, Wartungszone. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
-Der Weg von draußen ist gesichert. Kapitel @hochschulnetz setzt Zonen, pf, VPN, WLAN und Host-Firewalls zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
+Der Weg von draußen ist gesichert. Kapitel @university-network setzt Zonen, pf, VPN, WLAN und Host-Firewalls zu einem großen Ganzen zusammen, an einem Ort, der es niemandem leicht macht: einer Hochschule.
 
 ## Quellen {-}
 

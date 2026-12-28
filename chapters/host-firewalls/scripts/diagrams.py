@@ -7,4 +7,4 @@ pic.box(40, 60, 190, 90, ["Rechner A", "befallen"], "red"); pic.box(250, 255, 19
 pic.line((95, 150), (95, 251), color="red"); pic.text(108, 208, "erreicht", anchor="start"); pic.line((230, 120), (345, 120), (345, 225), color="red"); pic.cross(345, 238)
 pic.box(520, 60, 130, 90, ["Router", "Netzfirewall"], "red"); pic.box(720, 60, 140, 90, ["Gastnetz"], "yellow"); pic.line((230, 85), (516, 85), color="red"); pic.line((650, 105), (716, 105), color="red", dashed=True); pic.cross(684, 105)
 pic.text(670, 210, "Die Netzfirewall sieht den", italic=True); pic.text(670, 232, "Verkehr im Büronetz nie", italic=True)
-pic.save("netz-und-host.svg")
+pic.save("network-and-host.svg")

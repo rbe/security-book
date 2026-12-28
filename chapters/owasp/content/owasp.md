@@ -2,11 +2,11 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du Schwächen einer Webanwendung den zehn OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
 
-**Voraussetzungen:** Kapitel @labor, @kryptografie, @netzverkehr-analysieren und @ueberwachen. Geübt wird ausschließlich an der absichtlich verwundbaren Anwendung Juice Shop im Labor.
+**Voraussetzungen:** Kapitel @lab, @cryptography, @traffic-analysis und @monitoring. Geübt wird ausschließlich an der absichtlich verwundbaren Anwendung Juice Shop im Labor.
 
 > **Zum Stand:** Die Beschreibungen der zehn Risiken sind eigene Zusammenfassungen. Das Beispiel zur Injection wurde mit Python und SQLite ausgeführt.
 
-## Eine Zahl in der Adresszeile
+## Eine Zahl in der Adresszeile {#a-number-in-the-address-bar}
 
 Das Planungsbüro bekommt von einem Dienstleister eine kleine Webanwendung. Kunden melden sich an und laden ihre Rechnung herunter. Eine Kundin sieht in der Adresszeile `.../rechnung?nr=1041`. Aus Neugier ersetzt sie die 1041 durch 1040 und hat die Rechnung eines anderen Kunden vor sich.
 
@@ -14,7 +14,7 @@ Der Server war aktuell. Die Firewall war richtig eingestellt. Die Verbindung war
 
 Webanwendungen stehen absichtlich offen, denn Port 443 ist für alle da. Deshalb müssen sie sich selbst schützen. Du brauchst keine Programmiererfahrung, um dieses Kapitel zu verstehen. Ein paar kurze Beispiele zeigen aber, wie klein der Unterschied zwischen sicher und unsicher im Code oft ist.
 
-## Was OWASP ist
+## Was OWASP ist {#what-owasp-is}
 
 Das **OWASP** (Open Worldwide Application Security Project) ist eine gemeinnützige Organisation, die sich seit über zwanzig Jahren mit der Sicherheit von Anwendungen beschäftigt. Ihre Ergebnisse sind frei verfügbar. Vier davon solltest du kennen:
 
@@ -27,23 +27,23 @@ Das **OWASP** (Open Worldwide Application Security Project) ist eine gemeinnütz
 
 Die Top 10 ist keine Checkliste. Sie fasst Risiken zusammen, damit man über sie reden kann. Die aktuelle Ausgabe stammt von 2025 [1]. Findest du anderswo eine Liste mit „Server-Side Request Forgery“ an zehnter Stelle, ist das die Ausgabe von 2021.
 
-## Der Weg einer Anfrage
+## Der Weg einer Anfrage {#the-path-of-a-request}
 
-![Eine Webanfrage vom Browser über Webproxy und Anwendung zur Datenbank mit den zehn Risiken](../images/anfrageweg.svg)
+![Eine Webanfrage vom Browser über Webproxy und Anwendung zur Datenbank mit den zehn Risiken](../images/request-path.svg)
 
 *Abbildung: Wo auf dem Weg einer Anfrage welches der zehn Risiken entsteht.*
 
 Eine Einsicht hilft bei allen zehn Punkten: **Alles, was vom Browser kommt, kann frei erfunden sein.** Nicht nur Formularfelder, auch Adressen, versteckte Felder, Cookies und Dateinamen. Eine Prüfung im Browser ist Komfort. Sicherheit entsteht erst durch die Prüfung auf dem Server.
 
-## Die zehn Risiken
+## Die zehn Risiken {#the-ten-risks}
 
 ### A01: Broken Access Control (fehlerhafte Zugriffskontrolle)
 
-**Was es ist:** Die Anwendung prüft nicht oder nicht überall, ob jemand etwas *darf*. Der Fall von oben gehört hierher. Andere Formen: Eine Verwaltungsseite ist nur versteckt, aber nicht gesperrt. Ein Benutzer ändert im Formular seine eigene Rolle. OWASP zählt auch untergeschobene Anfragen dazu (CSRF und SSRF, Kapitel @fremde-eingaben).
+**Was es ist:** Die Anwendung prüft nicht oder nicht überall, ob jemand etwas *darf*. Der Fall von oben gehört hierher. Andere Formen: Eine Verwaltungsseite ist nur versteckt, aber nicht gesperrt. Ein Benutzer ändert im Formular seine eigene Rolle. OWASP zählt auch untergeschobene Anfragen dazu (CSRF und SSRF, Kapitel @untrusted-input).
 
 **Woran man es erkennt:** Melde dich mit zwei Konten an und versuche mit dem einen, die Daten des anderen zu öffnen.
 
-**Was hilft:** Standardmäßig verweigern. **Zugriffskontrolle** (access control) an *einer* Stelle auf dem Server umsetzen und überall benutzen. Bei jedem Datensatz prüfen, wem er gehört. Verweigerte Zugriffe aufzeichnen. Dieselbe Frage stellt sich zwischen Programmen (Abschnitt @welcher-dienst-darf-welchen-rufen).
+**Was hilft:** Standardmäßig verweigern. **Zugriffskontrolle** (access control) an *einer* Stelle auf dem Server umsetzen und überall benutzen. Bei jedem Datensatz prüfen, wem er gehört. Verweigerte Zugriffe aufzeichnen. Dieselbe Frage stellt sich zwischen Programmen (Abschnitt @which-service-may-call-which).
 
 ```python
 # falsch: jede angemeldete Person bekommt jede Rechnung
@@ -53,7 +53,7 @@ rechnung = lade_rechnung(nr)
 rechnung = lade_rechnung(nr, kunde=sitzung.kunde)
 ```
 
-Du kennst das Prinzip: Es ist Default Deny aus Kapitel @firewalls-planen, nur eine Schicht höher.
+Du kennst das Prinzip: Es ist Default Deny aus Kapitel @planning-firewalls, nur eine Schicht höher.
 
 ### A02: Security Misconfiguration (Fehlkonfiguration)
 
@@ -61,7 +61,7 @@ Du kennst das Prinzip: Es ist Default Deny aus Kapitel @firewalls-planen, nur ei
 
 **Woran man es erkennt:** Rufe eine Seite auf, die es nicht gibt. Verrät die Fehlermeldung Pfade, Versionen oder Datenbankabfragen?
 
-**Was hilft:** Kapitel @systeme-haerten. Dazu eine gehärtete Vorlage, die für Test und Betrieb gleich ist.
+**Was hilft:** Kapitel @hardening-servers. Dazu eine gehärtete Vorlage, die für Test und Betrieb gleich ist.
 
 ### A03: Software Supply Chain Failures (Schwächen in der Lieferkette)
 
@@ -77,11 +77,11 @@ Du kennst das Prinzip: Es ist Default Deny aus Kapitel @firewalls-planen, nur ei
 
 **Woran man es erkennt:** Prüfe mit `nmap --script ssl-enum-ciphers`, welche Verfahren der Server zulässt. Suche im Quelltext nach `password=` und `BEGIN PRIVATE KEY`.
 
-**Was hilft:** Kapitel @kryptografie. Überall TLS, Passwörter mit Argon2id, Schlüssel in einem dafür vorgesehenen Speicher.
+**Was hilft:** Kapitel @cryptography. Überall TLS, Passwörter mit Argon2id, Schlüssel in einem dafür vorgesehenen Speicher.
 
 ### A05: Injection (Einschleusen von Befehlen)
 
-**Was es ist:** Eine Eingabe wird nicht als Text behandelt, sondern als Teil eines Befehls (Abbildung @einschleusen). **Injection** betrifft Datenbankabfragen, Kommandozeilen, aber auch HTML-Seiten. Ein Beispiel mit einer Anmeldung:
+**Was es ist:** Eine Eingabe wird nicht als Text behandelt, sondern als Teil eines Befehls (Abbildung @injection). **Injection** betrifft Datenbankabfragen, Kommandozeilen, aber auch HTML-Seiten. Ein Beispiel mit einer Anmeldung:
 
 ```python
 # falsch: die Eingabe wird Teil des Befehls
@@ -112,15 +112,15 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Gib in jedes Feld einen einzelnen Apostroph ein. Eine Datenbankfehlermeldung ist ein deutliches Zeichen.
 
-**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten. Kapitel @fremde-eingaben geht die übrigen Arten der Injection einzeln durch.
+**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten. Kapitel @untrusted-input geht die übrigen Arten der Injection einzeln durch.
 
 ### A06: Insecure Design (unsicherer Entwurf)
 
 **Was es ist:** Der Fehler liegt schon im Plan. Ein **unsicherer Entwurf** lässt sich auch durch fehlerfreies Programmieren nicht retten. Beispiel: Das Zurücksetzen des Passworts verlangt den Geburtsort als Antwort. Den kennt halb Facebook.
 
-**Woran man es erkennt:** Stelle zu jeder Funktion eine Frage wie in Übung @übung-deine-regelmatrix, Teil D: *Wie würde ich das missbrauchen?* Tausend Bestellungen, negative Mengen, zwei Klicks gleichzeitig?
+**Woran man es erkennt:** Stelle zu jeder Funktion eine Frage wie in Übung @exercise-your-rule-matrix, Teil D: *Wie würde ich das missbrauchen?* Tausend Bestellungen, negative Mengen, zwei Klicks gleichzeitig?
 
-**Was hilft:** Ein Bedrohungsmodell *vor* der Entwicklung (Kapitel @risiken). Zu jeder Anforderung auch eine schreiben, was *nicht* gehen darf.
+**Was hilft:** Ein Bedrohungsmodell *vor* der Entwicklung (Kapitel @risks). Zu jeder Anforderung auch eine schreiben, was *nicht* gehen darf.
 
 ### A07: Authentication Failures (Schwächen bei der Anmeldung)
 
@@ -128,21 +128,21 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Kopiere das Sitzungs-Cookie, melde dich ab und verwende es erneut. Funktioniert es noch?
 
-**Was hilft:** Zweiter Faktor, zentrale Anmeldung statt eigener, Bremse bei Fehlversuchen, Sitzungen auf dem Server beenden. Die sicheren Einstellungen für Cookies stehen in Kapitel @fremde-eingaben.
+**Was hilft:** Zweiter Faktor, zentrale Anmeldung statt eigener, Bremse bei Fehlversuchen, Sitzungen auf dem Server beenden. Die sicheren Einstellungen für Cookies stehen in Kapitel @untrusted-input.
 
 ### A08: Software or Data Integrity Failures (fehlende Prüfung auf Unversehrtheit)
 
 **Was es ist:** Die Anwendung vertraut Daten oder Programmteilen, ohne ihre Herkunft zu prüfen: ein Update ohne Signatur, ein Cookie, in dem `rolle=gast` steht und das niemand gegen Änderungen schützt.
 
-**Was hilft:** Signaturen prüfen (Kapitel @kryptografie), dem Browser nichts anvertrauen, was über Rechte entscheidet.
+**Was hilft:** Signaturen prüfen (Kapitel @cryptography), dem Browser nichts anvertrauen, was über Rechte entscheidet.
 
 ### A09: Security Logging and Alerting Failures (fehlende Protokolle und Alarme)
 
-**Was es ist:** Der Einbruch geschieht, und niemand merkt es. Du kennst die Folgen aus Kapitel @hochschulnetz.
+**Was es ist:** Der Einbruch geschieht, und niemand merkt es. Du kennst die Folgen aus Kapitel @university-network.
 
 **Woran man es erkennt:** Melde dich zehnmal falsch an. Steht das irgendwo? Hat es jemand erfahren?
 
-**Was hilft:** Kapitel @ueberwachen. Aufzeichnen, was mit Anmeldung und Rechten zu tun hat, und zwar ohne Passwörter und andere Geheimnisse mitzuschreiben.
+**Was hilft:** Kapitel @monitoring. Aufzeichnen, was mit Anmeldung und Rechten zu tun hat, und zwar ohne Passwörter und andere Geheimnisse mitzuschreiben.
 
 ### A10: Mishandling of Exceptional Conditions (falscher Umgang mit Ausnahmefällen)
 
@@ -162,18 +162,18 @@ except Zeitueberschreitung:
 
 | Nr. | Risiko | Kernfrage | Mehr dazu |
 |---|---|---|---|
-| A01 | Broken Access Control | Darf diese Person das? | Kapitel @firewalls-planen, Default Deny |
-| A02 | Security Misconfiguration | Ist es richtig eingerichtet? | Kapitel @systeme-haerten |
-| A03 | Software Supply Chain Failures | Woraus besteht es? | Kapitel @schwachstellen |
-| A04 | Cryptographic Failures | Ist es richtig verschlüsselt? | Kapitel @kryptografie |
-| A05 | Injection | Wird Eingabe zu Befehl? | dieses Kapitel und @fremde-eingaben |
-| A06 | Insecure Design | War schon der Plan falsch? | Kapitel @risiken |
-| A07 | Authentication Failures | Ist es wirklich diese Person? | Kapitel @kryptografie und @zentrale-anmeldung |
-| A08 | Software or Data Integrity Failures | Ist es unverändert? | Kapitel @kryptografie |
-| A09 | Security Logging and Alerting Failures | Merkt es jemand? | Kapitel @ueberwachen |
+| A01 | Broken Access Control | Darf diese Person das? | Kapitel @planning-firewalls, Default Deny |
+| A02 | Security Misconfiguration | Ist es richtig eingerichtet? | Kapitel @hardening-servers |
+| A03 | Software Supply Chain Failures | Woraus besteht es? | Kapitel @vulnerabilities |
+| A04 | Cryptographic Failures | Ist es richtig verschlüsselt? | Kapitel @cryptography |
+| A05 | Injection | Wird Eingabe zu Befehl? | dieses Kapitel und @untrusted-input |
+| A06 | Insecure Design | War schon der Plan falsch? | Kapitel @risks |
+| A07 | Authentication Failures | Ist es wirklich diese Person? | Kapitel @cryptography und @central-login |
+| A08 | Software or Data Integrity Failures | Ist es unverändert? | Kapitel @cryptography |
+| A09 | Security Logging and Alerting Failures | Merkt es jemand? | Kapitel @monitoring |
 | A10 | Mishandling of Exceptional Conditions | Was passiert im Fehlerfall? | dieses Kapitel |
 
-## Prüfen mit ZAP
+## Prüfen mit ZAP {#testing-with-zap}
 
 **ZAP** (Zed Attack Proxy) ist ein freies Programm zum Testen von Webanwendungen. Du findest es oft noch unter dem Namen „OWASP ZAP“. Seit 2023 gehört es nicht mehr zu OWASP [2].
 
@@ -202,7 +202,7 @@ Die Kurzprüfung folgt etwa eine Minute lang allen Links und schreibt einen Beri
 
 Automatische Werkzeuge erkennen fehlende Einstellungen und manche Injection. Dass Kundin A die Rechnung von Kunde B sieht, bemerken sie nicht, denn dafür müssten sie wissen, wem welche Rechnung gehört. Gerade das wichtigste Risiko, A01, findest du nur mit Nachdenken. Der Testing Guide von OWASP [4] führt Schritt für Schritt durch solche Prüfungen.
 
-## Wenn du nicht selbst programmierst
+## Wenn du nicht selbst programmierst {#if-you-do-not-write-the-program-yourself}
 
 Die meisten Leserinnen und Leser kaufen Anwendungen oder lassen sie bauen. Auch dann hast du Einfluss, und zwar *vor* der Unterschrift.
 
@@ -223,7 +223,7 @@ Wer auf Frage 1 mit „Das macht der Login“ antwortet, hat sie nicht verstande
 
 Für Webanwendungen beschreibt das BSI eine eigene, schlankere Prüfung, den **IS-Webcheck** (web security check) [7]. Er läuft über das Internet, größtenteils automatisch, und die Funde werden von Hand bestätigt. Geprüft werden unter anderem Eingaben und Ausgaben, Sitzungen, Zugriffskontrolle, Verschlüsselung, Fehlerbehandlung und hochgeladene Dateien. Du erkennst darin die Top 10 wieder.
 
-Nicht enthalten ist die Härtung der Server dahinter. Sie gehört in einen IS-Penetrationstest, den Abschnitt @die-schriftliche-erlaubnis beschreibt. Für ein vollständiges Bild empfiehlt das BSI beides. Vor dem Test stellst du bereit:
+Nicht enthalten ist die Härtung der Server dahinter. Sie gehört in einen IS-Penetrationstest, den Abschnitt @the-written-permission beschreibt. Für ein vollständiges Bild empfiehlt das BSI beides. Vor dem Test stellst du bereit:
 
 - Adresse der Anwendung und Testkonten, am besten zwei je Rolle, damit sich A01 prüfen lässt,
 - eine Beschreibung der Bestandteile und Versionen,
@@ -232,17 +232,17 @@ Nicht enthalten ist die Härtung der Server dahinter. Sie gehört in einen IS-Pe
 
 Wiederhole die Prüfung nach größeren Änderungen, spätestens alle drei Jahre.
 
-Läuft die Anwendung bei einem Cloud-Anbieter, kannst du dessen Rechenzentrum nicht selbst prüfen. Dann liest du den Bericht seines Prüfers nach dem C5 des BSI, wie in Abschnitt @einkaufen-und-wieder-ausziehen beschrieben. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
+Läuft die Anwendung bei einem Cloud-Anbieter, kannst du dessen Rechenzentrum nicht selbst prüfen. Dann liest du den Bericht seines Prüfers nach dem C5 des BSI, wie in Abschnitt @buying-in-and-moving-out-again beschrieben. Konten, Rechte und Einstellungen bleiben deine Aufgabe, und dort passieren A01 und A02.
 
 ### Schutz davor: der Webproxy
 
-Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel @hochschulnetz. Er kann Anmeldung und zweiten Faktor davorsetzen, die Zahl der Anfragen begrenzen und Verwaltungsseiten nur internen Adressen zeigen. Eine **Web Application Firewall** (WAF) erkennt zusätzlich typische Angriffsmuster. Sie ist ein Sicherheitsnetz, keine Reparatur. Den Fall der Kundin mit der Rechnung hätte sie nicht bemerkt, denn die Anfrage sah völlig normal aus. Kapitel @webproxy baut das alles auf und misst es nach.
+Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel @university-network. Er kann Anmeldung und zweiten Faktor davorsetzen, die Zahl der Anfragen begrenzen und Verwaltungsseiten nur internen Adressen zeigen. Eine **Web Application Firewall** (WAF) erkennt zusätzlich typische Angriffsmuster. Sie ist ein Sicherheitsnetz, keine Reparatur. Den Fall der Kundin mit der Rechnung hätte sie nicht bemerkt, denn die Anfrage sah völlig normal aus. Kapitel @web-proxy baut das alles auf und misst es nach.
 
 ## Übung: Juice Shop
 
-Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast. Den Browser benutzt du auf `buero`, dem Arbeitsplatz im LAN des Labors (Einrichtung in Abschnitt @das-labor-aufbau).
+Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert Aufgaben. Die Anwendung erkennt selbst, wenn du eine gelöst hast. Den Browser benutzt du auf `buero`, dem Arbeitsplatz im LAN des Labors (Einrichtung in Abschnitt @building-the-lab).
 
-> Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel @erlaubnis). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
+> Was du hier tust, kann gegen eine fremde Website ohne Erlaubnis strafbar sein (Kapitel @permission). Prüfe die Adresse, bevor du beginnst: `http://10.10.30.10:3000`.
 
 **Teil A: Kennenlernen (20 Minuten).** Lege zwei Konten an und benutze den Shop wie eine Kundin. Notiere, welche Daten zu einer Person gehören.
 
@@ -252,7 +252,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 **Teil D: Spuren suchen (30 Minuten).** Welche deiner Versuche finden sich in Protokollen wieder? Sieh auf `web` mit `podman logs juice` nach, dazu bei Suricata und auf `wacht`. Was müsste die Anwendung zusätzlich aufzeichnen?
 
-**Teil E: Anbieter prüfen (20 Minuten).** Stelle die sechs Fragen aus Abschnitt @wenn-du-nicht-selbst-programmierst zu einer Anwendung, die du wirklich benutzt. Suche die Antworten in Dokumentation und Vertrag.
+**Teil E: Anbieter prüfen (20 Minuten).** Stelle die sechs Fragen aus Abschnitt @if-you-do-not-write-the-program-yourself zu einer Anwendung, die du wirklich benutzt. Suche die Antworten in Dokumentation und Vertrag.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -285,7 +285,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 1. Eine Schaltfläche „Löschen“ wird normalen Benutzern nicht angezeigt. Ist die Funktion damit geschützt?
 2. Der Anbieter sagt: „Wir verwenden HTTPS, also ist die Anwendung sicher.“ Welche der zehn Risiken betrifft das?
-3. Warum hätte eine Web Application Firewall im Fall aus Abschnitt @eine-zahl-in-der-adresszeile nicht geholfen?
+3. Warum hätte eine Web Application Firewall im Fall aus Abschnitt @a-number-in-the-address-bar nicht geholfen?
 4. Eine Anwendung zeigt bei Fehlern die vollständige Datenbankabfrage an. Welche Kategorien berührt das?
 
 <details>
@@ -300,11 +300,11 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 ### Neue Begriffe
 
-OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, SBOM, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+OWASP, Zugriffskontrolle, Injection, Cross-Site-Scripting, Fehlkonfiguration, Software-Lieferkette, SBOM, Unsicherer Entwurf, Sitzung, Web Application Firewall, ASVS, IS-Webcheck. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
-Die zehn Risiken sind die Landkarte. Kapitel @fremde-eingaben geht an die Stelle, an der die meisten Angriffe auf Webanwendungen ansetzen: Text, Links und Dateien, die von außen kommen. Dort geht es auch um das Cookie, an dem eine Anmeldung hängt.
+Die zehn Risiken sind die Landkarte. Kapitel @untrusted-input geht an die Stelle, an der die meisten Angriffe auf Webanwendungen ansetzen: Text, Links und Dateien, die von außen kommen. Dort geht es auch um das Cookie, an dem eine Anmeldung hängt.
 
 ## Quellen {-}
 

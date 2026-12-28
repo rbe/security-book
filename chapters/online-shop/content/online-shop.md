@@ -2,11 +2,11 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du einen Online-Shop so aufteilen, dass ein Einbruch in den Shop wenig verrät, für jede Datenart sagen, welches System sie kennt und wie lange, und an einem kleinen Modell prüfen, was ein übernommener Shop noch anrichten kann.
 
-**Voraussetzungen:** Kapitel @datenschutz, @schluessel-und-zertifikate, @firewalls-planen und @fremde-eingaben. Für die Übung brauchst du die Maschine `web` aus Kapitel @labor.
+**Voraussetzungen:** Kapitel @data-protection, @keys-and-certificates, @planning-firewalls und @untrusted-input. Für die Übung brauchst du die Maschine `web` aus Kapitel @lab.
 
 > **Zum Stand:** Das Modell aus diesem Kapitel lief im Dezember 2026 auf Debian 13 mit Python 3.13, nicht im Labor auf Proxmox. Es hat keinen Browser, keinen echten Zahlungsdienst und nur erfundene Kunden. Ein fertiges Shop-Programm haben wir nicht untersucht. Die rechtlichen Teile sind keine Rechtsberatung und nicht juristisch geprüft. Widerruf, Pflichtangaben, Kauf auf Rechnung und die Regeln zur Altersprüfung fehlen hier.
 
-## Elftausend Geburtstage
+## Elftausend Geburtstage {#eleven-thousand-birthdays}
 
 Das Weinkontor am Hafen verkauft seit 2013 auch im Netz. Inhaberin Petersen kennt Jonas vom Umbau ihres Ladens, den das Planungsbüro gezeichnet hat. „Kannst du mal über den Shop schauen? Nebenan wurde einer gehackt.“
 
@@ -14,11 +14,11 @@ Jonas meldet sich an der Verwaltungsseite an und sieht 11 000 Kunden: Name, Ansc
 
 An diesem Satz hängt der ganze Entwurf. Ein Shop muss selten wissen, *wer* jemand ist. Meistens braucht er eine Antwort auf eine Frage.
 
-## Wer weiß was?
+## Wer weiß was? {#who-knows-what}
 
 Heute liegt alles in einer Datenbank, und zwar in der, die am Internet hängt. Der Entwurf verteilt es auf fünf Systeme. Die **Kundenkartei** ist neu. Sie steht hinter dem Shop und kennt als einziges System die Person zu einer Bestellung.
 
-![Fünf Systeme: Der Shop fragt nur die Kundenkartei. Sie prüft beim Zahlungsdienst und beliefert Versand und Buchhaltung](../images/wer-weiss-was.svg)
+![Fünf Systeme: Der Shop fragt nur die Kundenkartei. Sie prüft beim Zahlungsdienst und beliefert Versand und Buchhaltung](../images/knowledge.svg)
 
 *Abbildung: Der Shop stellt Fragen und meldet Bestellungen. Namen bekommt er nie zu sehen.*
 
@@ -34,7 +34,7 @@ Die rechte Spalte ist die wichtigere. Jeder Eintrag dort ist etwas, das bei eine
 
 Die Aufteilung verbindet drei Grundsätze: Daten trennen, Antworten statt Daten geben und für jeden Zweck eine eigene Kennung vergeben.
 
-## Antworten statt Daten
+## Antworten statt Daten {#answers-instead-of-data}
 
 Die Kundenkartei bietet keine Abfrage „gib mir den Kunden“ an. Es gibt nur benannte Fragen, und jede hat eine eigene Berechtigung:
 
@@ -53,7 +53,7 @@ Auswertungen brauchen ebenfalls keine Namen. „Wie viele Kunden kaufen Riesling
 
 > **Ein eingetipptes Geburtsdatum ist eine Behauptung.** Die Kundenkartei rechnet richtig, aber mit dem, was der Kunde angegeben hat. Ob das für eine Ware genügt oder ob jemand an der Haustür einen Ausweis sehen muss, klärst du rechtlich und nicht technisch.
 
-## Eine Kennung für jeden Zweck
+## Eine Kennung für jeden Zweck {#an-identifier-for-every-purpose}
 
 Shop, Versand und Buchhaltung nennen denselben Menschen verschieden. Nur die Kundenkartei kann übersetzen. Wer die Datenbanken von Shop und Versand stiehlt, kann sie über die Kennung nicht zusammenführen. Über Zeitpunkte und Artikel gelingt es manchmal trotzdem, vor allem bei wenigen Bestellungen am Tag.
 
@@ -77,11 +77,11 @@ helga.petersen@post.example after 22 tries
 
 Mit einer Liste echter Adressen aus früheren Datenlecks geht es genauso. Eine Kennung muss deshalb **zufällig** sein und in einer Tabelle stehen. Die Alternative ist eine Berechnung mit einem geheimen Schlüssel (HMAC), der nur in der Kundenkartei liegt.
 
-**Kennungen machen niemanden anonym.** Das heißt Pseudonymisierung, und du kennst sie aus Kapitel @datenschutz. Solange das Weinkontor die Tabelle hat, bleiben auch die Daten im Shop für das Weinkontor personenbezogen. So sah es der EuGH 2025 [1]. Auskunft, Löschung und die Meldung von Pannen gelten also auch für den Shop. Die DSGVO nennt die Pseudonymisierung als Schutzmaßnahme (Art. 25 und 32) [2]. Aus ihren Pflichten entlässt sie dich nicht.
+**Kennungen machen niemanden anonym.** Das heißt Pseudonymisierung, und du kennst sie aus Kapitel @data-protection. Solange das Weinkontor die Tabelle hat, bleiben auch die Daten im Shop für das Weinkontor personenbezogen. So sah es der EuGH 2025 [1]. Auskunft, Löschung und die Meldung von Pannen gelten also auch für den Shop. Die DSGVO nennt die Pseudonymisierung als Schutzmaßnahme (Art. 25 und 32) [2]. Aus ihren Pflichten entlässt sie dich nicht.
 
-## Eine Bestellung, Schritt für Schritt
+## Eine Bestellung, Schritt für Schritt {#one-order-step-by-step}
 
-1. Die Kundin meldet sich beim Anmeldedienst an oder bestellt als Gast. Der Shop bekommt eine Kennung und kein Passwort. Den Ablauf mit OpenID Connect zeigt Kapitel @webproxy.
+1. Die Kundin meldet sich beim Anmeldedienst an oder bestellt als Gast. Der Shop bekommt eine Kennung und kein Passwort. Den Ablauf mit OpenID Connect zeigt Kapitel @web-proxy.
 2. Der Shop fragt, ob diese Kennung Wein kaufen darf.
 3. Die Anschrift tippt sie auf einer Seite ein, die nicht zum Shop gehört und eine eigene Adresse hat. Bezahlt wird beim Zahlungsdienst.
 4. Der Shop meldet Kennung, Artikel und Zahlungsnummer.
@@ -90,9 +90,9 @@ Mit einer Liste echter Adressen aus früheren Datenlecks geht es genauso. Eine K
 
 Bei Schritt 5 verläuft die Grenze zwischen „der Shop sagt“ und „wir wissen“. Glaubte die Kundenkartei dem Shop den Preis, verkaufte ein übernommener Shop jede Flasche für einen Euro. Ohne den Vermerk ließe sich mit einer Zahlung zehnmal bestellen.
 
-## Im Netz
+## Im Netz {#in-the-network}
 
-Der Shop steht in der DMZ, die Kundenkartei in einer Zone dahinter. Nach dem Merksatz aus Kapitel @firewalls-planen soll die schwächere Zone keine Verbindung beginnen. Hier wartet aber eine Kundin auf die Antwort. Unterscheide deshalb nach Eile:
+Der Shop steht in der DMZ, die Kundenkartei in einer Zone dahinter. Nach dem Merksatz aus Kapitel @planning-firewalls soll die schwächere Zone keine Verbindung beginnen. Hier wartet aber eine Kundin auf die Antwort. Unterscheide deshalb nach Eile:
 
 | Vorgang | Wer beginnt? | Warum |
 |---|---|---|
@@ -100,7 +100,7 @@ Der Shop steht in der DMZ, die Kundenkartei in einer Zone dahinter. Nach dem Mer
 | Bestellung melden | besser umgedreht: Der Shop legt ab, die Kundenkartei holt | ein paar Sekunden stören niemanden |
 | Neue Anschrift | umgedreht: Die Seite legt verschlüsselt ab, die Kundenkartei holt | die Seite am Internet behält nichts Lesbares |
 
-Für die neue Anschrift genügt ein öffentlicher Schlüssel. Die Eingabeseite verschlüsselt damit und kann danach selbst nicht mehr lesen, was sie abgelegt hat (Kapitel @kryptografie).
+Für die neue Anschrift genügt ein öffentlicher Schlüssel. Die Eingabeseite verschlüsselt damit und kann danach selbst nicht mehr lesen, was sie abgelegt hat (Kapitel @cryptography).
 
 Die Ausnahme bekommt eine Regel mit *einer* Quelle, *einem* Ziel und *einem* Port. Dazu gehört ein Eintrag im Protokoll. In pf, mit `$kartei` für die Adresse der Kundenkartei:
 
@@ -114,9 +114,9 @@ pass in log quick on $dmz inet proto tcp from $web to $kartei port 8445
 > iifname $dmz ip saddr $web ip daddr $kartei tcp dport 8445 log prefix "kartei: " accept
 > ```
 
-Beide Regeln erlauben nur den Weg. Wer am anderen Ende spricht, prüft das Client-Zertifikat, und was er fragen darf, eine Liste (Kapitel @schluessel-und-zertifikate).
+Beide Regeln erlauben nur den Weg. Wer am anderen Ende spricht, prüft das Client-Zertifikat, und was er fragen darf, eine Liste (Kapitel @keys-and-certificates).
 
-## Das Modell
+## Das Modell {#the-model}
 
 Das folgende Programm ist die Kundenkartei in klein. Es zeigt die Stellen, auf die es ankommt, und ersetzt kein fertiges Produkt: Der Zahlungsdienst ist eine Datei, die Buchhaltung eine zweite, und die Zähler sind nach einem Neustart leer.
 
@@ -237,7 +237,7 @@ Vier Stellen lohnen den zweiten Blick:
 - `too_many` zählt doppelt: je Kunde und je Anrufer. Warum beides nötig ist, zeigt die Übung.
 - `secure_delete` überschreibt Gelöschtes. Sonst nimmt SQLite nur den Eintrag aus dem Verzeichnis, und der Name steht weiter in der Datei. Im Test war er mit einer einfachen Textsuche zu finden. Die SQLite-Version von Debian überschreibt schon von sich aus, andere tun es nicht.
 
-## Was auch das nicht löst
+## Was auch das nicht löst {#what-even-this-does-not-solve}
 
 - **Der übernommene Shop sieht zu.** Fremder Code auf der Seite kann eine falsche Bezahlseite einblenden oder nach der Anschrift fragen. Eigene Adressen für Kasse und Anschrift helfen nur Kunden, die hinsehen.
 - **Der übernommene Shop fragt.** Er hat ja das Recht dazu. OWASP führt zwei passende Risiken: Niemand prüft, wem ein Datensatz gehört (API1), und ein Geschäftsablauf lässt sich ungebremst wiederholen (API6) [3]. Obergrenzen machen den Schaden klein und langsam.
@@ -245,7 +245,7 @@ Vier Stellen lohnen den zweiten Blick:
 - **Die Kundenkartei ist jetzt das lohnendste Ziel,** und ohne sie steht der Verkauf. Sie braucht die meiste Pflege, eine Sicherung und einen Plan für den Ausfall. Ein paar Felder zusätzlich zu verschlüsseln hilft gegen gestohlene Sicherungen, solange der Schlüssel woanders liegt.
 - **Ein automatisches Nein** kann unter Art. 22 DSGVO fallen, wenn es jemanden erheblich beeinträchtigt, zum Beispiel nach einer Bonitätsprüfung ohne Menschen [2]. Dann braucht es einen Weg zu einer Person.
 
-## Was das Recht vom Entwurf verlangt
+## Was das Recht vom Entwurf verlangt {#what-the-law-demands-of-the-design}
 
 **Bestellen ohne Konto.** Die deutschen Datenschutzbehörden verlangen grundsätzlich einen Gastzugang, auch wenn es daneben Kundenkonten gibt. Eine Karte für den nächsten Einkauf zu speichern, braucht eine Einwilligung [4]. Der Europäische Datenschutzausschuss sieht es in seinen Empfehlungen 2/2025 ähnlich und lässt ein Pflichtkonto nur in wenigen Fällen zu, etwa bei einem Abonnement [5]. Die Anhörung dazu endete im Februar 2026. Eine endgültige Fassung haben wir im Dezember 2026 nicht gefunden.
 
@@ -262,7 +262,7 @@ Vier Stellen lohnen den zweiten Blick:
 
 **Was sich ändern könnte.** Die EU verhandelt über Änderungen der DSGVO. Der Rat will den Begriff der personenbezogenen Daten unverändert lassen und die Pseudonymisierung in einem neuen Artikel genauer regeln [9]. Beschlossen war davon im Dezember 2026 nichts.
 
-## Und das Weinkontor?
+## Und das Weinkontor? {#and-the-wine-shop}
 
 Petersen hat vier Angestellte und ein fertiges Shop-Programm. Eine eigene Kundenkartei baut dort niemand. Drei Schritte bringen am meisten und kosten wenig:
 
@@ -278,7 +278,7 @@ Aus 11 000 Datensätzen würden so die paar Dutzend, deren Paket gerade unterweg
 
 Du richtest auf `web` zwei Benutzer ein, die einander nicht in die Dateien sehen: `kartei` und `shop`. Danach übernimmst du die Rolle des Einbrechers im Shop. Im echten Betrieb wären es zwei Maschinen in zwei Zonen.
 
-**Teil A: Entwerfen (30 Minuten).** Nimm einen Shop, den du kennst, und fülle die Tabelle aus Abschnitt @wer-weiß-was für ihn aus. Streiche dann in jeder Zeile einen Eintrag aus der Spalte „Kennt“. Schreibe daneben, welche Frage ihn ersetzt.
+**Teil A: Entwerfen (30 Minuten).** Nimm einen Shop, den du kennst, und fülle die Tabelle aus Abschnitt @who-knows-what für ihn aus. Streiche dann in jeder Zeile einen Eintrag aus der Spalte „Kennt“. Schreibe daneben, welche Frage ihn ersetzt.
 
 **Teil B: Aufbauen (30 Minuten).** Lege die Benutzer an und speichere das Programm als `/home/kartei/registry.py`:
 
@@ -422,11 +422,11 @@ Räume auf, indem du die Kundenkartei mit Strg+C beendest und beide Benutzer mit
 
 ### Neue Begriffe
 
-Kundenkartei, HMAC, PCI DSS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Kundenkartei, HMAC, PCI DSS. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
-Der Shop weiß wenig, und du hast ihn selbst schon einmal übernommen. Wie du einen solchen Versuch für ein ganzes Netz planst, ohne Schaden anzurichten, zeigt Kapitel @angriffe-simulieren.
+Der Shop weiß wenig, und du hast ihn selbst schon einmal übernommen. Wie du einen solchen Versuch für ein ganzes Netz planst, ohne Schaden anzurichten, zeigt Kapitel @simulating-attacks.
 
 ## Quellen {-}
 

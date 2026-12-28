@@ -14,4 +14,4 @@ risks(660, 150, 225, (("A05 Injection", "Eingabe wird zum Befehl"),))
 pic.text(450, 415, "Betrifft alles", 16, True)
 for x, w, name, meaning in ((15, 285, "A03 Software Supply Chain Failures", "fremde Bestandteile"), (310, 190, "A06 Insecure Design", "der Entwurf selbst"), (510, 375, "A09 Security Logging and Alerting Failures", "fehlende Protokolle und Alarme")):
     pic.box(x, 430, w, 62, [name, meaning], "gray", size=13)
-pic.save("anfrageweg.svg")
+pic.save("request-path.svg")
