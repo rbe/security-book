@@ -3,8 +3,7 @@
 # Not covered: installing with winget, online storage, a share on a Windows server.
 
 $version = '0.20.0'
-$kind = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }
-Invoke-WebRequest "https://github.com/restic/restic/releases/download/v$version/restic_${version}_windows_$kind.zip" -OutFile "$env:TEMP\restic.zip"
+Invoke-WebRequest "https://github.com/restic/restic/releases/download/v$version/restic_${version}_windows_amd64.zip" -OutFile "$env:TEMP\restic.zip"
 Expand-Archive -Force "$env:TEMP\restic.zip" "$env:TEMP\restic"
 Set-Alias restic (Get-ChildItem "$env:TEMP\restic\*.exe").FullName
 

@@ -133,7 +133,7 @@ install_debian() {  # Debian with a kernel of its own: systemd, AppArmor and con
         passt podman ufw uidmap" \
         trixie "$root" "deb https://deb.debian.org/debian trixie main" \
         "deb https://deb.debian.org/debian-security trixie-security main" || return 1
-    mkdir -m 700 "$root/root/.ssh"
+    mkdir -p -m 700 "$root/root/.ssh"
     cp "$KEY.pub" "$root/root/.ssh/authorized_keys"
     echo server > "$root/etc/hostname"
     printf '127.0.0.1 localhost\n10.10.30.10 server\n' > "$root/etc/hosts"
