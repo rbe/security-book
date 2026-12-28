@@ -5,17 +5,21 @@ rest. A chapter writer reads Part A, step 3 and one file from `chapters/`.
 
 | Step | Result |
 |---|---|
-| 1 | `prompts/plan.md` |
-| 2 | folders, Makefile, container image, pandoc filter, tools for figures and glossary |
-| 3 | chapters @nothing-to-steal to @responding, each from `chapters/LABEL.md` |
-| 4 | chapter @glossary, the glossary |
-| 5 | checked commands and sources, no open marks |
-| 6 | a book read from start to end, and a list of larger changes |
+| 1 | `prompts/plan.md` and `CONTENTS.md` |
+| 2 | folders, Makefile, container image, pandoc filter, tools for figures, glossary, translation and tests |
+| 3 | chapters @nothing-to-steal to @responding in English, each from `chapters/LABEL.md` |
+| 4 | the German edition of each approved chapter |
+| 5 | chapter @glossary, the glossary |
+| 6 | checked commands and sources, no open marks |
+| 7 | a book read from start to end in both languages, and a list of larger changes |
+
+The first edition was written in German. Until every chapter has an English text, the section
+"From German to English" at the end of step 4 says how a chapter gets one.
 
 # Part A: for every step
 
 ## Goal
-The book teaches IT security in German. Part I is for everybody who uses a computer, a phone and
+The book teaches IT security as it is done in Germany, in an English and a German edition. Part I is for everybody who uses a computer, a phone and
 Wi-Fi. The readers of parts II and III are administrators and technically skilled people in
 universities, small companies and home labs. They know basic networking (IP address, port,
 router) but have no security training. After reading it,
@@ -30,7 +34,7 @@ versions and laws change.
 They are made. Do not reopen them. What concerns one chapter is in its file.
 
 1. No page limit. A topic gets the space it needs to reach its learning goal.
-2. The reader is addressed as "du".
+2. The reader is addressed as "you", in German as "du".
 3. Process, law and data protection come before technology, once per part.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
@@ -41,61 +45,38 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
    context, and as the source of rules that name its module numbers.
 8. DSK means Datenschutzkonferenz.
 9. The book contains no step-by-step instructions for breaking in.
+10. The English edition keeps the focus on Germany and the EU: BSI, Grundschutz++, GDPR, BDSG and
+    the Criminal Code. See "Germany in English" below.
+
+## Two editions
+The book is written in English. Then it is translated into German. English is the source: a change of
+content starts there and reaches the German edition by translation, never the other way round. If a
+mistake shows up while translating, correct the English chapter first.
+
+- `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
+- Labels, file names, machine names, code and its comments are English in both editions, so that one set
+  of commands is tested once.
+- A chapter is translated after I have approved its English version. Until then, an edition shows
+  the text of the other language with a note.
+- A German chapter ends with a hidden line that names the English version it follows. `make status`
+  lists the chapters that are missing or behind.
+
+## Germany in English
+- Name a law, an authority or a document once in both languages, then use one name: "the Federal Office
+  for Information Security (BSI)", "Section 202c of the Criminal Code (StGB)", "the General Data
+  Protection Regulation (GDPR, in German DSGVO)". Explain what it is in half a sentence, because a
+  reader outside Germany has never heard of it.
+- Quote German law in your own English words and say that the German text counts. If there is an
+  official translation, link it beside the original.
+- Where the answer depends on German law or a German service (police, card blocking, consumer advice
+  center), a short box `> **Outside Germany:** ...` says what to look up at home. One box per
+  topic, not one per law. The German edition leaves this box out.
+- Scenes, names, prices in euros and the office stay in Germany.
 
 ## Chapters
-| Label | Title |
-|---|---|
-| | **Teil I: Sicher im Alltag** |
-| `nothing-to-steal` | Bei mir ist doch nichts zu holen |
-| `one-password` | Ein Passwort für alles |
-| `urgent-mail` | Die Mail, die es eilig hat |
-| `your-computer` | Dein Rechner |
-| `your-phone` | Dein Telefon |
-| `pinboard` | Das Passwort an der Pinnwand |
-| `photos-gone` | Der Tag, an dem die Fotos weg sind |
-| `what-others-know` | Was andere über dich wissen |
-| `it-happened` | Jetzt ist es passiert |
-| | **Teil II: Das kleine Büro** |
-| `risks` | Risiken einschätzen |
-| `permission` | Was du testen darfst |
-| `data-protection` | Datenschutz im Büro |
-| `network-and-command-line` | Netzwerk und Kommandozeile |
-| `cryptography` | Kryptografie verstehen und anwenden |
-| `common-attacks` | Häufige Angriffe verstehen |
-| `nmap` | Was ist in meinem Netz? Bestandsaufnahme mit nmap |
-| `wifi` | WLAN und Router im Büro |
-| `host-firewalls` | Die Firewall auf jedem Rechner |
-| `workplaces` | Arbeitsplätze, E-Mail und Konten |
-| `visitors-and-providers` | Besuch, Schlüssel und Dienstleister |
-| `office-backup` | Datensicherung im kleinen Büro |
-| `office-cloud` | Das Büro in der Cloud |
-| `emergency` | Wo anfangen, und was im Notfall |
-| | **Teil III: Netze und Server** |
-| `requirements` | Vorgaben für größere Vorhaben |
-| `lab` | Das Labor |
-| `keys-and-certificates` | Schlüssel und Zertifikate im Betrieb |
-| `traffic-analysis` | Netzverkehr analysieren |
-| `planning-firewalls` | Firewalls verstehen und planen |
-| `setting-up-pf` | pf auf OpenBSD einrichten |
-| `running-pf` | pf betreiben |
-| `vpn` | VPN einrichten und betreiben |
-| `university-network` | Große Netze absichern am Beispiel einer Hochschule |
-| `hardening-servers` | Server härten |
-| `confining-services` | Dienste und Container einsperren |
-| `own-scripts` | Eigene Skripte, die nichts verraten |
-| `kubernetes` | Kubernetes: viele Container, ein Cluster |
-| `rented-servers` | Gemietete Server in der Cloud |
-| `server-backup` | Datensicherung, die niemand löschen kann |
-| `central-login` | Zentrale Anmeldung und Administratorkonten |
-| `monitoring` | Überwachen und erkennen |
-| `vulnerabilities` | Schwachstellen und Warnmeldungen |
-| `owasp` | Webanwendungen und OWASP |
-| `untrusted-input` | Fremde Eingaben und Cookies |
-| `web-proxy` | Der Webproxy als Türsteher |
-| `online-shop` | Ein Shop, der seine Kunden nicht kennt |
-| `simulating-attacks` | Angriffe im Labor simulieren |
-| `responding` | Reagieren und verbessern |
-| `glossary` | Glossar |
+`CONTENTS.md` has the parts, the chapters with label and German title, and the sections of each. `plan.md`
+says what each chapter must achieve. If a title or the order changes, change both together; if a section
+changes, change `CONTENTS.md`. `make check` compares them with each other and with the chapters.
 
 Part I stands on its own. Parts II and III each open with what comes before technology: risks,
 permission and data protection in part II, formal requirements and the lab in part III. The lab
@@ -107,19 +88,23 @@ with the lab: see (`traffic-analysis`), protect (`planning-firewalls` to
 `central-login`), then monitor, test and respond.
 
 The label is also the name of the chapter's file in `chapters/` and of its folder: the
-text is `chapters/LABEL/content/LABEL.md`.
+text is `chapters/LABEL/content/LABEL.md`, in German `LABEL.de.md`.
 
 ## Numbers are labels
 No file holds the number of a chapter, section or figure. The build counts them.
 - `chapters/order.txt` lists the labels in reading order. A line that starts with `#` opens a
-  part, for example `# Teil II: Das kleine Büro`. To move a chapter, move its line. Afterwards
+  part and has both titles, for example `# Part II: The Small Office | Teil II: Das kleine Büro`. To
+  move a chapter, move its line and its entries in `CONTENTS.md` and `plan.md`. Afterwards
   run `make diagrams`, because two figures show chapter numbers; `make check` reminds you.
-- "Kapitel @wifi" becomes "Kapitel N". The label of a chapter is the name of its folder.
-- "Abschnitt @separating-what-comes-behind-it" becomes "Abschnitt N.M". Every section before the
-  exercise names its label, which is in English: `## Dahinter trennen {#separating-what-comes-behind-it}`.
-  From the exercise on, only a section that the text refers to has one.
-- "Abbildung @wifi-zones" becomes the number of the figure `wifi-zones.svg`.
-- In tables with a column "Kapitel" or "Abschnitt", the label stands alone: `@wifi`.
+- "chapter @wifi" becomes "chapter N". The label of a chapter is the name of its folder.
+- "section @separating-what-comes-behind-it" becomes "section N.M". The label of a section is its
+  English heading in lower case with hyphens. Give a heading its own label where two have the same text
+  or where it holds a full stop: `## Gone, now what? {#gone-now-what}`.
+- "figure @wifi-zones" becomes the number of the figure `wifi-zones.svg`.
+- German chapters use the same labels: "Kapitel @wifi", "Abbildung @wifi-zones". Every German section
+  before the exercise names its label: `## Dahinter trennen {#separating-what-comes-behind-it}`. From
+  the exercise on, only a section that the text refers to has one.
+- In tables with a column "Chapter" or "Section", the label stands alone: `@wifi`.
 - The build stops at a label that does not exist or fits several places.
 - Chapter and section numbers in other people's documents stay as they are.
 
@@ -132,7 +117,7 @@ The files in `prompts/`, the plan included, use the same labels.
   article about a source is not enough, because it is often older than the source.
 - Where you cannot check something, write `[CHECK: what and where]` in the text, because
   a visible gap is better than a confident mistake.
-- Do not state in the text that something was run, unless you ran it. The box "Zum Stand"
+- Do not state in the text that something was run, unless you ran it. The box "Tested with"
   says what ran on which version, what was checked only for syntax or against a manual,
   and what was not checked. If you read only a description of a standard, say so.
 - If a test fails, correct the text, then repeat the whole test. If a correction changes a
@@ -143,15 +128,16 @@ The files in `prompts/`, the plan included, use the same labels.
 **Safety and law**
 - Every attack happens only in the isolated lab. Scans happen in the lab or in the reader's own
   network with the permission from chapter @permission, because testing other people's systems can
-  be a criminal offence.
+  be a criminal offense.
 - Explain each attack from the defender's side: how to notice it, what protects, how to
   prove the protection.
 - Say in legal parts that they are no legal advice.
 
 **Wording**
 - Use your own structure, words, examples and diagrams, because books and standards are
-  protected by copyright. Name the licence where you use an open catalogue.
-- Beside every pf example stands a box "Dasselbe mit nftables" with the same rule numbers, for
+  protected by copyright. Name the license where you use an open catalogue.
+- American spelling: color, behavior, license, defense.
+- Beside every pf example stands a box "The same with nftables" with the same rule numbers, for
   Debian and Alpine. pf stays the main text.
 - Name the operating system for every pf example, because pf on OpenBSD differs from pf on
   FreeBSD and macOS.
@@ -159,36 +145,36 @@ The files in `prompts/`, the plan included, use the same labels.
 
 **Files**
 - Everything of a chapter (content, images, scripts, tests) lies in its folder.
-- File names, folders, comments and messages in scripts and in the Makefile are in
-  English, and so are the labels of chapters, sections and figures. The book's own words stay German.
-- Change generated files at their source: figures in `diagrams.py`, chapter @glossary in
-  `glossary.txt`, `intro.md` or `self-test.md`.
-- Change a term everywhere: text, figures, glossary, plan.
+- Everything in the repository is in English, except the German edition: files with `.de.` in their
+  name, German titles and terms, and prompts of chapters that have no English text yet.
+- Change generated files at their source: figures in `diagrams.py` and `diagrams.de.txt`, chapter
+  @glossary in `glossary.txt`, the intro or the self-test.
+- Change a term everywhere: text, figures, glossary, plan, both editions.
 - Keep keys, passwords of real accounts, addresses of real systems and test workflows out of the
   repository. A test makes its own keys while it runs.
 
 ## The idea that runs through the book
-A measure without proof is a hope. Every measure ends with a proof (*Nachweis*), the
+A measure without proof is a hope. Every measure ends with a *proof* (*Nachweis*), the
 expected result is written down before the test, and every test that should fail has a
-counter-check (*Gegenprobe*) that should succeed.
+*counter-check* (*Gegenprobe*) that should succeed.
 
 ## Rules for part I
 - The reader uses a computer, a phone and Wi-Fi at home and has never opened a command line.
 - No command line, no lab, and no technical term that the reader does not need to find a menu.
   English names appear only for such terms.
 - The story is seen through Mira, a colleague in the planning office who is not responsible for
-  IT. Jonas appears only at the edge. Mira's family: Tante Helga, 74, and the niece Lena, 14. The
-  chapters tell one story in reading order, and each "Ausblick" leads to the next scene.
-- One idea per section, everyday comparisons, dry humour.
+  IT. Jonas appears only at the edge. Mira's family: Aunt Helga (Tante Helga), 74, and the niece Lena, 14. The
+  chapters tell one story in reading order, and each "What comes next" leads to the next scene.
+- One idea per section, everyday comparisons, dry humor.
 - No long menu paths, because every maker names its menus differently. Give the words to look for.
 - A chapter is short: one evening, exercise included.
 - The proof needs only what a household has: a second phone, a private window, a relative.
 - Every step that can lock the reader out comes with a way back.
-- Take advice from the BSI, the police and the Verbraucherzentrale.
+- Take advice from the BSI, the police and the consumer advice centers (Verbraucherzentralen).
 
 ## People and places
 - An invented planning office (*Planungsbüro*) with twelve staff. Jonas looks after its IT
-  on the side. *Die Chefin* decides and pays. An external service provider looked after
+  on the side. The boss (*die Chefin*, a woman) decides and pays. An external service provider looked after
   the firewall until the opening scene of chapter @planning-firewalls.
 - The case study is the Akira attack on the Berliner Hochschule für Technik in February
   2024, from its public post-mortem report:
@@ -268,26 +254,28 @@ numbers as comments and `pass out inet`. IPv6 is blocked on purpose until sectio
 rules are loaded with a lifeline that restores `pf.conf.gut` after 120 seconds.
 
 ## Names of technical terms
-Readers meet the English names in tools, manuals and talks with colleagues, so they must be
-able to match both.
-- At first mention in the text, give the German term with the English name in brackets:
-  "Zustandstabelle (state table)". After that, the German term alone is enough.
-- Where professionals use the English name in German too, lead with it and put the German one
-  in brackets. This holds for the seven OSI layers (Application, Presentation, Session,
-  Transport, Network, Data Link, Physical) and the ten OWASP categories.
+Readers meet the English names in tools and manuals, and the German names in German laws, forms and
+talks. The glossary has both.
+- Take a term from `glossary.txt`, in both editions. One thing has one name.
 - Spell out an abbreviation at first mention, or say in a few words what it stands for. If a
   later chapter explains the term, add half a sentence and the label of the chapter.
-- A figure that names a technical term shows the English name too, under the German one or in
-  brackets. Figures are often read without the text.
-- Ordinary words (Büro, Anfrage, Leitung) get no English name.
-- The English name in the text is the one in `glossary.txt`.
+- In the English edition, give the German name in brackets only where the reader needs it to find
+  something: a law, an authority, a form, a term of Grundschutz++.
+- The rules for the German edition are in step 4.
 
 ## Terms that must not vary
-Passwort (not Kennwort), Host (not Gastgeber), Technikverwaltung (not Technikzone),
-Sicherungspunkt for snapshot, Einstufung for the result of a risk rating, Zone,
-Regelmatrix, Nachweistabelle, Gegenprobe, ZAP (not OWASP ZAP).
-Risk levels in the DSFA example and the joint risk analysis of chapter @requirements are gering,
-mittel, hoch.
+| English | German |
+|---|---|
+| password | Passwort (not Kennwort) |
+| host | Host (not Gastgeber) |
+| management zone | Technikverwaltung (not Technikzone) |
+| snapshot | Sicherungspunkt |
+| rating (the result of a risk assessment) | Einstufung |
+| zone, rule matrix | Zone, Regelmatrix |
+| table of proofs, counter-check | Nachweistabelle, Gegenprobe |
+| security objectives, protection requirement | Schutzziele, Schutzbedarf |
+| ZAP (not OWASP ZAP) | ZAP |
+| low, medium, high (risk levels in the impact assessment and the joint analysis of chapter @requirements) | gering, mittel, hoch |
 
 ## Questions and report
 If something is unclear and a wrong guess would waste the work, ask me first. If you do
@@ -296,18 +284,20 @@ not know something, say "I don't know". Do not guess.
 At the end of each step, tell me what you produced and where, how you checked it and with
 what result, and what you did not check or only assume. Some steps ask for more.
 
-# Step 1: the plan
+# Step 1: the plan and the table of contents
 
-Write the plan in German to `prompts/plan.md`. Do not write chapters and do not
+Write the plan to `prompts/plan.md` and the table of contents to `CONTENTS.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each chapter except @glossary: file name, title, learning goal, contents, prerequisites,
+1. For each chapter: English and German title, file name, learning goal, contents, prerequisites,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit). Take the
-   rest from the chapter files and from step 4.
-2. A table: required item -> chapter.
-3. The decisions, one line each.
-4. The tools (group, purpose, systems, licence, chapter). The glossary terms stay in the chapter
+   rest from the chapter files and from step 5.
+2. In the table of contents: the parts, and for each chapter its label, both titles and the sections before
+   the exercise.
+3. In the plan, a table: required item -> chapter.
+4. The decisions, one line each.
+5. The tools (group, purpose, systems, license, chapter). The glossary terms stay in the chapter
    files.
 
 Required items:
@@ -320,10 +310,10 @@ Required items:
 - untrusted input: validation, output encoding, sanitization, all common kinds of injection, XSS,
   CSRF, SSRF, and cookies with their secure settings
 - VPN, Wi-Fi, and a large network with many user groups
-- Schutzziele, Schutzbedarf, Schutzklassen and Grundschutz++; vulnerability advisories
+- security objectives, protection requirement, protection classes (Schutzziele, Schutzbedarf, Schutzklassen) and Grundschutz++; vulnerability advisories
 - the most common attacks on users and networks, each with a text and a diagram: phishing,
   ransomware, brute force, man-in-the-middle, buffer overflow, zero-day, DDoS and others
-- data protection: DSGVO, BDSG, DSK, DSFA, TOM, deletion concept, rights of the data
+- data protection: GDPR, BDSG, DSK, impact assessment, technical and organizational measures, deletion concept, rights of the data
   subjects, and one risk analysis for both views
 - TLS client certificates, GPG and YubiKey
 - the OSI model
@@ -347,48 +337,54 @@ Books for orientation. They guide only the choice of topics and the teaching app
 - Bruce Schneier: Secrets and Lies. 15th Anniversary Edition, Wiley, 2015,
   ISBN 978-1-119-09243-8.
 
-Good: "Lernziel: Der Leser kann für ein Netz mit drei Zonen eine Regelmatrix erstellen und
-jede Regel begründen. Diagramm: zones.svg zeigt Zonen und erlaubte Richtungen, weil die
-Matrix die Wege nicht sichtbar macht."
-Not like this: "Der Leser lernt alles Wichtige über Firewalls. Diagramm: Firewall."
+Good: "Learning goal: The reader can write a rule matrix for a network with three zones and justify every
+rule. Figure: zones.svg shows zones and allowed directions, because the matrix does not show the paths."
+Not like this: "The reader learns everything important about firewalls. Figure: firewall."
 
 **Done when**
-1. The plan has all chapters in order, each with all eight details.
+1. The plan has all chapters in order, each with all details, and `CONTENTS.md` agrees with it.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. The tool list covers analysis, monitoring and attack simulation.
 
 # Step 2: the repository
 
-The book is written in Markdown and built as HTML, Word, LibreOffice and PDF from one
-repository. It starts empty, except for `prompts/`, which holds the plan from step 1.
+The book is written in Markdown and built in two editions, each as HTML, Word, LibreOffice and PDF,
+from one repository. It starts empty, except for `prompts/`, which holds the plan from step 1.
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
-2. Write the Python helper for the diagrams and the glossary generator.
-3. Write a German `README.md`: state of the book, how to build, how to
-   edit diagrams and glossary, what each folder holds.
+2. Write the Python helpers for figures, glossary, checks and translation, and what the tests share.
+3. Write `README.md`: state of the book, how to build and test, how to edit figures and glossary, how to
+   translate, what each folder holds.
 
 Tools: GNU make, pandoc 3, Python 3 (standard library only), XeLaTeX, `rsvg-convert`
 (librsvg), the DejaVu fonts and Liberation Sans (it stands in for Helvetica in the figures).
 All of them except make run in a container, so that readers need only make and Podman.
 
-Test the build with a short sample chapter that has a table, a code block, a figure, a
-`<details>` block and a quote box, and remove it afterwards.
+Test the build in a copy with short sample chapters: one in both languages, one in English, one in German,
+in different parts, with a table, a code block, a figure, a `<details>` block, a quote box and references
+to each other.
 
 ## Layout
 ```
 Containerfile           image with all tools for the build
 Makefile
-metadata.yaml           title and settings for pandoc
+CONTENTS.md             table of contents
+metadata.yaml           settings for pandoc, both editions
+metadata.en.yaml        title and language of the English edition
+metadata.de.yaml        title and language of the German edition
 chapters/order.txt      parts and chapters in reading order
 chapters/LABEL/
-  content/LABEL.md      the text
-  images/*.svg          the figures
+  content/LABEL.md      the English text
+  content/LABEL.de.md   the German text
+  images/*.svg          the English figures
+  images/*.de.svg       the German figures
   scripts/diagrams.py   draws the figures of this chapter
+  scripts/diagrams.de.txt   the German words in them
   tests/                debian.sh, lab.sh, windows.ps1, macos.sh: the tests, named after the machine
 chapters/glossary/scripts/
-  glossary.txt, glossary.py, intro.md, self-test.md
-tools/                  shared: svg.py, check.py, book.lua, book.css, pdf.tex,
+  glossary.txt, glossary.py, intro.md, intro.de.md, self-test.md, self-test.de.md
+tools/                  shared: svg.py, check.py, translation.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
 tools/lab/              what the tests share: container image, virtual machines, checks
 prompts/                the prompts, and the plan in plan.md
@@ -396,36 +392,41 @@ build/                  results, and in build/lab/ the disks of the tests, not i
 ```
 `.gitignore`: `build/`, `__pycache__/`, `*.ppm`.
 
-## metadata.yaml
-Title "IT-Sicherheit für das eigene Netz", subtitle "Planen, schützen, prüfen mit OpenBSD,
-Linux, Windows und macOS", `lang: de-DE`, table of contents with depth 2 and the title
-"Inhalt". For PDF: class `scrreprt`, A4, 11pt, margin 25mm, `numbers=noenddot`, DejaVu
-Serif, Sans and Sans Mono (mono scaled to 0.8), coloured links.
+## Metadata
+English: title "IT Security in Germany", subtitle "Plan, protect and prove, from your phone to your
+servers", `en-US`, contents titled "Contents". German: "IT-Sicherheit für das eigene Netz", "Planen,
+schützen, prüfen mit OpenBSD, Linux, Windows und macOS", `de-DE`, "Inhalt". Table of contents with
+depth 2. For PDF: class `scrreprt`, A4, 11pt, margin 25mm, `numbers=noenddot`, DejaVu Serif, Sans and Sans
+Mono (mono scaled to 0.8), colored links.
 
 ## Containerfile
 Ubuntu 26.04 LTS (`docker.io/library/ubuntu:26.04`) with the tools from its normal packages,
 for amd64 and arm64. Use only LTS releases of Linux, and no archive snapshots. Install without
-recommended packages. The PDF also needs `lmodern` and `texlive-fonts-recommended`.
+recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` and `texlive-lang-german`.
 
 ## Makefile targets
 | Target | What it does |
 |---|---|
-| `all` | all four formats, as `build/it-sicherheit.*`, and `parts` |
-| `html` | one file with embedded images and `tools/book.css` |
+| `all` | both editions: `build/it-security.*` in English, `build/it-security-de.*` in German |
+| `en`, `de` | one edition in all four formats, with one PDF per part |
+| `html` | one file per edition with embedded images and `tools/book.css` |
 | `docx`, `odt` | with the style templates `tools/reference.*` |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
+| `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
+| `status` | lists chapters whose translation is missing or behind |
+| `translated CHAPTER=LABEL` | notes that the German chapter follows the current English one |
 | `test` | runs the tests of all chapters, or of those in `LABEL="vpn nmap"`; `OPENBSD=8.1` tries another version |
 | `open-marks` | lists open `[CHECK` marks |
-| `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
-| `diagrams` | runs every `chapters/*/scripts/diagrams.py` |
-| `glossary` | rebuilds chapter @glossary and checks its terms |
-| `release` | `check`, then stops at open marks, then `all` |
+| `diagrams` | runs every `chapters/*/scripts/diagrams.py` for both editions |
+| `glossary` | rebuilds chapter @glossary in both editions and checks its terms |
+| `release` | `check`, then stops at open marks and at missing or old translations, then `all`. With `LANGS=en`, only the English edition |
 | `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
 
 Chapters come from `chapters/order.txt`, images and diagram scripts by wildcard, so that a new
-chapter needs no change in the Makefile.
+chapter needs no change in the Makefile. Each edition takes the file of its
+language, or the other one where there is none yet.
 
 Every tool runs through one variable, `RUN`: `podman run` without network, with the
 repository mounted at `/book` and SELinux labels off. The image tag is the `cksum` of the
@@ -438,18 +439,22 @@ Pandoc reads
 are relative to the chapter file.
 
 ## tools/book.lua (pandoc filter)
+- It takes the language of its own words from `lang` in the metadata.
 - `<details>` and `<summary>` fold in HTML. In the other formats the summary becomes a bold
   line and the content stays visible.
-- Labels become numbers, as described in Part A. Headings get "Kapitel N:" and "N.M" in front.
+- Labels become numbers, as described in Part A. Headings get "Chapter N:" or "Kapitel N:" and "N.M" in
+  front.
 - Each part gets a heading. With `-M part=2`, only this part remains, and the title of the part
   becomes the subtitle. Numbers stay those of the whole book.
-- A single part ends with an unnumbered "Glossar": a short introduction and only the terms that the
-  part explains or uses, without the self-test. A term from another part names it ("Kapitel N in
-  Teil III"). The filter searches the text for the terms and allows German endings. Words with an
-  everyday meaning ("Paket", "Tabelle") are marked in `glossary.txt`: before the part that explains
-  them, they count only in bold. A reference to another part names it ("Kapitel 28 und 30 in Teil III"),
-  unless the paragraph does so already. In the text, "Glossar (Kapitel @glossary)" becomes "Glossar am Ende".
-- An italic line "Abbildung: ..." directly after an image becomes the caption.
+- A single part ends with an unnumbered glossary: a short introduction and only the terms that the
+  part explains or uses, without the self-test. A term from another part names it ("Chapter N in
+  part III"). The filter searches the text for the terms and allows endings. Words with an
+  everyday meaning ("package", "table") are marked in `glossary.txt`: before the part that explains
+  them, they count only in bold. A reference to another part names it ("chapters 28 and 30 in part III"),
+  unless the paragraph does so already. In the text, "glossary (chapter @glossary)" becomes "glossary at
+  the end".
+- An italic line "Figure: ..." or "Abbildung: ..." directly after an image becomes the caption.
+- A chapter without a text in the language of the edition starts with a note that says so.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
 - For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
@@ -463,10 +468,15 @@ italic and without an automatic label.
 A class `Drawing(width, height, title, description)` with `box`, `text`, `line` (arrow,
 dashed, both ends), `cross`, `raw` and `save`. `save("name.svg")` writes to the `images/`
 folder of the chapter whose script is running, and the Makefile sets `PYTHONPATH=tools`, so
-a chapter script needs only `from svg import Drawing`. It turns `@label` into the chapter number. Boxes have rounded corners and the text sits
-in the middle. It prints a warning when a text is wider than its box. Every SVG has
-`<title>` and `<desc>`, a white background and Helvetica.
-Colours (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; yellow
+a chapter script needs only `from svg import Drawing`. It turns `@label` into the chapter number. Boxes
+have rounded corners and the text sits in the middle. It prints a warning when a text is wider than its
+box. Every SVG has `<title>` and `<desc>`, a white background and Helvetica.
+
+With `BOOK_LANG=de`, the same script writes `name.de.svg`, once the chapter has a German text. Every text
+with letters is looked up in `diagrams.de.txt`, one `English = German` per line, and a missing one stops the
+run. As long as a chapter has no English text, its script holds the German words and draws only `name.de.svg`.
+
+Colors (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; yellow
 `#fdf0d5`, `#8a5a00`; red `#f9e1de`, `#9b2c1f`; gray `#f1f5f9`, `#64748b`; white `#ffffff`,
 `#1d4e89`. Lines and text use names too: black `#0f172a` (text only, the default there),
 dark `#334155` (default for lines), and red and green like the box strokes.
@@ -474,21 +484,32 @@ dark `#334155` (default for lines), and red and green like the box strokes.
 ## tools/check.py
 Stops with a list of everything that is out of order:
 - a folder or a chapter prompt that is missing in `order.txt`, or the other way round
+- in `plan.md`, a label that does not exist or a prerequisite that comes later
+- parts, chapters, titles or an order in `CONTENTS.md` that differ from `plan.md` or `order.txt`, and
+  sections that differ from the chapters
 - a chapter that does not start or end as the house style says
 - a source that no text cites, a citation without a source, a gap in the numbers
 - an image that is missing, or that no text shows
-- an outline in `chapters/LABEL.md` that names other sections than the chapter, or in another order
-- a learning goal, prerequisites or a source that `chapters/LABEL.md` does not have word for word
+- an outline in `prompts/chapters/LABEL.md` that names other sections than the chapter, or in another order
+- a learning goal, prerequisites or a source that `prompts/chapters/LABEL.md` does not have word for word
 - a test that does not say what it proves, a helper that no test uses, and a test that is missing
-  in `chapters/LABEL.md`, or the other way round
+  in `prompts/chapters/LABEL.md`, or the other way round
+- an up-to-date translation with other section labels, code or citations than the English chapter
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
 
+## tools/translation.py
+The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
+English file, so `git diff ID chapters/LABEL/content/LABEL.md` shows what changed since. A chapter is
+missing in one language, unmarked, behind or current. A chapter that is behind is reported but does not stop `make check`,
+because the English edition may move ahead.
+
 ## The tests
 A test does what the chapter tells the reader and compares the result with what the chapter
 promises. It takes commands, files and tables out of the chapter's own code blocks instead of
-repeating them, so that a change in the text is tested too. It starts with a comment `Proves: ...`
+repeating them, so that a change in the text is tested too. It reads the English chapter, and the German
+one as long as there is no English text. It starts with a comment `Proves: ...`
 and, where needed, `Not covered: ...`.
 
 `make test` starts `tools/lab/run.sh LABEL` in a container per chapter: Debian 13 with all programs,
@@ -514,26 +535,28 @@ switch they refuse, because they change accounts and firewall settings.
 A missing or ambiguous block and a test without a single check count as failures.
 
 ## Glossary generator
-`glossary.txt` has one term per line: `chapter label|German|English|explanation`, and `|everyday`
-at the end if the term is also an everyday word. `glossary.py`
-builds `content/glossary.md` from `intro.md`, the sorted terms and `self-test.md`. It
-sorts umlauts like the base letter and stops with an error when a term is missing from the
-list "Neue Begriffe" of its chapter, or the other way round.
+`glossary.txt` has one term per line: `chapter label|English (second name)|German|English explanation|German
+explanation`. A sixth field names the languages (`en`, `de` or `both`) in which the term is also an everyday
+word. `glossary.py` builds `content/glossary.md` and `content/glossary.de.md` from the intro, the terms sorted
+in that language and the self-test. It sorts umlauts like the base letter and stops with an error when a term
+is missing from the list "New terms" or "Neue Begriffe" of its chapter, or the other way round.
 
 **Done when**
-1. `make all` builds all four formats without an error or a missing character, on a machine
+1. `make all` builds both editions in all four formats without an error or a missing character, on a machine
    that has only make and Podman.
-2. `make check` reports nothing, and it does report a broken link, an uncited source and an
-   edited figure when you put them in as a test.
+2. `make check` reports nothing, and it does report a missing image, an uncited source, an edited
+   figure, changed code in a translation and an old translation when you put them in as a test.
 3. You looked at several PDF pages: no command, table or heading runs over the margin.
 4. `make test LABEL=setting-up-pf` fails when you change a rule in the chapter as a trial.
 5. No file from `build/` and no test image is in Git.
 
 # Step 3: the chapters
 
-Write chapter `[LABEL]` in German from `chapters/LABEL.md`. Draw its figures with
+Write chapter `[LABEL]` in English from `chapters/LABEL.md`. Draw its figures with
 `chapters/LABEL/scripts/diagrams.py` and `tools/svg.py`. Add its terms to `glossary.txt`,
-each with one German sentence that a newcomer understands without the chapter.
+each with its German name and one English sentence that a newcomer understands without the chapter. The
+German explanation stays empty until step 4. If the sections change while you write, change `CONTENTS.md`
+too.
 Write its tests from the section **Tests** of the file, run them while you write, and mark what you
 could not run.
 
@@ -552,67 +575,70 @@ could not run.
   because several writers in one file get in each other's way.
 
 ## How to read a chapter file
-- **Learning goal** and **Prerequisites** are printed as they are. **Box "Zum Stand"** says what goes
+- **Learning goal** and **Prerequisites** are printed as they are. **Box "Tested with"** says what goes
   into that box.
 - **Opening scene** is the scene for the first section.
 - **Outline and content**: the first line of an entry is the printed heading. The text below
   it says what the section must cover. An entry without text explains itself.
-- **Figures** are in order, and the caption is written as *Abbildung: ...*.
+- **Figures** are in order, and the caption is written as *Figure: ...*.
 - **Exercise**: the parts are printed with their titles and minutes. The text above them says
   what the titles do not.
 - **Take care** lists mistakes to avoid and facts that are easy to get wrong.
 - **Tests**: one entry for each file in `tests/`, with what it proves and what it leaves out.
-- **New terms**: the English word is in brackets where it differs from the German one.
+- **New terms**: the German word is in brackets where it differs from the English one.
 - **Sources** are those of the first edition, in the order of the chapter. Sources that only the
   prompt needs come with them.
 
 ## House style
 Every chapter has this shape. In part I, a chapter without new terms leaves out that list:
 
-1. `# Titel`, then `**Lernziel:** Nach diesem Kapitel ...` with what the reader can do or has done, and
-   `**Voraussetzungen:** ...`.
-2. A box `> **Zum Stand:** ...`, wherever something was tested, taken from a manual or not checked.
+1. `# Title`, then `**Learning goal:** After this chapter ...` with what the reader can do or has done, and
+   `**Prerequisites:** ...`.
+2. A box `> **Tested with:** ...`, wherever something was tested, taken from a manual or not checked.
    Everything about tests stands here and nowhere else in the chapter. Further down, a box with
    this label appears only for a law or standard that is about to change.
 3. The first section opens with a short scene from everyday work that shows the problem. The
    chapter returns to it later.
-4. Sections `## Titel`, which the build numbers, with unnumbered `###` headings below them.
+4. Sections `## Title`, which the build numbers, with unnumbered `###` headings below them.
 5. Figures: the image with a descriptive alternative text, then an italic line
-   `*Abbildung: ...*` that says what to see in it. Draw one only where it explains paths,
+   `*Figure: ...*` that says what to see in it. Draw one only where it explains paths,
    zones, sequences or layers better than text.
-6. Boxes for the few most important points: `> **Merksatz:**`, `> **Praxistipp:**`,
-   `> **Vorsicht:**`.
-7. `## Übung: ...` in parts or steps with minutes, a `<details>` block with
-   `<summary>Lösungshinweise</summary>`, then `### So prüfst du deine Lösung`.
-8. `## Zusammenfassung` with a few bullets, then `### Kontrollfragen` (about five,
-   answers in `<details>`), `### Neue Begriffe` (a comma-separated list that ends with
-   "Kurze Erklärungen stehen im Glossar (Kapitel @glossary).") and `### Ausblick` with the bridge to
-   the next chapter.
-9. `## Quellen {-}`: a numbered list, cited in the text as [1], [2]. Below it, where needed, one line
-   "Zum Weiterlesen: ..." and one that says which people and examples are invented.
+6. Boxes for the few most important points: `> **Remember:**`, `> **Tip:**`,
+   `> **Careful:**`, and `> **Outside Germany:**` as described in Part A.
+7. `## Exercise: ...` in parts or steps with minutes, a `<details>` block with
+   `<summary>Hints for the solution</summary>`, then `### How to check your solution`.
+8. `## Summary` with a few bullets, then `### Review questions` (about five,
+   answers in `<details>`), `### New terms` (a comma-separated list that ends with
+   "Short explanations are in the glossary (chapter @glossary).") and `### What comes next` with the
+   bridge to the next chapter.
+9. `## Sources {-}`: a numbered list, cited in the text as [1], [2]. Below it, where needed, one line
+   "Further reading: ..." and one that says which people and examples are invented. A source in German
+   gets "(in German)".
 
-Language: "du" in lower case. Short sentences, everyday comparisons, dry humour now and then,
-no marketing words. Many small tables. A new term is **bold** at first mention, named as
-in Part A, and is explained at once. Refer to other sections by label, and
+Language: address the reader as "you". Short sentences, plain words that a reader whose first language is
+not English knows, everyday comparisons, dry humor now and then, no marketing words. No idioms that only
+work in English, because the text will be translated. Many small tables. A new term is **bold** at first
+mention, named as in Part A, and is explained at once. Refer to other sections by label, and
 only backwards for knowledge the reader needs now.
 
 Avoid these habits, because they make the text sound generated:
-- "nicht X, sondern Y" where nobody claims X. Keep it where it corrects a real mistake.
+- "not X but Y" where nobody claims X. Keep it where it corrects a real mistake.
 - a closing sentence that repeats the paragraph or praises its point
-- a run-up such as "Bemerkenswert ist" or "Die letzte Zeile ist die wichtigste"
-- "wird gern vergessen" without the reason, and "Drei Punkte:" where the list follows anyway
-- one phrase that returns in several chapters, also as the opening of "Ausblick"
+- a run-up such as "It is worth noting that" or "Here is the interesting part"
+- groups of three for the rhythm, and dashes where a full stop will do
+- "often overlooked" without the reason, and "Three points:" where the list follows anyway
+- words such as delve, crucial, seamless, robust, leverage, landscape
+- one phrase that returns in several chapters, also as the opening of "What comes next"
 
 Commands: `$` is a normal user, `#` is root, `PS>` is PowerShell. Outputs are real and
-shortened, never invented. Comments in code examples may be German, without umlauts.
+shortened, never invented. Comments in code examples are English. A block marked `text` holds words for the
+reader, such as a form or a mail, and may be translated. Every other block is the same in both editions.
 
 <example>
-Der Befehl `ping` schickt einem Rechner eine Anfrage und wartet auf Antwort. Ein
-ausbleibendes Echo allein beweist aber wenig. Vielleicht ist die Netzwerkkarte falsch
-eingerichtet, und `ping` würde *überhaupt nichts* erreichen.
+The command `ping` sends a question to a computer and waits for an answer. But silence alone proves
+little. Perhaps the network card is set up wrong, and `ping` would reach *nothing at all*.
 </example>
-Not like this: "ping ist ein wichtiges und mächtiges Werkzeug, mit dem sich die Konnektivität
-umfassend überprüfen lässt."
+Not like this: "ping is an essential and powerful tool for comprehensively verifying connectivity."
 
 **Done when**
 1. A reader who knows only the earlier chapters can follow the text and do the exercise in
@@ -620,9 +646,9 @@ umfassend überprüfen lässt."
    machines and rules that later chapters need are still there.
 2. Every section and exercise that the text mentions exists.
 3. Everything in the chapter file is covered.
-4. The terms under "Neue Begriffe" are the terms in `glossary.txt` for the chapter.
-5. `make check glossary html` runs without an error, and you looked at every figure.
-6. `make test LABEL=LABEL` reports no failure, and the box "Zum Stand" says what the tests leave out.
+4. The terms under "New terms" are the terms in `glossary.txt` for the chapter.
+5. `make diagrams glossary`, then `make check html` runs without an error, and you looked at every figure.
+6. `make test LABEL=LABEL` reports no failure, and the box "Tested with" says what the tests leave out.
 
 **Report also**
 - which commands you ran on which system, and which you only took from sources
@@ -631,47 +657,136 @@ umfassend überprüfen lässt."
   chapter @responding (part III), with the
   section, changes to the lab or the rules, and added tools
 
-# Step 4: the glossary
+# Step 4: the German edition
 
-Readers look up any term of the book, see its English name for use with manuals, and find the
+Translate a chapter after I have approved the English one. The German reader should not notice that the
+text was translated.
+
+1. Read the whole English chapter first. Then write `content/LABEL.de.md` paragraph by paragraph: the same
+   statements in the same order, in sentences that a German author would write. Split, join and turn
+   sentences around as German needs it. Replace a comparison or joke that does not work in German.
+2. Address the reader as "du", in lower case.
+3. Give the headings their English labels: `## Wert und Verweis {#value-and-reference}`. The sections from
+   the exercise on need none, except where the text refers to one. The title is the one in `CONTENTS.md`.
+4. Copy every command, file and output unchanged. Translate only blocks marked `text`. Explain an English
+   message or output in the text if a reader needs it.
+5. Translate the figures in `scripts/diagrams.de.txt`, link `name.de.svg`, and look at every figure, because
+   German words are longer.
+6. Add the German explanations to `glossary.txt`.
+7. Keep citations, numbers and `[CHECK]` marks. Leave titles of sources in their language.
+8. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`, then `make check`.
+
+The fixed parts are called in German:
+
+| English | German |
+|---|---|
+| Learning goal, Prerequisites | Lernziel, Voraussetzungen |
+| Tested with | Zum Stand |
+| Remember, Tip, Careful | Merksatz, Praxistipp, Vorsicht |
+| The same with nftables | Dasselbe mit nftables |
+| Figure: | Abbildung: |
+| Exercise, Hints for the solution, How to check your solution | Übung, Lösungshinweise, So prüfst du deine Lösung |
+| Summary, Review questions, New terms, What comes next | Zusammenfassung, Kontrollfragen, Neue Begriffe, Ausblick |
+| Sources, Further reading | Quellen, Zum Weiterlesen |
+| Short explanations are in the glossary (chapter @glossary). | Kurze Erklärungen stehen im Glossar (Kapitel @glossary). |
+
+## German terms
+- Take the German term from `glossary.txt`. One term, one translation, in all chapters.
+- At first mention in the text, give the German term with the English name in brackets:
+  "Zustandstabelle (state table)". Readers meet it in tools, manuals and talks with colleagues. After
+  that, the German term alone is enough.
+- Where professionals use the English name in German too, lead with it and put the German one
+  in brackets. This holds for the seven OSI layers (Application, Presentation, Session,
+  Transport, Network, Data Link, Physical) and the ten OWASP categories.
+- A figure that names a technical term shows the English name too, under the German one or in
+  brackets. Figures are often read without the text.
+- Ordinary words (Büro, Anfrage, Leitung) get no English name.
+- Laws and authorities have their German names only: DSGVO, not GDPR. Leave out the explanations and the
+  boxes "Outside Germany" that only a foreign reader needs.
+
+Avoid in German, because it makes the text sound generated or translated:
+- „nicht X, sondern Y“ where nobody claims X. Keep it where it corrects a real mistake.
+- a run-up such as „Bemerkenswert ist“ or „Die letzte Zeile ist die wichtigste“
+- „wird gern vergessen“ without the reason, and „Drei Punkte:“ where the list follows anyway
+- nouns where a verb will do, and English word order
+
+<example>
+Der Befehl `ping` schickt einem Rechner eine Anfrage und wartet auf Antwort. Ein
+ausbleibendes Echo allein beweist aber wenig. Vielleicht ist die Netzwerkkarte falsch
+eingerichtet, und `ping` würde *überhaupt nichts* erreichen.
+</example>
+
+If the English chapter changes later, `make status` names it and the `git diff` that shows the change. Carry
+only that change over, then run `make translated CHAPTER=LABEL` again. Never run it without having looked at
+the difference.
+
+**Done when**
+1. Every statement of the English chapter is there, except what only a foreign reader needs, and none is new.
+2. Read aloud without the English text beside it, no sentence sounds translated.
+3. `make check` reports nothing, and `make status` does not name the chapter.
+
+**Report also** terms you translated for the first time, and mistakes you corrected in the English chapter.
+
+## From German to English
+The first edition exists only in German. A chapter gets its English text once, in this order:
+
+1. Read the whole German chapter. Write `content/LABEL.md` from it: the same statements in the same order, in
+   sentences that an English author would write, by the rules of step 3 and "Germany in English" in Part A.
+   Replace a comparison or joke that does not work in English.
+2. Take the title and the headings from `CONTENTS.md`. Their labels must be those of the German headings.
+3. Copy commands, files and outputs unchanged. What is still German in them becomes English in both
+   editions, and the tests run again.
+4. Write the English words into `scripts/diagrams.py` and the German ones into `scripts/diagrams.de.txt`. Look
+   at every figure in both languages.
+5. Add the English explanations to `glossary.txt`. The list "New terms" has the English names.
+6. Change learning goal, headings, captions and terms in `prompts/chapters/LABEL.md` to English.
+7. If you find a mistake, correct both texts.
+8. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`, then `make check`.
+
+Chapter @risks comes first and is shown to me. After my approval, it is the model for the others.
+
+# Step 5: the glossary
+
+Readers look up any term of the book, see its name in the other language, and find the
 chapter that explains it. A self-test shows which terms they still confuse.
 
 1. Read all explanations in `glossary.txt` together. One sentence per term, because a glossary
    is for looking up, not for learning.
-2. Write `intro.md`: learning goal, "keine" as prerequisite, how to read an entry, and the
-   heading "Begriffe von A bis Z".
+2. Check `intro.md`: learning goal, "none" as prerequisite, how to read an entry, and the
+   heading "Terms from A to Z".
 3. Write `self-test.md`: section @self-test-twenty-pairs-that-are-easy-to-confuse with the twenty pairs
-   below, grouped by part, and folded answers that name the chapter, "So prüfst du deine
-   Lösung", and the section "Wie es weitergeht", a short end that
-   asks the reader to restore one file from their backup today.
-4. Run `make glossary`.
+   below, grouped by part, and folded answers that name the chapter, "How to check your solution", and the
+   section "Where to go from here", a short end that asks the reader to restore one file from their
+   backup today.
+4. Translate both into `intro.de.md` and `self-test.de.md` as in step 4. The pairs are the same.
+5. Run `make glossary`.
 
-The twenty pairs. Part I: Abgleich und Datensicherung; WLAN-Passwort und Router-Passwort;
-Masterpasswort und Passkey; Bildschirmsperre und Geräteverschlüsselung. Part II: Schwachstelle
-und Risiko; Schutzbedarf und Schutzklasse; Integrität und Authentizität; IT-Sicherheit und
-Datenschutz; Verschlüsselung und Hashfunktion; Geschlossener und gefilterter Port; RPO und RTO;
-Verwaltungskonto und Notfallkonto. Part III: Digitale Signatur und Signatur in der
-Angriffserkennung; NAT und Firewallregel; Netzfirewall und Host-Firewall; Anmeldung und
-Zugriffskontrolle; Angriffserkennung und Angriffsverhinderung; Fehlalarm und übersehener
-Angriff; CVE und CVSS; Schwachstellenscan und Penetrationstest.
+The twenty pairs. Part I: synchronization and backup; Wi-Fi password and router password;
+master password and passkey; screen lock and device encryption. Part II: vulnerability
+and risk; protection requirement and protection class; integrity and authenticity; IT security and
+data protection; encryption and hash function; closed and filtered port; RPO and RTO;
+administrator account and emergency account. Part III: digital signature and signature in
+intrusion detection; NAT and firewall rule; network firewall and host firewall; authentication and
+access control; intrusion detection and intrusion prevention; false alarm and missed
+attack; CVE and CVSS; vulnerability scan and penetration test.
 
 **Done when**
 1. `make glossary` finishes without an error.
 2. No explanation uses another special term that has no entry, except everyday words.
-3. No explanation contradicts its chapter.
+3. No explanation contradicts its chapter, in either language.
 
 If a term is used in two meanings in the book, tell me instead of choosing one.
 **Report also** the number of terms and every term whose chapter you had to correct.
 
-# Step 5: check
+# Step 6: check
 
 Every command, number and legal statement is checked against the original source or by running
 it, and the text says openly what was not checked.
 
 1. List all marks with `make open-marks` and group them by what they need: a source on the
    web, OpenBSD, Proxmox, Windows, macOS, special hardware, or a person.
-2. Resolve them one by one: check, correct the text where it is wrong, then remove the mark.
-   Remove a mark only after you read the original source or ran the example.
+2. Resolve them one by one: check, correct the English text where it is wrong, remove the mark, and carry
+   the change over to the German chapter. Remove a mark only after you read the original source or ran the example.
 3. Run `make test`, and the tests for Windows and macOS on machines that are thrown away. Then run by
    hand what the tests leave out and what has not run in its present form.
 4. Ask me about every mark that you cannot resolve, once and all together, with a
@@ -683,11 +798,11 @@ missing pass rules, a disk too small for the installer, an option that silently 
 Look at these again before every new edition, because they were moving in December 2026: the end
 of the updates for Windows 10 (chapter @your-computer), what AI services do with inputs (chapter
 @what-others-know), the
-reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
-§ 257 HGB and § 147 AO, periods, prices and defaults of the cloud providers and case C-703/25 P on
+reform of Section 202a StGB, Section 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
+Section 257 HGB and Section 147 AO, periods, prices and defaults of the cloud providers and case C-703/25 P on
 transfers to the USA (chapter @office-cloud), who owns which mail provider and the EU-US Data
 Privacy Framework (chapters @office-cloud and @what-others-know), the addresses of DNS4EU (chapters
-@your-phone and @wifi), Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
+@your-phone and @wifi), Art. 4 of the AI Act, Sections 28 to 38 of the BSI Act (NIS-2), the
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
 `setHTML()` (chapter @untrusted-input), the guidance of the
 Datenschutzkonferenz on cameras (chapter @visitors-and-providers), the versions of K3s, Kubernetes and
@@ -699,32 +814,32 @@ ATT&CK, and BSI C5.
 **Done when**
 1. `make open-marks` finds nothing, or only marks that I decided to keep.
 2. For every removed mark you can name the source or the command output.
-3. The boxes "Zum Stand" and the state in `README.md` match what was tested.
-4. `make release` builds all four formats.
+3. The boxes "Tested with" and the state in `README.md` match what was tested.
+4. `make release` builds both editions.
 
 Say "not checked" where that is the truth. A guess that looks like a result is the worst
 outcome of this step.
 **Report also** a table: mark, chapter, how checked, result, text changed or not. Then what
 stays open and what it needs.
 
-# Step 6: edit
+# Step 7: edit
 
 The book reads as if one person had written it in one go. A reader who works through it from
 the first chapter to @glossary never meets a wrong reference, a contradiction, a term with two names or an
 exercise that does not work.
 
-Read all chapters completely and in order, as an editor. Read them yourself, because
-consistency shows only to somebody who has seen everything.
+Read all English chapters completely and in order, as an editor. Then read the German edition the same way,
+as a German book. Read them yourself, because consistency shows only to somebody who has seen everything.
 
 1. Check consistency, repetition, terms and cross-references, and whether each chapter builds
    only on the ones before it.
-2. Fix clear errors in one pull request.
+2. Fix clear errors in one pull request, in both editions.
 3. List larger changes for me, each with place, problem, proposal and recommendation. Do not
    make them.
 
 **A clear error** (fix it):
 - a reference to the wrong section, figure, exercise, source or rule
-- a statement that contradicts another chapter or the rule set
+- a statement that contradicts another chapter, the rule set or the other edition
 - an exercise that cannot be done in the lab as it stands at that point
 - a proof that does not take the path it claims to test
 - a scene that does not fit the time in which it plays
@@ -746,13 +861,13 @@ consistency shows only to somebody who has seen everything.
   difference
 
 **Done when**
-1. Every chapter was read completely. Name each one with the number of corrections.
+1. Every chapter was read completely in both languages. Name each one with the number of corrections.
 2. Points 1, 2 and 4 of step 3 hold for every chapter, and every reference to a chapter fits
    what stands there. Check the numbers with a script, the meaning by reading.
 3. The calendar in chapter @emergency holds every recurring check that a chapter of part II asks for,
    and the yearly plan in chapter @responding those of part III. No check stands in both.
 4. The matrix, the rule set and the proof tables agree in chapters @planning-firewalls to @vpn, @host-firewalls, @university-network, @server-backup, @monitoring.
-5. `make release` builds all four formats.
+5. `make release` builds both editions.
 
 If you cannot tell whether something is an error or intended, put it on the list and leave the
 text alone.

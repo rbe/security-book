@@ -2,7 +2,7 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du einen Server bei einem Cloud-Anbieter so bestellen, dass er schon beim ersten Start gehärtet ist, die Firewall des Anbieters und die eigene aufeinander abstimmen und das Konto schützen, an dem alles hängt.
 
-**Voraussetzungen:** Kapitel @keys-and-certificates, @planning-firewalls, @hardening-servers und @untrusted-input. Fertige Cloud-Dienste wie Postfächer und Dateiablage behandelt Kapitel @office-cloud. Die Übung läuft im Labor, ein Konto bei einem Anbieter brauchst du nicht.
+**Voraussetzungen:** Kapitel @keys-and-certificates, @planning-firewalls und @hardening-servers. Fertige Cloud-Dienste wie Postfächer und Dateiablage behandelt Kapitel @office-cloud. Die Übung läuft im Labor, ein Konto bei einem Anbieter brauchst du nicht.
 
 > **Zum Stand:** Die Startdatei und die Regel gegen den Metadatendienst liefen im Dezember 2026 auf Debian 13 mit cloud-init 25.1.4, nicht im Labor auf Proxmox und nicht bei einem Anbieter. Die Testmaschine konnte dabei keine Pakete nachladen, `nftables` war schon installiert. Die Angaben zu Hetzner und AWS stammen aus deren Dokumentation. Sie stehen hier als Beispiele und sind keine Empfehlung.
 
@@ -123,7 +123,7 @@ Bei einem Tippfehler steht dort zum Beispiel `ssh_pwauthh: Additional properties
 
 Woher kennt cloud-init seine Datei? Es fragt `http://169.254.169.254`. Unter dieser Adresse erreicht jeder Server den **Metadatendienst** (metadata service) des Anbieters. Dort steht, wie er heißt, was in den user data stand und bei großen Anbietern auch ein Zugangsschlüssel zum Konto, falls der Server einen bekommen hat.
 
-Der Dienst fragt nicht, *welches* Programm fragt. Hat deine Webanwendung eine Lücke für untergeschobene Adressen (SSRF, Kapitel @untrusted-input), holt sie dem Angreifer diesen Schlüssel ab. Dagegen helfen drei Dinge:
+Der Dienst fragt nicht, *welches* Programm fragt. Ruft deine Webanwendung Adressen ab, die ein Fremder ihr unterschiebt (server-side request forgery, SSRF, mehr in Kapitel @untrusted-input), holt sie dem Angreifer diesen Schlüssel ab. Dagegen helfen drei Dinge:
 
 1. **Dem Server keine Rechte am Konto geben,** oder nur die eine, die er braucht.
 2. **Die neue Fassung verlangen.** Bei AWS heißt sie IMDSv2. Der Server muss erst mit einer `PUT`-Anfrage ein Sitzungszeichen holen, und Anfragen mit der Kopfzeile `X-Forwarded-For` lehnt sie ab [5]. Die meisten SSRF-Lücken schaffen das nicht. Prüfe die Einstellung, denn ohne weitere Vorgabe sind laut Dokumentation beide Fassungen erlaubt [6].

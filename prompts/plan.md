@@ -1,535 +1,533 @@
-# Buchplan: IT-Sicherheit für das eigene Netz
+# Book plan: IT Security in Germany
 
-Stand: 25. Dezember 2026. Bezugssysteme: OpenBSD 8.0 (Hauptbeispiel), Linux, Windows, macOS. Labor: Proxmox VE und Podman. `[CHECK]` heißt: Syntax, Version, Lizenz oder Rechtslage habe ich nicht an einer Quelle geprüft.
+State: December 28, 2026. Systems: OpenBSD 8.0 (main example), Linux, Windows, macOS. Lab: Proxmox VE and Podman. `[CHECK]` means: syntax, version, license or law has not been checked against a source.
 
-Der Weg durch das Buch: erst verstehen, dann sehen, dann schützen, dann überwachen, testen und reagieren.
+The way through the book: first understand, then see, then protect, then monitor, test and respond.
 
-Kapitel und Abschnitte stehen hier ohne Nummern. `@wifi` meint das Kapitel in `chapters/wifi/`. Reihenfolge und Teile stehen in `chapters/order.txt`: I „Sicher im Alltag“, II „Das kleine Büro“ und III „Netze und Server“.
+Chapters and sections stand here without numbers. `@wifi` means the chapter in `chapters/wifi/`. The German title is in brackets. The sections of every chapter are in the [table of contents](../CONTENTS.md), the order and the parts in `chapters/order.txt`.
 
-## 1. Kapitelplan
+## 1. Chapter plan
 
-### Bei mir ist doch nichts zu holen
-- Datei: chapters/nothing-to-steal/content/nothing-to-steal.md
-- Lernziel: Der Leser weiß, was bei ihm zu holen ist, und kann sagen, was er zuerst schützt.
-- Inhalte: Angriffe ohne Ansehen der Person, Zahlen aus der Befragung von BSI und Polizei, was sich zu Geld machen lässt, das Postfach als Generalschlüssel, Schäden ohne Täter, drei Fragen zum Sortieren
-- Voraussetzungen: keine
-- Übung: Eigene Liste schreiben und an einem harmlosen Konto mit „Passwort vergessen“ prüfen, dass der Weg über das Postfach führt
-- Diagramme: master-key.svg zeigt, welche Konten am Postfach hängen, weil das im Alltag niemand sieht
-- Umfang: 6 Seiten
+**Part I: Safe in Everyday Life.** For everybody who uses a computer, a phone and Wi-Fi.
 
-### Ein Passwort für alles
-- Datei: chapters/one-password/content/one-password.md
-- Lernziel: Der Leser hat sein wichtigstes Konto mit eigenem Passwort und zweitem Nachweis gesichert und das geprüft.
-- Inhalte: Datenleck, Passwortmanager und Masterpasswort, zweiter Nachweis, Ersatzcodes, Passkeys, Reihenfolge der Konten
-- Voraussetzungen: Kapitel @nothing-to-steal
-- Übung: Das Postfach umstellen und in einem privaten Fenster prüfen, dass altes Passwort und fehlender Code abgelehnt werden
-- Diagramme: one-key.svg vergleicht dasselbe Passwort überall mit eigenen Passwörtern
-- Umfang: 8 Seiten
+### There Is Nothing to Steal Here (Bei mir ist doch nichts zu holen)
+- File: chapters/nothing-to-steal/content/nothing-to-steal.md
+- Learning goal: The reader knows what there is to steal and can say what to protect first.
+- Contents: Attacks that do not pick their victims, figures from the survey by BSI and police, what can be turned into money, the mailbox as a master key, losses without a thief, three questions for sorting
+- Prerequisites: none
+- Exercise: Write a list of your own and check with "Forgot password" on a harmless account that the way leads through the mailbox
+- Figures: master-key.svg shows which accounts depend on the mailbox, because nobody notices that in daily life
+- Pages: 6
 
-### Die Mail, die es eilig hat
-- Datei: chapters/urgent-mail/content/urgent-mail.md
-- Lernziel: Der Leser hat eine Regel, mit der er falsche Nachrichten und Anrufe abwehrt, ohne sie erkennen zu müssen.
-- Inhalte: Eile als Trick, selbst hingehen, Adressen lesen, Schockanruf und falsche Bank, geänderte Kontonummer, Empfängerprüfung, falsche Shops, erste Schritte nach einem Klick, Sperr-Notruf
-- Voraussetzungen: Kapitel @one-password
-- Übung: Fünf Nachrichten beurteilen, ein Codewort vereinbaren und sich eine eilige Nachricht bestellen
-- Diagramme: go-there-yourself.svg zeigt den Weg des Absenders und den eigenen, weil sich daraus die Regel ergibt
-- Umfang: 8 Seiten
+### One Password for Everything (Ein Passwort für alles)
+- File: chapters/one-password/content/one-password.md
+- Learning goal: The reader has secured the most important account with a password of its own and a second proof, and has tested it.
+- Contents: Data breach, password manager and master password, second proof, recovery codes, passkeys, order of the accounts
+- Prerequisites: chapter @nothing-to-steal
+- Exercise: Change the mailbox and check in a private window that the old password and a missing code are refused
+- Figures: one-key.svg compares the same password everywhere with separate passwords
+- Pages: 8
 
-### Dein Rechner
-- Datei: chapters/your-computer/content/your-computer.md
-- Lernziel: Der Leser hat einen Rechner, der sich selbst aktuell hält, Installationen nur mit Passwort zulässt und bei Diebstahl nichts preisgibt.
-- Inhalte: Updates, Ende der Unterstützung (Windows 10), Alltagskonto und Administratorkonto, Quellen für Programme, eingebauter Virenschutz, Geräteverschlüsselung und Wiederherstellungsschlüssel
-- Voraussetzungen: Kapitel @one-password
-- Übung: Konten aufteilen und prüfen, dass eine Installation im Alltagskonto nach dem Verwaltungspasswort fragt
-- Diagramme: two-accounts.svg zeigt, wo die Passwortabfrage zwischen Alltag und Verwaltung sitzt
-- Umfang: 8 Seiten
+### The Mail That Is in a Hurry (Die Mail, die es eilig hat)
+- File: chapters/urgent-mail/content/urgent-mail.md
+- Learning goal: The reader has a rule that stops false messages and calls without having to recognize them.
+- Contents: Hurry as a trick, going there yourself, reading addresses, shock call and fake bank, changed account number, verification of payee, fake shops, first steps after a click, card blocking hotline
+- Prerequisites: chapter @one-password
+- Exercise: Judge five messages, agree on a code word, and have somebody send you an urgent message
+- Figures: go-there-yourself.svg shows the sender's way and your own, because the rule follows from it
+- Pages: 8
 
-### Dein Telefon
-- Datei: chapters/your-phone/content/your-phone.md
-- Lernziel: Der Leser hat ein Telefon, das einem Finder nichts verrät, und kann es aus der Ferne klingeln lassen und sperren.
-- Inhalte: Bildschirmsperre und Vorschau, SIM-PIN, Updates, Apps und Berechtigungen, Werbefilter über den Namensserver, Reihenfolge bei Verlust, Umzug auf ein neues Telefon
-- Voraussetzungen: Kapitel @one-password
-- Übung: Das Telefon von einem anderen Gerät aus klingeln lassen, ohne es zu Hilfe zu nehmen
-- Diagramme: phone-gone.svg zeigt die Reihenfolge der Schritte, weil eine gesperrte SIM-Karte den Sperrbefehl verhindern kann
-- Umfang: 8 Seiten
+### Your Computer (Dein Rechner)
+- File: chapters/your-computer/content/your-computer.md
+- Learning goal: The reader has a computer that keeps itself up to date, allows installations only with a password, and gives nothing away when it is stolen.
+- Contents: Updates, end of support (Windows 10), daily account and administrator account, sources for programs, built-in antivirus, device encryption and recovery key
+- Prerequisites: chapter @one-password
+- Exercise: Split the accounts and check that an installation in the daily account asks for the administrator password
+- Figures: two-accounts.svg shows where the password question sits between daily work and administration
+- Pages: 8
 
-### Das Passwort an der Pinnwand
-- Datei: chapters/pinboard/content/pinboard.md
-- Lernziel: Der Leser kann sein WLAN so einrichten, dass Besuch ins Internet kommt, aber nicht an seine Geräte, und das beweisen.
-- Inhalte: Router-Passwort und WLAN-Passwort, vier Einstellungen am Router, Gastnetz, smarte Geräte, Weitergeben des Passworts, fremde Netze unterwegs
-- Voraussetzungen: keine
-- Übung: Gastnetz einrichten und die Trennung mit zwei Telefonen nachweisen
-- Diagramme: two-networks.svg zeigt, welche Wege aus Heimnetz und Gastnetz offen sind
-- Umfang: 8 Seiten
+### Your Phone (Dein Telefon)
+- File: chapters/your-phone/content/your-phone.md
+- Learning goal: The reader has a phone that tells a finder nothing, and can make it ring and lock it from a distance.
+- Contents: Screen lock and preview, SIM PIN, updates, apps and permissions, ad filter through the name server, order of steps after a loss, moving to a new phone
+- Prerequisites: chapter @one-password
+- Exercise: Make the phone ring from another device without using the phone itself
+- Figures: phone-gone.svg shows the order of the steps, because a blocked SIM card can stop the lock command
+- Pages: 8
 
-### Der Tag, an dem die Fotos weg sind
-- Datei: chapters/photos-gone/content/photos-gone.md
-- Lernziel: Der Leser hat von allem Unersetzlichen drei Kopien an zwei Orten und hat eine Datei zurückgeholt.
-- Inhalte: Unfälle und Orte für Kopien, Abgleich ist keine Sicherung, was gesichert werden muss, Festplatte und Kopie außer Haus, Zurückholen, alte Geräte löschen
-- Voraussetzungen: Kapitel @nothing-to-steal
-- Übung: Eine Probedatei sichern, löschen und zurückholen
-- Diagramme: three-copies.svg zeigt, wo die drei Kopien liegen
-- Umfang: 8 Seiten
+### The Password on the Pinboard (Das Passwort an der Pinnwand)
+- File: chapters/pinboard/content/pinboard.md
+- Learning goal: The reader can set up Wi-Fi so that visitors reach the internet but not the reader's devices, and can prove it.
+- Contents: Router password and Wi-Fi password, four settings on the router, guest network, smart devices, passing on the password, other people's networks on the road
+- Prerequisites: none
+- Exercise: Set up a guest network and prove the separation with two phones
+- Figures: two-networks.svg shows which ways out of the home network and the guest network are open
+- Pages: 8
 
-### Was andere über dich wissen
-- Datei: chapters/what-others-know/content/what-others-know.md
-- Lernziel: Der Leser weiß, wer seine geteilten Bilder sehen kann, hat eine Freigabe nachweislich beendet und ein Unternehmen um Auskunft gebeten.
-- Inhalte: Drei Quellen, Freigabe per Link oder für Personen, Bilder von anderen und von Kindern, Cookies und Werbe-ID, Inhaltsblocker im Browser, KI-Chats, Auswahl eines Cloudanbieters und eines Postfachs, Auskunft, Berichtigung, Löschung und Widerspruch
-- Voraussetzungen: Kapitel @one-password
-- Übung: Ein Foto per Link teilen und in einem privaten Fenster prüfen, dass der Link nach dem Beenden der Freigabe nicht mehr geht
-- Diagramme: three-sources.svg zeigt, woher das Bild einer Person entsteht, weil jede Quelle eine andere Antwort braucht
-- Umfang: 8 Seiten
+### The Day the Photos Are Gone (Der Tag, an dem die Fotos weg sind)
+- File: chapters/photos-gone/content/photos-gone.md
+- Learning goal: The reader has three copies in two places of everything that cannot be replaced, and has restored a file.
+- Contents: Accidents and places for copies, synchronization is not a backup, what needs a backup, disk and copy outside the house, getting it back, wiping old devices
+- Prerequisites: chapter @nothing-to-steal
+- Exercise: Back up a sample file, delete it and get it back
+- Figures: three-copies.svg shows where the three copies are
+- Pages: 8
 
-### Jetzt ist es passiert
-- Datei: chapters/it-happened/content/it-happened.md
-- Lernziel: Der Leser weiß, was in der ersten Stunde zu tun ist, und hat eine Notfallkarte, mit der auch andere zurechtkommen.
-- Inhalte: Reihenfolge der ersten Stunde, Geld zurückholen je Zahlungsart, übernommenes Konto, Identitätsdiebstahl, befallenes Gerät, Erpressung, Anzeige, falsche Helfer, Notfallkarte für zu Hause
-- Voraussetzungen: keine
-- Übung: Probealarm mit einer zweiten Person, einmal ohne und einmal mit Karte
-- Diagramme: first-hour.svg zeigt die Reihenfolge der Schritte, weil im Schreck die Eile entscheidet
-- Umfang: 8 Seiten
+### What Others Know About You (Was andere über dich wissen)
+- File: chapters/what-others-know/content/what-others-know.md
+- Learning goal: The reader knows who can see shared pictures, has ended a share and proved it, and has asked a company for access to the data it holds.
+- Contents: Three sources, sharing by link or with people, pictures of others and of children, cookies and advertising ID, content blocker in the browser, AI chats, choosing a cloud provider and a mailbox, access, correction, deletion and objection
+- Prerequisites: chapter @one-password
+- Exercise: Share a photo by link and check in a private window that the link stops working after the share has ended
+- Figures: three-sources.svg shows where the picture of a person comes from, because each source needs another answer
+- Pages: 8
 
-### Risiken einschätzen
-- Datei: chapters/risks/content/risks.md
-- Lernziel: Der Leser kann für sein Netz die fünf größten Risiken benennen, bewerten und nach Dringlichkeit ordnen.
-- Inhalte: Schutzziele, Schutzbedarf, Schutzklassen nach DIN 66399, Bedrohung, Schwachstelle, Risiko, Angreifertypen, Bedrohungsmodell, gestaffelte Verteidigung, Abwägung von Nutzen und Aufwand
-- Voraussetzungen: keine
-- Übung: Risikoliste für das eigene Netz mit Eintrittswahrscheinlichkeit, Schaden und Maßnahme erstellen
-- Diagramme: cycle.svg zeigt Planen, Schützen, Erkennen, Reagieren als Kreis, weil Text die Wiederholung leicht als einmalige Abfolge erscheinen lässt
-- Umfang: 14 Seiten
+### Now It Has Happened (Jetzt ist es passiert)
+- File: chapters/it-happened/content/it-happened.md
+- Learning goal: The reader knows what to do in the first hour and has an emergency card that others can use too.
+- Contents: Order of the first hour, getting money back for each way of paying, account taken over, identity theft, infected device, blackmail, reporting to the police, false helpers, emergency card for the home
+- Prerequisites: none
+- Exercise: A drill with a second person, once without and once with the card
+- Figures: first-hour.svg shows the order of the steps, because fright makes people hurry
+- Pages: 8
 
-### Was du testen darfst
-- Datei: chapters/permission/content/permission.md
-- Lernziel: Der Leser kann für jedes Gerät in seinem Netz sagen, ob er es prüfen darf und wer zustimmen muss, und holt sich die Zustimmung schriftlich.
-- Inhalte: §§ 202a, 202b, 202c, 303a und 303b StGB, Zuständigkeit, vier Fragen vor jedem Test, was man sofort prüfen darf, schriftliche Erlaubnis und ihr Mindestinhalt, IS-Penetrationstest beauftragen, Hochschulnetze und Providerregeln, Daten, die man nebenbei sieht, zufällig gefundene Lücken
-- Voraussetzungen: Kapitel @risks
-- Übung: Prüfliste für das eigene Netz und Testerlaubnis ausfüllen; eine unbeteiligte Person kann daraus für drei Adressen ablesen, ob getestet werden darf
-- Diagramme: four-questions.svg zeigt, dass ein einziges Nein den Test aufhält
-- Umfang: 10 Seiten
+**Part II: The Small Office.** For people who look after a small office on the side. Risks, law and data protection come first, then technology.
 
-### Datenschutz im Büro
-- Datei: chapters/data-protection/content/data-protection.md
-- Lernziel: Der Leser kann für ein System das Verzeichnis ausfüllen, eine Löschfrist festlegen und nachweisen, dass sie eingehalten wird, und erkennt, wann ein Vorhaben eine gründlichere Prüfung braucht.
-- Inhalte: Unterschied von IT-Sicherheit und Datenschutz, sieben Gewährleistungsziele, DSGVO, BDSG und Landesrecht, Rollen, Datenschutzkonferenz (DSK), Pseudonymisierung und Anonymisierung, besondere Kategorien und Straftaten (Art. 9 und 10), Verzeichnis, technische und organisatorische Maßnahmen mit Berechtigungskonzept, Verschlüsselung und Voreinstellungen, Auftragsverarbeitung, Löschkonzept mit Aufbewahrungsfristen, Rechte der Betroffenen, KI-Dienste im Büro, Zeichen für eine nötige Folgenabschätzung
-- Voraussetzungen: Kapitel @risks, @permission
-- Übung: Für ein eigenes System Verzeichniseintrag und Löschfrist festlegen, den ältesten Eintrag suchen und zur Gegenprobe einen von heute
-- Diagramme: two-views.svg zeigt, was beide Gebiete gemeinsam haben und was nicht
-- Umfang: 21 Seiten
+### Assessing Risks (Risiken einschätzen)
+- File: chapters/risks/content/risks.md
+- Learning goal: The reader can name the five greatest risks to a network, rate them and put them in order of urgency.
+- Contents: Security objectives, protection requirement, protection classes of DIN 66399, threat, vulnerability, risk, types of attackers, threat model, defense in depth, weighing benefit and effort
+- Prerequisites: none
+- Exercise: Write a risk list for your own network with likelihood, damage and measure
+- Figures: cycle.svg shows plan, protect, detect and respond as a circle, because in text the repetition easily looks like a single run
+- Pages: 14
 
-### Netzwerk und Kommandozeile
-- Datei: chapters/network-and-command-line/content/network-and-command-line.md
-- Lernziel: Der Leser kann auf jedem der vier Systeme Adressen, Routen, offene Ports und zugehörige Prozesse anzeigen.
-- Inhalte: Schichtenmodell mit vier Schichten und OSI-Modell mit sieben, TCP, UDP, Ports, IPv4 und IPv6; Shell und PowerShell; Befehle im Vergleich: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD) [CHECK]; Adressplan des Büronetzes 192.168.10.0/24, das Teil II benutzt
-- Voraussetzungen: Kapitel @permission; ein eigener Rechner und ein Telefon
-- Übung: Alle lauschenden Dienste des eigenen Rechners auflisten, selbst einen Port öffnen und ihn vom Telefon aus besuchen, dann jeden Dienst als nötig oder unnötig einstufen
-- Diagramme: layers.svg ordnet Protokolle und Werkzeuge den Schichten zu; osi-model.svg stellt die sieben OSI-Schichten mit englischen Namen und Dateneinheiten neben die vier; tcp-handshake.svg zeigt den Verbindungsaufbau, weil spätere Kapitel auf dieser Abfolge aufbauen
-- Umfang: 20 Seiten
+### What You May Test (Was du testen darfst)
+- File: chapters/permission/content/permission.md
+- Learning goal: The reader can say for every device in the network whether it may be tested and who has to agree, and gets the permission in writing.
+- Contents: Sections 202a, 202b, 202c, 303a and 303b of the German Criminal Code (StGB), who is responsible, four questions before every test, what you may test at once, written permission and its minimum content, ordering an IS penetration test, university networks and provider rules, data you see along the way, holes found by chance
+- Prerequisites: chapter @risks
+- Exercise: Fill in the checklist for your own network and the permission to test. Somebody who was not involved can tell from it for three addresses whether testing is allowed
+- Figures: four-questions.svg shows that a single No stops the test
+- Pages: 10
 
-### Kryptografie verstehen und anwenden
-- Datei: chapters/cryptography/content/cryptography.md
-- Lernziel: Der Leser kann ein TLS-Zertifikat und eine Prüfsumme prüfen, eine Datei signieren und sagen, wogegen Verschlüsselung nicht hilft.
-- Inhalte: symmetrische und asymmetrische Verfahren, Hash, Signatur, Zertifikat und Vertrauenskette, TLS, GPG, warum ein YubiKey mehr schützt als eine Datei, FIDO2, Passwortspeicherung, Grenzen der Kryptografie; wo die Bausteine im Buch wiederkehren
-- Voraussetzungen: Kapitel @network-and-command-line
-- Übung: Einen Download prüfen, zwei Zertifikate vergleichen, mit zwei GPG-Verzeichnissen signieren und eine Fälschung erkennen, ein Konto mit einem Verfahren ohne Phishing schützen
-- Diagramme: chain-of-trust.svg zeigt den Weg vom Serverzertifikat zur Wurzel; tls-steps.svg zeigt, ab wann Daten verschlüsselt sind; fido2.svg zeigt, warum sich eine FIDO2-Unterschrift nicht weiterreichen lässt
-- Umfang: 13 Seiten
+### Data Protection in the Office (Datenschutz im Büro)
+- File: chapters/data-protection/content/data-protection.md
+- Learning goal: The reader can fill in the record of processing for a system, set a deletion period and prove that it is kept, and notices when a project needs a closer look.
+- Contents: Difference between IT security and data protection, seven protection goals, GDPR, BDSG and state law, roles, Datenschutzkonferenz (DSK), pseudonymization and anonymization, special categories and criminal offenses (Articles 9 and 10), record of processing, technical and organizational measures with authorization concept, encryption and defaults, processing on behalf, deletion concept with retention periods, rights of the data subjects, AI services in the office, signs that an impact assessment is needed
+- Prerequisites: chapters @risks, @permission
+- Exercise: Write the record and the deletion period for a system of your own, look for the oldest entry and, as a counter-check, for one from today
+- Figures: two-views.svg shows what both fields have in common and what not
+- Pages: 21
 
-### Häufige Angriffe verstehen
-- Datei: chapters/common-attacks/content/common-attacks.md
-- Lernziel: Der Leser kann die häufigsten Angriffe auf Menschen, Konten, Netze und Programme erklären, ihre Anzeichen nennen und die passende Maßnahme finden.
-- Inhalte: fünf Ansatzpunkte, Zuordnung zu den OSI-Schichten; Phishing und seine Varianten, Schadsoftware, Erpressung, ClickFix; Brute Force, Password Spraying, Credential Stuffing; Man-in-the-Middle durch ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte; Pufferüberlauf, Injection und XSS, Zero-Day, Lieferkette; DoS und DDoS; je Angriff Ablauf, Anzeichen, Schutz und Verweis auf das Kapitel mit der Abwehr, ohne Anleitungen zum Durchführen
-- Voraussetzungen: Kapitel @risks, @network-and-command-line, @cryptography
-- Übung: Sechs Fälle einem Angriff zuordnen, die Hardwareadresse des eigenen Routers als Normalzustand festhalten, eine Angriffsliste für das eigene Netz mit Nachweisen ausfüllen
-- Diagramme: points-of-attack.svg ordnet die Angriffe den fünf Stellen zu; je ein Diagramm zeigt den Ablauf von phishing, ransomware, password-attacks, mitm, arp-spoofing, dns-spoofing, evil-twin, buffer-overflow, injection, zero-day, supply-chain und ddos, weil Wege und Reihenfolgen als Text schwer zu verfolgen sind
-- Umfang: 20 Seiten
+### Network and Command Line (Netzwerk und Kommandozeile)
+- File: chapters/network-and-command-line/content/network-and-command-line.md
+- Learning goal: The reader can show addresses, routes, open ports and their processes on each of the four systems.
+- Contents: Model with four layers and OSI model with seven, TCP, UDP, ports, IPv4 and IPv6; shell and PowerShell; commands compared: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD); address plan of the office network 192.168.10.0/24, which part II uses
+- Prerequisites: chapter @permission; a computer of your own and a phone
+- Exercise: List all listening services of your own computer, open a port yourself and visit it from the phone, then rate each service as needed or not
+- Figures: layers.svg assigns protocols and tools to the layers; osi-model.svg puts the seven OSI layers with their data units beside the four; tcp-handshake.svg shows how a connection starts, because later chapters build on it
+- Pages: 20
 
-### Was ist in meinem Netz? Bestandsaufnahme mit nmap
-- Datei: chapters/nmap/content/nmap.md
-- Lernziel: Der Leser kann ein Bestandsverzeichnis seines Netzes erstellen und jeden Portzustand deuten.
-- Inhalte: Hosterkennung (`-sn`, `-Pn`), Scanarten (`-sS`, `-sT`, `-sU`), Portauswahl (`-p`), Versionen (`-sV`), Betriebssystem (`-O`), Nmap Scripting Engine (`-sC`, `--script`), Begründung (`--reason`), Ausgabe (`-oA`); Zustände offen, geschlossen, gefiltert; Vergleich zweier Scans mit `ndiff`
-- Voraussetzungen: Kapitel @permission, @network-and-command-line
-- Übung: Das eigene Netz scannen, jedes Gerät benennen, unnötige Dienste finden und die Messung mit einer späteren vergleichen
-- Diagramme: port-states.svg stellt Anfrage und Antwort je Zustand gegenüber, weil sich die Zustände nur durch die Antwort unterscheiden
-- Umfang: 22 Seiten
+### Understanding and Using Cryptography (Kryptografie verstehen und anwenden)
+- File: chapters/cryptography/content/cryptography.md
+- Learning goal: The reader can check a TLS certificate and a checksum, sign a file, and say what encryption does not help against.
+- Contents: Symmetric and asymmetric methods, hash, signature, certificate and chain of trust, TLS, GPG, why a YubiKey protects more than a file, FIDO2, storing passwords, limits of cryptography; where the building blocks return in the book
+- Prerequisites: chapter @network-and-command-line
+- Exercise: Check a download, compare two certificates, sign with two GPG directories and detect a forgery, protect an account with a method that phishing cannot reach
+- Figures: chain-of-trust.svg shows the way from the server certificate to the root; tls-steps.svg shows from when on data is encrypted; fido2.svg shows why a FIDO2 signature cannot be passed on
+- Pages: 13
 
-### WLAN und Router im Büro
-- Datei: chapters/wifi/content/wifi.md
-- Lernziel: Der Leser kann WLAN und Router eines Büros einrichten, das Gastnetz abtrennen und nachweisen, was von dort und von der Straße aus nicht erreichbar ist.
-- Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, ein Passwort für alle oder eine Anmeldung je Person; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; Gastnetz des Routers; Fernverwaltung, Portweiterleitung, UPnP und IPv6; Namensserver mit Filter; sechs Fragen für weitere Zonen; Zugang von unterwegs über das VPN des Routers; Messung von außen
-- Voraussetzungen: Kapitel @common-attacks, @nmap
-- Übung: Gastnetz und Router des eigenen Netzes prüfen und mit nmap aus dem Gastnetz und über das Telefon messen
-- Diagramme: wifi-zones.svg zeigt den Weg von zwei Funknetzen durch den Router, weil die Trennung nicht im Funk, sondern dahinter entsteht
-- Umfang: 10 Seiten
+### Understanding Common Attacks (Häufige Angriffe verstehen)
+- File: chapters/common-attacks/content/common-attacks.md
+- Learning goal: The reader can explain the most common attacks on people, accounts, networks and programs, name their signs and find the right measure.
+- Contents: Five points of attack, assigned to the OSI layers; phishing and its variants, malware, ransomware, ClickFix; brute force, password spraying, credential stuffing; man in the middle through ARP spoofing, DNS spoofing and evil twins; buffer overflow, injection and XSS, zero-day, supply chain; DoS and DDoS; for each attack its course, signs, protection and the chapter with the defense, without instructions for carrying it out
+- Prerequisites: chapters @risks, @network-and-command-line, @cryptography
+- Exercise: Assign six cases to an attack, write down the hardware address of your own router as the normal state, fill in a list of attacks for your own network with proofs
+- Figures: points-of-attack.svg assigns the attacks to the five points; one figure each shows the course of phishing, ransomware, password-attacks, mitm, arp-spoofing, dns-spoofing, evil-twin, buffer-overflow, injection, zero-day, supply-chain and ddos, because paths and sequences are hard to follow as text
+- Pages: 20
 
-### Die Firewall auf jedem Rechner
-- Datei: chapters/host-firewalls/content/host-firewalls.md
-- Lernziel: Der Leser kann auf jedem System per Kommandozeile eingehenden Verkehr sperren und eine Ausnahme anlegen.
-- Inhalte: Linux mit `ufw`; Windows mit `New-NetFirewallRule` und `netsh advfirewall`; macOS mit `socketfilterfw`; dieselbe Aufgabe auf allen dreien; Vergleichstabelle
-- Voraussetzungen: Kapitel @network-and-command-line, @nmap
-- Übung: Die Firewall des eigenen Rechners prüfen, einen selbst geöffneten Port von einem zweiten Gerät aus ohne und mit Ausnahme testen
-- Diagramme: network-and-host.svg zeigt, welche Angriffe die Netzfirewall nicht sieht, etwa zwischen zwei Rechnern im selben LAN
-- Umfang: 7 Seiten
+### What Is in My Network? Taking Stock with nmap (Was ist in meinem Netz? Bestandsaufnahme mit nmap)
+- File: chapters/nmap/content/nmap.md
+- Learning goal: The reader can write an inventory of a network and interpret every port state.
+- Contents: Host discovery (`-sn`, `-Pn`), kinds of scan (`-sS`, `-sT`, `-sU`), choice of ports (`-p`), versions (`-sV`), operating system (`-O`), Nmap Scripting Engine (`-sC`, `--script`), reasons (`--reason`), output (`-oA`); states open, closed, filtered; comparing two scans with `ndiff`
+- Prerequisites: chapters @permission, @network-and-command-line
+- Exercise: Scan your own network, name every device, find services nobody needs, and compare the measurement with a later one
+- Figures: port-states.svg puts question and answer side by side for each state, because only the answer tells the states apart
+- Pages: 22
 
-### Arbeitsplätze, E-Mail und Konten
-- Datei: chapters/workplaces/content/workplaces.md
-- Lernziel: Der Leser kann Arbeitsplätze und Telefone eines kleinen Büros absichern und es gegen betrügerische E-Mails wappnen.
-- Inhalte: Windows (Rechte, Virenschutz, Office, BitLocker, Updates), Macs; Diensttelefon und eigenes Telefon mit Arbeitsprofil, Telefonregel; Rechte auf gemeinsamen Laufwerken; SPF, DKIM, DMARC, DNSSEC, DANE und MTA-STS, Rückrufregel, kurze Übungen; Konten bei Domain- und Mailanbietern
-- Voraussetzungen: Kapitel @cryptography, @common-attacks, @host-firewalls
-- Übung: Einen Rechner vorher und nachher messen, ein Telefon trennen, Schreibrechte ausprobieren, SPF, DMARC, DS und TLSA abfragen, die Tabelle der Konten ausfüllen
-- Diagramme: keines, weil Tabellen den Rundgang besser abbilden
-- Umfang: 18 Seiten
+### Wi-Fi and Router in the Office (WLAN und Router im Büro)
+- File: chapters/wifi/content/wifi.md
+- Learning goal: The reader can set up Wi-Fi and router of an office, separate the guest network, and prove what cannot be reached from there and from the street.
+- Contents: WPA2, WPA3 with SAE, protected management frames, one password for all or a login per person; evil twin and forced disconnection, each with detection and defense; guest network of the router; remote administration, port forwarding, UPnP and IPv6; name server with a filter; six questions for further zones; access from the road through the router's VPN; measuring from outside
+- Prerequisites: chapters @common-attacks, @nmap
+- Exercise: Check guest network and router of your own network and measure with nmap from the guest network and through the phone
+- Figures: wifi-zones.svg shows the way of two radio networks through the router, because the separation happens behind the radio link
+- Pages: 10
 
-### Besuch, Schlüssel und Dienstleister
-- Datei: chapters/visitors-and-providers/content/visitors-and-providers.md
-- Lernziel: Der Leser weiß, wer an die Geräte seines Büros herankommt, kann einen Dienstleister aussuchen, hereinlassen, beaufsichtigen und verabschieden und wählt den passenden Weg der Fernwartung.
-- Inhalte: Besuch, Schlüssel, Netzschrank, Feuer und Wasser, Kameras; Kaseya als Beispiel; zehn Fragen vor dem Vertrag, Liste für den letzten Tag; vier Wege der Fernwartung
-- Voraussetzungen: Kapitel @data-protection, @wifi, @workplaces
-- Übung: Rundgang eines Fremden, freie Netzwerkdosen messen, Schlüssel zählen, Dienstleister mit echten Konten vergleichen
-- Diagramme: five-sections.svg zeigt die Zusammenarbeit als Ablauf, weil das Ende meist vergessen wird
-- Umfang: 11 Seiten
+### The Firewall on Every Computer (Die Firewall auf jedem Rechner)
+- File: chapters/host-firewalls/content/host-firewalls.md
+- Learning goal: The reader can block incoming traffic and add an exception on every system from the command line.
+- Contents: Linux with `ufw`; Windows with `New-NetFirewallRule` and `netsh advfirewall`; macOS with `socketfilterfw`; the same task on all three; table of comparison
+- Prerequisites: chapters @network-and-command-line, @nmap
+- Exercise: Check the firewall of your own computer, test a port you opened from a second device with and without an exception
+- Figures: network-and-host.svg shows which attacks the network firewall does not see, for example between two computers in the same LAN
+- Pages: 7
 
-### Datensicherung im kleinen Büro
-- Datei: chapters/office-backup/content/office-backup.md
-- Lernziel: Der Leser hat drei Kopien der Bürodaten, eine davon in einem anderen Haus, und hat daraus etwas zurückgeholt.
-- Inhalte: 3-2-1-0, RPO und RTO, RAID ist keine Sicherung, NAS holt über eine Freigabe nur zum Lesen, zwei USB-Platten mit `restic`, Onlinespeicher, Rücksicherung, Meldung jede Nacht
-- Voraussetzungen: Kapitel @network-and-command-line, @workplaces
-- Übung: Auf dem eigenen Rechner einen Ordner sichern, beschädigen, den letzten guten Stand finden und mit Prüfsummen beweisen
-- Diagramme: three-places.svg zeigt, wer wo holt und welche Platte wohin wandert
-- Umfang: 11 Seiten
+### Workplaces, Email and Accounts (Arbeitsplätze, E-Mail und Konten)
+- File: chapters/workplaces/content/workplaces.md
+- Learning goal: The reader can secure the workplaces and phones of a small office and prepare it for fraudulent email.
+- Contents: Windows (rights, antivirus, Office, BitLocker, updates), Macs; company phone and private phone with a work profile, rule for phones; rights on shared drives; SPF, DKIM, DMARC, DNSSEC, DANE and MTA-STS, call-back rule, short drills; accounts at domain and mail providers
+- Prerequisites: chapters @cryptography, @common-attacks, @host-firewalls
+- Exercise: Measure a computer before and after, separate a phone, try write access, query SPF, DMARC, DS and TLSA, fill in the table of accounts
+- Figures: none, because tables show the tour better
+- Pages: 18
 
-### Das Büro in der Cloud
-- Datei: chapters/office-cloud/content/office-cloud.md
-- Lernziel: Der Leser weiß, was der Cloud-Anbieter übernimmt und was nicht, ordnet Verwaltungskonten und Freigaben und hat eine Kopie der Daten außerhalb des Dienstes.
-- Inhalte: geteilte Verantwortung; Alltags-, Verwaltungs- und Notfallkonto; Sicherheitsstandards, App-Berechtigungen, Gerätecodes; Freigaben mit Enddatum; Ausscheiden; Fristen der Papierkörbe, eigene Kopie; übernommenes Postfach; Fragen vor dem Kauf, Prüfbericht nach C5, Data Act, Übermittlung in die USA, wem ein Anbieter gehört, Umzug eines Postfachs
-- Voraussetzungen: Kapitel @data-protection, @workplaces, @office-backup
-- Übung: Zugriffe und Freigaben am eigenen Konto prüfen, Fristen an einem Fall ausrechnen, einen Mandanten durchsehen
-- Diagramme: shared-duties.svg zeigt sieben Schichten und wer sich darum kümmert
-- Umfang: 14 Seiten
+### Visitors, Keys and Service Providers (Besuch, Schlüssel und Dienstleister)
+- File: chapters/visitors-and-providers/content/visitors-and-providers.md
+- Learning goal: The reader knows who can get at the devices of the office, can choose a service provider, let them in, supervise them and say goodbye, and picks the right way of remote maintenance.
+- Contents: Visitors, keys, network cabinet, fire and water, cameras; Kaseya as an example; ten questions before the contract, list for the last day; four ways of remote maintenance
+- Prerequisites: chapters @data-protection, @wifi, @workplaces
+- Exercise: A stranger's tour, measuring free network sockets, counting keys, comparing service providers with real accounts
+- Figures: five-sections.svg shows the cooperation as a sequence, because the end is usually forgotten
+- Pages: 11
 
-### Wo anfangen, und was im Notfall
-- Datei: chapters/emergency/content/emergency.md
-- Lernziel: Der Leser weiß, womit er in einem gewachsenen Büronetz anfängt, und besitzt Notfallkarte, Notbetriebsplan und Kalender.
-- Inhalte: erste Woche, erster Monat, erstes Vierteljahr; die erste Viertelstunde im Notfall; Meldepflichten, Anzeige, Lösegeld, Reden; Notfallkarte; Notbetrieb, USV; Kalender mit allen Prüfungen aus Teil II
-- Voraussetzungen: Kapitel @risks, @workplaces, @office-backup
-- Übung: Einen Vorfall am Tisch durchspielen, die Notfallkarte ausfüllen, einen Tag ohne Server planen
-- Diagramme: keines, weil Karte und Tabellen gedruckt werden
-- Umfang: 11 Seiten
+### Backup in the Small Office (Datensicherung im kleinen Büro)
+- File: chapters/office-backup/content/office-backup.md
+- Learning goal: The reader has three copies of the office data, one of them in another building, and has restored something from them.
+- Contents: 3-2-1-0, RPO and RTO, RAID is not a backup, the NAS fetches through a read-only share, two USB disks with `restic`, cloud storage, restore, a report every night
+- Prerequisites: chapters @network-and-command-line, @workplaces
+- Exercise: Back up a folder on your own computer, damage it, find the last good state and prove it with checksums
+- Figures: three-places.svg shows who fetches where and which disk goes where
+- Pages: 11
 
-### Vorgaben für größere Vorhaben
-- Datei: chapters/requirements/content/requirements.md
-- Lernziel: Der Leser kann begründen, welche Vorgaben für ein Vorhaben gelten, Risiken für Organisation und Menschen gemeinsam analysieren und prüfbare Maßnahmen ableiten.
-- Inhalte: Vier Vorgaben im Vergleich, NIS-2 (§§ 28, 30 und 38 BSIG), Grundschutz++ mit Methode und Katalog, NIST Cybersecurity Framework, Datenschutz-Folgenabschätzung mit Schwellwertanalyse, gemeinsame Risikoanalyse, Standard-Datenschutzmodell
-- Voraussetzungen: Kapitel @risks, @data-protection
-- Übung: Für ein Vorhaben Betroffenheit, fünf Anforderungen aus dem Katalog, Schwellwertanalyse, gemeinsame Analyse und einen Sollwert aufschreiben
-- Diagramme: dpia.svg führt durch die Schwellwertanalyse; joint-analysis.svg zeigt, was gemeinsam geschieht und was getrennt bleibt; sdm-steps.svg zeigt die sechs Schritte mit dem SDM
-- Umfang: 22 Seiten
+### The Office in the Cloud (Das Büro in der Cloud)
+- File: chapters/office-cloud/content/office-cloud.md
+- Learning goal: The reader knows what the cloud provider takes care of and what not, puts administrator accounts and shares in order, and has a copy of the data outside the service.
+- Contents: Shared responsibility; daily, administrator and emergency account; security defaults, app consent, device codes; shares with an end date; leaving staff; periods of the recycle bins, a copy of your own; mailbox taken over; questions before buying, audit report by C5, Data Act, transfer to the USA, who owns a provider, moving a mailbox
+- Prerequisites: chapters @data-protection, @workplaces, @office-backup
+- Exercise: Check accesses and shares on your own account, calculate periods for a case, look through a tenant
+- Figures: shared-duties.svg shows seven layers and who takes care of them
+- Pages: 14
 
-### Das Labor
-- Datei: chapters/lab/content/lab.md
-- Lernziel: Der Leser besitzt ein abgeschottetes Labor und kann beweisen, dass es sein echtes Netz nicht erreicht.
-- Inhalte: Virtuelle Maschinen auf Proxmox VE 9.3 (OpenBSD, Debian), getrennte Netze und Sicherungspunkte; Container mit Podman in einer eigenen Linux-Maschine, weil Container den Kernel ihres Hosts mitbenutzen und schwächer trennen als virtuelle Maschinen; Laborregeln
-- Voraussetzungen: Kapitel @permission
-- Übung: Labor mit drei Netzen nach Anleitung aufbauen, mit `ping` nachweisen, dass das Produktivnetz nicht erreichbar ist, und eine Maschine zerstören und zurücksetzen; den Normalzustand festhalten
-- Diagramme: lab-network.svg zeigt Maschinen, Netze und die Grenze zum Produktivnetz, weil alle späteren Übungen darauf verweisen; vm-and-container.svg vergleicht die Trennung bei beiden Techniken
-- Umfang: 12 Seiten
+### Where to Start, and What to Do in an Emergency (Wo anfangen, und was im Notfall)
+- File: chapters/emergency/content/emergency.md
+- Learning goal: The reader knows where to start in an office network that has grown for years, and has an emergency card, a plan for working without IT, and a calendar.
+- Contents: First week, first month, first quarter; the first quarter of an hour in an emergency; duties to report, police, ransom, what to say; emergency card; fallback operation, UPS; calendar with all checks of part II
+- Prerequisites: chapters @risks, @workplaces, @office-backup
+- Exercise: Play an incident at the table, fill in the emergency card, plan a day without the server
+- Figures: none, because card and tables are printed
+- Pages: 11
 
-### Schlüssel und Zertifikate im Betrieb
-- Datei: chapters/keys-and-certificates/content/keys-and-certificates.md
-- Lernziel: Der Leser kann einen SSH-Zugang auf Schlüssel umstellen, ohne sich auszusperren, eine eigene Zertifizierungsstelle für Client-Zertifikate betreiben und zu jedem Schlüssel Besitzer und Ablauf nennen.
-- Inhalte: Download von OpenBSD mit `signify` prüfen; SSH mit Schlüsseln, Hostschlüssel; Zertifikate für eigene Dienste und ihre Erneuerung; Client-Zertifikate mit eigener Zertifizierungsstelle und Sperrliste; YubiKey für SSH und GPG; Verzeichnis für Schlüssel und Zertifikate
-- Voraussetzungen: Kapitel @cryptography, @lab
-- Übung: SSH im Labor auf Schlüssel umstellen, ein Zertifikat erzeugen und prüfen, eine Anmeldung mit echtem und gefälschtem Client-Zertifikat versuchen, alles in ein Verzeichnis eintragen
-- Diagramme: client-certificate.svg zeigt, wie sich beide Seiten ausweisen
-- Umfang: 11 Seiten
+**Part III: Networks and Servers.** For administrators and technically skilled people. Requirements and the lab come first.
 
-### Netzverkehr analysieren
-- Datei: chapters/traffic-analysis/content/traffic-analysis.md
-- Lernziel: Der Leser kann eine Verbindung mitschneiden und erklären, warum sie gelingt oder scheitert.
-- Inhalte: `tcpdump`, Wireshark, `tshark`, Mitschnitt- und Anzeigefilter, DNS, TCP und TLS im Mitschnitt, sparsamer Umgang mit personenbezogenen Daten; Spuren eines Scans
-- Voraussetzungen: Kapitel @permission, @network-and-command-line, @cryptography, @lab, @nmap
-- Übung: Einen HTTP- und einen HTTPS-Abruf im Labor mitschneiden und vergleichen, welche Inhalte sichtbar sind; einen Scan von beiden Seiten beobachten
-- Diagramme: measuring-points.svg zeigt, an welcher Stelle im Netz welcher Verkehr sichtbar ist, weil ein falscher Messpunkt der häufigste Denkfehler ist
-- Umfang: 16 Seiten
+### Requirements for Larger Projects (Vorgaben für größere Vorhaben)
+- File: chapters/requirements/content/requirements.md
+- Learning goal: The reader can justify which requirements apply to a project, analyze risks for the organization and for people together, and derive measures that can be checked.
+- Contents: Four requirements compared, NIS-2 (Sections 28, 30 and 38 of the BSI Act), Grundschutz++ with method and catalog, NIST Cybersecurity Framework, data protection impact assessment with threshold analysis, joint risk analysis, Standard Data Protection Model
+- Prerequisites: chapters @risks, @data-protection
+- Exercise: For one project, write down whether it is affected, five requirements from the catalog, the threshold analysis, the joint analysis and a target value
+- Figures: dpia.svg leads through the threshold analysis; joint-analysis.svg shows what happens together and what stays separate; sdm-steps.svg shows the six steps with the SDM
+- Pages: 22
 
-### Firewalls verstehen und planen
-- Datei: chapters/planning-firewalls/content/planning-firewalls.md
-- Lernziel: Der Leser kann Geräte nach ihrem Risiko auf Zonen verteilen, für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
-- Inhalte: Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zonen und DMZ, sechs Fragen an jedes Gerät, acht Zonen für ein kleines Büro und eine neunte für Personal und Finanzen, wer die Verbindung beginnen darf, ein- und ausgehender Verkehr, NAT ist kein Schutzkonzept, IPv6, Regelmatrix, Dokumentation
-- Voraussetzungen: Kapitel @risks, @network-and-command-line, @nmap, @traffic-analysis
-- Übung: Regelmatrix für LAN, Gastnetz und DMZ erstellen und für jede Zelle den erwarteten nmap-Zustand eintragen
-- Diagramme: office-zones.svg zeigt acht und neun Zonen im Vergleich; zones.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; state-table.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
-- Umfang: 18 Seiten
+### The Lab (Das Labor)
+- File: chapters/lab/content/lab.md
+- Learning goal: The reader has a sealed-off lab and can prove that it does not reach the real network.
+- Contents: Virtual machines on Proxmox VE 9.3 (OpenBSD, Debian), separate networks and snapshots; containers with Podman in a Linux machine of their own, because containers share the kernel of their host and separate less than virtual machines; rules for the lab
+- Prerequisites: chapter @permission
+- Exercise: Build the lab with three networks, prove with `ping` that the production network cannot be reached, destroy a machine and reset it; write down the normal state
+- Figures: lab-network.svg shows machines, networks and the border to the production network, because all later exercises refer to it; vm-and-container.svg compares the separation of both techniques
+- Pages: 12
 
-### pf auf OpenBSD einrichten
-- Datei: chapters/setting-up-pf/content/setting-up-pf.md
-- Lernziel: Der Leser kann eine Regelmatrix als `pf.conf` umsetzen, ohne sich auszusperren.
-- Inhalte: Aufbau von `pf.conf`, Makros, Listen, Tabellen; letzte passende Regel gilt, Ausnahme `quick`; `block all`; impliziter Zustand; NAT und Weiterleitung; `antispoof`, `urpf-failed`; Router mit `net.inet.ip.forwarding=1`, `dhcpd` und `unbound`; DNSSEC prüfen und Namen sperren mit `unbound`; prüfen mit `pfctl -nf`, laden mit `pfctl -f`, anzeigen mit `pfctl -sr`
-- Voraussetzungen: Kapitel @lab, @nmap, @planning-firewalls
-- Übung: Die Matrix aus Kapitel @planning-firewalls als Regelwerk umsetzen und mit nmap aus jeder Zone gegen die erwarteten Zustände prüfen
-- Diagramme: rule-evaluation.svg führt ein Paket durch das Regelwerk, mit und ohne `quick`; router.svg zeigt Schnittstellen, Netze und Dienste des Routers
-- Umfang: 26 Seiten
+### Keys and Certificates in Operation (Schlüssel und Zertifikate im Betrieb)
+- File: chapters/keys-and-certificates/content/keys-and-certificates.md
+- Learning goal: The reader can switch SSH access to keys without getting locked out, run a certificate authority for client certificates, and name owner and expiry of every key.
+- Contents: Checking the download of OpenBSD with `signify`; SSH with keys, host keys; certificates for your own services and their renewal; client certificates with your own certificate authority and revocation list; which service may call which; YubiKey for SSH and GPG; register of keys and certificates
+- Prerequisites: chapters @cryptography, @lab
+- Exercise: Switch SSH in the lab to keys, make and check a certificate, try a login with a real and a forged client certificate, enter everything in a register
+- Figures: client-certificate.svg shows how both sides identify themselves
+- Pages: 11
 
-### pf betreiben
-- Datei: chapters/running-pf/content/running-pf.md
-- Lernziel: Der Leser kann Regeln im laufenden Betrieb ändern, Fehler finden und den alten Stand wiederherstellen.
-- Inhalte: Protokollierung mit `log`, `pflog0` und `/var/log/pflog`; Zustände und Zähler (`pfctl -ss`, `-si`); Anker; Tabellen zur Laufzeit; Verbindungsgrenzen mit `max-src-conn-rate` und `overload`; `authpf`; Versionsverwaltung, Rückfallplan, regelmäßige Regelprüfung; Ausfallsicherheit mit CARP und pfsync im Überblick; Unterschiede zwischen pf auf OpenBSD, FreeBSD (Grundlage von OPNsense) und macOS
-- Voraussetzungen: Kapitel @traffic-analysis, @nmap, @setting-up-pf
-- Übung: Drei vorbereitete Fehler im Regelwerk anhand von pflog finden, beheben und mit nmap nachprüfen
-- Diagramme: finding-faults.svg führt als Entscheidungsbaum vom Symptom zur Ursache; carp.svg zeigt die Übernahme beim Ausfall einer Firewall
-- Umfang: 24 Seiten
+### Analyzing Network Traffic (Netzverkehr analysieren)
+- File: chapters/traffic-analysis/content/traffic-analysis.md
+- Learning goal: The reader can capture a connection and explain why it works or fails.
+- Contents: `tcpdump`, Wireshark, `tshark`, capture filters and display filters, DNS, TCP and TLS in the capture, sparing use of personal data; traces of a scan
+- Prerequisites: chapters @permission, @network-and-command-line, @cryptography, @lab, @nmap
+- Exercise: Capture one HTTP and one HTTPS request in the lab and compare what can be read; watch a scan from both sides
+- Figures: measuring-points.svg shows which traffic can be seen at which point of the network, because a wrong measuring point is the most common mistake in thinking
+- Pages: 16
 
-### VPN einrichten und betreiben
-- Datei: chapters/vpn/content/vpn.md
-- Lernziel: Der Leser kann einen Fernzugang und eine Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
-- Inhalte: Was ein VPN schützt und was nicht; WireGuard auf OpenBSD mit `wg(4)` und `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec mit IKEv2 und `iked`; pf-Regeln für den Tunnel; Wartungszone für Dienstleister mit einem Anker auf Zuruf; Schlüsselverwaltung, verlorene Geräte sperren; zweiter Faktor beim Fernzugang; geteilter Tunnel und DNS; WireGuard-Clients für Linux, Windows und macOS [CHECK]
-- Voraussetzungen: Kapitel @keys-and-certificates, @traffic-analysis, @setting-up-pf, @running-pf
-- Übung: Einen Laptop per WireGuard mit dem Labor verbinden, nur SSH zu einer Maschine erlauben und mit nmap durch den Tunnel nachweisen, dass alles andere gesperrt ist
-- Diagramme: tunnel.svg zeigt, auf welcher Strecke Daten verschlüsselt sind und wo der Schutz endet; vpn-types.svg vergleicht Fernzugang und Standortkopplung
-- Umfang: 22 Seiten
+### Understanding and Planning Firewalls (Firewalls verstehen und planen)
+- File: chapters/planning-firewalls/content/planning-firewalls.md
+- Learning goal: The reader can assign devices to zones by their risk, write a rule matrix for a network with three zones, and justify every rule.
+- Contents: Packet filter, stateful inspection, application-layer firewall, default deny, zones and DMZ, six questions for each device, eight zones for a small office and a ninth for staff and finance, who may start the connection, incoming and outgoing traffic, NAT is not a protection concept, IPv6, rule matrix, documentation
+- Prerequisites: chapters @risks, @network-and-command-line, @nmap, @traffic-analysis
+- Exercise: Write the rule matrix for LAN, guest network and DMZ, and enter the expected nmap state in every cell
+- Figures: office-zones.svg compares eight and nine zones; zones.svg shows zones and allowed directions, because the matrix does not show the paths; state-table.svg shows why answers need no rule of their own
+- Pages: 18
 
-### Große Netze absichern am Beispiel einer Hochschule
-- Datei: chapters/university-network/content/university-network.md
-- Lernziel: Der Leser kann ein Netz mit vielen Nutzergruppen, Anwendungen und Datenarten in Zonen aufteilen, die Regeln auf mehrere Zuständige verteilen und die Trennung nachweisen.
-- Inhalte:
-  - Was anders ist: tausende Nutzer, private Geräte, selbstständige Institute, offene Forschung, alte Laborsysteme
-  - Fallstudie: Angriff auf die Berliner Hochschule für Technik 2024, vom gestohlenen Studierendenkonto über VPN und Labore bis zu den zentralen Servern
-  - Schutzbedarf von Daten und Anwendungen (Prüfungen, Personal, Forschung, Lehre) und daraus abgeleitete Zonen: Verwaltung, Studierende, Labore, Server, Datenbanken, Gebäudetechnik, Gäste und eduroam, Fernwartung
-  - Technik auf OpenBSD: VLANs, ein pf-Anker je Institut, Tabellen je Nutzergruppe, CARP und pfsync für zwei Firewalls
-  - Anwendungen veröffentlichen: vorgeschalteter Webproxy, getrennte Datenbankzone, Verwaltung nur über einen Sprungrechner
-  - Zugriff nach Rolle statt nach Standort: VPN-Gruppen mit zweitem Faktor, 802.1X, Grundgedanke von Zero Trust
-  - WLAN mit eigener Anmeldung: 802.1X, RADIUS, eduroam; Gast-WLAN mit VLAN und pf; OpenBSD als Client und Zugangspunkt
-  - Große Datenmengen: Science DMZ mit eigenen Schutzregeln neben der Firewall
-  - Betrieb: Ausnahmen mit Ablaufdatum, Zuständigkeiten, schrittweise Einführung (erst protokollieren, dann sperren), Grenzen von pf
-- Voraussetzungen: Kapitel @risks, @planning-firewalls, @setting-up-pf, @running-pf, @vpn, @wifi, @host-firewalls
-- Übung: Fünf Zonen und zwei Institutsanker im Labor aufbauen, ein gestohlenes Studierendenkonto annehmen und mit nmap nachweisen, was von dort erreichbar ist; danach eine Firewall abschalten und prüfen, ob Verbindungen bestehen bleiben
-- Diagramme: campus-zones.svg zeigt Zonen und erlaubte Wege, weil sie als Text nicht mehr überschaubar sind; anchors.svg zeigt, wer welchen Teil des Regelwerks pflegt; attack-path.svg zeigt den Weg der Fallstudie und die Stellen, an denen eine Trennung ihn unterbricht
-- Umfang: 34 Seiten
+### Setting Up pf on OpenBSD (pf auf OpenBSD einrichten)
+- File: chapters/setting-up-pf/content/setting-up-pf.md
+- Learning goal: The reader can turn a rule matrix into a `pf.conf` without getting locked out.
+- Contents: Structure of `pf.conf`, macros, lists, tables; the last matching rule wins, the exception `quick`; `block all`; implicit state; NAT and forwarding; `antispoof`, `urpf-failed`; router with `net.inet.ip.forwarding=1`, `dhcpd` and `unbound`; checking DNSSEC and blocking names with `unbound`; checking with `pfctl -nf`, loading with `pfctl -f`, showing with `pfctl -sr`; the same rules in nftables
+- Prerequisites: chapters @lab, @nmap, @planning-firewalls
+- Exercise: Turn the matrix of chapter @planning-firewalls into a rule set and test it with nmap from every zone against the expected states
+- Figures: rule-evaluation.svg leads a packet through the rule set, with and without `quick`; router.svg shows interfaces, networks and services of the router
+- Pages: 26
 
-### Server härten
-- Datei: chapters/hardening-servers/content/hardening-servers.md
-- Lernziel: Der Leser kann einen Server nach einer Checkliste härten und die Verbesserung messen.
-- Inhalte: Angriffsfläche, Updates, minimale Rechte, `doas` und `sudo`, Mehr-Faktor-Anmeldung, SSH-Konfiguration, Prüfung mit Lynis, Host-Firewall auf Servern mit `nft` und `firewall-cmd`, Freigabe mit Gruppenrechten (Samba), Besonderheiten je System [CHECK]
-- Voraussetzungen: Kapitel @keys-and-certificates, @host-firewalls, @setting-up-pf
-- Übung: Lynis vor und nach der Härtung ausführen und die Unterschiede begründen; auf `gast` mit nftables nur SSH aus dem LAN erlauben und aus zwei Zonen messen
-- Diagramme: attack-surface.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
-- Umfang: 12 Seiten
+### Running pf (pf betreiben)
+- File: chapters/running-pf/content/running-pf.md
+- Learning goal: The reader can change rules in operation, find faults and bring back the old state.
+- Contents: Logging with `log`, `pflog0` and `/var/log/pflog`; states and counters (`pfctl -ss`, `-si`); anchors; tables at run time; connection limits with `max-src-conn-rate` and `overload`; `authpf`; version control, rollback plan, regular review of the rules; overview of failover with CARP and pfsync; differences between pf on OpenBSD, FreeBSD (the base of OPNsense) and macOS
+- Prerequisites: chapters @traffic-analysis, @nmap, @setting-up-pf
+- Exercise: Find three prepared faults in the rule set with the help of pflog, repair them and check with nmap
+- Figures: finding-faults.svg leads as a decision tree from the symptom to the cause; carp.svg shows the takeover when a firewall fails
+- Pages: 24
 
-### Dienste und Container einsperren
-- Datei: chapters/confining-services/content/confining-services.md
-- Lernziel: Der Leser kann einen Dienst und einen Container so einengen, dass ein Einbrecher darin wenig anfangen kann, und prüfen, ob beide danach noch arbeiten und von wo sie erreichbar sind.
-- Inhalte: Vier Zäune um einen Dienst; pledge und unveil; Schalter von systemd an nginx; Podman eng gestellt, sechs Regeln, Container als Dienst; Docker, Podman und die Host-Firewall; der Proxmox-Host
-- Voraussetzungen: Kapitel @lab, @setting-up-pf, @hardening-servers
-- Übung: nginx einzäunen und absichtlich zu weit gehen, Juice Shop enger stellen, einen Port ohne Adresse veröffentlichen
-- Diagramme: four-fences.svg zeigt, woran ein Zaun ansetzt; path-to-the-container.svg zeigt, warum ufw den Container nicht sieht
-- Umfang: 13 Seiten
+### Setting Up and Running a VPN (VPN einrichten und betreiben)
+- File: chapters/vpn/content/vpn.md
+- Learning goal: The reader can set up remote access and a link between two sites, and limit access in the tunnel to what is needed.
+- Contents: What a VPN protects and what not; WireGuard on OpenBSD with `wg(4)` and `ifconfig` (`wgkey`, `wgpeer`, `wgendpoint`, `wgaip`); IPsec with IKEv2 and `iked`; pf rules for the tunnel; maintenance zone for service providers with an anchor on call; managing keys, blocking lost devices; second factor for remote access; split tunnel and DNS; WireGuard clients for Linux, Windows and macOS
+- Prerequisites: chapters @keys-and-certificates, @traffic-analysis, @setting-up-pf, @running-pf
+- Exercise: Connect a laptop to the lab through WireGuard, allow only SSH to one machine, and prove with nmap through the tunnel that everything else is blocked
+- Figures: tunnel.svg shows on which stretch data is encrypted and where the protection ends; vpn-types.svg compares remote access with a link between sites
+- Pages: 22
 
-### Eigene Skripte, die nichts verraten
-- Datei: chapters/own-scripts/content/own-scripts.md
-- Lernziel: eigene Skripte ohne verratene Geheimnisse und mit Zaun betreiben
-- Inhalte: Orte für Geheimnisse; Abbruch bei Fehlern; fremder Code und Prüfsummen; Skript, Dienst und Zeitgeber
-- Voraussetzungen: @hardening-servers, @confining-services
-- Übung: das geerbte Skript lesen, neu schreiben, kaputt machen, belauschen
-- Diagramme: path-of-the-secret.svg
-- Umfang: 8 Seiten
+### Securing Large Networks: The Example of a University (Große Netze absichern am Beispiel einer Hochschule)
+- File: chapters/university-network/content/university-network.md
+- Learning goal: The reader can divide a network with many user groups, applications and kinds of data into zones, share the rules among several people in charge, and prove the separation.
+- Contents: What is different: thousands of users, private devices, independent institutes, open research, old lab systems; case study: the attack on the Berliner Hochschule für Technik in 2024, from the stolen student account through VPN and labs to the central servers; protection requirement of data and applications, and the zones that follow from it; VLANs, one pf anchor per institute, tables per user group, CARP and pfsync for two firewalls; publishing applications through a reverse proxy, separate database zone, administration only through a jump host; access by role: VPN groups with a second factor, 802.1X, the idea of zero trust; Wi-Fi with a personal login: 802.1X, RADIUS, eduroam; Science DMZ for large amounts of data; operation: exceptions with an expiry date, responsibilities, introduction in steps (log first, then block), limits of pf
+- Prerequisites: chapters @risks, @planning-firewalls, @setting-up-pf, @running-pf, @vpn, @wifi, @host-firewalls
+- Exercise: Build five zones and two institute anchors in the lab, assume a stolen student account and prove with nmap what can be reached from there; then switch off one firewall and check whether connections survive
+- Figures: campus-zones.svg shows zones and allowed ways, because as text they can no longer be taken in; anchors.svg shows who looks after which part of the rule set; attack-path.svg shows the way of the case study and the points where a separation cuts it
+- Pages: 34
 
-### Kubernetes: viele Container, ein Cluster
-- Datei: chapters/kubernetes/content/kubernetes.md
-- Lernziel: Der Leser kann entscheiden, ob er Kubernetes braucht, und in einem kleinen Cluster festlegen, welcher Dienst welchen rufen darf, was ein Container darf und wer den Cluster bedient.
-- Inhalte: Begriffe, Aufwand und Nutzen; K3s auf einem Rechner ohne Internet; NetworkPolicy und ihre stille Wirkungslosigkeit; Service Mesh mit Zertifikaten; Pod Security Standards; Rollen, Dienstkonten, Secrets; fünf Fragen an einen Anbieter
-- Voraussetzungen: Kapitel @lab, @keys-and-certificates, @planning-firewalls, @hardening-servers
-- Übung: Einen offenen Cluster messen, Regeln laden, einen Pod mit zu vielen Rechten abweisen, Rechte abfragen
-- Diagramme: four-borders.svg zeigt, an welcher Stelle Netz, Zertifikat, Pod-Stufe und Rollen greifen, weil sie leicht verwechselt werden
-- Umfang: 16 Seiten
+### Hardening Servers (Server härten)
+- File: chapters/hardening-servers/content/hardening-servers.md
+- Learning goal: The reader can harden a server by a checklist and measure the improvement.
+- Contents: Attack surface, updates, least privilege, `doas` and `sudo`, multi-factor authentication, SSH configuration, check with Lynis, host firewall on servers with `nft` and `firewall-cmd`, share with group permissions (Samba), what is special about each system, changes with a way back
+- Prerequisites: chapters @keys-and-certificates, @host-firewalls, @setting-up-pf
+- Exercise: Run Lynis before and after hardening and justify the differences; allow only SSH from the LAN on `gast` with nftables and measure from two zones
+- Figures: attack-surface.svg compares a system before and after, because the effect of many small steps cannot be seen otherwise
+- Pages: 12
 
-### Gemietete Server in der Cloud
-- Datei: chapters/rented-servers/content/rented-servers.md
-- Lernziel: einen gemieteten Server gehärtet bestellen und das Konto dahinter schützen
-- Inhalte: Zuständigkeit; Konto; Firewall des Anbieters und eigene; cloud-init; Metadatendienst; was offen steht
-- Voraussetzungen: @keys-and-certificates, @planning-firewalls, @hardening-servers, @untrusted-input
-- Übung: eine Maschine richtet sich mit cloud-init selbst ein; Metadatendienst sperren
-- Diagramme: provider-firewall.svg
-- Umfang: 8 Seiten
+### Confining Services and Containers (Dienste und Container einsperren)
+- File: chapters/confining-services/content/confining-services.md
+- Learning goal: The reader can confine a service and a container so that an intruder inside can do little, and can check whether both still work and from where they can be reached.
+- Contents: Four fences around a service; pledge and unveil; switches of systemd on nginx; Podman made tight, six rules, a container as a service; Docker, Podman and the host firewall; the Proxmox host
+- Prerequisites: chapters @lab, @setting-up-pf, @hardening-servers
+- Exercise: Put a fence around nginx and go too far on purpose, tighten Juice Shop, publish a port without an address
+- Figures: four-fences.svg shows where a fence takes hold; path-to-the-container.svg shows why ufw does not see the container
+- Pages: 13
 
-### Datensicherung, die niemand löschen kann
-- Datei: chapters/server-backup/content/server-backup.md
-- Lernziel: Der Leser kann eine Datensicherung bauen, die ein Einbrecher auf dem Server nicht löschen kann, und die Rücksicherung beweisen.
-- Inhalte: holen statt bringen, Konto mit nur lesendem Befehl (`rrsync`), Versionen mit `restic`, zweite Kopie mit `rest-server` (nur Hinzufügen), Rücksicherung ganzer Server, Datenbanken, ganze Maschinen mit `vzdump`
-- Voraussetzungen: Kapitel @lab, @office-backup, @keys-and-certificates, @setting-up-pf, @hardening-servers
-- Übung: Sicherung zwischen `web`, `tresor` und `fern` aufbauen, Daten zerstören, wiederherstellen und das Löschen der zweiten Kopie vergeblich versuchen
-- Diagramme: backup-path.svg zeigt, wer sich bei wem anmeldet und welche Wege es nicht gibt
-- Umfang: 13 Seiten
+### Scripts of Your Own That Give Nothing Away (Eigene Skripte, die nichts verraten)
+- File: chapters/own-scripts/content/own-scripts.md
+- Learning goal: The reader can run scripts of their own that give no secrets away and stand behind a fence.
+- Contents: Places for secrets; stopping at errors; code from others and checksums; script, service and timer
+- Prerequisites: chapters @hardening-servers, @confining-services
+- Exercise: Read the inherited script, write it anew, break it, eavesdrop on it
+- Figures: path-of-the-secret.svg shows where a secret becomes visible on its way
+- Pages: 8
 
-### Zentrale Anmeldung und Administratorkonten
-- Datei: chapters/central-login/content/central-login.md
-- Lernziel: Der Leser kann Konten zentral verwalten und Administratorkonten so aufteilen, dass ein übernommener Arbeitsplatz nicht das ganze Netz öffnet.
-- Inhalte: Verzeichnisdienst, LDAP, Kerberos, Active Directory, Entra ID; Ebenenmodell; Domäne mit Samba, Beitritt mit eigenem Konto, Anmeldung nach Gruppen; SSH-Schlüssel als Lücke; Notfallkonto, Sicherung der Domäne, Alarme; Proxmox mit persönlichen Konten; LAPS
-- Voraussetzungen: Kapitel @lab, @cryptography, @hardening-servers, @server-backup
-- Übung: Domäne mit zwei Rechnern aufbauen, falsche Anmeldungen nachweislich ablehnen, ein Konto trotz SSH-Schlüssel wirksam sperren, den Ausfall überstehen
-- Diagramme: tiers.svg zeigt, welches Konto sich auf welcher Ebene anmelden darf
-- Umfang: 13 Seiten
+### Kubernetes: Many Containers, One Cluster (Kubernetes: viele Container, ein Cluster)
+- File: chapters/kubernetes/content/kubernetes.md
+- Learning goal: The reader can decide whether Kubernetes is needed, and can define in a small cluster which service may call which, what a container may do, and who operates the cluster.
+- Contents: Terms, effort and benefit; K3s on one computer without internet; NetworkPolicy and how it silently does nothing; service mesh with certificates; Pod Security Standards; roles, service accounts, secrets; five questions for a provider
+- Prerequisites: chapters @lab, @keys-and-certificates, @planning-firewalls, @hardening-servers
+- Exercise: Measure an open cluster, load rules, have a pod with too many rights refused, query rights
+- Figures: four-borders.svg shows where network, certificate, pod level and roles take hold, because they are easily confused
+- Pages: 16
 
-### Überwachen und erkennen
-- Datei: chapters/monitoring/content/monitoring.md
-- Lernziel: Der Leser kann Protokolle zentral sammeln und eine Alarmregel anlegen, die nachweislich auslöst.
-- Inhalte: Was sich zu protokollieren lohnt, `syslogd`, Ereignisanzeige, einheitliches Protokoll von macOS [CHECK]; Angriffserkennung im Netz (Suricata, Zeek) und auf Hosts (Wazuh); Normalzustand, Fehlalarme, Zeitabgleich, Aufbewahrung
-- Voraussetzungen: Kapitel @traffic-analysis, @nmap, @running-pf, @hardening-servers
-- Übung: Eine Regel für Portscans einrichten, mit nmap auslösen und die Schwelle anpassen, bis der Alltagsverkehr keinen Alarm mehr erzeugt
-- Diagramme: log-paths.svg zeigt den Weg vom Gerät zum Alarm; sensor-position.svg vergleicht Sensoren vor und hinter der Firewall
-- Umfang: 24 Seiten
+### Rented Servers in the Cloud (Gemietete Server in der Cloud)
+- File: chapters/rented-servers/content/rented-servers.md
+- Learning goal: The reader can order a rented server already hardened and protect the account behind it.
+- Contents: Who is responsible; account; firewall of the provider and your own; cloud-init; metadata service; what is left open
+- Prerequisites: chapters @keys-and-certificates, @planning-firewalls, @hardening-servers
+- Exercise: A machine sets itself up with cloud-init; block the metadata service
+- Figures: provider-firewall.svg shows both firewalls on the way to the server
+- Pages: 8
 
-### Schwachstellen und Warnmeldungen
-- Datei: chapters/vulnerabilities/content/vulnerabilities.md
-- Lernziel: Der Leser kann eine Warnmeldung lesen und begründet entscheiden, ob er sofort, später oder nicht handelt.
-- Inhalte: CVE, CVSS und seine Grenzen, OpenBSD-Errata, Warnungen des BSI, Herstellerhinweise, Nachrichtenquellen, Datenbanken für Schwachstellen und Vorfälle, Schwachstellenscan mit Greenbone, Fehlalarme, Updateplan [CHECK]
-- Voraussetzungen: Kapitel @risks, @nmap, @hardening-servers
-- Übung: Eine Labormaschine scannen, drei Funde von Hand bestätigen oder widerlegen und nach Risiko ordnen
-- Diagramme: decision.svg führt von der Meldung zur Maßnahme, weil mehrere Bedingungen zusammenwirken
-- Umfang: 16 Seiten
+### Backups That Nobody Can Delete (Datensicherung, die niemand löschen kann)
+- File: chapters/server-backup/content/server-backup.md
+- Learning goal: The reader can build a backup that an intruder on the server cannot delete, and can prove the restore.
+- Contents: Fetch instead of deliver, account with a single read-only command (`rrsync`), versions with `restic`, second copy with `rest-server` (append only), restoring a whole server, databases, whole machines with `vzdump`
+- Prerequisites: chapters @lab, @office-backup, @keys-and-certificates, @setting-up-pf, @hardening-servers
+- Exercise: Build the backup between `web`, `tresor` and `fern`, destroy data, restore it, and try in vain to delete the second copy
+- Figures: backup-path.svg shows who logs in where and which ways do not exist
+- Pages: 13
 
-### Webanwendungen und OWASP
-- Datei: chapters/owasp/content/owasp.md
-- Lernziel: Der Leser kann eine Webanwendung den zehn OWASP-Risiken zuordnen und je Risiko eine Gegenmaßnahme nennen.
-- Inhalte: Was OWASP ist; alle zehn Kategorien der Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); Vorbeugung mit den Cheat Sheets; Testen mit dem Web Security Testing Guide 4.2; Anforderungen aus ASVS 5.0.0; ZAP
-- Voraussetzungen: Kapitel @lab, @cryptography, @traffic-analysis, @monitoring
-- Übung: Die absichtlich verwundbare Anwendung OWASP Juice Shop als Podman-Container im Labor mit ZAP prüfen, zwei Funde einer Kategorie zuordnen und ihre Spuren im Protokoll suchen
-- Diagramme: request-path.svg zeigt eine Webanfrage vom Browser bis zur Datenbank und wo jedes der zehn Risiken entsteht
-- Umfang: 24 Seiten
+### Central Login and Administrator Accounts (Zentrale Anmeldung und Administratorkonten)
+- File: chapters/central-login/content/central-login.md
+- Learning goal: The reader can manage accounts centrally and split administrator accounts so that a hijacked workplace does not open the whole network.
+- Contents: Directory service, LDAP, Kerberos, Active Directory, Entra ID; tier model; domain with Samba, joining with an account of its own, login by group; SSH keys as a gap; emergency account, backup of the domain, alarms; Proxmox with personal accounts; LAPS
+- Prerequisites: chapters @lab, @cryptography, @hardening-servers, @server-backup
+- Exercise: Build a domain with two computers, prove that wrong logins are refused, block an account effectively in spite of its SSH key, survive the outage
+- Figures: tiers.svg shows which account may log in on which tier
+- Pages: 13
 
-### Fremde Eingaben und Cookies
-- Datei: chapters/untrusted-input/content/untrusted-input.md
-- Lernziel: Der Leser kann zu jeder Eingabe sagen, wo sie zum Befehl werden könnte und welcher Schutz dorthin gehört, und er kann die Cookies einer Anwendung prüfen.
-- Inhalte: Prüfen, umwandeln, bereinigen; Injection in SQL und NoSQL, Kommandozeile, Vorlagen, XML und gespeicherte Objekte, Protokolle, Mails, LDAP, Tabellen und KI-Modelle; Cookies und Sitzungen mit sicheren Einstellungen; XSS und Content Security Policy; CSRF, Clickjacking, offene Weiterleitung; SSRF, Pfadausbruch, hochgeladene Dateien
-- Voraussetzungen: Kapitel @lab, @owasp
-- Übung: Eine ungeschützte Testseite im Labor Schutz für Schutz absichern und jede Wirkung vorhersagen, danach die Cookies von Juice Shop ansehen
-- Diagramme: receivers.svg ordnet jedem Empfänger Angriff und Schutz zu; csrf.svg zeigt, warum das Cookie allein nichts beweist; ssrf.svg zeigt die beiden Sperren hintereinander
-- Umfang: 19 Seiten
+### Monitoring and Detecting (Überwachen und erkennen)
+- File: chapters/monitoring/content/monitoring.md
+- Learning goal: The reader can collect logs centrally and write an alarm rule that demonstrably fires.
+- Contents: What is worth logging, `syslogd`, event viewer, unified log of macOS; detecting attacks in the network (Suricata, Zeek) and on hosts (Wazuh); decoys; normal state, false alarms, time synchronization, retention
+- Prerequisites: chapters @traffic-analysis, @nmap, @running-pf, @hardening-servers
+- Exercise: Set up a rule for port scans, trigger it with nmap, and adjust the threshold until daily traffic causes no more alarms
+- Figures: log-paths.svg shows the way from the device to the alarm; sensor-position.svg compares sensors in front of and behind the firewall
+- Pages: 24
 
-### Der Webproxy als Türsteher
-- Datei: chapters/web-proxy/content/web-proxy.md
-- Lernziel: Der Leser kann vor eine Webanwendung, die er nicht ändern kann, einen Webproxy stellen, der Anfragen begrenzt, die Anmeldung davorsetzt, Angriffsmuster und Dateien prüft, und er kann entscheiden, ob das Büro seinen ausgehenden Verkehr öffnen soll.
-- Inhalte: Zwei Bedingungen für einen Türsteher; nginx mit Grenzen und eigenen Kopfzeilen; OpenID Connect mit OAuth2 Proxy und Dex; Coraza mit CRS in vier Schritten; Uploads mit ClamAV; TLS öffnen mit Squid, Nutzen, Schaden und Regeln
-- Voraussetzungen: Kapitel @lab, @keys-and-certificates, @confining-services, @owasp, @untrusted-input; 4 GB Arbeitsspeicher
-- Übung: Den Juice Shop hinter den Proxy stellen, den Weg vorbei schließen, eine Kopfzeile fälschen, Fehlalarm und Ausnahme, Dateien prüfen, ausgehendes TLS öffnen und die Bank auslassen
-- Diagramme: stations.svg zeigt die Reihenfolge und den gesperrten Weg vorbei; opening-tls.svg zeigt, wo der Text offen liegt, weil das der Preis ist
-- Umfang: 22 Seiten
+### Vulnerabilities and Advisories (Schwachstellen und Warnmeldungen)
+- File: chapters/vulnerabilities/content/vulnerabilities.md
+- Learning goal: The reader can read an advisory and give reasons for acting now, later or not at all.
+- Contents: CVE, CVSS and its limits, OpenBSD errata, warnings of the BSI, vendor notes, sources of news, databases of vulnerabilities and incidents, vulnerability scan with Greenbone, false alarms, update plan
+- Prerequisites: chapters @risks, @nmap, @hardening-servers
+- Exercise: Scan a lab machine, confirm or refute three findings by hand and order them by risk
+- Figures: decision.svg leads from the advisory to the measure, because several conditions work together
+- Pages: 16
 
-### Ein Shop, der seine Kunden nicht kennt
-- Datei: chapters/online-shop/content/online-shop.md
-- Lernziel: einen Online-Shop so aufteilen, dass ein Einbruch in den Shop wenig verrät
-- Inhalte: wer weiß was; Antworten statt Daten; Kennung je Zweck; Ablauf einer Bestellung; Netz; Modell der Kundenkartei; Grenzen; Gastbestellung, Aufbewahrung, PCI DSS; drei Schritte für kleine Shops
-- Voraussetzungen: @data-protection, @keys-and-certificates, @planning-firewalls, @untrusted-input
-- Übung: das Modell aufbauen, den Shop übernehmen, Kunden löschen
-- Diagramme: knowledge.svg
-- Umfang: 12 Seiten
+### Web Applications and OWASP (Webanwendungen und OWASP)
+- File: chapters/owasp/content/owasp.md
+- Learning goal: The reader can assign a web application to the ten OWASP risks and name a countermeasure for each.
+- Contents: What OWASP is; all ten categories of the Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); prevention with the Cheat Sheets; testing with the Web Security Testing Guide 4.2; requirements from ASVS 5.0.0; ZAP
+- Prerequisites: chapters @lab, @cryptography, @traffic-analysis, @monitoring
+- Exercise: Test the deliberately vulnerable application OWASP Juice Shop with ZAP as a Podman container in the lab, assign two findings to a category and look for their traces in the log
+- Figures: request-path.svg shows a web request from the browser to the database and where each of the ten risks arises
+- Pages: 24
 
-### Angriffe im Labor simulieren
-- Status: geschrieben ohne Anleitungen zum Eindringen
-- Datei: chapters/simulating-attacks/content/simulating-attacks.md
-- Lernziel: Der Leser kann einen Test planen, seine Grenzen festlegen und belegen, ob Schutz und Erkennung wirken.
-- Inhalte: Penetrationstest und Angriffssimulation, Testplan, Umfang und Abbruchkriterien, MITRE ATT&CK als Landkarte; vier Szenarien mit Erkennung, Abwehr und Nachweis: Passwortraten, bekannte Schwachstelle, Bewegung zwischen Zonen, Datenabfluss; Testbericht
-- Voraussetzungen: Kapitel @lab, @nmap, @running-pf, @hardening-servers, @monitoring, @vulnerabilities
-- Übung: Prüfen, ob ein Verbindungsversuch aus der DMZ ins LAN gesperrt und gemeldet wird, das erste fehlende Glied beheben und nachprüfen
-- Diagramme: attack-chain.svg ordnet jedem Angriffsschritt Erkennung und Abwehr zu, weil so Lücken sofort auffallen
-- Umfang: 24 Seiten
+### Untrusted Input and Cookies (Fremde Eingaben und Cookies)
+- File: chapters/untrusted-input/content/untrusted-input.md
+- Learning goal: The reader can say for every input where it could become a command and which protection belongs there, and can check the cookies of an application.
+- Contents: Validate, encode, sanitize; injection in SQL and NoSQL, command line, templates, XML and stored objects, logs, mails, LDAP, spreadsheets and AI models; cookies and sessions with safe settings; XSS and content security policy; CSRF, clickjacking, open redirect; SSRF, path traversal, uploaded files
+- Prerequisites: chapters @lab, @owasp
+- Exercise: Secure an unprotected test page in the lab one protection at a time and predict every effect, then look at the cookies of Juice Shop
+- Figures: receivers.svg assigns attack and protection to every receiver; csrf.svg shows why the cookie alone proves nothing; ssrf.svg shows the two barriers one behind the other
+- Pages: 19
 
-### Reagieren und verbessern
-- Datei: chapters/responding/content/responding.md
-- Lernziel: Der Leser kann nach einem Vorfall in der richtigen Reihenfolge handeln und besitzt einen Jahresplan.
-- Inhalte: Vorfall erkennen, eindämmen, Spuren sichern, wiederherstellen, auswerten; Meldung nach dem BSI-Gesetz; Regelwerk für den Notfall; wiederkehrende Prüfungen für Server und Firewall
-- Voraussetzungen: Kapitel @emergency, @running-pf, @hardening-servers, @monitoring
-- Übung: Einen Vorfall am Tisch durchspielen; ein Regelwerk für den Notfall schreiben und im Labor laden
-- Diagramme: steps.svg zeigt Schritte und Zuständigkeiten nebeneinander, weil im Ernstfall beides zugleich gebraucht wird
-- Umfang: 8 Seiten
+### The Web Proxy as a Doorkeeper (Der Webproxy als Türsteher)
+- File: chapters/web-proxy/content/web-proxy.md
+- Learning goal: The reader can put a web proxy in front of a web application that cannot be changed, so that it limits requests, asks for a login first and checks attack patterns and files, and can decide whether the office should open its outgoing traffic.
+- Contents: Two conditions for a doorkeeper; nginx with limits and its own header lines; OpenID Connect with OAuth2 Proxy and Dex; Coraza with CRS in four steps; uploads with ClamAV; opening TLS with Squid, benefit, damage and rules
+- Prerequisites: chapters @lab, @keys-and-certificates, @confining-services, @owasp, @untrusted-input; 4 GB of memory
+- Exercise: Put Juice Shop behind the proxy, close the way around it, forge a header line, false alarm and exception, check files, open outgoing TLS and leave out the bank
+- Figures: stations.svg shows the order and the blocked way around; opening-tls.svg shows where the text lies open, because that is the price
+- Pages: 22
 
-### Glossar
-- Datei: chapters/glossary/content/glossary.md
-- Lernziel: Der Leser kann jeden Begriff in einem Satz erklären und die Fundstelle im Buch finden.
-- Inhalte: alle Begriffe des Buchs mit englischer Entsprechung, Erklärung und Kapitelverweis
-- Voraussetzungen: keine
-- Übung: Selbsttest mit zwanzig leicht verwechselbaren Begriffspaaren, nach Teilen geordnet, etwa Schwachstelle und Risiko
-- Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
-- Umfang: 16 Seiten
+### A Shop That Does Not Know Its Customers (Ein Shop, der seine Kunden nicht kennt)
+- File: chapters/online-shop/content/online-shop.md
+- Learning goal: The reader can divide an online shop so that a break-in at the shop reveals little.
+- Contents: Who knows what; answers instead of data; an identifier for every purpose; course of an order; network; model of the customer registry; limits; guest orders, retention, PCI DSS; three steps for small shops
+- Prerequisites: chapters @data-protection, @keys-and-certificates, @planning-firewalls, @untrusted-input
+- Exercise: Build the model, take over the shop, delete customers
+- Figures: knowledge.svg shows which part knows what about a customer
+- Pages: 12
 
-**Geschätzter Gesamtumfang: 615 Seiten**, nur zur Information.
+### Simulating Attacks in the Lab (Angriffe im Labor simulieren)
+- File: chapters/simulating-attacks/content/simulating-attacks.md
+- Learning goal: The reader can plan a test, set its limits and give evidence whether protection and detection work.
+- Contents: Written without instructions for breaking in. Penetration test and attack simulation, test plan, scope and stop criteria, MITRE ATT&CK as a map; four scenarios with detection, defense and proof: password guessing, known vulnerability, movement between zones, data exfiltration; test report
+- Prerequisites: chapters @lab, @nmap, @running-pf, @hardening-servers, @monitoring, @vulnerabilities
+- Exercise: Check whether an attempt to connect from the DMZ to the LAN is blocked and reported, repair the first missing link and check again
+- Figures: attack-chain.svg assigns detection and defense to every step of an attack, because gaps stand out at once
+- Pages: 24
 
-## 2. Abdeckung der Pflichtinhalte
+### Responding and Improving (Reagieren und verbessern)
+- File: chapters/responding/content/responding.md
+- Learning goal: The reader can act in the right order after an incident and has a yearly plan.
+- Contents: Recognize the incident, contain it, preserve evidence, recover, evaluate; reporting under the BSI Act; emergency rule set; recurring checks for servers and firewall
+- Prerequisites: chapters @emergency, @running-pf, @hardening-servers, @monitoring
+- Exercise: Play an incident at the table; write an emergency rule set and load it in the lab
+- Figures: steps.svg shows steps and responsibilities side by side, because both are needed at once in an emergency
+- Pages: 8
 
-| Pflichtinhalt | Kapitel |
+### Glossary (Glossar)
+- File: chapters/glossary/content/glossary.md
+- Learning goal: The reader can explain every term in one sentence and find its place in the book.
+- Contents: All terms of the book with their German names, explanation and chapter
+- Prerequisites: none
+- Exercise: Self-test with twenty pairs of terms that are easy to confuse, ordered by part, for example vulnerability and risk
+- Figures: none, because a list of terms gets no clearer with one
+- Pages: 16
+
+**Estimated total: 705 pages**, for information only.
+
+## 2. Coverage of the required items
+
+| Required item | Chapter |
 |---|---|
-| Wichtige Begriffe im Text | @risks, @network-and-command-line, @cryptography, @planning-firewalls (Grundlagen), sonst bei erster Verwendung |
-| Glossar | @glossary |
-| Grundwissen für den Alltag | @nothing-to-steal, @one-password, @urgent-mail, @your-computer, @your-phone, @pinboard, @photos-gone, @what-others-know, @it-happened |
-| Häufige Angriffe | @common-attacks; Abwehr in den dort genannten Kapiteln |
-| Werkzeuge: Analyse | @traffic-analysis, @nmap, @vulnerabilities |
-| Werkzeuge: Überwachung | @running-pf, @monitoring |
-| Werkzeuge: Angriffssimulation | @owasp |
-| nmap | @nmap; Anwendung in @planning-firewalls bis @university-network und @monitoring |
-| Firewall von außen prüfen | @setting-up-pf, @running-pf, @host-firewalls, @university-network |
+| Important terms explained in the text | @risks, @network-and-command-line, @cryptography, @planning-firewalls (basics), otherwise at first use |
+| Glossary | @glossary |
+| Basic knowledge for everyday life | @nothing-to-steal, @one-password, @urgent-mail, @your-computer, @your-phone, @pinboard, @photos-gone, @what-others-know, @it-happened |
+| Common attacks | @common-attacks; defense in the chapters named there |
+| Tools: analysis | @traffic-analysis, @nmap, @vulnerabilities |
+| Tools: monitoring | @running-pf, @monitoring |
+| Tools: attack simulation | @owasp |
+| nmap | @nmap; used in @planning-firewalls to @university-network and in @monitoring |
+| Checking a firewall from outside | @setting-up-pf, @running-pf, @host-firewalls, @university-network |
 | OWASP | @owasp |
-| Fremde Eingaben, Injection, XSS, CSRF, SSRF, Cookies | @untrusted-input, Überblick in @owasp und @common-attacks |
-| Schutzziele, Schutzbedarf, Schutzklassen | @risks, @university-network |
+| Untrusted input, injection, XSS, CSRF, SSRF, cookies | @untrusted-input, overview in @owasp and @common-attacks |
+| Security objectives, protection requirement, protection classes | @risks, @university-network |
 | Grundschutz++, NIS-2 | @requirements |
-| Datenschutz: DSGVO, BDSG, DSK, DSFA | @what-others-know (eigene Rechte), @data-protection, @requirements (DSFA); Meldepflichten in @emergency und @responding |
-| TLS-Client-Zertifikate, GPG, YubiKey | @cryptography, @keys-and-certificates |
-| Firewall: Konzepte und Planung | @planning-firewalls, @university-network |
-| Firewall: Einrichtung | @setting-up-pf, @university-network |
-| Firewall: Betrieb | @running-pf, @university-network |
-| Firewall: Kommandozeile | @setting-up-pf, @running-pf, @university-network (OpenBSD), @host-firewalls (Linux, Windows, macOS), @hardening-servers (Server) |
-| Datensicherung | @photos-gone (zu Hause), @office-backup und @office-cloud (Büro), @server-backup (Server) |
-| Arbeitsplätze, Telefone, E-Mail | @workplaces |
-| Cloud-Dienste | @photos-gone (zu Hause), @office-cloud (Büro, Prüfberichte) |
-| Wo anfangen, Notfall, Notbetrieb | @it-happened (zu Hause), @emergency (Büro), @responding (Server) |
-| Zentrale Anmeldung | @central-login |
+| Data protection: GDPR, BDSG, DSK, impact assessment | @what-others-know (your own rights), @data-protection, @requirements (impact assessment); duties to report in @emergency and @responding |
+| TLS client certificates, GPG, YubiKey | @cryptography, @keys-and-certificates |
+| Firewall: concepts and planning | @planning-firewalls, @university-network |
+| Firewall: setup | @setting-up-pf, @university-network |
+| Firewall: operation | @running-pf, @university-network |
+| Firewall: command line | @setting-up-pf, @running-pf, @university-network (OpenBSD), @host-firewalls (Linux, Windows, macOS), @hardening-servers (servers) |
+| Backup | @photos-gone (at home), @office-backup and @office-cloud (office), @server-backup (servers) |
+| Workplaces, phones, email | @workplaces |
+| Cloud services | @photos-gone (at home), @office-cloud (office, audit reports) |
+| Where to start, emergency, fallback operation | @it-happened (at home), @emergency (office), @responding (servers) |
+| Central login | @central-login |
 | VPN | @vpn, @university-network |
-| WLAN | @pinboard (zu Hause), @wifi, @university-network |
-| Komplexe Netze (Hochschule) | @university-network |
-| Kommandozeile Linux, Windows, macOS | @network-and-command-line, @host-firewalls, @workplaces, @hardening-servers |
-| SVG-Diagramme | @nothing-to-steal bis @responding |
+| Wi-Fi | @pinboard (at home), @wifi, @university-network |
+| Complex networks (university) | @university-network |
+| Command line for Linux, Windows, macOS | @network-and-command-line, @host-firewalls, @workplaces, @hardening-servers |
+| SVG diagrams | @nothing-to-steal to @responding |
 
-## 3. Getroffene Entscheidungen
+## 3. Decisions
 
-1. **Umfang:** kein Seitenlimit. Kapitel @risks bis @running-pf entstanden zuerst, weil sie allein schon ein nutzbares Buch ergeben.
-2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel @vulnerabilities.
-3. **pf auf macOS:** nur im Vergleich, `socketfilterfw` steht im Vordergrund.
-4. **Laborplattform:** Proxmox VE für virtuelle Maschinen, Podman für Container.
-5. **Grenzen des Themas:** Kapitel @responding (Reagieren), VPN und WLAN gehören dazu. Mobilgeräte stehen in @your-phone und @workplaces, die Cloud in @office-cloud. Server bei einem Cloud-Anbieter stehen in @rented-servers.
-6. **Reihenfolge:** erst Risiken, Recht und Datenschutz, dann Technik. Das gilt je Teil: Teil II beginnt mit den Kapiteln @risks bis @data-protection, Teil III mit @requirements und @lab.
-7. **Große Netze:** eigenes Kapitel @university-network statt einer Erweiterung von Kapitel @host-firewalls.
-8. **Anrede:** du.
-9. **Grundschutz:** Grundschutz++ ist die Hauptfassung, das alte Kompendium wird nur noch eingeordnet.
-10. **Datenschutz:** eigenes Kapitel @data-protection vor der Technik, die Folgenabschätzung und das Standard-Datenschutzmodell in Kapitel @requirements.
-11. **Drei Teile:** Einsteiger, kleines Büro, Administration. Das Labor braucht nur Teil III. Die Beispiele in Teil II spielen im Büronetz 192.168.10.0/24.
+1. **Length:** no page limit. Chapters @risks to @running-pf came first, because they alone already make a usable book.
+2. **Advisories (CVE, OpenBSD errata, BSI):** a chapter of their own, @vulnerabilities.
+3. **pf on macOS:** only in comparison, `socketfilterfw` comes first.
+4. **Lab platform:** Proxmox VE for virtual machines, Podman for containers.
+5. **Limits of the topic:** chapter @responding, VPN and Wi-Fi belong to the book. Mobile devices are in @your-phone and @workplaces, the cloud is in @office-cloud. Servers at a cloud provider are in @rented-servers.
+6. **Order:** first risks, law and data protection, then technology. That holds for each part: part II starts with chapters @risks to @data-protection, part III with @requirements and @lab.
+7. **Large networks:** a chapter of their own, @university-network, instead of a longer chapter @host-firewalls.
+8. **Address:** "you", in German "du".
+9. **Grundschutz:** Grundschutz++ is the main version, the old Kompendium is only put into context.
+10. **Data protection:** a chapter of its own, @data-protection, before technology; the impact assessment and the Standard Data Protection Model in chapter @requirements.
+11. **Three parts:** beginners, small office, administration. Only part III needs the lab. The examples in part II play in the office network 192.168.10.0/24.
+12. **Two editions:** English is the main language, German the translation. Commands, files and machine names are the same in both.
+13. **Germany and the EU:** the English edition keeps BSI, GDPR, BDSG and German criminal law, and explains them in English. A short box says what readers in other countries should look up at home.
 
-## 4. Werkzeuge
+## 4. Tools
 
-Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
+All versions are checked while the chapter is written.
 
-| Werkzeug | Gruppe | Zweck | Systeme | Lizenz | Kapitel |
+| Tool | Group | Purpose | Systems | License | Chapter |
 |---|---|---|---|---|---|
-| K3s, kubectl | Labor | Kubernetes in einem Programm | Linux | Apache 2.0 | @kubernetes |
-| nmap | Analyse | Hosts, Ports, Dienste finden | Linux, Windows, macOS, OpenBSD | NPSL | @nmap |
-| tcpdump | Analyse | Mitschnitt auf der Kommandozeile | Linux, macOS, OpenBSD | BSD | @traffic-analysis |
-| Wireshark, tshark | Analyse | Mitschnitte auswerten | Linux, Windows, macOS | GPL | @traffic-analysis |
-| Lynis | Analyse | Systemhärtung prüfen | Linux, macOS, OpenBSD [CHECK] | GPL | @hardening-servers |
-| Greenbone Community Edition | Analyse | Schwachstellen suchen | Linux [CHECK] | [CHECK] | @vulnerabilities |
-| OpenSSL | Analyse | Zertifikate und TLS prüfen, eigene Zertifizierungsstelle | alle vier; auf OpenBSD LibreSSL [CHECK] | [CHECK] | @cryptography, @keys-and-certificates |
-| GnuPG (gpg) | Kryptografie | Dateien und E-Mails verschlüsseln und signieren | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | @cryptography |
-| ykman | Kryptografie | YubiKey einrichten | [CHECK] | [CHECK] | @keys-and-certificates |
-| restic, rest-server | Datensicherung | Verschlüsselte Versionen, zweite Kopie nur zum Hinzufügen | Linux, Windows, macOS, OpenBSD; hier Debian | BSD | @office-backup, @server-backup |
-| Samba | Anmeldung | Domänencontroller, Freigaben | Linux | GPL | @hardening-servers, @central-login |
-| pflog, pflogd | Überwachung | Entscheidungen von pf aufzeichnen | OpenBSD | [CHECK] | @running-pf |
-| syslogd | Überwachung | Protokolle sammeln | OpenBSD; Linux mit Varianten [CHECK] | [CHECK] | @monitoring |
-| Suricata | Überwachung | Angriffe im Netzverkehr erkennen | [CHECK] | [CHECK] | @monitoring |
-| Zeek | Überwachung | Netzverkehr als Ereignisse protokollieren | [CHECK] | BSD | @monitoring |
-| Wazuh | Überwachung | Hosts überwachen, Alarme auswerten | Agenten: Linux, Windows, macOS [CHECK] | GPLv2 [CHECK] | @monitoring |
-| ZAP | Angriffssimulation | Webanwendungen testen | Linux, Windows, macOS [CHECK] | Apache 2.0 [CHECK] | @owasp |
-| OWASP Juice Shop | Angriffssimulation | Verwundbare Übungsanwendung | [CHECK] | [CHECK] | @owasp |
-| pf, pfctl | Firewall | Paketfilter, Hauptbeispiel | OpenBSD; abweichend FreeBSD, macOS | [CHECK] | @setting-up-pf, @running-pf |
-| ufw | Firewall | Paketfilter steuern | Linux | [CHECK] | @host-firewalls |
-| nft, firewall-cmd | Firewall | Paketfilter steuern | Linux | [CHECK] | @hardening-servers |
-| New-NetFirewallRule, netsh advfirewall | Firewall | Windows-Firewall steuern | Windows | Teil von Windows | @host-firewalls |
-| socketfilterfw | Firewall | Application Firewall steuern | macOS | Teil von macOS | @host-firewalls |
-| wg, ifconfig | VPN | WireGuard-Tunnel | OpenBSD; Clients für Linux, Windows, macOS [CHECK] | [CHECK] | @vpn |
-| iked, ikectl | VPN | IPsec mit IKEv2 | OpenBSD | [CHECK] | @vpn |
-| Proxmox VE | Labor | Virtuelle Maschinen und Labornetze | eigener Server (x86-64; Arm nur auf ausgewählter Serverhardware) | [CHECK] | @lab |
-| Podman | Labor | Verwundbare Übungsanwendungen als Container | Linux | [CHECK] | @lab, @owasp |
+| K3s, kubectl | Lab | Kubernetes in one program | Linux | Apache 2.0 | @kubernetes |
+| nmap | Analysis | Find hosts, ports, services | Linux, Windows, macOS, OpenBSD | NPSL | @nmap |
+| tcpdump | Analysis | Capture on the command line | Linux, macOS, OpenBSD | BSD | @traffic-analysis |
+| Wireshark, tshark | Analysis | Evaluate captures | Linux, Windows, macOS | GPL | @traffic-analysis |
+| Lynis | Analysis | Check system hardening | Linux, macOS, OpenBSD [CHECK] | GPL | @hardening-servers |
+| Greenbone Community Edition | Analysis | Look for vulnerabilities | Linux [CHECK] | [CHECK] | @vulnerabilities |
+| OpenSSL | Analysis | Check certificates and TLS, your own certificate authority | all four; on OpenBSD LibreSSL [CHECK] | [CHECK] | @cryptography, @keys-and-certificates |
+| GnuPG (gpg) | Cryptography | Encrypt and sign files and mails | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | @cryptography |
+| ykman | Cryptography | Set up a YubiKey | [CHECK] | [CHECK] | @keys-and-certificates |
+| restic, rest-server | Backup | Encrypted versions, a second copy that can only be added to | Linux, Windows, macOS, OpenBSD; here Debian | BSD | @office-backup, @server-backup |
+| Samba | Login | Domain controller, shares | Linux | GPL | @hardening-servers, @central-login |
+| pflog, pflogd | Monitoring | Record the decisions of pf | OpenBSD | [CHECK] | @running-pf |
+| syslogd | Monitoring | Collect logs | OpenBSD; Linux with variants [CHECK] | [CHECK] | @monitoring |
+| Suricata | Monitoring | Detect attacks in network traffic | [CHECK] | [CHECK] | @monitoring |
+| Zeek | Monitoring | Log network traffic as events | [CHECK] | BSD | @monitoring |
+| Wazuh | Monitoring | Monitor hosts, evaluate alarms | Agents: Linux, Windows, macOS [CHECK] | GPLv2 [CHECK] | @monitoring |
+| ZAP | Attack simulation | Test web applications | Linux, Windows, macOS [CHECK] | Apache 2.0 [CHECK] | @owasp |
+| OWASP Juice Shop | Attack simulation | Vulnerable practice application | [CHECK] | [CHECK] | @owasp |
+| pf, pfctl | Firewall | Packet filter, main example | OpenBSD; differently on FreeBSD, macOS | [CHECK] | @setting-up-pf, @running-pf |
+| ufw | Firewall | Control the packet filter | Linux | [CHECK] | @host-firewalls |
+| nft, firewall-cmd | Firewall | Control the packet filter | Linux | [CHECK] | @hardening-servers |
+| New-NetFirewallRule, netsh advfirewall | Firewall | Control the Windows firewall | Windows | Part of Windows | @host-firewalls |
+| socketfilterfw | Firewall | Control the Application Firewall | macOS | Part of macOS | @host-firewalls |
+| wg, ifconfig | VPN | WireGuard tunnel | OpenBSD; clients for Linux, Windows, macOS [CHECK] | [CHECK] | @vpn |
+| iked, ikectl | VPN | IPsec with IKEv2 | OpenBSD | [CHECK] | @vpn |
+| Proxmox VE | Lab | Virtual machines and lab networks | a server of your own (x86-64; Arm only on selected server hardware) | [CHECK] | @lab |
+| Podman | Lab | Vulnerable practice applications as containers | Linux | [CHECK] | @lab, @owasp |

@@ -1,18 +1,20 @@
 # Prompts
 
-Mit diesen Prompts lässt sich das Buch neu erstellen. Es gibt zwei Arten, dazu den Buchplan:
+The book can be made again with these prompts. There are two kinds, and the book plan:
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| [`book.md`](book.md) | Der Prompt für das ganze Buch: Teil A mit Entscheidungen, Regeln, Labor und festen Begriffen, danach die Schritte 1 bis 6 vom Buchplan bis zum Lektorat |
-| [`chapters/NAME.md`](chapters/) | Je ein Prompt für jedes Kapitel außer dem Glossar: Lernziel, Gliederung mit Inhalt, Abbildungen, Übung, Begriffe und Quellen |
-| [`plan.md`](plan.md) | Der Buchplan, das Ergebnis von Schritt 1. Beim Nachbauen schreibt Schritt 1 ihn neu |
+| [`book.md`](book.md) | The prompt for the whole book: Part A with decisions, the two editions, rules, lab and fixed terms, then steps 1 to 7 from the plan to the final edit |
+| [`chapters/LABEL.md`](chapters/) | One prompt for each chapter except the glossary: learning goal, outline with content, figures, exercise, tests, terms and sources |
+| [`plan.md`](plan.md) | The book plan, the result of step 1 together with the [table of contents](../CONTENTS.md). When you rebuild the book, step 1 writes both anew |
 
-Hier liegt von jedem Prompt nur die aktuelle Fassung. Ältere stehen in der Git-Geschichte.
+Only the current version of each prompt is here. Older ones are in the Git history.
 
-## Das Buch nachbauen
+As long as a chapter has no English text, its prompt quotes learning goal, headings, captions and terms in German, because `make check` compares them word for word with the chapter. They change to English together with the chapter.
 
-Arbeite die sechs Schritte in `book.md` der Reihe nach ab, am besten mit einem Modell, das Dateien schreiben und Befehle ausführen kann, etwa Claude Code. Der ganze Ordner `prompts/` muss dabei im Repository liegen. Zwei Aufrufe als Beispiel:
+## Rebuild the book
+
+Work through the seven steps in `book.md` in order. This works best with a model that can write files and run commands, for example Claude Code. The whole folder `prompts/` must be in the repository. Three calls as examples:
 
 ```text
 Read Part A and step 1 of prompts/book.md and do step 1.
@@ -23,14 +25,18 @@ Read Part A and step 3 of prompts/book.md, then prompts/chapters/planning-firewa
 and write chapter `planning-firewalls`.
 ```
 
-## Was du erwarten kannst
+```text
+Read Part A and step 4 of prompts/book.md, then translate chapter `planning-firewalls`.
+```
 
-- **Dasselbe Buch, nicht derselbe Wortlaut.** Aufbau, Themen, Beispiele, Labor, Diagramme und Quellen sind festgelegt. Die Sätze schreibt das Modell jedes Mal neu.
-- **Die Prompts beschreiben den Stand vom Dezember 2026.** Versionen, Gesetze und Links ändern sich. Schritt 5 nennt, was zuerst nachzusehen ist.
-- **Zum Prüfen der Befehle** braucht es OpenBSD, Proxmox VE, Windows und macOS. Was beim Schreiben nicht lief, prüft Schritt 5.
-- **Kapitel `simulating-attacks` bleibt ohne Anleitungen zum Eindringen.** Ein Sicherheitsfilter hat solche Teile beim ersten Mal gestoppt. Der Prompt ist darauf eingestellt.
-- **Der Nachbau ist nicht erprobt.** Die Prompts sind aus dem fertigen Buch, seinen Entscheidungen und früheren Fassungen abgeleitet und mit dem Buch verglichen. Das Buch wurde damit noch nicht neu erzeugt.
+## What to expect
 
-## Aktuell halten
+- **The same book, not the same wording.** Structure, topics, examples, lab, figures and sources are fixed. The model writes the sentences anew each time.
+- **The prompts describe the state of December 2026.** Versions, laws and links change. Step 6 names what to look at first.
+- **Checking the commands** takes OpenBSD, Proxmox VE, Windows and macOS. Step 6 checks what did not run while writing.
+- **Chapter `simulating-attacks` stays without instructions for breaking in.** A safety filter stopped such parts the first time. The prompt is prepared for that.
+- **Nobody has tried the rebuild.** The prompts were derived from the finished book, its decisions and earlier versions, and compared with the book. The book has not been made again with them yet.
 
-Ändert sich das Buch, ändert sich im selben Pull Request auch der passende Prompt, sodass er das Ergebnis beschreibt: was ein Kapitel betrifft, in dessen Datei, alles andere in `book.md`. Jede Angabe steht nur an einer Stelle. `make check` meldet, wenn Lernziel, Voraussetzungen, Gliederung, Quellen oder Tests in einer Kapiteldatei nicht mehr zum Kapitel passen. Eigene Prompts für einzelne Änderungen und alte Fassungen kommen nicht dazu. Interne Kennungen, Links zu Sitzungen und E-Mail-Adressen gehören nicht hinein, denn das Repository ist öffentlich.
+## Keep them up to date
+
+When the book changes, the matching prompt changes in the same pull request, so that it describes the result: what concerns one chapter goes into its file, everything else into `book.md`. Every fact stands in one place only. `make check` reports when the learning goal, prerequisites, outline, sources or tests in a chapter file no longer match the chapter. Prompts for single changes and old versions are not added. Internal identifiers, links to sessions and email addresses do not belong here, because the repository is public.

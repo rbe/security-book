@@ -1,4 +1,4 @@
-"""Checks the order of the repository: the chapter list, the shape of the chapters, images, sources, tests, prompts, and that the German chapters match the English ones. Run with: make check"""
+"""Checks the order of the repository: the chapter list, contents and plan, the shape of the chapters, images, sources, tests, prompts, and that the German chapters match the English ones. Run with: make check"""
 import re
 import sys
 from pathlib import Path
@@ -134,6 +134,62 @@ def check_translation(label, english, german):
         problems.append(f"{label}: the German chapter cites other sources than the English one")
 
 
+def read_contents():
+    """Return the parts of CONTENTS.md as in order.txt, and its chapters: label, both titles, sections."""
+    parts, chapters = [], []
+    for block in re.split(r"^(?=##+ )", read(ROOT / "CONTENTS.md"), flags=re.M)[1:]:
+        heading, _, rest = block.partition("\n")
+        if heading.startswith("## "):
+            german = re.search(r"^\*(.+)\*$", rest, re.M)
+            if german:
+                parts.append(f"# {heading[3:]} | {german[1]}")
+        else:
+            names = re.search(r"^`([a-z0-9-]+)`, German: (.+)$", rest, re.M)
+            if not names:
+                sys.exit(f"CONTENTS.md: label and German title missing: {heading}")
+            chapters.append((names[1], heading[4:], names[2], re.findall(r"^- (.+)$", rest, re.M)))
+    return parts, chapters
+
+
+def check_plan(plan):
+    """Every label in the plan exists, and prerequisites come earlier."""
+    entries = re.findall(r"^- File: chapters/([a-z0-9-]+)/(.*?)(?=^### |^\*\*|\Z)", plan, re.M | re.S)
+    names = [label for label, _ in entries]
+    for label in sorted(set(re.findall(r"@([a-z][a-z0-9-]*)", plan)) - set(names)):
+        problems.append(f"plan.md: unknown label @{label}")
+    for number, (label, entry) in enumerate(entries):
+        needs = re.search(r"^- Prerequisites: (.+)", entry, re.M)
+        for need in re.findall(r"@([a-z0-9-]+)", needs[1] if needs else ""):
+            if need not in names[:number]:
+                problems.append(f"plan.md: {label} needs {need}, which comes later")
+
+
+def check_contents(order_parts, written):
+    """CONTENTS.md, the plan and order.txt agree, and so do the titles and sections of the chapters."""
+    parts, chapters = read_contents()
+    plan = read(ROOT / "prompts" / "plan.md")
+    check_plan(plan)
+    if parts != order_parts:
+        problems.append("CONTENTS.md: the parts differ from chapters/order.txt")
+    planned = re.findall(r"^### (.+)\n- File: chapters/([a-z0-9-]+)/", plan, re.M)
+    if planned != [(f"{english} ({german})", label) for label, english, german, _ in chapters]:
+        problems.append("CONTENTS.md: the chapters differ from prompts/plan.md, in name, title or order")
+    if [chapter[0] for chapter in chapters] != written:
+        problems.append("CONTENTS.md: the chapters differ from chapters/order.txt")
+    for label, english, german, names in chapters:
+        for language, expected, suffix in (("en", english, ""), ("de", german, ".de")):
+            path = CHAPTERS / label / "content" / f"{label}{suffix}.md"
+            if not path.exists():
+                continue
+            text = read(path)
+            found = sections(text, language)
+            if text.partition("\n")[0] != f"# {expected}":
+                problems.append(f"{path.name}: the title differs from CONTENTS.md")
+            # German headings are not in CONTENTS.md, so only their number can be compared
+            if [title(name) for name in found] != names if language == "en" else len(found) != len(names):
+                problems.append(f"{path.name}: the sections differ from CONTENTS.md")
+
+
 lines = [line for line in read(CHAPTERS / "order.txt").splitlines() if line]
 labels = [line for line in lines if not line.startswith("# ")]
 for name in labels:
@@ -148,6 +204,7 @@ compare("prompts/chapters/", set(labels) - {"glossary"}, {path.stem for path in 
 if not problems:
     import translation
 
+    check_contents([line for line in lines if line.startswith("# ")], labels)
     for name in labels:
         texts = {language: CHAPTERS / name / "content" / f"{name}{suffix}.md" for language, suffix in (("en", ""), ("de", ".de"))}
         texts = {language: read(path) for language, path in texts.items() if path.exists()}
