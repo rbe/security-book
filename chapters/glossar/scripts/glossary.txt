@@ -110,6 +110,8 @@ pf-einrichten|Antispoofing|antispoofing|Regeln, die Pakete mit unmöglicher Abse
 pf-einrichten|Adressfälschung|spoofing|Versenden von Paketen mit falscher Absenderadresse.
 pf-einrichten|uRPF|unicast reverse path forwarding|Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt.
 pf-einrichten|Paketweiterleitung|IP forwarding|Einstellung, die einen Rechner zum Router macht.
+pf-einrichten|Kette|chain|Liste von Regeln in nftables, die nacheinander geprüft werden.
+pf-einrichten|Haken|hook|Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft.
 pf-betreiben|Anker|anchor|Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann.
 pf-betreiben|pflog|pflog|Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet.
 pf-betreiben|Verbindungsgrenze|connection limit|Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle.
@@ -330,3 +332,17 @@ dienste-einsperren|seccomp|seccomp|Filter im Linux-Kernel, der einem Programm nu
 dienste-einsperren|Landlock|Landlock|Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt.
 dienste-einsperren|Capability|capability|Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann.
 dienste-einsperren|Systemaufruf|system call|Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen.
+webproxy|Rate Limiting|rate limiting|Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf.
+webproxy|OpenID Connect|OpenID Connect, OIDC|Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist.
+webproxy|PKCE|Proof Key for Code Exchange|Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen.
+webproxy|Core Rule Set|core rule set, CRS|Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert.
+webproxy|Forward Proxy|forward proxy|Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann.
+webproxy|TLS Inspection|TLS inspection|Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen.
+webproxy|ICAP|Internet Content Adaptation Protocol|Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht.
+online-shop|Kundenkartei|customer registry|Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus.
+online-shop|HMAC|hash-based message authentication code|Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen.
+online-shop|PCI DSS|Payment Card Industry Data Security Standard|Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet.
+eigene-skripte|Credential|credential|Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht.
+eigene-skripte|ShellCheck|ShellCheck|Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen.
+gemietete-server|cloud-init|cloud-init|Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet.
+gemietete-server|Metadatendienst|metadata service|Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel.

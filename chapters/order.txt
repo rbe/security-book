@@ -37,13 +37,17 @@ vpn
 hochschulnetz
 systeme-haerten
 dienste-einsperren
+eigene-skripte
 kubernetes
+gemietete-server
 datensicherung
 zentrale-anmeldung
 ueberwachen
 schwachstellen
 owasp
 fremde-eingaben
+webproxy
+online-shop
 angriffe-simulieren
 reagieren
 glossar

@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @notfall, @pf-betreiben, @systeme-haerten und @ueberwachen. Die Notfallkarte, die Meldepflichten und der Notbetrieb aus Kapitel @notfall gelten auch hier. Dieses Kapitel ergänzt, was die Technik in einem Netz mit Servern und Zonen tut.
 
-> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, auch das Regelwerk für den Notfall mit Messungen aus allen vier Zonen, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen.
+> **Zum Stand:** Die Angaben zu Meldepflichten gelten für Deutschland, Stand Dezember 2026. Sie sind keine Rechtsberatung. Die Befehle für pf wurden auf OpenBSD 8.0 ausgeführt, auch das Regelwerk für den Notfall mit Messungen aus allen vier Zonen, der Sicherungspunkt mit Arbeitsspeicher auf Proxmox VE 9.3, beides in virtuellen Maschinen. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen.
 
 ## Freitag, 16:40 Uhr
 
@@ -62,6 +62,17 @@ Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel @pf-einrichten:
 ```
 
 Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und zu ihm. Ohne sie laufen sie weiter, wie du aus Kapitel @pf-einrichten weißt.
+
+> **Dasselbe mit nftables: eindämmen.**
+>
+> ```console
+> # nft add element inet fw gesperrt { 10.10.30.10 }
+> # nft insert rule inet fw forward ip daddr 10.10.30.10 drop
+> # conntrack -D -s 10.10.30.10
+> # conntrack -D -d 10.10.30.10
+> ```
+>
+> Die zweite Zeile sperrt auch den Weg *zu* diesem Rechner, die Liste allein tut das nicht.
 
 Denke an die Grenze dieser Maßnahme: Andere Rechner *in derselben Zone* erreicht der Angreifer weiterhin, denn dieser Verkehr kommt an `fw` nicht vorbei. Bei einer virtuellen Maschine trennst du deshalb zusätzlich die Netzkarte, bei einem echten Rechner ziehst du das Kabel.
 
@@ -187,6 +198,27 @@ Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende s
 # pfctl -k 10.10.30.0/24
 # pfctl -k 0.0.0.0/0 -k 10.10.30.0/24
 ```
+
+> **Dasselbe mit nftables: das Regelwerk „Notfall“.** Es ist eine zweite Datei, zum Beispiel `/etc/nftables.notfall`:
+>
+> ```text
+> flush ruleset
+> table inet fw {
+>   chain input {
+>     type filter hook input priority filter; policy drop;
+>     iif "lo" accept
+>     ip saddr 10.10.10.10 ip daddr 10.10.10.1 tcp dport 22 accept
+>     ip saddr 10.10.50.20 ct state established accept
+>   }
+>   chain forward {
+>     type filter hook forward priority filter; policy drop;
+>     ip saddr 10.10.10.10 ip daddr 10.10.50.20 tcp dport 22 accept
+>     ip saddr 10.10.50.20 ip daddr 10.10.10.10 tcp sport 22 ct state established accept
+>   }
+> }
+> ```
+>
+> Hier fehlt die übliche Zeile `ct state established,related accept` mit Absicht. Dadurch enden alle anderen Verbindungen sofort, ganz ohne `conntrack`.
 
 Deine eigene Sitzung von `admin` aus bleibt dabei stehen. Schreib dazu, was du damit verlierst: Auch `web` und `gast` liefern der Sammelstelle nichts mehr. Hast du die normalen Regeln wieder nötig, lädst du `/etc/pf.conf`.
 

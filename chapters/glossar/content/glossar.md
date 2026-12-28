@@ -124,6 +124,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen. *Kapitel @buero-cloud*
 
+**cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Kapitel @gemietete-server*
+
 **Cluster** (cluster). Alle Rechner, die Kubernetes gemeinsam verwaltet. *Kapitel @kubernetes*
 
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
@@ -133,6 +135,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Content Security Policy** (content security policy, CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Kapitel @fremde-eingaben*
 
 **Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @andere-wissen*
+
+**Core Rule Set** (core rule set, CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Kapitel @webproxy*
+
+**Credential** (credential). Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht. *Kapitel @eigene-skripte*
 
 **Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @haeufige-angriffe*
 
@@ -242,6 +248,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fingerabdruck** (fingerprint). Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen. *Kapitel @kryptografie*
 
+**Forward Proxy** (forward proxy). Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann. *Kapitel @webproxy*
+
 ### G
 
 **Gastkonto** (guest account). Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter. *Kapitel @buero-cloud*
@@ -278,6 +286,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### H
 
+**Haken** (hook). Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft. *Kapitel @pf-einrichten*
+
 **Härtung** (hardening). Entfernen und Einschränken von allem, was ein System nicht braucht. *Kapitel @systeme-haerten*
 
 **Hashfunktion** (hash function). Berechnet aus beliebigen Daten einen kurzen Fingerabdruck, der sich nicht zurückrechnen lässt. *Kapitel @kryptografie*
@@ -285,6 +295,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Heimnetz** (home network). Netz für die Geräte der Menschen, die in einer Wohnung leben. *Kapitel @pinnwand*
 
 **Herkunft** (origin). Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server. *Kapitel @fremde-eingaben*
+
+**HMAC** (hash-based message authentication code). Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen. *Kapitel @online-shop*
 
 **Host-Firewall** (host-based firewall). Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone. *Kapitel @host-firewalls*
 
@@ -295,6 +307,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Hypervisor** (hypervisor). Software, die virtuelle Maschinen betreibt und voneinander trennt. *Kapitel @labor*
 
 ### I
+
+**ICAP** (Internet Content Adaptation Protocol). Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht. *Kapitel @webproxy*
 
 **Identitätsdiebstahl** (identity theft). Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen. *Kapitel @ist-passiert*
 
@@ -328,9 +342,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Kerberos**. Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht. *Kapitel @zentrale-anmeldung*
 
+**Kette** (chain). Liste von Regeln in nftables, die nacheinander geprüft werden. *Kapitel @pf-einrichten*
+
 **KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel @schwachstellen*
 
 **Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Kapitel @kubernetes*
+
+**Kundenkartei** (customer registry). Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus. *Kapitel @online-shop*
 
 ### L
 
@@ -365,6 +383,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Mehr-Faktor-Authentisierung** (multi-factor authentication). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Kapitel @vpn*
 
 **Metadaten** (metadata). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Kapitel @netzverkehr-analysieren*
+
+**Metadatendienst** (metadata service). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Kapitel @gemietete-server*
 
 **Minimale Rechte** (least privilege). Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind. *Kapitel @systeme-haerten*
 
@@ -410,6 +430,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Onlinespeicher** (cloud storage). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Kapitel @fotos-weg*
 
+**OpenID Connect** (OpenID Connect, OIDC). Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist. *Kapitel @webproxy*
+
 **OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel @kryptografie*
 
 **OSI-Modell** (OSI model). Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7). *Kapitel @netzwerk-und-kommandozeile*
@@ -432,6 +454,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Passwortraten** (password guessing). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Kapitel @angriffe-simulieren*
 
+**PCI DSS** (Payment Card Industry Data Security Standard). Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet. *Kapitel @online-shop*
+
 **PDU** (protocol data unit). Dateneinheit einer Schicht: Segment oder Datagramm (4), Paket (3), Frame (2). *Kapitel @netzwerk-und-kommandozeile*
 
 **Penetrationstest** (penetration test). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Kapitel @angriffe-simulieren*
@@ -445,6 +469,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Kapitel @pf-betreiben*
 
 **Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Kapitel @eilige-mail*
+
+**PKCE** (Proof Key for Code Exchange). Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen. *Kapitel @webproxy*
 
 **pledge**. Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird. *Kapitel @dienste-einsperren*
 
@@ -477,6 +503,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel @hochschulnetz*
 
 **RAID** (redundant array of independent disks). Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung. *Kapitel @sicherung-buero*
+
+**Rate Limiting** (rate limiting). Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf. *Kapitel @webproxy*
 
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel @systeme-haerten*
 
@@ -544,6 +572,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel @systeme-haerten*
 
+**ShellCheck**. Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen. *Kapitel @eigene-skripte*
+
 **Sicherheitsschlüssel** (security key). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Kapitel @kryptografie*
 
 **Sicherheitsstandards** (security defaults). Schalter in Microsoft 365, der allen einen zweiten Faktor vorschreibt und alte Anmeldeverfahren sperrt. *Kapitel @buero-cloud*
@@ -603,6 +633,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Testumfang** (scope). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Kapitel @erlaubnis*
 
 **TLS** (Transport Layer Security). Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS. *Kapitel @kryptografie*
+
+**TLS Inspection** (TLS inspection). Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen. *Kapitel @webproxy*
 
 **TOM** (technical and organisational measures). Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen. *Kapitel @datenschutz*
 

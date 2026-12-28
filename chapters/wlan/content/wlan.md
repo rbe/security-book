@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile und @nmap. Du brauchst einen Router oder Zugangspunkt (access point, AP), den du **selbst** verwalten darfst, ein Notebook mit nmap und ein Telefon.
 
-> **Zum Stand:** Die Empfehlungen folgen den genannten Quellen vom Dezember 2026. Menüs heißen je nach Hersteller anders. An einem echten Router wurden Einrichtung, Messung und DNS-Filter für dieses Kapitel nicht ausprobiert.
+> **Zum Stand:** Die Empfehlungen folgen den genannten Quellen vom Dezember 2026. Menüs heißen je nach Hersteller anders. An einem echten Router wurden Einrichtung, Messung und DNS-Filter für dieses Kapitel nicht ausprobiert. Auch die Hinweise zum Telefonieren sind nicht an einer Anlage ausprobiert.
 
 ## Eine Freigabe für den Notfall
 
@@ -110,6 +110,19 @@ Zwei Geräte im selben WLAN sprechen direkt miteinander, ohne die Firewall zu be
 Geräte, die selten Updates bekommen, gehören in ein eigenes Netz. Es darf hinaus, soweit nötig, aber nicht zu den Arbeitsplätzen. Umgekehrt dürfen die Arbeitsplätze zum Drucker. Antworten auf erlaubte Verbindungen lässt der Router von selbst zurück. Kann dein Router kein drittes Netz, bleibt der Drucker im Büronetz, und alles andere wandert ins Gastnetz.
 
 > **Praxistipp:** Welche Geräte gehören auseinander? Sechs Fragen helfen: Ist es aus dem Internet erreichbar? Wäre ein Einbruch dort besonders schlimm? Verwaltet es jemand anderes? Bekommt es keine Updates mehr? Steuert es andere Geräte? Brauchst du es *nach* einem Einbruch noch, wie das NAS mit der Datensicherung? Ein Ja heißt: möglichst nicht zu den Arbeitsplätzen. Kapitel @firewalls-planen macht daraus einen Plan mit acht Zonen.
+
+### Das Telefon ist auch ein Computer
+
+Telefoniert wird heute über das Internet (**VoIP**, voice over IP). Die Telefonanlage ist ein Programm, oft im Router, und wer ihr Passwort hat, telefoniert auf eure Rechnung. Das heißt Router- oder Anlagen-Hacking: Nachts und am Wochenende laufen Anrufe zu teuren Nummern im Ausland, an denen die Täter mitverdienen. Die Bundesnetzagentur rät zu Folgendem [8]:
+
+- **Teure Ziele sperren.** Wer nie nach Übersee telefoniert, sperrt Ausland und Sonderrufnummern in Router oder Anlage. Nummernbereiche wie (0)900 sperrt der Netzbetreiber kostenlos.
+- **Eigene, lange Passwörter** für Anlage, jede Nebenstelle und den Anrufbeantworter.
+- **Updates** auch für Tischtelefone und Türsprechanlage.
+- **Rechnung lesen.** Bei einem Verdacht sofort beim Anbieter reklamieren und Anzeige erstatten.
+
+Dazu kommen zwei Punkte aus diesem Kapitel. Die Anlage ist von außen nicht erreichbar, auch nicht für das Telefon im Homeoffice, das kommt über das VPN. Und Tischtelefone gehören in das Netz für Geräte, wenn dein Router eines hat.
+
+> **Merke für den Notfall:** Fällt das Internet aus, ist auch das Telefon weg. Auf der Notfallkarte steht deshalb eine Handynummer (Abschnitt @die-notfallkarte).
 
 ## Der Router: die Tür zur Straße
 
@@ -269,3 +282,4 @@ Bisher stand der Schutz *zwischen* den Netzen. Innerhalb des Büronetzes kann no
 5. DNS4EU: For Public, abgerufen am 28. Dezember 2026, <https://joindns4.eu/for-public>
 6. FRITZ!Box 6690 Cable, Hilfe: DNS-Server, abgerufen am 28. Dezember 2026, <https://service.avm.de/help/en/FRITZ-Box-6690-Cable/019p2/hilfe_internet_dnsserver>
 7. Apple: iCloud Private Relay Overview, Dezember 2021, <https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf>
+8. Bundesnetzagentur: Router-Hacking, abgerufen am 28. Dezember 2026, <https://bundesnetzagentur.de/DE/Vportal/TK/Aerger/Faelle/RouterHacking/start.html>

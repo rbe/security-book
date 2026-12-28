@@ -438,6 +438,45 @@ Geh jede Zeile mit fünf Fragen durch:
 
 > **Praxistipp:** Trage das Ablaufdatum deiner Domains in den Kalender ein und bezahle für mehrere Jahre im Voraus. Eine Domain, die wegen einer geplatzten Lastschrift frei wird, kann jeder kaufen, samt aller Post, die noch an sie geschickt wird.
 
+## Kommen, wechseln, gehen
+
+Am ersten Tag soll alles sofort funktionieren, am letzten nichts mehr. Dazwischen liegt der Tag, an den niemand denkt: Jemand übernimmt eine neue Aufgabe, bekommt neue Rechte und behält die alten. Nach drei Wechseln darf der frühere Praktikant alles. Das BSI verlangt für Anfang und Ende feste Abläufe [18]. Eine Liste mit drei Spalten genügt:
+
+| Erster Tag | Neue Aufgabe | Letzter Tag |
+|---|---|---|
+| eigenes Konto, nie ein geteiltes oder geerbtes | **alte Rechte zuerst entziehen,** dann neue geben | Anmeldung sperren, Sitzungen beenden |
+| Rechte nach Aufgabe, nicht „wie bei Mira“ | Gruppen und Projekte durchgehen | Geräte, Schlüssel, Karten, Sicherheitsschlüssel zurück |
+| zweiter Faktor, zusammen eingerichtet | geteilte Passwörter ändern, die nicht mehr gebraucht werden | geteilte Passwörter ändern, auch WLAN und Türcode |
+| Rückrufregel und Meldenummer, zehn Minuten im Gespräch | Vertretung neu regeln | Konten außerhalb des Hauses, Weiterleitungen |
+| Unterschrift für Geräte und Schlüssel | Stand in der Liste ändern | Übergabe: Wer bekommt Dateien und Aufgaben? |
+
+„Wie bei Mira“ ist die teuerste Abkürzung. Mira hat in acht Jahren einiges angesammelt, und ab heute haben es zwei.
+
+**Wer sagt Bescheid?** Der Ablauf scheitert selten an der Technik. Meist hat niemand Jonas gesagt, dass Paul gestern den letzten Tag hatte. Leg fest, dass Personalstelle oder Chefin jeden Eintritt, Wechsel und Austritt melden, *bevor* er stattfindet. Bei einem Austritt im Streit wird während des Gesprächs gesperrt und nicht danach.
+
+Die Reihenfolge für Cloud-Konten steht in Abschnitt @wenn-jemand-geht, SSH-Schlüssel und Zertifikate findest du im Verzeichnis aus Kapitel @schluessel-und-zertifikate.
+
+## Zu Hause, unterwegs und der gefundene Stick
+
+Ein verschlüsseltes Notebook mit VPN ist technisch zu Hause so sicher wie im Büro. Der Rest hängt am Raum und an den Menschen darin.
+
+**Zu Hause** gelten vier Absprachen:
+
+- Das Dienstgerät benutzt niemand sonst, auch nicht kurz für die Hausaufgaben.
+- Beim Aufstehen sperren (Windows-Taste und L, am Mac Ctrl, Cmd und Q).
+- Papier kommt zurück ins Büro und dort in den Aktenvernichter. Die Papiertonne vor dem Haus ist öffentlich.
+- Sprachassistenten im selben Zimmer sind bei vertraulichen Gesprächen aus.
+
+Gibt es einen Betriebsrat, gehören die Regeln für mobile Arbeit vorher mit ihm besprochen [20].
+
+**Unterwegs** ist das Mitlesen einfacher als jeder Angriff. Eine Blickschutzfolie kostet wenig. Telefoniere im Zug nicht mit Namen und Beträgen. Lade an fremden USB-Buchsen nur mit eigenem Netzteil, und nimm statt des offenen WLANs den Hotspot des Telefons oder das VPN (Kapitel @andere-wissen). Meldet jemand einen Verlust, zählt die Stunde, und niemand wird dafür gerügt.
+
+**An der Grenze** dürfen manche Länder Geräte durchsuchen. Die USA beschreiben es offen: Wer das Entsperren verweigert, muss damit rechnen, dass das Gerät einbehalten wird, und bei Reisenden ohne US-Pass darf es in die Entscheidung über die Einreise eingehen. Betroffen waren im Haushaltsjahr 2024 weniger als 0,01 Prozent der Ankommenden [19]. Untersucht werden soll dabei nur, was auf dem Gerät liegt. Daraus folgt der einfachste Schutz: **Nimm nur mit, was du für die Reise brauchst,** am besten auf einem leeren Reisegerät. Das rät auch das BSI [18]. Die Regeln des Landes prüfst du vor der Buchung.
+
+**Der gefundene Stick** auf dem Parkplatz ist ein alter Trick. Manche Sticks melden sich als Tastatur und tippen in Sekunden Befehle. Ein Virenscanner sieht dann keine Datei, die er prüfen könnte. Deshalb gilt ohne Ausnahme: nicht einstecken, bei Jonas abgeben [18]. Jonas steckt ihn auch nicht ein. Er wird vernichtet.
+
+Der Stick eines *Kunden* ist der schwierigere Fall, denn er kommt mit freundlichem Gesicht. Biete einen besseren Weg an, zum Beispiel einen Link zum Hochladen. Geht es nicht anders, öffnest du ihn an einem Rechner ohne Verbindung ins Büronetz, mit aktuellem Virenschutz, und holst nur die eine Datei.
+
 ## Übung: Der Rundgang
 
 **Teil A: Ein Arbeitsplatz (30 Minuten).** Miss einen Rechner mit den Befehlen aus Abschnitt @windows-arbeitsplätze. Lege die Testdatei an und lies die Liste der Ausnahmen. Finde dann den Wiederherstellungsschlüssel dieses Rechners, *ohne* den Rechner zu benutzen. Lösche am Ende den Ordner `C:\pruefung`.
@@ -452,6 +491,8 @@ Geh jede Zeile mit fünf Fragen durch:
 
 **Teil F: Die Telefone (20 Minuten).** Frage in deinem Büro oder Verein nach, auf welchen Telefonen Post oder Dateien liegen. Sieh in der Kontoverwaltung eures Postfachs nach, welche Geräte dort angemeldet sind, und vergleiche. Entscheide dich für einen der drei Wege.
 
+**Teil G: Der erste und der letzte Tag (30 Minuten).** Nimm eine Person, die im letzten Jahr die Aufgabe gewechselt hat oder gegangen ist. Prüfe jede Zeile der passenden Spalte aus Abschnitt @kommen-wechseln-gehen nach. Schreibe daneben, *wie* du es geprüft hast.
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -464,6 +505,8 @@ Geh jede Zeile mit fünf Fragen durch:
 **Teil E:** Ein häufiger Fund: Das Konto der Domain gehört einer Person, die ihr nicht mehr erreicht. Dann beginnt der Umzug des Vertrags heute, denn er kann Wochen dauern.
 
 **Teil F:** Die Liste der angemeldeten Geräte ist fast immer länger als die Antworten der Kollegen. Dazu gehören alte Telefone in Schubladen und verkaufte Tablets. Melde ab, was niemand mehr kennt.
+
+**Teil G:** Am häufigsten übrig sind geteilte Passwörter, die niemand geändert hat, und Gruppen aus der alten Aufgabe. Eine Zeile, die du nur mit „müsste erledigt sein“ beantworten kannst, zählt als offen.
 
 </details>
 
@@ -484,6 +527,7 @@ Geh jede Zeile mit fünf Fragen durch:
 - SPF, DKIM und DMARC schützen den eigenen Namen, DNSSEC und DANE den Weg der Mail, die Rückrufregel schützt das Geld.
 - Geübt wird kurz und oft, mit echten Fällen. Mehr Meldungen sind ein gutes Zeichen.
 - Die Konten für Domain, Post und Anschluss gehören dem Büro, haben einen zweiten Faktor und einen geprüften Weg zurück.
+- Beim Wechsel der Aufgabe werden alte Rechte zuerst entzogen. Fremde Sticks steckt niemand ein.
 
 ### Kontrollfragen
 
@@ -531,3 +575,6 @@ Die Rechner, Laufwerke und Konten sind geordnet. Bleibt die Frage, wer an die Ge
 15. BSI: TR-03108 Secure Email Transport, Version 2.0, 1. Juni 2023, Abschnitte 4.1.5 bis 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
 16. BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
 17. CaptainDNS: DANE/TLSA, die Komplettanleitung, abgerufen am 28. Dezember 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>
+18. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine ORP.2 Personal (A1 und A2), CON.7 Informationssicherheit auf Auslandsreisen (A3 und A13) und SYS.4.5 Wechseldatenträger (A1), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+19. U.S. Customs and Border Protection: Border Search of Electronic Devices, abgerufen am 28. Dezember 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
+20. § 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html>
