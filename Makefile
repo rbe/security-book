@@ -72,8 +72,9 @@ $(OUT)/$(BOOK_$(1)).html: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/book
 	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml --embed-resources --css=tools/book.css -o $$@ $(CHAPTERS_$(1))
 
 # The style templates: open them in Word or LibreOffice and change the styles
-$(OUT)/$(BOOK_$(1)).docx $(OUT)/$(BOOK_$(1)).odt: $(OUT)/$(BOOK_$(1)).%: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/reference.% | $(OUT) image
+$(OUT)/$(BOOK_$(1)).docx $(OUT)/$(BOOK_$(1)).odt: $(OUT)/$(BOOK_$(1)).%: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/reference.% tools/odt_lines.py | $(OUT) image
 	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml --reference-doc=tools/reference.$$* -o $$@ $(CHAPTERS_$(1))
+	$$(if $$(filter odt,$$*),$$(RUN) python3 tools/odt_lines.py $$@)
 
 $(OUT)/$(BOOK_$(1)).pdf: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/pdf.tex | $(OUT) image
 	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml $$(PDF) -o $$@ $(CHAPTERS_$(1))

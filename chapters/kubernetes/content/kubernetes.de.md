@@ -58,7 +58,7 @@ Der Rest des Kapitels geht diese vier Zeilen durch. Den Anfang macht ein Cluster
 
 Auf dem Cluster laufen gleich absichtlich offene Dienste. Er bekommt deshalb eine eigene Brücke `vmbr60`, an der sonst nichts hängt, auch nicht `fw`. Lege sie auf dem Proxmox-Host mit denselben Zeilen an wie `vmbr30` in Abschnitt @building-the-lab. Erzeuge dann die Maschine aus der Vorlage. Sie bleibt zunächst an `vmbr0`, weil sie Programme laden muss:
 
-```console
+```console {on="Proxmox VE"}
 # ifreload -a
 # qm clone 900 217 --name cluster --full
 # qm set 217 --memory 4096
@@ -69,7 +69,7 @@ Auf dem Cluster laufen gleich absichtlich offene Dienste. Er bekommt deshalb ein
 
 Melde dich auf `cluster` als `root` an. Lade K3s, das Archiv mit seinen eigenen Containern und die Prüfsummen, und vergleiche sie. Aktuelle Versionen stehen auf der Seite mit den Veröffentlichungen von K3s [2]:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # mkdir k3s && cd k3s
 # V=https://github.com/k3s-io/k3s/releases/download/v1.37.4%2Bk3s1
 # wget $V/k3s $V/k3s-airgap-images-amd64.tar.zst $V/sha256sum-amd64.txt
@@ -81,7 +81,7 @@ Melde dich auf `cluster` als `root` an. Lade K3s, das Archiv mit seinen eigenen 
 
 Für die Übung brauchst du ein einziges Abbild, einen nginx, der ohne Administratorrechte läuft. Er spielt alle drei Dienste:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # podman pull docker.io/nginxinc/nginx-unprivileged:alpine
 # podman save -o /var/lib/rancher/k3s/agent/images/web.tar \
     docker.io/nginxinc/nginx-unprivileged:alpine
@@ -89,7 +89,7 @@ Für die Übung brauchst du ein einziges Abbild, einen nginx, der ohne Administr
 
 Schreibe die Einstellungen nach `/etc/rancher/k3s/config.yaml`:
 
-```yaml
+```yaml {on="cluster, Debian 13, K3s"}
 write-kubeconfig-mode: "0600"
 secrets-encryption: true
 disable: [traefik, servicelb, metrics-server, local-storage]
@@ -99,7 +99,7 @@ Die erste Zeile hält den Generalschlüssel des Clusters geheim, die zweite vers
 
 Das Installationsskript richtet nur noch den Dienst ein. Lies es, bevor du es als `root` startest:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # wget -O install.sh https://get.k3s.io
 # less install.sh
 # INSTALL_K3S_SKIP_DOWNLOAD=true INSTALL_K3S_SKIP_START=true sh install.sh
@@ -111,7 +111,7 @@ Lege jetzt auch die Dateien aus den nächsten Abschnitten an. Solange die Maschi
 
 Trage die feste Adresse `10.10.60.10/24` und das Gateway `10.10.60.1` ein, wie in Abschnitt @building-the-lab. Das Gateway gibt es nicht. K3s braucht trotzdem eine Standardroute, um seine eigene Adresse zu bestimmen [2]. Fahre die Maschine herunter und hänge sie um:
 
-```console
+```console {on="Proxmox VE"}
 # qm shutdown 217
 # qm set 217 --net0 virtio,bridge=vmbr60
 # qm start 217
@@ -119,7 +119,7 @@ Trage die feste Adresse `10.10.60.10/24` und das Gateway `10.10.60.1` ein, wie i
 
 Ab jetzt arbeitest du an der Konsole. Nach etwa einer Minute ist der Cluster da:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl get nodes
 # kubectl get pods -A
 ```
@@ -130,7 +130,7 @@ Der Knoten muss `Ready` zeigen und der Pod `coredns` den Zustand `Running`. Lege
 
 Die Datei `services.yaml` beschreibt den Namespace `services` mit drei Pods und dem Service `pdf`:
 
-```yaml
+```yaml {on="cluster, Debian 13, K3s"}
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -182,7 +182,7 @@ spec:
 
 `webshop` ist das Bestellformular. Im Alltag schreibst du statt einzelner Pods meist ein Deployment, das sie bei Bedarf neu anlegt. Für die Sicherheit ändert das nichts.
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl apply -f services.yaml
 # kubectl -n services get pods
 ```
@@ -191,7 +191,7 @@ spec:
 
 Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist Absicht und macht den Betrieb einfach. Miss es:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl -n services exec accounting -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
 200
 # kubectl -n services exec webshop -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
@@ -200,7 +200,7 @@ Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist
 
 Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `rules.yaml`:
 
-```yaml
+```yaml {on="cluster, Debian 13, K3s"}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -271,7 +271,7 @@ So liest du sie:
 
 Lade die Datei und gib dem Cluster ein paar Sekunden, bis er die Regeln umgesetzt hat:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl apply -f rules.yaml
 # kubectl -n services exec accounting -- curl -sS -m 5 -o /dev/null -w '%{http_code}\n' http://pdf
 200
@@ -285,7 +285,7 @@ Kubernetes speichert NetworkPolicies, aber es setzt sie nicht selbst durch. Das 
 
 Beim Schreiben dieses Kapitels ist uns genau das passiert. Beide Dienste bekamen weiter ihre 200, `kubectl get networkpolicy` zeigte alle vier Regeln. Auf der Testmaschine fehlte ein Hilfsprogramm, und der Grund stand nur als eine Zeile im Protokoll von K3s:
 
-```text
+```text {on="cluster, Debian 13, K3s"}
 level=warning msg="Skipping network policy controller start, ipset unavailable: ipset utility not found"
 ```
 
@@ -301,7 +301,7 @@ Besser wird es mit dem Verfahren aus Abschnitt @which-service-may-call-which: ei
 
 Jeder Dienst bekommt dafür ein eigenes **Dienstkonto** (service account), im Pod mit `serviceAccountName: accounting` eingetragen. Auf diesen Namen lautet das Zertifikat. Bei Istio, einem verbreiteten Mesh, sieht die Liste so aus [4]:
 
-```yaml
+```yaml {on="Kubernetes, Istio"}
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
@@ -348,7 +348,7 @@ Für drei Dienste ist ein Mesh zu viel. Dort genügt nginx mit der Liste aus Kap
 
 Ein Container teilt sich den Kernel mit seinem Knoten (Kapitel @lab). Wie dicht er ist, hängt davon ab, womit er gestartet wird. Die folgende Datei `too-much.yaml` ist gültig, und ein Cluster ohne weitere Regeln führt sie aus:
 
-```yaml
+```yaml {on="cluster, Debian 13, K3s"}
 apiVersion: v1
 kind: Pod
 metadata:
@@ -377,7 +377,7 @@ Die **Pod Security Standards** beschreiben drei Stufen [6]:
 
 Eingeschaltet wird eine Stufe mit einem Label am Namespace:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl label namespace services pod-security.kubernetes.io/enforce=restricted
 # kubectl -n services apply -f too-much.yaml
 Error from server (Forbidden): ... violates PodSecurity "restricted:latest": ...
@@ -387,7 +387,7 @@ Die Meldung zählt jeden Verstoß einzeln auf und liest sich wie eine Aufgabenli
 
 So sieht der PDF-Dienst aus, wenn er die strengste Stufe besteht. Die Datei heißt `pdf-strict.yaml`:
 
-```yaml
+```yaml {on="cluster, Debian 13, K3s"}
 apiVersion: v1
 kind: Pod
 metadata:
@@ -421,7 +421,7 @@ Drei Angaben gehen über `restricted` hinaus. `readOnlyRootFilesystem` nimmt ein
 
 Jeder Befehl geht an den API-Server auf Port 6443. Er prüft, wer du bist, und dann über **Rollen** (role-based access control, RBAC), was du darfst. Eine Rolle zählt Erlaubnisse auf, eine Bindung gibt sie einem Menschen oder einem Dienstkonto:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl -n services create serviceaccount jonas
 # kubectl -n services create role reader --verb=get,list --resource=pods,pods/log
 # kubectl -n services create rolebinding jonas-reads --role=reader --serviceaccount=services:jonas
@@ -429,7 +429,7 @@ Jeder Befehl geht an den API-Server auf Port 6443. Er prüft, wer du bist, und d
 
 Für einen Menschen nimmst du im Betrieb ein Konto aus der zentralen Anmeldung. Das Dienstkonto steht hier nur, weil das Labor keine hat. Ob die Rolle stimmt, fragst du den Cluster selbst:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl -n services auth can-i list pods --as=system:serviceaccount:services:jonas
 yes
 # kubectl -n services auth can-i get secrets --as=system:serviceaccount:services:jonas
@@ -474,7 +474,7 @@ Betreibt ihn jemand für dich, stellst du diese Fragen und lässt dir die Antwor
 
 **Teil D: Einsperren (30 Minuten).** Versuche `too-much.yaml` zuerst im Namespace `default` und sieh dir mit `kubectl exec too-much -- ls /host/etc/rancher/k3s` an, was dort liegt. Lösche den Pod. Schalte dann in `services` die Stufe `restricted` ein und versuche es dort noch einmal. Ersetze zum Schluss den PDF-Dienst durch die strenge Fassung:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl -n services delete pod pdf
 # kubectl apply -f pdf-strict.yaml
 ```
@@ -483,7 +483,7 @@ Wiederhole die Messung aus Teil C und versuche, mit `kubectl -n services exec pd
 
 **Teil E: Rechte (20 Minuten).** Lege `jonas` mit der Rolle `reader` an und stelle die drei Fragen aus Abschnitt @who-may-operate-the-cluster. Frage danach, was der Ausweis der Pods darf: `kubectl -n services auth can-i list secrets --as=system:serviceaccount:services:default`. Gib dem Konto wie in vielen Anleitungen die Rolle `cluster-admin` und frage noch einmal:
 
-```console
+```console {on="cluster, Debian 13, K3s"}
 # kubectl create clusterrolebinding convenient --clusterrole=cluster-admin \
     --serviceaccount=services:default
 # kubectl delete clusterrolebinding convenient

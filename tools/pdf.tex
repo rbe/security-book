@@ -12,3 +12,16 @@
 % The caption text already contains the number
 \usepackage{caption}
 \captionsetup{labelformat=empty,font={small,it}}
+% The thin line between two rows of a table
+\newcommand{\rowline}{\specialrule{0.03em}{0.3ex}{0.5ex}}
+% The label in the margin beside a code block says where the code belongs
+\makeatletter
+\newenvironment{labelled}[2]{%
+  \par\addpenalty{-100}\nointerlineskip
+  \hbox to 0pt{\hss\vtop to 0pt{\kern\labeldrop\hbox{\parbox[t]{21mm}{%
+    \raggedleft\hyphenpenalty10000\sffamily\fontsize{7.5}{9}\selectfont
+    \textcolor[HTML]{1D4E89}{\textbf{#1}}\\\textcolor[HTML]{475569}{#2}}}\vss}\hskip 2mm}%
+  \nobreak\@beginparpenalty\@M}{}
+\makeatother
+\newlength{\labeldrop}
+\setlength{\labeldrop}{5.4mm}

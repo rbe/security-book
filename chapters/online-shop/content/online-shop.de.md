@@ -59,7 +59,7 @@ Shop, Versand und Buchhaltung nennen denselben Menschen verschieden. Nur die Kun
 
 **Die Falle: der Hashwert der E-Mail-Adresse.** Er sieht zufällig aus und lässt sich ohne Tabelle berechnen. Genau das kann der Dieb auch. Er probiert Adressen durch, bis der Wert passt:
 
-```console
+```console {on="Debian 13, Python"}
 $ python3 - <<'EOF'
 import hashlib
 stolen = hashlib.sha256(b"helga.petersen@post.example").hexdigest()
@@ -104,13 +104,13 @@ Für die neue Anschrift genügt ein öffentlicher Schlüssel. Die Eingabeseite v
 
 Die Ausnahme bekommt eine Regel mit *einer* Quelle, *einem* Ziel und *einem* Port. Dazu gehört ein Eintrag im Protokoll. In pf, mit `$registry` für die Adresse der Kundenkartei:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in log quick on $dmz inet proto tcp from $web to $registry port 8445
 ```
 
 > **Dasselbe mit nftables: die eine Ausnahme.** In der Kette `forward`:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 > iifname $dmz ip saddr $web ip daddr $registry tcp dport 8445 log prefix "registry: " accept
 > ```
 
@@ -120,7 +120,7 @@ Beide Regeln erlauben nur den Weg. Wer am anderen Ende spricht, prüft das Clien
 
 Das folgende Programm ist die Kundenkartei in klein. Es zeigt die Stellen, auf die es ankommt, und ersetzt kein fertiges Produkt: Der Zahlungsdienst ist eine Datei, die Buchhaltung eine zweite, und die Zähler sind nach einem Neustart leer.
 
-```python
+```python {on="web, Debian 13, Python"}
 """Customer registry: answers questions, never hands out a whole customer."""
 import csv, datetime, http.server, json, secrets, sqlite3, ssl, sys, time
 
@@ -282,7 +282,7 @@ Du richtest auf `web` zwei Benutzer ein, die einander nicht in die Dateien sehen
 
 **Teil B: Aufbauen (30 Minuten).** Lege die Benutzer an und speichere das Programm als `/home/registry/registry.py`:
 
-```console
+```console {on="web, Debian 13"}
 web# apt install curl openssl python3
 web# useradd -m -s /bin/bash registry
 web# useradd -m -s /bin/bash shop
@@ -292,7 +292,7 @@ web# su - registry
 
 Erzeuge als `registry` eine Zertifizierungsstelle und drei Zertifikate:
 
-```console
+```console {on="web, Debian 13"}
 $ K="-newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes"
 $ openssl req -x509 $K -days 365 -subj /CN=Shop-CA -keyout ca.key -out ca.pem \
     -addext keyUsage=critical,keyCertSign,cRLSign
@@ -306,7 +306,7 @@ $ for n in registry shop shipping; do
 
 Trage zwei Kunden ein, eine davon minderjährig, und notiere die ausgegebenen Kennungen. Lege dann drei Zahlungen an und starte die Kundenkartei:
 
-```console
+```console {on="web, Debian 13"}
 $ python3 registry.py add "Aunt Helga" "Deichweg 3" 1950-04-02
 $ python3 registry.py add "Lena" "Hafenstr. 1" 2012-06-01
 $ printf 'pay-1,1290\npay-2,100\npay-3,890\n' > paid.csv
@@ -315,7 +315,7 @@ $ python3 registry.py
 
 Der Shop bekommt in einem zweiten Fenster nur, was er braucht:
 
-```console
+```console {on="web, Debian 13"}
 web# cd /home/registry
 web# install -o shop -m 600 ca.pem shop.pem shop.key /home/shop/
 web# su - shop
@@ -325,7 +325,7 @@ $ ask() { curl -s -w '%{http_code}\n' --cacert ca.pem --cert shop.pem \
 
 **Teil C: Verkaufen (20 Minuten).** Setze für `IDENTIFIER` Helgas Kennung aus der Zeile `shop` ein und führe die Aufrufe nacheinander aus. Notiere vor jedem, was du erwartest:
 
-```console
+```console {on="web, Debian 13"}
 $ ask adult '{"id":"IDENTIFIER"}'
 $ ask adult '{"id":"IDENTIFIER-OF-LENA"}'
 $ ask adult '{"id":"does-not-exist"}'
@@ -344,14 +344,14 @@ $ echo "IDENTIFIER,wine-0815,pay-1" >> orders.csv
 4. Was erscheint währenddessen im Fenster der Kundenkartei?
 5. Rechne aus: Wie lange braucht ein Einbrecher mit allen Kennungen, um bei 11 000 Kunden je eine Frage zu stellen?
 
-```console
+```console {on="web, Debian 13"}
 $ for i in $(seq 40); do ask adult "{\"id\":\"probe-$i\"}"; done | grep -E '^[0-9]+$' | uniq -c
 $ for i in $(seq 8); do ask adult '{"id":"IDENTIFIER"}'; done
 ```
 
 **Teil E: Vergessen (20 Minuten).** Lösche Helga als Benutzer `registry` und sieh in jeder Datei nach, was von ihr übrig ist:
 
-```console
+```console {on="web, Debian 13"}
 $ python3 registry.py forget IDENTIFIER
 $ grep -a -c Helga registry.db
 $ cat invoices.csv
@@ -375,7 +375,7 @@ Begründe zu jedem Rest, warum er bleiben darf. Was wäre, wenn du die Kopie *vo
 
 **Teil F:** Eine Lösung sind drei Änderungen: `"known"` in `RIGHTS` beim Shop, ein Eintrag in `QUESTIONS` und diese Funktion:
 
-```python
+```python {on="web, Debian 13, Python"}
 def known(nr, _):
     row = db.execute("select 1 from sale where nr=?", (nr,)).fetchone()
     return {"ok": bool(row)}

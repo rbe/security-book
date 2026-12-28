@@ -384,7 +384,7 @@ chapters/LABEL/
   tests/                debian.sh, lab.sh, windows.ps1, macos.sh: the tests, named after the machine
 chapters/glossary/scripts/
   glossary.txt, glossary.py, intro.md, intro.de.md, self-test.md, self-test.de.md
-tools/                  shared: svg.py, check.py, translation.py, book.lua, book.css, pdf.tex,
+tools/                  shared: svg.py, check.py, translation.py, odt_lines.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
 tools/lab/              what the tests share: container image, virtual machines, checks
 prompts/                the prompts, and the plan in plan.md
@@ -410,7 +410,7 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `all` | both editions: `build/it-security.*` in English, `build/it-security-de.*` in German |
 | `en`, `de` | one edition in all four formats, with one PDF per part |
 | `html` | one file per edition with embedded images and `tools/book.css` |
-| `docx`, `odt` | with the style templates `tools/reference.*` |
+| `docx`, `odt` | with the style templates `tools/reference.*`, and `tools/odt_lines.py` for the lines in LibreOffice tables |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
@@ -457,6 +457,10 @@ are relative to the chapter file.
 - A chapter without a text in the language of the edition starts with a note that says so.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
+- Rows of a table have a thin line between them, in every format. HTML gets it from `book.css`, Word from
+  `reference.docx`, the PDF from the filter, LibreOffice from `tools/odt_lines.py` after pandoc.
+- The label `{on="..."}` of a code block stands beside it in the margin, one part per line, the first in
+  bold. On a narrow screen it stands above the block.
 - For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
   `{-}` stay unnumbered.
 
@@ -494,7 +498,8 @@ Stops with a list of everything that is out of order:
 - a learning goal, prerequisites or a source that `prompts/chapters/LABEL.md` does not have word for word
 - a test that does not say what it proves, a helper that no test uses, and a test that is missing
   in `prompts/chapters/LABEL.md`, or the other way round
-- an up-to-date translation with other section labels, code or citations than the English chapter
+- a code block without the label that says where it belongs. Only `text` blocks may lack it
+- an up-to-date translation with other section labels, code, code labels or citations than the English chapter
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
@@ -633,6 +638,13 @@ Avoid these habits, because they make the text sound generated:
 Commands: `$` is a normal user, `#` is root, `PS>` is PowerShell. Outputs are real and
 shortened, never invented. Comments in code examples are English. A block marked `text` holds words for the
 reader, such as a form or a mail, and may be translated. Every other block is the same in both editions.
+
+Beside every command, program and configuration stands where it belongs. The first line of the block says
+it: ` ```console {on="fw, OpenBSD 8.0, pf"} `. First the machine of the lab, if the block belongs to one,
+then the operating system with its version, then the program or framework if the block is about one:
+`on="Windows 11"`, `on="web, Debian 13, nginx"`, `on="Proxmox VE"`. Two machines are written
+`admin/web`. The labels hold names only, so they are the same in both editions. A `text` block with a
+configuration, a log or an output has a label too. A form, a letter or a mail has none.
 
 <example>
 The command `ping` sends a question to a computer and waits for an answer. But silence alone proves

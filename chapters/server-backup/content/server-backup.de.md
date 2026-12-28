@@ -52,7 +52,7 @@ Eine neue Firewallregel brauchst du im Labor nicht. Regel 3 erlaubt SSH vom LAN 
 
 `vault` und `offsite` entstehen aus der Vorlage aus Abschnitt @building-the-lab. Sie hängen zunächst an `vmbr0`, weil sie noch Programme laden:
 
-```console
+```console {on="Proxmox VE"}
 # qm clone 900 213 --name vault --full
 # qm clone 900 214 --name offsite --full
 # qm start 213 && qm start 214
@@ -60,14 +60,14 @@ Eine neue Firewallregel brauchst du im Labor nicht. Regel 3 erlaubt SSH vom LAN 
 
 Installiere auf `vault` das Programm `restic`, auf `offsite` zusätzlich die Gegenstelle und ein Werkzeug für Passwortdateien, und schalte beide danach aus:
 
-```console
+```console {on="vault/offsite, Debian 13"}
 vault# apt update && apt install restic
 offsite#   apt update && apt install restic restic-rest-server apache2-utils sudo
 ```
 
 Dann ziehen sie ins Labor um. Adresse, Name und SSH-Schlüssel änderst du wie in Abschnitt @building-the-lab, Schritt 4:
 
-```console
+```console {on="Proxmox VE"}
 # qm set 213 --net0 virtio,bridge=vmbr10
 # qm set 214 --net0 virtio,bridge=vmbr10
 ```
@@ -82,13 +82,13 @@ Die Sicherung muss jede Datei lesen dürfen, auch fremde. Sie braucht also Admin
 
 Erzeuge zuerst auf `vault` als `root` einen eigenen Schlüssel. Er bleibt ohne Passwort, denn nachts um zwei tippt niemand eines ein:
 
-```console
+```console {on="vault, Debian 13"}
 vault# ssh-keygen -t ed25519 -f /root/.ssh/id_backup -N "" -C vault
 ```
 
 Lege dann auf `web` das Konto an. Die Zeile mit `usermod` brauchst du, wenn du in Abschnitt @the-seven-steps den Zugang auf die Gruppe `ssh-users` beschränkt hast. Fehlt `sudo` auf `web`, installiere es wie jedes andere Programm in der Vorlage aus Abschnitt @building-the-lab.
 
-```console
+```console {on="web, Debian 13"}
 web# useradd --create-home --shell /bin/sh backup-reader
 web# usermod -aG ssh-users backup-reader
 web# visudo -f /etc/sudoers.d/backup-reader
@@ -96,20 +96,20 @@ web# visudo -f /etc/sudoers.d/backup-reader
 
 In die Datei kommen zwei Zeilen. Die erste reicht den Wunsch des Gegenübers an `rrsync` weiter, damit es ihn prüfen kann:
 
-```text
+```text {on="web, Debian 13"}
 Defaults:backup-reader env_keep += "SSH_ORIGINAL_COMMAND"
 backup-reader ALL=(root) NOPASSWD: /usr/bin/rrsync -ro /srv
 ```
 
 Nun der öffentliche Schlüssel. Schreibe in `/home/backup-reader/.ssh/authorized_keys` alles in *eine* Zeile:
 
-```text
+```text {on="web, Debian 13"}
 restrict,from="10.10.10.40",command="sudo /usr/bin/rrsync -ro /srv" ssh-ed25519 AAAA... vault
 ```
 
 `restrict` schaltet Tunnel, Weiterleitungen und Terminal ab, `from` lässt nur `vault` zu, und `command` ersetzt jeden gewünschten Befehl durch den einen erlaubten. Der Ordner und die Datei gehören dem Konto, und niemand sonst darf hineinschreiben:
 
-```console
+```console {on="web, Debian 13"}
 web# chown -R backup-reader:backup-reader /home/backup-reader/.ssh
 web# chmod 700 /home/backup-reader/.ssh
 web# chmod 600 /home/backup-reader/.ssh/authorized_keys
@@ -119,7 +119,7 @@ web# chmod 600 /home/backup-reader/.ssh/authorized_keys
 
 Damit `ssh web` das richtige Konto und den richtigen Schlüssel nimmt, kommt in `/root/.ssh/config`:
 
-```text
+```text {on="vault, Debian 13"}
 Host web
     HostName 10.10.30.10
     User backup-reader
@@ -128,7 +128,7 @@ Host web
 
 Lege auf `web` einen Ordner mit Übungsdaten an, damit es etwas zu holen gibt (siehe Teil A der Übung). Prüfe dann, was der Schlüssel kann und was er nicht kann:
 
-```console
+```console {on="vault, Debian 13"}
 vault# rsync web:/projects/north/
 drwxrwsr-x          4,096 2026/12/24 09:04:04 .
 -rw-r--r--        200,000 2026/12/24 09:04:04 plan1.txt
@@ -147,7 +147,7 @@ Lesen geht, Schreiben nicht, und eine Befehlszeile gibt es auch nicht. Der Pfad 
 
 Eine Kopie allein genügt nicht. Verschlüsselt die Erpressungssoftware am Montag die Daten, holt die Sicherung in der Nacht zum Dienstag brav die verschlüsselten. Du brauchst also ältere Stände. `restic` kennst du von der USB-Platte aus Kapitel @office-backup: Es legt bei jedem Lauf eine neue Version an, verschlüsselt sie und speichert gleiche Teile nur einmal. Hier läuft es auf `vault`.
 
-```console
+```console {on="vault, Debian 13, restic"}
 vault# mkdir -m 700 /srv/image
 vault# (umask 077; openssl rand -base64 24 > /root/restic-password)
 vault# export RESTIC_REPOSITORY=/srv/restic RESTIC_PASSWORD_FILE=/root/restic-password
@@ -163,7 +163,7 @@ Verschlüsselt sind nur die Versionen unter `/srv/restic`. Das Abbild daneben is
 
 Speichere es auf `vault` als `/usr/local/bin/pull-backup` und mache es mit `chmod 755` ausführbar:
 
-```sh
+```sh {on="vault, Debian 13, restic"}
 #!/bin/sh
 # Pulls the data of one host, stores a new version, deletes versions older than 90 days
 set -eu
@@ -188,7 +188,7 @@ Drei Entscheidungen stecken darin:
 
 Probiere beide Ausgänge aus, den guten und den schlechten:
 
-```console
+```console {on="vault, Debian 13"}
 vault# pull-backup web
 <13>Dec 24 09:04:08 backup: OK web 5 new, 0 changed, 0 unmodified
 vault# pull-backup nohost
@@ -199,7 +199,7 @@ ssh: Could not resolve hostname nohost: Name or service not known
 
 Erst danach übernimmt `cron` die Arbeit. Eine Zeile in `/etc/cron.d/backup` genügt:
 
-```text
+```text {on="vault, Debian 13"}
 0 2 * * * root /usr/local/bin/pull-backup web
 ```
 
@@ -211,7 +211,7 @@ Wer `vault` übernimmt, kann dort alles löschen. Die zweite Kopie liegt deshalb
 
 Auf `offsite` braucht er einen Ordner, ein Zertifikat und eine Passwortdatei:
 
-```console
+```console {on="offsite, Debian 13, restic"}
 offsite# install -d -m 700 -o restic-rest-server -g restic-rest-server /srv/offsite
 offsite# cd /etc/restic-rest-server
 offsite# openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
@@ -223,13 +223,13 @@ offsite# htpasswd -nB vault > users.htpasswd
 
 `htpasswd` fragt nach einem neuen Passwort. Es ist ein anderes als das von `restic`: Dieses hier öffnet nur die Tür, jenes entschlüsselt die Daten. In `/etc/default/restic-rest-server` steht danach:
 
-```text
+```text {on="offsite, Debian 13, restic"}
 LISTEN=10.10.10.41:8000
 BACKUP_DIR=/srv/offsite
 ARGS="--append-only --private-repos --htpasswd-file /etc/restic-rest-server/users.htpasswd --tls --tls-cert /etc/restic-rest-server/offsite.crt --tls-key /etc/restic-rest-server/offsite.key"
 ```
 
-```console
+```console {on="offsite, Debian 13, restic"}
 offsite# systemctl enable restic-rest-server
 offsite# systemctl restart restic-rest-server
 offsite# ss -tln | grep 8000
@@ -238,7 +238,7 @@ LISTEN 0      4096     10.10.10.41:8000       0.0.0.0:*
 
 Bringe `offsite.crt` (und *nur* diese Datei) nach `/root/offsite.crt` auf `vault`. Die Zugangsdaten kommen dort in `/root/offsite.env`, lesbar allein für `root`:
 
-```sh
+```sh {on="vault, Debian 13, restic"}
 export RESTIC_REPOSITORY=rest:https://10.10.10.41:8000/vault/
 export RESTIC_REST_USERNAME=vault RESTIC_REST_PASSWORD=THE-NEW-PASSWORD
 export RESTIC_CACERT=/root/offsite.crt RESTIC_PASSWORD_FILE=/root/restic-password
@@ -246,7 +246,7 @@ export RESTIC_CACERT=/root/offsite.crt RESTIC_PASSWORD_FILE=/root/restic-passwor
 
 Beim Anlegen übernimmt der zweite Speicher die Einstellungen des ersten. Nur dann erkennt `restic`, welche Teile schon da sind:
 
-```console
+```console {on="vault, Debian 13, restic"}
 vault# . /root/offsite.env
 vault# restic init --from-repo /srv/restic \
     --from-password-file /root/restic-password --copy-chunker-params
@@ -254,7 +254,7 @@ vault# restic init --from-repo /srv/restic \
 
 Das zweite Skript, `/usr/local/bin/copy-backup`, ist kurz:
 
-```sh
+```sh {on="vault, Debian 13, restic"}
 #!/bin/sh
 # Copies new versions to the second backup host, which only accepts additions
 set -eu
@@ -267,7 +267,7 @@ logger -s -t backup "OK copy to offsite"
 
 Die Zeile für `cron` lautet jetzt:
 
-```text
+```text {on="vault, Debian 13"}
 0 2 * * * root /usr/local/bin/pull-backup web && /usr/local/bin/copy-backup
 ```
 
@@ -275,7 +275,7 @@ Die Zeile für `cron` lautet jetzt:
 
 Stell dir vor, du hättest `vault` übernommen. Alle Zugangsdaten liegen vor dir. Versuche, die Versionen auf `offsite` bis auf die letzte zu löschen:
 
-```console
+```console {on="vault, Debian 13, restic"}
 vault# . /root/offsite.env
 vault# restic forget --keep-last 1 --prune
 ...
@@ -291,7 +291,7 @@ Alle fünf sind noch da. Verlass dich auf die Liste und nicht auf den Rückgabew
 
 Auch auf `offsite` gilt die Frist von 90 Tagen, und `vault` darf dort ja nicht löschen. Das muss `offsite` selbst tun, einmal im Monat und mit einer eigenen Kopie des Passworts. Die Datei gehört dem Dienstkonto und ist nur für dieses lesbar:
 
-```console
+```console {on="offsite, Debian 13, restic"}
 offsite# sudo -u restic-rest-server restic -r /srv/offsite/vault --no-cache \
     --password-file /etc/restic-rest-server/password forget --keep-within 90d --prune
 ```
@@ -304,7 +304,7 @@ Damit kann `offsite` die Daten auch lesen. Steht er bei Fremden, ist das ein zu 
 
 Mit denselben Befehlen wie im kleinen Büro suchst du die letzte gute Version. Neu ist der Weg der Daten zurück auf den Server. In diesem Beispiel sind seit gestern Dateien beschädigt, und eine fehlt:
 
-```console
+```console {on="vault, Debian 13, restic"}
 vault# export RESTIC_REPOSITORY=/srv/restic RESTIC_PASSWORD_FILE=/root/restic-password
 vault# restic snapshots --compact
 ID        Time                 Host    Tags    Size
@@ -326,13 +326,13 @@ Found matching entries in snapshot 91a31b8c from 2026-12-24 09:04:10
 
 Also `91a31b8c`. Packe den Ordner mit allen Besitzern und Rechten in ein Archiv:
 
-```console
+```console {on="vault, Debian 13, restic"}
 vault# restic dump 91a31b8c:/srv/image/web/projects / > /root/projects.tar
 ```
 
 Der Schlüssel der Sicherung darf auf `web` nichts schreiben, und dabei bleibt es auch jetzt. Bringe das Archiv mit deinem persönlichen Konto hinüber und packe es dort als `root` aus:
 
-```console
+```console {on="web, Debian 13"}
 web# tar --numeric-owner -xpf projects.tar -C /srv/projects north
 ```
 
@@ -357,7 +357,7 @@ Bei der zweiten zeigt sich, wer von wem abhängt. Der Dateiserver fragt vielleic
 
 **Ganze Maschinen** sichert Proxmox selbst. Das ersetzt die Sicherung der Daten nicht, spart aber bei einem Plattenschaden das Neuaufsetzen. Lege die Kopien auf ein Laufwerk, das nicht im selben Server steckt, hier unter `/mnt/backup` eingebunden:
 
-```console
+```console {on="Proxmox VE"}
 # pvesm add dir backup-disk --path /mnt/backup --content backup \
     --prune-backups keep-daily=7,keep-weekly=4
 # vzdump 231 --storage backup-disk --mode snapshot --compress zstd
@@ -366,7 +366,7 @@ Bei der zweiten zeigt sich, wer von wem abhängt. Der Dateiserver fragt vielleic
 
 `vzdump` arbeitet im laufenden Betrieb [4]. Zur Probe stellst du die Maschine unter einer freien Nummer wieder her. `--unique` gibt ihr eine neue Hardwareadresse, und `link_down=1` zieht ihr gleichsam das Netzkabel, damit nicht zwei Rechner mit derselben Adresse im Netz stehen. Den Dateinamen übernimmst du aus der Liste:
 
-```console
+```console {on="Proxmox VE"}
 # qmrestore backup-disk:backup/vzdump-qemu-231-2026_12_24-02_30_00.vma.zst 931 --unique 1
 # qm set 931 --name trial --net0 virtio,bridge=vmbr30,link_down=1
 # qm start 931
@@ -376,7 +376,7 @@ Melde dich an der Konsole an und sieh nach den Daten. Danach verschwindet die Pr
 
 Läuft alles, kommt der nächtliche Auftrag dazu, entweder in der Weboberfläche unter *Datacenter, Backup* oder so:
 
-```console
+```console {on="Proxmox VE"}
 # pvesh create /cluster/backup --id nightly --schedule '02:30' --storage backup-disk \
     --mode snapshot --compress zstd --vmid 201,231
 ```
@@ -387,7 +387,7 @@ Läuft alles, kommt der nächtliche Auftrag dazu, entweder in der Weboberfläche
 
 **Teil A: Bauen (90 Minuten).** Richte `vault` und den Zugang auf `web` ein. Lege vorher auf `web` Übungsdaten mit Prüfsummen an:
 
-```console
+```console {on="web, Debian 13"}
 web# groupadd -f p-north
 web# install -d -m 2775 -g p-north /srv/projects/north
 web# cd /srv/projects/north
@@ -399,7 +399,7 @@ Führe die drei Gegenproben aus Abschnitt @setting-up-the-backup aus und danach 
 
 **Teil B: Der Schaden (10 Minuten).** Spiele Erpressungssoftware. Überschreibe drei Dateien mit Zufallsdaten, lösche die fünfte und lass die Sicherung noch einmal laufen, als wäre eine Nacht vergangen:
 
-```console
+```console {on="web, Debian 13"}
 web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5.txt
 ```
 

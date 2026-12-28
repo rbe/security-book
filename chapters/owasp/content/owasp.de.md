@@ -45,7 +45,7 @@ Eine Einsicht hilft bei allen zehn Punkten: **Alles, was vom Browser kommt, kann
 
 **Was hilft:** Standardmäßig verweigern. **Zugriffskontrolle** (access control) an *einer* Stelle auf dem Server umsetzen und überall benutzen. Bei jedem Datensatz prüfen, wem er gehört. Verweigerte Zugriffe aufzeichnen. Dieselbe Frage stellt sich zwischen Programmen (Abschnitt @which-service-may-call-which).
 
-```python
+```python {on="Python"}
 # wrong: everybody who is logged in gets every invoice
 invoice = load_invoice(nr)
 
@@ -83,26 +83,26 @@ Du kennst das Prinzip: Es ist Default Deny aus Kapitel @planning-firewalls, nur 
 
 **Was es ist:** Eine Eingabe wird nicht als Text behandelt, sondern als Teil eines Befehls (Abbildung @injection). **Injection** betrifft Datenbankabfragen, Kommandozeilen, aber auch HTML-Seiten. Ein Beispiel mit einer Anmeldung:
 
-```python
+```python {on="Python"}
 # wrong: the input becomes part of the command
 query = f"SELECT name, role FROM users WHERE name = '{input_name}' AND password = '{pw}'"
 ```
 
 Gibt jemand als Namen `' OR 1=1 --` ein, lautet die Abfrage: „Name ist leer *oder* 1 ist gleich 1“, und alles danach gilt als Kommentar. Unser Versuch mit einer Testdatenbank lieferte ohne gültiges Passwort sämtliche Benutzer:
 
-```text
+```text {on="Python, SQLite"}
 unsafe: [('jonas', 'admin'), ('guest', 'guest')]
 ```
 
 Die Lösung ist einfach und seit Jahrzehnten bekannt. Befehl und Daten werden getrennt übergeben:
 
-```python
+```python {on="Python"}
 # right: the input always stays text
 query = "SELECT name, role FROM users WHERE name = ? AND password = ?"
 db.execute(query, (input_name, pw))
 ```
 
-```text
+```text {on="Python, SQLite"}
 safe:    []
 ```
 
@@ -148,7 +148,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Was es ist:** Neu in der Ausgabe 2025. Etwas Unerwartetes geschieht, und die Anwendung reagiert falsch: Sie stürzt ab, verrät Einzelheiten oder lässt im Zweifel *durch*. Beispiel: Der Dienst zur Rechteprüfung antwortet nicht, und die Anwendung behandelt das wie ein Ja.
 
-```python
+```python {on="Python"}
 try:
     allowed = check_right(person, record)
 except TimeoutError:
@@ -184,13 +184,13 @@ ZAP hat zwei Arbeitsweisen, und der Unterschied ist wichtig:
 
 Für den Anfang genügt die passive Kurzprüfung. Weil die Labormaschinen kein Internet haben, muss das Abbild vorher in der Vorlage geladen sein. Erzeuge `admin` danach neu aus der Vorlage und sichere vorher, was du behalten willst, etwa deine Schlüssel:
 
-```console
+```console {on="admin, Debian 13, Podman"}
 $ podman pull ghcr.io/zaproxy/zaproxy:stable
 ```
 
 Dann von `admin` aus:
 
-```console
+```console {on="admin, Debian 13, Podman"}
 $ mkdir -m 777 report
 $ podman run --rm -v ./report:/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable \
     zap-baseline.py -t http://10.10.30.10:3000 -r report.html

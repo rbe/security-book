@@ -40,7 +40,7 @@ Bei OpenBSD bauen die Entwickler den Käfig ins Programm ein. Dafür gibt es zwe
 
 Du musst dafür nichts einstellen. Ansehen kannst du es auf `fw`:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # ps -ax -o stat,command
 ```
 
@@ -66,7 +66,7 @@ Fang mit den Diensten an, die aus dem Netz erreichbar sind. Vorher sollte erledi
 
 systemd startet unter Debian die Dienste und kann jeden dabei einengen. Den Zaun schreibst du in eine eigene Datei neben die des Pakets, dann überlebt er Updates. Für nginx heißt sie `/etc/systemd/system/nginx.service.d/fence.conf`:
 
-```text
+```text {on="web, Debian 13, nginx"}
 [Service]
 NoNewPrivileges=yes
 ProtectSystem=strict
@@ -96,7 +96,7 @@ SystemCallFilter=@system-service
 
 Neu einlesen, neu starten, benutzen:
 
-```console
+```console {on="web, Debian 13, nginx"}
 # systemctl daemon-reload
 # systemctl restart nginx
 $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
@@ -106,7 +106,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
 
 Der erste Versuch sah bei uns anders aus. `CapabilityBoundingSet=` war leer, so wie es viele Anleitungen vorschlagen. nginx startete nicht mehr:
 
-```text
+```text {on="web, Debian 13, nginx"}
 open() "/var/log/nginx/error.log" failed (13: Permission denied)
 ```
 
@@ -124,7 +124,7 @@ Nimm immer nur *eine* Zeile zurück und schreib mit `#` dahinter eine Zeile, war
 
 ### Was die Note sagt
 
-```console
+```console {on="web, Debian 13, nginx"}
 $ systemd-analyze security nginx
 ```
 
@@ -148,7 +148,7 @@ Ein Container ist schon ein Käfig, nur mit weit offener Tür. Alle Container te
 
 Eng gestellt heißt:
 
-```console
+```console {on="web, Debian 13, Podman"}
 $ podman run --rm --read-only --tmpfs /tmp --cap-drop=all \
     --security-opt no-new-privileges --user 1000:1000 \
     --memory 128m --pids-limit 50 docker.io/library/alpine:3.23 id -u
@@ -173,7 +173,7 @@ Der wichtigste Schalter steht gar nicht im Befehl: *wer* ihn eingibt. Startest d
 
 Eine lange Befehlszeile tippt niemand zweimal gleich. Podman kann einen Container als Dienst von systemd starten. Die Datei `~/.config/containers/systemd/juice.container` hält alles fest:
 
-```text
+```text {on="web, Debian 13, Podman"}
 [Unit]
 Description=Juice Shop
 
@@ -193,7 +193,7 @@ Restart=on-failure
 WantedBy=default.target
 ```
 
-```console
+```console {on="web, Debian 13, Podman"}
 $ systemctl --user daemon-reload
 $ systemctl --user start juice
 # loginctl enable-linger jonas
@@ -241,7 +241,7 @@ Wer den Proxmox-Host übernimmt, hat jede Maschine darauf, auch die Firewall und
 
 Proxmox bringt eine eigene Firewall mit. Nach der Installation ist sie aus. Schaltest du sie in `/etc/pve/firewall/cluster.fw` ein, sperrt sie Verbindungen von außen, lässt aber das *ganze* Netz, in dem der Host steht, weiter an die Verwaltung [9]. Im Büro mit eigener Zone für die Verwaltung passt das. Hängt der Host zwischen allen Arbeitsplätzen, hilft es wenig. Weitere erlaubte Rechner stehen in der Gruppe `management`:
 
-```text
+```text {on="Proxmox VE, firewall"}
 [OPTIONS]
 enable: 1
 
@@ -259,7 +259,7 @@ Alles geschieht auf `web`. Lege vorher einen Sicherungspunkt der Maschine an.
 
 **Teil B: nginx einzäunen (45 Minuten).** Starte nginx mit `systemctl start nginx` und notiere die Note von `systemd-analyze security nginx`. Lege `fence.conf` an, starte neu und prüfe die Seite. Dann die Gegenprobe. Dieser Befehl startet eine Shell hinter zwei Zeilen desselben Zauns:
 
-```console
+```console {on="web, Debian 13"}
 # systemd-run --quiet --pipe --wait -p ProtectSystem=strict \
     -p ReadWritePaths=/var/log/nginx \
     sh -c 'touch /etc/probe; touch /var/log/nginx/probe && echo works'

@@ -222,7 +222,7 @@ Du belegst oder widerlegst die Behauptung aus Abschnitt @the-plan-fits-on-one-pa
 
 **Teil B: Prüfen (45 Minuten).** Lege Sicherungspunkte an. Beobachte auf `fw` das Protokoll mit `tcpdump -n -e -ttt -i pflog0`. Löse dann auf `web` *einen* Verbindungsversuch aus, wie in der Lösung zu Übung @exercise-an-alarm-that-hits:
 
-```console
+```console {on="web, Debian 13"}
 $ date -u; nc -z -w 1 10.10.10.10 22; echo "Result: $?"
 ```
 

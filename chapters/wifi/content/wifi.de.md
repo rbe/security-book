@@ -151,7 +151,7 @@ Der Filter sieht nur Namen und keine Inhalte. Geräte mit eigenem verschlüsselt
 
 **Der Nachweis:** Such dir aus der Liste des Dienstes eine gesperrte Adresse, die harmlos ist. Viele Anbieter haben dafür eine Testseite. Frag sie im Büronetz und zur Gegenprobe über das Mobilfunknetz ab, dazu jedes Mal eine gewöhnliche Adresse:
 
-```console
+```console {on="Linux, macOS"}
 $ dig +short testpage.filter.example
 $ dig +short www.example.org
 ```

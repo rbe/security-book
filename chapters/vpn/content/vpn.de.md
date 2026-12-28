@@ -87,14 +87,14 @@ Wie immer zuerst die Matrix. Neu ist die Zone *Fernzugang*:
 
 Der private Schlüssel ist eine zufällige Folge von 32 Bytes:
 
-```console
+```console {on="fw, OpenBSD 8.0, WireGuard"}
 # umask 077
 # openssl rand -base64 32
 ```
 
 Lege damit die Datei `/etc/hostname.wg0` an:
 
-```text
+```text {on="fw, OpenBSD 8.0, WireGuard"}
 wgkey PRIVATE_KEY_FW
 wgport 51820
 inet 10.10.40.1 255.255.255.0
@@ -102,7 +102,7 @@ inet 10.10.40.1 255.255.255.0
 
 Schalte die Schnittstelle ein und lies den öffentlichen Schlüssel ab:
 
-```console
+```console {on="fw, OpenBSD 8.0, WireGuard"}
 # chmod 640 /etc/hostname.wg0
 # sh /etc/netstart wg0
 # ifconfig wg0 | grep wgpubkey
@@ -112,14 +112,14 @@ Schalte die Schnittstelle ein und lies den öffentlichen Schlüssel ab:
 
 Auf `guest`. Das Paket `wireguard-tools` ist aus der Vorlage schon vorhanden:
 
-```console
+```console {on="guest, Debian 13, WireGuard"}
 # umask 077
 # wg genkey | tee /etc/wireguard/private | wg pubkey
 ```
 
 Ausgegeben wird der *öffentliche* Schlüssel. Der private bleibt in der Datei. Lege nun `/etc/wireguard/office.conf` an:
 
-```text
+```text {on="guest, Debian 13, WireGuard"}
 [Interface]
 PrivateKey = PRIVATE_KEY_LAPTOP
 Address = 10.10.40.2/32
@@ -137,7 +137,7 @@ PersistentKeepalive = 25
 
 Ergänze `/etc/hostname.wg0` um eine Zeile vor `inet`:
 
-```text
+```text {on="fw, OpenBSD 8.0, WireGuard"}
 wgpeer PUBLIC_KEY_LAPTOP wgaip 10.10.40.2/32 wgdescr "jonas-laptop"
 ```
 
@@ -147,7 +147,7 @@ Die Beschreibung am Ende hilft dir, wenn du in zwei Jahren wissen willst, wem di
 
 In `/etc/pf.conf`, bei den übrigen Regeln:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 remote = "10.10.40.0/24"
 
 # --- Remote access ---
@@ -159,13 +159,13 @@ Auf einer echten Firewall steht in Regel 7 statt `$guest` die äußere Schnittst
 
 > **Dasselbe mit nftables: der Tunnel.** WireGuard gibt es für beide Systeme. Unter Linux steht die Konfiguration von `fw` in `/etc/wireguard/wg0.conf`, aufgebaut wie die des Laptops. Die Regeln:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # input
 >     # (7)
 >     iifname $guest udp dport 51820 accept
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # forward
 >     # (8)
 >     iifname "wg0" ip saddr 10.10.40.0/24 ip daddr $web tcp dport 22 accept
@@ -175,7 +175,7 @@ Widerstehe der Versuchung, `set skip on wg0` zu schreiben. Das findet man in vie
 
 ### Schritt 6: Verbinden und nachweisen
 
-```console
+```console {on="guest, Debian 13, WireGuard"}
 # wg-quick up office
 # wg show
 ```
@@ -225,7 +225,7 @@ Das Büro eröffnet eine Zweigstelle mit dem Netz `10.20.10.0/24`.
 
 Beide Firewalls tragen einander als `wgpeer` ein. Bei `wgaip` steht jetzt nicht eine einzelne Adresse, sondern das ganze Netz der Gegenseite samt ihrer Tunneladresse:
 
-```text
+```text {on="fw, OpenBSD 8.0, WireGuard"}
 wgpeer PUBLIC_KEY_BRANCH wgendpoint 198.51.100.7 51820 wgaip 10.10.41.2/32 wgaip 10.20.10.0/24 wgdescr "branch"
 !route add -inet 10.20.10.0/24 10.10.41.2
 ```
@@ -236,14 +236,14 @@ Die zweite Zeile legt beim Einschalten die Route an. In die andere Richtung gilt
 
 Ist die Gegenseite ein fremdes Gerät, führt oft kein Weg an IPsec vorbei. OpenBSD bringt dafür `iked` mit. Die beiden Seiten tauschen ihre öffentlichen Schlüssel aus, `iked` legt sie unter `/etc/iked/pubkeys/` ab. Die Konfiguration in `/etc/iked.conf` ist kurz:
 
-```text
+```text {on="fw, OpenBSD 8.0, iked"}
 ikev2 "branch" active esp \
         from 10.10.10.0/24 to 10.20.10.0/24 \
         peer 198.51.100.7 \
         srcid office.example.org
 ```
 
-```console
+```console {on="fw, OpenBSD 8.0, iked"}
 # iked -n
 # rcctl enable iked
 # rcctl start iked
@@ -266,7 +266,7 @@ Technisch verschmelzen die Netze. Organisatorisch solltest du sie weiter als get
 
 **Verlorene Geräte sperren.** Das geht sofort und ohne die anderen zu stören:
 
-```console
+```console {on="fw, OpenBSD 8.0, WireGuard"}
 # ifconfig wg0 -wgpeer PUBLIC_KEY_LAPTOP
 ```
 
@@ -282,13 +282,13 @@ Entferne danach auch die Zeile aus `/etc/hostname.wg0`, sonst ist der Schlüssel
 
 Kleine Anfragen gehen, große Dateien oder manche Websites bleiben stehen. Meist passen die Pakete nicht mehr, weil die Verpackung Platz braucht. Die größte erlaubte Paketgröße heißt MTU (maximum transmission unit). Abhilfe schafft eine Begrenzung in pf. `max-mss` gilt für den Inhalt eines TCP-Segments (maximum segment size):
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 match on wg0 scrub (max-mss 1360)
 ```
 
 > **Dasselbe mit nftables: hängende Seiten.** Diese Zeile steht in `forward` als erste, noch vor `ct state`:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     oifname "wg0" tcp flags syn tcp option maxseg size set 1360
 > ```
 
@@ -298,41 +298,41 @@ Die Firma, die `web` betreut, braucht zweimal im Jahr einen Zugang. Den Rest der
 
 In `/etc/hostname.wg0` kommen eine zweite Adresse und der Schlüssel des Technikers hinzu:
 
-```text
+```text {on="fw, OpenBSD 8.0, WireGuard"}
 inet alias 10.10.41.1 255.255.255.0
 wgpeer PUBLIC_KEY_TECHNICIAN wgaip 10.10.41.2/32
 ```
 
 In `/etc/pf.conf` steht hinter Regel 8 nur der leere Platz:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 maintenance = "10.10.41.0/24"
 anchor "maintenance" in on wg0 from $maintenance                         # (15)
 ```
 
 Die eigentliche Regel wartet in `/etc/pf.maintenance`:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in log on wg0 inet proto tcp from 10.10.41.2 to 10.10.30.10 port 22
 ```
 
 Der Techniker ruft an, du rufst zurück und öffnest für zwei Stunden. Den Schluss planst du gleich mit, bevor du öffnest:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # echo 'pfctl -a maintenance -F rules; pfctl -k 10.10.41.2' | at now + 2 hours
 # pfctl -a maintenance -f /etc/pf.maintenance
 ```
 
 Ist er früher fertig, schließt du von Hand:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -a maintenance -F rules
 # pfctl -k 10.10.41.2
 ```
 
 > **Dasselbe mit nftables: die Wartungstür.** In `forward` steht `iifname "wg0" ip saddr 10.10.41.0/24 jump maintenance`, und die Kette `maintenance` ist leer. Öffnen und schließen:
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # nft add rule inet fw maintenance ip saddr 10.10.41.2 ip daddr 10.10.30.10 tcp dport 22 accept
 > # nft flush chain inet fw maintenance
 > # conntrack -D -s 10.10.41.2

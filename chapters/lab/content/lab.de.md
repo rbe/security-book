@@ -63,13 +63,13 @@ Proxmox verbindet virtuelle Maschinen über **Brücken** (bridges). Eine Brücke
 
 Sichere zuerst die bestehende Konfiguration:
 
-```console
+```console {on="Proxmox VE"}
 # cp /etc/network/interfaces /root/interfaces.before-lab
 ```
 
 Hänge dann diese Zeilen an `/etc/network/interfaces` an. Ändere nichts am Abschnitt für `vmbr0`, sonst sperrst du dich womöglich aus.
 
-```text
+```text {on="Proxmox VE"}
 auto vmbr10
 iface vmbr10 inet manual
         bridge-ports none
@@ -102,7 +102,7 @@ Zwei Einzelheiten machen den Unterschied zwischen „sieht getrennt aus“ und �
 
 Übernimm die Änderung und prüfe das Ergebnis:
 
-```console
+```console {on="Proxmox VE"}
 # ifreload -a
 # ip -br addr show dev vmbr10
 ```
@@ -113,7 +113,7 @@ Die Ausgabe darf hinter dem Zustand der Brücke **keine** Adresse zeigen. Wieder
 
 Lade das Installationsabbild und die Prüfsummen in das Verzeichnis, in dem Proxmox Abbilder erwartet, und prüfe die Datei:
 
-```console
+```console {on="Proxmox VE"}
 # cd /var/lib/vz/template/iso
 # wget https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.iso
 # wget https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256
@@ -125,7 +125,7 @@ Steht dort nicht `OK`, lösche die Datei und lade sie neu. Die Prüfsumme erkenn
 
 Lege die Maschine an. Der Name des Speichers, hier `local-lvm`, kann bei dir anders lauten.
 
-```console
+```console {on="Proxmox VE"}
 # qm create 201 --name fw --ostype other --memory 1024 --cores 1 \
     --scsihw virtio-scsi-pci --scsi0 local-lvm:32 \
     --ide2 local:iso/install80.iso,media=cdrom \
@@ -155,7 +155,7 @@ Nimm die Platte nicht kleiner. OpenBSD teilt sie selbst in viele Bereiche auf, u
 
 Dass keine Internetverbindung besteht, stört nicht. Starte nach der Installation neu und melde dich an. Die Adressen stehen in drei kleinen Dateien, die du dir ansehen solltest, weil du ihnen in Kapitel @setting-up-pf wieder begegnest:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # cat /etc/hostname.vio0
 inet 10.10.10.1 0xffffff00
 ```
@@ -170,7 +170,7 @@ Die drei Debian-Maschinen unterscheiden sich kaum. Installiere deshalb eine Vorl
 
 Lade das Abbild von der Debian-Website, prüfe es wie oben und passe den Dateinamen an:
 
-```console
+```console {on="Proxmox VE"}
 # qm create 900 --name debian-template --ostype l26 --memory 2048 --cores 2 \
     --scsihw virtio-scsi-pci --scsi0 local-lvm:20 \
     --ide2 local:iso/debian-13-amd64-netinst.iso,media=cdrom \
@@ -181,7 +181,7 @@ Lade das Abbild von der Debian-Website, prüfe es wie oben und passe den Dateina
 
 Wähle bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge“, keine grafische Oberfläche. Installiere danach in der Vorlage die Programme für die nächsten Kapitel:
 
-```console
+```console {on="Debian 13"}
 # apt update && apt full-upgrade
 # apt install nmap ndiff tcpdump tshark podman curl netcat-openbsd openssl \
     gnupg signify-openbsd git wireguard-tools rsync rsyslog \
@@ -195,7 +195,7 @@ Die Frage, ob auch normale Benutzer Pakete mitschneiden dürfen, beantwortest du
 
 Lade die Übungsanwendung OWASP Juice Shop schon jetzt herunter, solange die Vorlage Internet hat. Dieser Befehl läuft als **normaler Benutzer**, nicht als `root`:
 
-```console
+```console {on="Debian 13, Podman"}
 $ podman pull docker.io/bkimminich/juice-shop
 ```
 
@@ -203,7 +203,7 @@ Podman kann Container ohne Administratorrechte betreiben. Bricht jemand aus dem 
 
 Fahre die Vorlage herunter und erzeuge drei vollständige Kopien, die direkt ins Labor kommen:
 
-```console
+```console {on="Proxmox VE"}
 # qm shutdown 900
 # qm clone 900 211 --name admin --full
 # qm clone 900 221 --name guest  --full
@@ -217,7 +217,7 @@ Fahre die Vorlage herunter und erzeuge drei vollständige Kopien, die direkt ins
 
 Starte die drei Maschinen und trage in jeder die feste Adresse ein. Auf `admin` sieht der Abschnitt in `/etc/network/interfaces` so aus:
 
-```text
+```text {on="admin, Debian 13"}
 auto ens18
 iface ens18 inet static
         address 10.10.10.10/24
@@ -228,7 +228,7 @@ Heißt die Netzwerkkarte bei dir anders, zeigt `ip -br link` den richtigen Namen
 
 Kopien haben einen Haken: Alle drei besitzen denselben Namen und dieselben SSH-Schlüssel. Ein Angreifer mit dem Schlüssel einer Maschine könnte sich so als jede andere ausgeben. Behebe das auf jeder Kopie, hier am Beispiel `admin`:
 
-```console
+```console {on="admin, Debian 13"}
 # hostnamectl set-hostname admin
 # rm /etc/ssh/ssh_host_*
 # dpkg-reconfigure openssh-server
@@ -241,14 +241,14 @@ Kopien haben einen Haken: Alle drei besitzen denselben Namen und dieselben SSH-S
 
 Melde dich auf `web` als normaler Benutzer an und starte den Container:
 
-```console
+```console {on="web, Debian 13, Podman"}
 $ podman run -d --name juice -p 10.10.30.10:3000:3000 docker.io/bkimminich/juice-shop
 $ podman ps
 ```
 
 Prüfe auf derselben Maschine, ob die Anwendung antwortet:
 
-```console
+```console {on="admin, Debian 13"}
 $ curl -sI http://10.10.30.10:3000 | head -1
 HTTP/1.1 200 OK
 ```
@@ -259,14 +259,14 @@ Nach einem Neustart von `web` startest du sie mit `podman start juice` wieder. M
 
 Bevor du etwas ausprobierst, legst du einen **Sicherungspunkt** (snapshot) an. Er hält den Zustand einer Maschine fest. Fahre dafür alle vier Maschinen herunter und führe auf dem Proxmox-Host aus:
 
-```console
+```console {on="Proxmox VE"}
 # for vm in 201 211 221 231; do qm snapshot $vm clean --description "Clean state of the lab"; done
 # qm listsnapshot 231
 ```
 
 Zurück geht es so:
 
-```console
+```console {on="Proxmox VE"}
 # qm rollback 231 clean
 ```
 
@@ -278,21 +278,21 @@ Alle Maschinen haben bisher nur eine Textkonsole. Für die Übungen in den Kapit
 
 Die Kopie bleibt zunächst an `vmbr0`, weil sie Programme laden muss. Starte auf ihr nie die Übungsanwendung:
 
-```console
+```console {on="Proxmox VE"}
 # qm clone 900 212 --name office --full
 # qm start 212
 ```
 
 Melde dich in der Konsole an und installiere eine schlanke Oberfläche mit Firefox. Das belegt etwa 1,6 GB:
 
-```console
+```console {on="office, Debian 13"}
 # apt update && apt install xfce4 lightdm firefox-esr
 # poweroff
 ```
 
 Danach zieht die Maschine ins Labor um:
 
-```console
+```console {on="Proxmox VE"}
 # qm set 212 --net0 virtio,bridge=vmbr10
 # qm start 212
 ```
@@ -319,7 +319,7 @@ Wiederhole die Tests 1 und 2 auf `guest` und `web` mit deren jeweiligem Gateway.
 
 Prüfe die Grenze zusätzlich von der anderen Seite. Auf dem Proxmox-Host darf keine Labormaschine mehr an `vmbr0` hängen:
 
-```console
+```console {on="Proxmox VE"}
 # for vm in 201 211 221 231; do qm config $vm | grep '^net'; done
 ```
 

@@ -143,7 +143,7 @@ Der Angreifer muss dafür schon *im selben Netz* sein, etwa als Gast im WLAN ode
 
 **Woran du es merkst:** Die Hardwareadresse des Gateways ändert sich, obwohl niemand ein Gerät getauscht hat. Oder zwei IP-Adressen haben plötzlich dieselbe. Nachsehen kannst du mit einem Befehl, auf Linux mit diesem, auf Windows und macOS mit `arp -a`:
 
-```console
+```console {on="Debian 13"}
 $ ip neigh show 192.168.10.1
 192.168.10.1 dev ens18 lladdr 3c:37:12:5a:0e:91 REACHABLE
 ```
@@ -194,7 +194,7 @@ Dahinter liegen Daten, mit denen das Programm sich selbst steuert, zum Beispiel 
 
 Betroffen sind vor allem Programme in C und C++, wo sich das Programm selbst um die Grenzen kümmern muss. Hier ist der Fehler in einer Zeile, darunter die Korrektur:
 
-```c
+```c {on="C"}
 char name[8];
 
 strcpy(name, input);                           /* wrong: copies without a limit */
@@ -203,7 +203,7 @@ snprintf(name, sizeof name, "%s", input);      /* right: stops in time */
 
 Heutige Compiler legen einen zufälligen Schutzwert (stack canary) hinter den Puffer und prüfen ihn vor dem Rücksprung (return). Ist er verändert, beendet sich das Programm lieber, als dem Angreifer zu gehorchen. Ein Versuch mit dem falschen Code und einem zu langen Namen endet so:
 
-```console
+```console {on="Debian 13, GCC"}
 $ ./greeting Jonas
 Hello Jonas
 $ ./greeting Jonas-from-the-planning-office

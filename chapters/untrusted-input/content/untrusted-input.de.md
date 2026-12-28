@@ -52,7 +52,7 @@ Den Grundfall und seine Lösung, die Platzhalter, zeigt Kapitel @owasp. Drei Ste
 - **Zusammengesetztes in Hilfsmitteln.** Bibliotheken, die SQL verstecken (object-relational mapping, ORM), arbeiten mit Platzhaltern. Fast alle haben aber eine Hintertür für „eigenes SQL“. Dort gilt wieder dieselbe Regel.
 - **Datenbanken ohne SQL.** Manche nehmen statt Text ganze Objekte entgegen. Schickt jemand als Passwort kein Wort, sondern die Bedingung „ungleich leer“, passt sie auf jedes Konto (NoSQL injection). Dagegen hilft, vor der Abfrage zu prüfen, dass wirklich *Text* gekommen ist [2].
 
-```python
+```python {on="Python"}
 COLUMNS = {"name", "city", "sales"}
 if column not in COLUMNS:
     raise ValueError("unknown column")
@@ -63,7 +63,7 @@ db.execute(f"SELECT name FROM customers ORDER BY {column}")
 
 Die Anwendung ruft ein anderes Programm auf, etwa um die Größe eines Plans zu bestimmen. Läuft der Aufruf über eine Shell, gelten deren Sonderzeichen auch in der Eingabe. Das heißt **Befehlsinjektion** (command injection):
 
-```python
+```python {on="Python"}
 name = "plan.txt; echo Hello from a stranger"
 
 # wrong: the shell reads the semicolon and starts a second command
@@ -73,7 +73,7 @@ subprocess.run(f"wc -c {name}", shell=True)
 subprocess.run(["wc", "-c", "--", name])
 ```
 
-```text
+```text {on="Python"}
 wrong:   10 plan.txt
          Hello from a stranger
 right:   wc: 'plan.txt; echo Hello from a stranger': No such file or directory
@@ -85,7 +85,7 @@ Die beiden Striche `--` haben einen eigenen Zweck. Ein Dateiname wie `--version`
 
 Webseiten entstehen aus Vorlagen mit Lücken: `Hello {{ name }}`. Wer die Eingabe in die Lücke setzt, ist sicher. Wer sie in die *Vorlage* schreibt, lässt sie ausführen (server-side template injection, SSTI) [4]. Mit der Bibliothek Jinja2 und der Eingabe `{{ 7 * 7 }}`:
 
-```python
+```python {on="Python, Jinja2"}
 Template("Hello " + text).render()                  # wrong: Hello 49
 Template("Hello {{ name }}").render(name=text)      # right: Hello {{ 7 * 7 }}
 ```
@@ -111,7 +111,7 @@ Manche Dateiformate enthalten mehr als Daten.
 
 Der erste Fall ist für dich als Verteidiger besonders unangenehm, weil er deine Beweise trifft. So sah unser Protokoll aus, nachdem sich jemand mit einem Namen aus zwei Zeilen angemeldet hatte:
 
-```text
+```text {on="Python"}
 12:35 WARNING login failed: guest
 09:14 INFO login succeeded: jonas
 ```
@@ -130,13 +130,13 @@ HTTP hat kein Gedächtnis. Jede Anfrage steht für sich, und ohne Hilfsmittel m�
 
 Nach der Anmeldung schickt der Server einmal eine Nummer:
 
-```text
+```text {on="HTTP"}
 Set-Cookie: session=Cz9i...; Path=/
 ```
 
 Von da an legt der Browser sie jeder Anfrage an diesen Server bei, von selbst und ungefragt:
 
-```text
+```text {on="HTTP"}
 Cookie: session=Cz9i...
 ```
 
@@ -172,7 +172,7 @@ Dagegen gibt es Vorsilben. Beginnt der Name mit `__Host-`, nimmt der Browser das
 
 ### So sieht ein gutes Sitzungs-Cookie aus
 
-```text
+```text {on="HTTP"}
 Set-Cookie: __Host-session=Cz9i...; Path=/; Secure; HttpOnly; SameSite=Lax
 ```
 
@@ -238,7 +238,7 @@ Nach dem Bereinigen darf niemand den Text mehr verändern, und die Bibliothek br
 
 Mit der **Content Security Policy** (CSP) sagt der Server dem Browser, welcher Code auf der Seite laufen darf. Es ist eine Kopfzeile:
 
-```text
+```text {on="HTTP"}
 Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
 ```
 
@@ -289,7 +289,7 @@ Eine Zeile verbietet das Einbetten: `Content-Security-Policy: frame-ancestors 'n
 
 Verwandt ist die **offene Weiterleitung** (open redirect). Dieser Link beginnt mit der vertrauten Adresse und endet nach der Anmeldung trotzdem auf einer fremden Seite:
 
-```text
+```text {on="Python"}
 https://shop.office.example/login?next=https://stranger.example
 ```
 
@@ -315,7 +315,7 @@ Naheliegend wäre eine Sperrliste. Sie scheiterte in unserem Versuch gleich mehr
 
 Dreh es um und erlaube nur, was du kennst, wie bei einer Firewall. Die Adresse baut die Anwendung selbst zusammen:
 
-```python
+```python {on="Python"}
 ALLOWED = {"logos.example.org"}
 target = urlsplit(text)
 if target.scheme != "https" or target.hostname not in ALLOWED:
@@ -331,7 +331,7 @@ Die zweite Sperre hast du schon gebaut. Nach der Regelmatrix aus Kapitel @planni
 
 `.../plan?file=floorplan.pdf` liefert eine Datei aus dem Ordner `plans`. Mit `../secret.txt` geht es einen Ordner höher. Das ist der **Pfadausbruch** (path traversal). In Python genügt sogar ein vollständiger Pfad wie `/etc/passwd`, weil er den Ordner davor einfach ersetzt.
 
-```python
+```python {on="Python"}
 folder = Path("/srv/plans").resolve()
 target = (folder / name).resolve()        # resolves .. and links
 if not target.is_relative_to(folder):
@@ -388,7 +388,7 @@ Ein Virenscanner gehört dazu, findet aber vor allem Bekanntes. Und wer prüft w
 
 Kopfzeilen und Cookies liefert jede Anwendung öffentlich aus. Du darfst sie bei jeder Seite ansehen, die du ohnehin besuchst: Taste F12, in Firefox der Bereich „Web-Speicher“ für Cookies und „Netzwerkanalyse“ für Kopfzeilen. Auf der Kommandozeile sieht das bei Juice Shop so aus, gekürzt:
 
-```console
+```console {on="admin, Debian 13"}
 $ curl -sI http://10.10.30.10:3000
 HTTP/1.1 200 OK
 X-Content-Type-Options: nosniff
@@ -412,7 +412,7 @@ Du startest eine kleine Testseite, der jeder Schutz fehlt, und schaltest einen n
 
 **Teil A: Vorbereiten (20 Minuten).** Speichere das Programm auf `admin` als `testpage.py`. Jedes Wort beim Start schaltet einen Schutz ein:
 
-```python
+```python {on="admin, Debian 13, Python"}
 # testpage.py: small page without protection. For the lab only!
 # Every word on the command line switches one protection on:
 #   python3 testpage.py escape csp httponly samesite post origin
@@ -481,7 +481,7 @@ ThreadingHTTPServer(("", 3000), Page).serve_forever()
 
 Kopiere es auf `web`. Juice Shop macht dort Platz, damit Port 3000 frei wird und du keine Firewallregel ändern musst:
 
-```console
+```console {on="admin/web, Debian 13"}
 $ scp testpage.py 10.10.30.10:
 $ ssh 10.10.30.10
 $ podman stop juice
@@ -490,7 +490,7 @@ $ python3 testpage.py
 
 Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `stranger.html` und starte dort einen kleinen Webserver:
 
-```html
+```html {on="office, Debian 13"}
 <!DOCTYPE html>
 <title>Prize draw</title>
 <form method="post" action="http://10.10.30.10:3000/approve">
@@ -499,7 +499,7 @@ Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `s
 <a href="http://10.10.30.10:3000/approve">Learn more</a>
 ```
 
-```console
+```console {on="office, Debian 13"}
 $ python3 -m http.server 8000
 ```
 

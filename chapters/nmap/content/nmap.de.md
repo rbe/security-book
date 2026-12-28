@@ -52,7 +52,7 @@ Zwei Punkte werden oft missverstanden:
 
 Die **Hosterkennung** (host discovery) sucht Rechner, ohne Ports zu prüfen:
 
-```console
+```console {on="Debian 13, nmap"}
 # nmap -sn 192.168.10.0/24
 Nmap scan report for 192.168.10.1
 Host is up (0.000066s latency).
@@ -77,13 +77,13 @@ Manche Rechner beantworten keine davon und wirken abgeschaltet. Mit `-Pn` übers
 
 Willst du vorher nur sehen, *welche* Adressen betroffen wären, benutze `-sL`. Dieser Aufruf listet die Ziele auf, ohne ihnen etwas zu schicken. Er ist die beste Versicherung gegen Tippfehler:
 
-```console
+```console {on="Debian 13, nmap"}
 $ nmap -sL -n 192.168.10.0/28
 ```
 
 ## Zweiter Schritt: Welche Türen gibt es? {#step-two-which-doors-are-there}
 
-```console
+```console {on="Debian 13, nmap"}
 # nmap -sS --reason -p 22,80,443,445 192.168.10.10
 PORT    STATE  SERVICE      REASON
 22/tcp  open   ssh          syn-ack ttl 64
@@ -124,7 +124,7 @@ Weitere Optionen stehen in der Übersicht des Handbuchs [3]. Prüfe wichtige Rec
 
 Bei UDP bedeutet Schweigen fast nichts. Offene Dienste antworten oft nur auf eine Frage, die sie verstehen, und eine Firewall schweigt auch:
 
-```console
+```console {on="Debian 13, nmap"}
 # nmap -sU --reason -p 53,161 192.168.10.10
 PORT    STATE  SERVICE REASON
 53/udp  closed domain  port-unreach ttl 64
@@ -137,7 +137,7 @@ Hier war es eindeutig, denn der Rechner hat ausdrücklich gemeldet, dass die Por
 
 Die **Versionserkennung** (version detection) spricht mit dem Dienst und vergleicht seine Antworten mit einer Datenbank:
 
-```console
+```console {on="Debian 13, nmap"}
 # nmap -sV -p 22,445,5432 192.168.10.10
 PORT     STATE SERVICE     VERSION
 22/tcp   open  ssh         OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)
@@ -155,7 +155,7 @@ Mit `-O` versucht nmap zusätzlich, das **Betriebssystem** zu erkennen (OS detec
 
 nmap bringt rund 600 kleine Programme mit, die gezielte Fragen stellen. Sie heißen zusammen **Nmap Scripting Engine** (NSE). `-sC` führt eine Standardauswahl aus, mit `--script` wählst du selbst:
 
-```console
+```console {on="Debian 13, nmap"}
 # nmap --script smb-protocols -p 445 192.168.10.10
 445/tcp open  microsoft-ds
 
@@ -183,7 +183,7 @@ Im eigenen Netz sind zum Beispiel diese Skripte nützlich:
 
 Die Skripte sind in Kategorien eingeteilt. Harmlos sind `default` und `safe`. Vorsicht gilt bei `intrusive`, `brute`, `dos` und `exploit`: Sie können Dienste stören, Konten sperren oder Schwachstellen ausnutzen. Sieh dir ein unbekanntes Skript vorher an:
 
-```console
+```console {on="Debian 13, nmap"}
 $ nmap --script-help ssl-enum-ciphers
 ```
 
@@ -201,13 +201,13 @@ Ein Scan ist für ein modernes System harmlos. Es gibt aber Geräte, die auf ung
 
 Ein einzelner Scan ist ein Schnappschuss. Wertvoll wird er durch Wiederholung. Speichere die Ergebnisse deshalb immer:
 
-```console
+```console {on="Debian 13, nmap"}
 # nmap -sS -sV -oA inventory-2026-12-25 192.168.10.0/24
 ```
 
 `-oA` schreibt drei Dateien: eine zum Lesen (`.nmap`), eine zum Durchsuchen (`.gnmap`) und eine für Programme (`.xml`). Zwei Zeitpunkte vergleichst du mit `ndiff`. Auf Debian steckt es in einem eigenen Paket:
 
-```console
+```console {on="Debian 13, nmap"}
 $ ndiff inventory-2026-11-25.xml inventory-2026-12-25.xml
  192.168.10.10, 18:66:DA:7C:19:D4:
 -Not shown: 996 closed ports

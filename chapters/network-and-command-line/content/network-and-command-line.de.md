@@ -154,6 +154,8 @@ Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lasse
 
 Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt @the-seven-steps. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
 
+Neben jedem Befehl und jeder Datei steht, wohin sie gehören: zuerst der Rechner, zum Beispiel `web` aus dem Labor in Teil III, dann das Betriebssystem, dann das Programm. Fehlt der Rechner, passt der Befehl auf jeden mit diesem System. `admin/web` heißt: ein Teil auf dem einen, ein Teil auf dem anderen.
+
 ### Vier Werkzeuge für jede Gelegenheit
 
 **Hilfe.** `man ss` öffnet das Handbuch zu `ss`. In der PowerShell heißt es `Get-Help Get-NetTCPConnection`. Zeigt sie nur eine Kurzfassung, lädt `Update-Help` als Administrator die ausführlichen Texte nach. Gewöhne dir an, unbekannte Optionen nachzuschlagen, bevor du einen Befehl aus dem Netz ausführst.
@@ -181,7 +183,7 @@ Bei jedem unbekannten Rechner stellen sich dieselben Fragen. Nur die Befehle hei
 
 Auf dem Büroserver, einem Linux-Rechner, sieht das so aus:
 
-```console
+```console {on="Debian 13"}
 $ ip -br addr
 lo               UNKNOWN        127.0.0.1/8
 ens18            UP             192.168.10.10/24
@@ -200,7 +202,7 @@ Findest du mehr Adressen als erwartet, geh der Sache nach. Häufige harmlose Gr�
 | macOS | `netstat -rn -f inet` |
 | OpenBSD | `route -n show -inet` |
 
-```console
+```console {on="Debian 13"}
 $ ip route
 default via 192.168.10.1 dev ens18
 192.168.10.0/24 dev ens18 proto kernel scope link src 192.168.10.10
@@ -210,7 +212,7 @@ Die erste Zeile ist die Standardroute: Alles Unbekannte geht an `192.168.10.1`, 
 
 Auf Linux kannst du auch nach einem bestimmten Ziel fragen. Auf dem Rechner von Jonas ergibt das für ein Nachbargerät und für eine Adresse im Internet:
 
-```console
+```console {on="Debian 13"}
 $ ip route get 192.168.10.10
 192.168.10.10 dev ens18 src 192.168.10.20 uid 1000
 $ ip route get 192.0.2.10
@@ -232,7 +234,7 @@ Das ist die wichtigste der vier Fragen. Jeder lauschende Dienst ist eine Tür.
 
 Bei `ss` stehen die Buchstaben für: `t` TCP, `u` UDP, `l` nur lauschende, `p` Programm anzeigen, `n` Zahlen statt Namen. Der Büroserver liefert, um einige Zeilen gekürzt:
 
-```console
+```console {on="Debian 13"}
 # ss -tulpn
 Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
 tcp   LISTEN 0      200          0.0.0.0:5432      0.0.0.0:*    users:(("postgres",pid=7313,fd=6))
@@ -253,7 +255,7 @@ Eine Datenbank, die nur ein Programm auf demselben Rechner benutzt, gehört auf 
 
 Auf Windows zeigt die Ausgabe nur die Nummer des Prozesses. Mit einer kleinen Erweiterung bekommst du auch den Namen:
 
-```console
+```console {on="Windows 11"}
 PS> Get-NetTCPConnection -State Listen |
       Select-Object LocalAddress, LocalPort,
         @{n='Program'; e={(Get-Process -Id $_.OwningProcess).ProcessName}} |
@@ -264,7 +266,7 @@ Der Befehl kennt nur TCP [1]. Für UDP gibt es `Get-NetUDPEndpoint`.
 
 Auf OpenBSD zeigt `netstat -ln -f inet` die lauschenden Ports, aber nicht das Programm. Das verrät `fstat`, das alle offenen Dateien und Verbindungen mit Benutzer und Programm auflistet [2]:
 
-```console
+```console {on="OpenBSD 8.0"}
 # fstat | grep internet
 ```
 
@@ -299,14 +301,14 @@ Bisher hast du *auf* dem Rechner nachgesehen. Ob ein Dienst wirklich erreichbar 
 
 Das Programm `nc` (Netcat) baut eine Verbindung zu einem Port auf. Mit `-z` schließt es sie sofort wieder, `-v` erklärt das Ergebnis, `-w` begrenzt die Wartezeit in Sekunden. Versucht man es an einem Port, an dem niemand lauscht, kommt die Antwort augenblicklich:
 
-```console
+```console {on="Debian 13"}
 $ nc -vz -w 3 192.168.10.10 8080
 nc: connect to 192.168.10.10 port 8080 (tcp) failed: Connection refused
 ```
 
 Verwirft unterwegs eine Firewall die Pakete, dauert es bis zum Ablauf der Wartezeit:
 
-```console
+```console {on="Debian 13"}
 $ nc -vz -w 3 192.168.10.10 443
 nc: connect to 192.168.10.10 port 443 (tcp) timed out: Operation now in progress
 ```
@@ -315,7 +317,7 @@ nc: connect to 192.168.10.10 port 443 (tcp) timed out: Operation now in progress
 
 Auf Windows heißt der Befehl:
 
-```console
+```console {on="Windows 11"}
 PS> Test-NetConnection 192.168.10.10 -Port 443
 ```
 
@@ -360,13 +362,13 @@ Betreust du einen Server, auf dem du dich anmelden darfst, wiederhole das dort.
 
 **Schritt 3: Eine eigene Tür öffnen (15 Minuten).** Finde mit Frage 1 die Adresse deines Rechners heraus. Lass dann `nc` an Port 8000 lauschen, auf Linux und macOS so:
 
-```console
+```console {on="Linux, macOS"}
 $ nc -l 8000
 ```
 
 Auf Windows übernimmt das PowerShell. Fragt die Firewall dabei nach, erlaube den Zugriff für *private* Netze:
 
-```console
+```console {on="Windows 11"}
 PS> $tuer = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Any, 8000)
 PS> $tuer.Start()
 PS> $tuer.Pending()
@@ -376,7 +378,7 @@ PS> $tuer.Pending()
 
 **Schritt 4: Dieselbe Tür, nur für dich (10 Minuten).** Beende `nc` mit Strg+C und lass es nur auf Loopback lauschen:
 
-```console
+```console {on="Linux, macOS"}
 $ nc -l 127.0.0.1 8000
 ```
 

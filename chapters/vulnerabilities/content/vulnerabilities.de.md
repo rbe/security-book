@@ -106,7 +106,7 @@ OpenBSD führt für jede Version eine Seite mit nummerierten Korrekturen, den **
 
 Das Wort *SECURITY* unterscheidet die Meldung von *RELIABILITY*, einer Korrektur für die Stabilität. Wer kein IPsec oder nur AES-GCM benutzt, ist nicht in Eile, spielt sie aber trotzdem ein. Das geht mit einem Befehl:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # syspatch -c
 # syspatch
 ```
@@ -119,7 +119,7 @@ nmap meldet auf einem Debian-12-Server `OpenSSH 9.2p1`. In der Warnmeldung zu `C
 
 Nicht unbedingt. Debian ändert während der Lebenszeit einer Version die Hauptnummern nicht, sondern überträgt die *Korrektur* in die vorhandene Fassung. Das heißt **Backport**. Ob sie enthalten ist, verrät der hintere Teil der Nummer:
 
-```console
+```console {on="Debian 13"}
 $ dpkg-query -W openssh-server
 openssh-server  1:9.2p1-2+deb12u7
 ```
@@ -192,7 +192,7 @@ Einem Institut einen Bericht von 180 Seiten zu schicken, erzeugt keine Sicherhei
 
 Für einzelne Debian-Rechner genügt oft `debsecan`. Es vergleicht installierte Pakete mit dem Security Tracker:
 
-```console
+```console {on="Debian 13"}
 # apt install debsecan
 # debsecan --suite trixie --only-fixed
 ```

@@ -55,7 +55,7 @@ Dann prüfst du, ob der Alarm stimmt. Der Zettel aus Abschnitt @from-the-alarm-t
 
 Auf `fw` (OpenBSD) mit der Tabelle aus Kapitel @setting-up-pf:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -t blocked -T add 10.10.30.10
 # pfctl -k 10.10.30.10
 # pfctl -k 0.0.0.0/0 -k 10.10.30.10
@@ -65,7 +65,7 @@ Die beiden letzten Zeilen beenden bestehende Verbindungen von diesem Rechner und
 
 > **Dasselbe mit nftables: eindämmen.**
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # nft add element inet fw blocked { 10.10.30.10 }
 > # nft insert rule inet fw forward ip daddr 10.10.30.10 drop
 > # conntrack -D -s 10.10.30.10
@@ -93,13 +93,13 @@ Die letzte Zeile tut weh. Kläre deshalb *vorher* mit der Leitung, wer sie anord
 
 1. **Arbeitsspeicher und laufender Zustand.** Bei virtuellen Maschinen ist das einfach. Ein Sicherungspunkt mit Arbeitsspeicher hält alles fest. Auf dem Proxmox-Server:
 
-   ```console
+   ```console {on="Proxmox VE"}
    # qm snapshot 231 incident --vmstate 1
    ```
 
 2. **Netzzustand der Firewall und Protokolle.**
 
-   ```console
+   ```console {on="fw, OpenBSD 8.0, pf"}
    # pfctl -ss > states.txt
    # cp /var/log/pflog* /var/incident/
    ```
@@ -107,7 +107,7 @@ Die letzte Zeile tut weh. Kläre deshalb *vorher* mit der Leitung, wer sie anord
 3. **Datenträger.** Eine Kopie des ganzen Datenträgers, bevor jemand etwas aufräumt.
 4. **Prüfsummen** über alles, notiert im Protokoll:
 
-   ```console
+   ```console {on="admin, Debian 13"}
    $ sha256sum * > checksums.txt
    ```
 
@@ -173,7 +173,7 @@ In einem Netz mit eigener Firewall bekommt die Karte aus Abschnitt @the-emergenc
 
 Das Regelwerk für die mittlere Zeile bereitest du an einem ruhigen Tag vor. Es lässt nichts mehr zwischen den Zonen durch. Übrig bleiben dein Zugang zur Firewall und zur Sammelstelle sowie die eigenen Protokolle der Firewall:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 # /etc/pf.emergency on fw: nothing between the zones, only admin may reach loghost
 lan     = "vio0"
 logzone = "vio3"
@@ -191,7 +191,7 @@ pass out on $logzone inet proto tcp to $loghost port { 22 514 }
 
 Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende sie für das Gastnetz und die DMZ, in beide Richtungen:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -nf /etc/pf.emergency && pfctl -f /etc/pf.emergency
 # pfctl -k 10.10.20.0/24
 # pfctl -k 0.0.0.0/0 -k 10.10.20.0/24
@@ -201,7 +201,7 @@ Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende s
 
 > **Dasselbe mit nftables: das Regelwerk „Notfall“.** Es ist eine zweite Datei, zum Beispiel `/etc/nftables.emergency`:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 > flush ruleset
 > table inet fw {
 >   chain input {
