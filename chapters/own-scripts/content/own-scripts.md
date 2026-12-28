@@ -1,4 +1,4 @@
-# Scripts of your own that give nothing away
+# Scripts of Your Own That Give Nothing Away
 
 **Learning goal:** After this chapter you can write and run a script of your own in such a way that it gives away no secrets, stops at an error, has only the rights it needs and runs code from others only after a check.
 

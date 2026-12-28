@@ -254,3 +254,5 @@ Ein Skript mit Zaun läuft auf einer Maschine. Sind es dreißig Dienste auf mehr
 
 1. pip: Secure installs, <https://pip.pypa.io/en/stable/topics/secure-installs/>
 2. Spracklen u. a.: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, 2024, <https://arxiv.org/abs/2406.10279v1>
+
+<!-- translated from ebbe6078e87668db9919a6f78e74ca9291f2a133 -->

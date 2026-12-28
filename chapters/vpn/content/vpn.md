@@ -1,4 +1,4 @@
-# Setting up and running a VPN
+# Setting Up and Running a VPN
 
 **Learning goal:** After this chapter you can set up remote access and a connection between sites, and limit the access inside the tunnel to what is needed.
 

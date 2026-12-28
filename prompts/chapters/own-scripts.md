@@ -1,44 +1,44 @@
-# Eigene Skripte, die nichts verraten
+# Scripts of Your Own That Give Nothing Away
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du ein eigenes Skript so schreiben und
-  betreiben, dass es keine Geheimnisse verrät, bei einem Fehler anhält, nur die nötigen Rechte
-  hat und fremden Code erst nach einer Prüfung ausführt.
-- **Prerequisites:** Kapitel @hardening-servers und @confining-services. Für die Übung brauchst
-  du die Maschine `web` aus Kapitel @lab.
+- **Learning goal:** After this chapter you can write and run a script of your own in such a way
+  that it gives away no secrets, stops at an error, has only the rights it needs and runs code
+  from others only after a check.
+- **Prerequisites:** Chapters @hardening-servers and @confining-services. For the exercise you
+  need the machine `web` from chapter @lab.
 
 ## Opening scene
 A nightly report script left by the former service provider: password in line 3, foreign code
-run as `root` in line 6, a mistyped variable in the deletion. „Es sei doch nur ein Skript.“
+run as `root` in line 6, a mistyped variable in the deletion. "It is only a script."
 
 ## Outline and content
-- Vierzehn Zeilen vom Vorgänger
-- Wohin mit dem Passwort?
+- Fourteen lines from the predecessor
+- Where does the password go?
   Six places and who reads along. Credentials of systemd. A secret that was in Git is burnt.
-- Fehler, die einfach weiterlaufen
+- Errors that simply carry on
   `set -euo pipefail`, quotes, `mktemp`, ShellCheck.
-- Code von anderen
+- Code from others
   `curl | sh`, better ways in order, hashes. Code from an AI is foreign code; invented package
   names.
-- Ein Skript mit Zaun
+- A script with a fence
   `send-report` with service and timer, printed whole.
-- Übung: Das geerbte Skript
+- Exercise: The inherited script
 
 ## Figures
-- `path-of-the-secret.svg`: Vorher steht das Passwort im Skript und in der Prozessliste,
-  nachher reicht systemd es nur dem einen Dienst. Caption: „Derselbe Bericht, zwei Wege für das
-  Geheimnis.“
+- `path-of-the-secret.svg`: Before, the password is in the script and in the process list.
+  Afterwards, systemd hands it only to the one service Caption: "The same report, two ways for the
+  secret."
 
 ## Exercise
 On `web`: read a bad script without starting it, write it anew, break it in three ways, listen
 for the token as another user.
 
-- Teil A: Finden (20 Minuten)
-- Teil B: Der Empfänger (15 Minuten)
-- Teil C: Neu schreiben (45 Minuten)
-- Teil D: Kaputt machen (30 Minuten)
-- Teil E: Lauschen (15 Minuten)
+- Part A: Finding (20 minutes)
+- Part B: The receiver (15 minutes)
+- Part C: Rewriting (45 minutes)
+- Part D: Breaking it (30 minutes)
+- Part E: Eavesdropping (15 minutes)
 
 ## Take care
 Not a chapter on secure programming in general. The topic is the few dozen lines an
@@ -52,8 +52,8 @@ the bad script.
   directory made here stands for the one that systemd hands to the service.
 
 ## New terms
-Credential (credential), ShellCheck.
+credential, ShellCheck.
 
 ## Sources
 - pip: Secure installs, <https://pip.pypa.io/en/stable/topics/secure-installs/>
-- Spracklen u. a.: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, 2024, <https://arxiv.org/abs/2406.10279v1>
+- Spracklen et al.: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, 2024, <https://arxiv.org/abs/2406.10279v1>

@@ -1,13 +1,13 @@
-# Schlüssel und Zertifikate im Betrieb
+# Keys and Certificates in Operation
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du einen SSH-Zugang auf Schlüssel umstellen,
-  ohne dich auszusperren, eine eigene Zertifizierungsstelle für Client-Zertifikate betreiben und
-  zu jedem Schlüssel sagen, wem er gehört und wann er abläuft.
-- **Prerequisites:** Kapitel @cryptography und @lab. Für die Übungen brauchst du die
-  Labormaschinen `admin`, `fw` und `web`. Für Teil E der Übung brauchst du zusätzlich einen
-  YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
+- **Learning goal:** After this chapter you can change SSH access over to keys without locking
+  yourself out, run a certificate authority of your own for client certificates, and say for every
+  key whom it belongs to and when it expires.
+- **Prerequisites:** Chapters @cryptography and @lab. For the exercises you need the lab machines
+  `admin`, `fw` and `web`. Part E of the exercise is optional. For it, you also need a YubiKey or
+  another FIDO2 key.
 
 ## Opening scene
 The office software shows an expired certificate, because the renewal stood in the calendar of a
@@ -15,54 +15,54 @@ former service provider. While Jonas repairs it, he finds three SSH keys on the 
 the provider's and one nobody can name.
 
 ## Outline and content
-- Der Schlüssel, den niemand vermisst
-- Erst prüfen, dann vertrauen: der Download von OpenBSD
+- The key nobody misses
+- Check first, then trust: downloading OpenBSD
   `signify -C` with the signed list of checksums, on the Proxmox host. The key needs a second
   source; the one on `fw` comes from the very file that is checked.
-- SSH: Fernzugang mit Schlüssel
-  - Der Server weist sich aus
+- SSH: remote access with a key
+  - The server shows its ID
     The host key.
-  - Du weist dich aus
+  - You show your ID
     Keys instead of passwords without locking yourself out. Leave a second session open.
-  - Schlüssel verwalten
-- Zertifikate für eigene Dienste
+  - Managing keys
+- Certificates for your own services
   Let's Encrypt, `acme-client`, automatic renewal.
-  - Dem Programm das richtige Zertifikat nennen
+  - Telling the program the right certificate
     `--cacert` instead of `-k`.
-- Client-Zertifikate: Auch der Besucher weist sich aus
+- Client certificates: the visitor shows an ID too
   Own CA, `httpd` on OpenBSD, limits and revocation. Let's Encrypt no longer issues client
   certificates.
-- Welcher Dienst darf welchen rufen?
+- Which service may call which?
   A PDF service that only the accounting program may call, not the order form on the same
   machine. Four protections and their gaps. A checked certificate lets in every own service;
   a `map` of allowed names in nginx decides who may. Table with the six tested results. What the
   list does not solve: a stolen key, the confused deputy, the person behind the service.
-- Der YubiKey im Betrieb
+- The YubiKey in operation
   Marked as skippable without a device.
-  - Ein Gerät, mehrere Funktionen
+  - One device, several functions
     The applications and their factory PINs.
-  - SSH mit Sicherheitsschlüssel
+  - SSH with a security key
     `ed25519-sk`.
-  - GPG-Schlüssel auf dem YubiKey
-- Ein Verzeichnis für Schlüssel und Zertifikate
+  - GPG keys on the YubiKey
+- A register of keys and certificates
   One line per key: owner, place, end, what to do when it is lost. `openssl x509 -checkend`.
-- Übung: Schlüssel statt Passwort, Ausweis statt Vertrauen
+- Exercise: Key instead of password, ID instead of trust
 
 ## Figures
-- `client-certificate.svg`: Gegenseitiges TLS: Server und Client zeigen jeweils ihr Zertifikat,
-  bevor die Anwendung erreichbar ist. Caption: „Ohne gültiges Client-Zertifikat kommt es gar
-  nicht erst zu einer Anfrage an die Anwendung.“
+- `client-certificate.svg`: Mutual TLS: server and client each show their certificate before the
+  application can be reached Caption: "Without a valid client certificate, no request ever gets to
+  the application."
 
 ## Exercise
 In the lab. Part C tests the client certificate against a forged one, part D the list
 of allowed names and the revocation.
 
-- Teil A: SSH umstellen (30 Minuten)
-- Teil B: Zertifikat erzeugen und prüfen (20 Minuten)
-- Teil C: Beide Seiten weisen sich aus (30 Minuten)
-- Teil D: Ausweisen und dürfen (45 Minuten)
-- Teil E: Mit YubiKey (freiwillig, 20 Minuten)
-- Teil F: Aufräumen (15 Minuten)
+- Part A: Changing SSH over (30 minutes)
+- Part B: Creating and checking a certificate (20 minutes)
+- Part C: Both sides show their ID (30 minutes)
+- Part D: Showing an ID and being allowed (45 minutes)
+- Part E: With a YubiKey (optional, 20 minutes)
+- Part F: Tidying up (15 minutes)
 
 ## Take care
 The YubiKey commands were checked only against the manuals, not with a device. Say so.
@@ -72,15 +72,13 @@ The YubiKey commands were checked only against the manuals, not with a device. S
   with client certificates and a revocation list. Not covered: everything with a YubiKey.
 
 ## New terms
-SSH-Schlüssel (SSH key), Client-Zertifikat (client certificate), Gegenseitiges TLS (mutual TLS,
-mTLS), Sperrliste (certificate revocation list, CRL),
-Autorisierung (authorization),
-Verwirrter Stellvertreter (confused deputy).
+SSH key, client certificate, mutual TLS, certificate revocation list, authorization, confused
+deputy.
 
 ## Sources
-- OpenBSD-Handbuchseite httpd.conf(5), <https://man.openbsd.org/httpd.conf>
+- OpenBSD manual page httpd.conf(5), <https://man.openbsd.org/httpd.conf>
 - Yubico: YubiKey Technical Manual, Protocols and Applications, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps.html>
 - Yubico: Securing SSH Authentication with FIDO2 Security Keys, <https://developers.yubico.com/SSH/Securing_SSH_with_FIDO2.html>
 - Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
 - Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
-- nginx: Module ngx_http_ssl_module und ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>
+- nginx: Module ngx_http_ssl_module and ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>

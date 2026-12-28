@@ -1,54 +1,54 @@
-# pf betreiben
+# Running pf
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du Regeln im laufenden Betrieb ändern, Fehler
-  anhand der Protokolle finden und den alten Stand wiederherstellen.
-- **Prerequisites:** Kapitel @traffic-analysis, @nmap und @setting-up-pf. Das Regelwerk
-  aus Kapitel @setting-up-pf läuft auf `fw`.
+- **Learning goal:** After this chapter you can change rules during operation, find faults with
+  the help of the logs and restore the previous state.
+- **Prerequisites:** Chapters @traffic-analysis, @nmap and @setting-up-pf. The ruleset from
+  chapter @setting-up-pf is running on `fw`.
 
 ## Opening scene
 Friday, 16:00. A colleague cannot reach the map service, "since yesterday". Jonas
 changed a rule yesterday, or was it the day before? And what stood there before?
 
 ## Outline and content
-- „Seit gestern geht nichts mehr“
-- Sehen: das Protokoll von pf
+- "Nothing has worked since yesterday"
+- Seeing: the log of pf
   `pflog0` and `/var/log/pflog` with `tcpdump`.
-  - Das Protokoll filtern
-  - Was soll man aufzeichnen?
-- Sehen: Zustände und Zähler
+  - Filtering the log
+  - What should be recorded?
+- Seeing: states and counters
   `pfctl -ss`, `-si`, `-vvsr`.
-- Handeln: Tabellen und Grenzen
+- Acting: tables and limits
   Tables at run time.
-  - Adressen ohne Neuladen sperren
-  - Übermäßige Verbindungen automatisch sperren
+  - Blocking addresses without reloading
+  - Blocking excessive connections automatically
     `max-src-conn-rate` and `overload`.
-- Ordnen: Anker
-  - authpf: Regeln für angemeldete Personen
-- Ändern ohne Angst
-  - Der Ablauf
-  - Alte Stände aufheben
+- Tidying: anchors
+  - authpf: rules for people who have signed in
+- Changing without fear
+  - The procedure
+  - Keeping old versions
     Version control.
-  - Der Rückfallplan
-  - Aufräumen gehört dazu
-- Fehlersuche mit System
+  - The rollback plan
+  - Cleaning up is part of it
+- Finding faults with a system
   As a decision tree.
-- Wenn die Firewall ausfällt
+- When the firewall fails
   CARP and pfsync as an overview.
-- Die Firewall selbst pflegen
+- Looking after the firewall itself
   Updates with `syspatch` and `sysupgrade`.
-- pf ist nicht gleich pf
+- pf is not always the same pf
   OpenBSD, FreeBSD (base of OPNsense) and macOS compared.
-  - pf auf macOS
+  - pf on macOS
     Only as a note.
-- Übung: Drei Fehler
+- Exercise: Three mistakes
 
 ## Figures
-- `finding-faults.svg`: Entscheidungsbaum für die Fehlersuche an pf. Caption: „Von der Beschwerde
-  zur Ursache mit höchstens vier Fragen.“
-- `carp.svg`: Zwei Firewalls teilen sich eine Adresse, pfsync überträgt die Zustände. Caption:
-  „Beide Firewalls teilen sich eine Adresse. Fällt die aktive aus, übernimmt die andere.“
+- `finding-faults.svg`: Decision tree for finding faults in pf Caption: "From the complaint to the
+  cause with four questions at most."
+- `carp.svg`: Two firewalls share an address, pfsync transfers the states Caption: "Both firewalls
+  share one address. If the active one fails, the other takes over."
 
 ## Exercise
 A trainee "improved" the rule set: the reader finds three faults from pflog, not by reading the
@@ -74,14 +74,13 @@ you print it. `authpf`, `syspatch` and `sysupgrade` were not run; say so.
   covered: authpf, syspatch and sysupgrade. The pair of firewalls runs in "hochschulnetz".
 
 ## New terms
-Anker (anchor), pflog, Verbindungsgrenze (connection limit), Rückfallplan (rollback plan), CARP
-(Common Address Redundancy Protocol), pfsync.
+anchor, pflog, connection limit, rollback plan, CARP, pfsync.
 
 ## Sources
-- OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, Abschnitte „Logging“, „Anchors“, „Tables“, „authpf“ und „Firewall Redundancy with CARP and pfsync“
-- OpenBSD-Handbuchseiten pfctl(8), pflogd(8), changelist(5), <https://man.openbsd.org>
+- OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, sections "Logging", "Anchors", "Tables", "authpf" and "Firewall Redundancy with CARP and pfsync"
+- OpenBSD manual pages pfctl(8), pflogd(8), changelist(5), <https://man.openbsd.org>
 - FreeBSD 15.0 Release Notes, <https://www.freebsd.org/releases/15.0R/relnotes/>
 - Apple: TN3165, Packet Filter is not API, <https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api>
 - Apple Developer Forums: PF rules issue on macOS 15, <https://developer.apple.com/forums/thread/776914>
 
-Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
+Further reading: Peter N. M. Hansteen, *The Book of PF*, 4th edition, No Starch Press 2026.

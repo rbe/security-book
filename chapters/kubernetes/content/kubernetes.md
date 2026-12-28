@@ -1,4 +1,4 @@
-# Kubernetes: many containers, one cluster
+# Kubernetes: Many Containers, One Cluster
 
 **Learning goal:** After this chapter you can decide whether you need Kubernetes, and in a small cluster you can define which service may call which, what a container may do and who operates the cluster.
 

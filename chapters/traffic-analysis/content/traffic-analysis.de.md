@@ -353,3 +353,5 @@ Du kannst jetzt messen, was in einem Netz erreichbar ist und was wirklich darüb
 
 1. tcpdump: Handbuch und Filtersprache, <https://www.tcpdump.org/manpages/>
 2. Wireshark User’s Guide, <https://www.wireshark.org/docs/wsug_html_chunked/>
+
+<!-- translated from 7c7721bc3e8aae482e4bfd526f30208ec62bcea2 -->

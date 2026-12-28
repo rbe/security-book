@@ -478,3 +478,5 @@ Damit steht die Firewall: Du kannst ein Netz erfassen, planen, schützen und bet
 5. Apple Developer Forums: PF rules issue on macOS 15, <https://developer.apple.com/forums/thread/776914>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
+
+<!-- translated from f556c37d1aca1241ba11e248d9d919dd62159d8a -->

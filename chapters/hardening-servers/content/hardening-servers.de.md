@@ -475,3 +475,5 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn 
 4. CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
 5. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine OPS.1.1.3 Patch- und Änderungsmanagement und OPS.1.1.6 Software-Tests und -Freigaben, Anforderung A13, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+
+<!-- translated from ea7ba0e0042573034153d0d968439cc24a95c7fd -->

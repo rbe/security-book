@@ -474,3 +474,5 @@ Der Zugang zu deinem Labor hängt jetzt an Schlüsseln. Was über die Leitungen 
 4. Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
 5. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
 6. nginx: Module ngx_http_ssl_module und ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>
+
+<!-- translated from 5b056925357ef469521cbd53d927b72f6cbb98aa -->

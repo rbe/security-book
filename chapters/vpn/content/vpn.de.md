@@ -419,3 +419,5 @@ Der Weg von draußen ist gesichert. Kapitel @university-network setzt Zonen, pf,
 3. OpenBSD FAQ, Teil 17: Virtual Private Networks, <https://www.openbsd.org/faq/faq17.html>
 4. WireGuard: Quick Start, <https://www.wireguard.com/quickstart/>
 5. WireGuard: Installation, <https://www.wireguard.com/install/>
+
+<!-- translated from d62ae0a145f3f8cdd1a536979eab35278d01c8f4 -->

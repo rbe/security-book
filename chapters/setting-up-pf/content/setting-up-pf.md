@@ -1,4 +1,4 @@
-# Setting up pf on OpenBSD
+# Setting Up pf on OpenBSD
 
 **Learning goal:** After this chapter you can turn a rule matrix into a `pf.conf`, check it and load it without locking yourself out.
 

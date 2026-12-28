@@ -428,3 +428,5 @@ Dein Labor steht, und Fehler kosten dort nichts. `fw` leitet noch nichts weiter 
 1. Proxmox VE Storage, Tabelle „Available storage types“, <https://pve.proxmox.com/pve-docs/chapter-pvesm.html>
 
 Technische Grundlagen: Proxmox VE Administration Guide, <https://pve.proxmox.com/pve-docs/>; OpenBSD FAQ, Teil 4 (Installation) und Teil 6 (Netzwerk), <https://www.openbsd.org/faq/>; Podman-Dokumentation, <https://docs.podman.io>; OWASP Juice Shop, <https://hub.docker.com/r/bkimminich/juice-shop>.
+
+<!-- translated from 73e2232a19a35472fc064243e4bf180b5ce48bde -->

@@ -553,3 +553,5 @@ Ein Cluster startet abgestürzte Dienste von allein neu. Wer keine eigenen Rechn
 4. Istio: Authorization Policy, <https://istio.io/latest/docs/reference/config/security/authorization-policy/>, und PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
 5. Istio: Ambient and Kubernetes NetworkPolicy, <https://istio.io/latest/docs/ambient/usage/networkpolicy/>
 6. Kubernetes: Pod Security Standards, <https://kubernetes.io/docs/concepts/security/pod-security-standards/>
+
+<!-- translated from bc3564fb907843f3bddecbe740c7d9f395b961d8 -->

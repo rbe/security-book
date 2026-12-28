@@ -1,4 +1,4 @@
-# Securing large networks: the example of a university
+# Securing Large Networks: The Example of a University
 
 **Learning goal:** After this chapter you can divide a network with many user groups, applications and kinds of data into zones, distribute the rules over several responsible people and prove the separation.
 
@@ -53,7 +53,7 @@ A second question follows from the first row. In a small network you ask: *How d
 
 ## First the data, then the network
 
-Do not start by drawing zones. Begin with the question from chapter @risks: what matters to us? There you divided the **protection need** into two levels. A large organization makes finer distinctions, so that not everything is "high" in the end. Three levels are enough. *Very high* is a subgroup of *high*, and that keeps the levels compatible with Grundschutz++:
+Do not start by drawing zones. Begin with the question from chapter @risks: what matters to us? There you divided the **protection requirement** into two levels. A large organization makes finer distinctions, so that not everything is "high" in the end. Three levels are enough. *Very high* is a subgroup of *high*, and that keeps the levels compatible with Grundschutz++:
 
 | Level | Damage in case of loss or publication | Examples |
 |---|---|---|
@@ -63,9 +63,9 @@ Do not start by drawing zones. Begin with the question from chapter @risks: what
 
 The entries in the last row are often surprising. The *central login* contains hardly any content worth protecting, but it opens every other door. Management systems of the technology itself, that is, virtualization, backup and network management, always belong in the highest level. In the case of the BHT, the virtual servers were switched off through exactly this level.
 
-After that, assign a protection need and a user group to every application:
+After that, assign a protection requirement and a user group to every application:
 
-| Application | Data | Protection need | Who uses it? | From where? |
+| Application | Data | Protection requirement | Who uses it? | From where? |
 |---|---|---|---|---|
 | Learning platform | Courses, assignments | normal to high | Everybody | everywhere |
 | Exam administration | Grades | high | Administration, teaching staff | administration network, VPN with a second factor |
@@ -489,7 +489,7 @@ Take over the ruleset from section @the-rule-set-limits-from-the-center-decision
 ## Summary
 
 - In large networks, some account is always stolen. Plan for how far it reaches.
-- First sort data and applications by protection need, then draw zones.
+- First sort data and applications by protection requirement, then draw zones.
 - Every lab is a zone of its own, the management zone an island with a jump host.
 - Limits are set centrally, decisions are made on site. Anchors enforce this technically.
 - In the Wi-Fi, every person signs in with an account of their own, and their device checks the certificate of the other side.
@@ -519,7 +519,7 @@ Take over the ruleset from section @the-rule-set-limits-from-the-center-decision
 
 ### New terms
 
-VLAN, 802.1X, RADIUS, jump host, reverse proxy, Science DMZ, zero trust, time-limited exception, delegated administration. Short explanations are in the glossary (chapter @glossary).
+VLAN, IEEE 802.1X, RADIUS, jump host, reverse proxy, Science DMZ, zero trust, time-limited exception, delegated administration. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 

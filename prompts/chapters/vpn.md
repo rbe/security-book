@@ -1,73 +1,72 @@
-# VPN einrichten und betreiben
+# Setting Up and Running a VPN
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du einen Fernzugang und eine
-  Standortkopplung einrichten und den Zugriff im Tunnel auf das Nötige begrenzen.
-- **Prerequisites:** Kapitel @keys-and-certificates, @traffic-analysis, @setting-up-pf und @running-pf.
+- **Learning goal:** After this chapter you can set up remote access and a connection between
+  sites, and limit the access inside the tunnel to what is needed.
+- **Prerequisites:** Chapters @keys-and-certificates, @traffic-analysis, @setting-up-pf and
+  @running-pf.
 
 ## Opening scene
 In a snowstorm everybody must work from home. The service provider forwards remote
 desktop to three computers. The story plays before chapter @planning-firewalls.
 
 ## Outline and content
-- Der bequeme Fernzugang
-- Was ein VPN ist und was nicht
-  - Zwei Arten
+- The convenient remote access
+- What a VPN is and what it is not
+  - Two kinds
     Remote access against site-to-site.
-  - Zwei Techniken
+  - Two technologies
     WireGuard against IPsec.
-- WireGuard: die Idee
-- Fernzugang einrichten
+- WireGuard: the idea
+- Setting up remote access
   The laptop is on the guest network.
-  - Schritt 1: Plan ergänzen
+  - Step 1: Extend the plan
     Rules 7 and 8.
-  - Schritt 2: Schlüssel und Schnittstelle auf `fw`
+  - Step 2: Key and interface on `fw`
     `wg0`.
-  - Schritt 3: Schlüssel und Datei auf dem Laptop
+  - Step 3: Key and file on the laptop
     `AllowedIPs` contains the LAN although it stays blocked, so that the third proof really
     goes through the tunnel.
-  - Schritt 4: Den Laptop auf `fw` bekannt machen
-  - Schritt 5: Regeln
-  - Schritt 6: Verbinden und nachweisen
+  - Step 4: Introduce the laptop to `fw`
+  - Step 5: Rules
+  - Step 6: Connect and prove
     Three proofs.
-- Alles durch den Tunnel oder nur das Nötige?
-- Der zweite Faktor
-- Standorte koppeln
-  - Mit WireGuard
-  - Mit IPsec und iked
-  - Wie viel Vertrauen?
+- Everything through the tunnel, or only what is needed?
+- The second factor
+- Connecting sites
+  - With WireGuard
+  - With IPsec and iked
+  - How much trust?
     How much trust a branch gets.
-- Betrieb
+- Operation
   One key per device, lost devices, clearing up.
-  - Wenn der Tunnel steht, aber Seiten hängen
+  - When the tunnel is up but pages hang
     MTU.
-- Ein Zugang, der nur auf Zuruf offen ist
+- An access that opens only on call
   Maintenance zone 10.10.41.0/24 (rule 15) and an anchor that is empty until the technician
   calls. The end is planned first with `at`. `pfctl -F rules` alone leaves the open session
   alive, `pfctl -k` ends it.
-- Clients für Linux, Windows und macOS
-- Übung: Der begrenzte Tunnel
+- Clients for Linux, Windows and macOS
+- Exercise: The limited tunnel
 
 ## Figures
-- `tunnel.svg`: Verschlüsselte Strecke zwischen Laptop und
-  Firewall, danach unverschlüsselt im internen Netz. Caption: „Der Tunnel
-  schützt die Strecke zwischen seinen beiden Enden. Dahinter gelten wieder die
-  normalen Regeln.“
-- `vpn-types.svg`: Fernzugang für einzelne Geräte und
-  Standortkopplung zwischen zwei Netzen. Caption: „Beim Fernzugang verbinden
-  sich Geräte, bei der Standortkopplung Netze.“
+- `tunnel.svg`: Encrypted stretch between laptop and firewall, unencrypted in the internal network
+  after that Caption: "The tunnel protects the stretch between its two ends. Beyond it, the normal
+  rules apply again."
+- `vpn-types.svg`: Remote access for single devices and a site-to-site connection between two
+  networks Caption: "With remote access, devices connect. With a site-to-site VPN, networks do."
 
 ## Exercise
 Part B captures the traffic inside and outside the tunnel. Part C locks out a stolen laptop
 against the clock. Part D opens and closes the maintenance access, with a session left open. Part E explains the
 limits of the tunnel to the boss.
 
-- Teil A: Aufbauen (60 Minuten)
-- Teil B: Mitschneiden (15 Minuten)
-- Teil C: Der Ernstfall (15 Minuten)
-- Teil D: Auf Zuruf (45 Minuten)
-- Teil E: Nachdenken (10 Minuten)
+- Part A: Building (60 minutes)
+- Part B: Capturing (15 minutes)
+- Part C: The real thing (15 minutes)
+- Part D: On call (45 minutes)
+- Part E: Thinking (10 minutes)
 
 ## Take care
 Boxes with nftables for the tunnel rules, the segment size and the maintenance door.
@@ -85,15 +84,12 @@ WireGuard and IPsec, were checked for syntax only.
   phones.
 
 ## New terms
-VPN (virtual private network), Tunnel (tunnel), WireGuard, IPsec (Internet Protocol
-Security), IKEv2 (Internet Key Exchange version 2), Fernzugang (remote access),
-Standortkopplung (site-to-site VPN), Geteilter Tunnel (split tunneling),
-Mehr-Faktor-Authentisierung (multi-factor authentication),
-Wartungszone (maintenance zone).
+VPN, tunnel, WireGuard, IPsec, IKEv2, remote access, site-to-site VPN, split tunneling,
+multi-factor authentication, maintenance zone.
 
 ## Sources
-- OpenBSD-Handbuchseite wg(4), <https://man.openbsd.org/wg.4>
-- OpenBSD-Handbuchseite ifconfig(8), Abschnitt WireGuard, <https://man.openbsd.org/ifconfig.8>
-- OpenBSD FAQ, Teil 17: Virtual Private Networks, <https://www.openbsd.org/faq/faq17.html>
+- OpenBSD manual page wg(4), <https://man.openbsd.org/wg.4>
+- OpenBSD manual page ifconfig(8), section WireGuard, <https://man.openbsd.org/ifconfig.8>
+- OpenBSD FAQ, part 17: Virtual Private Networks, <https://www.openbsd.org/faq/faq17.html>
 - WireGuard: Quick Start, <https://www.wireguard.com/quickstart/>
 - WireGuard: Installation, <https://www.wireguard.com/install/>

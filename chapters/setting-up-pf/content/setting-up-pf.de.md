@@ -734,3 +734,5 @@ Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, 
 9. Alpine Linux: Nftables, <https://wiki.alpinelinux.org/wiki/Nftables>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
+
+<!-- translated from a22d8914fbde385cf05f75b55cb597b761db4b0f -->

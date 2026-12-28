@@ -1,4 +1,4 @@
-# Confining services and containers
+# Confining Services and Containers
 
 **Learning goal:** After this chapter you can confine a service and a container so tightly that an intruder can do little in them, and check whether both still work afterwards and from where they can be reached.
 
@@ -237,7 +237,7 @@ Whoever takes over the Proxmox host has every machine on it, including the firew
 - **Administration only from the management zone** (SYS.1.5.A5) [6]. For Proxmox, that is port 8006 and SSH.
 - **No applications on the host.** No "little container on the side" either.
 - **No machine with cards in two zones,** except the firewall. Any other one is a bridge past it (SYS.1.5.A4) [6].
-- **Zones with very different protection needs on one host** are a decision (SYS.1.5.A15) [6]. Separate them onto two devices, or write down why not and who wants it that way.
+- **Zones with very different protection requirements on one host** are a decision (SYS.1.5.A15) [6]. Separate them onto two devices, or write down why not and who wants it that way.
 
 Proxmox comes with a firewall of its own. It is off after the installation. If you switch it on in `/etc/pve/firewall/cluster.fw`, it blocks connections from outside, but still lets the *whole* network in which the host stands reach the administration [9]. In an office with a separate management zone, that fits. If the host hangs among all the workplaces, it helps little. Further permitted computers go into the group `management`:
 

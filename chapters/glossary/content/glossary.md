@@ -28,11 +28,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **advisory** (Warnmeldung). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Chapter @vulnerabilities*
 
-**anchor** (Anker). Benannter Teil eines pf-Regelwerks, der einzeln geladen werden kann. *Chapter @running-pf*
+**anchor** (Anker). Named part of a pf ruleset that can be loaded on its own. *Chapter @running-pf*
 
 **anonymization** (Anonymisierung). Changing data until nobody can restore the link to a person with reasonable effort. *Chapter @data-protection*
 
-**antispoofing**. Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen. *Chapter @setting-up-pf*
+**antispoofing**. Rules that discard packets with an impossible sender address. *Chapter @setting-up-pf*
 
 **antivirus** (Virenschutz). A program that detects known malware and stops it. *Chapter @your-computer*
 
@@ -40,7 +40,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **append-only** (Nur-Hinzufügen). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Chapter @server-backup*
 
-**application-layer firewall** (Application-Layer-Firewall). Firewall, die den Inhalt einer Anwendung versteht und danach entscheidet. *Chapter @planning-firewalls*
+**application-layer firewall** (Application-Layer-Firewall). Firewall that understands the content of an application and decides accordingly. *Chapter @planning-firewalls*
 
 **ARP** (Address Resolution Protocol). Protocol with which a computer finds the hardware address for an IP address in its own network. *Chapter @common-attacks*
 
@@ -54,11 +54,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **attack simulation** (Angriffssimulation). Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen. *Chapter @simulating-attacks*
 
-**attack surface** (Angriffsfläche). Alle Stellen, an denen ein Angriff ansetzen könnte. *Chapter @hardening-servers*
+**attack surface** (Angriffsfläche). All places where an attack could start. *Chapter @hardening-servers*
 
 **authenticity** (Authentizität). A person, a device or a message really is what it claims to be. *Chapter @risks*
 
-**authorization** (Autorisierung). Prüfung, was jemand darf, nachdem feststeht, wer er ist. *Chapter @keys-and-certificates*
+**authorization** (Autorisierung). Check of what somebody may do, after it is clear who they are. *Chapter @keys-and-certificates*
 
 **authorization concept** (Berechtigungskonzept). Statement of which role may read or change which data. *Chapter @data-protection*
 
@@ -86,15 +86,15 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **C5** (Cloud Computing Compliance Criteria Catalogue). Criteria catalog of the BSI for cloud services. A type 2 report proves that the measures worked over a period. *Chapter @office-cloud*
 
-**capability**. Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann. *Chapter @confining-services*
+**capability**. Single piece of the rights of `root` that a program can get or lose. *Chapter @confining-services*
 
-**capture filter** (Mitschnittfilter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Chapter @traffic-analysis*
+**capture filter** (Mitschnittfilter). Determines before the recording which packets are recorded. The rest is lost. *Chapter @traffic-analysis*
 
 **card blocking hotline** (Sperr-Notruf). The German phone number 116 116, where cards and online banking can be blocked. *Chapter @urgent-mail*
 
-**CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Chapter @running-pf*
+**CARP** (Common Address Redundancy Protocol). Lets several OpenBSD computers serve a common address, so that one of them may fail. *Chapter @running-pf*
 
-**catalog of reference measures** (Referenzmaßnahmen-Katalog). Sammlung der Bausteine zum Standard-Datenschutzmodell, etwa zum Löschen, Trennen oder Protokollieren. *Chapter @requirements*
+**catalog of reference measures** (Referenzmaßnahmen-Katalog). Collection of the modules for the Standard Data Protection Model, for example on deleting, separating or logging. *Chapter @requirements*
 
 **CEO fraud** (Chef-Betrug). Fraudsters pose as management or as a business partner and get somebody to make a payment. *Chapter @workplaces*
 
@@ -104,9 +104,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **certificate authority** (CA; Zertifizierungsstelle). Body that issues and signs certificates. *Chapter @cryptography*
 
-**certificate revocation list** (CRL; Sperrliste). Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate. *Chapter @keys-and-certificates*
+**certificate revocation list** (CRL; Sperrliste). List of certificates that became invalid early, signed by the certificate authority. *Chapter @keys-and-certificates*
 
-**chain** (Kette). Liste von Regeln in nftables, die nacheinander geprüft werden. *Chapter @setting-up-pf*
+**chain** (Kette). List of rules in nftables that are checked one after the other. *Chapter @setting-up-pf*
 
 **chain of trust** (Vertrauenskette). Series of signatures from the server certificate up to a root that is already trusted. *Chapter @cryptography*
 
@@ -116,7 +116,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **clickjacking**. Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten. *Chapter @untrusted-input*
 
-**client certificate** (Client-Zertifikat). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Chapter @keys-and-certificates*
+**client certificate** (Client-Zertifikat). Certificate with which a device or a person identifies itself to a server. *Chapter @keys-and-certificates*
 
 **CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US law under which providers must hand over data they control, even if it is stored in another country. *Chapter @office-cloud*
 
@@ -126,7 +126,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Chapter @rented-servers*
 
-**cluster**. Alle Rechner, die Kubernetes gemeinsam verwaltet. *Chapter @kubernetes*
+**cluster**. All computers that Kubernetes manages together. *Chapter @kubernetes*
 
 **code word** (Codewort). An agreed word by which people who trust each other recognize one another on the phone. *Chapter @urgent-mail*
 
@@ -134,11 +134,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **confidentiality** (Vertraulichkeit). Only people who are allowed to can read the information. *Chapter @risks*
 
-**confused deputy** (Verwirrter Stellvertreter). Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus. *Chapter @keys-and-certificates*
+**confused deputy** (Verwirrter Stellvertreter). An authorized service carries out orders for somebody who is not authorized. *Chapter @keys-and-certificates*
 
-**connection limit** (Verbindungsgrenze). Obergrenze für gleichzeitige oder neue Verbindungen einer Quelle. *Chapter @running-pf*
+**connection limit** (Verbindungsgrenze). Upper limit for simultaneous or new connections from one source. *Chapter @running-pf*
 
-**container**. Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Chapter @lab*
+**container**. Isolated programs that share the kernel of their host. *Chapter @lab*
 
 **containment** (Eindämmung). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Chapter @responding*
 
@@ -150,7 +150,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **core rule set** (CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Chapter @web-proxy*
 
-**credential**. Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht. *Chapter @own-scripts*
+**credential**. Secret that systemd puts into a folder of its own for a service at startup. Other users and services do not see it. *Chapter @own-scripts*
 
 **credential stuffing**. Trying sign-in details that were stolen from another service. *Chapter @common-attacks*
 
@@ -180,17 +180,17 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **data protection by design** (privacy by design; Datenschutz durch Technikgestaltung). Duty under Art. 25 GDPR to build in the principles of data protection from the design on. Sparing default settings are part of it. *Chapter @data-protection*
 
-**data protection impact assessment** (DPIA; Datenschutz-Folgenabschätzung). Kurz DSFA. Risikoanalyse aus Sicht der Betroffenen, Pflicht bei voraussichtlich hohem Risiko. *Chapter @requirements*
+**data protection impact assessment** (DPIA; Datenschutz-Folgenabschätzung). Risk analysis from the point of view of the people concerned, mandatory where the risk is likely to be high. DSFA in German. *Chapter @requirements*
 
 **DDoS** (distributed denial of service). Overloading a service from many computers at once. *Chapter @common-attacks*
 
 **deduplication** (Deduplizierung). Equal parts of several versions are stored only once. *Chapter @office-backup*
 
-**default deny**. Grundregel: Alles ist verboten, was nicht ausdrücklich erlaubt ist. *Chapter @planning-firewalls*
+**default deny**. Basic rule: everything is forbidden that is not explicitly permitted. *Chapter @planning-firewalls*
 
 **defense in depth** (Gestaffelte Verteidigung). Several independent layers of protection, so that the failure of a single one is not enough. *Chapter @risks*
 
-**delegated administration** (Delegierte Regelpflege). Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen. *Chapter @university-network*
+**delegated administration** (Delegierte Regelpflege). Departments maintain rules of their own within limits set centrally. *Chapter @university-network*
 
 **deletion concept** (Löschkonzept). States for each kind of data when which period begins and how the data is deleted afterwards. *Chapter @data-protection*
 
@@ -206,13 +206,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **directory service** (Verzeichnisdienst). Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle. *Chapter @central-login*
 
-**display filter** (Anzeigefilter). Bestimmt nach der Aufnahme, welche Pakete angezeigt werden. Nichts geht verloren. *Chapter @traffic-analysis*
+**display filter** (Anzeigefilter). Determines after the recording which packets are shown. Nothing is lost. *Chapter @traffic-analysis*
 
 **DKIM** (DomainKeys Identified Mail). Digital signature of the sending domain in an email. *Chapter @workplaces*
 
 **DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM. *Chapter @workplaces*
 
-**DMZ** (demilitarized zone). Eigene Zone für Dienste, die von außen erreichbar sind. *Chapter @planning-firewalls*
+**DMZ** (demilitarized zone). Separate zone for services that can be reached from outside. *Chapter @planning-firewalls*
 
 **DNS** (Domain Name System). System that translates names into addresses. *Chapter @network-and-command-line*
 
@@ -288,7 +288,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Group Policy** (Gruppenrichtlinie). Setting that a domain controller hands out to Windows computers. *Chapter @host-firewalls*
 
-**Grundschutz++**. Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen. *Chapter @requirements*
+**Grundschutz++**. The BSI's method for information security (BSI Standard 300-1) with a machine-readable catalog of requirements. *Chapter @requirements*
 
 **guest account** (Gastkonto). Entry for a person from outside in your own area at the cloud provider. *Chapter @office-cloud*
 
@@ -296,7 +296,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### H
 
-**hardening** (Härtung). Entfernen und Einschränken von allem, was ein System nicht braucht. *Chapter @hardening-servers*
+**hardening** (Härtung). Removing and restricting everything that a system does not need. *Chapter @hardening-servers*
 
 **hash function** (Hashfunktion). Calculates from any data a short fingerprint that cannot be calculated back. *Chapter @cryptography*
 
@@ -304,7 +304,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **home network** (Heimnetz). The network for the devices of the people who live in a home. *Chapter @pinboard*
 
-**hook** (Haken). Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft. *Chapter @setting-up-pf*
+**hook** (Haken). Place on the path of a packet through the Linux kernel where nftables checks a chain. *Chapter @setting-up-pf*
 
 **host discovery** (Hosterkennung). Finding out which addresses in a network answer. *Chapter @nmap*
 
@@ -312,7 +312,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **HttpOnly**. Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann. *Chapter @untrusted-input*
 
-**hypervisor**. Software, die virtuelle Maschinen betreibt und voneinander trennt. *Chapter @lab*
+**hypervisor**. Software that runs virtual machines and separates them from each other. *Chapter @lab*
 
 ### I
 
@@ -320,9 +320,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **identity theft** (Identitätsdiebstahl). Somebody uses another person's data to pose as them, for example to order things. *Chapter @it-happened*
 
-**IEEE 802.1X** (802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Chapter @university-network*
+**IEEE 802.1X** (802.1X). Login to the network with a personal account or certificate instead of a shared password. *Chapter @university-network*
 
-**IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Chapter @vpn*
+**IKEv2** (Internet Key Exchange version 2). Protocol with which IPsec partners identify themselves and agree on keys. *Chapter @vpn*
 
 **IMEI** (International Mobile Equipment Identity). The unique serial number of a cell phone, important for the police report after a theft. *Chapter @your-phone*
 
@@ -340,9 +340,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **intrusion prevention** (IPS; Angriffsverhinderung). Sitzt im Weg des Verkehrs und kann ihn unterbrechen. *Chapter @monitoring*
 
-**IP forwarding** (Paketweiterleitung). Einstellung, die einen Rechner zum Router macht. *Chapter @setting-up-pf*
+**IP forwarding** (Paketweiterleitung). Setting that turns a computer into a router. *Chapter @setting-up-pf*
 
-**IPsec** (Internet Protocol Security). Standardfamilie zum Verschlüsseln und Prüfen von IP-Paketen. *Chapter @vpn*
+**IPsec** (Internet Protocol Security). Family of standards for encrypting and checking IP packets. *Chapter @vpn*
 
 **IPv6** (Internet Protocol version 6). Successor of IPv4 with addresses that are 128 bits long. It needs firewall rules of its own. *Chapter @network-and-command-line*
 
@@ -350,13 +350,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **IS web check** (IS-Webcheck). Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI. *Chapter @owasp*
 
-**isolated lab** (Isoliertes Labor). Testumgebung ohne Verbindung zum produktiven Netz und zum Internet. *Chapter @lab*
+**isolated lab** (Isoliertes Labor). Test environment without a connection to the production network and the internet. *Chapter @lab*
 
-**IT-Grundschutz**. Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst. *Chapter @requirements*
+**IT-Grundschutz**. The BSI's previous method, with a compendium and modules. Since October 2026 replaced step by step by Grundschutz++. *Chapter @requirements*
 
 ### J
 
-**jump host** (Sprungrechner). Einziger, streng gesicherter Weg in die Technikverwaltung. *Chapter @university-network*
+**jump host** (Sprungrechner). The only, strictly secured way into the management zone. *Chapter @university-network*
 
 ### K
 
@@ -366,17 +366,17 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **kill chain** (Angriffskette). Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen. *Chapter @simulating-attacks*
 
-**Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Chapter @kubernetes*
+**Kubernetes**. Software that starts many containers on several computers, distributes them and keeps them running. *Chapter @kubernetes*
 
 ### L
 
-**Landlock**. Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt. *Chapter @confining-services*
+**Landlock**. Protection in the Linux kernel with which a program restricts itself to certain files. *Chapter @confining-services*
 
 **LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Chapter @central-login*
 
 **lateral movement** (Laterale Bewegung). An attacker works their way from one computer they took over to the next. *Chapter @host-firewalls*
 
-**least privilege** (Minimale Rechte). Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind. *Chapter @hardening-servers*
+**least privilege** (Minimale Rechte). Everybody gets only the rights that the task requires. *Chapter @hardening-servers*
 
 **lessons learned** (Nachbereitung). Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen. *Chapter @responding*
 
@@ -390,11 +390,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **MAC address** (media access control address; MAC-Adresse). Hardware address of a network card. It is valid only within the same network. *Chapter @network-and-command-line*
 
-**macro** (Makro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Chapter @setting-up-pf*
+**macro** (Makro). Name for a value in `pf.conf`, such as an interface or an address. *Chapter @setting-up-pf*
 
 **mail forwarding** (Mail-Weiterleitung). A mailbox setting that sends every incoming mail on to another address as well. *Chapter @it-happened*
 
-**maintenance zone** (Wartungszone). Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache. *Chapter @vpn*
+**maintenance zone** (Wartungszone). Separate part of the network from which a service provider reaches only certain systems, and only by arrangement. *Chapter @vpn*
 
 **malware** (Schadsoftware). Program that works against the will of the owner. *Chapter @common-attacks*
 
@@ -404,7 +404,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **master password** (Masterpasswort). The one password that opens the password manager. *Chapter @one-password*
 
-**metadata** (Metadaten). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Chapter @traffic-analysis*
+**metadata** (Metadaten). Details about a communication, such as who with whom, when and how much. Visible even with encryption. *Chapter @traffic-analysis*
 
 **metadata service** (Metadatendienst). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Chapter @rented-servers*
 
@@ -414,23 +414,23 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **MTA-STS** (Mail Transfer Agent Strict Transport Security). Rule on a website that lets mail to a domain be delivered only encrypted. *Chapter @workplaces*
 
-**multi-factor authentication** (Mehr-Faktor-Authentisierung). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Chapter @vpn*
+**multi-factor authentication** (Mehr-Faktor-Authentisierung). Login with at least two different kinds of proof, such as knowledge and possession. *Chapter @vpn*
 
-**mutual TLS** (mTLS; Gegenseitiges TLS). TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen. *Chapter @keys-and-certificates*
+**mutual TLS** (mTLS; Gegenseitiges TLS). TLS connection in which both sides identify themselves with a certificate. *Chapter @keys-and-certificates*
 
 ### N
 
 **NAS** (network attached storage). Storage device in the network that offers folders to several computers. *Chapter @office-backup*
 
-**NAT** (network address translation). Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln. *Chapter @planning-firewalls*
+**NAT** (network address translation). Rewriting of addresses at the border of a network. Not a substitute for firewall rules. *Chapter @planning-firewalls*
 
-**network policy** (NetworkPolicy). Regel in Kubernetes, welche Pods einander über das Netz erreichen dürfen. *Chapter @kubernetes*
+**network policy** (NetworkPolicy). Rule in Kubernetes on which pods may reach each other over the network. *Chapter @kubernetes*
 
-**network segmentation** (Netzsegmentierung). Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird. *Chapter @planning-firewalls*
+**network segmentation** (Netzsegmentierung). Division of a network into zones, with controls between them. *Chapter @planning-firewalls*
 
-**nftables**. Paketfilter des Linux-Kernels, gesteuert mit `nft`. *Chapter @hardening-servers*
+**nftables**. Packet filter of the Linux kernel, controlled with `nft`. *Chapter @hardening-servers*
 
-**NIS-2** (NIS 2 Directive). EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um. *Chapter @requirements*
+**NIS-2** (NIS 2 Directive). EU directive on the cybersecurity of important organizations. Germany puts it into practice in the BSI Act. *Chapter @requirements*
 
 **Nmap Scripting Engine** (NSE). Extension of nmap with which scripts carry out further checks. *Chapter @nmap*
 
@@ -454,11 +454,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### P
 
-**packet** (Paket). Kleine Einheit, in der Daten durchs Netz reisen, bestehend aus Kopfdaten und Inhalt. *Chapter @traffic-analysis*
+**packet** (Paket). Small unit in which data travels through the network, made up of a header and content. *Chapter @traffic-analysis*
 
-**packet capture** (Mitschnitt). Aufzeichnung von Netzverkehr zur späteren Auswertung. *Chapter @traffic-analysis*
+**packet capture** (Mitschnitt). Recording of network traffic for later analysis. *Chapter @traffic-analysis*
 
-**packet filter** (Paketfilter). Firewall, die nach Adressen, Ports und Protokollen entscheidet. *Chapter @planning-firewalls*
+**packet filter** (Paketfilter). Firewall that decides by addresses, ports and protocols. *Chapter @planning-firewalls*
 
 **passkey**. A key in the phone, in the computer or on a security key that replaces the password and works only on the real site. *Chapter @one-password*
 
@@ -484,9 +484,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **personal data** (Personenbezogene Daten). All information that relates to an identified or identifiable person. *Chapter @data-protection*
 
-**pflog**. Schnittstelle und Datei, in der pf markierte Pakete aufzeichnet. *Chapter @running-pf*
+**pflog**. Interface and file in which pf records marked packets. *Chapter @running-pf*
 
-**pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Chapter @running-pf*
+**pfsync**. Keeps the state table the same between several pf firewalls. *Chapter @running-pf*
 
 **phishing**. A message or website that poses as somebody familiar to get hold of login data or money. *Chapter @urgent-mail*
 
@@ -494,11 +494,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **PKCE** (Proof Key for Code Exchange). Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen. *Chapter @web-proxy*
 
-**pledge**. Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird. *Chapter @confining-services*
+**pledge**. System call of OpenBSD with which a program promises what it will still do. *Chapter @confining-services*
 
-**pod**. Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse. *Chapter @kubernetes*
+**pod**. Smallest unit in Kubernetes: one or more containers with a common address. *Chapter @kubernetes*
 
-**pod security standards**. Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf. *Chapter @kubernetes*
+**pod security standards**. Three levels that define what a pod may do on its node. *Chapter @kubernetes*
 
 **port**. Number from 0 to 65535 that stands for a service on a computer. *Chapter @network-and-command-line*
 
@@ -506,11 +506,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **port scan** (Portscan). Systematically checking which ports of a computer are open. *Chapter @nmap*
 
-**privilege escalation** (Rechteausweitung). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Chapter @hardening-servers*
+**privilege escalation** (Rechteausweitung). Somebody gains more rights than they are entitled to. *Chapter @hardening-servers*
 
 **processing on behalf of a controller** (Auftragsverarbeitung). A service provider processes data on instructions. This needs a contract under Art. 28 GDPR. *Chapter @data-protection*
 
-**promiscuous mode**. Betriebsart, in der eine Netzkarte auch Pakete annimmt, die nicht an sie gerichtet sind. *Chapter @traffic-analysis*
+**promiscuous mode**. Mode in which a network card also accepts packets that are not addressed to it. *Chapter @traffic-analysis*
 
 **prompt injection**. Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll. *Chapter @untrusted-input*
 
@@ -530,7 +530,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### R
 
-**RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Chapter @university-network*
+**RADIUS** (Remote Authentication Dial-In User Service). Protocol with which an access point or switch asks a central server whether a login is right. *Chapter @university-network*
 
 **RAID** (redundant array of independent disks). Several disks joined together, one of which may fail. It does not replace a backup. *Chapter @office-backup*
 
@@ -544,7 +544,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **recovery key** (Wiederherstellungsschlüssel). A long string of characters that opens an encrypted device when the sign-in no longer works. *Chapter @your-computer*
 
-**remote access** (Fernzugang). VPN-Verbindung eines einzelnen Geräts ins Netz. *Chapter @vpn*
+**remote access** (Fernzugang). VPN connection of a single device into the network. *Chapter @vpn*
 
 **remote maintenance** (Fernwartung). Working on a device over the network instead of on site, often by an outside company. *Chapter @visitors-and-providers*
 
@@ -552,7 +552,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **restore** (Rücksicherung). Bringing data back from a backup. *Chapter @office-backup*
 
-**reverse proxy** (Vorgeschalteter Webproxy). Nimmt Webanfragen an und reicht sie an interne Anwendungen weiter. *Chapter @university-network*
+**reverse proxy** (Vorgeschalteter Webproxy). Accepts web requests and passes them on to internal applications. *Chapter @university-network*
 
 **revocation certificate** (Widerrufszertifikat). Statement, prepared in advance, that declares an OpenPGP key invalid. *Chapter @cryptography*
 
@@ -560,9 +560,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **risk** (Risiko). Combination of how likely something is and how great the damage would be. *Chapter @risks*
 
-**role-based access control** (RBAC; Rollenbasierte Zugriffskontrolle). Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen. *Chapter @kubernetes*
+**role-based access control** (RBAC; Rollenbasierte Zugriffskontrolle). Rights are attached to roles, and people or programs are given roles. *Chapter @kubernetes*
 
-**rollback plan** (Rückfallplan). Vorbereiteter Weg zurück zum letzten funktionierenden Zustand. *Chapter @running-pf*
+**rollback plan** (Rückfallplan). Prepared way back to the last state that worked. *Chapter @running-pf*
 
 **route**. Entry that states by which way a destination network is reached. *Chapter @network-and-command-line*
 
@@ -572,9 +572,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **RTO** (recovery time objective). How long restoring may take at most. *Chapter @office-backup*
 
-**rule matrix** (Regelmatrix). Tabelle, die für jede Zone festhält, was sie in jeder anderen erreichen darf. *Chapter @planning-firewalls*
+**rule matrix** (Regelmatrix). Table that records for every zone what it may reach in every other one. *Chapter @planning-firewalls*
 
-**ruleset** (Regelwerk). Gesamtheit aller Regeln einer Firewall. *Chapter @setting-up-pf*
+**ruleset** (Regelwerk). All the rules of a firewall together. *Chapter @setting-up-pf*
 
 ### S
 
@@ -590,15 +590,15 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Chapter @owasp*
 
-**Science DMZ**. Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen. *Chapter @university-network*
+**Science DMZ**. Separate area for very large research data with a few known partners. *Chapter @university-network*
 
 **scope** (Testumfang). Statement of which systems and methods belong to a test and which do not. *Chapter @permission*
 
 **screen lock** (Bildschirmsperre). Locks a device until a code, a finger or a face opens it. *Chapter @your-phone*
 
-**SDM cube** (SDM-Würfel). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Chapter @requirements*
+**SDM cube** (SDM-Würfel). Search aid of the Standard Data Protection Model with three sides: operations or phases, levels and protection goals. *Chapter @requirements*
 
-**seccomp**. Filter im Linux-Kernel, der einem Programm nur bestimmte Systemaufrufe lässt. *Chapter @confining-services*
+**seccomp**. Filter in the Linux kernel that leaves a program only certain system calls. *Chapter @confining-services*
 
 **security defaults** (Sicherheitsstandards). Switch in Microsoft 365 that requires a second factor from everybody and blocks old sign-in methods. *Chapter @office-cloud*
 
@@ -612,25 +612,25 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **security objective** (Schutzziel). Property that data or systems should have, above all confidentiality, integrity and availability. *Chapter @risks*
 
-**service account** (Dienstkonto). Konto, mit dem sich ein Programm ausweist, nicht ein Mensch. *Chapter @kubernetes*
+**service account** (Dienstkonto). Account with which a program identifies itself, not a person. *Chapter @kubernetes*
 
-**service mesh**. Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt. *Chapter @kubernetes*
+**service mesh**. Layer of proxies that encrypts and identifies connections between services and permits or refuses them. *Chapter @kubernetes*
 
 **session** (Sitzung). Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden. *Chapter @owasp*
 
-**setgid**. Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Chapter @hardening-servers*
+**setgid**. Mark on a folder that makes new files take over its group. *Chapter @hardening-servers*
 
 **shared responsibility** (Geteilte Verantwortung). The cloud provider takes care of buildings, devices and programs, the customer of settings, accounts and data. *Chapter @office-cloud*
 
-**ShellCheck**. Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen. *Chapter @own-scripts*
+**ShellCheck**. Program that reads shell scripts and reports typical mistakes without running them. *Chapter @own-scripts*
 
 **shock call** (Schockanruf). A call with an invented emergency that pushes the person called into a quick payment. *Chapter @urgent-mail*
 
 **SIEM** (Security Information and Event Management). Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle. *Chapter @monitoring*
 
-**site-to-site VPN** (Standortkopplung). VPN-Verbindung zwischen zwei Netzen. *Chapter @vpn*
+**site-to-site VPN** (Standortkopplung). VPN connection between two networks. *Chapter @vpn*
 
-**snapshot** (Sicherungspunkt). Eingefrorener Zustand einer virtuellen Maschine, zu dem man zurückkehren kann. Er ersetzt keine Datensicherung. *Chapter @lab*
+**snapshot** (Sicherungspunkt). Frozen state of a virtual machine that you can go back to. It does not replace a backup. *Chapter @lab*
 
 **SNI** (Server Name Indication). Name of the wanted website in the first TLS message. It can usually be read in plain text. *Chapter @cryptography*
 
@@ -642,11 +642,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **SPF** (Sender Policy Framework). DNS entry that states which servers may send email for a domain. *Chapter @workplaces*
 
-**split tunneling** (Geteilter Tunnel). Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt. *Chapter @vpn*
+**split tunneling** (Geteilter Tunnel). Only the traffic to your own network runs through the VPN, the rest goes directly. *Chapter @vpn*
 
-**spoofing** (Adressfälschung). Versenden von Paketen mit falscher Absenderadresse. *Chapter @setting-up-pf*
+**spoofing** (Adressfälschung). Sending packets with a false sender address. *Chapter @setting-up-pf*
 
-**SSH key** (SSH-Schlüssel). Schlüsselpaar für die Anmeldung per SSH anstelle eines Passworts. *Chapter @keys-and-certificates*
+**SSH key** (SSH-Schlüssel). Key pair for signing in over SSH instead of a password. *Chapter @keys-and-certificates*
 
 **SSID** (service set identifier). Name under which a Wi-Fi network is visible. *Chapter @wifi*
 
@@ -654,9 +654,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Standard Data Protection Model** (SDM; Standard-Datenschutzmodell). Method of the German Data Protection Conference for deriving technical and organizational measures from legal rules. *Chapter @data-protection*
 
-**state table** (Zustandstabelle). Verzeichnis der Verbindungen, die pf gerade erlaubt hat. *Chapter @setting-up-pf*
+**state table** (Zustandstabelle). Register of the connections that pf has currently permitted. *Chapter @setting-up-pf*
 
-**stateful inspection** (Zustandsverfolgung). Die Firewall merkt sich erlaubte Verbindungen und lässt deren Antworten durch. *Chapter @planning-firewalls*
+**stateful inspection** (Zustandsverfolgung). The firewall remembers permitted connections and lets their answers through. *Chapter @planning-firewalls*
 
 **stop criterion** (Abbruchkriterium). Vorher festgelegtes Ereignis, bei dem ein Test sofort endet. *Chapter @simulating-attacks*
 
@@ -666,13 +666,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **synchronization** (Abgleich). Keeps data the same on several devices. Deleting something therefore works everywhere. *Chapter @photos-gone*
 
-**system call** (Systemaufruf). Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen. *Chapter @confining-services*
+**system call** (Systemaufruf). A program's request to the kernel to do something, for example to open a file. *Chapter @confining-services*
 
 ### T
 
-**table** (Tabelle). Adressliste in pf, die sich im laufenden Betrieb ändern lässt. *Chapter @setting-up-pf*
+**table** (Tabelle). List of addresses in pf that can be changed during operation. *Chapter @setting-up-pf*
 
-**target value** (Sollwert). Festgelegte Eigenschaft einer Verarbeitung, die ein Test bestätigen oder widerlegen kann. Gegenstück ist der gemessene Istwert. *Chapter @requirements*
+**target value** (Sollwert). Defined property of a processing activity that a test can confirm or refute. Its counterpart is the measured value. *Chapter @requirements*
 
 **TCP handshake** (TCP-Handshake). Three packets (SYN, SYN-ACK, ACK) with which a TCP connection begins. *Chapter @network-and-command-line*
 
@@ -684,19 +684,19 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **threat model** (Bedrohungsmodell). Ordered answer to the questions: what do we protect, from whom, and what can go wrong? *Chapter @risks*
 
-**threshold analysis** (Schwellwertanalyse). Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist. *Chapter @requirements*
+**threshold analysis** (Schwellwertanalyse). Preliminary check of whether a data protection impact assessment is needed. *Chapter @requirements*
 
 **tier model** (Ebenenmodell). Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an. *Chapter @central-login*
 
 **time synchronization** (Zeitabgleich). Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle. *Chapter @monitoring*
 
-**time-limited exception** (Ausnahme mit Ablaufdatum). Sonderregel, die ohne erneute Begründung von selbst endet. *Chapter @university-network*
+**time-limited exception** (Ausnahme mit Ablaufdatum). Special rule that ends by itself unless there is a new reason for it. *Chapter @university-network*
 
 **TLS** (Transport Layer Security). Protocol that encrypts connections and proves the identity of the server, for example with HTTPS. *Chapter @cryptography*
 
 **TLS inspection**. Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen. *Chapter @web-proxy*
 
-**tunnel**. Verpacken von Paketen in andere Pakete für den Transport. *Chapter @vpn*
+**tunnel**. Wrapping packets in other packets for transport. *Chapter @vpn*
 
 **two-factor authentication** (Zwei-Faktor-Anmeldung). Signing in with two different proofs, mostly a password and a phone. *Chapter @one-password*
 
@@ -704,7 +704,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **UDP** (User Datagram Protocol). Transport protocol without a connection setup and without acknowledgment. *Chapter @network-and-command-line*
 
-**unveil**. Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht. *Chapter @confining-services*
+**unveil**. System call of OpenBSD with which a program names the paths it needs. *Chapter @confining-services*
 
 **update**. A repair or improvement of a program by its maker. It often closes security gaps. *Chapter @your-computer*
 
@@ -712,17 +712,17 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **UPS** (uninterruptible power supply; USV). A battery that keeps devices running for some minutes during a power cut. *Chapter @emergency*
 
-**uRPF** (unicast reverse path forwarding). Prüfung, ob der Rückweg zur Absenderadresse über dieselbe Schnittstelle führt. *Chapter @setting-up-pf*
+**uRPF** (unicast reverse path forwarding). Check of whether the way back to the sender address leads through the same interface. *Chapter @setting-up-pf*
 
 ### V
 
 **version detection** (Versionserkennung). Finding out which program in which version stands behind an open port. *Chapter @nmap*
 
-**virtual machine** (Virtuelle Maschine). Ein vollständiger Rechner als Software, mit eigenem Betriebssystem und eigenem Kernel. *Chapter @lab*
+**virtual machine** (Virtuelle Maschine). A complete computer as software, with an operating system and a kernel of its own. *Chapter @lab*
 
-**VLAN** (virtual LAN). Logisch getrenntes Netz auf gemeinsamer Hardware. *Chapter @university-network*
+**VLAN** (virtual LAN). Logically separate network on shared hardware. *Chapter @university-network*
 
-**VPN** (virtual private network). Verschlüsselte Verbindung, die entfernte Geräte oder Netze über ein fremdes Netz verbindet. *Chapter @vpn*
+**VPN** (virtual private network). Encrypted connection that links distant devices or networks over a foreign network. *Chapter @vpn*
 
 **vulnerability** (Schwachstelle). A gap through which a threat can take effect. *Chapter @risks*
 
@@ -734,7 +734,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Wi-Fi** (WLAN). A wireless network that connects devices without a cable. *Chapter @pinboard*
 
-**WireGuard**. Schlankes VPN-Protokoll mit festen, modernen Verfahren. *Chapter @vpn*
+**WireGuard**. Lean VPN protocol with fixed, modern methods. *Chapter @vpn*
 
 **work profile** (Arbeitsprofil). Separate area on a phone for the apps and data of work. *Chapter @workplaces*
 
@@ -748,11 +748,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### Z
 
-**zero trust**. Grundsatz, bei dem der Standort im Netz kein Vertrauen begründet. Jeder Zugriff wird geprüft. *Chapter @university-network*
+**zero trust**. Principle by which the place in the network creates no trust. Every access is checked. *Chapter @university-network*
 
 **zero-day** (Zero-Day-Lücke). Vulnerability that is exploited before a fix exists. *Chapter @common-attacks*
 
-**zone**. Netzbereich, dessen Systeme denselben Schutz brauchen. *Chapter @planning-firewalls*
+**zone**. Part of a network whose systems need the same protection. *Chapter @planning-firewalls*
 
 ## Self-test: twenty pairs that are easy to confuse
 

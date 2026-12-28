@@ -1,4 +1,4 @@
-# Hardening servers
+# Hardening Servers
 
 **Learning goal:** After this chapter you can harden a server with a checklist, measure the improvement, write a host firewall with nftables and build a share in which every group may change only its own project.
 
