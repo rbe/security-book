@@ -45,7 +45,8 @@ echo "--- Containers"
 image docker.io/library/alpine:3.23
 probe='id -u; touch /bin/x 2>&1 && echo geht; touch /tmp/x && echo geht; chown 5 /tmp/x 2>&1 && echo geht; grep CapEff /proc/1/status'
 as_jonas "podman run --rm docker.io/library/alpine:3.23 sh -c '$probe'" > open 2>/dev/null
-as_jonas "$(commands 'podman run --rm --read-only' | sed "s|id -u\$|sh -c '$probe'|")" > tight 2>/dev/null
+tight=$(commands 'podman run --rm --read-only')
+as_jonas "${tight%id -u}sh -c '$probe'" > tight 2>/dev/null
 is "preset: root, everything works, eleven capabilities" "0 geht geht geht CapEff: 00000000800405fb" sh -c 'tr "\t" " " < open | xargs'
 is "tight: user" 1000 head -1 tight
 has "tight: /bin" 'Read-only file system' cat tight

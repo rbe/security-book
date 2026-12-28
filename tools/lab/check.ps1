@@ -11,15 +11,21 @@ function Write-Result([string]$Text, [bool]$Passed, [string]$Details) {
     ($Details -split "`n" | Select-Object -Last 15) | ForEach-Object { Write-Host "      $_" }
 }
 
+# Output { COMMAND }: what it prints. Of an error only the message, because PowerShell also quotes the line
+function Output([scriptblock]$Command) {
+    try { & $Command *>&1 | ForEach-Object { if ($_ -is [Management.Automation.ErrorRecord]) { "$($_.Exception.Message)" } else { $_ } } | Out-String -Width 300 }
+    catch { $_.Exception.Message }
+}
+
 # Is TEXT EXPECTED { COMMAND }: the output is exactly this
 function Is([string]$Text, [string]$Expected, [scriptblock]$Command) {
-    $output = (& $Command *>&1 | Out-String).Trim()
+    $output = "$(Output $Command)".Trim()
     Write-Result $Text ($output -ceq $Expected) "expected: $Expected`nfound:    $output"
 }
 
 # Has TEXT PATTERN { COMMAND }: the output contains this (regular expression)
 function Has([string]$Text, [string]$Pattern, [scriptblock]$Command) {
-    try { $output = & $Command *>&1 | Out-String -Width 300 } catch { $output = $_ | Out-String }
+    $output = "$(Output $Command)"
     Write-Result $Text ($output -match $Pattern) "expected: $Pattern`nfound:    $output"
 }
 
