@@ -31,16 +31,16 @@ while IFS='|' read -r from to numbers state; do
         esac
         prove $one $other $address $number $state
     done; done; done
-done < <(table '| Von | Nach | Port | Erwarteter Zustand |')
+done < <(table '| From | To | Port | Expected state |')
 proof_table
 
 echo "--- Collecting"
-table '| System | Einstellung |' | sed -n 's/^Debian.*|\(\*\.\* .*\)/\1/p' > forward
+table '| System | Setting |' | sed -n 's/^Debian.*|\(\*\.\* .*\)/\1/p' > forward
 for name in guest web; do put $name /etc/rsyslog.d/90-forward.conf < forward; syslog_on $name; done
 fw sh -c "printf '*.*\t@tcp://10.10.50.20:514\n' >> /etc/syslog.conf; rcctl restart syslogd" > /dev/null
-on admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new niemand@10.10.30.10 2> /dev/null
+on admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nobody-here@10.10.30.10 2> /dev/null
 sleep 3
-has "a failed login on web arrives" 'sshd.*niemand' on loghost sh -c 'cat /var/log/remote/10.10.30.10/*'
+has "a failed login on web arrives" 'sshd.*nobody-here' on loghost sh -c 'cat /var/log/remote/10.10.30.10/*'
 on guest logger -t probe "Hello from guest"
 fw logger -t probe "Hello from fw"
 sleep 3
