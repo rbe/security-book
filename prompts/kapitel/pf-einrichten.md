@@ -13,6 +13,9 @@ that allows remote access, and the office is forty minutes away.
 
 ## Outline and content
 - Fünf Sekunden Stille
+- Warum OpenBSD
+  One whole, read code, secure by default. Two limits: packages, and six-month releases of which
+  only the two newest are maintained.
 - Wie pf denkt
   - Eine Regel lesen
   - Die letzte passende Regel gewinnt
@@ -96,5 +99,8 @@ forwarding), Paketweiterleitung (IP forwarding).
 - OpenBSD-Handbuchseite pf.conf(5), <https://man.openbsd.org/pf.conf.5>
 - OpenBSD-Handbuchseite pfctl(8), <https://man.openbsd.org/pfctl.8>
 - OpenBSD-Handbuchseite unbound.conf(5), <https://man.openbsd.org/unbound.conf.5>
+- OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
+- OpenBSD: Security, <https://www.openbsd.org/security.html>
+- OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, und Package Management, <https://www.openbsd.org/faq/faq15.html>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

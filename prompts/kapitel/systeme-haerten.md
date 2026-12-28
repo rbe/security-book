@@ -35,7 +35,7 @@ with the same weak password. Whoever had it on the first had the other two for f
   nftables as the filter behind everything. SSH only from 10.10.10.0/24.
   - Der Weg mit Zonen: firewalld
   - Der direkte Weg: nft
-    One complete file. The first matching rule wins. Containers can bypass the filter.
+    One complete file. The first matching rule wins. Docker gets past `ufw`; details in chapter @dienste-einsperren.
   - pf und nft nebeneinander
     One table.
 - Eine Freigabe mit Gruppenrechten

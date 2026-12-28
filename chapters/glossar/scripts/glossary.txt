@@ -324,3 +324,9 @@ kubernetes|Rollenbasierte Zugriffskontrolle|role-based access control, RBAC|Rech
 besuch-und-dienstleister|Zutrittskontrolle|physical access control|Regelt, wer einen Raum oder ein Gebäude betreten darf.
 besuch-und-dienstleister|Fernwartung|remote maintenance|Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma.
 besuch-und-dienstleister|Managed Service Provider|managed service provider, MSP|Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat.
+dienste-einsperren|pledge|pledge|Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird.
+dienste-einsperren|unveil|unveil|Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht.
+dienste-einsperren|seccomp|seccomp|Filter im Linux-Kernel, der einem Programm nur bestimmte Systemaufrufe lässt.
+dienste-einsperren|Landlock|Landlock|Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt.
+dienste-einsperren|Capability|capability|Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann.
+dienste-einsperren|Systemaufruf|system call|Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen.

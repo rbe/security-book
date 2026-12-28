@@ -81,6 +81,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `vpn` | VPN einrichten und betreiben |
 | `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
 | `systeme-haerten` | Server härten |
+| `dienste-einsperren` | Dienste und Container einsperren |
 | `kubernetes` | Kubernetes: viele Container, ein Cluster |
 | `datensicherung` | Datensicherung, die niemand löschen kann |
 | `zentrale-anmeldung` | Zentrale Anmeldung und Administratorkonten |
@@ -641,7 +642,7 @@ Privacy Framework (chapters @buero-cloud and @andere-wissen), the addresses of D
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
 `setHTML()` (chapter @fremde-eingaben), the guidance of the
 Datenschutzkonferenz on cameras (chapter @besuch-und-dienstleister), the versions of K3s, Kubernetes and
-Istio (chapter @kubernetes), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+Istio (chapter @kubernetes), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**
