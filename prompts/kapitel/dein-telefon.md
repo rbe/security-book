@@ -61,7 +61,7 @@ flight mode to see the limit. Part E: IMEI, 116 116, two numbers.
 ## New terms
 Bildschirmsperre (screen lock), Berechtigung (permission), IMEI (International Mobile Equipment
 Identity), Zurücksetzen (factory reset),
-Werbefilter (DNS filter)
+Werbefilter (DNS filter).
 
 ## Sources
 - BSI: Schutz für Mobilgeräte, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Basisschutz-fuer-Computer-Mobilgeraete/Schutz-fuer-Mobilgeraete/schutz-fuer-mobilgeraete_node.html>

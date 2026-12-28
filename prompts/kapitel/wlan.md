@@ -75,7 +75,7 @@ point), WPA2 (Wi-Fi Protected Access 2), WPA3 (Wi-Fi Protected Access 3), SAE (S
 Authentication of Equals), Geschützte Verwaltungsrahmen (protected management frames), SSID
 (service set identifier), Falscher Zugangspunkt (evil twin),
 DNS-Filter (DNS filter),
-DNS over TLS (DNS over TLS (DoT))
+DNS over TLS (DNS over TLS (DoT)).
 
 ## Sources
 - BSI: Wegweiser kompakt, 8 Tipps für ein sicheres Heimnetzwerk, 18. September 2023, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Wegweiser_kompakt_Router_einrichten.pdf?__blob=publicationFile>

@@ -20,6 +20,7 @@ nmap
 wlan
 host-firewalls
 arbeitsplaetze
+besuch-und-dienstleister
 sicherung-buero
 buero-cloud
 notfall
@@ -35,6 +36,7 @@ pf-betreiben
 vpn
 hochschulnetz
 systeme-haerten
+kubernetes
 datensicherung
 zentrale-anmeldung
 ueberwachen

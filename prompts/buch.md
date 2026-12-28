@@ -66,6 +66,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `wlan` | WLAN und Router im Büro |
 | `host-firewalls` | Die Firewall auf jedem Rechner |
 | `arbeitsplaetze` | Arbeitsplätze, E-Mail und Konten |
+| `besuch-und-dienstleister` | Besuch, Schlüssel und Dienstleister |
 | `sicherung-buero` | Datensicherung im kleinen Büro |
 | `buero-cloud` | Das Büro in der Cloud |
 | `notfall` | Wo anfangen, und was im Notfall |
@@ -80,6 +81,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `vpn` | VPN einrichten und betreiben |
 | `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
 | `systeme-haerten` | Server härten |
+| `kubernetes` | Kubernetes: viele Container, ein Cluster |
 | `datensicherung` | Datensicherung, die niemand löschen kann |
 | `zentrale-anmeldung` | Zentrale Anmeldung und Administratorkonten |
 | `ueberwachen` | Überwachen und erkennen |
@@ -203,6 +205,7 @@ office, without the lab.
 | `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter @datensicherung | 10.10.10.40, .41 |
 | `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter @zentrale-anmeldung | 10.10.10.5 |
 | `wacht` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @ueberwachen | 10.10.50.20 |
+| `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
@@ -238,6 +241,7 @@ office, without the lab.
 | 9 | LAN, guests, DMZ | `wacht` | TCP 514 (chapter @ueberwachen) |
 | 10 to 13 | university zones | | chapter @hochschulnetz |
 | 14 | `admin` | `wacht` | SSH (chapter @ueberwachen) |
+| 15 | maintenance zone | `web` | SSH, only while the anchor `wartung` is loaded (chapter @vpn) |
 | 20 | LAN | internet | everything, logged, for two weeks (section @vom-labor-zum-echten-anschluss) |
 | 21, 22 | LAN | firewall | DNS, time (section @vom-labor-zum-echten-anschluss) |
 | 23 to 25 | LAN | internet | web, mail at the provider (section @vom-labor-zum-echten-anschluss) |
@@ -635,7 +639,9 @@ transfers to the USA (chapter @buero-cloud), who owns which mail provider and th
 Privacy Framework (chapters @buero-cloud and @andere-wissen), the addresses of DNS4EU (chapters
 @dein-telefon and @wlan), Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
-`setHTML()` (chapter @fremde-eingaben), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+`setHTML()` (chapter @fremde-eingaben), the guidance of the
+Datenschutzkonferenz on cameras (chapter @besuch-und-dienstleister), the versions of K3s, Kubernetes and
+Istio (chapter @kubernetes), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**

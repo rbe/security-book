@@ -57,6 +57,8 @@ the public report and look for the places where separation would have stopped th
   - Ausnahmen mit Ablaufdatum
     End date in the rule, and a small shell script that finds expired ones.
   - Alte Geräte
+  - Räume und Verteiler
+    A list of technical rooms: what is in them, who has a key.
   - Wer entscheidet?
 - Einführen, ohne den Betrieb zu stoppen
   Five steps.

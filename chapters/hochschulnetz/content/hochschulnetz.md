@@ -296,7 +296,7 @@ Das ist eine Richtung, kein Produkt zum Kaufen. Fang mit diesen Schritten an:
 
 1. Eine zentrale Anmeldung mit zweitem Faktor vor allen wichtigen Anwendungen.
 2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz (Abschnitt @wlan-mit-eigener-anmeldung), VPN-Gruppen nach Rolle.
-3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus).
+3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus). Dieselbe Frage zwischen Programmen behandelt Abschnitt @welcher-dienst-darf-welchen-rufen.
 
 Zonen werden dadurch nicht überflüssig. Sie fangen auf, was bei der Prüfung durchrutscht.
 
@@ -383,6 +383,10 @@ Eine Verlängerung ist erlaubt, muss aber beantragt werden. Schon dieser kleine 
 ### Alte Geräte
 
 Der Messrechner mit dem Betriebssystem von 2008 lässt sich nicht aktualisieren, weil die Software des Mikroskops nichts anderes kennt. Verbieten hilft nicht, er würde heimlich weiterlaufen. Sperre ihn stattdessen in eine eigene kleine Zone: Er darf nichts von sich aus, auf ihn darf nur ein einziger Auswertungsrechner zugreifen, und Dateien wandern über eine Zwischenablage mit Virenprüfung. Dazu ein Eintrag in der Risikoliste mit dem Namen der Person, die das Restrisiko angenommen hat.
+
+### Räume und Verteiler
+
+Ein Campus hat Dutzende Technikräume, und in jedem steht ein Switch, an dem mehrere Zonen hängen. Wer davorsteht, umgeht jede Regel auf der Firewall. Führe sie deshalb als eigene Liste: Raum, was darin steht, wer einen Schlüssel hat, wer ihn zuletzt geprüft hat. Lagerraum für Putzmittel und Verteiler vertragen sich nicht. Fremdfirmen bekommen Begleitung oder wenigstens einen Eintrag im Schlüsselbuch (Kapitel @besuch-und-dienstleister).
 
 ### Wer entscheidet?
 

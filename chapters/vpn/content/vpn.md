@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @netzverkehr-analysieren, @pf-einrichten und @pf-betreiben.
 
-> **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle.
+> **Zum Stand:** Die Befehle folgen den Handbuchseiten für OpenBSD 8.0 [1, 2] und der FAQ zu VPN [3]. Die Regeln für den Tunnel gelten für pf auf **OpenBSD**. Der Tunnel wurde zwischen OpenBSD 8.0 und einem Linux-Client aufgebaut und mit nmap geprüft. Die Verbindung zweier Standorte und das Beispiel für `iked` wurden nur auf gültige Konfiguration geprüft, nicht mit einer echten Gegenstelle. Die Wartungszone lief auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine.
 
 ## Der bequeme Fernzugang
 
@@ -272,6 +272,46 @@ Kleine Anfragen gehen, große Dateien oder manche Websites bleiben stehen. Meist
 match on wg0 scrub (max-mss 1360)
 ```
 
+## Ein Zugang, der nur auf Zuruf offen ist
+
+Die Firma, die `web` betreut, braucht zweimal im Jahr einen Zugang. Den Rest der Zeit soll er zu sein. Dafür bekommt sie eine eigene **Wartungszone** (maintenance zone) im Tunnel, `10.10.41.0/24`, und die Regeln dazu liegen in einem Anker, der im Alltag leer ist (Abschnitt @ordnen-anker).
+
+In `/etc/hostname.wg0` kommen eine zweite Adresse und der Schlüssel des Technikers hinzu:
+
+```text
+inet alias 10.10.41.1 255.255.255.0
+wgpeer OEFFENTLICHER_SCHLUESSEL_TECHNIKER wgaip 10.10.41.2/32
+```
+
+In `/etc/pf.conf` steht hinter Regel 8 nur der leere Platz:
+
+```text
+wartung = "10.10.41.0/24"
+anchor "wartung" in on wg0 from $wartung                                 # (15)
+```
+
+Die eigentliche Regel wartet in `/etc/pf.wartung`:
+
+```text
+pass in log on wg0 inet proto tcp from 10.10.41.2 to 10.10.30.10 port 22
+```
+
+Der Techniker ruft an, du rufst zurück und öffnest für zwei Stunden. Den Schluss planst du gleich mit, bevor du öffnest:
+
+```console
+# echo 'pfctl -a wartung -F rules; pfctl -k 10.10.41.2' | at now + 2 hours
+# pfctl -a wartung -f /etc/pf.wartung
+```
+
+Ist er früher fertig, schließt du von Hand:
+
+```console
+# pfctl -a wartung -F rules
+# pfctl -k 10.10.41.2
+```
+
+Die zweite Zeile ist nötig. In unserem Test auf OpenBSD 8.0 kam nach der ersten keine *neue* Verbindung mehr zustande, die offene Sitzung lief aber weiter. Erst `pfctl -k` beendete sie. `pfctl -a wartung -sr` zeigt jederzeit, ob die Tür offen steht. Was der Techniker *auf* `web` getan hat, steht nicht im Protokoll von pf. Dafür brauchst du sein eigenes Konto dort.
+
 ## Clients für Linux, Windows und macOS
 
 Unter Linux genügt die Datei aus Schritt 3 mit `wg-quick`. Für einen dauerhaften Tunnel gibt es `systemctl enable --now wg-quick@buero`. Für Windows, macOS, iOS und Android bietet das WireGuard-Projekt eigene Apps an, die dieselbe Datei einlesen [5]. Auf dem Telefon geht es noch einfacher: Dort kannst du die Konfiguration als QR-Code abfotografieren.
@@ -286,7 +326,9 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 **Teil C: Der Ernstfall (15 Minuten).** Der Laptop ist gestohlen. Stoppe die Zeit, bis der Zugang nachweislich gesperrt ist. Wie weist du es nach? Lade die Schnittstelle danach neu und prüfe noch einmal.
 
-**Teil D: Nachdenken (10 Minuten).** Die Chefin möchte vom Tunnel aus „einfach alles wie im Büro“. Schreibe zwei Sätze, die ihr erklären, warum du nur bestimmte Dienste freigibst.
+**Teil D: Auf Zuruf (45 Minuten).** `gast` spielt den Techniker. Richte die Wartungszone ein, mit einem zweiten Schlüsselpaar und der Adresse `10.10.41.2`. Miss Port 22 auf `web` dreimal: vor dem Öffnen, danach und nach dem Schließen. Halte beim Schließen eine Sitzung offen und beobachte sie nach jeder der beiden Zeilen.
+
+**Teil E: Nachdenken (10 Minuten).** Die Chefin möchte vom Tunnel aus „einfach alles wie im Büro“. Schreibe zwei Sätze, die ihr erklären, warum du nur bestimmte Dienste freigibst.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -295,7 +337,9 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 **Teil C:** Nachweis ist, dass die SSH-Verbindung durch den Tunnel nicht mehr zustande kommt, *und* als Gegenprobe, dass ein anderes eingetragenes Gerät weiterhin funktioniert. Ist nach dem Neuladen der Zugang wieder da, hast du den Eintrag in der Datei vergessen.
 
-**Teil D:** Zum Beispiel: „Dein Laptop reist und kann verloren gehen oder sich etwas einfangen. Wer ihn dann benutzt, soll nur an bestimmte Dienste kommen und nicht an unser ganzes Büro.“
+**Teil D:** Erwartet sind filtered, open, filtered. Die offene Sitzung überlebt `-F rules` und endet mit `-k`: Sie reagiert nicht mehr. Ist Port 22 schon vor dem Öffnen offen, stammt die Verbindung aus `10.10.40.0/24` und passt auf Regel 8. Prüfe dann die Adresse im Tunnel.
+
+**Teil E:** Zum Beispiel: „Dein Laptop reist und kann verloren gehen oder sich etwas einfangen. Wer ihn dann benutzt, soll nur an bestimmte Dienste kommen und nicht an unser ganzes Büro.“
 
 </details>
 
@@ -313,6 +357,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 - Der Tunnel bekommt eine eigene Zeile in der Regelmatrix.
 - Ein Gerät ist kein Mensch: Für mehr als eine kleine Gruppe gehört ein zweiter Faktor dazu.
 - Das Sperren eines verlorenen Geräts muss geübt sein.
+- Ein Dienstleister bekommt eine eigene Zone, die nur auf Zuruf offen ist.
 
 ### Kontrollfragen
 
@@ -333,7 +378,7 @@ Erzeuge die Schlüssel am besten auf dem Gerät selbst und lass dir nur den *öf
 
 ### Neue Begriffe
 
-VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+VPN, Tunnel, WireGuard, IPsec, IKEv2, Fernzugang, Standortkopplung, Geteilter Tunnel, Mehr-Faktor-Authentisierung, Wartungszone. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 

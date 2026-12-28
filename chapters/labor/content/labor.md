@@ -185,10 +185,11 @@ Wähle bei der Installation nur „SSH-Server“ und „Standard-Systemwerkzeuge
 # apt update && apt full-upgrade
 # apt install nmap ndiff tcpdump tshark podman curl netcat-openbsd openssl \
     gnupg signify-openbsd git wireguard-tools rsync rsyslog \
-    sudo lynis
+    sudo lynis nginx
+# systemctl disable --now nginx
 ```
 
-Das sind mehr Programme, als du in diesem Kapitel brauchst. Die Labormaschinen haben später kein Internet, deshalb kommt alles in die Vorlage, was spätere Kapitel auf ihnen benutzen.
+Das sind mehr Programme, als du in diesem Kapitel brauchst. Die Labormaschinen haben später kein Internet, deshalb kommt alles in die Vorlage, was spätere Kapitel auf ihnen benutzen. Debian startet den Webserver nginx gleich nach der Installation. Die letzte Zeile schaltet ihn ab, bis du ihn brauchst.
 
 Die Frage, ob auch normale Benutzer Pakete mitschneiden dürfen, beantwortest du mit „Nein“.
 
@@ -341,7 +342,7 @@ Die Trennung hält nur, solange du sie nicht selbst aufhebst. Diese fünf Regeln
 2. Keine echten Daten und keine echten Passwörter im Labor, auch nicht „nur kurz zum Testen“.
 3. Keine gemeinsamen Ordner und keine Zwischenablage zwischen Labor und Arbeitsplatz.
 4. Vor jeder Übung ein Sicherungspunkt. Ist etwas schiefgegangen oder hast du etwas absichtlich beschädigt, gehst du dorthin zurück. Was spätere Kapitel brauchen, etwa das Regelwerk aus Kapitel @pf-einrichten, behältst du und hältst es mit einem neuen Sicherungspunkt fest.
-5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen drei Laborbereiche hinzu: `10.10.40.0/24` für das VPN (Kapitel @vpn), `10.10.50.0/24` für die Protokolle (Kapitel @ueberwachen) und `10.20.0.0/16` für das Hochschulnetz (Kapitel @hochschulnetz). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
+5. Angriffsübungen nur gegen die Adressen `10.10.10.0/24`, `10.10.20.0/24` und `10.10.30.0/24`. Später kommen vier Laborbereiche hinzu: `10.10.40.0/24` und `10.10.41.0/24` für das VPN (Kapitel @vpn), `10.10.50.0/24` für die Protokolle (Kapitel @ueberwachen), `10.10.60.0/24` für den Cluster (Kapitel @kubernetes) und `10.20.0.0/16` für das Hochschulnetz (Kapitel @hochschulnetz). Sieh dir die Adresse vor dem Drücken der Eingabetaste ein zweites Mal an.
 
 ## Übung: Dein Labor
 

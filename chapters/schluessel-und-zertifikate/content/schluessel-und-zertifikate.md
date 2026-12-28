@@ -2,9 +2,9 @@
 
 **Lernziel:** Nach diesem Kapitel kannst du einen SSH-Zugang auf Schlüssel umstellen, ohne dich auszusperren, eine eigene Zertifizierungsstelle für Client-Zertifikate betreiben und zu jedem Schlüssel sagen, wem er gehört und wann er abläuft.
 
-**Voraussetzungen:** Kapitel @kryptografie und @labor. Für die Übungen brauchst du die Labormaschinen `admin`, `fw` und `web`. Für Teil D der Übung brauchst du zusätzlich einen YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
+**Voraussetzungen:** Kapitel @kryptografie und @labor. Für die Übungen brauchst du die Labormaschinen `admin`, `fw` und `web`. Für Teil E der Übung brauchst du zusätzlich einen YubiKey oder einen anderen FIDO2-Schlüssel. Er ist freiwillig.
 
-> **Zum Stand:** Die Befehle in Abschnitt @der-yubikey-im-betrieb wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt.
+> **Zum Stand:** Die Befehle in Abschnitt @der-yubikey-im-betrieb wurden im Dezember 2026 mit den Handbüchern von Yubico, OpenSSH und GnuPG abgeglichen, aber nicht mit einem echten Gerät ausgeführt. Die Liste erlaubter Namen und die Sperrung aus Teil D der Übung liefen mit nginx 1.24 auf Ubuntu 24.04, nicht auf der Labormaschine.
 
 ## Der Schlüssel, den niemand vermisst
 
@@ -138,7 +138,7 @@ Der Unterschied zum Passwort ist grundsätzlich:
 
 Gut geeignet ist das Verfahren, wo du beide Enden verwaltest: Verwaltungsoberflächen, Verbindungen zwischen Servern, WLAN und VPN auf eigenen Geräten. Für einen Webshop mit fremden Kunden taugt es nicht, denn jedes Gerät braucht sein eigenes Zertifikat.
 
-**Die eigene Zertifizierungsstelle.** Client-Zertifikate stellst du selbst aus. Du brauchst dafür eine kleine eigene Zertifizierungsstelle. Sie entscheidet, wer hineinkommt, deshalb nimmst du hier *keine* öffentliche: Sonst käme jeder herein, dem diese Stelle irgendein passendes Zertifikat ausgestellt hat. Die Befehle dazu stehen in Teil C der Übung.
+**Die eigene Zertifizierungsstelle.** Client-Zertifikate stellst du selbst aus. Du brauchst dafür eine kleine eigene Zertifizierungsstelle. Sie entscheidet, wer hineinkommt, deshalb nimmst du hier *keine* öffentliche: Sonst käme jeder herein, dem diese Stelle irgendein passendes Zertifikat ausgestellt hat. Let's Encrypt stellt seit Juli 2026 ohnehin keine Zertifikate mehr aus, mit denen sich ein Client ausweisen kann [5]. Die Befehle dazu stehen in Teil C der Übung.
 
 **Der Server.** In nginx genügen zwei Zeilen im `server`-Block:
 
@@ -170,9 +170,53 @@ Auf OpenBSD 8.0 ausprobiert: Ohne Zertifikat, mit einem fremden und mit einem ge
 
 Ein Client-Zertifikat erkennt zunächst ein *Gerät*. Ob der richtige Mensch davorsitzt, sagt es nicht, solange der Schlüssel als Datei herumliegt. An etwas, das man in der Hand hält, bindest du ihn im nächsten Abschnitt.
 
+## Welcher Dienst darf welchen rufen?
+
+Client-Zertifikate gibt es auch für Programme. Das Planungsbüro hat einen kleinen Dienst, der PDF-Dateien erzeugt. Die Buchhaltung schickt ihm Rechnungen. Auf derselben Maschine läuft das Bestellformular der Website, und das soll ihn nicht benutzen. Wird das Formular übernommen, könnte ein Angreifer sonst Rechnungen im Namen des Büros schreiben.
+
+| Schutz | Entscheidet nach | Lücke |
+|---|---|---|
+| Firewall | Adresse und Port | Beide Programme haben dieselbe Adresse |
+| gemeinsames Passwort | Kenntnis des Geheimnisses | Es wandert in Konfigurationen und Protokolle, und niemand weiß, wer es alles hat |
+| Client-Zertifikat, nur geprüft | „von unserer Zertifizierungsstelle“ | **Jeder** eigene Dienst kommt hinein, auch das Formular |
+| Client-Zertifikat **und** Liste erlaubter Namen | Name im Zertifikat | Aufwand: ausstellen, erneuern, sperren |
+
+Die dritte Zeile ist der verbreitete Fehler. Das Zertifikat sagt, *wer* anruft (Authentisierung, authentication). Ob er *darf*, ist eine zweite Frage (Autorisierung, authorization), und `ssl_verify_client on` stellt sie nicht. In nginx beantwortet sie eine kurze Liste [6]:
+
+```text
+map $ssl_client_s_dn $darf {
+    default            0;
+    "CN=buchhaltung"   1;
+}
+```
+
+Im `server`-Block steht dann unter `ssl_verify_client on;`:
+
+```text
+if ($darf = 0) { return 403; }
+```
+
+Mit nginx 1.24 ausprobiert:
+
+| Anrufer | nur `ssl_verify_client on` | dazu die Liste |
+|---|---|---|
+| ohne Zertifikat | 400 | 400 |
+| `webshop`, gültiges Zertifikat | **200** | 403 |
+| `buchhaltung`, gültiges Zertifikat | 200 | 200 |
+
+Die Handbuchseite von `httpd` auf OpenBSD nennt keine Einstellung für eine solche Liste. Dort entscheidet die Anwendung dahinter.
+
+**Was die Liste nicht löst:**
+
+- Wer die *Buchhaltung* übernimmt, hat ihren Schlüssel und darf alles, was sie darf. Der PDF-Dienst muss weiter prüfen, was er bekommt (Kapitel @fremde-eingaben).
+- Reicht die Buchhaltung Aufträge des Formulars ungeprüft weiter, kommt es über diesen Umweg doch hinein. Der Fachbegriff heißt **verwirrter Stellvertreter** (confused deputy).
+- Das Zertifikat nennt den Dienst und nicht den Menschen, der ihn gerade benutzt.
+
+Für zwei oder drei Dienste genügen Firewall und eine solche Liste. Laufen dreißig in einem Cluster, stellt eine Software die Zertifikate aus und erneuert sie. Das zeigt Kapitel @kubernetes.
+
 ## Der YubiKey im Betrieb
 
-> **Beim ersten Lesen überspringbar,** solange du kein Gerät hast. Warum ein Sicherheitsschlüssel hilft und welche Regeln im Alltag gelten, steht in Abschnitt @yubikey-schlüssel-zum-anfassen. Übungsteil D gehört dazu.
+> **Beim ersten Lesen überspringbar,** solange du kein Gerät hast. Warum ein Sicherheitsschlüssel hilft und welche Regeln im Alltag gelten, steht in Abschnitt @yubikey-schlüssel-zum-anfassen. Übungsteil E gehört dazu.
 
 Alle Schlüssel dieses Kapitels sind bisher Dateien, und Dateien lassen sich kopieren. Auf einem YubiKey liegen sie so, dass sie das Gerät nicht verlassen.
 
@@ -316,9 +360,52 @@ $ curl --cacert zertifikat.pem --cert jonas.pem  --key jonas.key  https://web.la
 $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.labor.example:8443/
 ```
 
-**Teil D: Mit YubiKey (freiwillig, 20 Minuten).** Lege auf deinem eigenen Rechner einen SSH-Schlüssel nach Abschnitt @der-yubikey-im-betrieb an und trage ihn auf `fw` ein. Weise drei Dinge nach: Die Anmeldung gelingt mit Gerät, sie scheitert ohne Gerät, und sie scheitert, wenn du es nicht berührst.
+**Teil D: Ausweisen und dürfen (45 Minuten).** Stelle auf `web` mit den Befehlen aus Teil C zwei weitere Client-Zertifikate aus, für `buchhaltung` und `webshop`. Lege eine Datei `ca.cnf` an, mit der die Zertifizierungsstelle eine Sperrliste führt:
 
-**Teil E: Aufräumen (15 Minuten).** Lege das Verzeichnis aus Abschnitt @ein-verzeichnis-für-schlüssel-und-zertifikate für dein Labor an. Trage alles ein, was in den Teilen A bis D entstanden ist. Prüfe dann mit `-checkend`, welches Zertifikat in 60 Tagen noch gilt.
+```text
+[ca]
+default_ca = labor
+[labor]
+database         = index.txt
+crlnumber        = crlnumber
+certificate      = ca.pem
+private_key      = ca.key
+default_md       = sha256
+default_crl_days = 30
+```
+
+```console
+$ touch index.txt && echo 01 > crlnumber
+$ openssl ca -config ca.cnf -gencrl -out ca.crl
+```
+
+Kopiere `zertifikat.pem`, `schluessel.pem`, `ca.pem` und `ca.crl` nach `/etc/nginx/labor/` und schreibe `/etc/nginx/conf.d/pdf.conf`. Die Datei beginnt mit dem Block `map` aus Abschnitt @welcher-dienst-darf-welchen-rufen. Danach folgt:
+
+```text
+server {
+    listen 10.10.30.10:8444 ssl;
+    ssl_certificate        /etc/nginx/labor/zertifikat.pem;
+    ssl_certificate_key    /etc/nginx/labor/schluessel.pem;
+    ssl_client_certificate /etc/nginx/labor/ca.pem;
+    ssl_crl                /etc/nginx/labor/ca.crl;
+    ssl_verify_client      on;
+    # if ($darf = 0) { return 403; }
+    location / { return 200 "PDF fuer $ssl_client_s_dn\n"; }
+}
+```
+
+Prüfe mit `nginx -t` und starte mit `systemctl start nginx`. Rufe den Dienst dreimal auf: ohne Zertifikat, als `webshop` und als `buchhaltung`. Entferne dann das `#` vor der Zeile mit `if`, lade neu und wiederhole alle drei Aufrufe. Notiere sechs Ergebnisse. Zum Schluss sperrst du das Zertifikat der Buchhaltung und erneuerst die Liste:
+
+```console
+$ openssl ca -config ca.cnf -revoke buchhaltung.pem
+$ openssl ca -config ca.cnf -gencrl -out ca.crl
+```
+
+Kopiere `ca.crl` wieder nach `/etc/nginx/labor/` und lade nginx neu. Was bekommt die Buchhaltung jetzt? Stelle ihr ein *neues* Zertifikat auf denselben Namen aus und versuche es noch einmal.
+
+**Teil E: Mit YubiKey (freiwillig, 20 Minuten).** Lege auf deinem eigenen Rechner einen SSH-Schlüssel nach Abschnitt @der-yubikey-im-betrieb an und trage ihn auf `fw` ein. Weise drei Dinge nach: Die Anmeldung gelingt mit Gerät, sie scheitert ohne Gerät, und sie scheitert, wenn du es nicht berührst.
+
+**Teil F: Aufräumen (15 Minuten).** Lege das Verzeichnis aus Abschnitt @ein-verzeichnis-für-schlüssel-und-zertifikate für dein Labor an. Trage alles ein, was in den Teilen A bis E entstanden ist. Prüfe dann mit `-checkend`, welches Zertifikat in 60 Tagen noch gilt.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -327,7 +414,9 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 
 **Teil C:** Der erste Aufruf endet mit `certificate required`, der zweite gelingt, der dritte endet mit `unknown ca`. Der *Name* im Zertifikat hilft dem Fälscher nicht. Entscheidend ist, wer unterschrieben hat. Auf der Seite des zweiten Aufrufs findest du die Angaben `Issuer: CN=Labor-CA` und `Subject: CN=jonas`. Zwei Meldungen lohnen den Vergleich: Bei TLS 1.3 erscheint der Fehler erst beim Lesen der Antwort, weil der Client seinen Teil des Verbindungsaufbaus schon für abgeschlossen hält. nginx beendet die Verbindung nicht hart, sondern antwortet mit dem Fehler 400 und dem Hinweis `No required SSL certificate was sent`.
 
-**Teil E:** Das Zertifikat aus Teil B gilt 30 Tage, der Befehl meldet dafür `Certificate will expire`. Das Client-Zertifikat aus Teil C gilt 90 Tage und besteht die Prüfung. Vergiss in der Liste `falsch.pem` nicht: Auch Übungsreste gehören eingetragen oder gelöscht.
+**Teil D:** Die sechs Ergebnisse stehen in der Tabelle in Abschnitt @welcher-dienst-darf-welchen-rufen. Nach dem Sperren bekommt die Buchhaltung den Fehler 400, denn nginx lehnt schon das Zertifikat ab. Das neue Zertifikat wird mit 200 angenommen: Gesperrt ist die Seriennummer, nicht der Name. Für die Praxis heißt das: Willst du einen Dienst ganz aussperren, nimm ihn aus der Liste. Ist nur sein Schlüssel verloren, sperre das Zertifikat. Beende nginx danach mit `systemctl stop nginx`.
+
+**Teil F:** Das Zertifikat aus Teil B gilt 30 Tage, der Befehl meldet dafür `Certificate will expire`. Das Client-Zertifikat aus Teil C gilt 90 Tage und besteht die Prüfung. Vergiss in der Liste `falsch.pem` nicht: Auch Übungsreste gehören eingetragen oder gelöscht.
 
 </details>
 
@@ -337,6 +426,7 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 - Dein privater Schlüssel ist durch eine Passphrase geschützt.
 - Du kannst für jeden der drei Aufrufe in Teil B sagen, welche der vier Prüfungen aus Abschnitt @tls-woher-weiß-der-browser-mit-wem-er-spricht gelungen oder gescheitert ist.
 - In Teil C gelingt genau einer der drei Aufrufe, und du kannst begründen, warum.
+- In Teil D kommt `webshop` ohne die Liste hinein und mit ihr nicht mehr.
 - Zu jedem Eintrag in `authorized_keys` gibt es eine Zeile im Verzeichnis.
 
 ## Zusammenfassung
@@ -345,6 +435,7 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 - Passwörter schaltest du erst ab, wenn die Anmeldung mit Schlüssel nachweislich gelingt.
 - Zertifikate erneuern sich am besten von selbst. Vergessene sind eine häufige Ausfallursache.
 - Mit Client-Zertifikaten weist sich auch der Besucher aus. Sie brauchen eine eigene Zertifizierungsstelle und einen Plan zum Sperren.
+- Ein gültiges Zertifikat sagt, wer anruft. Ob er darf, entscheidet eine Liste.
 - Ein YubiKey bewahrt SSH-Schlüssel, Zertifikate und GPG-Schlüssel so auf, dass sie niemand kopieren kann.
 - Zu jedem Schlüssel gehören ein Name, ein Ort und ein Ende.
 
@@ -354,6 +445,7 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 2. Warum nimmst du für Client-Zertifikate eine eigene Zertifizierungsstelle und nicht Let's Encrypt?
 3. SSH meldet `REMOTE HOST IDENTIFICATION HAS CHANGED`. Was tust du, bevor du den alten Eintrag löschst?
 4. Alle Clients werden seit heute Nacht abgewiesen, obwohl ihre Zertifikate noch gelten. Woran kann es liegen?
+5. Ein interner Dienst verlangt ein Client-Zertifikat deiner eigenen Zertifizierungsstelle. Wer kommt hinein?
 
 <details>
 <summary>Antworten</summary>
@@ -362,12 +454,13 @@ $ curl --cacert zertifikat.pem --cert falsch.pem --key falsch.key https://web.la
 2. Der Server lässt jeden herein, dessen Zertifikat die eingetragene Stelle unterschrieben hat. Bei einer öffentlichen Stelle wären das beliebige Fremde.
 3. Klären, ob der Server neu installiert wurde, und den Fingerabdruck an seiner Konsole vergleichen. Stimmt er nicht, sprichst du mit einem anderen.
 4. Vermutlich ist die Sperrliste abgelaufen. Der Server kann dann nicht mehr prüfen, was gesperrt ist, und weist alle ab.
+5. Jeder, dem du je ein Zertifikat ausgestellt hast, solange es gilt. Wer nur bestimmte Anrufer will, braucht zusätzlich eine Liste erlaubter Namen.
 
 </details>
 
 ### Neue Begriffe
 
-SSH-Schlüssel, Client-Zertifikat, Gegenseitiges TLS, Sperrliste. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+SSH-Schlüssel, Client-Zertifikat, Gegenseitiges TLS, Sperrliste, Autorisierung, Verwirrter Stellvertreter. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -379,3 +472,5 @@ Der Zugang zu deinem Labor hängt jetzt an Schlüsseln. Was über die Leitungen 
 2. Yubico: YubiKey Technical Manual, Protocols and Applications, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps.html>
 3. Yubico: Securing SSH Authentication with FIDO2 Security Keys, <https://developers.yubico.com/SSH/Securing_SSH_with_FIDO2.html>
 4. Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
+5. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
+6. nginx: Module ngx_http_ssl_module und ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>

@@ -43,7 +43,7 @@ Eine Einsicht hilft bei allen zehn Punkten: **Alles, was vom Browser kommt, kann
 
 **Woran man es erkennt:** Melde dich mit zwei Konten an und versuche mit dem einen, die Daten des anderen zu öffnen.
 
-**Was hilft:** Standardmäßig verweigern. **Zugriffskontrolle** (access control) an *einer* Stelle auf dem Server umsetzen und überall benutzen. Bei jedem Datensatz prüfen, wem er gehört. Verweigerte Zugriffe aufzeichnen.
+**Was hilft:** Standardmäßig verweigern. **Zugriffskontrolle** (access control) an *einer* Stelle auf dem Server umsetzen und überall benutzen. Bei jedem Datensatz prüfen, wem er gehört. Verweigerte Zugriffe aufzeichnen. Dieselbe Frage stellt sich zwischen Programmen (Abschnitt @welcher-dienst-darf-welchen-rufen).
 
 ```python
 # falsch: jede angemeldete Person bekommt jede Rechnung

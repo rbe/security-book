@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Fünf Abschnitte mit einem Dienstleister</title>
+<desc id="d">Aussuchen, vereinbaren, hereinlassen, beaufsichtigen und verabschieden folgen aufeinander. Unter jedem Abschnitt steht, was am Ende vorliegen muss.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="250" fill="#ffffff"/>
+<rect x="15" y="30" width="158" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="94" y="59.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Aussuchen</text>
+<text x="94" y="80.75" font-size="15" text-anchor="middle" fill="#0f172a">(select)</text>
+<rect x="15" y="135" width="158" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="94" y="169.75" font-size="15" text-anchor="middle" fill="#0f172a">zehn Fragen</text>
+<text x="94" y="190.75" font-size="15" text-anchor="middle" fill="#0f172a">beantwortet</text>
+<polyline points="94,100 94,132" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="173,65 191,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="193" y="30" width="158" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="272" y="59.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Vereinbaren</text>
+<text x="272" y="80.75" font-size="15" text-anchor="middle" fill="#0f172a">(contract)</text>
+<rect x="193" y="135" width="158" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="272" y="169.75" font-size="15" text-anchor="middle" fill="#0f172a">Antworten</text>
+<text x="272" y="190.75" font-size="15" text-anchor="middle" fill="#0f172a">im Vertrag</text>
+<polyline points="272,100 272,132" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="351,65 369,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="371" y="30" width="158" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="450" y="59.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Hereinlassen</text>
+<text x="450" y="80.75" font-size="15" text-anchor="middle" fill="#0f172a">(onboarding)</text>
+<rect x="371" y="135" width="158" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="169.75" font-size="15" text-anchor="middle" fill="#0f172a">eigenes Konto,</text>
+<text x="450" y="190.75" font-size="15" text-anchor="middle" fill="#0f172a">zweiter Faktor</text>
+<polyline points="450,100 450,132" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="529,65 547,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="549" y="30" width="158" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="628" y="59.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Beaufsichtigen</text>
+<text x="628" y="80.75" font-size="15" text-anchor="middle" fill="#0f172a">(monitoring)</text>
+<rect x="549" y="135" width="158" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="628" y="169.75" font-size="15" text-anchor="middle" fill="#0f172a">Anlass, Name,</text>
+<text x="628" y="190.75" font-size="15" text-anchor="middle" fill="#0f172a">Datum notiert</text>
+<polyline points="628,100 628,132" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="707,65 725,65" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="727" y="30" width="158" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="806" y="59.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Verabschieden</text>
+<text x="806" y="80.75" font-size="15" text-anchor="middle" fill="#0f172a">(offboarding)</text>
+<rect x="727" y="135" width="158" height="80" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="806" y="169.75" font-size="15" text-anchor="middle" fill="#0f172a">alles gesperrt</text>
+<text x="806" y="190.75" font-size="15" text-anchor="middle" fill="#0f172a">am letzten Tag</text>
+<polyline points="806,100 806,132" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+</svg>

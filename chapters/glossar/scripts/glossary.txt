@@ -42,7 +42,7 @@ risiken|Bedrohung|threat|Etwas, das Schaden anrichten könnte, etwa ein Einbrech
 risiken|Schwachstelle|vulnerability|Eine Lücke, durch die eine Bedrohung wirksam werden kann.
 risiken|Risiko|risk|Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe.|everyday
 risiken|Restrisiko|residual risk|Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird.
-risiken|Bedrohungsmodell|threat model|Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?
+risiken|Bedrohungsmodell|threat model|Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?.
 risiken|Gestaffelte Verteidigung|defense in depth|Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt.
 erlaubnis|Testerlaubnis|permission to test|Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum.
 erlaubnis|Testumfang|scope|Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht.
@@ -125,6 +125,7 @@ vpn|Fernzugang|remote access|VPN-Verbindung eines einzelnen Geräts ins Netz.
 vpn|Standortkopplung|site-to-site VPN|VPN-Verbindung zwischen zwei Netzen.
 vpn|Geteilter Tunnel|split tunneling|Nur der Verkehr zum eigenen Netz läuft durchs VPN, der übrige direkt.
 vpn|Mehr-Faktor-Authentisierung|multi-factor authentication|Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz.
+vpn|Wartungszone|maintenance zone|Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache.
 wlan|Zugangspunkt|access point|Gerät, das WLAN-Clients mit dem Kabelnetz verbindet.
 wlan|WPA2|Wi-Fi Protected Access 2|Älterer Standard zur WLAN-Absicherung. Mitgeschnittene Anmeldungen lassen sich offline angreifen.
 wlan|WPA3|Wi-Fi Protected Access 3|Aktueller Standard zur WLAN-Absicherung mit SAE und geschützten Verwaltungsrahmen.
@@ -252,6 +253,8 @@ vorgaben|Schwellwertanalyse|threshold analysis|Vorprüfung, ob eine Datenschutz-
 schluessel-und-zertifikate|Client-Zertifikat|client certificate|Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist.
 schluessel-und-zertifikate|Gegenseitiges TLS|mutual TLS, mTLS|TLS-Verbindung, bei der sich beide Seiten mit einem Zertifikat ausweisen.
 schluessel-und-zertifikate|Sperrliste|certificate revocation list, CRL|Von der Zertifizierungsstelle unterschriebene Liste vorzeitig ungültiger Zertifikate.
+schluessel-und-zertifikate|Autorisierung|authorization|Prüfung, was jemand darf, nachdem feststeht, wer er ist.
+schluessel-und-zertifikate|Verwirrter Stellvertreter|confused deputy|Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus.
 kryptografie|GPG|GNU Privacy Guard|Freies Programm zum Verschlüsseln und Signieren von Dateien und E-Mails nach dem Standard OpenPGP.
 kryptografie|OpenPGP|OpenPGP|Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst.
 kryptografie|Fingerabdruck|fingerprint|Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen.|everyday
@@ -300,7 +303,7 @@ fremde-eingaben|Ausgabeumwandlung|output encoding|Wandelt Sonderzeichen so um, d
 fremde-eingaben|Bereinigung|sanitization|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|everyday
 fremde-eingaben|Befehlsinjektion|command injection|Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt.
 fremde-eingaben|Prompt Injection|prompt injection|Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll.
-fremde-eingaben|SameSite|SameSite|Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?
+fremde-eingaben|SameSite|SameSite|Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?.
 fremde-eingaben|HttpOnly|HttpOnly|Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann.
 fremde-eingaben|Content Security Policy|content security policy, CSP|Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf.
 fremde-eingaben|CSRF|cross-site request forgery, XSRF|Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte.
@@ -310,3 +313,14 @@ fremde-eingaben|Clickjacking|clickjacking|Eine unsichtbar eingebettete Seite fä
 fremde-eingaben|Offene Weiterleitung|open redirect|Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat.
 fremde-eingaben|SSRF|server-side request forgery|Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht.
 fremde-eingaben|Pfadausbruch|path traversal|Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien.
+kubernetes|Kubernetes|Kubernetes|Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält.
+kubernetes|Cluster|cluster|Alle Rechner, die Kubernetes gemeinsam verwaltet.
+kubernetes|Pod|pod|Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse.
+kubernetes|NetworkPolicy|network policy|Regel in Kubernetes, welche Pods einander über das Netz erreichen dürfen.
+kubernetes|Service Mesh|service mesh|Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt.
+kubernetes|Dienstkonto|service account|Konto, mit dem sich ein Programm ausweist, nicht ein Mensch.
+kubernetes|Pod Security Standards|pod security standards|Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf.
+kubernetes|Rollenbasierte Zugriffskontrolle|role-based access control, RBAC|Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen.
+besuch-und-dienstleister|Zutrittskontrolle|physical access control|Regelt, wer einen Raum oder ein Gebäude betreten darf.
+besuch-und-dienstleister|Fernwartung|remote maintenance|Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma.
+besuch-und-dienstleister|Managed Service Provider|managed service provider, MSP|Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat.

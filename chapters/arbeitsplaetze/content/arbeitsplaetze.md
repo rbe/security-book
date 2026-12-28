@@ -510,7 +510,7 @@ Chef-Betrug, SPF, DKIM, DMARC, BYOD, Arbeitsprofil, Geräteverwaltung, DANE, MTA
 
 ### Ausblick
 
-Jeder Schritt in diesem Kapitel macht einen Schaden kleiner oder seltener. Irgendwann klickt trotzdem jemand, oder eine Platte stirbt ganz ohne fremde Hilfe. Dann entscheidet, ob es eine Kopie gibt und ob jemand sie schon einmal zurückgeholt hat. Kapitel @sicherung-buero baut sie, mit einem NAS, zwei USB-Platten und einem freien Freitagnachmittag.
+Die Rechner, Laufwerke und Konten sind geordnet. Bleibt die Frage, wer an die Geräte herankommt, ohne sich anzumelden: der Mann mit der Leiter, die Reinigungskraft und die Firma, die sich jeden Dienstag aus der Ferne aufschaltet. Um sie geht es in Kapitel @besuch-und-dienstleister.
 
 ## Quellen {-}
 
