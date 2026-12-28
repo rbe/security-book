@@ -28,6 +28,10 @@ Nicht jeder Alarm ist ein Notfall. Ein **Sicherheitsvorfall** (security incident
 
 Dazu gehört eine Zusage, die von der Leitung kommen muss: Wer etwas meldet, bekommt keinen Ärger, auch nicht, wenn er selbst auf den falschen Link geklickt hat. Wer Strafe fürchtet, meldet spät.
 
+**Und manchmal ist es gar kein Angriff.** Am Abend des 5. Mai 2026 waren plötzlich viele Websites und Postfächer unter .de verschwunden, bei manchen Leuten jedenfalls. Beim Nachbarn ging alles. Es sah aus wie ein Angriff auf das halbe Land. DENIC hatte planmäßig einen Schlüssel für die Unterschriften der Zone .de gewechselt. Ein Programmfehler erzeugte für jedes der Sicherheitsmodule einen eigenen, und nur etwa ein Drittel der Unterschriften ließ sich noch prüfen. Namensserver, die DNSSEC prüfen, taten genau das, wofür sie da sind, und lieferten nichts mehr aus, auch für Domains ohne DNSSEC. Nach rund drei Stunden war es vorbei. Im Testsystem war der Fehler nie aufgefallen, denn dort stand nur ein einziges Modul [3].
+
+Zwei Lehren daraus: Frag bei einer Störung zuerst, ob es anderen genauso geht, auf einem anderen Weg ins Netz, etwa über das Telefon. Und eine Notlösung, zum Beispiel die Prüfung für .de abzuschalten, bekommt ein Ablaufdatum, bevor sie eingerichtet wird.
+
 ## Der Ablauf {#ablauf-bei-vorfaellen}
 
 ![Fünf Schritte vom Erkennen bis zum Auswerten mit den Aufgaben von Technik und Leitung](../images/ablauf.svg)
@@ -292,3 +296,4 @@ Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste au
 
 1. NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 2. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
+3. DENIC: Final Report: DNS Outage of 5 May 2026, 11. Juni 2026, <https://blog.denic.de/en/final-report-dns-outage-of-5-may-2026/>

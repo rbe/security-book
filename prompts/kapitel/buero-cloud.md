@@ -51,6 +51,13 @@ her photos.
 - Einkaufen und wieder ausziehen
   Seven questions with a good and a bad answer. Data Act for leaving. Data protection: transfer
   to the USA and the report from Hesse, with the state of the law on the day of writing.
+  - „Gehört das jetzt uns oder denen?“
+    The owner of a provider counts, and the place of the data centre does not settle it (CLOUD Act).
+    European Alternatives as a directory of origin, no list of products. Origin and security are two
+    questions. Five questions before a change, and a table by effort.
+  - Mit dem Postfach umziehen
+    Four more questions for a mail provider, five steps with an own domain, and why an address at a
+    provider must be kept for a year.
   - Den Prüfbericht lesen: BSI C5
     Type 1 and 2, four places to read, duties of the customer.
 - Übung: Aufräumen am eigenen Konto
@@ -62,15 +69,17 @@ her photos.
 
 ## Exercise
 With the reader's own account at any online service, without the lab. Part D on paper: work out
-the periods. Part E only for people who look after a tenant; it is reading, not changing.
+the periods. Part E lists the services with owner and key and changes the easiest one. Part F only for people who look after a tenant; it is reading, not changing.
 
 - Teil A: Wer darf mitlesen? (15 Minuten)
 - Teil B: Was ist geteilt? (20 Minuten)
 - Teil C: Zurückholen (15 Minuten, einen Tag später weiter)
 - Teil D: Paul geht (20 Minuten, auf Papier)
-- Teil E: Der eigene Mandant (45 Minuten, nur wenn du ihn verwaltest)
+- Teil E: Wem gehört was? (20 Minuten)
+- Teil F: Der eigene Mandant (45 Minuten, nur wenn du ihn verwaltest)
 
 ## Take care
+- No change of provider and no move of a mailbox was tried. Say so in the box "Zum Stand".
 - No tenant at Microsoft or Google was used. Everything comes from the documentation of the makers;
   say so in the box "Zum Stand".
 - Name a setting and its purpose, not the path through the menu. The menus change too often.
@@ -86,7 +95,8 @@ Geteilte Verantwortung (shared responsibility), Mandant (tenant), Verwaltungskon
 (administrator account), Notfallkonto (emergency access account, break-glass account),
 Sicherheitsstandards (security defaults), App-Berechtigung (app consent, OAuth), Gerätecode
 (device code), Gastkonto (guest account), Data Act, C5 (Cloud Computing
-Compliance Criteria Catalogue).
+Compliance Criteria Catalogue),
+CLOUD Act (Clarifying Lawful Overseas Use of Data Act)
 
 ## Sources
 - BSI: Secure use of cloud services, Abschnitt 2.5 (englische Fassung von „Sichere Nutzung von Cloud-Diensten“), <https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/SecureUseOfCloudServices/SecureUseOfCloudServices.pdf?__blob=publicationFile&v=6>
@@ -118,3 +128,8 @@ Compliance Criteria Catalogue).
 - Gerichtshof der Europäischen Union: Rechtsmittel vom 31. Oktober 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. Ein Urteil war im Dezember 2026 nicht zu finden
 - Der Hessische Beauftragte für Datenschutz und Informationsfreiheit: Bericht zum Einsatz von Microsoft 365, 15. November 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
 - BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
+- Skadden: Supreme Court Decision Raises New Questions for EU-US Data Transfers, Juli 2026, <https://www.skadden.com/insights/publications/2026/07/supreme-court-decision-raises-new-questions>
+- 18 U.S.C. § 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
+- heise online: Bericht über ein Gutachten der Universität zu Köln für das Bundesinnenministerium zum Zugriff von US-Behörden auf europäische Cloud-Daten, <https://heise.de/-11111060>
+- European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
+- Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, mit Verweis auf die AGB von GMX und WEB.DE, Ziffer 5.3, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>

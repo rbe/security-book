@@ -10,6 +10,7 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Mit `[PRÜFEN: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was in einem Kapitel ausprobiert wurde und was nicht, steht immer am Anfang unter „Zum Stand“.
 - Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wlan` sind an keinem echten Router ausprobiert.
+- Die DNS-Filter und die Browser-Erweiterung (Kapitel `dein-telefon`, `andere-wissen` und `wlan`) sind nicht auf echten Telefonen und an keinem echten Router ausprobiert. DNSSEC-Prüfung und Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen Übungszone.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
 - Die Befehle für den YubiKey (Kapitel `kryptografie` und `schluessel-und-zertifikate`) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
 - Die Befehle für Windows (Kapitel `netzwerk-und-kommandozeile`, `host-firewalls`, `arbeitsplaetze`, `sicherung-buero` und `ueberwachen`) liefen auf Windows 11 oder Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. LAPS (Kapitel `zentrale-anmeldung`) ist nicht ausprobiert.

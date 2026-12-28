@@ -1,6 +1,6 @@
 # Firewalls verstehen und planen
 
-**Lernziel:** Nach diesem Kapitel kannst du für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
+**Lernziel:** Nach diesem Kapitel kannst du ein Netz in Zonen aufteilen, dafür eine Regelmatrix erstellen und jede Regel begründen.
 
 **Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap und @netzverkehr-analysieren. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen Rechner brauchst du diesmal kaum.
 
@@ -72,6 +72,120 @@ Viele kleine Netze sperren alles von außen und erlauben alles von innen. Schads
 
 Eine Regel ohne Begründung kann niemand mehr löschen. Notiere zu jeder: *Wozu? Wer hat sie verlangt? Wer ist zuständig? Bis wann?* Befristete Regeln bekommen ein Ablaufdatum, keinen Namen mit „temp“.
 
+## Welche Zonen braucht ein Büro?
+
+Eine Zone verhindert keinen Einbruch. Sie begrenzt, wie weit er kommt, und an ihrer Grenze sieht man ihn. Innerhalb einer Zone läuft der Verkehr an der Firewall vorbei. Es lohnt sich also, gut zu überlegen, wer mit wem in einem Netz sitzt.
+
+### Sechs Fragen an jedes Gerät
+
+| Frage | Trennen, wenn … | Beispiel im Büro |
+|---|---|---|
+| **Wer erreicht es?** | es aus dem Internet erreichbar ist | Webserver |
+| **Wie schlimm wäre es?** | der Schutzbedarf deutlich höher ist als beim Rest | Personalakten |
+| **Wer verwaltet es?** | jemand anderes darüber bestimmt | Telefone der Gäste, Anlage des Heizungsbauers |
+| **Bekommt es Updates?** | nein, oder nicht mehr | Kamera, alter Messrechner |
+| **Was öffnet es?** | es andere Systeme steuert | Proxmox, Switches, der Rechner des Administrators |
+| **Was muss einen Einbruch überleben?** | man es danach braucht | Datensicherung, Protokolle |
+
+Geräte mit denselben Antworten gehören zusammen. Bei verschiedenen Antworten prüfst du, ob sich eine Grenze lohnt. Die letzten beiden Fragen fehlen in vielen Plänen, weil diese Geräte unauffällig ihre Arbeit tun, bis jemand sie braucht.
+
+### Acht Zonen für ein kleines Büro
+
+Für das Planungsbüro ergeben sich daraus acht Zonen:
+
+| Zone | Enthält | Wer hinein darf |
+|---|---|---|
+| **1 Administration** (management) | den Rechner, mit dem Jonas alles verwaltet | niemand |
+| **2 Geräte** (devices) | Drucker, Kameras, Haustechnik | Arbeitsplätze zum Drucken |
+| **3 Server** | Dateifreigabe, interne Dienste | Arbeitsplätze, Datensicherung |
+| **4 Datensicherung** (backup) | den Rechner, der die Sicherungen holt | nur Administration |
+| **5 DMZ** | Dienste, die von außen erreichbar sind | Internet, Arbeitsplätze, Gäste, Datensicherung |
+| **6 Arbeitsplätze** (LAN) | verwaltete Rechner der Mitarbeiter | nur Administration |
+| **7 Gäste** (guests) | Besuch, private Telefone | niemand |
+| **8 Protokolle** (logs) | die Sammelstelle aus Kapitel @ueberwachen | alle außer den Gästen, nur zum Abliefern |
+
+Die Administration erreicht außerdem jede Zone außer den Gästen. Sie heißt hier absichtlich nicht „Verwaltung“, weil man dabei an Personal und Buchhaltung denkt.
+
+Lohnt sich das für zwölf Leute? Dafür haben wir ein erfundenes Büro mit 27 Geräten durchgerechnet: zwölf Arbeitsplätze, der Rechner des Administrators, Dateiserver, Datensicherung, Sammelstelle, zwei Drucker, drei Kameras, ein Webserver und fünf Geräte von Gästen. Gezählt sind die Geräte, die ein Angreifer von einem übernommenen aus erreicht, notfalls über mehrere Stationen:
+
+| Aufteilung | von einer Kamera | vom Webserver | von einem Arbeitsplatz | Sicherung vom Arbeitsplatz erreichbar? |
+|---|---|---|---|---|
+| ein Netz für alles | 26 | 26 | 26 | ja |
+| nur Gäste getrennt | 21 | 21 | 21 | ja |
+| fünf Zonen: LAN, Server, DMZ, Gäste, Geräte | 8 | 3 | 21 | **ja** |
+| sieben: dazu Administration und Datensicherung | 6 | 2 | 19 | **nein** |
+| acht: dazu Protokolle | 5 | 1 | 19 | nein |
+
+Das Gastnetz allein hilft gegen Gäste und gegen sonst nichts. Fünf Zonen halten die Kamera auf, aber den Arbeitsplatz nicht, und dort beginnt der Angriff mit dem Mailanhang. Beim Schritt auf sieben sinkt die Zahl der Geräte kaum, und trotzdem ändert sich das Wichtigste: Die Datensicherung überlebt. Die achte Zone schließt eine Brücke. Steht die Sammelstelle bei den Servern, führt der Weg der Protokolle von jeder Kamera bis zum Dateiserver.
+
+Die Rechnung nimmt an, dass jeder erlaubte Weg zur Übernahme genügt. Das ist absichtlich zu streng. Sie vergleicht Pläne und sagt nichts über Wahrscheinlichkeiten.
+
+**Du darfst mit weniger anfangen.** Eine sinnvolle Reihenfolge ist: erst Gäste, dann Geräte ohne Updates, dann Datensicherung und Administration, zuletzt Protokolle und die Trennung von Servern und Arbeitsplätzen. Schneide vor jedem Umzug eine Woche lang mit, wer mit dem Gerät spricht (Kapitel @netzverkehr-analysieren).
+
+### Eine neunte Zone für Personal und Finanzen
+
+Wer Gehälter, Personalakten und Zahlungen *im Haus* bearbeitet, beantwortet die zweite Frage dort anders als am übrigen Arbeitsplatz. Dafür lohnt eine eigene Zone. Hinein gehören die Rechner der beiden Bereiche und ihre Daten auf einem eigenen Server. Verbinden dürfen sich dorthin nur Administration und Datensicherung. Hinaus geht, was die Arbeit braucht: Bank, Finanzamt, Lohnabrechnung.
+
+![Zwei Aufteilungen untereinander: acht Zonen mit Administration oben, Geräten, Servern, Datensicherung und DMZ in der Mitte, Arbeitsplätzen, Gästen und Protokollen unten, darunter dasselbe mit einer neunten Zone für Personal und Finanzen](../images/zonen-buero.svg)
+
+*Abbildung: Acht Zonen für das kleine Büro, darunter die Variante mit Personal und Finanzen. Zur Datensicherung führt von den Arbeitsplätzen kein Weg.*
+
+Was die neunte Zone nicht löst:
+
+- **Die Administration** kommt weiter an alles heran. Dagegen hilft Verschlüsselung mit einem Schlüssel, den sie nicht hat, oder ein Protokoll, das jemand anderes prüft.
+- **Die Datensicherung** enthält jetzt auch Gehälter. Dieser Teil braucht einen eigenen Schlüssel.
+- **Bewerbungen und Rechnungen von Fremden** sind hier Alltag. Man öffnet sie außerhalb der Zone.
+- **Gestohlene Passwörter** funktionieren von überall, wenn Lohn oder Bank in der Cloud liegen. Dafür gibt es den zweiten Faktor.
+
+### Wann eine Zone mehr schadet als nützt
+
+- Niemand pflegt ihre Regeln. Nach einem Jahr steht dort „alles erlaubt“.
+- Zwischen ihr und der Nachbarzone ist ohnehin fast alles offen.
+- Ein Gerät steht mit zwei Anschlüssen in beiden Zonen und überbrückt sie.
+- Der Name beruhigt, aber keiner hat nachgemessen.
+
+Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (Kapitel @host-firewalls), Geräte im WLAN voneinander trennen (Kapitel @wlan) oder den Dienst abschalten.
+
+Auch ein guter Zonenplan verführt zu Denkfehlern. Die australische Behörde ASD hat sie gesammelt [5], und diese drei begegnen einem im Büro:
+
+1. **Der Plan ist nicht das Netz.** Die Leitung des Dienstleisters und das Testgerät unter dem Tisch stehen nicht darin.
+2. **„Er ist im LAN, also darf er.“** Eine Zone ersetzt keine Anmeldung.
+3. **Die Administration verbindet alles wieder,** was du getrennt hast. Ihr Rechner ist der gefährlichste im Haus: In unserer Rechnung erreicht er 21 der 26 anderen Geräte. Auf ihm wird nicht gesurft und keine Post gelesen.
+
+**Und die Vorschriften?** Das Kompendium des BSI trennt Arbeitsplätze von Servern, Gäste und die Verwaltung der Netzgeräte und lässt in einem Segment nur Geräte mit ähnlichem Sicherheitsniveau zu. Bei gemischtem Schutzbedarf zählt der höchste [3]. Grundschutz++ nennt eigens Netze für die Administration, für Tests und für Drucker [4]. Für ein Büro genügen dabei virtuelle Netze auf gemeinsamen Switches (VLANs, Kapitel @hochschulnetz). Bei sehr hohem Schutzbedarf rät das BSI davon ab [3].
+
+## Wer darf die Verbindung beginnen?
+
+Die Zonen stehen fest. Zwischen ihnen gilt eine Regel, aus der sich die meisten Felder der Matrix von selbst ergeben:
+
+> **Merksatz:** Die vertrauenswürdigere Zone beginnt die Verbindung, die weniger vertrauenswürdige antwortet nur.
+
+Wird ein Rechner in der schwächeren Zone übernommen, findet der Angreifer keinen Weg, den er selbst öffnen kann.
+
+| Von | Nach | Darf beginnen? |
+|---|---|---|
+| Administration | Server, Geräte, DMZ | ja, zur Verwaltung |
+| Arbeitsplätze | DMZ | ja, nur die nötigen Dienste |
+| DMZ | Arbeitsplätze, Server, Administration | nein |
+| Internet | DMZ | ja, nur veröffentlichte Dienste |
+| Internet, Gäste | alles Interne | nein |
+
+Für die DMZ schreibt das auch das BSI vor [3]. Für alle anderen Zonen ist es ein Entwurfsgrundsatz und keine Vorschrift.
+
+**„Ja“ heißt nicht „alles“.** Wer sich auf einem übernommenen Server mit Passwort anmeldet, verrät es dort, und wer eine Datei abholt, holt vielleicht Schadcode. Die Richtung schützt das Netz. Die Konten schützt Kapitel @zentrale-anmeldung.
+
+### Wenn die schwächere Zone etwas braucht
+
+Irgendwann muss der Webserver doch nach innen. Prüfe dann drei Auswege, in dieser Reihenfolge:
+
+1. **Umdrehen.** Die sichere Seite holt ab. So arbeitet die Datensicherung in Kapitel @datensicherung: `tresor` holt die Daten, und `web` hat keinen Weg zu ihm.
+2. **Dazwischenstellen.** Eine Vermittlung steht in einer eigenen Zone, und beide Seiten verbinden sich nur mit ihr. So arbeitet die Sammelstelle für Protokolle in Kapitel @ueberwachen. Umdrehen wäre hier schlechter: Was zwischen zwei Abholungen geschieht, könnte ein Einbrecher vorher löschen.
+3. **Eng erlauben.** Eine Quelle, ein Ziel, ein Port, dazu Begründung, Ablaufdatum und ein Alarm. Beispiel: Eine Webanwendung braucht ihre Datenbank. Dann steht die Datenbank in einer eigenen Zone und nicht bei den Arbeitsplätzen.
+
+### Mehr als eine DMZ
+
+Stehen Webserver und Mailserver im selben Netz, erreicht der eine den anderen an der Firewall vorbei. Das BSI verlangt deshalb, eine DMZ weiter zu unterteilen, je nach Sicherheitsniveau der Systeme [3]. Als Faustregel: Dienste, die nichts miteinander zu tun haben, bekommen getrennte Zonen, sobald einer davon wichtigere Daten hat als der andere.
+
 ## Zwei verbreitete Irrtümer
 
 **„Wir haben NAT, also sind wir geschützt.“** Bei der Adressübersetzung (network address translation), kurz **NAT**, treten alle internen Rechner nach außen unter einer gemeinsamen Adresse auf. Als Nebenwirkung kommen unaufgeforderte Verbindungen von außen meist nicht an, weil der Router nicht weiß, für wen sie bestimmt sind. Das ist aber eine Folge knapper Adressen und kein Schutzkonzept. Es regelt nicht, wer nach außen darf, es unterscheidet keine Zonen, und eine **Portweiterleitung** (port forwarding) durchbricht es gezielt. Bei IPv6 gibt es in der Regel kein NAT. Wer sich darauf verlassen hat, steht dort plötzlich offen da.
@@ -84,19 +198,17 @@ Jetzt wird geplant, und zwar in fünf Schritten.
 
 ### Schritt 1: Zonen festlegen
 
-Ordne jedes Gerät aus deinem Bestandsverzeichnis genau einer Zone zu. Wichtig ist die Frage: *Was passiert, wenn dieses Gerät übernommen wird?* Geräte mit derselben Antwort gehören zusammen.
+Der Weg dorthin hat sieben Stationen, und die meisten davon sind Papier:
 
-Für ein kleines Büro reichen oft fünf Zonen:
+1. **Liste.** Alle Geräte aus dem Bestandsverzeichnis (Kapitel @nmap), dazu Cloud-Dienste und Fernzugänge.
+2. **Die sechs Fragen** je Gerät beantworten.
+3. **Gruppen bilden** und benennen, nach der Aufgabe und nicht nach dem Stockwerk.
+4. **Wege sammeln.** Zwei Gruppen, die ständig alles miteinander austauschen, sind vielleicht eine.
+5. **Einbruch durchspielen.** Nimm je Gruppe ein Gerät als übernommen an und folge den Wegen, auch über mehrere Stationen.
+6. **Teilen oder zusammenlegen,** bis kein einzelner Einbruch das Büro lahmlegt und jemand die Regeln noch pflegen kann.
+7. **Festhalten:** je Zone Zweck, Zuständige und warum es sie gibt.
 
-| Zone | Enthält | Vertrauen |
-|---|---|---|
-| LAN | Verwaltete Arbeitsplätze | hoch |
-| Server | Dateifreigabe, interne Dienste | hoch, aber besonders schützenswert |
-| DMZ | Von außen erreichbare Dienste | gering |
-| Gäste | Besucher, private Telefone | keines |
-| Geräte | Drucker, Kameras, Haustechnik | gering, da selten aktualisiert |
-
-Mehr Zonen bedeuten mehr Schutz und mehr Arbeit. Beginne mit wenigen. Eine Zone zu teilen, ist später leichter, als acht halb gepflegte zusammenzuführen.
+Unser Labor kommt mit drei Zonen aus: LAN, Gastnetz und DMZ. Das genügt, um alle Regeln zu üben, und `admin` steht der Einfachheit halber mit im LAN. Die vierte, für Protokolle, folgt in Kapitel @ueberwachen.
 
 Vergiss die Firewall selbst nicht. Sie ist ebenfalls ein Ziel und bekommt eine eigene Spalte. Ihre Verwaltung darf nur aus einer Zone erreichbar sein.
 
@@ -191,20 +303,24 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 **Teil A: Labor (20 Minuten).** Übernimm die Matrix aus Abschnitt @vom-bedarf-zur-regelmatrix und ergänze eine Anforderung: Vom LAN aus soll `gast` per SSH verwaltet werden können. Passe Matrix, Begründung und Nachweistabelle an.
 
-**Teil B: Dein Netz (60 Minuten).** Plane die Zonen für dein eigenes Netz, dein Büro oder das Planungsbüro. Verwende dein Bestandsverzeichnis aus Kapitel @nmap. Höchstens fünf Zonen, die Firewall als eigene Spalte.
+**Teil B: Dein Netz (60 Minuten).** Plane die Zonen für dein eigenes Netz, dein Büro oder das Planungsbüro. Verwende dein Bestandsverzeichnis aus Kapitel @nmap. Beginne mit den acht Zonen und streiche, was du nicht brauchst oder nicht pflegen kannst, jeweils mit einem Satz Begründung. Die Firewall bekommt eine eigene Spalte.
 
-**Teil C: Gegenprobe (15 Minuten).** Nimm die fünf Risiken aus Kapitel @risiken. Welche verringert deine Matrix, welche nicht? Schreibe zu jedem nicht abgedeckten, wo die Lösung stattdessen liegt.
+**Teil C: Einbruch auf Papier (20 Minuten).** Setze einen roten Punkt auf einen Arbeitsplatz und folge jedem erlaubten Weg. Wo liegt die Datensicherung? Markiere dann jeden Eintrag deiner Matrix, bei dem die schwächere Zone beginnt, und ordne ihm einen der drei Auswege zu.
 
-**Teil D: Anwalt des Teufels (10 Minuten).** Gib die Matrix jemandem, der sich mit deinem Netz auskennt, mit der Frage: „Du hast den Webserver übernommen. Wie kommst du weiter?“
+**Teil D: Gegenprobe (15 Minuten).** Nimm die fünf Risiken aus Kapitel @risiken. Welche verringert deine Matrix, welche nicht? Schreibe zu jedem nicht abgedeckten, wo die Lösung stattdessen liegt.
+
+**Teil E: Anwalt des Teufels (10 Minuten).** Gib die Matrix jemandem, der sich mit deinem Netz auskennt, mit der Frage: „Du hast den Webserver übernommen. Wie kommst du weiter?“
 
 <details>
 <summary>Lösungshinweise</summary>
 
 **Teil A:** Neu ist Regel 6, vom LAN zum Gastnetz, TCP 22. In der Nachweistabelle wird aus `filtered` bei `admin` nach `gast` ein `open`. Überlege, ob die Regel für das ganze Gastnetz oder nur für die eine Adresse gelten soll. Die engere Fassung ist die bessere.
 
-**Teil C:** Für das Planungsbüro gilt: Risiko 5 (Besucher erreicht das Netzlaufwerk) deckt die Matrix ab. Risiko 1 (Erpressung über einen Mailanhang) wird nur teilweise kleiner, nämlich durch begrenzten ausgehenden Verkehr und getrennte Zonen. Risiko 2 (falsche Chefin) bleibt völlig unberührt. Dafür brauchst du andere Maßnahmen.
+**Teil C:** Erreicht der rote Punkt die Datensicherung, brauchst du für sie eine eigene Zone oder einen Rechner, der selbst holt. Einträge ohne Ausweg sind meist solche, die schon immer da waren. Frag, wer sie verlangt hat.
 
-**Teil D:** Gute Angriffswege, die in Matrizen oft fehlen: die Verwaltungsoberfläche der Firewall, das gemeinsame Netz für Datensicherungen, ein Drucker mit Zugang zu zwei Zonen, Zugangsdaten, die auf dem Webserver gespeichert sind.
+**Teil D:** Für das Planungsbüro gilt: Risiko 5 (Besucher erreicht das Netzlaufwerk) deckt die Matrix ab. Risiko 1 (Erpressung über einen Mailanhang) wird nur teilweise kleiner, nämlich durch begrenzten ausgehenden Verkehr und getrennte Zonen. Risiko 2 (falsche Chefin) bleibt völlig unberührt. Dafür brauchst du andere Maßnahmen.
+
+**Teil E:** Gute Angriffswege, die in Matrizen oft fehlen: die Verwaltungsoberfläche der Firewall, das gemeinsame Netz für Datensicherungen, ein Drucker mit Zugang zu zwei Zonen, Zugangsdaten, die auf dem Webserver gespeichert sind.
 
 </details>
 
@@ -212,7 +328,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 
 - In der Matrix gibt es mehr Striche als Einträge.
 - Kein Feld enthält „alles“.
-- Von der DMZ und vom Gastnetz führt keine Regel ins LAN.
+- Von der DMZ und vom Gastnetz führt keine Regel ins LAN, und vom Arbeitsplatz keine zur Datensicherung.
 - Jede Regel hat eine Nummer, einen Zweck und eine zuständige Person.
 - Zu jedem Feld gibt es einen erwarteten nmap-Zustand.
 - IPv6 kommt vor.
@@ -222,7 +338,9 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 - Eine Firewall setzt einen Plan um. Ohne Plan sammelt sie nur Regeln.
 - Dank Zustandsverfolgung planst du nur, wer Verbindungen beginnen darf.
 - Alles ist verboten, was nicht ausdrücklich erlaubt ist.
-- Zonen begrenzen den Schaden. Aus der DMZ führt kein Weg nach innen.
+- Zonen begrenzen den Schaden. Sechs Fragen entscheiden, was getrennt wird. Ein kleines Büro plant mit acht Zonen und darf mit weniger beginnen.
+- Datensicherung, Administration und Protokolle bekommen eigene Zonen, weil man sie nach dem Einbruch braucht oder weil sie alles öffnen.
+- Die vertrauenswürdigere Zone beginnt. Braucht die schwächere etwas: umdrehen, dazwischenstellen, eng erlauben.
 - Auch ausgehender Verkehr gehört in den Plan.
 - NAT ist kein Schutzkonzept, und IPv6 lässt sich nicht ignorieren.
 - Die Nachweistabelle entsteht vor den Regeln.
@@ -233,6 +351,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 2. Ein Drucker steht im LAN. Was spricht für eine eigene Zone?
 3. Ein Kollege bittet um eine Regel „für ein paar Tage“. Was trägst du ein?
 4. nmap meldet einen Port als `closed`, obwohl die Firewall ihn sperren soll. Muss etwas falsch sein?
+5. Eine Kamera soll ihre Aufnahmen auf dem Dateiserver ablegen. Welche Auswege prüfst du zuerst?
 
 <details>
 <summary>Antworten</summary>
@@ -241,6 +360,7 @@ Bewahre den Plan zusammen mit den Regeln auf und ändere immer beides. Eine Änd
 2. Drucker werden selten aktualisiert und müssen selbst fast keine Verbindungen beginnen. In einer eigenen Zone kann ein übernommener Drucker die Arbeitsplätze nicht erreichen.
 3. Zweck, verlangende Person, Zuständige und ein konkretes Ablaufdatum, an dem die Regel ohne Nachfrage entfernt wird.
 4. Nein. Lehnt die Firewall ab, statt zu verwerfen, sieht das für nmap genauso aus wie ein geschlossener Port. Mit `--reason` und einem Mitschnitt auf dem Ziel findest du heraus, wer geantwortet hat.
+5. Umdrehen: Der Server holt die Aufnahmen bei der Kamera ab. Kann die Kamera nur schicken, bekommt sie eine Ablage in einer eigenen Zone, von der der Server holt.
 
 </details>
 
@@ -256,3 +376,6 @@ Der Plan steht. In Kapitel @pf-einrichten wird aus der Matrix eine Datei mit etw
 
 1. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine NET.1.1 Netzarchitektur und -design (A4 Netztrennung in Zonen, A18 P-A-P-Struktur für die Internet-Anbindung) sowie NET.3.2 Firewall (A2 Festlegen der Firewall-Regeln, A16 Aufbau einer „P-A-P“-Struktur), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_1_1_Netzarchitektur_und_design_Edition_2023.pdf?__blob=publicationFile> und <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/09_NET_Netze_und_Kommunikation/NET_3_2_Firewall_Edition_2023.pdf?__blob=publicationFile>
 2. OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>
+3. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, Anforderungen A5, A6, A10, A11, A21, A23 und A36, Fundstelle wie in Quelle 1
+4. BSI: Grundschutz++, Katalog, Praktik ARCH.2 Netzdesign, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>
+5. ASD (Australian Signals Directorate): Network segmentation and segregation, Anti-patterns, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-anti-patterns>

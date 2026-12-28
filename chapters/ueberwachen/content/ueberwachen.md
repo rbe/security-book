@@ -80,7 +80,7 @@ Protokolle auf dem Rechner, den sie betreffen, gehören im Ernstfall dem Angreif
 
 ### Eine einfache Sammelstelle im Labor
 
-Eine neue Maschine `wacht` genügt. Im LAN hat sie nichts verloren: `web` steht in der DMZ, und von dort führt nach Kapitel @firewalls-planen keine Regel ins LAN. Stünde `wacht` dort, wäre sie für einen Angreifer auf `web` die Brücke zu den Arbeitsplätzen. Sie bekommt deshalb ein viertes Netz für sich allein, die **Protokollzone** `10.10.50.0/24`. Dorthin dürfen alle etwas abliefern. Hinaus darf niemand.
+Eine neue Maschine `wacht` genügt. Im LAN hat sie nichts verloren: `web` steht in der DMZ, und von dort führt nach Kapitel @firewalls-planen keine Regel ins LAN. Stünde `wacht` dort, wäre sie für einen Angreifer auf `web` die Brücke zu den Arbeitsplätzen. Sie bekommt deshalb ein viertes Netz für sich allein, die **Protokollzone** `10.10.50.0/24`. Dorthin dürfen alle etwas abliefern. Hinaus darf niemand. Das ist der zweite Ausweg aus Abschnitt @wer-darf-die-verbindung-beginnen: eine Vermittlung zwischen einer schwachen und einer starken Zone.
 
 **Das Netz.** Lege auf dem Proxmox-Host die Brücke `vmbr50` an, mit denselben Zeilen wie für `vmbr30` in Abschnitt @das-labor-aufbau. Danach bekommt `fw` eine vierte Karte:
 

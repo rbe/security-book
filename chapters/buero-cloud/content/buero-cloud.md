@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @datenschutz, @arbeitsplaetze und @sicherung-buero. Für die Übung genügt dein eigenes Konto bei einem Onlinedienst. Wer ein Büro bei Microsoft oder Google verwaltet, kann mehr davon machen.
 
-> **Zum Stand:** Die Angaben stammen aus den Anleitungen von Microsoft und Google, abgerufen am 24. und 25. Dezember 2026. Beide Firmen benennen ihre Menüs gern um. Deshalb nennt das Kapitel die Einstellung und ihren Zweck, den Weg dorthin findest du über die Suche der Verwaltungsseite. An echten Büros wurde nichts davon ausprobiert, auch nicht das Sicherungsprogramm eines NAS für Cloud-Dienste und die Anmeldung mit einem Notfallkonto. Fristen, Preise und Voreinstellungen sind Angaben der Hersteller. Prüfe sie für deinen Tarif, bevor du dich auf sie verlässt. Der Text zu Verträgen und Datenschutz ersetzt keine Rechtsberatung.
+> **Zum Stand:** Die Angaben stammen aus den Anleitungen von Microsoft und Google, abgerufen am 24. und 25. Dezember 2026. Beide Firmen benennen ihre Menüs gern um. Deshalb nennt das Kapitel die Einstellung und ihren Zweck, den Weg dorthin findest du über die Suche der Verwaltungsseite. An echten Büros wurde nichts davon ausprobiert, auch nicht das Sicherungsprogramm eines NAS für Cloud-Dienste die Anmeldung mit einem Notfallkonto, der Wechsel eines Anbieters und der Umzug eines Postfachs. Fristen, Preise und Voreinstellungen sind Angaben der Hersteller. Prüfe sie für deinen Tarif, bevor du dich auf sie verlässt. Der Text zu Verträgen und Datenschutz ersetzt keine Rechtsberatung.
 
 ## Der Link vom vorletzten Jahr
 
@@ -184,10 +184,54 @@ Ein neuer Dienst ist in fünf Minuten gebucht. Diese Fragen brauchen eine Stunde
 
 **Beim Datenschutz** kommt die Frage nach den USA verlässlich. Zwei Punkte dazu, Stand Dezember 2026:
 
-- Für zertifizierte Anbieter gibt es einen Beschluss der EU-Kommission, der die Übermittlung in die USA erlaubt. Das Gericht der Europäischen Union hat eine Klage dagegen im September 2025 abgewiesen [26]. Der Kläger hat Rechtsmittel eingelegt [27]. Zwei Vorgänger dieses Beschlusses hat der Gerichtshof in früheren Jahren gekippt. Schreib deshalb auf, was ihr tut, falls es wieder so kommt.
+- Für zertifizierte Anbieter gibt es einen Beschluss der EU-Kommission, der die Übermittlung in die USA erlaubt. Das Gericht der Europäischen Union hat eine Klage dagegen im September 2025 abgewiesen [26]. Der Kläger hat Rechtsmittel eingelegt [27]. Zwei Vorgänger dieses Beschlusses hat der Gerichtshof in früheren Jahren gekippt. Im Juni 2026 hat außerdem der Oberste Gerichtshof der USA entschieden, dass der Präsident die Mitglieder der Aufsicht FTC entlassen darf, auf deren Unabhängigkeit sich der Beschluss stützt. Er gilt trotzdem weiter [30]. Schreib deshalb auf, was ihr tut, falls er kippt.
 - Der Hessische Datenschutzbeauftragte kam im November 2025 zu dem Ergebnis, dass sich Microsoft 365 datenschutzgerecht betreiben lässt, *wenn* auch der Kunde seine Pflichten erfüllt [28]. Dazu gehören das Verzeichnis der Verarbeitungen, die Verträge und eingestellte Löschfristen. Andere Aufsichtsbehörden sind daran nicht gebunden.
 
 Beides ersetzt keine Beratung. Es zeigt aber, wo die Arbeit liegt, wenn der Anbieter seine getan hat.
+
+### „Gehört das jetzt uns oder denen?“
+
+Das fragt die Chefin, als Jonas ihr sagt, dass die Server in Frankfurt stehen. Es ist die richtige Frage, denn der Standort allein beantwortet sie nicht. Nach dem **CLOUD Act** müssen Anbieter unter US-Recht Daten herausgeben, über die sie verfügen, egal in welchem Land die Festplatte steht [31]. Ein Gutachten für das Bundesinnenministerium kommt zu dem Schluss, dass das auch deutsche Töchter von US-Firmen treffen kann [32]. Es zählt also, wem der Anbieter gehört.
+
+Ein Verzeichnis von Anbietern mit Sitz in Europa ist [European Alternatives](https://european-alternatives.eu). Es prüft die Herkunft, auch die der Mutterfirma. Die Sicherheit prüft es *nicht*, und „europäisch“ schließt dort die Schweiz, Norwegen und das Vereinigte Königreich ein. Ein Teil der Links ist bezahlte Werbung und so gekennzeichnet [33].
+
+Herkunft und Sicherheit sind zwei Fragen, und wer nur eine stellt, verschlechtert sich leicht. Ein Büro, das einen Dienst mit zweitem Faktor gegen einen selbst betriebenen Server ohne Updates tauscht, hat Unabhängigkeit gewonnen und den Schutz verloren. Vor einem Wechsel beantwortest du deshalb fünf Fragen:
+
+1. Was liegt dort, und welchen Schutzbedarf hat es (Kapitel @risiken)?
+2. Wem gehört der neue Anbieter, samt Mutterfirma, und bei wem mietet *er* seine Server?
+3. Wer hat den Schlüssel? Hat ihn nur das Büro, kann der Anbieter wenig herausgeben und auch nicht helfen, wenn ihr ihn verliert.
+4. Bietet er mindestens, was der alte hat: zweiter Faktor, Protokolle, Wiederherstellung, Vertrag?
+5. Wie kommen die Daten wieder heraus, und in welchem Format?
+
+Fang mit dem an, was sich leicht zurückdrehen lässt:
+
+| Aufwand | Dienst | Hinweis |
+|---|---|---|
+| Minuten | Suchmaschine, Browser, Namensserver | nichts zu übertragen |
+| ein Abend | Passwortmanager, Onlinespeicher | altes Konto erst löschen, wenn du beim neuen etwas zurückgeholt hast |
+| Wochen | E-Mail | siehe nächster Abschnitt |
+| ein Projekt | Bürosoftware, zentrale Anmeldung | Probe mit zwei Leuten, beide Systeme eine Zeit lang nebeneinander |
+
+### Mit dem Postfach umziehen
+
+Am Postfach hängen alle anderen Konten, denn dorthin gehen die Links zum Zurücksetzen (Kapitel @ein-passwort). Ein Umzug braucht deshalb einen Plan und keinen Freitagnachmittag.
+
+**Den Anbieter aussuchen.** Zu den sieben Fragen oben kommen bei E-Mail vier dazu:
+
+- Nimmt er eure eigene Domain? Nicht jeder tut das.
+- Erfüllt er die Anforderungen des BSI an den Transport? Der E-Mail-Checker aus Abschnitt @e-mail-technik-und-eine-regel-für-menschen zeigt es für die Domains bekannter Anbieter.
+- Funktionieren eure Mailprogramme, oder nur seine eigene App? Dienste, die von Ende zu Ende verschlüsseln, verzichten oft auf das übliche Verfahren IMAP. Dann fallen auch gewohnte Werkzeuge für die Datensicherung weg.
+- Wie lange bewahrt er auf? Geschäftsbriefe habt *ihr* aufzuheben, auch nach der Kündigung.
+
+**Die Reihenfolge**, wenn das Büro eine eigene Domain hat:
+
+1. Postfächer beim neuen Anbieter anlegen, mit zweitem Faktor. SPF und DKIM für ihn zusätzlich eintragen.
+2. Alte Post hinüberkopieren und zählen: gleich viele Mails in drei Ordnern deiner Wahl?
+3. Den Eintrag `MX` umstellen, an einem ruhigen Morgen. Eine Mail von außen und eine nach außen schicken und bei beiden nachsehen, welcher Server sie befördert hat.
+4. Das alte Postfach einige Wochen täglich ansehen. Manche Absender merken sich den alten Weg eine Weile.
+5. Den alten Anbieter aus SPF und DKIM streichen, Daten sichern, kündigen.
+
+Wer bisher eine Adresse *beim Anbieter* benutzt, etwa `planungsbuero@gmx.de`, muss jedem Kunden Bescheid sagen. Behalte das alte Postfach dann mindestens ein Jahr und melde dich regelmäßig dort an. GMX und WEB.DE dürfen eine Adresse nach zwölf Monaten ohne Anmeldung an jemand anderen vergeben [34]. Der bekommt dann eure Rechnungen und die Links zum Zurücksetzen. Mit einer eigenen Domain passiert das nicht, solange ihr sie bezahlt.
 
 ### Den Prüfbericht lesen: BSI C5
 
@@ -217,7 +261,9 @@ Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du
 
 **Teil D: Paul geht (20 Minuten, auf Papier)** Heute ist der 2. März. Jonas hat das Konto von Paul am 1. Februar gelöscht, statt es zu sperren. Heute fragt die Chefin nach einer Kalkulation, die nur in Pauls OneDrive lag. Wie steht es damit, und wie stünde es bei Google? Was, wenn sie erst im Juli fragt?
 
-**Teil E: Der eigene Mandant (45 Minuten, nur wenn du ihn verwaltest)** Beantworte schriftlich: Wer hat Verwaltungsrechte? Haben alle davon einen zweiten Faktor? Ist er für alle vorgeschrieben? Dürfen Mitarbeiter Apps selbst zulassen? Welche Freigaben für alle gibt es in einem Bereich deiner Wahl? Ändere heute noch nichts außer offensichtlich vergessenen Freigaben. Was du änderst, schreibst du vorher auf, mit dem alten Wert.
+**Teil E: Wem gehört was? (20 Minuten)** Schreib alle Dienste auf, die dein Büro oder dein Haushalt benutzt. Trage zu jedem ein, wem der Anbieter gehört und wer den Schlüssel hat. Such dir dann den mit dem geringsten Aufwand aus und wechsle ihn. Schreib vorher auf, wie du zurückkommst.
+
+**Teil F: Der eigene Mandant (45 Minuten, nur wenn du ihn verwaltest)** Beantworte schriftlich: Wer hat Verwaltungsrechte? Haben alle davon einen zweiten Faktor? Ist er für alle vorgeschrieben? Dürfen Mitarbeiter Apps selbst zulassen? Welche Freigaben für alle gibt es in einem Bereich deiner Wahl? Ändere heute noch nichts außer offensichtlich vergessenen Freigaben. Was du änderst, schreibst du vorher auf, mit dem alten Wert.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -230,7 +276,9 @@ Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du
 
 **Teil D:** Vom 1. Februar bis zum 2. März sind es 29 Tage. Mit der voreingestellten Frist von 30 Tagen besteht das OneDrive noch, und zwar bis morgen. Jonas holt die Dateien also sofort. Danach blieben noch 93 Tage im Papierkorb der Verwalter, also etwa bis Anfang Juni. Im Juli bliebe höchstens die Kopie auf dem NAS, und auch die hat alles, was am 1. Februar verschwand, nach ihren 90 Tagen Anfang Mai vergessen. Übrig bliebe also nichts, außer jemand hätte die Datei vorher in den gemeinsamen Bereich gelegt. Bei Google wäre schon am 2. März nichts mehr zu machen, denn die 20 Tage endeten am 21. Februar.
 
-**Teil E:** Häufige Funde: ein Alltagskonto mit allen Rechten, ein Verwaltungskonto der Firma, die alles eingerichtet hat, und Freigaben für alle mit dem Namen „Test“. Den Dienstleister sperrst du nicht einfach aus. Frag erst, wofür er das Konto braucht, und gib ihm dann ein eigenes mit weniger Rechten.
+**Teil E:** Der Wechsel ist fertig, wenn drei Dinge stimmen: Beim neuen Dienst ist alles angekommen, ein Export von dort lässt sich öffnen, und die Anmeldung beim alten scheitert, weil das Konto gelöscht ist. Bei „Wem gehört er?“ hilft das Impressum weiter als die Startseite.
+
+**Teil F:** Häufige Funde: ein Alltagskonto mit allen Rechten, ein Verwaltungskonto der Firma, die alles eingerichtet hat, und Freigaben für alle mit dem Namen „Test“. Den Dienstleister sperrst du nicht einfach aus. Frag erst, wofür er das Konto braucht, und gib ihm dann ein eigenes mit weniger Rechten.
 
 </details>
 
@@ -251,6 +299,7 @@ Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du
 - Beim Ausscheiden wird das Konto erst gesperrt, dann geleert und zuletzt gelöscht.
 - Papierkörbe haben ein Ablaufdatum. Eine eigene Kopie liegt außerhalb des Dienstes, und das Zurückholen ist geübt.
 - Bei einem übernommenen Postfach zuerst sperren, dann Sitzungen, zweite Faktoren, Apps und Regeln prüfen.
+- Der Standort des Rechenzentrums sagt nicht, wer über die Daten verfügt. Herkunft und Sicherheit eines Anbieters prüfst du getrennt.
 - Vor der Unterschrift den Prüfbericht nach C5 lesen, vor allem den Teil, der aufzählt, was der Kunde selbst tun muss.
 
 ### Kontrollfragen
@@ -274,7 +323,7 @@ Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du
 
 ### Neue Begriffe
 
-Geteilte Verantwortung, Mandant, Verwaltungskonto, Notfallkonto, Sicherheitsstandards, App-Berechtigung, Gerätecode, Gastkonto, Data Act, C5. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Geteilte Verantwortung, Mandant, Verwaltungskonto, Notfallkonto, Sicherheitsstandards, App-Berechtigung, Gerätecode, Gastkonto, Data Act, C5, CLOUD Act. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -311,3 +360,8 @@ Damit ist das Büro einmal durchgegangen, vom Router bis zum geteilten Ordner. D
 27. Gerichtshof der Europäischen Union: Rechtsmittel vom 31. Oktober 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. Ein Urteil war im Dezember 2026 nicht zu finden
 28. Der Hessische Beauftragte für Datenschutz und Informationsfreiheit: Bericht zum Einsatz von Microsoft 365, 15. November 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
 29. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), deutsche Fassung, Version 1.1.1, Erstveröffentlichung am 7. April 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
+30. Skadden: Supreme Court Decision Raises New Questions for EU-US Data Transfers, Juli 2026, <https://www.skadden.com/insights/publications/2026/07/supreme-court-decision-raises-new-questions>
+31. 18 U.S.C. § 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
+32. heise online: Bericht über ein Gutachten der Universität zu Köln für das Bundesinnenministerium zum Zugriff von US-Behörden auf europäische Cloud-Daten, <https://heise.de/-11111060>
+33. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
+34. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, mit Verweis auf die AGB von GMX und WEB.DE, Ziffer 5.3, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>

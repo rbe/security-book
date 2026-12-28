@@ -6,7 +6,7 @@ Read Part A and step 3 of `../buch.md` first, "Rules for part I" included.
   von einem anderen Gerät aus klingeln lassen, sperren und löschen. Das Klingeln hast du
   ausprobiert.
 - **Prerequisites:** Kapitel @ein-passwort. Du brauchst dein Telefon, ein zweites Gerät mit Browser
-  und eine Stunde.
+  und einen Abend.
 - **Box "Zum Stand":** follows the BSI, the Verbraucherzentrale, Google and Apple; not tried on
   real phones.
 
@@ -23,6 +23,11 @@ shows a confirmation code that somebody has just requested.
   At least five years for models new on the market since 20 June 2025.
 - Apps: Wer darf was?
   Where from, how many, permissions. Accessibility services are the dangerous permission.
+- Werbung, die gar nicht erst kommt
+  *Privates DNS* on Android with `noads.joindns4.eu` as the example (EU, free, no account), chosen by
+  the author. Explain it as a directory service, without the word DNS beyond the name of the menu.
+  iPhone: no profile, a content blocker for Safari instead. The way back is *Automatisch*; when the
+  service fails, Android has no internet at all.
 - Weg. Und nun?
   Call, locate and lock, then block the SIM card, then accounts and police. Do not fetch the phone
   yourself. The message "your phone was found" is the thief.
@@ -38,13 +43,15 @@ shows a confirmation code that somebody has just requested.
 
 ## Exercise
 Part A: check what the locked screen shows. Part B: delete three apps, take the location away from
-one. Part C: make the silent phone ring from a private window *without using the phone*; again in
-flight mode to see the limit. Part D: IMEI, 116 116, two numbers.
+one. Part C: ads with and without the filter, on Android in Wi-Fi and in the mobile network. Part D:
+make the silent phone ring from a private window *without using the phone*; again in
+flight mode to see the limit. Part E: IMEI, 116 116, two numbers.
 
 - Teil A: Die Tür (15 Minuten)
 - Teil B: Ausmisten (15 Minuten)
-- Teil C: Der Beweis (15 Minuten)
-- Teil D: Der Zettel (5 Minuten)
+- Teil C: Der Filter (10 Minuten)
+- Teil D: Der Beweis (15 Minuten)
+- Teil E: Der Zettel (5 Minuten)
 
 ## Take care
 - Locking and erasing are not tried, only looked at.
@@ -53,7 +60,8 @@ flight mode to see the limit. Part D: IMEI, 116 116, two numbers.
 
 ## New terms
 Bildschirmsperre (screen lock), Berechtigung (permission), IMEI (International Mobile Equipment
-Identity), Zurücksetzen (factory reset)
+Identity), Zurücksetzen (factory reset),
+Werbefilter (DNS filter)
 
 ## Sources
 - BSI: Schutz für Mobilgeräte, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Basisschutz-fuer-Computer-Mobilgeraete/Schutz-fuer-Mobilgeraete/schutz-fuer-mobilgeraete_node.html>
@@ -63,3 +71,6 @@ Identity), Zurücksetzen (factory reset)
 - Google: Ihre privaten Daten vor Diebstahl schützen, abgerufen am 24. Dezember 2026, <https://support.google.com/android/answer/15146908?hl=de>
 - BSI: Daten endgültig löschen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Daten-sichern-verschluesseln-und-loeschen/Daten-endgueltig-loeschen/daten-endgueltig-loeschen_node.html>
 - Verbraucherzentrale: Handy verloren oder gestohlen, sperren lassen und Anzeige erstatten, Stand 3. April 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/mobilfunk-und-festnetz/handy-verloren-oder-gestohlen-sperren-lassen-anzeige-erstatten-13870>
+- Google: DNS over TLS support in Android P Developer Preview, 13. April 2018, <https://security.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html>
+- DNS4EU: For Public, abgerufen am 28. Dezember 2026, <https://joindns4.eu/for-public>; DNS set up guidelines, <https://joindns4.eu/dns-guidelines>
+- uBlock Origin, inoffizielle Anleitung zur Erweiterung, abgerufen am 28. Dezember 2026, <https://ublockorigin.com/>

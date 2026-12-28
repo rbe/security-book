@@ -69,6 +69,10 @@ list is longer than he hoped.
     365; Business editions use the rule in section @windows-arbeitsplätze.
   - Den Absender prüfen: SPF, DKIM und DMARC
     Example records, the way from `none` to `reject`, and what they do not prevent.
+  - Den Weg schützen: DNSSEC, DANE und MTA-STS
+    A table of the three. What the office does itself (sign the domain) and what only the provider can
+    do (DANE belongs to the name of the mail server). Switch DNSSEC off before moving the domain. Three
+    `dig` queries and a counter-check with a provider from the BSI's E-Mail-Checker.
   - Die Rückrufregel
     Signed, on half a page. Voices, faces and good German prove nothing any more.
   - Üben statt belehren
@@ -99,6 +103,7 @@ Say at the end of the chapter what was tested. In the first edition:
   real macro.
 - The commands for the Mac ran on macOS 26 on a test machine.
 - The DNS records are examples and were not tried with a mail server.
+- The queries for DS and TLSA were checked against the sources, not run against a real provider.
 - Work profiles and managed Apple accounts come from the documentation of Google, Apple and the BSI.
   No phone was set up.
 - No legal advice: agreements about private phones touch labour law and data protection.
@@ -106,7 +111,10 @@ Say at the end of the chapter what was tested. In the first edition:
 ## New terms
 Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC
 (Domain-based Message Authentication, Reporting and Conformance), BYOD (bring your own device),
-Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM)).
+Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM)),
+DANE (DNS-based Authentication of Named Entities),
+MTA-STS (Mail Transfer Agent Strict Transport Security),
+DS-Eintrag (delegation signer)
 
 ## Sources
 - Microsoft: Administrator protection, <https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection>
@@ -123,3 +131,6 @@ Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM))
 - IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 - Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 - BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
+- BSI: TR-03108 Secure Email Transport, Version 2.0, 1. Juni 2023, Abschnitte 4.1.5 bis 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
+- BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
+- CaptainDNS: DANE/TLSA, die Komplettanleitung, abgerufen am 28. Dezember 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>

@@ -164,7 +164,7 @@ DNS übersetzt Namen in Adressen. Beim **DNS-Spoofing** bekommt der Rechner eine
 
 **Woran du es merkst:** an einer Zertifikatswarnung auf einer Seite, die gestern noch in Ordnung war. Zwei verschiedene Namensserver geben unterschiedliche Antworten. Das allein beweist noch nichts, denn große Anbieter verteilen ihre Besucher absichtlich.
 
-**Was schützt:** Das Zertifikat deckt den Schwindel auf, denn für den richtigen Namen bekommt der Angreifer in den ersten beiden Fällen normalerweise keines. Im dritten Fall schon: Wer die Domain beherrscht, kann sich ein gültiges ausstellen lassen. Dagegen hilft ein zweiter Faktor für das Domainkonto. **DNSSEC** (DNS Security Extensions) ergänzt DNS um digitale Signaturen, sodass ein prüfender Namensserver die Fälschung unterwegs erkennt. Beide Seiten müssen es eingerichtet haben.
+**Was schützt:** Das Zertifikat deckt den Schwindel auf, denn für den richtigen Namen bekommt der Angreifer in den ersten beiden Fällen normalerweise keines. Im dritten Fall schon: Wer die Domain beherrscht, kann sich ein gültiges ausstellen lassen. Dagegen hilft ein zweiter Faktor für das Domainkonto. **DNSSEC** (DNS Security Extensions) ergänzt DNS um digitale Signaturen, sodass ein prüfender Namensserver die Fälschung unterwegs erkennt. Beide Seiten müssen es eingerichtet haben. Wie du deine Domain signierst, steht in Abschnitt @e-mail-technik-und-eine-regel-für-menschen, wie dein eigener Namensserver prüft, in Abschnitt @vom-labor-zum-echten-anschluss.
 
 ### Der falsche Zugangspunkt
 

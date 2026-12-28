@@ -43,7 +43,13 @@ that allows remote access, and the office is forty minutes away.
   - Unmögliche Adressen sperren
     Also uRPF.
   - Adressen vergeben und Namen auflösen
-    `dhcpd` and `unbound`.
+    `dhcpd` and `unbound`. `unbound` listens only on the firewall itself until `interface` and
+    `access-control` are set.
+  - Der Namensserver prüft und filtert
+    `unbound` on OpenBSD validates DNSSEC as delivered. Proof with a good name, a broken one and
+    the broken one with `+cd`. `domain-insecure` for one domain. Blocking with `local-zone ...
+    always_nxdomain`; a filtering provider as `forward-zone` can lead to `SERVFAIL`. Port 853 is
+    closed, DoH on 443 gets through.
   - Der Weg vom Büro ins Internet
     Rules 21 to 25 for DNS, time, web and mail, with `! <intern>`. For two weeks rule 20
     allows and logs the rest; it stands first, so it only matches what no other rule covers.
@@ -77,7 +83,8 @@ of rule order.
 Run the rule set on the current OpenBSD release and test it from every zone. Mark what was
 only checked for syntax: in the first edition NAT and the other examples for a real internet
 line in section @vom-labor-zum-echten-anschluss, except the IPv6 rules and rules 20 to 27. Those rules ran between simulated
-networks inside one machine; `ntpd` and `cron` were not part of that test.
+networks inside one machine; `ntpd` and `cron` were not part of that test. Validation and blocking in `unbound` ran on OpenBSD
+8.0 with an own signed zone.
 
 ## New terms
 Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table),
@@ -88,5 +95,6 @@ forwarding), Paketweiterleitung (IP forwarding).
 - OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, besonders „Packet Filtering“, „Tables“, „Network Address Translation“, „Traffic Redirection“ und „Building a Router“
 - OpenBSD-Handbuchseite pf.conf(5), <https://man.openbsd.org/pf.conf.5>
 - OpenBSD-Handbuchseite pfctl(8), <https://man.openbsd.org/pfctl.8>
+- OpenBSD-Handbuchseite unbound.conf(5), <https://man.openbsd.org/unbound.conf.5>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

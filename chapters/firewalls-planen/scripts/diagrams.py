@@ -17,3 +17,59 @@ pic.line((260, 370), (740, 370), (740, 289), color="green"); pic.text(500, 392, 
 pic.line((260, 130), (430, 130), (430, 171), color="green"); pic.text(345, 120, "SSH")
 pic.line((145, 286), (145, 164), color="red", dashed=True); pic.cross(145, 225); pic.line((616, 225), (560, 225), color="red", dashed=True); pic.cross(535, 225)
 pic.save("zonen.svg")
+
+HEIGHT = 650
+
+
+def zones(pic, y, finance):
+    def box(x, top, w, h, *rest, **more):
+        pic.box(x, y + top, w, h, *rest, **more)
+
+    def arrow(*points):
+        pic.line(*((px, y + py) for px, py in points), color="green")
+
+    def blocked(x):
+        pic.line((x, y + 440), (x, y + 392), color="red", dashed=True, arrow=False)
+        pic.cross(x, y + 374)
+
+    title = "Neun Zonen: mit Personal und Finanzen" if finance else "Acht Zonen: mit Protokollen"
+    pic.text(10, y + 28, title, 21, bold=True, anchor="start")
+    box(10, 50, 740, 74, ["1 Administration (management)", "1 Rechner der IT, verwaltet alle Zonen außer Gäste"], "red", size=17)
+    box(765, 50, 85, 74, ["Internet"], "white", size=16, dashed=True)
+    box(10, 200, 110, 150, ["2 Geräte", "(devices)", "Drucker", "Kameras"], "gray", size=17)
+    box(175, 200, 110, 150, ["3 Server", "Dateien"] if finance else ["3 Server", "Dateien,", "auch", "Gehälter"], "green", size=17)
+    if finance:
+        box(335, 200, 160, 98, ["9 Personal,", "Finanzen", "(HR, finance)", "eigener Server"], "yellow", bold=2, size=16)
+    box(545, 200, 120, 150, ["4 Sicherung", "(backup)"], "red", size=17)
+    box(715, 200, 135, 150, ["5 DMZ", "Webserver"], "gray", size=17)
+    box(10, 440, 740, 74, ["6 Arbeitsplätze (LAN)", "10 Rechner" if finance else "12 Rechner, auch Personal und Finanzen"], "blue", size=17)
+    box(765, 440, 85, 74, ["7 Gäste", "(guests)"], "gray", size=16)
+    senders = "Die Zonen 1 bis 6 und 9" if finance else "Die Zonen 1 bis 6"
+    box(10, 560, 840, 74, ["8 Protokolle (logs)", senders + " liefern hier ab. Von hier beginnt keine Verbindung."], "yellow", size=17)
+    for x in (65, 230, 605, 735) + ((415,) if finance else ()):
+        arrow((x, 124), (x, 196))
+    arrow((147, 124), (147, 436))
+    arrow((807, 124), (807, 196))
+    arrow((807, 440), (807, 354))
+    for x, label, anchor, dx in ((65, "drucken", "end", -4), (230, "Dateien", "start", 10), (735, "Website", "end", -10)):
+        arrow((x, 440), (x, 354))
+        pic.text(x + dx, y + 402, label, 15, anchor=anchor)
+    blocked(605)
+    if finance:
+        blocked(415)
+        arrow((545, 250), (499, 250))
+        pic.text(521, y + 234, "holt", 15)
+    arrow((545, 325), (289, 325))
+    pic.text(415, y + 318, "holt ab", 15)
+    arrow((665, 275), (711, 275))
+    pic.text(689, y + 259, "holt", 15)
+    arrow((380, 514), (380, 556))
+    pic.text(392, y + 542, "Protokolle", 15, anchor="start")
+
+
+pic = Drawing(860, 2 * HEIGHT + 100, "Acht und neun Zonen im Vergleich", "Beide Aufteilungen haben eine eigene Zone für Protokolle, und die Administration erreicht die Arbeitsplätze. In der zweiten haben Personal und Finanzen eine eigene Zone, in die nur Administration und Datensicherung dürfen.")
+zones(pic, 0, False)
+zones(pic, HEIGHT + 20, True)
+for n, line in enumerate(("Pfeil: Wer darf die Verbindung beginnen? Immer durch die Firewall.", "Ohne Pfeil: gesperrt, bis auf das Abliefern und Verwalten bei Zone 8.", "Wege von innen ins Internet sind nicht gezeigt.")):
+    pic.text(10, 2 * HEIGHT + 38 + 24 * n, line, 16, anchor="start", italic=True)
+pic.save("zonen-buero.svg")

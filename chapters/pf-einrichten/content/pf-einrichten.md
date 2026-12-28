@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @nmap und @firewalls-planen. Du brauchst die Regelmatrix und die Nachweistabelle aus Abschnitt @vom-bedarf-zur-regelmatrix.
 
-> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Abschnitt @pf-ist-nicht-gleich-pf. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
+> **Zum Stand:** Syntax und Befehle folgen dem PF User’s Guide und den Handbuchseiten für OpenBSD 8.0 [1, 2, 3]. Alle Beispiele in diesem Kapitel gelten für pf auf **OpenBSD**. FreeBSD und macOS verwenden eine ältere, abweichende Fassung, siehe Abschnitt @pf-ist-nicht-gleich-pf. Das Regelwerk aus Abschnitt @die-matrix-wird-zum-regelwerk und die Nachweistabelle wurden auf OpenBSD 8.0 in virtuellen Maschinen durchgespielt. Dasselbe gilt für die IPv6-Regeln in Abschnitt @vom-labor-zum-echten-anschluss. Die Regeln für den Weg ins Internet (20 bis 27) liefen auf OpenBSD 8.0 zwischen nachgebildeten Netzen in einer einzigen Maschine, mit einem Rechner als Internet. `ntpd` und `cron` waren nicht dabei. Die Prüfung und die Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen, unterschriebenen Übungszone, die Meldung im Protokoll stammt daher. `dnssec.works` und die Weiterleitung an einen filternden Anbieter wurden dabei nicht abgefragt. Von den übrigen Beispielen dort wurde nur die Syntax geprüft, nicht der Betrieb am Internetanschluss.
 
 ## Fünf Sekunden Stille
 
@@ -316,7 +316,52 @@ subnet 10.10.10.0 netmask 255.255.255.0 {
 }
 ```
 
+`unbound` hört ab Werk nur auf der Firewall selbst und weist alle anderen ab. In `/var/unbound/etc/unbound.conf` ergänzt du deshalb im Abschnitt `server:` die Adresse im LAN und das Netz, das fragen darf:
+
+```text
+        interface: 10.10.10.1
+        access-control: 10.10.10.0/24 allow
+```
+
 Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel @firewalls-planen), erlaubst du Port 53 aus dem LAN nur zur Firewall und nicht ins Internet.
+
+### Der Namensserver prüft und filtert
+
+**Prüfen.** Eine gefälschte DNS-Antwort schickt den Browser zum falschen Server, noch bevor TLS etwas merken kann. DNSSEC hängt an jede Antwort eine Unterschrift (Abschnitt @e-mail-technik-und-eine-regel-für-menschen). Prüfen muss sie jemand, und auf OpenBSD tut `unbound` das ab Werk. Verantwortlich ist die Zeile mit `auto-trust-anchor-file`. Lass sie stehen, wenn du die Datei änderst. Die Übungsdomain `dnssec.works` enthält für den Nachweis einen Namen mit absichtlich kaputter Unterschrift:
+
+| Befehl auf `fw` | Erwartet | Bedeutung |
+|---|---|---|
+| `dig @127.0.0.1 dnssec.works` | `NOERROR`, bei `flags` steht `ad` | Unterschrift geprüft und gültig |
+| `dig @127.0.0.1 fail01.dnssec.works` | `SERVFAIL` | Unterschrift falsch, keine Antwort |
+| `dig @127.0.0.1 fail01.dnssec.works +cd` | `NOERROR` mit einer Adresse | Gegenprobe ohne Prüfung |
+
+Die dritte Zeile gehört dazu: `SERVFAIL` meldet `unbound` auch, wenn die Leitung gestört ist. Den Grund für eine Ablehnung schreibt es nach `/var/log/daemon`:
+
+```console
+# grep 'validation failure' /var/log/daemon
+Dec 28 14:19:54 fw unbound: [20228:0] info: validation failure <kaputt.labor.example. A IN>: signature crypto failed from 10.0.2.2
+```
+
+Eine solche Meldung ist selten ein Angriff und meistens ein Fehler des Betreibers. Im Mai 2026 war so die ganze Endung `.de` gestört (Kapitel @reagieren). Schalte die Prüfung dann nicht für alles ab. Mit `domain-insecure: "name.example"` nimmst du eine einzelne Domain aus, mit Datum und Erinnerung im Kalender.
+
+**Filtern.** Derselbe Server kann Namen von Werbenetzen und bekannten Betrugsseiten für unbekannt erklären:
+
+```text
+        local-zone: "werbung.example." always_nxdomain
+```
+
+Das gilt auch für alles unterhalb des Namens. Prüfe nach jeder Änderung die Datei, bevor du neu lädst:
+
+```console
+# unbound-checkconf
+# rcctl reload unbound
+```
+
+Für einzelne Namen genügt das. Eine Liste mit Zehntausenden Einträgen musst du regelmäßig holen, ins richtige Format bringen und auf Fehlgriffe prüfen. Einfacher fragst du dann einen Anbieter, der schon filtert, wie in Kapitel @wlan. Trage ihn in `unbound` als `forward-zone` ein, am besten mit Verschlüsselung über Port 853. Ein Muster dafür steht auskommentiert in der mitgelieferten Datei [4].
+
+> **Vorsicht:** Filter und Prüfung können sich beißen. Sperrt der *Anbieter* einen Namen, dessen Domain unterschrieben ist, passt seine erfundene Antwort nicht zur Unterschrift, und dein `unbound` meldet `SERVFAIL` statt „gibt es nicht“. Der Name bleibt gesperrt, nur die Fehlermeldung führt in die Irre. Filterst du mit `local-zone` selbst, tritt das nicht auf.
+
+**Wer daran vorbeikommt.** Port 853 ist mit den Regeln im nächsten Abschnitt zu. Ein Telefon, in dem unter „Privates DNS“ fest ein Anbieter eingetragen ist, hat in diesem Netz dann gar kein Internet. Das ist besser, als wenn es deinen Filter still umgeht, aber jemand muss es wissen. DoH läuft über Port 443 wie jede Webseite und kommt durch.
 
 ### Der Weg vom Büro ins Internet
 
@@ -486,5 +531,6 @@ Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, 
 1. OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, besonders „Packet Filtering“, „Tables“, „Network Address Translation“, „Traffic Redirection“ und „Building a Router“
 2. OpenBSD-Handbuchseite pf.conf(5), <https://man.openbsd.org/pf.conf.5>
 3. OpenBSD-Handbuchseite pfctl(8), <https://man.openbsd.org/pfctl.8>
+4. OpenBSD-Handbuchseite unbound.conf(5), <https://man.openbsd.org/unbound.conf.5>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

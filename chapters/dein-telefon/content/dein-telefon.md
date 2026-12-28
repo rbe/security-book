@@ -2,9 +2,9 @@
 
 **Lernziel:** Nach diesem Kapitel verrät dein Telefon einem Finder nichts, und du kannst es von einem anderen Gerät aus klingeln lassen, sperren und löschen. Das Klingeln hast du ausprobiert.
 
-**Voraussetzungen:** Kapitel @ein-passwort. Du brauchst dein Telefon, ein zweites Gerät mit Browser und eine Stunde.
+**Voraussetzungen:** Kapitel @ein-passwort. Du brauchst dein Telefon, ein zweites Gerät mit Browser und einen Abend.
 
-> **Zum Stand:** Die Empfehlungen stammen vom Bundesamt für Sicherheit in der Informationstechnik (BSI), der Verbraucherzentrale, Google und Apple, abgerufen am 24. Dezember 2026. An echten Telefonen wurden sie für dieses Kapitel nicht ausprobiert. Bei Android heißen die Menüs je nach Hersteller anders.
+> **Zum Stand:** Die Empfehlungen stammen vom Bundesamt für Sicherheit in der Informationstechnik (BSI), der Verbraucherzentrale, Google und Apple, abgerufen am 24. Dezember 2026. Der Abschnitt über den Werbefilter folgt den Anleitungen von Google und DNS4EU vom 28. Dezember 2026. An echten Telefonen wurden sie für dieses Kapitel nicht ausprobiert. Bei Android heißen die Menüs je nach Hersteller anders.
 
 ## Wagen 7
 
@@ -63,6 +63,29 @@ Sieh nach, von wann dein letztes *Sicherheitsupdate* stammt. Ist es älter als e
 
 Ein Nein ist nie endgültig. Fehlt der App etwas, meldet sie sich. Unter *Datenschutz* oder *Berechtigungen* siehst du für jede Erlaubnis, wer sie hat. Schau dort zweimal im Jahr hinein, denn mit einem Update kann eine App mehr verlangen als früher [1].
 
+## Werbung, die gar nicht erst kommt
+
+Miras Wetter-App zeigt das Wetter, zwei Werbefilme und ein Gewinnspiel. Für jeden Film muss das Telefon erst fragen: „Wo im Internet finde ich die Werbefirma?“ Solche Fragen beantwortet ein Auskunftsdienst, normalerweise der deines Mobilfunkanbieters oder deines Routers. Du darfst einen anderen nehmen, und es gibt welche, die bei Werbe- und Schnüffelfirmen einfach antworten: „Kenne ich nicht.“ Das ist ein **Werbefilter** (DNS filter). Er wirkt in allen Apps auf einmal, und du musst nichts installieren.
+
+**Auf einem Android-Telefon** ab Version 9 geht es so:
+
+1. Such in den Einstellungen nach *Privates DNS*.
+2. Schreib auf, was dort jetzt steht. Meist ist es *Automatisch*. **Das ist dein Rückweg.**
+3. Wähle die Möglichkeit, einen *Hostnamen des Anbieters* einzutragen, und tippe `noads.joindns4.eu` ein.
+4. Öffne eine Website, die du kennst, und dann die App mit der meisten Werbung.
+
+Der Name gehört zu DNS4EU, einem Dienst aus Tschechien, den die EU mit aufgebaut hat. Für Privatleute kostet er nichts, und du brauchst kein Konto [9]. Andere Anbieter funktionieren genauso. Bedenke bei jedem: Der Auskunftsdienst erfährt, welche Adressen dein Telefon aufruft. Bisher erfuhr es dein Mobilfunkanbieter.
+
+**Beim iPhone** gibt es dieses Feld nicht. Der Weg dorthin führt über eine Einrichtungsdatei, ein *Profil*, und Profile aus dem Internet solltest du dir gar nicht erst angewöhnen. Nimm stattdessen für Safari den Inhaltsblocker *uBlock Origin Lite* aus dem App Store [10]. Er hilft im Browser, in den Apps nicht. Mehr dazu steht in Kapitel @andere-wissen.
+
+Was der Werbefilter nicht kann:
+
+- Kommt die Werbung vom selben Absender wie das Video, bleibt sie. Sonst wäre das Video auch weg.
+- Er sperrt manchmal zu viel. Lädt die Bank-App nicht mehr oder findet der Paketdienst nichts, stell das Feld für den Moment auf *Automatisch* zurück.
+- Ist der Dienst nicht erreichbar, hast du **gar kein Internet**, denn dein Telefon weicht dann nicht heimlich auf einen anderen aus [8]. Im Hotel kommt das vor. Auch dann hilft *Automatisch*.
+
+> **Praxistipp:** Richte den Filter nicht heimlich bei Tante Helga ein. Wenn bei ihr am Sonntag „das Internet kaputt“ ist, muss sie wissen, welches Feld sie umstellt. Oder sie ruft an.
+
 ## Weg. Und nun? {#telefon-verloren}
 
 Mira leiht sich beim Kunden einen Rechner. Die Reihenfolge entscheidet, denn um das Telefon aus der Ferne zu sperren, muss es noch online sein. Wird zuerst die SIM-Karte gesperrt, erreicht es im Zug vielleicht nichts mehr [1].
@@ -109,7 +132,9 @@ Bei aktuellen Telefonen genügt das Zurücksetzen, um deine Daten zu löschen. A
 
 **Teil B: Ausmisten (15 Minuten).** Lösche drei Apps, die du nicht brauchst. Öffne die Liste der Berechtigungen und sieh nach, wer deinen *Standort* bekommt. Nimm ihn mindestens einer App weg.
 
-**Teil C: Der Beweis (15 Minuten).** Stell dein Telefon auf lautlos, lege es in ein anderes Zimmer und setz dich an das zweite Gerät. Tu so, als wäre das Telefon weg: *Du darfst es nicht zu Hilfe nehmen.* Schreib vorher auf, wie weit du kommen wirst.
+**Teil C: Der Filter (10 Minuten).** Such eine App oder Website mit viel Werbung und schreib auf, was du siehst. Schalte den Werbefilter oder den Inhaltsblocker ein und sieh noch einmal nach. Stell dann alles zurück: Die Werbung muss wiederkommen. Entscheide danach, ob du ihn behältst. Mit Android machst du den Versuch zweimal, einmal im WLAN und einmal im Mobilfunk.
+
+**Teil D: Der Beweis (15 Minuten).** Stell dein Telefon auf lautlos, lege es in ein anderes Zimmer und setz dich an das zweite Gerät. Tu so, als wäre das Telefon weg: *Du darfst es nicht zu Hilfe nehmen.* Schreib vorher auf, wie weit du kommen wirst.
 
 1. Öffne ein privates Fenster und melde dich bei dem Suchdienst deines Telefons an.
 2. Lass es klingeln.
@@ -118,18 +143,20 @@ Bei aktuellen Telefonen genügt das Zurücksetzen, um deine Daten zu löschen. A
 
 *Sperren und Löschen* probierst du nicht aus. Sieh dir nur an, wo die Knöpfe sind.
 
-**Teil D: Der Zettel (5 Minuten).** Schreibe IMEI, Sperr-Notruf 116 116 und zwei wichtige Telefonnummern auf das Papier mit den Ersatzcodes.
+**Teil E: Der Zettel (5 Minuten).** Schreibe IMEI, Sperr-Notruf 116 116 und zwei wichtige Telefonnummern auf das Papier mit den Ersatzcodes.
 
 <details>
 <summary>Lösungshinweise</summary>
 
 **Teil A:** Steht der Text der Nachricht noch da, hat die App womöglich eine eigene Einstellung für die Vorschau.
 
-**Teil C, Schritt 1** ist der Schritt, an dem es am häufigsten scheitert. Verlangt das Konto eine Bestätigung auf dem Telefon, wähle *Andere Möglichkeit* und nimm einen Ersatzcode. Hast du keinen, brich ab und erzeuge welche. Du hast gerade den wichtigsten Fehler gefunden, und zwar auf dem Sofa. Danach streichst du den benutzten Code durch, denn jeder gilt nur einmal.
+**Teil C:** Manche Werbung hat das Telefon schon gespeichert. Schließ die App ganz und öffne sie neu, bevor du urteilst. Wirkt der Filter zu Hause, aber unterwegs nicht, hast du ihn im WLAN eingestellt und nicht im Telefon.
 
-**Teil C, Schritt 2:** Es klingelt trotz *lautlos*. Tut es das nicht, ist die Ortung ausgeschaltet oder das Gerät mit einem anderen Konto verbunden.
+**Teil D, Schritt 1** ist der Schritt, an dem es am häufigsten scheitert. Verlangt das Konto eine Bestätigung auf dem Telefon, wähle *Andere Möglichkeit* und nimm einen Ersatzcode. Hast du keinen, brich ab und erzeuge welche. Du hast gerade den wichtigsten Fehler gefunden, und zwar auf dem Sofa. Danach streichst du den benutzten Code durch, denn jeder gilt nur einmal.
 
-**Teil C, Schritt 3** zeigt die Grenze: Ohne Verbindung kommt der Befehl nicht an. Manche Telefone lassen sich über fremde Geräte in der Nähe trotzdem noch orten. Verlass dich nicht darauf. Deshalb sind Sperre und Verschlüsselung wichtiger als die Karte.
+**Teil D, Schritt 2:** Es klingelt trotz *lautlos*. Tut es das nicht, ist die Ortung ausgeschaltet oder das Gerät mit einem anderen Konto verbunden.
+
+**Teil D, Schritt 3** zeigt die Grenze: Ohne Verbindung kommt der Befehl nicht an. Manche Telefone lassen sich über fremde Geräte in der Nähe trotzdem noch orten. Verlass dich nicht darauf. Deshalb sind Sperre und Verschlüsselung wichtiger als die Karte.
 
 </details>
 
@@ -144,6 +171,7 @@ Bei aktuellen Telefonen genügt das Zurücksetzen, um deine Daten zu löschen. A
 - Ein guter Code und eine schnelle Sperre schützen fast alles andere mit.
 - Codes und Nachrichten gehören nicht auf den Sperrbildschirm.
 - Apps kommen aus dem eingebauten Laden und dürfen nur, was sie brauchen.
+- Ein Werbefilter räumt in allen Apps auf. Der Rückweg heißt *Automatisch*.
 - Bei Verlust: anrufen, sperren, dann erst die SIM-Karte.
 - Das klappt nur, wenn du ohne Telefon in dein Konto kommst.
 
@@ -166,7 +194,7 @@ Bei aktuellen Telefonen genügt das Zurücksetzen, um deine Daten zu löschen. A
 
 ### Neue Begriffe
 
-Bildschirmsperre, Berechtigung, IMEI, Zurücksetzen. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Bildschirmsperre, Berechtigung, IMEI, Zurücksetzen, Werbefilter. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -181,3 +209,6 @@ Ein Schaffner hat das Telefon in Göttingen abgegeben, und Mira holt es am Abend
 5. Google: Ihre privaten Daten vor Diebstahl schützen, abgerufen am 24. Dezember 2026, <https://support.google.com/android/answer/15146908?hl=de>
 6. BSI: Daten endgültig löschen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Daten-sichern-verschluesseln-und-loeschen/Daten-endgueltig-loeschen/daten-endgueltig-loeschen_node.html>
 7. Verbraucherzentrale: Handy verloren oder gestohlen, sperren lassen und Anzeige erstatten, Stand 3. April 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/mobilfunk-und-festnetz/handy-verloren-oder-gestohlen-sperren-lassen-anzeige-erstatten-13870>
+8. Google: DNS over TLS support in Android P Developer Preview, 13. April 2018, <https://security.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html>
+9. DNS4EU: For Public, abgerufen am 28. Dezember 2026, <https://joindns4.eu/for-public>; DNS set up guidelines, <https://joindns4.eu/dns-guidelines>
+10. uBlock Origin, inoffizielle Anleitung zur Erweiterung, abgerufen am 28. Dezember 2026, <https://ublockorigin.com/>

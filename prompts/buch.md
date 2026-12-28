@@ -631,7 +631,9 @@ of the updates for Windows 10 (chapter @dein-rechner), what AI services do with 
 @andere-wissen), the
 reform of § 202a StGB, § 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in
 § 257 HGB and § 147 AO, periods, prices and defaults of the cloud providers and case C-703/25 P on
-transfers to the USA (chapter @buero-cloud), Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
+transfers to the USA (chapter @buero-cloud), who owns which mail provider and the EU-US Data
+Privacy Framework (chapters @buero-cloud and @andere-wissen), the addresses of DNS4EU (chapters
+@dein-telefon and @wlan), Art. 4 of the AI Act, §§ 28 to 38 of the BSI-Gesetz (NIS-2), the
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
 `setHTML()` (chapter @fremde-eingaben), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.

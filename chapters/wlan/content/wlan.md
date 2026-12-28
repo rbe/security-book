@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzwerk-und-kommandozeile und @nmap. Du brauchst einen Router oder Zugangspunkt (access point, AP), den du **selbst** verwalten darfst, ein Notebook mit nmap und ein Telefon.
 
-> **Zum Stand:** Die Empfehlungen folgen den genannten Quellen vom Dezember 2026. Menüs heißen je nach Hersteller anders. An einem echten Router wurden Einrichtung und Messung für dieses Kapitel nicht ausprobiert.
+> **Zum Stand:** Die Empfehlungen folgen den genannten Quellen vom Dezember 2026. Menüs heißen je nach Hersteller anders. An einem echten Router wurden Einrichtung, Messung und DNS-Filter für dieses Kapitel nicht ausprobiert.
 
 ## Eine Freigabe für den Notfall
 
@@ -109,6 +109,8 @@ Zwei Geräte im selben WLAN sprechen direkt miteinander, ohne die Firewall zu be
 
 Geräte, die selten Updates bekommen, gehören in ein eigenes Netz. Es darf hinaus, soweit nötig, aber nicht zu den Arbeitsplätzen. Umgekehrt dürfen die Arbeitsplätze zum Drucker. Antworten auf erlaubte Verbindungen lässt der Router von selbst zurück. Kann dein Router kein drittes Netz, bleibt der Drucker im Büronetz, und alles andere wandert ins Gastnetz.
 
+> **Praxistipp:** Welche Geräte gehören auseinander? Sechs Fragen helfen: Ist es aus dem Internet erreichbar? Wäre ein Einbruch dort besonders schlimm? Verwaltet es jemand anderes? Bekommt es keine Updates mehr? Steuert es andere Geräte? Brauchst du es *nach* einem Einbruch noch, wie das NAS mit der Datensicherung? Ein Ja heißt: möglichst nicht zu den Arbeitsplätzen. Kapitel @firewalls-planen macht daraus einen Plan mit acht Zonen.
+
 ## Der Router: die Tür zur Straße
 
 Das WLAN ist die eine Seite des Routers, der Internetanschluss die andere. Von dort lässt er in der Grundeinstellung niemanden herein, der nicht gerufen wurde. Alles, was offen steht, hat jemand geöffnet. Es gibt drei Arten:
@@ -120,6 +122,28 @@ Das WLAN ist die eine Seite des Routers, der Internetanschluss die andere. Von d
 Bei IPv6 heißt die Weiterleitung ebenfalls Freigabe. Dort hat jedes Gerät eine eigene, von überall gültige Adresse, und der Router entscheidet nur, ob er Anfragen an sie durchlässt.
 
 Geh die Liste der Freigaben einmal im Jahr durch und stelle zu jeder die Fragen aus Abschnitt @nötig-oder-unnötig. Am gefährlichsten ist eine Freigabe für die Fernsteuerung von Windows (Remote Desktop, RDP, Port 3389). In einer Auswertung von Sophos aus dem Jahr 2021 begann knapp ein Drittel der untersuchten Angriffe damit. Den Dienst auf einen anderen Port zu legen, hilft nicht [2].
+
+### Ein Namensserver, der filtert
+
+Jedes Gerät fragt den Router nach Adressen, und der Router reicht die Fragen an einen Namensserver weiter. Welchen, bestimmst du in der Oberfläche, meist unter *Internet* und *DNS-Server*. Ein filternder Namensserver, ein **DNS-Filter** (DNS filter), kennt Listen mit Adressen für Schadsoftware, Phishing und auf Wunsch auch für Werbung und verweigert dort die Auskunft. Eine Einstellung schützt so alle Geräte, auch den Fernseher, auf dem sich nichts installieren lässt.
+
+Fang im Gastnetz an, falls dein Router dort einen eigenen Namensserver zulässt. Sonst nimm eine ruhige Woche. Vier Dinge klärst du vorher:
+
+- **Darf das Büro ihn benutzen?** DNS4EU zum Beispiel ist nur für Privatleute kostenlos und schließt Organisationen aus [5]. Du brauchst einen bezahlten Dienst oder einen eigenen Server.
+- **Wer liest mit?** Das Protokoll zeigt, welcher Rechner wann welche Seite aufgerufen hat. Damit lassen sich Beschäftigte überwachen. Zweck, kurze Löschfrist und Information der Leute gehören vorher aufgeschrieben, ein fremder Dienst braucht außerdem einen Vertrag, und einen Betriebsrat fragst du vor dem Einschalten (Kapitel @datenschutz).
+- **Was passiert, wenn er ausfällt?** Viele Router können die Fragen verschlüsselt stellen, mit **DNS over TLS** (DoT). Die FRITZ!Box weicht ab Werk auf unverschlüsselte Fragen aus, wenn kein verschlüsselter Server antwortet, und lässt sich davon abbringen [6]. Mit Ausweichen arbeitet das Büro weiter, aber lesbar und womöglich ohne Filter. Ohne steht bei einer Störung das Internet still.
+- **Wer gibt etwas wieder frei?** Eine Liste sperrt irgendwann eine Seite, die ihr braucht. Dann muss jemand sie in fünf Minuten freigeben können.
+
+Der Filter sieht nur Namen und keine Inhalte. Geräte mit eigenem verschlüsselten Namensserver fragen an ihm vorbei: Browser mit DNS over HTTPS (DoH), Telefone mit *Privatem DNS*, iPhones mit iCloud Privat-Relay. Apple beschreibt, wie ein Netz Privat-Relay abschalten kann, und das Telefon sagt es dann seinem Besitzer [7]. Im Gastnetz lässt du das bleiben.
+
+**Der Nachweis:** Such dir aus der Liste des Dienstes eine gesperrte Adresse, die harmlos ist. Viele Anbieter haben dafür eine Testseite. Frag sie im Büronetz und zur Gegenprobe über das Mobilfunknetz ab, dazu jedes Mal eine gewöhnliche Adresse:
+
+```console
+$ dig +short testseite.filter.example
+$ dig +short www.example.org
+```
+
+Gesperrt heißt: keine Antwort oder `0.0.0.0`. Bleibt auch die zweite Zeile leer, filtert nichts, dann ist der Namensserver nicht erreichbar.
 
 ## Von draußen ins Büro
 
@@ -174,7 +198,9 @@ Erwartet ist, dass alle Ports `filtered` sind. Jeder offene gehört zu einer Fre
 
 **Schritt 5: Von der Straße aus (20 Minuten).** Streiche zuerst jede Freigabe, die du nicht begründen kannst. Miss dann über den Hotspot deines Telefons, wie in Abschnitt @von-draußen-ins-büro beschrieben, und zwar nur deine eigene Adresse. Zur Gegenprobe prüfst du von dort eine Website, zum Beispiel mit `nc -vz -w 3 www.openbsd.org 443`. Gelingt das, funktioniert dein Messplatz.
 
-**Schritt 6: Aufräumen.** Ändere das Passwort des internen WLANs, wenn mehr Menschen es kennen als dort arbeiten. Häng den Zettel mit den *Gastdaten* an die Pinnwand. Dort darf er hängen.
+**Schritt 6: Der Filter (20 Minuten, nur wenn du einen einsetzen darfst).** Richte den DNS-Filter für das Gastnetz oder für ein einzelnes Gerät ein. Prüfe eine gesperrte und eine gewöhnliche Adresse, vorher und nachher. Übe auch das Freigeben.
+
+**Schritt 7: Aufräumen.** Ändere das Passwort des internen WLANs, wenn mehr Menschen es kennen als dort arbeiten. Häng den Zettel mit den *Gastdaten* an die Pinnwand. Dort darf er hängen.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -204,6 +230,7 @@ Erwartet ist, dass alle Ports `filtered` sind. Jeder offene gehört zu einer Fre
 - Die eigentliche Sicherheit entsteht hinter dem Funk: getrennte Netze für Büro, Gäste und Geräte.
 - Gäste sollen auch einander nicht erreichen.
 - Am Router steht nur offen, was jemand geöffnet hat. Freigaben brauchen einen Grund und einen Namen.
+- Ein filternder Namensserver schützt alle Geräte auf einmal. Sein Protokoll enthält Daten über Menschen, das klärst du vorher.
 - Von draußen geht es durch einen Tunnel ins Büro, mit einem Zugang je Gerät.
 
 ### Kontrollfragen
@@ -227,7 +254,7 @@ Erwartet ist, dass alle Ports `filtered` sind. Jeder offene gehört zu einer Fre
 
 ### Neue Begriffe
 
-Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, SSID, Falscher Zugangspunkt, Portweiterleitung, UPnP. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Zugangspunkt, WPA2, WPA3, SAE, Geschützte Verwaltungsrahmen, SSID, Falscher Zugangspunkt, Portweiterleitung, UPnP, DNS-Filter, DNS over TLS. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -239,3 +266,6 @@ Bisher stand der Schutz *zwischen* den Netzen. Innerhalb des Büronetzes kann no
 2. Sophos: Hindsight #2, Block public-facing Remote Desktop Protocol (RDP), mit Zahlen aus dem Active Adversary Playbook 2021, <https://www.sophos.com/de-de/blog/hindsight-2-block-public-facing-remote-desktop-protocol-rdp>
 3. BSI: Tipps für sicheres mobiles Arbeiten, 14. April 2021, Abschnitt 7, <https://www.allianz-fuer-cybersicherheit.de/SharedDocs/Downloads/DE/BSI/Cyber-Sicherheit/Themen/empfehlung_home_office.pdf?__blob=publicationFile&v=9>
 4. FRITZ!: Was ist DS-Lite und wie funktioniert es?, Wissensdokument 1611, <https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/1611_Was-ist-DS-Lite-und-wie-funktioniert-es?market=de-de>
+5. DNS4EU: For Public, abgerufen am 28. Dezember 2026, <https://joindns4.eu/for-public>
+6. FRITZ!Box 6690 Cable, Hilfe: DNS-Server, abgerufen am 28. Dezember 2026, <https://service.avm.de/help/en/FRITZ-Box-6690-Cable/019p2/hilfe_internet_dnsserver>
+7. Apple: iCloud Private Relay Overview, Dezember 2021, <https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf>
