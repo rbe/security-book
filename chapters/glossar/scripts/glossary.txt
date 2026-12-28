@@ -7,12 +7,14 @@ dein-telefon|Bildschirmsperre|screen lock|Sperrt ein Gerät, bis Code, Finger od
 dein-telefon|Berechtigung|permission|Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen.
 dein-telefon|IMEI|International Mobile Equipment Identity|Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl.
 dein-telefon|Zurücksetzen|factory reset|Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten.
+dein-telefon|Werbefilter|DNS filter|Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können.
 fotos-weg|Datensicherung|backup|Zweite Fassung von Daten, die den Verlust der ersten übersteht.
 fotos-weg|Abgleich|synchronization|Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall.
 fotos-weg|Onlinespeicher|cloud storage|Speicherplatz bei einem Anbieter, erreichbar über das Internet.
 andere-wissen|Cookie|cookie|Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen.
 andere-wissen|Werbe-ID|advertising ID|Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen.
 andere-wissen|Auskunft|right of access|Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat.
+andere-wissen|Inhaltsblocker|content blocker|Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt.
 ist-passiert|Rückbuchung|chargeback|Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt.
 ist-passiert|Mail-Weiterleitung|mail forwarding|Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt.
 ist-passiert|Identitätsdiebstahl|identity theft|Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen.
@@ -132,6 +134,8 @@ hochschulnetz|802.1X|IEEE 802.1X|Anmeldung am Netz mit persönlichem Konto oder 
 hochschulnetz|RADIUS|Remote Authentication Dial-In User Service|Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt.
 wlan|SSID|service set identifier|Name, unter dem ein WLAN sichtbar ist.
 wlan|Falscher Zugangspunkt|evil twin|Fremdes WLAN, das den Namen eines bekannten Netzes trägt.
+wlan|DNS-Filter|DNS filter|Namensserver, der für Adressen auf einer Sperrliste keine Auskunft gibt.
+wlan|DNS over TLS|DNS over TLS (DoT)|Verschlüsselte Fragen an einen Namensserver. Unterwegs kann niemand sie lesen oder ändern.
 host-firewalls|Host-Firewall|host-based firewall|Firewall auf dem Rechner selbst. Schützt auch innerhalb einer Zone.
 systeme-haerten|nftables|nftables|Paketfilter des Linux-Kernels, gesteuert mit `nft`.
 host-firewalls|Profil|firewall profile|Satz von Regeln, der je nach verbundenem Netz gilt, etwa privat oder öffentlich.|everyday
@@ -274,6 +278,9 @@ haeufige-angriffe|Botnetz|botnet|Viele übernommene Geräte, die ein Angreifer g
 arbeitsplaetze|BYOD|bring your own device|Mitarbeitende benutzen ihr eigenes Gerät auch für die Arbeit.
 arbeitsplaetze|Arbeitsprofil|work profile|Getrennter Bereich auf einem Telefon für Apps und Daten der Arbeit.
 arbeitsplaetze|Geräteverwaltung|mobile device management (MDM)|Dienst, über den ein Betrieb Einstellungen auf Telefonen und Rechnern vorgibt und Arbeitsdaten aus der Ferne löscht.
+arbeitsplaetze|DANE|DNS-based Authentication of Named Entities|Eintrag im signierten DNS, der festlegt, welches Zertifikat ein Mailserver vorzeigen muss.
+arbeitsplaetze|MTA-STS|Mail Transfer Agent Strict Transport Security|Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden.
+arbeitsplaetze|DS-Eintrag|delegation signer|Fingerabdruck des Schlüssels einer signierten Domain, hinterlegt bei der übergeordneten Stelle.
 sicherung-buero|RAID|redundant array of independent disks|Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung.
 sicherung-buero|NAS|network attached storage|Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt.
 notfall|USV|uninterruptible power supply|Unterbrechungsfreie Stromversorgung: ein Akku, der Geräte bei einem Stromausfall einige Minuten weiterlaufen lässt.
@@ -287,6 +294,7 @@ buero-cloud|Gerätecode|device code|Code, mit dem man ein Gerät ohne Tastatur a
 buero-cloud|Gastkonto|guest account|Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter.
 buero-cloud|Data Act|Data Act|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
 buero-cloud|C5|Cloud Computing Compliance Criteria Catalogue|Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.
+buero-cloud|CLOUD Act|Clarifying Lawful Overseas Use of Data Act|US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen.
 fremde-eingaben|Eingabeprüfung|input validation|Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
 fremde-eingaben|Ausgabeumwandlung|output encoding|Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
 fremde-eingaben|Bereinigung|sanitization|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|everyday

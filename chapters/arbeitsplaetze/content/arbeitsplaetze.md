@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @kryptografie, @haeufige-angriffe und @host-firewalls. Für die Übung brauchst du einen Windows-Rechner oder Mac mit Administratorrechten und einen leeren USB-Stick.
 
-> **Zum Stand:** Die Befehle aus Abschnitt @windows-arbeitsplätze für Konten, Virenschutz und Messung liefen auf Windows 11 Enterprise (Build 26200), die für BitLocker dort auf einer virtuellen Platte anstelle des USB-Sticks, `winget upgrade` auf Windows Server 2025. Die Befehle für den Mac liefen auf macOS 26, mit Ausnahme von `fdesetup changerecovery`. Nicht ausprobiert sind die Geräteverwaltung für Telefone, die Geräteverschlüsselung in Windows Home, der Administratorschutz und die Office-Regel mit einem echten Makro. Diese Teile folgen der Dokumentation der Hersteller. Die DNS-Einträge in Abschnitt @e-mail-technik-und-eine-regel-für-menschen sind Beispiele und wurden nicht mit einem Mailserver ausprobiert.
+> **Zum Stand:** Die Befehle aus Abschnitt @windows-arbeitsplätze für Konten, Virenschutz und Messung liefen auf Windows 11 Enterprise (Build 26200), die für BitLocker dort auf einer virtuellen Platte anstelle des USB-Sticks, `winget upgrade` auf Windows Server 2025. Die Befehle für den Mac liefen auf macOS 26, mit Ausnahme von `fdesetup changerecovery`. Nicht ausprobiert sind die Geräteverwaltung für Telefone, die Geräteverschlüsselung in Windows Home, der Administratorschutz und die Office-Regel mit einem echten Makro. Diese Teile folgen der Dokumentation der Hersteller. Die DNS-Einträge in Abschnitt @e-mail-technik-und-eine-regel-für-menschen sind Beispiele und wurden nicht mit einem Mailserver ausprobiert. Das gilt auch für die Abfragen von DS und TLSA.
 
 > **Praxistipp:** Das Kapitel ist lang, weil ein Büro viele Türen hat. Lies zuerst die Abschnitte, bei denen du die Antwort für dein Büro nicht kennst.
 
@@ -337,6 +337,37 @@ DMARC wurde im Mai 2026 neu gefasst [12]. Ältere Anleitungen empfehlen, die Str
 
 > **Was das nicht verhindert.** Die Einträge schützen *deinen* Namen. Sie helfen nicht gegen eine ähnlich geschriebene Domain, gegen einen falschen Anzeigenamen vor einer fremden Adresse und nicht gegen eine Mail aus dem *echten*, aber übernommenen Postfach eines Lieferanten. Deshalb braucht es zusätzlich den nächsten Schritt.
 
+### Den Weg schützen: DNSSEC, DANE und MTA-STS
+
+SPF, DKIM und DMARC sagen, von *wem* eine Mail kommt. Ob unterwegs jemand mitliest, ist eine andere Frage. Mailserver verschlüsseln untereinander, wenn beide es anbieten. Wer dazwischensitzt, kann das Angebot aber herausstreichen, und dann reist die Mail offen weiter, ohne dass es jemand merkt. Drei Verfahren schließen die Lücke:
+
+| Verfahren | Was es tut | Was es braucht |
+|---|---|---|
+| **DNSSEC** | unterschreibt die Einträge deiner Domain, sodass ein prüfender Namensserver Fälschungen abweist | Hoster und Verwalter der Domain müssen es können |
+| **DANE** (DNS-based Authentication of Named Entities) | nennt im DNS den Fingerabdruck des Zertifikats, das der Mailserver vorzeigen muss. Verschlüsselt wird dann immer | DNSSEC, denn ein fälschbarer Fingerabdruck wäre wertlos |
+| **MTA-STS** (Mail Transfer Agent Strict Transport Security) | legt dieselbe Forderung auf eine Website | eine Website mit gültigem Zertifikat, kein DNSSEC |
+
+Das BSI verlangt von Mailanbietern DANE in beide Richtungen, dazu Berichte über gescheiterte Verschlüsselung (TLS reporting, TLSRPT). MTA-STS empfiehlt es nur [15].
+
+**Was davon deine Aufgabe ist.** Liegt eure Post bei einem Hoster, gehört der Eintrag für DANE zum Namen *seines* Mailservers. Du kannst ihn nur danach aussuchen. Deine eigene Domain signierst du dagegen selbst, meist mit einem Schalter in der Verwaltung namens *DNSSEC*. Der Hoster unterschreibt die Einträge, und bei der Vergabestelle, für .de ist das DENIC, wird der Fingerabdruck seines Schlüssels hinterlegt, der **DS-Eintrag** (delegation signer). Liegen Domain und Namensserver bei zwei Firmen, trägst du ihn von Hand hinüber.
+
+> **Vorsicht:** Bevor du mit einer signierten Domain zu einem anderen Hoster umziehst, schalte DNSSEC beim alten ab und warte, bis der DS-Eintrag verschwunden und seine Gültigkeit abgelaufen ist, sicherheitshalber zwei Tage. Zeigt er noch auf den alten Schlüssel, ist die Domain für alle weg, deren Namensserver prüft. Website und Post fallen dann gleichzeitig aus.
+
+Nachsehen kannst du alles von außen. Den Namen des Mailservers aus der ersten Antwort setzt du in die letzte Zeile ein:
+
+```console
+$ dig +short MX buero.example
+10 mail.hoster.example.
+$ dig +short DS buero.example
+$ dig +short TLSA _25._tcp.mail.hoster.example
+```
+
+Kommt auf die zweite Frage nichts zurück, ist die Domain nicht signiert. Kommt auf die dritte nichts, gibt es kein DANE. Eine gute Antwort beginnt mit `3 1 1`: Es zählt genau dieser Schlüssel, verglichen mit SHA-256 [17]. Zur Gegenprobe fragst du dasselbe für einen Anbieter ab, bei dem der E-Mail-Checker des BSI alles als erfüllt meldet [16].
+
+Betreibst du den Mailserver selbst, kommt der neue Fingerabdruck *vor* dem neuen Schlüssel ins DNS, und der alte bleibt so lange daneben stehen [17]. Andersherum weisen genau die Absender eure Post ab, die es besonders richtig machen.
+
+> **Was das nicht verhindert.** Geschützt ist die Leitung. Beide Anbieter lesen weiterhin mit, wenn sie wollen. Dagegen hilft nur Verschlüsselung von Ende zu Ende (Kapitel @kryptografie).
+
 ### Die Rückrufregel
 
 Diese Maßnahme kostet nichts, passt auf eine halbe Seite und braucht nur eine Unterschrift:
@@ -415,7 +446,7 @@ Geh jede Zeile mit fünf Fragen durch:
 
 **Teil C: Das fremde Projekt (20 Minuten).** Fülle die Tabelle aus Abschnitt @gemeinsame-laufwerke-ein-projekt-nicht-alle für einen Ordner aus, den du eigentlich nur lesen solltest. Benutze eine Testdatei, die niemand vermisst.
 
-**Teil D: Die eigene Post (30 Minuten).** Frage SPF und DMARC für deine Domain und für zwei Geschäftspartner ab. Schreibe dann die Rückrufregel für dein Büro oder deinen Verein und lass sie unterschreiben.
+**Teil D: Die eigene Post (30 Minuten).** Frage SPF, DMARC, DS und TLSA für deine Domain und für zwei Geschäftspartner ab. Schreibe dann die Rückrufregel für dein Büro oder deinen Verein und lass sie unterschreiben.
 
 **Teil E: Die Konten draußen (30 Minuten).** Fülle die Tabelle aus Abschnitt @konten-außerhalb-des-hauses für deine eigene Domain und dein wichtigstes Postfach aus. Probiere bei einem der beiden den Weg zurück wirklich aus.
 
@@ -428,7 +459,7 @@ Geh jede Zeile mit fünf Fragen durch:
 
 **Teil C:** Kannst du die Datei ändern, obwohl du nicht zum Projekt gehörst, sind die Rechte an „Jeder“ oder an die ganze Firma vergeben. Kannst du sie nicht einmal in *deinem* Projekt ändern, fehlt die Gegenprobe, und du hast nichts bewiesen.
 
-**Teil D:** Antwortet `dig` bei `_dmarc` gar nicht, gibt es keinen Eintrag, und jeder kann den Namen missbrauchen. Steht dort `p=none`, wird bisher nur beobachtet. Das ist ein guter Anfang, aber noch kein Schutz. Ein `~all` im SPF-Eintrag stuft fremde Server als verdächtig ein, ein `-all` als unzulässig.
+**Teil D:** Antwortet `dig` bei `_dmarc` gar nicht, gibt es keinen Eintrag, und jeder kann den Namen missbrauchen. Steht dort `p=none`, wird bisher nur beobachtet. Das ist ein guter Anfang, aber noch kein Schutz. Ein `~all` im SPF-Eintrag stuft fremde Server als verdächtig ein, ein `-all` als unzulässig. Bei DS und TLSA ist Schweigen der Normalfall. Notiere es als Frage an den Hoster.
 
 **Teil E:** Ein häufiger Fund: Das Konto der Domain gehört einer Person, die ihr nicht mehr erreicht. Dann beginnt der Umzug des Vertrags heute, denn er kann Wochen dauern.
 
@@ -450,7 +481,7 @@ Geh jede Zeile mit fünf Fragen durch:
 - An Arbeitsplätzen zählen vier Dinge: keine Administratorrechte im Alltag, ein *geprüfter* Virenschutz, eine verschlüsselte Platte mit Schlüssel an anderem Ort, kein lokales Passwort zweimal.
 - Auf Telefonen gehören Büro und Privates in getrennte Bereiche. Beim Verlust zuerst die Sitzungen beenden, dann das Gerät löschen.
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
-- SPF, DKIM und DMARC schützen den eigenen Namen, die Rückrufregel schützt das Geld.
+- SPF, DKIM und DMARC schützen den eigenen Namen, DNSSEC und DANE den Weg der Mail, die Rückrufregel schützt das Geld.
 - Geübt wird kurz und oft, mit echten Fällen. Mehr Meldungen sind ein gutes Zeichen.
 - Die Konten für Domain, Post und Anschluss gehören dem Büro, haben einen zweiten Faktor und einen geprüften Weg zurück.
 
@@ -475,7 +506,7 @@ Geh jede Zeile mit fünf Fragen durch:
 
 ### Neue Begriffe
 
-Chef-Betrug, SPF, DKIM, DMARC, BYOD, Arbeitsprofil, Geräteverwaltung. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Chef-Betrug, SPF, DKIM, DMARC, BYOD, Arbeitsprofil, Geräteverwaltung, DANE, MTA-STS, DS-Eintrag. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -497,3 +528,6 @@ Jeder Schritt in diesem Kapitel macht einen Schaden kleiner oder seltener. Irgen
 12. IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
 13. Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
 14. BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
+15. BSI: TR-03108 Secure Email Transport, Version 2.0, 1. Juni 2023, Abschnitte 4.1.5 bis 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
+16. BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
+17. CaptainDNS: DANE/TLSA, die Komplettanleitung, abgerufen am 28. Dezember 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>

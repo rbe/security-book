@@ -16,14 +16,14 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 
 | Nr. | Thema | Stand | Vorschlag für den Platz |
 |---|---|---|---|
-| 1 | [DNSSEC](#1-dnssec-antworten-mit-unterschrift) | ausgearbeitet | Teil III: `@pf-einrichten`; Teil II: Abschnitt über E-Mail in `@arbeitsplaetze` |
-| 2 | [Filter gegen Werbung und Tracking](#2-filter-gegen-werbung-und-tracking) | ausgearbeitet | Teil I: `@dein-telefon` und `@andere-wissen`; Teil II: `@wlan`; Teil III: `@pf-einrichten` |
-| 3 | [E-Mail: Anbieter und Transport](#3-e-mail-anbieter-und-transport) | ausgearbeitet | Teil I: `@andere-wissen`; Teil II: `@buero-cloud` und Abschnitt über E-Mail in `@arbeitsplaetze` |
-| 4 | [Alternativen aus der EU](#4-alternativen-aus-der-eu) | ausgearbeitet | Teil II: `@buero-cloud`; Teil I: `@andere-wissen` |
+| 1 | DNSSEC | im Buch | `@pf-einrichten`, `@arbeitsplaetze` und `@reagieren` |
+| 2 | Filter gegen Werbung und Tracking | im Buch | `@dein-telefon`, `@andere-wissen`, `@wlan` und `@pf-einrichten` |
+| 3 | E-Mail: Anbieter und Transport | im Buch | `@andere-wissen`, `@buero-cloud` und `@arbeitsplaetze` |
+| 4 | Alternativen aus der EU | im Buch | `@buero-cloud` und `@andere-wissen` |
 | 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: neues Kapitel mit Nr. 7, sonst `@owasp` |
 | 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
 | 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@fremde-eingaben`, zusammen mit Nr. 5 |
-| 8 | [Zonen: Wer darf die Verbindung beginnen?](#8-zonen-wer-darf-die-verbindung-beginnen) | ausgearbeitet | Teil III: `@firewalls-planen` und `@ueberwachen` |
+| 8 | Zonen: Wer darf die Verbindung beginnen? | im Buch | `@firewalls-planen`, Verweise in `@ueberwachen` und `@hochschulnetz` |
 | 9 | [Physische Sicherheit](#9-türen-schränke-besucher-physische-sicherheit) | ausgearbeitet | Teil II: neues Kapitel nach `@arbeitsplaetze` |
 | 10 | [Dienstleister und Fernwartung](#10-dienstleister-und-fernwartung) | ausgearbeitet | Teil II: neues Kapitel; Teil III: `@vpn` |
 | 11 | [Container und Virtualisierung](#11-container-und-virtualisierung-sicher-betreiben) | ausgearbeitet | Teil III: `@systeme-haerten` |
@@ -31,11 +31,11 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 13 | [Das System unter der Firewall](#13-das-system-unter-der-firewall-was-openbsd-mitbringt-und-linux-dir-überlässt) | ausgearbeitet | Teil III: `@pf-einrichten` und `@systeme-haerten` |
 | 14 | [Online verkaufen, ohne dass der Shop die Kunden kennt](#14-online-verkaufen-ohne-dass-der-shop-die-kunden-kennt) | ausgearbeitet | Teil III: neues Kapitel nach dem Webproxy (Nr. 5 und 7) |
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
-| 16 | [Netzzonen planen](#16-netzzonen-planen-was-trennen-und-warum) | ausgearbeitet | Teil III: `@firewalls-planen`, direkt vor Nr. 8; Teil II: `@wlan` |
+| 16 | Netzzonen planen | im Buch | `@firewalls-planen` und `@wlan` |
 
-Die Plätze sind Vorschläge und noch nicht entschieden. Der Abschnitt über E-Mail heißt „E-Mail: Technik und eine Regel für Menschen“.
+Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen: Kubernetes mit einem kleinen Cluster im Labor (Nr. 6), Besucher und Dienstleister (Nr. 9 und 10), Dienste und Container einsperren (Nr. 11 und 13), der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
 
-**Reihenfolge, falls alles ins Buch kommt:** zuerst 1, weil 2 und 3 darauf aufbauen. Dann 3 und 4 zusammen in `@buero-cloud`, denn dort geht es ohnehin um die Wahl des Anbieters. 5 und 7 gehören zusammen. 2 und 6 gehen jederzeit. 16 und 8 gehören zusammen, 16 zuerst: Erst stehen die Zonen fest, dann die Richtung. Danach 9, 10 und 11. 12 und 13 gehören zusammen: erst 13, weil es erklärt, was Alpine und Debian in 12 fehlt. 14 kommt nach 6, 7 und 8, denn es baut auf ihnen auf.
+**Reihenfolge:** 6, dann 9 und 10, 11 und 13, 5 und 7, 12, 14, zuletzt der Eingang.
 
 ## Eingang
 
@@ -47,347 +47,13 @@ Aus dem Vergleich mit den Katalogen des BSI vom 27. Dezember 2026. Die ersten f�
 - **Arbeiten zu Hause und auf Reisen, fremde USB-Sticks.** Mithören, Mitlesen, Papier unterwegs, Grenzkontrollen, der gefundene Stick. Platz: `@arbeitsplaetze`.
 - **Telefonieren über das Internet (VoIP).** Eigenes Netz für Telefone, Zugangsdaten der Anlage, teure Anrufe auf fremde Rechnung. Platz: `@wlan` oder `@hochschulnetz`.
 
-Diese fünf wurden am 24. Dezember 2026 bewusst weggelassen. Als Nachschlagewerk könnte das Buch einen kleinen Teil davon brauchen. **Noch nicht entschieden:**
+Diese fünf wurden am 24. Dezember 2026 zuerst weggelassen. Seit dem 28. Dezember kommen auch sie ins Buch, jeweils kurz:
 
 - **Sicher programmieren,** nur ein kurzes Kapitel für eigene Skripte: Geheimnisse, fremde Bausteine, Updates. Der Umgang mit fremden Eingaben steht schon in `@fremde-eingaben`.
 - **Rollen und eine Leitlinie auf einer Seite:** Wer ist für Sicherheit zuständig, und was hat die Leitung beschlossen? Ohne Zertifizierung.
 - **Gemietete Server in der Cloud:** Firewallregeln und Rechte beim Anbieter. `@buero-cloud` behandelt nur fertige Dienste.
 - **Köder (honeypots):** ein Konto oder eine Adresse, die niemand benutzt. Jeder Zugriff ist ein Alarm.
 - **Industrie- und Gebäudetechnik (OT),** eine Seite: warum sie anders ist und in eine eigene Zone gehört.
-
----
-
-## 1. DNSSEC: Antworten mit Unterschrift
-
-*Nachgesehen am 25. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@haeufige-angriffe` erklärt DNSSEC in zwei Sätzen: Signaturen im DNS, und beide Seiten müssen es eingerichtet haben. In `@pf-einrichten` läuft `unbound` als Namensserver, aber DNSSEC kommt dort nicht vor. Es fehlt, wie man prüft, ob der eigene Namensserver Signaturen prüft, und wie man die eigene Domain signiert.
-
-### Kern
-
-DNSSEC (DNS Security Extensions) hat zwei Seiten, die unabhängig voneinander arbeiten:
-
-| Seite | Wer | Was zu tun ist |
-|---|---|---|
-| **Signieren** (signing) | Inhaber der Domain, meist über den Hoster | Zone signieren, Fingerabdruck des Schlüssels als DS-Eintrag (delegation signer) bei der Vergabestelle hinterlegen |
-| **Prüfen** (validation) | Namensserver, den die Geräte fragen | Signaturen von der Wurzel (root) bis zur Domain nachrechnen, bei einem Fehler nichts ausliefern |
-
-Was DNSSEC **nicht** leistet, gehört gleich daneben:
-
-- Es verschlüsselt nichts. Wer mitliest, sieht weiterhin jede Frage. Dagegen helfen DNS over TLS (DoT) und DNS over HTTPS (DoH), die wiederum nur die Leitung schützen und nicht die Echtheit des Eintrags.
-- Es sagt nichts darüber, ob eine Seite harmlos ist. Auch eine Phishing-Domain lässt sich signieren.
-- Prüft nur der Namensserver des Anbieters, muss das Gerät ihm und dem Weg dorthin glauben.
-
-**Verbreitung.** Von 8,2 Millionen gemessenen .de-Domains hatten im Oktober 2026 rund 3,6 Prozent einen DS-Eintrag [1]. Das ist die Zählung eines Einzelnen und sagt nicht, ob die Signaturen gültig sind. DENIC selbst nennt in den geöffneten Berichten keine Zahl. Weltweit prüfen nach Messungen von APNIC rund 40 Prozent der Nutzer [2].
-
-**Die Geschichte dazu: der 5. Mai 2026.** DENIC wechselte planmäßig einen Schlüssel der Zone .de. Durch einen Programmfehler entstand für jedes der drei Sicherheitsmodule ein eigenes Schlüsselpaar, veröffentlicht wurde aber nur eines davon. Nur etwa ein Drittel der Signaturen passte [3]. Prüfende Namensserver taten, was sie sollen, und lieferten nichts aus. Das traf auch Domains **ohne** DNSSEC, weil die Nachweise der Zone .de selbst nicht mehr stimmten. Wer nicht prüfte, merkte nichts. Der Fehler dauerte etwa drei Stunden. Cloudflare schaltete die Prüfung für .de zeitweise ab [4]. Das Testsystem hatte nur ein Sicherheitsmodul, deshalb war der Fehler vorher nie aufgefallen [3].
-
-Daraus lassen sich drei Dinge zeigen: DNSSEC kann selbst zum Ausfall führen, ein Test muss dem Betrieb ähneln, und eine Ausnahme von der Prüfung (negative trust anchor) braucht ein Ablaufdatum.
-
-**Der Wurzelschlüssel** wurde am 11. Oktober 2026 gewechselt, ohne größeren Ausfall [2]. Ein eigener Namensserver muss den neuen Schlüssel kennen. `unbound` lernt ihn mit `auto-trust-anchor-file` selbst, wenn es regelmäßig läuft. Eine Laborvorlage, die ein Jahr ausgeschaltet war, ist der Fall, den man ausprobieren sollte.
-
-### Platz im Buch
-
-- **`@pf-einrichten`**, bei „Adressen vergeben und Namen auflösen“: prüfen, ob `unbound` prüft. In der eingesehenen `unbound.conf` von OpenBSD ist `auto-trust-anchor-file` bereits aktiv [5].
-- **Abschnitt über E-Mail** (`@arbeitsplaetze`): die eigene Domain signieren, als Voraussetzung für DANE (siehe Nr. 3).
-- **`@haeufige-angriffe`**: nur ein Verweis nach vorn. Die kurze Erklärung dort genügt.
-- **`@reagieren`**: der 5. Mai als Beispiel für eine Störung, die nach Angriff aussieht und keiner ist.
-
-### Übung und Nachweis
-
-| Prüfung | Erwartet |
-|---|---|
-| `dig fail01.dnssec.works` | `SERVFAIL`, denn die Signatur ist absichtlich falsch [6] |
-| `dig +ad dnssec.works` | `NOERROR` mit dem Kennzeichen `ad` (authentic data) [6] |
-| Gegenprobe: die erste Frage mit `+cd` (checking disabled) | eine Adresse. Der Server ist also erreichbar, nur die Prüfung schlägt an |
-
-Das Labor hat keinen Weg ins Internet. Dort braucht es eine eigene kleine Zone. Das geht: Mit BIND 9.18 als Server und `unbound` 1.19 als prüfendem Namensserver wurde eine nachträglich veränderte Adresse mit `SERVFAIL` abgewiesen, während der direkte Weg die falsche Adresse lieferte (ausprobiert am 25. Dezember 2026 auf Ubuntu 24.04).
-
-### Offen
-
-- Alle Befehle auf OpenBSD 8.0 ausführen und die `unbound.conf` dieser Version nachsehen. Eingesehen wurde nur eine Kopie ohne sichere Versionsangabe.
-- Die drei Abfragen gegen `dnssec.works` sind nicht gelaufen. `+cd` ist eine eigene Ergänzung.
-- Wie verhält sich ein Router wie die FRITZ!Box? Der Hersteller beschreibt für FRITZ!OS 7.56/57 einen Fehler, bei dem DNSSEC im Heimnetz nicht funktionierte [7]. Der Stand heute ist nicht geprüft.
-
-### Quellen
-
-1. Christopher Helm: DNSSEC bei .de-Domains, 1. November 2026, <https://christopher-helm.com/dnssec-de-domains/>
-2. APNIC: Rolling the root key: What happened?, 21. Oktober 2026, <https://blog.apnic.net/2026/10/21/rolling-the-root-key-what-happened/>
-3. DENIC: Final Report: DNS Outage of 5 May 2026, 11. Juni 2026, <https://blog.denic.de/en/final-report-dns-outage-of-5-may-2026/>
-4. Cloudflare: When DNSSEC goes wrong, <https://blog.cloudflare.com/de-tld-outage-dnssec/>
-5. OpenBSD: `etc/unbound.conf`, Kopie des Quelltexts, <https://grok.dragonflybsd.org/xref/openbsd/etc/unbound.conf?a=true>
-6. Pi-hole: unbound, Abschnitt zum Testen, <https://docs.pi-hole.net/guides/dns/unbound/>
-7. FRITZ!: Local DNSSEC cannot be used via the FRITZ!Box, <https://en.fritz.com/service/knowledge-base/dok/FRITZ-Box-6890-LTE/3757_Local-DNSSEC-cannot-be-used-via-the-FRITZ-Box>
-
----
-
-## 2. Filter gegen Werbung und Tracking
-
-*Nachgesehen am 25. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@andere-wissen` behandelt Cookies und Werbe-ID. `@pf-einrichten` lenkt alle DNS-Fragen über den eigenen Server und warnt, dass Browser ihn mit DoH umgehen. Filter gegen Tracking kommen nicht vor.
-
-### Kern
-
-#### Fünf Schilde, die leicht verwechselt werden
-
-| Schild | Wo es ansetzt | Sieht | Stärke | Grenze |
-|---|---|---|---|---|
-| **DNS-Filter** (AdGuard DNS, NextDNS, DNS4EU, AdGuard Home, Pi-hole) | beantwortet die Frage nach dem Namen einer Tracking-Firma mit „gibt es nicht“ oder `0.0.0.0` | nur Namen, keine Inhalte | wirkt in allen Apps, auch am Fernseher | kommt Werbung vom selben Namen wie der Inhalt, bleibt sie |
-| **Filter im Browser** (uBlock Origin) | entfernt Anfragen und Elemente einer Seite | die ganze Seite | am genauesten | wirkt nur in diesem Browser |
-| **Filternder Proxy** (AdGuard-App mit HTTPS-Filterung) | bricht die Verschlüsselung auf dem eigenen Gerät auf und verändert den Inhalt | alles, auch Passwörter | filtert, was DNS nicht trennen kann | eigenes Stammzertifikat, siehe unten |
-| **Schutz im Betriebssystem** | entzieht Apps die Werbe-ID | nichts | ein Schalter, keine fremde Firma | hindert Apps nicht am Senden |
-| **Versteckte Adresse** (VPN, iCloud Privat-Relay) | verbirgt die IP-Adresse vor der Website | je nach Dienst | hilft gegen Wiedererkennen an der Adresse | filtert von sich aus keine Tracker |
-
-Der DNS-Filter ist **kein Proxy**: Er sitzt nicht in der Verbindung, er gibt nur eine andere Auskunft. Deshalb kann er auch nichts Verschlüsseltes lesen. Der Proxy kann mehr und braucht dafür mehr Vertrauen: Er installiert ein eigenes Stammzertifikat, und der Browser sieht dessen Zertifikat statt des echten. Banken nimmt AdGuard ab Werk aus. Ab Android 7 vertrauen Apps einem solchen Zertifikat nur, wenn ihr Entwickler es erlaubt [1]. **Empfehlung für das Buch:** den DNS-Filter und den Browser-Filter als Anleitung, den Proxy nur erklären. `@kryptografie` lehrt, wie man ein Zertifikat beurteilt. Mit dem Proxy sieht der Leser dort immer nur das von AdGuard.
-
-**Was der DNS-Filter übersieht:**
-
-- Apps und Browser mit eigenem DoH-Server fragen an ihm vorbei.
-- **CNAME-Tarnung** (CNAME cloaking): Die Tracking-Firma versteckt sich hinter einem Namen der besuchten Website. 2020 nutzten das rund 10 Prozent der 10.000 meistbesuchten Websites. uBlock Origin löst solche Ketten in Firefox auf, in Chrome fehlt dafür die Schnittstelle [2]. Ein DNS-Filter muss dafür die ganze Kette prüfen, nicht nur den gefragten Namen.
-- Zu strenge Listen sperren auch Gewolltes. Eine Anleitung braucht den Weg, einen Namen wieder freizugeben.
-
-#### DNS-Filter und DNSSEC vertragen sich nur in einer Richtung
-
-Eine geänderte Antwort ist aus Sicht von DNSSEC eine Fälschung. Es kommt darauf an, **wer** prüft:
-
-- **Erst prüfen, dann filtern:** Der filternde Namensserver prüft die Signaturen selbst und sperrt danach. Das funktioniert.
-- **Dahinter noch einmal prüfen:** Ein zweiter Namensserver oder ein prüfendes Gerät dahinter verwirft die gesperrte Antwort, wenn die Domain signiert ist.
-
-Ausprobiert am 25. Dezember 2026 mit einer signierten Testzone und zwei `unbound` hintereinander, der erste filtert:
-
-| Name | Antwort des Filters | Antwort des prüfenden Servers dahinter |
-|---|---|---|
-| nicht gesperrt | `NOERROR`, `ad` | `NOERROR`, `ad` |
-| gesperrt | `NXDOMAIN` | `SERVFAIL`, Hinweis „RRSIGs Missing“ |
-
-Gesperrt bleibt der Name so oder so, aber die Fehlermeldung führt in die Irre, und ein Gerät mit zweitem Namensserver fragt womöglich dort weiter. Der Gründer von NextDNS rät deshalb, die Prüfung auf der eigenen Seite abzuschalten, weil NextDNS schon prüft (Stand 2021) [3]. Damit vertraut man dem Dienst zweimal: beim Prüfen und beim Filtern. Für ehrliche Filter gibt es Fehlercodes: 15 *Blocked*, 16 *Censored*, 17 *Filtered* [4].
-
-Bei AdGuard Home ist Vorsicht nötig: Die Einstellung `enable_dnssec` setzt laut Handbuch nur das Kennzeichen, mit dem der Server Signaturen anfordert [5]. Dass AdGuard Home selbst prüft, steht dort nicht. Ein prüfender Namensserver wie `unbound` gehört dann dahinter, also zwischen Filter und Internet.
-
-#### Dienste im Vergleich
-
-| Dienst | Sitz | Filtert Werbung und Tracking | Kosten | Was protokolliert wird |
-|---|---|---|---|---|
-| **DNS4EU** (Whalebone) | Brünn, Tschechien | ja, in der Variante `noads` | frei, nur für Privatleute | IP-Adresse wird vor dem Protokollieren anonymisiert [6] |
-| **dnsforge** | Deutschland | ja | frei | nicht geprüft [7] |
-| **AdGuard DNS** | Limassol, Zypern | ja | öffentliche Server frei, eigenes Profil kostet | öffentlich: Statistik und die Namen der letzten 24 Stunden ohne Bezug zum Nutzer; eigenes Profil: Verlauf, abschaltbar; Server in Frankfurt [8] |
-| **NextDNS** | NextDNS Inc.; Land steht nicht in der Datenschutzerklärung | ja, einzeln einstellbar | 300.000 Fragen im Monat frei, danach **ohne Filter**; sonst 1,99 US-Dollar im Monat | nur was der Nutzer einschaltet; Ort und Dauer wählbar [9][10] |
-| **Quad9** | Zürich, Schweiz | **nein**, nur Schadsoftware und Phishing | frei | nicht geprüft [11] |
-| **AdGuard Home, Pi-hole** | im eigenen Netz | ja | frei, braucht ein Gerät im Dauerbetrieb | alles, aber bei dir |
-
-Mullvad hat seinen öffentlichen DNS-Dienst mit Werbefilter zum 2. November 2026 eingestellt und verweist auf Quad9 [12]. Viele ältere Anleitungen nennen ihn noch, und wer der Empfehlung folgt, hat danach keinen Werbefilter mehr.
-
-DNS4EU schließt Organisationen vom freien Dienst aus und nennt als Grund die Begrenzung der Anfragen [6]. Für das Büro bleiben ein bezahlter Dienst oder ein eigener Server.
-
-#### Auf dem Telefon
-
-| | Android | iPhone |
-|---|---|---|
-| **DNS-Filter für alle Netze** | ab Android 9 eingebaut: *Privates DNS*, dort den **Namen** des Dienstes eintragen, etwa `noads.joindns4.eu` | kein Feld dafür; nötig ist ein Profil oder eine App. Ein von Hand installiertes Profil gilt auch im Mobilfunk [13] |
-| **Wenn der Dienst ausfällt** | kein Internet, denn Android weicht nicht aus [14] | je nach Profil |
-| **Filter im Browser** | Firefox mit uBlock Origin | Safari mit uBlock Origin Lite, seit August 2025 [15] |
-| **Werbe-ID** | löschen (steht in `@andere-wissen`) | Tracking verbieten (steht in `@andere-wissen`) |
-| **IP-Adresse verbergen** | VPN | VPN oder iCloud Privat-Relay (kostenpflichtig, gilt für Safari und unverschlüsselte Verbindungen aus Apps) [16] |
-
-- Das DNS-Feld in den WLAN-Einstellungen des iPhones gilt nur für dieses WLAN, unterwegs also nicht.
-- Ein DNS-Profil und Privat-Relay arbeiten zusammen: Safari fragt dann den Server aus dem Profil [16].
-- Für Teil I passt nur das eingebaute *Private DNS* und die Browser-Erweiterung. Jeder Schritt braucht den Rückweg: Feld wieder auf *Automatisch*. In fremden Netzen, etwa im Hotel, kann der Filterdienst gesperrt sein, und dann steht jemand ohne Internet da.
-
-#### Im Büro
-
-- Das Protokoll eines DNS-Filters zeigt, welcher Rechner wann welche Seite aufgerufen hat. Das sind personenbezogene Daten, und Beschäftigte lassen sich damit überwachen. Vor dem Einschalten gehört die Frage nach `@datenschutz`: Zweck, kurze Löschfrist, Information, und falls vorhanden der Betriebsrat.
-- Ein fremder Filterdienst ist wahrscheinlich ein Auftragsverarbeiter. Dann braucht es einen Vertrag.
-- Ein Netz kann Privat-Relay abschalten, indem sein Namensserver `mask.icloud.com` und `mask-h2.icloud.com` verneint [16]. Das iPhone meldet es dem Nutzer.
-
-### Platz im Buch
-
-- **`@dein-telefon`**, neuer Abschnitt nach „Apps: Wer darf was?“: Mira stellt *Privates DNS* ein, und die Wetter-App hat plötzlich leere Rechtecke.
-- **`@andere-wissen`**, bei „Was nebenbei entsteht“: der Filter im Browser.
-- **`@wlan`**: Namensserver mit Filter im Router. Die FRITZ!Box kann DoT, weicht ab Werk aber auf unverschlüsselte Fragen aus, wenn der Dienst ausfällt [17]. Das Gastnetz kommt zuerst dran.
-- **`@pf-einrichten`**: Sperrliste in `unbound`, dazu die Regel, dass Port 53 nur zur Firewall offen ist. Port 853 (DoT) ist durch die Regeln dort schon gesperrt, DoH über Port 443 nicht. Ein Telefon mit *Privatem DNS* hat in diesem Netz also kein Internet.
-
-### Übung und Nachweis
-
-1. Eine Domain aus der Sperrliste und eine harmlose aufrufen. Erwartet: die erste scheitert, die zweite geht.
-2. Dasselbe im Mobilfunk. Damit zeigt sich, ob der Schutz am Telefon hängt oder am Router.
-3. Gegenprobe: Filter ausschalten, die erste Domain muss jetzt gehen.
-4. In Teil III: `dig` gegen den Filter und gegen einen prüfenden Server dahinter, wie in der Tabelle oben.
-
-### Offen
-
-- Kein Dienst und kein Telefon wurde ausprobiert. Menünamen auf aktuellen Geräten nachsehen, dazu das Verhalten von *Privatem DNS* an der Anmeldeseite eines Hotels.
-- Preise des eigenen AdGuard-DNS-Profils, Protokolle von dnsforge und Quad9.
-- Ob AdGuard Home und Pi-hole CNAME-Ketten prüfen, in deren Handbüchern nachsehen.
-- Entscheidung: Nennt Teil I einen bestimmten Dienst? **Vorschlag:** ja, DNS4EU als Beispiel, weil es in der EU sitzt, nichts kostet und kein Konto braucht.
-
-### Quellen
-
-1. AdGuard: Was ist HTTPS-Filterung?, <https://adguard.com/kb/de/general/https-filtering/what-is-https-filtering/>
-2. Dimova u. a.: The CNAME of the Game, PoPETs 2021, <https://petsymposium.org/popets/2021/popets-2021-0053.pdf>
-3. NextDNS-Forum: DNSSEC and blocked domains, 2021, <https://help.nextdns.io/t/q6hznag/dnssec-and-blocked-domains>
-4. IETF: RFC 8914, Extended DNS Errors, <https://rfc-editor.org/rfc/rfc8914.html>
-5. AdGuard Home: Configuration, <https://adguard-dns.io/kb/da/adguard-home/configuration/>
-6. DNS4EU: For Public, <https://joindns4.eu/for-public>
-7. European Alternatives: Öffentliche DNS-Resolver, <https://european-alternatives.eu/de/kategorie/oeffentlicher-dns-resolver>
-8. AdGuard DNS: Privacy Policy, <https://adguard-dns.io/privacy.html>
-9. NextDNS: Privacy, <https://nextdns.io/privacy>
-10. NextDNS: Pricing, <https://nextdns.io/pricing>
-11. Quad9: FAQ, <https://quad9.net/faq/>
-12. Mullvad: Shutting down our public encrypted DNS servers, 3. September 2026, <https://mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead>
-13. Apple: DNSSettings, <https://developer.apple.com/documentation/devicemanagement/dnssettings.md>
-14. Google: DNS over TLS support in Android P, 2018, <https://security.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html>
-15. gHacks: uBlock Origin vs AdGuard, <https://www.ghacks.net/ublock-origin-vs-adguard/>
-16. Apple: iCloud Private Relay Overview, Dezember 2021, <https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf>
-17. FRITZ!Box 6690 Cable, Hilfe: DNS-Server, <https://service.avm.de/help/en/FRITZ-Box-6690-Cable/019p2/hilfe_internet_dnsserver>
-
----
-
-## 3. E-Mail: Anbieter und Transport
-
-*Nachgesehen am 25. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@eilige-mail` behandelt Phishing, `@arbeitsplaetze` SPF, DKIM und DMARC, `@kryptografie` OpenPGP und S/MIME. Es fehlt, wie man einen Anbieter auswählt, wie Mails zwischen den Anbietern geschützt sind (DANE, MTA-STS) und was „verschlüsselt“ bei einem Postfach heißt.
-
-### Kern
-
-#### Drei Stellen, an denen „verschlüsselt“ etwas anderes bedeutet
-
-| Stelle | Schützt vor | Schützt nicht vor |
-|---|---|---|
-| **Transport** (TLS, abgesichert mit DANE oder MTA-STS) | Mitlesen auf der Leitung | dem Anbieter auf beiden Seiten |
-| **Postfach** (Verschlüsselung beim Anbieter, Eingangsverschlüsselung) | Diebstahl der gespeicherten Mails | der Kopie, die bei der Gegenseite liegt |
-| **Ende zu Ende** (OpenPGP, S/MIME, innerhalb von Tuta oder Proton) | beiden Anbietern | Empfänger, Uhrzeit und meist Betreff bleiben sichtbar |
-
-**DANE und MTA-STS.** Server verschlüsseln untereinander ohne weitere Absprache nur, wenn beide es anbieten. Ein Angreifer dazwischen kann das Angebot unterdrücken. Zwei Verfahren machen TLS verbindlich:
-
-- **DANE** legt den Fingerabdruck des Zertifikats ins DNS und braucht deshalb DNSSEC. Die Richtlinie BSI TR-03108, Version 2.0, verlangt DANE in beide Richtungen, dazu Berichte über Fehler (TLSRPT) [1].
-- **MTA-STS** legt die Regel auf eine Website und kommt ohne DNSSEC aus. In derselben Richtlinie ist es nur empfohlen, weil es die Gegenseite nicht verlässlicher erkennt [1].
-
-#### Anbieter im Vergleich
-
-Das BSI prüft Anbieter nach sieben Kriterien (SPF, DKIM, DMARC, DNSSEC, DANE, TLS 1.2, TLS 1.3). Stand der Ergebnisse ist der 18. Juni 2026 [2]:
-
-| Anbieter | Sitz | BSI | Preis im Monat | Eigene Domain | Besonderheit |
-|---|---|---|---|---|---|
-| **Posteo** | Deutschland | 7/7, nach TR-03108 zertifiziert | 1 € | **nein** | Anmeldung ohne persönliche Daten, Postfach und Eingang verschlüsselbar [3][4] |
-| **mailbox** (früher mailbox.org) | Deutschland | 7/7, IT-Sicherheitskennzeichen | 1 €, 3 € oder 9 € bei Jahreszahlung | ab 3 € | PGP im Browser, Kalender und Speicher [5] |
-| **Tuta** | Deutschland | 7/7 | frei, 3 € oder 8 € bei Jahreszahlung | ab 3 € | verschlüsselt auch den Betreff; **kein IMAP**, nur eigene Apps [6][7] |
-| **mail.de** | Deutschland | 7/7, IT-Sicherheitskennzeichen | nicht geprüft | nicht geprüft | |
-| **Proton Mail** | Schweiz | 7/7 | nicht geprüft | nicht geprüft | Schweiz ist nicht EU |
-| **GMX** | Deutschland | 7/7 | nicht geprüft | nicht geprüft | lässt laut BSI noch TLS unter 1.2 zu, Tuta ebenfalls |
-| *Outlook.com* | *USA* | *6/7, ohne DANE* | | | |
-| *Gmail* | *USA* | *5/7, ohne DNSSEC und DANE* | | | |
-
-Die Tabelle misst nur Transport und Absenderschutz. Sie sagt nichts darüber, ob ein Anbieter mitliest, wovon er lebt und wie gut er Konten schützt. Genau dort sieht das BSI Lücken: Es verlangt von Webmail-Diensten sicherere Anmeldung, bessere Wiederherstellung und verständliche Verschlüsselung [8].
-
-**Für wen was** (Vorschlag, keine Bewertung aus einem Test):
-
-- **Privat, ohne eigene Domain:** Posteo oder mailbox. Beide funktionieren mit jedem Mailprogramm.
-- **Büro mit eigener Domain:** mailbox kommt infrage, Posteo scheidet aus. Der Vertrag zur Auftragsverarbeitung und die Aufbewahrung von Geschäftsbriefen kommen als Kriterien dazu.
-- **Wenn beide Seiten denselben Dienst benutzen, Tuta oder Proton:** Ende-zu-Ende-Verschlüsselung ohne eigene Schlüsselverwaltung. An alle anderen geht eine gewöhnliche Mail oder eine mit vereinbartem Passwort. Der Preis bei Tuta: Das gewohnte Mailprogramm fällt weg, und eine Sicherung mit üblichen Werkzeugen auch.
-
-**Der Umzug** ist die eigentliche Hürde. An der Mailadresse hängen alle anderen Konten, denn dorthin gehen die Links zum Zurücksetzen (`@ein-passwort`). Reihenfolge: neues Postfach mit zweitem Faktor, Weiterleitung einrichten, die wichtigsten Konten umstellen, das alte Postfach mindestens ein Jahr behalten. Manche Anbieter vergeben eine frei gewordene Adresse neu. Eine eigene Domain macht den nächsten Umzug leicht, ist aber selbst ein Konto, das man nicht verlieren darf.
-
-### Platz im Buch
-
-- **`@andere-wissen`**: Die vier Fragen aus „Wem gibst du deine Fotos?“ passen fast wörtlich auf das Postfach. Dazu der E-Mail-Checker des BSI.
-- **`@buero-cloud`** (Teil II): Anbieterwahl mit eigener Domain, Umzug.
-- **Abschnitt über E-Mail** (Teil II, `@arbeitsplaetze`): DNSSEC, DANE, MTA-STS und TLSRPT nach SPF, DKIM und DMARC.
-- **`@kryptografie`**: Verweis auf Eingangsverschlüsselung als Einsatz für den eigenen OpenPGP-Schlüssel.
-
-### Übung und Nachweis
-
-- **Teil I:** Den eigenen Anbieter im E-Mail-Checker des BSI nachschlagen und die vier Fragen beantworten. Erwartung vorher aufschreiben.
-- **Teil III:** `dig +short MX` für die eigene Domain, dann `dig +short TLSA _25._tcp.` mit dem Namen des Mailservers. Kommt nichts zurück, gibt es kein DANE. Gegenprobe mit einem Anbieter, der beim BSI 7/7 hat.
-
-### Offen
-
-- Kein Postfach wurde eröffnet, kein Umzug ausprobiert, und die `dig`-Befehle sind nicht gelaufen.
-- Zweiter Faktor je Anbieter: bei Posteo und mailbox mit Einmalcodes vorhanden, Passkeys nicht geprüft.
-- Die Aussage über neu vergebene Adressen und die Frist von einem Jahr je Anbieter belegen.
-- Der letzte frei auffindbare Vergleich der Stiftung Warentest stammt von 2016 und taugt nicht mehr als Beleg.
-
-### Quellen
-
-1. BSI: TR-03108 Secure Email Transport, Version 2.0, 1. Juni 2023, Abschnitte 4.1.5 bis 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
-2. BSI: E-Mail-Checker, Einzelergebnisse mit Stand 18. Juni 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
-3. Posteo: Startseite, <https://posteo.de>
-4. European Alternatives: Posteo (dort: keine eigene Domain), <https://european-alternatives.eu/de/produkt/posteo>
-5. mailbox: Prices, <https://mailbox.org/en/prices/>
-6. Tuta: Preise, <https://tuta.com/de/pricing>
-7. Tuta: Tuta vs. StartMail (Preise, IMAP), <https://tuta.com/de/blog/tuta-vs-startmail>
-8. BSI: Whitepaper des Digitalen Verbraucherschutzes #4, Webmail-Dienste, 24. November 2025, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/DVS-Berichte/whitepaper-EMail-Sicherheit.html>. Gelesen wurden die Übersichtsseite und ein Bericht darüber, nicht das PDF: <https://borncity.com/blog/?p=318583>
-
----
-
-## 4. Alternativen aus der EU
-
-*Nachgesehen am 25. Dezember 2026. Keine Rechtsberatung.*
-
-**Was das Buch schon sagt.** `@andere-wissen` fragt bei Speicherdiensten: „Wo sitzt er?“ `@datenschutz` behandelt Auftragsverarbeiter und Verträge. Es fehlt, warum der Sitz des Anbieters zählt und nicht nur der Standort der Server, und wie man planvoll umzieht.
-
-### Kern
-
-**Der Katalog.** [European Alternatives](https://european-alternatives.eu) führt 71 Kategorien, von E-Mail (19 Einträge) über Passwortmanager (9) und öffentliche DNS-Server (11) bis zu Bürosoftware (4) [1]. Betreiber ist Constantin Graf in Wien. Aufgenommen wird, wer samt Mutterfirma in der EU, im EWR, in der EFTA, in einem Land mit vertieftem Freihandelsabkommen (DCFTA) oder im Vereinigten Königreich sitzt. Wer Hosting anbietet, darf nicht bloß einen Anbieter von außerhalb weiterverkaufen. Software zum Selbstbetreiben ist von den Regeln ausgenommen [2].
-
-Drei Dinge muss man beim Lesen wissen:
-
-- „European“ heißt nicht EU. Schweiz, Norwegen und das Vereinigte Königreich sind dabei.
-- Der Katalog prüft Herkunft, nicht Sicherheit. Ein Eintrag ist keine Empfehlung.
-- Er lebt von Sponsoren und gekennzeichneten Werbelinks. Proton ist Sponsor und steht zugleich in mehreren Kategorien [2].
-
-**Warum der Sitz zählt.**
-
-- Der **CLOUD Act** verpflichtet Anbieter unter US-Recht, Daten herauszugeben, über die sie verfügen, auch wenn sie außerhalb der USA liegen [3]. Ein Rechenzentrum in Frankfurt ändert daran nichts, solange die Firma darüber verfügt.
-- Personenbezogene Daten dürfen zurzeit an US-Firmen gehen, die nach dem **EU-US Data Privacy Framework** zertifiziert sind. Diese Grundlage wackelt: Der Supreme Court entschied am 29. Juni 2026 (*Trump v. Slaughter*), dass der Präsident die Mitglieder der Aufsicht FTC entlassen darf. Der Beschluss der EU gilt weiter [4]. Das Rechtsmittel im Fall Latombe (C-703/25 P) war Ende November 2026 beim EuGH noch offen [5].
-- **Der Umzug wird billiger.** Ab dem 12. Januar 2027 dürfen Cloud-Anbieter kein Entgelt mehr für den Wechsel verlangen (Art. 29 Data Act) [6].
-
-**Was der Sitz nicht löst.** Ein Anbieter in der EU kann schlecht gesichert sein, pleitegehen oder verkauft werden. Behörden in der EU dürfen ebenfalls Auskunft verlangen. Und wer umzieht, macht Fehler: Ein Büro, das einen Dienst mit zweitem Faktor gegen einen selbst betriebenen Server ohne Updates tauscht, hat verloren. Sicherheit und Unabhängigkeit sind zwei Fragen, die getrennt beantwortet werden.
-
-**Fünf Fragen vor dem Wechsel**
-
-1. Was liegt dort, und welchen Schutzbedarf hat es (`@risiken`)?
-2. Wem gehört der Anbieter, samt Mutterfirma, und bei wem mietet er seine Server?
-3. Wer hat den Schlüssel?
-4. Hat er mindestens das, was der alte bietet: zweiter Faktor, Protokolle, Wiederherstellung, Vertrag?
-5. Wie kommen die Daten wieder heraus, und in welchem Format?
-
-**Womit anfangen.** Nach Aufwand sortiert, als Vorschlag:
-
-| Aufwand | Dienst | Hinweis |
-|---|---|---|
-| Minuten | DNS-Server, Suchmaschine, Browser | nichts zu übertragen, jederzeit zurück |
-| ein Abend | Passwortmanager, Onlinespeicher | Export prüfen, altes Konto erst nach erfolgreichem Zurückholen löschen; Speicher mit Ende-zu-Ende-Verschlüsselung laut Katalog zum Beispiel Filen, Proton Drive und Tresorit [7] |
-| Wochen | E-Mail | siehe Nr. 3 |
-| ein Projekt | Bürosoftware, zentrale Anmeldung, Server in der Cloud | Pilot mit zwei Leuten, beide Systeme eine Zeit lang nebeneinander |
-
-### Platz im Buch
-
-- **`@buero-cloud`** (Teil II): Die fünf Fragen und die Tabelle passen zur Entscheidung, die das Kapitel vor der Unterschrift verlangt. Die Chefin fragt: „Gehört das jetzt uns oder denen?“
-- **`@andere-wissen`** (Teil I): ein Absatz mit dem Katalog, zu Frage 3 der vier Fragen.
-- **`@datenschutz`** oder **`@vorgaben`**: Übermittlung in Drittländer und der Stand des Data Privacy Framework. Das Thema fehlt bisher.
-- Keine Liste von Produkten im Buch. Sie wäre beim Druck veraltet. Der Katalog und die Fragen bleiben brauchbar.
-
-### Übung und Nachweis
-
-Liste aller Dienste des Büros anlegen, Mutterfirma und Schlüsselfrage eintragen. Dann einen Dienst mit geringem Aufwand wechseln. Nachweis: Die Daten sind beim neuen Dienst vollständig, ein Export daraus lässt sich öffnen, und das alte Konto ist gelöscht. Gegenprobe: Die Anmeldung beim alten Dienst scheitert.
-
-### Offen
-
-- Juristisch prüfen lassen, vor allem die Sätze zum CLOUD Act und zum Data Privacy Framework. Der Stand kann sich schnell ändern.
-- Reichweite des CLOUD Act bei europäischen Töchtern von US-Firmen an der Quelle belegen.
-- Kein Wechsel wurde ausprobiert.
-
-### Quellen
-
-1. European Alternatives: Kategorien, <https://european-alternatives.eu/categories>
-2. European Alternatives: About, <https://european-alternatives.eu/about>
-3. 18 U.S.C. § 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
-4. EFDPO: Does the U.S. Supreme Court's Decision Change the Rules?, 7. August 2026, <https://www.efdpo.eu/news/does-the-u-s-supreme-courts-decision-change-the-rules-for-transferring-personal-data-to-the-united-states/>
-5. digital-souveraen.com: EU-US Data Privacy Framework, Stand 27. November 2026 (nennt das Register des EuGH), <https://www.digital-souveraen.com/blog/data-privacy-framework>
-6. Verordnung (EU) 2023/2854 (Data Act), Art. 29, <https://dejure.org/gesetze/Datenverordnung/29.html>
-7. European Alternatives: File hosting, <https://european-alternatives.eu/category/file-hosting-services>
 
 ---
 
@@ -674,7 +340,7 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 - OAuth2 Proxy, Keycloak und c-icap sind nicht ausprobiert. Die Anmeldung im Versuch war nachgestellt, nur das Verhalten der Kopfzeilen ist echt.
 - Was `relayd` auf OpenBSD davon kann, vor allem Begrenzen und Anmelden, ist nicht nachgesehen.
 - Zu OAuth2 Proxy gibt es 2026 weitere Meldungen. Vor dem Schreiben den aktuellen Stand holen.
-- Ob mit „Inhalte prüfen“ auch der ausgehende Verkehr des Büros gemeint ist. Das wäre ein anderer Proxy (forward proxy), der TLS aufbrechen muss, siehe Nr. 2.
+- Ob mit „Inhalte prüfen“ auch der ausgehende Verkehr des Büros gemeint ist. Das wäre ein anderer Proxy (forward proxy), der TLS aufbrechen muss.
 
 ### Quellen
 
@@ -684,60 +350,6 @@ Vor den Juice Shop auf `web` kommt nginx mit OAuth2 Proxy und Keycloak in Contai
 4. OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>
 5. GitLab Advisory Database: CVE-2026-40575, <https://advisories.gitlab.com/golang/github.com/oauth2-proxy/oauth2-proxy/v7/CVE-2026-40575/>
 6. nginx: Module ngx_http_oidc_module, <https://nginx.org/en/docs/http/ngx_http_oidc_module.html>
-
----
-
-## 8. Zonen: Wer darf die Verbindung beginnen?
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@firewalls-planen` erklärt Zonen und DMZ, plant nur, wer eine Verbindung *beginnen* darf, und verbietet der DMZ jede Verbindung ins interne Netz. `@hochschulnetz` zeigt elf Zonen mit Sprungrechner und eigener Zone für Datenbanken. Es fehlen die allgemeine Regel dahinter, der Umgang mit Ausnahmen und mehr als eine DMZ. Zwei Firewalls hintereinander haben einen Absatz, aber keine Regeln.
-
-**Ein Beispiel steht schon im Buch.** In `@ueberwachen` hat die Sammelstelle `wacht` eine eigene Zone. Alle dürfen dort Protokolle abliefern, und von dort beginnt keine Verbindung. Das ist der zweite Ausweg unten, im Labor gebaut. Die Regel dahinter spricht das Buch noch nicht aus.
-
-### Kern
-
-**Die Regel:** Die vertrauenswürdigere Zone beginnt die Verbindung, die weniger vertrauenswürdige antwortet nur. Wird ein Rechner in der schwächeren Zone übernommen, hat der Angreifer keinen Weg, den er selbst öffnen kann.
-
-| Von | Nach | Darf beginnen? |
-|---|---|---|
-| Technikverwaltung | Server, DMZ | ja, nur zur Verwaltung |
-| LAN | DMZ | ja, nur die nötigen Dienste |
-| DMZ | LAN, Technikverwaltung | nein |
-| Internet | DMZ | ja, nur veröffentlichte Dienste |
-| Internet, Gäste | LAN | nein |
-
-**„Ja“ heißt nicht „alles“.** Auch in der erlaubten Richtung gilt Default Deny. Wer sich auf einem übernommenen Server mit Passwort anmeldet, verrät es dort, und wer eine Datei abholt, holt vielleicht Schadcode. Die Richtung schützt das Netz, das Ebenenmodell aus `@zentrale-anmeldung` schützt die Konten.
-
-**Wenn die schwächere Zone etwas braucht,** in dieser Reihenfolge prüfen:
-
-1. **Umdrehen.** Die sichere Seite holt ab. So arbeitet schon die Sicherung in `@datensicherung`: `tresor` holt, `web` hat keinen Weg zurück.
-2. **Dazwischenstellen.** Eine Vermittlung steht in einer eigenen Zone, und beide Seiten verbinden sich nur mit ihr. Beispiel: eine Sammelstelle für Protokolle.
-3. **Eng erlauben.** Eine Quelle, ein Ziel, ein Port, dazu Begründung, Ablaufdatum und Alarm. Beispiel: Die Webanwendung braucht ihre Datenbank. Dann steht die Datenbank in einer eigenen Zone und nicht im LAN, wie in `@hochschulnetz`.
-
-**Für die Protokolle** gibt es beide ersten Wege. `systemd-journal-remote` kann Einträge mit `--url` selbst abholen, auf der Gegenseite läuft dafür `systemd-journal-gatewayd` [1]. Der Preis: Was zwischen zwei Abholungen geschieht, kann ein Angreifer vorher löschen. Deshalb ist für Protokolle eine eigene Zone meist besser. Die Absender schicken sofort, und von der Sammelstelle führt kein Weg weiter.
-
-**Mehr als eine DMZ.** Stehen Webserver und Mailserver im selben Netz, erreicht der eine den anderen an der Firewall vorbei. Das BSI verlangt, eine DMZ je nach Sicherheitsniveau der Systeme weiter zu unterteilen (NET.1.1.A10). Systeme in der externen DMZ dürfen nicht auf das interne Netz zugreifen (NET.1.1.A11) [2]. Als allgemeine Regel für *alle* Zonen steht die Richtung in den gelesenen Anforderungen nicht. Das Buch sollte sie als Entwurfsgrundsatz vorstellen und nicht als Vorschrift.
-
-### Platz im Buch
-
-- **`@firewalls-planen`**, neuer Abschnitt nach den vier Grundsätzen: die Regel, die drei Auswege, mehrere DMZ.
-- **`@ueberwachen`**: Verweis auf die Regel, sobald sie in `@firewalls-planen` steht.
-- **`@hochschulnetz`**: Verweis bei Regel 11, dem Weg vom Webproxy zur Datenbank.
-
-### Übung und Nachweis
-
-Der Nachweis für die Protokollzone steht in `@ueberwachen`. Für `@firewalls-planen` bleibt eine Aufgabe auf Papier: in der eigenen Matrix jeden Eintrag markieren, der von unten nach oben führt, und einen der drei Auswege zuordnen.
-
-### Offen
-
-- Das Abholen mit `systemd-journal-remote` ist nur in der Handbuchseite nachgelesen.
-- Ob das Buch zwei Firewalls hintereinander als Regelwerk zeigt.
-
-### Quellen
-
-1. Debian: systemd-journal-remote(8), <https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-remote.socket.8.en.html>
-2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
 ---
 
@@ -851,7 +463,7 @@ Das BSI beschreibt dieselbe Richtung: Zugänge auf das Nötige beschränken und 
 
 1. Sophos: Kaseya VSA Supply-Chain Ransomware Attack, Juli 2021, <https://www.sophos.com/de-de/blog/kaseya-vsa-supply-chain-ransomware-attack>
 2. BSI: Grundschutz++, Anwenderkatalog, Stand 18. Dezember 2026, Gruppen BES.5 und DLS, <https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek>
-3. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein OPS.1.2.5, Datei wie in Nr. 8
+3. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein OPS.1.2.5, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
 ---
 
@@ -922,7 +534,7 @@ Nicht jede Anwendung startet so. Dann nimmt man einzelne Schalter zurück und sc
 ### Quellen
 
 1. Debian: podman-run(1), <https://manpages.debian.org/trixie/podman/podman-run.1.en.html>
-2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine SYS.1.5 und SYS.1.6, Datei wie in Nr. 8
+2. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine SYS.1.5 und SYS.1.6, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 3. Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
 4. Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 5. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
@@ -1218,13 +830,13 @@ Das trägt. Es verbindet drei bekannte Grundsätze: Daten trennen, Antworten sta
 
 #### Im Netz
 
-Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt die schwächere Zone die Verbindung. Das ist der Fall 3 aus Nr. 8: eine Quelle, ein Ziel, ein Port, Alarm. Bestellungen lassen sich dagegen umdrehen: Der Shop legt sie ab, das System dahinter holt sie. Nur Fragen, auf die der Kunde wartet, brauchen den direkten Weg.
+Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt die schwächere Zone die Verbindung. Das ist der Fall 3 aus Abschnitt „Wer darf die Verbindung beginnen?“ (`@firewalls-planen`): eine Quelle, ein Ziel, ein Port, Alarm. Bestellungen lassen sich dagegen umdrehen: Der Shop legt sie ab, das System dahinter holt sie. Nur Fragen, auf die der Kunde wartet, brauchen den direkten Weg.
 
 **Für einen kleinen Shop** lohnt der volle Aufbau selten, und fertige Shop-Programme speichern Kunden meist selbst. Drei Schritte bringen dort am meisten: zur Bezahlseite des Zahlungsdienstes weiterleiten, Gastbestellung anbieten, Anschriften nach dem Versand aus dem Shop löschen und die Rechnung getrennt aufheben.
 
 ### Platz im Buch
 
-**Vorschlag:** neues Kapitel in Teil III nach `@fremde-eingaben`, nach dem Webproxy aus Nr. 5 und 7. Es ist ein Entwurfskapitel und setzt Nr. 6 und Nr. 8 voraus. Die drei Schritte für kleine Shops passen zusätzlich als Kasten in `@buero-cloud`.
+**Vorschlag:** neues Kapitel in Teil III nach `@fremde-eingaben`, nach dem Webproxy aus Nr. 5 und 7. Es ist ein Entwurfskapitel und setzt Nr. 6 und Kapitel `@firewalls-planen` voraus. Die drei Schritte für kleine Shops passen zusätzlich als Kasten in `@buero-cloud`.
 
 ### Übung und Nachweis
 
@@ -1250,137 +862,3 @@ Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt d
 6. Datenschutzkonferenz: Datenminimierung im Online-Handel, Beschluss vom 24. März 2022, <https://www.datenschutzkonferenz-online.de/media/dskb/20222604_beschluss_datenminimierung_onlinehandel.pdf>
 7. Europäischer Datenschutzausschuss: Recommendations 2/2025, <https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/recommendations-22025-legal-basis-requiring_en>
 8. § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>; § 14b UStG, <https://www.gesetze-im-internet.de/ustg_1980/__14b.html>
----
-
-## 16. Netzzonen planen: was trennen, und warum?
-
-*Nachgesehen am 27. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@firewalls-planen` fragt „Was passiert, wenn dieses Gerät übernommen wird?“, schlägt fünf Zonen für ein kleines Büro vor und rät, mit wenigen zu beginnen. `@hochschulnetz` ordnet zuerst Daten und Anwendungen nach Schutzbedarf und leitet daraus elf Zonen ab. `@wlan` trennt Gäste und Geräte ohne Updates. Es fehlt der Weg dazwischen: Nach welchen Merkmalen trennt man, in welcher Reihenfolge, und wann lohnt eine weitere Zone nicht mehr?
-
-**Eigenes Thema oder Teil von Nr. 8?** Eigenes. Hier geht es darum, *welche* Zonen es gibt. Nr. 8 sagt danach, wer zwischen ihnen eine Verbindung beginnen darf. Im Buch stehen beide nacheinander.
-
-### Kern
-
-**Wozu überhaupt trennen?** Eine Zone verhindert den Einbruch nicht. Sie begrenzt, wie weit er kommt, und an der Grenze sieht man ihn. Im selben Netz geht der Verkehr an der Firewall vorbei.
-
-**Sechs Fragen an jedes Gerät**
-
-| Frage | Trennen, wenn … | Beispiel im Büro |
-|---|---|---|
-| **Wer erreicht es?** | es aus dem Internet erreichbar ist | Webserver in die DMZ |
-| **Wie schlimm wäre es?** | der Schutzbedarf deutlich höher ist als beim Rest | Personalakten |
-| **Wer verwaltet es?** | jemand anderes darüber bestimmt | Geräte der Gäste, Anlage des Heizungsbauers |
-| **Bekommt es Updates?** | nein, oder nicht mehr | Kamera, alter Messrechner |
-| **Was öffnet es?** | es andere Systeme steuert | Proxmox, Switches, zentrale Anmeldung |
-| **Was muss einen Einbruch überleben?** | man es danach braucht | Datensicherung, Protokolle |
-
-Gleiche Antworten: eine Zone. Verschiedene Antworten: prüfen, ob eine Grenze lohnt. Die letzten beiden Fragen werden am häufigsten vergessen und bringen am meisten.
-
-**Was das BSI verlangt.** Das Kompendium nennt als Mindestmaß internes Netz, DMZ und Außenanbindung (NET.1.1.A4). Arbeitsplätze und Server gehören in verschiedene Segmente, Gäste in ein eigenes (A5). In einem Segment stehen nur Geräte mit ähnlichem Sicherheitsniveau (A6). Verwaltung soll getrennt sein (A21), und unterschiedlicher Schutzbedarf auch. Geht das nicht, zählt der höchste im Segment (A23) [1]. Grundschutz++ nennt dazu eigens Management-Netz (ARCH.2.2.7), Testumgebung (ARCH.2.2.8) und Drucker (ARCH.2.2.10). Die Trennung bis auf das einzelne Gerät (Mikrosegmentierung, ARCH.2.3) steht dort nur für erhöhten Schutz [2].
-
-**Der Weg in sieben Schritten**
-
-1. **Liste.** Alle Geräte aus dem Bestandsverzeichnis (`@nmap`), dazu Cloud-Dienste und Fernzugänge.
-2. **Sechs Fragen** je Gerät beantworten.
-3. **Gruppen bilden** und benennen, nach der Aufgabe und nicht nach dem Stockwerk.
-4. **Wege sammeln.** Wer muss mit wem reden? Zwei Gruppen, die ständig alles miteinander austauschen, sind vielleicht eine.
-5. **Einbruch durchspielen.** Je Gruppe ein Gerät als übernommen annehmen und den Wegen folgen, auch über mehrere Stationen.
-6. **Teilen oder zusammenlegen,** bis kein einzelner Einbruch das Büro lahmlegt und jemand die Regeln noch pflegen kann.
-7. **Festhalten:** je Zone Zweck, Zuständige, was hineindarf und warum es sie gibt. Danach Matrix und Nachweis wie in `@firewalls-planen`.
-
-**Durchgerechnet** am 28. Dezember 2026 mit einem kleinen Skript für ein erfundenes Büro mit 27 Geräten: zwölf Arbeitsplätze, ein Rechner für die Administration, Dateiserver, Datensicherung, Sammelstelle für Protokolle, zwei Drucker, drei Kameras, Webserver, fünf Geräte von Gästen. Alle außer den Gästen liefern Protokolle ab, und die Administration erreicht auch die Arbeitsplätze. Gezählt sind die Geräte, die von einem übernommenen aus erreichbar sind, notfalls über mehrere Stationen:
-
-| Aufteilung | Felder der Matrix | von einer Kamera | vom Webserver | von einem Arbeitsplatz | Sicherung vom Arbeitsplatz erreichbar? |
-|---|---|---|---|---|---|
-| ein Netz für alles | 0 | 26 | 26 | 26 | ja |
-| nur Gäste getrennt | 2 | 21 | 21 | 21 | ja |
-| fünf Zonen wie in `@firewalls-planen` | 20 | 8 | 3 | 21 | **ja** |
-| sieben: dazu Administration und Datensicherung | 42 | 6 | 2 | 19 | **nein** |
-| **acht: dazu Protokolle** | 56 | 5 | 1 | 19 | nein |
-| neun: dazu Drucker und Kameras getrennt | 72 | 3 | 1 | 16 | nein |
-
-- Das Gastnetz allein hilft gegen Gäste und gegen sonst nichts.
-- Fünf Zonen halten den Arbeitsplatz nicht auf, und dort beginnt der Angriff mit dem Mailanhang. Der Rechner für die Administration steht im selben Netz, und die Sicherung steht bei den Servern.
-- Zwei weitere Zonen nehmen dem Angreifer die Datensicherung. Die Zahl der Geräte sinkt kaum, der Schaden sehr.
-- Die achte Zone schließt eine Brücke. Steht die Sammelstelle bei den Servern, führt der Weg der Protokolle vom Webserver und von den Kameras bis zum Dateiserver. In der eigenen Zone endet er dort, denn von ihr beginnt keine Verbindung.
-- Drucker und Kameras zu trennen, bringt wenig und kostet 16 weitere Felder. **Hier würde das Büro aufhören,** solange niemand Personal und Finanzen im Haus bearbeitet.
-- Der Rechner der Administration bleibt der gefährlichste: Von ihm aus sind in acht Zonen 21 der 26 anderen Geräte erreichbar, alle außer denen der Gäste.
-
-Die Rechnung nimmt an, dass jeder erlaubte Weg zur Übernahme genügt. Das ist absichtlich zu streng. Sie zeigt Unterschiede zwischen Plänen und keine Wahrscheinlichkeiten.
-
-**Die Variante mit Personal und Finanzen.** Wer Gehälter, Personalakten und Zahlungen im Haus bearbeitet, bekommt bei Frage 2 eine andere Antwort als am übrigen Arbeitsplatz. Dafür lohnt eine neunte Zone, eine andere als die in der letzten Zeile der Tabelle:
-
-- **Hinein** gehören die Rechner von Personal und Finanzen und ihre Daten auf einem eigenen Server, mindestens auf einer eigenen virtuellen Maschine.
-- **Hinein verbinden** dürfen sich nur Administration und Datensicherung. Protokolle liefert die Zone selbst ab. Arbeitsplätze, Gäste, Geräte und DMZ dürfen es nicht.
-- **Hinaus** geht nur, was die Arbeit braucht: Bank, Finanzamt, Lohnabrechnung. Gedruckt wird auf einem eigenen Drucker in der Zone.
-
-Der Gewinn liegt vor allem im Schutz vor den Nachbarn. Durchgerechnet am 28. Dezember 2026 mit demselben Modell, ergänzt um einen Server für die Gehälter (28 Geräte, zwei der zwölf Arbeitsplätze gehören zu Personal und Finanzen):
-
-| Aufteilung | Felder der Matrix | von einem gewöhnlichen Arbeitsplatz | Gehälter von dort erreichbar? |
-|---|---|---|---|
-| acht Zonen | 56 | 20 | **ja** |
-| neun: dazu Personal und Finanzen | 72 | 17 | **nein** |
-
-Was die Zone nicht löst:
-
-- **Die Administration** kommt weiter an alles heran. Dagegen hilft Verschlüsselung mit einem Schlüssel, den sie nicht hat, oder wenigstens ein Protokoll, das jemand anderes prüft. Ihr Rechner muss mindestens so gut geschützt sein wie diese Zone.
-- **Die Datensicherung** enthält jetzt auch Gehälter. Dieser Teil braucht einen eigenen Schlüssel und eigene Rechte für die Wiederherstellung.
-- **Gemeinsame Dienste** wie Dateiserver, Drucker oder zentrale Anmeldung können zur Brücke werden. Wer die zentrale Anmeldung übernimmt, meldet sich in der Zone einfach an.
-- **Anhänge von Fremden** sind hier Alltag: Bewerbungen und Rechnungen. Man öffnet sie außerhalb der Zone oder in einer abgeschotteten Ansicht.
-- **Gestohlene Passwörter** funktionieren von überall, wenn Lohn oder Bank in der Cloud liegen. Dafür braucht es den zweiten Faktor.
-- **Personal gegen Finanzen** ist eine Frage der Zugriffsrechte. Zwei Zonen lohnen erst bei verschiedenen Leuten und Systemen.
-
-Ein sehr kleines Büro beginnt mit einem eigenen Rechner und einer verschlüsselten Ablage.
-
-**Wann eine Zone mehr schadet als nützt**
-
-- Niemand pflegt ihre Regeln. Nach einem Jahr steht dort „alles erlaubt“.
-- Zwischen ihr und der Nachbarzone ist ohnehin fast alles offen.
-- Ein Gerät steht mit zwei Anschlüssen in beiden Zonen und überbrückt sie.
-- Der Name der Zone beruhigt, aber keiner hat nachgemessen.
-
-Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-firewalls`), Geräte im WLAN voneinander trennen (`@wlan`) oder den Dienst abschalten.
-
-**Vier Denkfehler,** angelehnt an die Liste der australischen Behörde ASD [3]:
-
-1. Der Plan ist nicht das Netz. Die Leitung des Dienstleisters und das Testgerät stehen nicht darin.
-2. „Er ist im LAN, also darf er“ ist kein Grund. Die Zone ersetzt keine Anmeldung.
-3. Die gemeinsame Administration verbindet alles, was man getrennt hat. Sie ist selbst eine Zone, und zwar die wichtigste.
-4. Ein erlaubter Weg ist kein sicherer Weg. Er ist der Teil, den man überwachen muss.
-
-**VLAN oder eigenes Kabel?** Für ein Büro genügen VLANs, wenn die Switches richtig eingestellt sind (`@hochschulnetz`). Bei sehr hohem Schutzbedarf rät das BSI davon ab (NET.1.1.A36) [1]. Auch ein Proxmox-Host, auf dem alle Zonen liegen, ist eine gemeinsame Stelle, siehe Nr. 11.
-
-**Einführen, ohne den Betrieb zu stoppen.** Mit der Zone beginnen, die am meisten bringt und am wenigsten stört: Gäste, dann Geräte ohne Updates, dann Datensicherung und Administration, zuletzt Server und Arbeitsplätze. Vor jedem Umzug mitschneiden, wer mit dem Gerät spricht. ASD nennt alte und aus dem Internet erreichbare Systeme als frühe Kandidaten [4].
-
-**Ein Beispiel aus dem Buch:** `wacht` in `@ueberwachen`. Frage 6 trifft zu, denn Protokolle braucht man nach dem Einbruch. Deshalb hat die Sammelstelle eine eigene Zone, obwohl dort nur ein Rechner steht.
-
-### Platz im Buch
-
-- **`@firewalls-planen`**, Ausbau von „Schritt 1: Zonen festlegen“: die sechs Fragen, das Durchspielen, die Tabelle. Danach folgt Nr. 8. Wird das Kapitel zu lang, werden beide zusammen ein eigenes Kapitel davor.
-- **Acht Zonen statt fünf.** Entschieden von Ralf am 28. Dezember 2026: Das Buch empfiehlt dem kleinen Büro acht Zonen, nämlich Administration, Geräte, Server, Datensicherung, DMZ, Arbeitsplätze, Gäste und Protokolle. Die Tabelle bekommt drei Zeilen dazu, Administration, Datensicherung und Protokolle, mit dem Hinweis, dass man mit weniger anfangen darf. Die Administration darf die Arbeitsplätze erreichen.
-- **Eine neunte Zone** für Büros, die Personal und Finanzen im Haus bearbeiten. Ein Bild vergleicht beide Aufteilungen; der Entwurf ist gezeichnet. Die Zone der IT heißt „Administration“, weil man bei „Verwaltung“ an Personal und Finanzen denkt.
-- **`@wlan`** (Teil II): ein Kasten mit den sechs Fragen in Kurzform für Büros, deren Router nur ein Gastnetz kann.
-- **`@hochschulnetz`**: nur ein Verweis.
-
-### Übung und Nachweis
-
-1. Die sechs Fragen für zehn eigene Geräte beantworten und Gruppen bilden.
-2. Einbruch durchspielen: Papier, ein roter Punkt auf einem Arbeitsplatz, dann jedem erlaubten Weg folgen. Wo liegt die Datensicherung?
-3. Eine Zone streichen und eine hinzufügen. Was ändert sich am Ergebnis, was am Aufwand?
-4. Im Labor nachmessen: von `gast` und `web` aus mit nmap alle Netze prüfen und mit dem Plan vergleichen.
-
-### Offen
-
-- Die Rechnung ist ein Modell. Die Zahlen gelten für dieses erfundene Büro und diese Wege.
-- Das Labor hat bisher eine Zone für Protokolle, aber keine für Administration oder Datensicherung. Ob es sie bekommt, hängt an `@labor` und `@datensicherung`.
-- Trennung ohne Zonen, bei der jeder Zugriff einzeln geprüft wird (Zero Trust), bleibt bei `@hochschulnetz` und Nr. 6.
-- Netze für Maschinen und Anlagen (OT) haben mit IEC 62443 eine eigene Norm für Zonen. Sie ist nicht frei zugänglich und wurde nicht gelesen.
-
-
-### Quellen
-
-1. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, Datei wie in Nr. 8
-2. BSI: Grundschutz++, Katalog, Praktik ARCH.2 Netzdesign, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>
-3. ASD: Network segmentation and segregation, Anti-patterns, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-anti-patterns>
-4. ASD: Network segmentation and segregation, Overview, 17. September 2026, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-overview>

@@ -286,7 +286,7 @@ Statt jede Anwendung einzeln zu veröffentlichen, steht davor ein **vorgeschalte
 
 ### Drei Ebenen
 
-Webproxy, Anwendung und Datenbank stehen in getrennten Netzen oder schützen sich wenigstens mit Host-Firewalls voreinander. Die Datenbank nimmt nur Verbindungen der Anwendung an, die sie braucht. Wer den Webserver übernimmt, steht dann immer noch vor einer verschlossenen Tür.
+Webproxy, Anwendung und Datenbank stehen in getrennten Netzen oder schützen sich wenigstens mit Host-Firewalls voreinander. Die Datenbank nimmt nur Verbindungen der Anwendung an, die sie braucht. Wer den Webserver übernimmt, steht dann immer noch vor einer verschlossenen Tür. Regel 11 läuft damit von der schwächeren in die stärkere Zone. Sie ist der dritte Ausweg aus Abschnitt @wer-darf-die-verbindung-beginnen und deshalb so eng: eine Quelle, ein Ziel, ein Port.
 
 ### Zugriff nach Rolle statt nach Standort
 

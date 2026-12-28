@@ -118,6 +118,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @schluessel-und-zertifikate*
 
+**CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen. *Kapitel @buero-cloud*
+
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
 
 **Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @labor*
@@ -139,6 +141,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **CVSS** (Common Vulnerability Scoring System). Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko. *Kapitel @schwachstellen*
 
 ### D
+
+**DANE** (DNS-based Authentication of Named Entities). Eintrag im signierten DNS, der festlegt, welches Zertifikat ein Mailserver vorzeigen muss. *Kapitel @arbeitsplaetze*
 
 **Data Act**. EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt. *Kapitel @buero-cloud*
 
@@ -178,6 +182,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **DNS** (Domain Name System). System, das Namen in Adressen übersetzt. *Kapitel @netzwerk-und-kommandozeile*
 
+**DNS over TLS** (DNS over TLS (DoT)). Verschlüsselte Fragen an einen Namensserver. Unterwegs kann niemand sie lesen oder ändern. *Kapitel @wlan*
+
+**DNS-Filter** (DNS filter). Namensserver, der für Adressen auf einer Sperrliste keine Auskunft gibt. *Kapitel @wlan*
+
 **DNS-Spoofing** (DNS spoofing). Falsche Antwort auf eine DNS-Frage, die zu einer fremden Adresse führt. *Kapitel @haeufige-angriffe*
 
 **DNSSEC** (DNS Security Extensions). Erweiterung von DNS um digitale Signaturen, mit der sich gefälschte Antworten erkennen lassen. *Kapitel @haeufige-angriffe*
@@ -185,6 +193,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Domäne** (domain). Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet. *Kapitel @zentrale-anmeldung*
 
 **Domänencontroller** (domain controller). Server, der die Domäne führt und Anmeldungen prüft. *Kapitel @zentrale-anmeldung*
+
+**DS-Eintrag** (delegation signer). Fingerabdruck des Schlüssels einer signierten Domain, hinterlegt bei der übergeordneten Stelle. *Kapitel @arbeitsplaetze*
 
 **DSGVO** (General Data Protection Regulation, GDPR). Datenschutz-Grundverordnung der EU. Sie gilt in allen Mitgliedstaaten unmittelbar. *Kapitel @datenschutz*
 
@@ -284,6 +294,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Informationelle Selbstbestimmung** (informational self-determination). Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet. *Kapitel @datenschutz*
 
+**Inhaltsblocker** (content blocker). Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt. *Kapitel @andere-wissen*
+
 **Injection** (injection). Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt. *Kapitel @owasp*
 
 **Integrität** (integrity). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Kapitel @risiken*
@@ -345,6 +357,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Mitschnitt** (packet capture). Aufzeichnung von Netzverkehr zur späteren Auswertung. *Kapitel @netzverkehr-analysieren*
 
 **Mitschnittfilter** (capture filter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Kapitel @netzverkehr-analysieren*
+
+**MTA-STS** (Mail Transfer Agent Strict Transport Security). Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden. *Kapitel @arbeitsplaetze*
 
 ### N
 
@@ -619,6 +633,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Web Application Firewall** (web application firewall, WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Kapitel @owasp*
 
 **Werbe-ID** (advertising ID). Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen. *Kapitel @andere-wissen*
+
+**Werbefilter** (DNS filter). Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können. *Kapitel @dein-telefon*
 
 **Widerrufszertifikat** (revocation certificate). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Kapitel @kryptografie*
 

@@ -2,9 +2,9 @@
 
 **Lernziel:** Nach diesem Kapitel weißt du, wer deine geteilten Bilder sehen kann, und hast eine Freigabe nachweislich beendet. Außerdem hast du ein Unternehmen gefragt, was es über dich gespeichert hat.
 
-**Voraussetzungen:** Kapitel @ein-passwort. Du brauchst Telefon oder Rechner und eine Stunde. Auf die Antwort des Unternehmens wartest du bis zu einem Monat.
+**Voraussetzungen:** Kapitel @ein-passwort. Du brauchst Telefon oder Rechner und einen Abend. Auf die Antwort des Unternehmens wartest du bis zu einem Monat.
 
-> **Zum Stand:** Die Empfehlungen stammen von Verbraucherzentrale, klicksafe, der Bundesbeauftragten für den Datenschutz (BfDI) und Google, abgerufen am 24. Dezember 2026. Mit echten Konten wurden die Schritte für dieses Kapitel nicht ausprobiert. Das Kapitel ersetzt keine Rechtsberatung.
+> **Zum Stand:** Die Empfehlungen stammen von Verbraucherzentrale, klicksafe, der Bundesbeauftragten für den Datenschutz (BfDI) und Google, abgerufen am 24. und 28. Dezember 2026. Mit echten Konten wurden die Schritte für dieses Kapitel nicht ausprobiert. Das Kapitel ersetzt keine Rechtsberatung.
 
 ## Die Schultüte
 
@@ -70,6 +70,24 @@ Lade ein Spiel, sieh dir auf einer Website Wanderschuhe an, und am Abend zeigt d
 
 Die Werbung wird davon nicht weniger, sie passt nur schlechter [6]. Du siehst dann Treppenlifte. Das ist ein gutes Zeichen.
 
+### Ein Türsteher für den Browser
+
+Einstellungen bitten die Werbefirmen um Zurückhaltung. Ein **Inhaltsblocker** (content blocker) fragt nicht. Er ist eine kleine Erweiterung für deinen Browser und lässt Werbung und Verfolger gar nicht erst laden. Nebenbei werden die Seiten schneller und ruhiger.
+
+| Dein Browser | Erweiterung |
+|---|---|
+| Firefox auf dem Rechner | *uBlock Origin*, oder der *Nervenschoner* der Verbraucherzentrale. Der entfernt vor allem die Cookie-Banner und blockiert Verfolger [13] |
+| Firefox auf einem Android-Telefon | *uBlock Origin* [14] |
+| Safari, Chrome, Edge | *uBlock Origin Lite*, die kleinere Ausgabe [14] |
+
+Hol sie nur über die Erweiterungsseite des Browsers selbst und achte auf den genauen Namen. Es gibt Nachahmer, die gern bei dir einziehen würden [14]. Eine Erweiterung sieht nämlich alles, was du im Browser tust. Eine einzige, der du traust, ist besser als fünf.
+
+**Der Rückweg:** Sieht eine Seite kaputt aus oder lässt sich der Warenkorb nicht öffnen, klick auf das Zeichen der Erweiterung und schalte sie für *diese eine Seite* aus. Und wenn dir eine Zeitung am Herzen liegt, die von Werbung lebt: Dort darf der Türsteher freinehmen.
+
+Gegen Werbung in *Apps* hilft er nicht. Dafür gibt es den Werbefilter aus Kapitel @dein-telefon.
+
+### Standort und Kundenkarte
+
 Den *Standort* hast du in Kapitel @dein-telefon schon eingeschränkt. Und bei der Kundenkarte ist die Rechnung schlicht: Du bekommst ein paar Cent Rabatt, der Laden bekommt deinen Einkaufszettel. Das darf man machen, wenn man es weiß.
 
 ## Fragen an die Maschine
@@ -97,10 +115,26 @@ In Kapitel @fotos-weg war der Onlinespeicher eine der drei Kopien. Ob du einem A
 
 1. **Wovon lebt er?** Zahlst du nichts, zahlt jemand anderes, und der will etwas dafür.
 2. **Wer kann hineinsehen?** Manche Dienste verschlüsseln so, dass nur du den Schlüssel hast. Suche nach *Ende-zu-Ende-Verschlüsselung*. Dann hilft dir allerdings auch niemand, wenn du ihn verlierst.
-3. **Wo sitzt er?** Wer Dienste in der EU anbietet, muss sich an deren Datenschutzregeln halten, auch mit Sitz woanders [7]. Durchsetzen lässt sich das bei einem Anbieter in der EU leichter.
+3. **Wo sitzt er?** Wer Dienste in der EU anbietet, muss sich an deren Datenschutzregeln halten, auch mit Sitz woanders [7]. Durchsetzen lässt sich das bei einem Anbieter in der EU leichter. Ein Verzeichnis nach Herkunft ist *European Alternatives*. Es sagt dir, woher ein Anbieter kommt, aber nicht, ob er gut ist [16].
 4. **Wie kommst du wieder heraus?** Es muss einen Weg geben, alles auf einmal herunterzuladen und das Konto zu löschen.
 
 Eine Regel gilt bei jeder Antwort: Je weniger dort liegt, desto weniger kann weg. Ausweiskopien, Arztbriefe und die Liste deiner Ersatzcodes gehören nicht zwischen die Urlaubsfotos.
+
+### Dieselben Fragen an dein Postfach
+
+Dein Postfach weiß mehr als jedes Fotoalbum: Rechnungen, Arzttermine, die Liste aller Läden, bei denen du je bestellt hast. Stell ihm deshalb dieselben vier Fragen. Bei Frage 1 fällt die Antwort oft unerwartet aus. Ein Postfach, das nichts kostet, wird oft mit Werbung bezahlt. Ohne Werbung gibt es eines ab etwa einem Euro im Monat.
+
+Ob dein Anbieter die Post ordentlich verschickt, sagt dir der *E-Mail-Checker* des BSI. Du wählst den Anbieter aus einer Liste und liest, was er erfüllt [15]. Geprüft wird nur der *Transport*. Ob der Anbieter selbst mitliest, steht dort nicht.
+
+Willst du wechseln, geh es langsam an, denn an deiner Adresse hängen alle anderen Konten (Kapitel @nichts-zu-holen):
+
+1. Das neue Postfach einrichten, sofort mit zweitem Nachweis.
+2. Im alten eine Weiterleitung auf das neue einschalten.
+3. Die wichtigen Konten umstellen, zuerst Bank, Behörden und Läden mit gespeicherter Zahlung. Bei jedem eine Mail auslösen und nachsehen, wo sie ankommt.
+4. Den Leuten Bescheid geben, die dir schreiben. Bei Tante Helga hilft ein Anruf.
+5. Das alte Postfach mindestens ein Jahr behalten und dich ab und zu dort *anmelden*.
+
+Der letzte Schritt ist kein Geiz. GMX und WEB.DE dürfen deine Adresse nach zwölf Monaten ohne Anmeldung jemand anderem geben [17]. Was dann noch daran hängt, gehört ihm.
 
 ## Du darfst fragen
 
@@ -150,7 +184,9 @@ Kommt nach einem Monat nichts, erinnerst du einmal. Danach kannst du dich bei de
 
 **Teil C: Alte Schlüssel einsammeln (15 Minuten).** Suche in deinem Speicher nach *Geteilt* oder *Freigegeben*. Beende jede Freigabe, die niemand mehr braucht, mindestens aber eine.
 
-**Teil D: Fragen (15 Minuten).** Wähle ein Unternehmen, bei dem du vor Jahren einmal etwas gekauft hast. Schick ihm die Mail von oben und trag dir den Tag in einem Monat in den Kalender ein. Schreib auf, was du erwartest. Die Antwort wird dich vermutlich korrigieren.
+**Teil D: Türsteher und Postfach (15 Minuten).** Ruf eine Nachrichtenseite mit viel Werbung auf und zähl grob mit. Baue dann den Inhaltsblocker ein, lade die Seite neu und schalte ihn zur Gegenprobe für diese Seite wieder aus. Schlag danach im E-Mail-Checker deinen Anbieter nach. Schreib vorher auf, was du erwartest.
+
+**Teil E: Fragen (15 Minuten).** Wähle ein Unternehmen, bei dem du vor Jahren einmal etwas gekauft hast. Schick ihm die Mail von oben und trag dir den Tag in einem Monat in den Kalender ein. Schreib auf, was du erwartest. Die Antwort wird dich vermutlich korrigieren.
 
 <details>
 <summary>Lösungshinweise</summary>
@@ -161,7 +197,9 @@ Kommt nach einem Monat nichts, erinnerst du einmal. Danach kannst du dich bei de
 
 **Teil B, Schritt 5** ist die Gegenprobe. Nur wenn das Foto bei dir noch da ist, hat das Beenden der Freigabe gewirkt. Sonst hättest du es einfach gelöscht.
 
-**Teil D:** Antwortet das Unternehmen mit „Wir haben nichts“, ist auch das eine Auskunft. Kommt eine lange Liste, lies sie einmal ganz und entscheide dann, was gelöscht werden soll.
+**Teil D:** Die Werbung muss verschwinden *und* nach dem Ausschalten wiederkommen. Kommt sie nicht wieder, war es vielleicht nur Zufall. Steht dein Anbieter nicht in der Liste, ist das keine schlechte Note. Er wurde nur nicht geprüft.
+
+**Teil E:** Antwortet das Unternehmen mit „Wir haben nichts“, ist auch das eine Auskunft. Kommt eine lange Liste, lies sie einmal ganz und entscheide dann, was gelöscht werden soll.
 
 </details>
 
@@ -175,7 +213,8 @@ Kommt nach einem Monat nichts, erinnerst du einmal. Danach kannst du dich bei de
 
 - Ein Link öffnet jedem, der ihn bekommt. Für Menschen und Papiere nimmst du Personen statt Links.
 - Wer auf dem Bild ist, wird vorher gefragt, Kinder auch.
-- Im Banner *ablehnen*, am Telefon die Werbe-ID abschalten.
+- Im Banner *ablehnen*, am Telefon die Werbe-ID abschalten, im Browser *einen* Inhaltsblocker benutzen.
+- Auch dein Postfach verdient die vier Fragen. Wer umzieht, behält das alte noch ein Jahr.
 - In einen KI-Chat kommt nichts, was du einer Fremden im Zug nicht erzählen würdest.
 - Jedes Unternehmen muss dir binnen eines Monats sagen, was es über dich weiß.
 
@@ -198,7 +237,7 @@ Kommt nach einem Monat nichts, erinnerst du einmal. Danach kannst du dich bei de
 
 ### Neue Begriffe
 
-Cookie, Werbe-ID, Auskunft. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
+Cookie, Werbe-ID, Auskunft, Inhaltsblocker. Kurze Erklärungen stehen im Glossar (Kapitel @glossar).
 
 ### Ausblick
 
@@ -222,3 +261,8 @@ Wie ein Büro mit den Daten anderer Leute umgehen muss, steht in Kapitel @datens
 10. Verbraucherzentrale: Gespeicherte Daten erfragen, korrigieren oder löschen lassen, Briefvorlagen, Stand 6. Mai 2026, <https://www.verbraucherzentrale.de/musterbriefe/digitale-welt/datenschutz-35853>
 11. Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung), Art. 12 Abs. 3 und Art. 21 Abs. 2 und 3, <https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu>
 12. BfDI: Beschwerde über Datenschutzverstöße bei den Aufsichtsbehörden, abgerufen am 24. Dezember 2026, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/BeschwerdeBeiDatenschutzbehoereden.html>
+13. Verbraucherzentrale: Browser-Plugin „Nervenschoner“, Stand 19. August 2025, <https://www.verbraucherzentrale.de/nervenschoner>
+14. uBlock Origin, inoffizielle Anleitung zur Erweiterung, abgerufen am 28. Dezember 2026, <https://ublockorigin.com/>
+15. BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
+16. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
+17. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>

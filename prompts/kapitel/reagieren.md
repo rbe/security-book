@@ -18,6 +18,8 @@ things: switch off, update, delete, hope.
 - Freitag, 16:40 Uhr
 - Ereignis oder Vorfall?
   Three levels (gering, ernst, Notfall) and who decides.
+  The outage of .de on 5 May 2026 as an incident that looked like an attack: ask whether others
+  have it too, and give a workaround an end date.
 - Der Ablauf
   - Schritt 1: Erkennen und bestätigen
   - Schritt 2: Eindämmen
@@ -65,3 +67,4 @@ preservation), Nachbereitung (lessons learned).
 ## Sources
 - NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 - BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
+- DENIC: Final Report: DNS Outage of 5 May 2026, 11. Juni 2026, <https://blog.denic.de/en/final-report-dns-outage-of-5-may-2026/>

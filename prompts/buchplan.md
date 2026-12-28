@@ -47,7 +47,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Dein Telefon
 - Datei: chapters/dein-telefon/content/dein-telefon.md
 - Lernziel: Der Leser hat ein Telefon, das einem Finder nichts verrät, und kann es aus der Ferne klingeln lassen und sperren.
-- Inhalte: Bildschirmsperre und Vorschau, SIM-PIN, Updates, Apps und Berechtigungen, Reihenfolge bei Verlust, Umzug auf ein neues Telefon
+- Inhalte: Bildschirmsperre und Vorschau, SIM-PIN, Updates, Apps und Berechtigungen, Werbefilter über den Namensserver, Reihenfolge bei Verlust, Umzug auf ein neues Telefon
 - Voraussetzungen: Kapitel @ein-passwort
 - Übung: Das Telefon von einem anderen Gerät aus klingeln lassen, ohne es zu Hilfe zu nehmen
 - Diagramme: telefon-weg.svg zeigt die Reihenfolge der Schritte, weil eine gesperrte SIM-Karte den Sperrbefehl verhindern kann
@@ -74,7 +74,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Was andere über dich wissen
 - Datei: chapters/andere-wissen/content/andere-wissen.md
 - Lernziel: Der Leser weiß, wer seine geteilten Bilder sehen kann, hat eine Freigabe nachweislich beendet und ein Unternehmen um Auskunft gebeten.
-- Inhalte: Drei Quellen, Freigabe per Link oder für Personen, Bilder von anderen und von Kindern, Cookies und Werbe-ID, KI-Chats, Auswahl eines Cloudanbieters, Auskunft, Berichtigung, Löschung und Widerspruch
+- Inhalte: Drei Quellen, Freigabe per Link oder für Personen, Bilder von anderen und von Kindern, Cookies und Werbe-ID, Inhaltsblocker im Browser, KI-Chats, Auswahl eines Cloudanbieters und eines Postfachs, Auskunft, Berichtigung, Löschung und Widerspruch
 - Voraussetzungen: Kapitel @ein-passwort
 - Übung: Ein Foto per Link teilen und in einem privaten Fenster prüfen, dass der Link nach dem Beenden der Freigabe nicht mehr geht
 - Diagramme: drei-quellen.svg zeigt, woher das Bild einer Person entsteht, weil jede Quelle eine andere Antwort braucht
@@ -155,7 +155,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### WLAN und Router im Büro
 - Datei: chapters/wlan/content/wlan.md
 - Lernziel: Der Leser kann WLAN und Router eines Büros einrichten, das Gastnetz abtrennen und nachweisen, was von dort und von der Straße aus nicht erreichbar ist.
-- Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, ein Passwort für alle oder eine Anmeldung je Person; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; Gastnetz des Routers; Fernverwaltung, Portweiterleitung, UPnP und IPv6; Zugang von unterwegs über das VPN des Routers; Messung von außen
+- Inhalte: WPA2, WPA3 mit SAE, geschützte Verwaltungsrahmen, ein Passwort für alle oder eine Anmeldung je Person; falscher Zugangspunkt und erzwungene Abmeldung, je mit Erkennung und Abwehr; Gastnetz des Routers; Fernverwaltung, Portweiterleitung, UPnP und IPv6; Namensserver mit Filter; sechs Fragen für weitere Zonen; Zugang von unterwegs über das VPN des Routers; Messung von außen
 - Voraussetzungen: Kapitel @haeufige-angriffe, @nmap
 - Übung: Gastnetz und Router des eigenen Netzes prüfen und mit nmap aus dem Gastnetz und über das Telefon messen
 - Diagramme: wlan-zonen.svg zeigt den Weg von zwei Funknetzen durch den Router, weil die Trennung nicht im Funk, sondern dahinter entsteht
@@ -173,9 +173,9 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Arbeitsplätze, E-Mail und Konten
 - Datei: chapters/arbeitsplaetze/content/arbeitsplaetze.md
 - Lernziel: Der Leser kann Arbeitsplätze und Telefone eines kleinen Büros absichern und es gegen betrügerische E-Mails wappnen.
-- Inhalte: Windows (Rechte, Virenschutz, Office, BitLocker, Updates), Macs; Diensttelefon und eigenes Telefon mit Arbeitsprofil, Telefonregel; Rechte auf gemeinsamen Laufwerken; SPF, DKIM, DMARC, Rückrufregel, kurze Übungen; Konten bei Domain- und Mailanbietern
+- Inhalte: Windows (Rechte, Virenschutz, Office, BitLocker, Updates), Macs; Diensttelefon und eigenes Telefon mit Arbeitsprofil, Telefonregel; Rechte auf gemeinsamen Laufwerken; SPF, DKIM, DMARC, DNSSEC, DANE und MTA-STS, Rückrufregel, kurze Übungen; Konten bei Domain- und Mailanbietern
 - Voraussetzungen: Kapitel @kryptografie, @haeufige-angriffe, @host-firewalls
-- Übung: Einen Rechner vorher und nachher messen, ein Telefon trennen, Schreibrechte ausprobieren, SPF und DMARC abfragen, die Tabelle der Konten ausfüllen
+- Übung: Einen Rechner vorher und nachher messen, ein Telefon trennen, Schreibrechte ausprobieren, SPF, DMARC, DS und TLSA abfragen, die Tabelle der Konten ausfüllen
 - Diagramme: keines, weil Tabellen den Rundgang besser abbilden
 - Umfang: 18 Seiten
 
@@ -191,7 +191,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 ### Das Büro in der Cloud
 - Datei: chapters/buero-cloud/content/buero-cloud.md
 - Lernziel: Der Leser weiß, was der Cloud-Anbieter übernimmt und was nicht, ordnet Verwaltungskonten und Freigaben und hat eine Kopie der Daten außerhalb des Dienstes.
-- Inhalte: geteilte Verantwortung; Alltags-, Verwaltungs- und Notfallkonto; Sicherheitsstandards, App-Berechtigungen, Gerätecodes; Freigaben mit Enddatum; Ausscheiden; Fristen der Papierkörbe, eigene Kopie; übernommenes Postfach; Fragen vor dem Kauf, Prüfbericht nach C5, Data Act, Übermittlung in die USA
+- Inhalte: geteilte Verantwortung; Alltags-, Verwaltungs- und Notfallkonto; Sicherheitsstandards, App-Berechtigungen, Gerätecodes; Freigaben mit Enddatum; Ausscheiden; Fristen der Papierkörbe, eigene Kopie; übernommenes Postfach; Fragen vor dem Kauf, Prüfbericht nach C5, Data Act, Übermittlung in die USA, wem ein Anbieter gehört, Umzug eines Postfachs
 - Voraussetzungen: Kapitel @datenschutz, @arbeitsplaetze, @sicherung-buero
 - Übung: Zugriffe und Freigaben am eigenen Konto prüfen, Fristen an einem Fall ausrechnen, einen Mandanten durchsehen
 - Diagramme: wer-macht-was.svg zeigt sieben Schichten und wer sich darum kümmert
@@ -244,17 +244,17 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 
 ### Firewalls verstehen und planen
 - Datei: chapters/firewalls-planen/content/firewalls-planen.md
-- Lernziel: Der Leser kann für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
-- Inhalte: Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zonen und DMZ, ein- und ausgehender Verkehr, NAT ist kein Schutzkonzept, IPv6, Regelmatrix, Dokumentation
+- Lernziel: Der Leser kann Geräte nach ihrem Risiko auf Zonen verteilen, für ein Netz mit drei Zonen eine Regelmatrix erstellen und jede Regel begründen.
+- Inhalte: Paketfilter, Zustandsverfolgung, Application-Layer-Firewall, Default Deny, Zonen und DMZ, sechs Fragen an jedes Gerät, acht Zonen für ein kleines Büro und eine neunte für Personal und Finanzen, wer die Verbindung beginnen darf, ein- und ausgehender Verkehr, NAT ist kein Schutzkonzept, IPv6, Regelmatrix, Dokumentation
 - Voraussetzungen: Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap, @netzverkehr-analysieren
 - Übung: Regelmatrix für LAN, Gastnetz und DMZ erstellen und für jede Zelle den erwarteten nmap-Zustand eintragen
-- Diagramme: zonen.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; zustandstabelle.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
+- Diagramme: zonen-buero.svg zeigt acht und neun Zonen im Vergleich; zonen.svg zeigt Zonen und erlaubte Richtungen, weil die Matrix die Wege nicht sichtbar macht; zustandstabelle.svg zeigt, warum Antwortpakete keine eigene Regel brauchen
 - Umfang: 18 Seiten
 
 ### pf auf OpenBSD einrichten
 - Datei: chapters/pf-einrichten/content/pf-einrichten.md
 - Lernziel: Der Leser kann eine Regelmatrix als `pf.conf` umsetzen, ohne sich auszusperren.
-- Inhalte: Aufbau von `pf.conf`, Makros, Listen, Tabellen; letzte passende Regel gilt, Ausnahme `quick`; `block all`; impliziter Zustand; NAT und Weiterleitung; `antispoof`, `urpf-failed`; Router mit `net.inet.ip.forwarding=1`, `dhcpd` und `unbound`; prüfen mit `pfctl -nf`, laden mit `pfctl -f`, anzeigen mit `pfctl -sr`
+- Inhalte: Aufbau von `pf.conf`, Makros, Listen, Tabellen; letzte passende Regel gilt, Ausnahme `quick`; `block all`; impliziter Zustand; NAT und Weiterleitung; `antispoof`, `urpf-failed`; Router mit `net.inet.ip.forwarding=1`, `dhcpd` und `unbound`; DNSSEC prüfen und Namen sperren mit `unbound`; prüfen mit `pfctl -nf`, laden mit `pfctl -f`, anzeigen mit `pfctl -sr`
 - Voraussetzungen: Kapitel @labor, @nmap, @firewalls-planen
 - Übung: Die Matrix aus Kapitel @firewalls-planen als Regelwerk umsetzen und mit nmap aus jeder Zone gegen die erwarteten Zustände prüfen
 - Diagramme: regelauswertung.svg führt ein Paket durch das Regelwerk, mit und ohne `quick`; router.svg zeigt Schnittstellen, Netze und Dienste des Routers
