@@ -1289,35 +1289,38 @@ Gleiche Antworten: eine Zone. Verschiedene Antworten: prüfen, ob eine Grenze lo
 6. **Teilen oder zusammenlegen,** bis kein einzelner Einbruch das Büro lahmlegt und jemand die Regeln noch pflegen kann.
 7. **Festhalten:** je Zone Zweck, Zuständige, was hineindarf und warum es sie gibt. Danach Matrix und Nachweis wie in `@firewalls-planen`.
 
-**Durchgerechnet** am 27. Dezember 2026 mit einem kleinen Skript für ein erfundenes Büro mit 26 Geräten: zwölf Arbeitsplätze, ein Rechner für die Administration, Dateiserver, Datensicherung, zwei Drucker, drei Kameras, Webserver, fünf Geräte von Gästen. Gezählt sind die Geräte, die von einem übernommenen aus erreichbar sind, notfalls über mehrere Stationen:
+**Durchgerechnet** am 28. Dezember 2026 mit einem kleinen Skript für ein erfundenes Büro mit 27 Geräten: zwölf Arbeitsplätze, ein Rechner für die Administration, Dateiserver, Datensicherung, Sammelstelle für Protokolle, zwei Drucker, drei Kameras, Webserver, fünf Geräte von Gästen. Alle außer den Gästen liefern Protokolle ab, und die Administration erreicht auch die Arbeitsplätze. Gezählt sind die Geräte, die von einem übernommenen aus erreichbar sind, notfalls über mehrere Stationen:
 
-| Aufteilung | Felder der Matrix | von einer Kamera | von einem Arbeitsplatz | Sicherung vom Arbeitsplatz erreichbar? |
-|---|---|---|---|---|
-| ein Netz für alles | 0 | 25 | 25 | ja |
-| nur Gäste getrennt | 2 | 20 | 20 | ja |
-| fünf Zonen wie in `@firewalls-planen` | 20 | 4 | 20 | **ja** |
-| sieben: dazu Administration und Datensicherung | 42 | 4 | 18 | **nein** |
-| acht: dazu Drucker und Kameras getrennt | 56 | 2 | 15 | nein |
+| Aufteilung | Felder der Matrix | von einer Kamera | vom Webserver | von einem Arbeitsplatz | Sicherung vom Arbeitsplatz erreichbar? |
+|---|---|---|---|---|---|
+| ein Netz für alles | 0 | 26 | 26 | 26 | ja |
+| nur Gäste getrennt | 2 | 21 | 21 | 21 | ja |
+| fünf Zonen wie in `@firewalls-planen` | 20 | 8 | 3 | 21 | **ja** |
+| sieben: dazu Administration und Datensicherung | 42 | 6 | 2 | 19 | **nein** |
+| **acht: dazu Protokolle** | 56 | 5 | 1 | 19 | nein |
+| neun: dazu Drucker und Kameras getrennt | 72 | 3 | 1 | 16 | nein |
 
 - Das Gastnetz allein hilft gegen Gäste und gegen sonst nichts.
-- Fünf Zonen halten die Kamera auf, aber nicht den Arbeitsplatz, und dort beginnt der Angriff mit dem Mailanhang. Der Rechner für die Administration steht im selben Netz, und die Sicherung steht bei den Servern.
+- Fünf Zonen halten den Arbeitsplatz nicht auf, und dort beginnt der Angriff mit dem Mailanhang. Der Rechner für die Administration steht im selben Netz, und die Sicherung steht bei den Servern.
 - Zwei weitere Zonen nehmen dem Angreifer die Datensicherung. Die Zahl der Geräte sinkt kaum, der Schaden sehr.
-- Drucker und Kameras zu trennen, bringt wenig und kostet 14 weitere Felder. **Hier würde das Büro aufhören,** solange niemand Personal und Finanzen im Haus bearbeitet.
+- Die achte Zone schließt eine Brücke. Steht die Sammelstelle bei den Servern, führt der Weg der Protokolle vom Webserver und von den Kameras bis zum Dateiserver. In der eigenen Zone endet er dort, denn von ihr beginnt keine Verbindung.
+- Drucker und Kameras zu trennen, bringt wenig und kostet 16 weitere Felder. **Hier würde das Büro aufhören,** solange niemand Personal und Finanzen im Haus bearbeitet.
+- Der Rechner der Administration bleibt der gefährlichste: Von ihm aus sind in acht Zonen 21 der 26 anderen Geräte erreichbar, alle außer denen der Gäste.
 
 Die Rechnung nimmt an, dass jeder erlaubte Weg zur Übernahme genügt. Das ist absichtlich zu streng. Sie zeigt Unterschiede zwischen Plänen und keine Wahrscheinlichkeiten.
 
-**Die Variante mit Personal und Finanzen.** Wer Gehälter, Personalakten und Zahlungen im Haus bearbeitet, bekommt bei Frage 2 eine andere Antwort als am übrigen Arbeitsplatz. Dafür lohnt eine achte Zone, eine andere als die in der letzten Zeile der Tabelle:
+**Die Variante mit Personal und Finanzen.** Wer Gehälter, Personalakten und Zahlungen im Haus bearbeitet, bekommt bei Frage 2 eine andere Antwort als am übrigen Arbeitsplatz. Dafür lohnt eine neunte Zone, eine andere als die in der letzten Zeile der Tabelle:
 
 - **Hinein** gehören die Rechner von Personal und Finanzen und ihre Daten auf einem eigenen Server, mindestens auf einer eigenen virtuellen Maschine.
-- **Hinein verbinden** dürfen sich nur Administration und Datensicherung. Arbeitsplätze, Gäste, Geräte und DMZ dürfen es nicht.
+- **Hinein verbinden** dürfen sich nur Administration und Datensicherung. Protokolle liefert die Zone selbst ab. Arbeitsplätze, Gäste, Geräte und DMZ dürfen es nicht.
 - **Hinaus** geht nur, was die Arbeit braucht: Bank, Finanzamt, Lohnabrechnung. Gedruckt wird auf einem eigenen Drucker in der Zone.
 
-Der Gewinn liegt vor allem im Schutz vor den Nachbarn. Durchgerechnet am 28. Dezember 2026 mit demselben Modell, ergänzt um einen Server für die Gehälter (27 Geräte, zwei der zwölf Arbeitsplätze gehören zu Personal und Finanzen):
+Der Gewinn liegt vor allem im Schutz vor den Nachbarn. Durchgerechnet am 28. Dezember 2026 mit demselben Modell, ergänzt um einen Server für die Gehälter (28 Geräte, zwei der zwölf Arbeitsplätze gehören zu Personal und Finanzen):
 
 | Aufteilung | Felder der Matrix | von einem gewöhnlichen Arbeitsplatz | Gehälter von dort erreichbar? |
 |---|---|---|---|
-| sieben Zonen | 42 | 19 | **ja** |
-| acht: dazu Personal und Finanzen | 56 | 16 | **nein** |
+| acht Zonen | 56 | 20 | **ja** |
+| neun: dazu Personal und Finanzen | 72 | 17 | **nein** |
 
 Was die Zone nicht löst:
 
@@ -1355,8 +1358,8 @@ Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-fi
 ### Platz im Buch
 
 - **`@firewalls-planen`**, Ausbau von „Schritt 1: Zonen festlegen“: die sechs Fragen, das Durchspielen, die Tabelle. Danach folgt Nr. 8. Wird das Kapitel zu lang, werden beide zusammen ein eigenes Kapitel davor.
-- **Sieben Zonen statt fünf.** Entschieden von Ralf am 28. Dezember 2026: Das Buch empfiehlt dem kleinen Büro sieben Zonen. Die Tabelle bekommt zwei Zeilen dazu, Administration und Datensicherung, mit dem Hinweis, dass man mit weniger anfangen darf.
-- **Acht Zonen als Variante** für Büros, die Personal und Finanzen im Haus bearbeiten, mit einem Bild, das beide Aufteilungen vergleicht. Die Empfehlung bleibt bei sieben. Die Zone der IT heißt „Administration“, weil man bei „Verwaltung“ an Personal und Finanzen denkt.
+- **Acht Zonen statt fünf.** Entschieden von Ralf am 28. Dezember 2026: Das Buch empfiehlt dem kleinen Büro acht Zonen, nämlich Administration, Geräte, Server, Datensicherung, DMZ, Arbeitsplätze, Gäste und Protokolle. Die Tabelle bekommt drei Zeilen dazu, Administration, Datensicherung und Protokolle, mit dem Hinweis, dass man mit weniger anfangen darf. Die Administration darf die Arbeitsplätze erreichen.
+- **Eine neunte Zone** für Büros, die Personal und Finanzen im Haus bearbeiten. Ein Bild vergleicht beide Aufteilungen; der Entwurf ist gezeichnet. Die Zone der IT heißt „Administration“, weil man bei „Verwaltung“ an Personal und Finanzen denkt.
 - **`@wlan`** (Teil II): ein Kasten mit den sechs Fragen in Kurzform für Büros, deren Router nur ein Gastnetz kann.
 - **`@hochschulnetz`**: nur ein Verweis.
 
@@ -1370,12 +1373,10 @@ Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-fi
 ### Offen
 
 - Die Rechnung ist ein Modell. Die Zahlen gelten für dieses erfundene Büro und diese Wege.
-- Das Labor hat bisher keine Zone für Administration oder Datensicherung. Ob es sie bekommt, hängt an `@labor` und `@datensicherung`.
+- Das Labor hat bisher eine Zone für Protokolle, aber keine für Administration oder Datensicherung. Ob es sie bekommt, hängt an `@labor` und `@datensicherung`.
 - Trennung ohne Zonen, bei der jeder Zugriff einzeln geprüft wird (Zero Trust), bleibt bei `@hochschulnetz` und Nr. 6.
 - Netze für Maschinen und Anlagen (OT) haben mit IEC 62443 eine eigene Norm für Zonen. Sie ist nicht frei zugänglich und wurde nicht gelesen.
 
-- Ob die Administration auch die Arbeitsplätze erreichen darf, ist nicht entschieden. Im Modell darf sie es nicht.
-- Die Sammelstelle für Protokolle fehlt in beiden Aufteilungen. Mit ihr kommt je eine Zone dazu.
 
 ### Quellen
 
