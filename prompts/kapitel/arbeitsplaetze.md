@@ -82,6 +82,11 @@ list is longer than he hoped.
 - Konten außerhalb des Hauses
   Domain, mail, line, website, bank, password manager: a table with owner, administrators,
   second factor and way back. Five questions, and the list for leaving staff.
+- Kommen, wechseln, gehen
+  One table with three columns. The change of task is the forgotten one. Who tells the administrator?
+- Zu Hause, unterwegs und der gefundene Stick
+  Four agreements at home, reading along on the train, searches at borders, found sticks and sticks
+  from customers.
 - Übung: Der Rundgang
 
 ## Exercise
@@ -93,6 +98,7 @@ Everything is done on the reader's own computer, phone and accounts, without the
 - Teil D: Die eigene Post (30 Minuten)
 - Teil E: Die Konten draußen (30 Minuten)
 - Teil F: Die Telefone (20 Minuten)
+- Teil G: Der erste und der letzte Tag (30 Minuten)
 
 ## Take care
 Say at the end of the chapter what was tested. In the first edition:
@@ -143,3 +149,6 @@ DS-Eintrag (delegation signer).
 - BSI: TR-03108 Secure Email Transport, Version 2.0, 1. Juni 2023, Abschnitte 4.1.5 bis 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
 - BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
 - CaptainDNS: DANE/TLSA, die Komplettanleitung, abgerufen am 28. Dezember 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine ORP.2 Personal (A1 und A2), CON.7 Informationssicherheit auf Auslandsreisen (A3 und A13) und SYS.4.5 Wechseldatenträger (A1), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+- U.S. Customs and Border Protection: Border Search of Electronic Devices, abgerufen am 28. Dezember 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
+- § 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html>

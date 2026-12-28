@@ -40,6 +40,8 @@ technology but the plan.
   - Wenn die schwächere Zone etwas braucht
     Turn it round, put something in between, or allow it narrowly, in this order.
   - Mehr als eine DMZ
+  - Heizung, Aufzug, Maschine: OT
+    One page: how OT differs, own zone, nothing at the internet, reading is not controlling.
 - Zwei verbreitete Irrtümer
   NAT is protection, and IPv6 does not concern us.
 - Vom Bedarf zur Regelmatrix
@@ -99,3 +101,5 @@ address translation), Regelmatrix (rule matrix).
 - BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, Anforderungen A5, A6, A10, A11, A21, A23 und A36, Fundstelle wie in Quelle 1
 - BSI: Grundschutz++, Katalog, Praktik ARCH.2 Netzdesign, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>
 - ASD (Australian Signals Directorate): Network segmentation and segregation, Anti-patterns, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-anti-patterns>
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein IND.1 Prozessleit- und Automatisierungstechnik, Anforderungen A5 und A9, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+- Solarserver: Vernetzte Steuerungssysteme, BSI fordert gesicherte Zugänge, 14. Oktober 2026, <https://www.solarserver.de/2026/10/14/vernetzte-steuerungssysteme-bsi-nennt-schutzmassnahmen/>

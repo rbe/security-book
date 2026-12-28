@@ -29,6 +29,8 @@ itself.
     pointer to part III for offices that outgrow this.
   - Damit niemand flucht
     How to change things without stopping the work.
+- Eine Seite, die die Chefin unterschreibt
+  The policy as a one-page text with roles, three rules, exceptions and a signature.
 - Die erste Viertelstunde
   One table: write down, unplug the network, do not switch off, call instead of mailing, save
   the copies, delete nothing. The one exception for the mains plug.
@@ -80,3 +82,4 @@ Notbetrieb (fallback operation), USV (uninterruptible power supply).
 - Zentrale Ansprechstellen Cybercrime der Polizeien, <https://www.allianz-fuer-cybersicherheit.de/ACS/ZACs>
 - Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
 - BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de/dok/13035678>
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein ISMS.1 Sicherheitsmanagement, Anforderungen A1, A3 und A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>

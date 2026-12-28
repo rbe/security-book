@@ -328,7 +328,7 @@ pledge, unveil, seccomp, Landlock, Capability, Systemaufruf. Kurze Erklärungen 
 
 ### Ausblick
 
-Ein paar Container auf einem Server hast du jetzt im Griff. Kapitel @kubernetes behandelt viele Container auf mehreren Rechnern. Dort tauchen dieselben Schalter unter anderen Namen wieder auf. Wer keinen Cluster hat, liest bei Kapitel @datensicherung weiter.
+Fertige Dienste und Container hast du jetzt im Griff. Die gefährlichsten Zeilen auf einem Server sind oft die selbst geschriebenen, und um die geht es in Kapitel @eigene-skripte. Danach behandelt Kapitel @kubernetes viele Container auf mehreren Rechnern. Dort tauchen dieselben Schalter unter anderen Namen wieder auf. Wer keinen Cluster hat, liest bei Kapitel @datensicherung weiter.
 
 ## Quellen {-}
 

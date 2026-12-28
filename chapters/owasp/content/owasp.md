@@ -236,7 +236,7 @@ Läuft die Anwendung bei einem Cloud-Anbieter, kannst du dessen Rechenzentrum ni
 
 ### Schutz davor: der Webproxy
 
-Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel @hochschulnetz. Er kann Anmeldung und zweiten Faktor davorsetzen, die Zahl der Anfragen begrenzen und Verwaltungsseiten nur internen Adressen zeigen. Eine **Web Application Firewall** (WAF) erkennt zusätzlich typische Angriffsmuster. Sie ist ein Sicherheitsnetz, keine Reparatur. Den Fall der Kundin mit der Rechnung hätte sie nicht bemerkt, denn die Anfrage sah völlig normal aus.
+Kannst du die Anwendung nicht ändern, hilft der Webproxy aus Kapitel @hochschulnetz. Er kann Anmeldung und zweiten Faktor davorsetzen, die Zahl der Anfragen begrenzen und Verwaltungsseiten nur internen Adressen zeigen. Eine **Web Application Firewall** (WAF) erkennt zusätzlich typische Angriffsmuster. Sie ist ein Sicherheitsnetz, keine Reparatur. Den Fall der Kundin mit der Rechnung hätte sie nicht bemerkt, denn die Anfrage sah völlig normal aus. Kapitel @webproxy baut das alles auf und misst es nach.
 
 ## Übung: Juice Shop
 

@@ -180,6 +180,8 @@ Ein neuer Dienst ist in fünf Minuten gebucht. Diese Fragen brauchen eine Stunde
 | Wie bekommen wir alles heraus? | in einem üblichen Format, selbst auslösbar, schon ausprobiert | „auf Anfrage“ |
 | Was passiert nach der Kündigung? | eine Frist zum Abholen, danach Löschung mit Bestätigung | keine Angabe |
 
+> **Ihr verkauft auch online?** Drei Schritte halten den Schaden bei einem Einbruch klein: zum Bezahlen auf die Seite des Zahlungsdienstes weiterleiten, Gastbestellungen anbieten und Anschriften nach dem Versand löschen, während die Rechnung getrennt aufgehoben wird. Frage vor dem Kauf eines Shop-Programms, ob es das kann. Die Gründe stehen in Kapitel @online-shop.
+
 **Beim Ausziehen** hilft seit dem 12. September 2025 ein Gesetz. Nach dem **Data Act** der EU muss der Vertrag mit einem Cloud-Anbieter den Wechsel regeln [25]: höchstens zwei Monate Kündigungsfrist, danach in der Regel höchstens 30 Tage für den Umzug und mindestens weitere 30 Tage, in denen du deine Daten noch abrufen kannst. Ab dem 12. Januar 2027 darf der Wechsel selbst nichts mehr kosten. Für einzelne Dienste gibt es Ausnahmen. Verlass dich also nicht auf das Gesetz allein und probiere den Export, solange du zufrieden bist.
 
 **Beim Datenschutz** kommt die Frage nach den USA verlässlich. Zwei Punkte dazu, Stand Dezember 2026:
@@ -249,7 +251,7 @@ Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben un
 
 Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [29]. Maßgeblich ist der Bericht zu deinem Dienst.
 
-Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Den Aufbau eigener Server und Netze bei einem Cloud-Anbieter behandelt dieses Buch nicht.
+Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Wenn du statt fertiger Dienste eigene Server mietest, lies in Teil III Kapitel @gemietete-server.
 
 ## Übung: Aufräumen am eigenen Konto
 

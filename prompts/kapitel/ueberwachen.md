@@ -35,6 +35,9 @@ passed. Detection worked; the way to a person was missing.
 - Fehlalarme und Normalzustand
   Missed attacks too; three questions for every alarm.
   - Sechs Alarme für den Anfang
+- Köder: ein Alarm ohne Fehlalarme
+  A name of an account that doesn't exist, in a file on the share, and one rule for it. Table of
+  four decoys with their traps.
 - Rechner überwachen mit Wazuh
   As the next step. Check the current version.
 - Vom Alarm zum Menschen
@@ -65,6 +68,7 @@ the alarm.
 - Teil D: Das Unmögliche melden (30 Minuten)
 - Teil E: Bis zum Menschen (45 Minuten)
 - Teil F: Der Zettel (15 Minuten)
+- Teil G: Der Köder (20 Minuten)
 
 ## Take care
 pflog is not sent along by `syslogd`; say so and close the gap openly in section @vom-alarm-zum-menschen. Run the whole
@@ -98,3 +102,4 @@ positive), Übersehener Angriff (false negative), Zeitabgleich (time synchroniza
 - Zeek Documentation, <https://docs.zeek.org>
 - OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
 - rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>
+- Oneconsult: Deception-basierte Verteidigung mit Canarytokens, iX 2/2024, <https://www.oneconsult.com/wp-content/uploads/2024/02/Deception-basierte-Verteidigung-mit-Canarytokens_ix.2024.02.106_110.pdf>

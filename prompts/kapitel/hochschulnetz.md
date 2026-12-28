@@ -59,6 +59,9 @@ the public report and look for the places where separation would have stopped th
   - Alte Geräte
   - Räume und Verteiler
     A list of technical rooms: what is in them, who has a key.
+  - Der Switch passt mit auf
+    Unused ports, port security, DHCP snooping, Dynamic ARP Inspection, each with its trap. The
+    switch itself needs updates and a management network.
   - Wer entscheidet?
 - Einführen, ohne den Betrieb zu stoppen
   Five steps.
@@ -85,6 +88,9 @@ to break out of an anchor, in part E they switch one firewall off.
 - Teil E: Ausfall (60 Minuten, für Fortgeschrittene)
 
 ## Take care
+A box with nftables shows the two stages as chains, and says that nothing stops a file from naming
+another chain.
+
 Build the zones, the anchors and the firewall pair and measure them. Check that `antispoof`
 drops a staff address that arrives from the student VPN, and run the scan once without pf as
 counter-check. Say that assigning VPN addresses by group was not tested, unless you tested
@@ -112,3 +118,5 @@ Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ
 - OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 - NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
 - Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.3.1 Router und Switches, Anforderungen A1, A13 und A19, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+- Cisco: Troubleshoot Dynamic ARP Inspection (DAI), <https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html>

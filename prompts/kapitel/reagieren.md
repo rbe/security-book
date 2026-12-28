@@ -54,6 +54,8 @@ Part A reads six situations aloud. Part C writes and tries an emergency rule set
 - Teil D: Jahresplan (20 Minuten)
 
 ## Take care
+Boxes with nftables for containment and for the emergency rule set.
+
 - Check deadlines against the text of the laws. The box "Zum Stand" says that they hold for Germany and
   are no legal advice.
 - The emergency card, the first quarter of an hour, reporting for everyone, working without IT and

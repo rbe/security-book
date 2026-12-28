@@ -12,16 +12,20 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Die Tests dazu liegen beim Kapitel in `tests/` und lassen sich wiederholen (Abschnitt [Testen](#testen)). Kapitel `labor` hat keine, weil sie einen Rechner mit Proxmox VE bräuchten.
 - Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wlan` sind an keinem echten Router ausprobiert.
 - Die DNS-Filter und die Browser-Erweiterung (Kapitel `dein-telefon`, `andere-wissen` und `wlan`) sind nicht auf echten Telefonen und an keinem echten Router ausprobiert. DNSSEC-Prüfung und Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen Übungszone.
+- Die Kästen „Dasselbe mit nftables“ liefen auf Debian 13 zwischen nachgebildeten Netzen, das Grundregelwerk auch mit den Werkzeugen von Alpine. Ein ganzes Alpine wurde nicht gestartet.
 - Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
 - Die Befehle für den YubiKey (Kapitel `kryptografie` und `schluessel-und-zertifikate`) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
 - Die Befehle für Windows (Kapitel `netzwerk-und-kommandozeile`, `host-firewalls`, `arbeitsplaetze`, `sicherung-buero` und `ueberwachen`) liefen auf Windows 11 oder Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. LAPS (Kapitel `zentrale-anmeldung`) ist nicht ausprobiert.
 - Ein echtes NAS, USB-Platten im Wechsel und Telefone mit Arbeitsprofil oder Geräteverwaltung (Kapitel `arbeitsplaetze` und `sicherung-buero`) sind nicht ausprobiert. Die Freigabe für das NAS lief im Nachbau des Büronetzes.
 - Kapitel `buero-cloud` beruht auf den Anleitungen von Microsoft und Google. In einem echten Büro bei einem der beiden ist nichts davon ausprobiert.
 - Kapitel `dienste-einsperren` lief auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Die Firewall von Proxmox VE ist nur nachgelesen.
+- Kapitel `webproxy` lief auf einer einzelnen Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Der Virenscanner hatte nur eine eigene Erkennungsregel, der zweite Faktor ist nicht ausprobiert.
+- Kapitel `eigene-skripte` und `gemietete-server` liefen auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE und nicht bei einem Cloud-Anbieter.
+- Kapitel `online-shop` enthält ein Modell mit erfundenen Kunden, das auf Debian 13 lief. Ein fertiges Shop-Programm und ein echter Zahlungsdienst sind nicht ausprobiert.
 - Kapitel `kubernetes` lief mit K3s auf einer einzelnen Testmaschine, nicht im Labor auf Proxmox VE.
 - Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in einem Nachbau, nicht im Labor auf Proxmox VE.
 - Die Übungsseite aus Kapitel `fremde-eingaben` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.
-- Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben` und `reagieren`) sind nicht juristisch geprüft.
+- Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben`, `webproxy`, `online-shop` und `reagieren`) sind nicht juristisch geprüft.
 - Vor jeder Veröffentlichung neu nachsehen: Schritt 5 in [`prompts/buch.md`](prompts/buch.md) listet Gesetze, Fristen, Preise und Versionen auf, die sich im Dezember 2026 gerade änderten.
 
 ## Bauen

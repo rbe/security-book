@@ -23,6 +23,9 @@ that allows remote access, and the office is forty minutes away.
   - Zustände gibt es geschenkt
   - Ein Paket kommt zweimal vorbei
     A forwarded packet passes twice.
+  - Und unter Linux?
+    Chains and hooks, four differences to pf, Alpine and Debian side by side. After this, a box
+    "Dasselbe mit nftables" follows each pf example.
 - Bausteine für lesbare Regeln
   Macros, lists and tables.
 - Die Matrix wird zum Regelwerk
@@ -81,8 +84,12 @@ of rule order.
 - Teil B: Erweitern (20 Minuten)
 - Teil C: Aussperren üben (15 Minuten)
 - Teil D: Reihenfolge (15 Minuten)
+- Teil E: Dieselbe Matrix mit Linux (60 Minuten, freiwillig)
 
 ## Take care
+The boxes with nftables carry the same rule numbers as pf. The rule set must give the same proof table
+as pf, on Debian and with the tools of Alpine. Rule 20 stands last in nftables, first in pf.
+
 Run the rule set on the current OpenBSD release and test it from every zone. Mark what was
 only checked for syntax: in the first edition NAT and the other examples for a real internet
 line in section @vom-labor-zum-echten-anschluss, except the IPv6 rules and rules 20 to 27. Those rules ran between simulated
@@ -97,7 +104,9 @@ networks inside one machine; `ntpd` and `cron` were not part of that test. Valid
 ## New terms
 Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table),
 Antispoofing (antispoofing), Adressfälschung (spoofing), uRPF (unicast reverse path
-forwarding), Paketweiterleitung (IP forwarding).
+forwarding), Paketweiterleitung (IP forwarding),
+Kette (chain),
+Haken (hook).
 
 ## Sources
 - OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, besonders „Packet Filtering“, „Tables“, „Network Address Translation“, „Traffic Redirection“ und „Building a Router“
@@ -107,5 +116,7 @@ forwarding), Paketweiterleitung (IP forwarding).
 - OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
 - OpenBSD: Security, <https://www.openbsd.org/security.html>
 - OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, und Package Management, <https://www.openbsd.org/faq/faq15.html>
+- nftables: Dokumentation der Anweisungen, Abschnitt „Verdict statement“, <https://git.netfilter.org/nftables/tree/doc/statements.txt>
+- Alpine Linux: Nftables, <https://wiki.alpinelinux.org/wiki/Nftables>
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.

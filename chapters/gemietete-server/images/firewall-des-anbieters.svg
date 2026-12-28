@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zwei Firewalls und ein Konto</title>
+<desc id="d">Das Internet erreicht den gemieteten Server nur durch die Firewall des Anbieters und danach durch die eigene. Ein zweiter Server im privaten Netz kommt an der Firewall des Anbieters vorbei und trifft nur auf die eigene. Das Konto beim Anbieter steht über allem: Es kann Firewall, Server und Schnappschüsse ändern und löschen.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="960" height="340" fill="#ffffff"/>
+<rect x="20" y="185" width="130" height="70" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="85" y="214.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<text x="85" y="235.75" font-size="15" text-anchor="middle" fill="#0f172a">und Büro</text>
+<rect x="230" y="60" width="710" height="260" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="850" y="86" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">beim Anbieter</text>
+<rect x="260" y="185" width="170" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="345" y="214.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall</text>
+<text x="345" y="235.75" font-size="15" text-anchor="middle" fill="#0f172a">des Anbieters</text>
+<rect x="500" y="185" width="170" height="70" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="585" y="214.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<text x="585" y="235.75" font-size="15" text-anchor="middle" fill="#0f172a">eigene Firewall</text>
+<rect x="750" y="185" width="170" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="835" y="214.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">zweiter Server</text>
+<text x="835" y="235.75" font-size="15" text-anchor="middle" fill="#0f172a">privates Netz</text>
+<polyline points="150,220 256,220" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="430,220 496,220" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="750,220 674,220" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="710" y="285" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">je nach Anbieter ungefiltert</text>
+<rect x="460" y="20" width="250" height="60" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="585" y="44.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Konto beim Anbieter</text>
+<text x="585" y="65.75" font-size="15" text-anchor="middle" fill="#0f172a">ändert und löscht alles</text>
+<polyline points="585,80 585,181" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="500,80 345,181" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<polyline points="670,80 835,181" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+</svg>

@@ -70,6 +70,8 @@ limits of the tunnel to the boss.
 - Teil E: Nachdenken (10 Minuten)
 
 ## Take care
+Boxes with nftables for the tunnel rules, the segment size and the maintenance door.
+
 Only the remote access can be tested in the lab. Say that the site-to-site examples,
 WireGuard and IPsec, were checked for syntax only.
 

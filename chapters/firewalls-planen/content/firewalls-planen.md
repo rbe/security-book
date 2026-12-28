@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @risiken, @netzwerk-und-kommandozeile, @nmap und @netzverkehr-analysieren. Lege deine Risikoliste aus Kapitel @risiken bereit. Einen Rechner brauchst du diesmal kaum.
 
-> **Zum Stand:** Die Nachweistabelle wurde in einem Nachbau des Labornetzes mit gleichwertigen Filterregeln unter Linux geprüft.
+> **Zum Stand:** Die Nachweistabelle wurde in einem Nachbau des Labornetzes mit gleichwertigen Filterregeln unter Linux geprüft. Die Seite über OT stützt sich auf die genannten Quellen und auf keinen eigenen Versuch.
 
 ## Hundertvierzig Regeln und keine Ahnung
 
@@ -185,6 +185,27 @@ Irgendwann muss der Webserver doch nach innen. Prüfe dann drei Auswege, in dies
 ### Mehr als eine DMZ
 
 Stehen Webserver und Mailserver im selben Netz, erreicht der eine den anderen an der Firewall vorbei. Das BSI verlangt deshalb, eine DMZ weiter zu unterteilen, je nach Sicherheitsniveau der Systeme [3]. Als Faustregel: Dienste, die nichts miteinander zu tun haben, bekommen getrennte Zonen, sobald einer davon wichtigere Daten hat als der andere.
+
+### Heizung, Aufzug, Maschine: OT
+
+Manche Rechner bewegen etwas: die Steuerung der Heizung, die Schließanlage, die Fräse in der Modellwerkstatt, der Wechselrichter auf dem Dach. Der Sammelname ist **OT** (operational technology). Für sie gelten andere Gewohnheiten:
+
+| | Büro-IT | OT |
+|---|---|---|
+| Schlimmster Fall | Daten weg oder bekannt | Kälte, Stillstand, verletzte Menschen |
+| Lebensdauer | fünf Jahre | zwanzig Jahre |
+| Updates | sofort, automatisch | selten, nur mit dem Hersteller, im Stillstand |
+| Nebenbei scannen | üblich | kann eine alte Steuerung abstürzen lassen |
+| Zugang von außen | über euer VPN | oft ein eigener Kasten des Herstellers |
+
+Daraus folgt für die Planung:
+
+1. **Eigene Zone,** und bei mehreren Anlagen eine je Anlage. Das BSI rät, dass jede auch dann weiterläuft, wenn die anderen ausfallen oder abgekoppelt sind [6].
+2. **Nichts davon direkt am Internet.** Das BSI hat im Oktober 2026 Betreiber kleiner Anlagen ausdrücklich dazu aufgefordert, nachdem in Frankreich die Kühlung Hunderter Supermärkte manipuliert worden war [7]. Fernwartung läuft über einen der Wege aus Kapitel @besuch-und-dienstleister.
+3. **Ablesen heißt nicht steuern.** Braucht das Büro Messwerte, schickt die Anlage sie hinaus, oder ein einziger Rechner fragt sie ab.
+4. **Der Betrieb mit der Hand** steht auf Papier und ist geübt: Wie stellt man die Heizung ohne Netz ein?
+
+Fang mit einer Liste an. In den meisten Häusern weiß niemand vollständig, was da angeschlossen ist. Wer Strom, Wasser oder Produktion verantwortet, braucht mehr als diese Seite.
 
 ## Zwei verbreitete Irrtümer
 
@@ -379,3 +400,5 @@ Der Plan steht. In Kapitel @pf-einrichten wird aus der Matrix eine Datei mit etw
 3. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.1.1, Anforderungen A5, A6, A10, A11, A21, A23 und A36, Fundstelle wie in Quelle 1
 4. BSI: Grundschutz++, Katalog, Praktik ARCH.2 Netzdesign, <https://www.bsi.bund.de/dok/grundschutz-plus-plus>
 5. ASD (Australian Signals Directorate): Network segmentation and segregation, Anti-patterns, <https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/network-hardening/network-segmentation-and-segregation-anti-patterns>
+6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein IND.1 Prozessleit- und Automatisierungstechnik, Anforderungen A5 und A9, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+7. Solarserver: Vernetzte Steuerungssysteme, BSI fordert gesicherte Zugänge, 14. Oktober 2026, <https://www.solarserver.de/2026/10/14/vernetzte-steuerungssysteme-bsi-nennt-schutzmassnahmen/>

@@ -36,6 +36,8 @@ ago. Since then the remote access of the office server has been open to the inte
   - Gäste voneinander trennen
   - Wohin mit Fernseher, Drucker und Thermostat?
     A box with the six questions of chapter @firewalls-planen in short.
+  - Das Telefon ist auch ein Computer
+    Calls at the office's expense, advice of the Bundesnetzagentur, no internet means no telephone.
 - Der Router: die Tür zur Straße
   Remote administration, port forwarding, UPnP, IPv6.
   - Ein Namensserver, der filtert
@@ -85,3 +87,4 @@ DNS over TLS (DNS over TLS (DoT)).
 - DNS4EU: For Public, abgerufen am 28. Dezember 2026, <https://joindns4.eu/for-public>
 - FRITZ!Box 6690 Cable, Hilfe: DNS-Server, abgerufen am 28. Dezember 2026, <https://service.avm.de/help/en/FRITZ-Box-6690-Cable/019p2/hilfe_internet_dnsserver>
 - Apple: iCloud Private Relay Overview, Dezember 2021, <https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf>
+- Bundesnetzagentur: Router-Hacking, abgerufen am 28. Dezember 2026, <https://bundesnetzagentur.de/DE/Vportal/TK/Aerger/Faelle/RouterHacking/start.html>

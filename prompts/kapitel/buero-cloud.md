@@ -51,6 +51,7 @@ her photos.
 - Einkaufen und wieder ausziehen
   Seven questions with a good and a bad answer. Data Act for leaving. Data protection: transfer
   to the USA and the report from Hesse, with the state of the law on the day of writing.
+  Box for offices that also sell online: three steps, reasons in chapter @online-shop.
   - „Gehört das jetzt uns oder denen?“
     The owner of a provider counts, and the place of the data centre does not settle it (CLOUD Act).
     European Alternatives as a directory of origin, no list of products. Origin and security are two
@@ -87,7 +88,7 @@ the periods. Part E lists the services with owner and key and changes the easies
   (transfer of data to the USA).
 - Where Microsoft's own pages contradict each other (second factor for emergency accounts), follow the
   newer rule and say so.
-- Building servers and networks at a cloud provider is not a topic of the book.
+- Servers rented at a cloud provider belong to chapter @gemietete-server.
 - No legal advice.
 
 ## New terms
