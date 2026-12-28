@@ -47,7 +47,7 @@ fw sh -c 'ifconfig vio3 inet 198.51.100.254/24 && route -qn add default 198.51.1
     lab_rules
     echo 'sammel = "vio3"'
     block 'match out on egress'
-    block '# (21)'
+    block 'to ($lan) port 53     # (21)'
     block '# (26)'
 } > internet.conf
 rules "rules 21 to 27 and the translation" < internet.conf
@@ -65,7 +65,7 @@ has "the internet sees only the address of fw" 'IP 198.51.100.254' cat nat.log
 prove web update-server 203.0.113.9 443 filtered
 fw pfctl -q -t updates -T replace 203.0.113.9
 prove web update-server 203.0.113.9 443 open
-block '# (20)' > rule20
+block 'to ! <intern>                       # (20)' > rule20
 awk '/# \(21\)/ { while ((getline line < "rule20") > 0) print line } { print }' internet.conf |
     rules "with rule 20 for two weeks"
 prove admin mail 198.51.100.1 25 open

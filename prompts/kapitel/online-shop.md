@@ -56,6 +56,11 @@ shop.
 Not legal advice. The printed program must equal `scripts/registry.py`. It is a model and must
 be called one. No shop product is recommended.
 
+## Tests
+- `debian.sh`: every command of the exercise and the answers in its hints, the two limits, what
+  stays after deleting a customer, the guessed address, the exception rule for nftables. Not
+  covered: a browser, a real payment service, two machines in two zones, the rule for pf.
+
 ## New terms
 Kundenkartei (customer registry), HMAC (hash-based message authentication code), PCI DSS
 (Payment Card Industry Data Security Standard).

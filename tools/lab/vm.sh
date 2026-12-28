@@ -179,12 +179,27 @@ start_debian() {  # the virtual machine "server", in the place of "web" in the l
         { result "server starts" failed "$(tail -5 "$WORK/server.console")"; return 1; }
 }
 
-image() {  # image NAME: fetches a container image into the cache and loads it on "server", also for jonas
+fetch_image() {  # fetch_image NAME: fetches a container image into the cache and prints the name of the file
     local file
     file=$CACHE/$(echo "$1" | tr '/:' '__').tar
-    [ -f "$file" ] || { skopeo copy --quiet "docker://$1" "docker-archive:$file.part:$1" && mv "$file.part" "$file"; }
+    [ -f "$file" ] || { skopeo copy --quiet "docker://$1" "docker-archive:$file.part:$1" >&2 && mv "$file.part" "$file"; }
+    echo "$file"
+}
+
+image() {  # image NAME: loads a container image on "server", also for jonas
     on server sh -c 'cat > /tmp/image.tar; podman load -q -i /tmp/image.tar; chmod 644 /tmp/image.tar
-        su - jonas -c "podman load -q -i /tmp/image.tar"' < "$file"
+        su - jonas -c "podman load -q -i /tmp/image.tar"' < "$(fetch_image "$1")"
+}
+
+unpack_image() {  # unpack_image NAME MACHINE DIRECTORY: only its files, for a machine() without Podman
+    local archive=$WORK/image layer
+    rm -rf "$archive"; mkdir -p "$archive"
+    tar -xf "$(fetch_image "$1")" -C "$archive"
+    on "$2" mkdir -p "$3"
+    jq -r '.[0].Layers[]' "$archive/manifest.json" | while read -r layer; do
+        on "$2" tar -xf - -C "$3" < "$archive/$layer"
+    done
+    jq -r '.config.Env[]' "$archive/$(jq -r '.[0].Config' "$archive/manifest.json")" | put "$2" "$3/environment"
 }
 
 set_clock() {  # set_clock NAME: without /dev/kvm the clocks of the virtual machines run slow

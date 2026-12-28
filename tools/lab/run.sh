@@ -23,6 +23,7 @@ mkdir -p "$WORK" && cd "$WORK" || exit 1
 if [ "$names" != macos ]; then
     . "$BOOK/tools/lab/machines.sh"
     . "$BOOK/tools/lab/vm.sh"
+    . "$BOOK/tools/lab/nft.sh"
 fi
 
 failed=0 checks=
@@ -31,6 +32,7 @@ for name in $names; do
     echo "=== $LABEL: $name"
     checks=0
     . "$TESTS/$name.sh"
+    [ "$names" = macos ] || stop_machines
     [ $checks -gt 0 ] || { echo "FAIL  $name.sh checked nothing"; failed=$((failed + 1)); }
 done
 [ -n "$checks" ] || { echo "Chapter $LABEL has no test for this machine"; exit 2; }

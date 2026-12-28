@@ -79,6 +79,13 @@ No instructions for getting past a WAF. The part on opening TLS is not legal adv
 the direct way to the internet (rule 23) stays open until only `proxy` may go out. The virus
 test file is a harmless text with a signature of our own.
 
+## Tests
+- `debian.sh`: login, headers and the header trap, both limits, the table and the exception for
+  the web application firewall, the table for the virus scanner, uploads, the table for the way
+  out through Squid, no way around the proxy, parts B to E of the exercise. Not covered: a
+  browser, the Juice Shop itself (a small program stands for it), Podman (only the files of the
+  images are used), the units of systemd, the rules for pf, the large database of ClamAV.
+
 ## New terms
 Rate Limiting (rate limiting), OpenID Connect (OpenID Connect, OIDC), PKCE (Proof Key for Code
 Exchange), Core Rule Set (core rule set, CRS), Forward Proxy (forward proxy), TLS Inspection

@@ -65,6 +65,10 @@ The third fault shows only after the first two are fixed. Test the faulty rule s
 you print it. `authpf`, `syspatch` and `sysupgrade` were not run; say so.
 
 ## Tests
+- `debian.sh`: the boxes for nftables: the commands for states, blocking an address, the list is
+  empty after loading, the limit for connections, a chain of its own, a file with a mistake
+  changes nothing. Not covered: the lines in the log (the kernel only writes them for its own
+  network), Alpine, keepalived and conntrackd.
 - `lab.sh`: reading and filtering the log, blocking without reloading, connection limit, anchors,
   the three faults of the exercise, keeping old versions, syntax of the CARP and macOS examples. Not
   covered: authpf, syspatch and sysupgrade. The pair of firewalls runs in "hochschulnetz".

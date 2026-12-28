@@ -63,6 +63,8 @@ Boxes with nftables for containment and for the emergency rule set.
 - The emergency rule set ran on OpenBSD 8.0 in a virtual machine.
 
 ## Tests
+- `debian.sh`: the boxes for nftables: containing web, and the rule set "Notfall" that ends
+  every connection except the ones of the administration. Not covered: Alpine.
 - `lab.sh`: isolating one computer, the emergency rule set from all four zones, evidence on fw. Not
   covered: the snapshot with memory on Proxmox VE, everything that people decide.
 
