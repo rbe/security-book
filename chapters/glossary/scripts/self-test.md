@@ -1,67 +1,67 @@
-## Selbsttest: Zwanzig Paare zum Verwechseln {#self-test-twenty-pairs-that-are-easy-to-confuse}
+## Self-test: twenty pairs that are easy to confuse
 
-Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Unterschied. Nimm die Teile, die du gelesen hast. Fehlt dir höchstens jedes sechste Paar, sitzt der Stoff.
+Cover the answers and explain the difference for each pair in one or two sentences. Take the parts you have read. If you miss no more than one pair in six, you know your stuff.
 
-**Teil I**
+**Part I**
 
-1. Abgleich und Datensicherung
-2. WLAN-Passwort und Router-Passwort
-3. Masterpasswort und Passkey
-4. Bildschirmsperre und Geräteverschlüsselung
+1. Synchronization and backup
+2. Wi-Fi password and router password
+3. Master password and passkey
+4. Screen lock and device encryption
 
-**Teil II**
+**Part II**
 
-5. Schwachstelle und Risiko
-6. Schutzbedarf und Schutzklasse
-7. Integrität und Authentizität
-8. IT-Sicherheit und Datenschutz
-9. Verschlüsselung und Hashfunktion
-10. Geschlossener und gefilterter Port
-11. RPO und RTO
-12. Verwaltungskonto und Notfallkonto
+5. Vulnerability and risk
+6. Protection requirement and protection class
+7. Integrity and authenticity
+8. IT security and data protection
+9. Encryption and hash function
+10. Closed port and filtered port
+11. RPO and RTO
+12. Administrator account and emergency account
 
-**Teil III**
+**Part III**
 
-13. Digitale Signatur und Signatur in der Angriffserkennung
-14. NAT und Firewallregel
-15. Netzfirewall und Host-Firewall
-16. Anmeldung und Zugriffskontrolle
-17. Angriffserkennung und Angriffsverhinderung
-18. Fehlalarm und übersehener Angriff
-19. CVE und CVSS
-20. Schwachstellenscan und Penetrationstest
+13. Digital signature and detection signature
+14. NAT and firewall rule
+15. Network firewall and host firewall
+16. Authentication and access control
+17. Intrusion detection and intrusion prevention
+18. False positive and false negative
+19. CVE and CVSS
+20. Vulnerability scan and penetration test
 
 <details>
-<summary>Antworten</summary>
+<summary>Answers</summary>
 
-1. Ein Abgleich hält alle Geräte gleich, auch beim Löschen. Eine Datensicherung bewahrt den alten Stand auf. (Kapitel @photos-gone)
-2. Das WLAN-Passwort lässt ein Gerät ins Netz. Mit dem Router-Passwort ändert man die Einstellungen, auch das WLAN-Passwort. (Kapitel @pinboard)
-3. Das Masterpasswort merkst du dir, es öffnet den Passwortmanager. Der Passkey ist ein Schlüssel im Gerät und ersetzt das Passwort bei einem einzelnen Dienst. (Kapitel @one-password)
-4. Die Sperre hält auf, wer das eingeschaltete Gerät in der Hand hat. Die Verschlüsselung schützt auch dann, wenn jemand den Datenträger ausbaut. (Kapitel @your-computer)
-5. Die Schwachstelle ist die Lücke. Das Risiko berücksichtigt zusätzlich, wie wahrscheinlich sie ausgenutzt wird und was der Schaden wäre. (Kapitel @risks)
-6. Der Schutzbedarf stuft ein, wie schlimm eine Verletzung wäre. Die Schutzklasse legt fest, wie gründlich der Datenträger vernichtet wird. (Kapitel @risks)
-7. Integrität: Die Nachricht ist unverändert. Authentizität: Sie stammt wirklich von der angegebenen Person. (Kapitel @risks)
-8. IT-Sicherheit schützt die Organisation und alle ihre Daten. Datenschutz schützt die Menschen, auf die sich Daten beziehen, auch vor der Organisation selbst. (Kapitel @data-protection)
-9. Verschlüsseltes lässt sich mit dem Schlüssel zurückverwandeln, ein Hash gar nicht. (Kapitel @cryptography)
-10. Ein geschlossener Port antwortet mit einer Ablehnung, der Rechner ist also da. Bei einem gefilterten Port kommt keine verwertbare Antwort. (Kapitel @nmap)
-11. RPO sagt, wie viel Arbeit höchstens verloren gehen darf. RTO sagt, wie lange die Wiederherstellung höchstens dauern darf. (Kapitel @office-backup)
-12. Mit dem Verwaltungskonto arbeitet jemand regelmäßig. Das Notfallkonto liegt im Schrank, bis die anderen nicht mehr funktionieren. (Kapitel @office-cloud)
-13. Die digitale Signatur beweist Herkunft und Unversehrtheit. Die andere beschreibt ein bekanntes Angriffsmuster. (Kapitel @cryptography und @monitoring)
-14. NAT schreibt Adressen um. Ob eine Verbindung erlaubt ist, entscheidet die Regel. (Kapitel @planning-firewalls)
-15. Die Netzfirewall kontrolliert den Verkehr zwischen Zonen, die Host-Firewall auch den innerhalb einer Zone. (Kapitel @host-firewalls)
-16. Die Anmeldung klärt, *wer* jemand ist. Die Zugriffskontrolle klärt, *was* diese Person darf. (Kapitel @owasp)
-17. Die Erkennung sieht zu und meldet. Die Verhinderung sitzt im Weg und kann unterbrechen, auch versehentlich. (Kapitel @monitoring)
-18. Fehlalarm: Es wird gemeldet, obwohl nichts ist. Übersehen: Es ist etwas, aber nichts wird gemeldet. (Kapitel @monitoring)
-19. CVE ist der Name einer Schwachstelle, CVSS eine Bewertung ihrer Schwere. (Kapitel @vulnerabilities)
-20. Der Scan vergleicht automatisch mit bekannten Lücken. Beim Penetrationstest versuchen Menschen, mit Auftrag so weit wie möglich zu kommen. (Kapitel @vulnerabilities und @simulating-attacks)
+1. Synchronization keeps all devices the same, deletions included. A backup keeps the old state. (Chapter @photos-gone)
+2. The Wi-Fi password lets a device into the network. The router password lets you change the settings, the Wi-Fi password among them. (Chapter @pinboard)
+3. You remember the master password, and it opens the password manager. The passkey is a key inside the device and replaces the password of a single service. (Chapter @one-password)
+4. The lock stops anyone who holds the device while it is switched on. The encryption still protects you when somebody takes out the disk. (Chapter @your-computer)
+5. The vulnerability is the hole. The risk also counts how likely it is that somebody uses it, and what the damage would be. (Chapter @risks)
+6. The protection requirement says how bad a violation would be. The protection class says how thoroughly the data carrier is destroyed. (Chapter @risks)
+7. Integrity: the message is unchanged. Authenticity: it really comes from the person it names. (Chapter @risks)
+8. IT security protects the organization and all its data. Data protection protects the people the data is about, even from the organization itself. (Chapter @data-protection)
+9. With the key, you can turn encrypted data back. A hash cannot be turned back at all. (Chapter @cryptography)
+10. A closed port answers with a refusal, so the computer is there. A filtered port gives no usable answer. (Chapter @nmap)
+11. RPO says how much work you may lose at most. RTO says how long the recovery may take at most. (Chapter @office-backup)
+12. Somebody works with the administrator account regularly. The emergency account stays in the cupboard until the others no longer work. (Chapter @office-cloud)
+13. The digital signature proves origin and integrity. The other one describes a known attack pattern. (Chapters @cryptography and @monitoring)
+14. NAT rewrites addresses. The rule decides whether a connection is allowed. (Chapter @planning-firewalls)
+15. The network firewall controls the traffic between zones, the host firewall also the traffic inside a zone. (Chapter @host-firewalls)
+16. Authentication settles *who* somebody is. Access control settles *what* this person may do. (Chapter @owasp)
+17. Detection watches and reports. Prevention stands in the way and can cut a connection, by mistake too. (Chapter @monitoring)
+18. False positive: there is an alarm, but nothing is wrong. False negative: something is wrong, but there is no alarm. (Chapter @monitoring)
+19. CVE is the name of a vulnerability, CVSS a rating of its severity. (Chapter @vulnerabilities)
+20. The scan compares automatically with known holes. In a penetration test, people with a contract try to get as far as they can. (Chapters @vulnerabilities and @simulating-attacks)
 
 </details>
 
-### So prüfst du deine Lösung
+### How to check your solution
 
-- Du hast jeden Unterschied mit eigenen Worten erklärt, bevor du nachgesehen hast.
-- Zu jedem verwechselten Paar hast du das genannte Kapitel noch einmal aufgeschlagen.
+- You explained every difference in your own words before you looked.
+- For every pair you mixed up, you opened the chapter again.
 
-## Wie es weitergeht {#where-to-go-from-here}
+## Where to go from here
 
-Fang klein an. Eine einzige umgesetzte Maßnahme ist mehr wert als ein ganzes gelesenes Buch. Wenn du nicht weißt, womit: Spiele heute eine Datei aus deiner Datensicherung zurück. Danach weißt du etwas Wichtiges über dein Netz, das du vorher nur gehofft hast.
+Start small. A single measure that you carry out is worth more than a whole book that you read. If you do not know where to begin, restore one file from your backup today. After that, you know something important about your network that you had only hoped before.

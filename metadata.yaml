@@ -1,9 +1,6 @@
-title: "IT-Sicherheit für das eigene Netz"
-subtitle: "Planen, schützen, prüfen mit OpenBSD, Linux, Windows und macOS"
-lang: de-DE
+# For both editions. Title and language are in metadata.en.yaml and metadata.de.yaml
 toc: true
 toc-depth: 2
-toc-title: "Inhalt"
 # PDF only
 documentclass: scrreprt
 papersize: a4

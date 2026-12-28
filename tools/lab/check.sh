@@ -51,6 +51,11 @@ wait_for() {  # wait_for SECONDS COMMAND...: repeats a command until it succeeds
     done
 }
 
+chapter() {  # chapter [LABEL]: the file with the text of a chapter, the English one if there is one
+    local file=$BOOK/chapters/${1:-$LABEL}/content/${1:-$LABEL}
+    [ -f "$file.md" ] && echo "$file.md" || echo "$file.de.md"
+}
+
 cut_blocks() {  # cut_blocks CHAPTER.md DIRECTORY: writes every code block into a file of its own
     mkdir -p "$2"
     awk -v dir="$2" '
@@ -66,7 +71,7 @@ block() {  # block TEXT [LABEL]: prints the one code block that contains this te
     # Runs in a subshell most of the time, so run.sh reports what is missing at the end
     local label=${2:-$LABEL} dir found
     dir=$(dirname "$BLOCKS")/$label
-    [ -d "$dir" ] || cut_blocks "$BOOK/chapters/$label/content/$label.md" "$dir"
+    [ -d "$dir" ] || cut_blocks "$(chapter "$label")" "$dir"
     found=$(grep -lF -- "$1" "$dir"/*)
     if [ "$(echo "$found" | grep -c .)" -ne 1 ]; then
         echo "one code block of $label contains: $1 (found: ${found:-none})" >> "$WORK/missing"
@@ -85,5 +90,5 @@ table() {  # table HEADER [LABEL]: the rows of the table that starts with this h
     awk -v header="$1" '
         inside && !/^\|/            { exit }
         inside && !/^\|[-|: ]+\|$/  { gsub(/`/, ""); gsub(/^\| *| *\|$/, ""); gsub(/ *\| */, "|"); print }
-        index($0, header) == 1      { inside = 1 }' "$BOOK/chapters/${2:-$LABEL}/content/${2:-$LABEL}.md"
+        index($0, header) == 1      { inside = 1 }' "$(chapter "${2:-}")"
 }

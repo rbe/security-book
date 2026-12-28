@@ -7,6 +7,7 @@ if (-not $Throwaway) { throw 'This test changes the computer. Use one that you t
 $ErrorActionPreference = 'Continue'
 $Book = Split-Path (Split-Path $PSScriptRoot)
 $Chapter = "$Book/chapters/$Label/content/$Label.md"
+if (-not (Test-Path $Chapter)) { $Chapter = "$Book/chapters/$Label/content/$Label.de.md" }
 . "$PSScriptRoot/check.ps1"
 
 Write-Host "=== ${Label}: windows ($((Get-CimInstance Win32_OperatingSystem).Caption), build $([Environment]::OSVersion.Version.Build))"
