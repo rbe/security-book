@@ -58,7 +58,7 @@ while IFS='|' read -r from to port state; do
         *) address=198.51.100.1 ;;
     esac
     prove "$from" "$to" $address "$port" "$state"
-done < <(table '| Von | Nach | Port | Erwartet |')
+done < <(table '| From | To | Port | Expected |')
 on internet tcpdump -ni ens18 -c 1 'tcp dst port 443' > nat.log 2>/dev/null &
 sleep 2; ports admin 203.0.113.9 443 >/dev/null; wait $!
 has "the internet sees only the address of fw" 'IP 198.51.100.254' cat nat.log

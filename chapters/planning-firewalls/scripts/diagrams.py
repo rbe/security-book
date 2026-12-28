@@ -37,7 +37,7 @@ def zones(pic, y, finance):
     box(10, 50, 740, 74, ["1 Administration", "1 IT computer, manages all zones except guests"], "red", size=17)
     box(765, 50, 85, 74, ["Internet"], "white", size=16, dashed=True)
     box(10, 200, 110, 150, ["2 Devices", "printers", "cameras"], "gray", size=17)
-    box(175, 200, 110, 150, ["3 Server", "Files"] if finance else ["3 Server", "Files,", "also", "salaries"], "green", size=17)
+    box(175, 200, 110, 150, ["3 Servers", "Files"] if finance else ["3 Servers", "Files,", "also", "salaries"], "green", size=17)
     if finance:
         box(335, 200, 160, 98, ["9 HR,", "finance", "own server"], "yellow", bold=2, size=16)
     box(545, 200, 120, 150, ["4 Backup"], "red", size=17)
@@ -58,11 +58,11 @@ def zones(pic, y, finance):
     if finance:
         blocked(415)
         arrow((545, 250), (499, 250))
-        pic.text(521, y + 234, "fetches", 15)
+        pic.text(521, y + 234, "pulls", 15)
     arrow((545, 325), (289, 325))
-    pic.text(415, y + 318, "fetches them", 15)
+    pic.text(415, y + 318, "fetches it", 15)
     arrow((665, 275), (711, 275))
-    pic.text(689, y + 259, "fetches", 15)
+    pic.text(689, y + 259, "pulls", 15)
     arrow((380, 514), (380, 556))
     pic.text(392, y + 542, "logs", 15, anchor="start")
 

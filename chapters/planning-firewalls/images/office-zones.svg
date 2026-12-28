@@ -14,7 +14,7 @@
 <text x="65" y="280.95" font-size="17" text-anchor="middle" fill="#0f172a">printers</text>
 <text x="65" y="303.95" font-size="17" text-anchor="middle" fill="#0f172a">cameras</text>
 <rect x="175" y="200" width="110" height="150" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="230" y="246.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Server</text>
+<text x="230" y="246.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Servers</text>
 <text x="230" y="269.45" font-size="17" text-anchor="middle" fill="#0f172a">Files,</text>
 <text x="230" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">also</text>
 <text x="230" y="315.45" font-size="17" text-anchor="middle" fill="#0f172a">salaries</text>
@@ -47,9 +47,9 @@
 <polyline points="605,440 605,392" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
 <path d="M594 363 L616 385 M616 363 L594 385" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
 <polyline points="545,325 289,325" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
-<text x="415" y="318" font-size="15" text-anchor="middle" fill="#0f172a">fetches them</text>
+<text x="415" y="318" font-size="15" text-anchor="middle" fill="#0f172a">fetches it</text>
 <polyline points="665,275 711,275" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
-<text x="689" y="259" font-size="15" text-anchor="middle" fill="#0f172a">fetches</text>
+<text x="689" y="259" font-size="15" text-anchor="middle" fill="#0f172a">pulls</text>
 <polyline points="380,514 380,556" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="392" y="542" font-size="15" text-anchor="start" fill="#0f172a">logs</text>
 <text x="10" y="698" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Nine zones: with HR and finance</text>
@@ -63,7 +63,7 @@
 <text x="65" y="950.95" font-size="17" text-anchor="middle" fill="#0f172a">printers</text>
 <text x="65" y="973.95" font-size="17" text-anchor="middle" fill="#0f172a">cameras</text>
 <rect x="175" y="870" width="110" height="150" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
-<text x="230" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Server</text>
+<text x="230" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Servers</text>
 <text x="230" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">Files</text>
 <rect x="335" y="870" width="160" height="98" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="415" y="902.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">9 HR,</text>
@@ -101,11 +101,11 @@
 <polyline points="415,1110 415,1062" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
 <path d="M404 1033 L426 1055 M426 1033 L404 1055" stroke="#9b2c1f" stroke-width="5" stroke-linecap="round"/>
 <polyline points="545,920 499,920" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
-<text x="521" y="904" font-size="15" text-anchor="middle" fill="#0f172a">fetches</text>
+<text x="521" y="904" font-size="15" text-anchor="middle" fill="#0f172a">pulls</text>
 <polyline points="545,995 289,995" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
-<text x="415" y="988" font-size="15" text-anchor="middle" fill="#0f172a">fetches them</text>
+<text x="415" y="988" font-size="15" text-anchor="middle" fill="#0f172a">fetches it</text>
 <polyline points="665,945 711,945" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
-<text x="689" y="929" font-size="15" text-anchor="middle" fill="#0f172a">fetches</text>
+<text x="689" y="929" font-size="15" text-anchor="middle" fill="#0f172a">pulls</text>
 <polyline points="380,1184 380,1226" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="392" y="1212" font-size="15" text-anchor="start" fill="#0f172a">logs</text>
 <text x="10" y="1338" font-size="16" text-anchor="start" fill="#0f172a" font-style="italic">Arrow: who may begin the connection? Always through the firewall.</text>
