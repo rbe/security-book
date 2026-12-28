@@ -1,50 +1,50 @@
-# Roadmap: Ideen für das Buch
+# Roadmap: ideas for the book
 
-Hier sammeln sich Themen, die noch nicht im Buch stehen. Die Datei wird nicht ins Buch übernommen. Was beschlossen und geplant ist, steht im [Buchplan](prompts/plan.md).
+Topics that are not in the book yet are collected here. This file does not become part of the book. What is decided and planned is in the [table of contents](CONTENTS.md) and the [book plan](prompts/plan.md).
 
-## So funktioniert die Liste
+## How the list works
 
-- Eine neue Idee braucht nur eine Zeile unter [Eingang](#eingang).
-- Wird sie ausgearbeitet, bekommt sie einen Abschnitt mit denselben Punkten wie die Themen unten: was das Buch schon sagt, Kern, Platz im Buch, Übung und Nachweis, Offen, Quellen. Weitere Überschriften stehen eine Ebene tiefer unter „Kern“.
-- Kapitel stehen mit ihrem Namen da (`@wifi`), nicht mit einer Nummer.
-- Preise, Anbieter und Menüs veralten. Jeder Abschnitt nennt deshalb das Datum, an dem nachgesehen wurde. Vor dem Schreiben eines Kapitels die Quellen neu öffnen.
-- Ist eine Idee im Buch, ändert sich ihr Stand auf „im Buch“, und der Abschnitt entfällt. Der alte Text bleibt in der Git-Geschichte.
+- A new idea needs only one line under [Inbox](#inbox).
+- Once it is worked out, it gets a section of its own with these points: what the book already says, core, place in the book, exercise and proof, open questions, sources. Further headings stand one level deeper below "Core".
+- Chapters are named by their label (`@wifi`), not by a number.
+- Prices, providers and menus age. So each section names the date of the last look. Open the sources again before writing a chapter.
+- When an idea is in the book, its state becomes "in the book" and the section is removed. The old text stays in the Git history.
 
-Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgeschlagen), **geplant** (steht im Buchplan), **im Buch**.
+State: **idea** (one line), **worked out** (facts checked, place proposed), **planned** (in the book plan), **in the book**.
 
-## Übersicht
+## Overview
 
-| Nr. | Thema | Stand | Vorschlag für den Platz |
+| No. | Topic | State | Place |
 |---|---|---|---|
-| 1 | DNSSEC | im Buch | `@setting-up-pf`, `@workplaces` und `@responding` |
-| 2 | Filter gegen Werbung und Tracking | im Buch | `@your-phone`, `@what-others-know`, `@wifi` und `@setting-up-pf` |
-| 3 | E-Mail: Anbieter und Transport | im Buch | `@what-others-know`, `@office-cloud` und `@workplaces` |
-| 4 | Alternativen aus der EU | im Buch | `@office-cloud` und `@what-others-know` |
-| 5 | Web Application Firewall | im Buch | Kapitel `@web-proxy` |
-| 6 | Welcher Dienst darf welchen rufen? | im Buch | `@keys-and-certificates` und Kapitel `@kubernetes` |
-| 7 | Der Webproxy als Türsteher | im Buch | Kapitel `@web-proxy` |
-| 8 | Zonen: Wer darf die Verbindung beginnen? | im Buch | `@planning-firewalls`, Verweise in `@monitoring` und `@university-network` |
-| 9 | Physische Sicherheit | im Buch | Kapitel `@visitors-and-providers`, dazu `@university-network` |
-| 10 | Dienstleister und Fernwartung | im Buch | Kapitel `@visitors-and-providers`, dazu `@vpn` |
-| 11 | Container und Virtualisierung | im Buch | Kapitel `@confining-services` |
-| 12 | nftables neben pf | im Buch | Kästen in `@setting-up-pf`, `@running-pf`, `@vpn`, `@university-network` und `@responding` |
-| 13 | Das System unter der Firewall | im Buch | Kapitel `@confining-services`, dazu `@setting-up-pf` |
-| 14 | Online verkaufen, ohne dass der Shop die Kunden kennt | im Buch | Kapitel `@online-shop`, Kasten in `@office-cloud` |
-| 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@untrusted-input` |
-| 16 | Netzzonen planen | im Buch | `@planning-firewalls` und `@wifi` |
-| 17 | Änderungen und Tests jenseits der Firewall | im Buch | `@hardening-servers` |
-| 18 | Menschen kommen, wechseln, gehen | im Buch | `@workplaces` |
-| 19 | Switches und andere Netzgeräte | im Buch | `@university-network` |
-| 20 | Zu Hause, auf Reisen, fremde USB-Sticks | im Buch | `@workplaces` |
-| 21 | Telefonieren über das Internet | im Buch | `@wifi` |
-| 22 | Eigene Skripte sicher schreiben | im Buch | Kapitel `@own-scripts` |
-| 23 | Rollen und eine Leitlinie auf einer Seite | im Buch | `@emergency` |
-| 24 | Gemietete Server in der Cloud | im Buch | Kapitel `@rented-servers` |
-| 25 | Köder | im Buch | `@monitoring` |
-| 26 | Industrie- und Gebäudetechnik (OT) | im Buch | `@planning-firewalls` |
+| 1 | DNSSEC | in the book | `@setting-up-pf`, `@workplaces` and `@responding` |
+| 2 | Filters against ads and tracking | in the book | `@your-phone`, `@what-others-know`, `@wifi` and `@setting-up-pf` |
+| 3 | Email: providers and transport | in the book | `@what-others-know`, `@office-cloud` and `@workplaces` |
+| 4 | Alternatives from the EU | in the book | `@office-cloud` and `@what-others-know` |
+| 5 | Web application firewall | in the book | Chapter `@web-proxy` |
+| 6 | Which service may call which? | in the book | `@keys-and-certificates` and chapter `@kubernetes` |
+| 7 | The web proxy as a doorkeeper | in the book | Chapter `@web-proxy` |
+| 8 | Zones: who may start the connection? | in the book | `@planning-firewalls`, references in `@monitoring` and `@university-network` |
+| 9 | Physical security | in the book | Chapter `@visitors-and-providers`, also `@university-network` |
+| 10 | Service providers and remote maintenance | in the book | Chapter `@visitors-and-providers`, also `@vpn` |
+| 11 | Containers and virtualization | in the book | Chapter `@confining-services` |
+| 12 | nftables beside pf | in the book | Boxes in `@setting-up-pf`, `@running-pf`, `@vpn`, `@university-network` and `@responding` |
+| 13 | The system below the firewall | in the book | Chapter `@confining-services`, also `@setting-up-pf` |
+| 14 | Selling online without the shop knowing its customers | in the book | Chapter `@online-shop`, box in `@office-cloud` |
+| 15 | Untrusted input: validate, encode, sanitize | in the book | Part III: chapter `@untrusted-input` |
+| 16 | Planning network zones | in the book | `@planning-firewalls` and `@wifi` |
+| 17 | Changes and tests beyond the firewall | in the book | `@hardening-servers` |
+| 18 | People join, move and leave | in the book | `@workplaces` |
+| 19 | Switches and other network devices | in the book | `@university-network` |
+| 20 | At home, on the road, other people's USB sticks | in the book | `@workplaces` |
+| 21 | Phone calls over the internet | in the book | `@wifi` |
+| 22 | Writing your own scripts safely | in the book | Chapter `@own-scripts` |
+| 23 | Roles and a policy on one page | in the book | `@emergency` |
+| 24 | Rented servers in the cloud | in the book | Chapter `@rented-servers` |
+| 25 | Decoys | in the book | `@monitoring` |
+| 26 | Industrial and building technology (OT) | in the book | `@planning-firewalls` |
 
-Alle Themen vom Dezember 2026 stehen im Buch.
+All topics of December 2026 are in the book.
 
-## Eingang
+## Inbox
 
-Zurzeit leer. Eine Zeile mit der Idee genügt.
+Empty right now. One line with the idea is enough.

@@ -1,133 +1,153 @@
-# IT-Sicherheit für das eigene Netz
+# IT Security in Germany
 
-Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die Rechner, Telefon und WLAN benutzen, „Das kleine Büro“ und „Netze und Server“ für Administratoren und technisch versierte Leser in Hochschulen, kleinen Firmen und Heimlaboren. Das Hauptbeispiel ist pf auf OpenBSD, dazu kommen Linux, Windows und macOS.
+A book in three parts: "Safe in Everyday Life" for everybody who uses a computer, a phone and Wi-Fi, "The Small Office", and "Networks and Servers" for administrators and technically skilled readers in universities, small companies and home labs. The main example is pf on OpenBSD, joined by Linux, Windows and macOS. Laws, authorities and standards are those of Germany and the EU.
 
-Das Buch bekommt zwei Ausgaben aus diesem Repository: Englisch wird die Quelle, Deutsch die Übersetzung. Bisher ist nur der deutsche Text da. Solange ein Kapitel nicht übersetzt ist, zeigt die englische Ausgabe den deutschen Text mit einem Hinweis.
+The book has two editions from this repository. English is the main language, and German is the translation. The book was first written in German, so the German text is complete and the English one is being added chapter by chapter. As long as a chapter is not translated, the English edition shows the German text with a note. `make status` lists what is missing.
 
-## Stand
+## State
 
-- Alle Kapitel sind geschrieben. Das Labor (Kapitel `lab`) braucht nur Teil III.
-- Die Anleitungen in Teil I folgen BSI, Polizei und Verbraucherzentrale. Mit echten Telefonen, privaten Rechnern, einem Router und Konten bestimmter Anbieter sind sie nicht ausprobiert.
-- Kapitel `simulating-attacks` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `common-attacks` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `simulating-attacks` ist noch nicht im Labor durchgespielt.
-- Mit `[CHECK: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
-- Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was in einem Kapitel ausprobiert wurde und was nicht, steht immer am Anfang unter „Zum Stand“.
-- Die Tests dazu liegen beim Kapitel in `tests/` und lassen sich wiederholen (Abschnitt [Testen](#testen)). Kapitel `lab` hat keine, weil sie einen Rechner mit Proxmox VE bräuchten.
-- Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wifi` sind an keinem echten Router ausprobiert.
-- Die DNS-Filter und die Browser-Erweiterung (Kapitel `your-phone`, `what-others-know` und `wifi`) sind nicht auf echten Telefonen und an keinem echten Router ausprobiert. DNSSEC-Prüfung und Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen Übungszone.
-- Die Kästen „Dasselbe mit nftables“ liefen auf Debian 13 zwischen nachgebildeten Netzen, das Grundregelwerk auch mit den Werkzeugen von Alpine. Ein ganzes Alpine wurde nicht gestartet.
-- Proxmox VE 9.3 lief in einer virtuellen Maschine, nicht auf einem eigenen Server.
-- Die Befehle für den YubiKey (Kapitel `cryptography` und `keys-and-certificates`) sind mit den Handbüchern abgeglichen, aber nicht mit einem Gerät ausgeführt.
-- Die Befehle für Windows (Kapitel `network-and-command-line`, `host-firewalls`, `workplaces`, `office-backup` und `monitoring`) liefen auf Windows 11 oder Windows Server 2025, die für macOS auf macOS 26, jeweils auf Testmaschinen von GitHub. LAPS (Kapitel `central-login`) ist nicht ausprobiert.
-- Ein echtes NAS, USB-Platten im Wechsel und Telefone mit Arbeitsprofil oder Geräteverwaltung (Kapitel `workplaces` und `office-backup`) sind nicht ausprobiert. Die Freigabe für das NAS lief im Nachbau des Büronetzes.
-- Kapitel `office-cloud` beruht auf den Anleitungen von Microsoft und Google. In einem echten Büro bei einem der beiden ist nichts davon ausprobiert.
-- Kapitel `confining-services` lief auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Die Firewall von Proxmox VE ist nur nachgelesen.
-- Kapitel `web-proxy` lief auf einer einzelnen Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Der Virenscanner hatte nur eine eigene Erkennungsregel, der zweite Faktor ist nicht ausprobiert.
-- Kapitel `own-scripts` und `rented-servers` liefen auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE und nicht bei einem Cloud-Anbieter.
-- Kapitel `online-shop` enthält ein Modell mit erfundenen Kunden, das auf Debian 13 lief. Ein fertiges Shop-Programm und ein echter Zahlungsdienst sind nicht ausprobiert.
-- Kapitel `kubernetes` lief mit K3s auf einer einzelnen Testmaschine, nicht im Labor auf Proxmox VE.
-- Datensicherung und zentrale Anmeldung (Kapitel `server-backup` und `central-login`) liefen in einem Nachbau, nicht im Labor auf Proxmox VE.
-- Die Übungsseite aus Kapitel `untrusted-input` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.
-- Die rechtlichen Abschnitte (Kapitel `permission`, `data-protection`, `office-cloud`, `requirements`, `emergency`, `untrusted-input`, `web-proxy`, `online-shop` und `responding`) sind nicht juristisch geprüft.
-- Vor jeder Veröffentlichung neu nachsehen: Schritt 5 in [`prompts/book.md`](prompts/book.md) listet Gesetze, Fristen, Preise und Versionen auf, die sich im Dezember 2026 gerade änderten.
+- All chapters are written in German. The lab (chapter `lab`) is needed only in part III.
+- The instructions in part I follow the BSI, the police and the consumer advice centers. They were not tried with real phones, private computers, a router or accounts of particular providers.
+- Chapter `simulating-attacks` covers planning, proof and report, but has no instructions for breaking in. Chapter `common-attacks` too explains attacks only as far as the defense needs it. The exercise of chapter `simulating-attacks` has not been played through in the lab yet.
+- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now there are none.
+- The examples for OpenBSD (pf, httpd, WireGuard, CARP and pfsync) ran on OpenBSD 8.0 in virtual machines. The box "Tested with" ("Zum Stand" in German) at the start of a chapter always says what was tried and what was not.
+- The tests are in the `tests/` folder of each chapter and can be repeated (section [Test](#test)). Chapter `lab` has none, because they would need a computer with Proxmox VE.
+- The outputs of `nmap` and `ufw` in part II come from a copy of the office network made of network namespaces on Debian 13. Setup and measurement in chapter `wifi` were not tried on a real router.
+- The DNS filters and the browser extension (chapters `your-phone`, `what-others-know` and `wifi`) were not tried on real phones or a real router. DNSSEC validation and the blocklist in `unbound` ran on OpenBSD 8.0 with a practice zone.
+- The boxes "The same with nftables" ran on Debian 13 between simulated networks, and the basic rule set also with the tools of Alpine. A complete Alpine was not started.
+- Proxmox VE 9.3 ran in a virtual machine, not on a server of its own.
+- The commands for the YubiKey (chapters `cryptography` and `keys-and-certificates`) were compared with the manuals, but not run with a device.
+- The commands for Windows (chapters `network-and-command-line`, `host-firewalls`, `workplaces`, `office-backup` and `monitoring`) ran on Windows 11 or Windows Server 2025, those for macOS on macOS 26, all on test machines of GitHub. LAPS (chapter `central-login`) was not tried.
+- A real NAS, USB disks in rotation, and phones with a work profile or device management (chapters `workplaces` and `office-backup`) were not tried. The share for the NAS ran in the copy of the office network.
+- Chapter `office-cloud` is based on the guides of Microsoft and Google. Nothing in it was tried in a real office at either of them.
+- Chapter `confining-services` ran on a test machine with Debian 13, not in the lab on Proxmox VE. The firewall of Proxmox VE was only read about.
+- Chapter `web-proxy` ran on a single test machine with Debian 13, not in the lab on Proxmox VE. The virus scanner had only a detection rule of our own, and the second factor was not tried.
+- Chapters `own-scripts` and `rented-servers` ran on a test machine with Debian 13, not in the lab on Proxmox VE and not at a cloud provider.
+- Chapter `online-shop` contains a model with invented customers that ran on Debian 13. A finished shop program and a real payment service were not tried.
+- Chapter `kubernetes` ran with K3s on a single test machine, not in the lab on Proxmox VE.
+- Backup and central login (chapters `server-backup` and `central-login`) ran in a copy, not in the lab on Proxmox VE.
+- The practice page of chapter `untrusted-input` ran with Firefox 153 ESR and Chromium 159 in a copy, not in the lab on Proxmox VE. Safari was not checked.
+- No lawyer has reviewed the legal sections (chapters `permission`, `data-protection`, `office-cloud`, `requirements`, `emergency`, `untrusted-input`, `web-proxy`, `online-shop` and `responding`).
+- Look again before every release: step 6 in [`prompts/book.md`](prompts/book.md) lists laws, periods, prices and versions that were changing in December 2026.
 
-## Bauen
+## Build
 
-Nötig sind nur `make` und [Podman](https://podman.io). Alle anderen Werkzeuge (pandoc, XeLaTeX, `rsvg-convert`, Python, Schriften) stecken in einem Container-Image, das `Containerfile` beschreibt. Auf macOS und Windows braucht Podman eine laufende Linux-Maschine: einmal `podman machine init`, danach `podman machine start`.
+You need only `make` and [Podman](https://podman.io). All other tools (pandoc, XeLaTeX, `rsvg-convert`, Python, fonts) are in a container image that `Containerfile` describes. On macOS and Windows, Podman needs a running Linux machine: `podman machine init` once, then `podman machine start`.
 
-Der erste Aufruf baut das Image. Das dauert einige Minuten und belegt rund 1 GB. Danach arbeitet der Bau ohne Netz.
-
-```console
-$ make            # beide Ausgaben als HTML, Word, LibreOffice und PDF nach build/, dazu ein PDF je Teil
-$ make en         # nur die englische Ausgabe: build/it-security.*
-$ make de         # nur die deutsche Ausgabe: build/it-security-de.*
-$ make pdf        # nur ein Format, in beiden Sprachen
-$ make parts      # ein PDF je Teil, jeweils mit einem Glossar seiner Begriffe
-$ make check      # Kapitel, Quellen, Bilder und erzeugte Dateien prüfen
-$ make status     # welche Kapitel noch in einer Sprache fehlen oder hinterher sind
-$ make open-marks # offene Prüfstellen anzeigen
-$ make diagrams   # Diagramme neu zeichnen
-$ make glossary   # Glossar neu erzeugen
-$ make test LABEL=vpn  # die Tests eines Kapitels ausführen
-$ make image      # nur das Image bauen
-$ make help       # alle Ziele
-$ make -j4        # alles, vier Formate gleichzeitig
-```
-
-`make release` bricht ab, solange noch Prüfstellen offen sind oder Übersetzungen fehlen. `make release LANGS=en` baut nur die englische Ausgabe und achtet nur auf die Prüfstellen.
-
-Das Image beruht auf Ubuntu 26.04 LTS mit den normalen Paketen dieser Version. Damit bleiben die Versionen von pandoc und LaTeX gleich, und Ubuntu liefert nur Fehlerkorrekturen nach. Wer sie holen will, löscht das Image und ruft `make image` auf. Nach jeder Änderung am `Containerfile` baut `make` ein neues Image. Alte Images zeigt `podman images`, `podman rmi` löscht sie.
-
-Mit `make RUN=` laufen stattdessen die Werkzeuge, die auf dem Rechner installiert sind.
-
-## Testen
-
-Jedes Kapitel, dessen Einrichtung sich nachbauen lässt, hat Tests in `tests/`. Sie nehmen Befehle, Dateien und Tabellen aus dem Text des Kapitels und vergleichen das Ergebnis mit dem, was dort steht. So fällt auf, wenn eine neue Version von OpenBSD oder Debian etwas ändert oder wenn jemand den Text ändert und den Befehl dabei beschädigt.
+The first call builds the image. That takes some minutes and about 1 GB. After that, the build works without a network.
 
 ```console
-$ make test LABEL=vpn                          # ein Kapitel
-$ make test LABEL="setting-up-pf running-pf" # mehrere
-$ make test                                    # alle, das dauert Stunden
-$ make test LABEL=vpn OPENBSD=8.1              # mit einer anderen Version von OpenBSD
+$ make            # both editions as HTML, Word, LibreOffice and PDF in build/, and one PDF per part
+$ make en         # only the English edition: build/it-security.*
+$ make de         # only the German edition: build/it-security-de.*
+$ make pdf        # only one format, in both languages
+$ make parts      # one PDF per part, each with a glossary of its terms
+$ make check      # check chapters, contents, translations, sources, images and generated files
+$ make status     # which chapters are missing in one language, or behind
+$ make open-marks # show open marks
+$ make diagrams   # redraw the figures
+$ make glossary   # rebuild the glossary
+$ make test LABEL=vpn  # run the tests of a chapter
+$ make image      # only build the image
+$ make help       # all targets
+$ make -j4        # everything, four files at the same time
 ```
 
-| Datei | Läuft auf |
+`make release` stops as long as marks are open or translations are missing or behind. `make release LANGS=en` looks at the marks only and builds the English edition.
+
+The image is based on Ubuntu 26.04 LTS with the normal packages of this version. So the versions of pandoc and LaTeX stay the same, and Ubuntu only delivers fixes. To get them, delete the image and run `make image`. After every change to `Containerfile`, `make` builds a new image. `podman images` shows old images, `podman rmi` deletes them.
+
+With `make RUN=`, the tools installed on your machine are used instead.
+
+## Test
+
+Every chapter whose setup can be rebuilt has tests in `tests/`. They take commands, files and tables from the text of the chapter and compare the result with what stands there. This shows when a new version of OpenBSD or Debian changes something, or when somebody edits the text and damages a command.
+
+```console
+$ make test LABEL=vpn                          # one chapter
+$ make test LABEL="setting-up-pf running-pf"   # several
+$ make test                                    # all of them, which takes hours
+$ make test LABEL=vpn OPENBSD=8.1              # with another version of OpenBSD
+```
+
+| File | Runs on |
 |---|---|
-| `debian.sh` | Debian 13 in einem Container, in dem jeder Rechner des Büronetzes ein Netzwerk-Namensraum ist |
-| `lab.sh` | demselben Container, dazu `fw` mit OpenBSD und bei Bedarf ein Debian-Server als virtuelle Maschinen |
-| `windows.ps1` | Windows 11 oder Windows Server 2025 |
+| `debian.sh` | Debian 13 in a container, in which every computer of the office network is a network namespace |
+| `lab.sh` | the same container, plus `fw` with OpenBSD and, where needed, a Debian server as virtual machines |
+| `windows.ps1` | Windows 11 or Windows Server 2025 |
 | `macos.sh` | macOS 26 |
 
-Der Kommentar am Anfang jeder Datei sagt, was sie nachweist und was nicht. `debian.sh` und `lab.sh` ändern nichts an deinem Rechner. Ihr Container braucht `--privileged`, weil er eigene Netze anlegt. Beim ersten Mal lädt er OpenBSD vom offiziellen Server, prüft die Signatur und installiert es ohne Rückfragen. Mit KVM dauert das einige Minuten, ohne KVM rund zehn Minuten. Die fertigen Platten bleiben in `build/lab/`. Ausprobiert ist das auf einem Linux-Rechner mit x86-64, auf ARM und auf macOS nicht. Hinter einem Proxy gibt `PODMAN_OPTIONS` dem Container weitere Optionen mit, etwa ein eigenes Zertifikat.
+The comment at the start of each file says what it proves and what it does not. `debian.sh` and `lab.sh` change nothing on your computer. Their container needs `--privileged`, because it creates networks of its own. The first time, it downloads OpenBSD from the official server, checks the signature and installs it without questions. That takes some minutes with KVM, and about ten minutes without. The finished disks stay in `build/lab/`. This was tried on a Linux computer with x86-64, not on ARM and not on macOS. Behind a proxy, `PODMAN_OPTIONS` passes further options to the container, for example a certificate of your own.
 
-Die Dateien für Windows und macOS legen Konten an und ändern die Firewall. Starte sie nur auf einem Rechner, den du danach wegwirfst, zum Beispiel auf einer Testmaschine von GitHub:
+The files for Windows and macOS create accounts and change the firewall. Start them only on a computer that you throw away afterwards, for example on a test machine of GitHub:
 
 ```console
 PS> ./tools/lab/run.ps1 -Label host-firewalls -Throwaway
 $ ./tools/lab/run.sh host-firewalls --throwaway
 ```
 
-## Aufbau
+## Structure
 
-Alles, was zu einem Kapitel gehört, liegt in einem Verzeichnis:
+Everything that belongs to a chapter is in one folder:
 
 ```text
 chapters/setting-up-pf/
-├── content/setting-up-pf.md       englischer Text mit Übung, Kontrollfragen und Quellen
-├── content/setting-up-pf.de.md    deutscher Text
-├── images/                        Diagramme: router.svg und router.de.svg
-├── scripts/diagrams.py            zeichnet die Diagramme dieses Kapitels
-├── scripts/diagrams.de.txt        die deutschen Wörter darin, sobald es den englischen Text gibt
-└── tests/lab.sh                   prüft die Befehle dieses Kapitels
+├── content/setting-up-pf.md       English text with exercise, review questions and sources
+├── content/setting-up-pf.de.md    German text
+├── images/                        figures: router.svg and router.de.svg
+├── scripts/diagrams.py            draws the figures of this chapter
+├── scripts/diagrams.de.txt        the German words in them
+└── tests/lab.sh                   checks the commands of this chapter
 ```
 
-| Pfad | Inhalt |
+A chapter without an English text has no `diagrams.de.txt` yet. Its `diagrams.py` holds the German words itself and draws only `name.de.svg`.
+
+| Path | Content |
 |---|---|
-| `chapters/` | Die Kapitel, je eines in einem Verzeichnis |
-| `chapters/order.txt` | Reihenfolge der Kapitel und die Teile des Buchs |
-| `metadata*.yaml` | Titel beider Ausgaben und Einstellungen für die Formate |
-| `Containerfile` | Das Image mit allen Werkzeugen für den Bau |
-| `ROADMAP.md` | Ideen für weitere Themen, wird nicht ins Buch übernommen |
-| `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt, und der Buchplan `plan.md` |
-| `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py`, Prüfungen `check.py` und `translation.py` |
-| `tools/lab/` | Was die Tests gemeinsam nutzen: Container-Image, virtuelle Maschinen, Vergleiche |
+| `CONTENTS.md` | Table of contents: parts, chapters with German titles, sections |
+| `chapters/` | The chapters, one folder each |
+| `chapters/order.txt` | The parts of the book, and the chapters in order |
+| `metadata*.yaml` | Titles of both editions, and settings for the formats |
+| `Containerfile` | The image with all tools for the build |
+| `ROADMAP.md` | Ideas for more topics, not part of the book |
+| `prompts/` | The prompts the book can be rebuilt with, and the book plan `plan.md` |
+| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py` |
+| `tools/lab/` | What the tests share: container image, virtual machines, comparisons |
 
-### Reihenfolge, Teile und Nummern
+### A new chapter
 
-Die Reihenfolge der Kapitel und ihre Teile stehen in `chapters/order.txt`. In den Texten stehen keine Nummern, erst der Bau zählt:
+1. Write the prompt `prompts/chapters/LABEL.md`. Step 3 of [`prompts/book.md`](prompts/book.md) explains its shape.
+2. Write the text in `chapters/LABEL/content/LABEL.md`, with `scripts/diagrams.py`, the folder `images/` and `tests/` where needed.
+3. Add `LABEL` to `chapters/order.txt` under its part, and the chapter to `CONTENTS.md` and `prompts/plan.md`.
+4. Add new terms to `chapters/glossary/scripts/glossary.txt`, with their German names.
+5. Run `make diagrams glossary check`, then `make`.
 
-| Im Text | Im Buch |
+### The two languages
+
+A change of content starts in the English chapter and is then carried over to the German one. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
+
+1. Write the German text in `content/LABEL.de.md`. Headings name the English label: `## Dahinter trennen {#separating-what-comes-behind-it}`. Commands and files stay the same.
+2. Put the German words of the figures into `scripts/diagrams.de.txt`, one `English = German` per line.
+3. Add the German explanations to `glossary.txt`.
+4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
+
+If the English chapter changes later, `make status` reports the German one as behind and names the command that shows the change.
+
+For a chapter that exists only in German, the way is the other one for this first time: translate it into English, move the words of the figures, and run the same commands. From then on English comes first.
+
+### Order, parts and numbers
+
+There are no numbers in the texts. The build counts:
+
+| In the text | In the book |
 |---|---|
-| `Kapitel @wifi` | Nummer des Kapitels in `chapters/wifi/` |
-| `Abschnitt @separating-what-comes-behind-it` | Nummer des Abschnitts mit der Überschrift „Dahinter trennen“ |
-| `Abbildung @wifi-zones` | Nummer der Abbildung `wifi-zones.svg` |
+| `chapter @wifi`, `Kapitel @wifi` | number of the chapter in `chapters/wifi/` |
+| `section @separating-what-comes-behind-it` | number of the section with the English heading "Separating what comes behind it" |
+| `figure @wifi-zones` | number of the figure `wifi-zones.svg` |
 
-Die Namen sind englisch. Ein Abschnitt nennt seinen in der Überschrift: `## Dahinter trennen {#separating-what-comes-behind-it}`.
+To move a chapter, move its line in `order.txt` and its entries in `CONTENTS.md` and `prompts/plan.md`, then run `make diagrams`, because two figures show chapter numbers. `make check` reminds you. The build stops at an unknown or ambiguous reference.
 
-Wer ein Kapitel verschiebt, ändert nur seine Zeile in `order.txt` und ruft danach `make diagrams` auf, weil zwei Diagramme Kapitelnummern zeigen. `make check` erinnert daran. Bei einem unbekannten oder mehrdeutigen Verweis bricht der Bau ab.
+Two groups of files are generated and never changed by hand:
 
-Skripte sind durchgehend englisch, mit Namen, Kommentaren und Meldungen. Texte, die im Buch erscheinen, bleiben deutsch, auch wenn sie in einem Skript stehen.
-
-Zwei Dateigruppen werden erzeugt und nicht von Hand geändert:
-
-- Diagramme: `scripts/diagrams.py` im Kapitel ändern, dann `make diagrams`. Nur die Diagramme der Kapitel `risks` und `lab` sind von Hand gezeichnet.
-- Das Glossar: `chapters/glossary/scripts/glossary.txt` ändern, dann `make glossary`. Das Skript prüft, ob die Begriffe zu den Kapiteln passen.
+- Figures: change `scripts/diagrams.py` or `scripts/diagrams.de.txt` in the chapter, then run `make diagrams`. Only the figures of chapters `risks` and `lab` are drawn by hand.
+- The glossary: change `chapters/glossary/scripts/glossary.txt`, then run `make glossary`. The script checks that the terms match the chapters.

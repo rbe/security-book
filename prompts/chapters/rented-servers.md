@@ -5,8 +5,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Learning goal:** Nach diesem Kapitel kannst du einen Server bei einem Cloud-Anbieter so
   bestellen, dass er schon beim ersten Start gehärtet ist, die Firewall des Anbieters und die
   eigene aufeinander abstimmen und das Konto schützen, an dem alles hängt.
-- **Prerequisites:** Kapitel @keys-and-certificates, @planning-firewalls, @hardening-servers
-  und @untrusted-input. Fertige Cloud-Dienste wie Postfächer und Dateiablage behandelt Kapitel
+- **Prerequisites:** Kapitel @keys-and-certificates, @planning-firewalls und @hardening-servers. Fertige Cloud-Dienste wie Postfächer und Dateiablage behandelt Kapitel
   @office-cloud. Die Übung läuft im Labor, ein Konto bei einem Anbieter brauchst du nicht.
 
 ## Opening scene
