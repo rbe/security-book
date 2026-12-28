@@ -19,8 +19,8 @@ client 130 vlan130 10.20.130.10/24 10.20.130.1 22 443
 client 150 vlan150 10.20.150.10/24 10.20.150.1 22 443
 client 160 vlan160 10.20.160.10/24 10.20.160.1 22 5432
 fw pfctl -q -d
-targets() { table '| Ziel | Flaches Netz | Mit Zonen |' |
-    sed 's/^Verwaltung|/110|/; s/^Labor Physik|/130|/; s/^Labor Informatik|/140|/; s/^Server|/150|/; s/^Datenbanken|/160|/; s/^Technikverwaltung|/190|/'; }
+targets() { table '| Destination | Flat network | With zones |' |
+    sed 's/^Administration|/110|/; s/^Physics lab|/130|/; s/^Computer science lab|/140|/; s/^Servers|/150|/; s/^Databases|/160|/; s/^Management|/190|/'; }
 # shellcheck disable=SC2034
 while IFS='|' read -r zone flat zoned; do
     is "flat network, students to $zone: $flat" open port 120 10.20.$zone.10 22
@@ -35,12 +35,12 @@ rules "the rule set as printed" < campus.conf
 while IFS='|' read -r zone flat zoned; do
     for number in 22 443 5432; do
         expected=filtered
-        [ "$zone $number" = "150 443" ] && expected=open   # "nur 443 zum Webproxy"
+        [ "$zone $number" = "150 443" ] && expected=open   # "only 443 to the web proxy"
         is "students to $zone, port $number: $expected" $expected port 120 10.20.$zone.10 $number
         is "VPN of students to $zone, port $number: $expected" $expected port 210 10.20.$zone.10 $number
     done
 done < <(targets)
-is "the table names only the web proxy" "150|SSH offen|nur 443 zum Webproxy" sh -c "echo '$(targets)' | grep -v 'alles filtered'"
+is "the table names only the web proxy" "150|SSH open|only 443 to the web proxy" sh -c "echo '$(targets)' | grep -v 'everything filtered'"
 is "rule 11: proxy to database" open port 150 10.20.160.10 5432
 is "rule 11: nothing else" filtered port 150 10.20.160.10 22
 is "rule 12 and P1: computer science to the measuring computer" open port 140 10.20.130.10 443
