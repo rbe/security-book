@@ -386,6 +386,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: empfaenger.svg ordnet jedem Empfänger Angriff und Schutz zu; csrf.svg zeigt, warum das Cookie allein nichts beweist; ssrf.svg zeigt die beiden Sperren hintereinander
 - Umfang: 19 Seiten
 
+### Der Webproxy als Türsteher
+- Datei: chapters/webproxy/content/webproxy.md
+- Lernziel: Der Leser kann vor eine Webanwendung, die er nicht ändern kann, einen Webproxy stellen, der Anfragen begrenzt, die Anmeldung davorsetzt, Angriffsmuster und Dateien prüft, und er kann entscheiden, ob das Büro seinen ausgehenden Verkehr öffnen soll.
+- Inhalte: Zwei Bedingungen für einen Türsteher; nginx mit Grenzen und eigenen Kopfzeilen; OpenID Connect mit OAuth2 Proxy und Dex; Coraza mit CRS in vier Schritten; Uploads mit ClamAV; TLS öffnen mit Squid, Nutzen, Schaden und Regeln
+- Voraussetzungen: Kapitel @labor, @schluessel-und-zertifikate, @dienste-einsperren, @owasp, @fremde-eingaben; 4 GB Arbeitsspeicher
+- Übung: Den Juice Shop hinter den Proxy stellen, den Weg vorbei schließen, eine Kopfzeile fälschen, Fehlalarm und Ausnahme, Dateien prüfen, ausgehendes TLS öffnen und die Bank auslassen
+- Diagramme: stationen.svg zeigt die Reihenfolge und den gesperrten Weg vorbei; tls-oeffnen.svg zeigt, wo der Text offen liegt, weil das der Preis ist
+- Umfang: 22 Seiten
+
 ### Angriffe im Labor simulieren
 - Status: geschrieben ohne Anleitungen zum Eindringen
 - Datei: chapters/angriffe-simulieren/content/angriffe-simulieren.md

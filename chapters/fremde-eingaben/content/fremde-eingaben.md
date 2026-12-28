@@ -355,8 +355,8 @@ Ein Virenscanner gehört dazu, findet aber vor allem Bekanntes. Und wer prüft w
 
 | Aufgabe | Wo sie hingehört |
 |---|---|
-| bekannte Angriffsmuster in Anfragen erkennen | Web Application Firewall vor der Anwendung (Abschnitt @wenn-du-nicht-selbst-programmierst) |
-| Dateien auf Schadsoftware prüfen | Virenscanner hinter Webproxy oder Anwendung |
+| bekannte Angriffsmuster in Anfragen erkennen | Web Application Firewall vor der Anwendung (Kapitel @webproxy) |
+| Dateien auf Schadsoftware prüfen | Virenscanner hinter Webproxy oder Anwendung (Kapitel @webproxy) |
 | Eingaben prüfen, Ausgaben umwandeln, HTML bereinigen | die Anwendung selbst, denn nur sie weiß, wo der Text landet |
 
 ## Alle Angriffe auf einen Blick
@@ -585,7 +585,7 @@ Eingabeprüfung, Ausgabeumwandlung, Bereinigung, Befehlsinjektion, Prompt Inject
 
 ### Ausblick
 
-Du hast jetzt für jede Schicht einen Schutz: für das Netz, die Server, die Anmeldung und die Anwendung selbst. Ob sie zusammen halten, weißt du erst nach einem geplanten Test. Den bereitet Kapitel @angriffe-simulieren vor.
+Alles in diesem Kapitel setzt voraus, dass jemand die Anwendung ändern kann. Oft geht das nicht. Kapitel @webproxy stellt vor eine solche Anwendung einen Türsteher.
 
 ## Quellen {-}
 

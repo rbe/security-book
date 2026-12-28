@@ -17,10 +17,11 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Ein echtes NAS, USB-Platten im Wechsel und Telefone mit Arbeitsprofil oder Geräteverwaltung (Kapitel `arbeitsplaetze` und `sicherung-buero`) sind nicht ausprobiert. Die Freigabe für das NAS lief im Nachbau des Büronetzes.
 - Kapitel `buero-cloud` beruht auf den Anleitungen von Microsoft und Google. In einem echten Büro bei einem der beiden ist nichts davon ausprobiert.
 - Kapitel `dienste-einsperren` lief auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Die Firewall von Proxmox VE ist nur nachgelesen.
+- Kapitel `webproxy` lief auf einer einzelnen Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE. Der Virenscanner hatte nur eine eigene Erkennungsregel, der zweite Faktor ist nicht ausprobiert.
 - Kapitel `kubernetes` lief mit K3s auf einer einzelnen Testmaschine, nicht im Labor auf Proxmox VE.
 - Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in Containern, nicht im Labor auf Proxmox VE.
 - Die Übungsseite aus Kapitel `fremde-eingaben` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.
-- Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben` und `reagieren`) sind nicht juristisch geprüft.
+- Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben`, `webproxy` und `reagieren`) sind nicht juristisch geprüft.
 - Vor jeder Veröffentlichung neu nachsehen: Schritt 5 in [`prompts/buch.md`](prompts/buch.md) listet Gesetze, Fristen, Preise und Versionen auf, die sich im Dezember 2026 gerade änderten.
 
 ## Bauen

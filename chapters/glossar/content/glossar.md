@@ -134,6 +134,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @andere-wissen*
 
+**Core Rule Set** (core rule set, CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Kapitel @webproxy*
+
 **Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @haeufige-angriffe*
 
 **Cross-Site-Scripting** (cross-site scripting, XSS). Eingeschleuster Programmcode läuft im Browser anderer Besucher. *Kapitel @owasp*
@@ -242,6 +244,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fingerabdruck** (fingerprint). Hash eines öffentlichen Schlüssels, mit dem Menschen dessen Echtheit vergleichen. *Kapitel @kryptografie*
 
+**Forward Proxy** (forward proxy). Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann. *Kapitel @webproxy*
+
 ### G
 
 **Gastkonto** (guest account). Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter. *Kapitel @buero-cloud*
@@ -295,6 +299,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Hypervisor** (hypervisor). Software, die virtuelle Maschinen betreibt und voneinander trennt. *Kapitel @labor*
 
 ### I
+
+**ICAP** (Internet Content Adaptation Protocol). Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht. *Kapitel @webproxy*
 
 **Identitätsdiebstahl** (identity theft). Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen. *Kapitel @ist-passiert*
 
@@ -410,6 +416,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Onlinespeicher** (cloud storage). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Kapitel @fotos-weg*
 
+**OpenID Connect** (OpenID Connect, OIDC). Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist. *Kapitel @webproxy*
+
 **OpenPGP**. Offener Standard für verschlüsselte und signierte Nachrichten. Die Echtheit der Schlüssel prüfen die Benutzer selbst. *Kapitel @kryptografie*
 
 **OSI-Modell** (OSI model). Einteilung der Aufgaben im Netz in sieben Schichten, von Physical (Bitübertragung, 1) bis Application (Anwendung, 7). *Kapitel @netzwerk-und-kommandozeile*
@@ -446,6 +454,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Kapitel @eilige-mail*
 
+**PKCE** (Proof Key for Code Exchange). Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen. *Kapitel @webproxy*
+
 **pledge**. Systemaufruf von OpenBSD, mit dem ein Programm verspricht, was es noch tun wird. *Kapitel @dienste-einsperren*
 
 **Pod** (pod). Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse. *Kapitel @kubernetes*
@@ -477,6 +487,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **RADIUS** (Remote Authentication Dial-In User Service). Protokoll, mit dem ein Zugangspunkt oder Switch einen zentralen Server fragt, ob eine Anmeldung stimmt. *Kapitel @hochschulnetz*
 
 **RAID** (redundant array of independent disks). Zusammenschluss mehrerer Platten, von denen eine ausfallen darf. Ersetzt keine Datensicherung. *Kapitel @sicherung-buero*
+
+**Rate Limiting** (rate limiting). Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf. *Kapitel @webproxy*
 
 **Rechteausweitung** (privilege escalation). Jemand verschafft sich mehr Rechte, als ihm zustehen. *Kapitel @systeme-haerten*
 
@@ -603,6 +615,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Testumfang** (scope). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Kapitel @erlaubnis*
 
 **TLS** (Transport Layer Security). Protokoll, das Verbindungen verschlüsselt und den Server ausweist, etwa bei HTTPS. *Kapitel @kryptografie*
+
+**TLS Inspection** (TLS inspection). Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen. *Kapitel @webproxy*
 
 **TOM** (technical and organisational measures). Technische und organisatorische Maßnahmen, die Daten dem Risiko angemessen schützen. *Kapitel @datenschutz*
 

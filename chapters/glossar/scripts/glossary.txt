@@ -330,3 +330,10 @@ dienste-einsperren|seccomp|seccomp|Filter im Linux-Kernel, der einem Programm nu
 dienste-einsperren|Landlock|Landlock|Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt.
 dienste-einsperren|Capability|capability|Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann.
 dienste-einsperren|Systemaufruf|system call|Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen.
+webproxy|Rate Limiting|rate limiting|Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf.
+webproxy|OpenID Connect|OpenID Connect, OIDC|Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist.
+webproxy|PKCE|Proof Key for Code Exchange|Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen.
+webproxy|Core Rule Set|core rule set, CRS|Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert.
+webproxy|Forward Proxy|forward proxy|Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann.
+webproxy|TLS Inspection|TLS inspection|Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen.
+webproxy|ICAP|Internet Content Adaptation Protocol|Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht.

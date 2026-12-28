@@ -282,7 +282,7 @@ OpenBSD kann auch mit bestimmten Karten selbst ein WLAN aufspannen. Welche Treib
 
 ### Der Webproxy als Empfang
 
-Statt jede Anwendung einzeln zu veröffentlichen, steht davor ein **vorgeschalteter Webproxy** (reverse proxy). Er nimmt alle Anfragen an und reicht sie weiter. Dort erledigst du an *einer* Stelle, was sonst zwanzigmal nötig wäre: TLS und Zertifikate, Anmeldung mit zweitem Faktor, Protokolle, Begrenzung der Anfragen. OpenBSD bringt mit `relayd` ein passendes Programm mit, verbreitet sind auch nginx, HAProxy und Caddy.
+Statt jede Anwendung einzeln zu veröffentlichen, steht davor ein **vorgeschalteter Webproxy** (reverse proxy). Er nimmt alle Anfragen an und reicht sie weiter. Dort erledigst du an *einer* Stelle, was sonst zwanzigmal nötig wäre: TLS und Zertifikate, Anmeldung mit zweitem Faktor, Protokolle, Begrenzung der Anfragen. OpenBSD bringt mit `relayd` ein passendes Programm mit, verbreitet sind auch nginx, HAProxy und Caddy. Kapitel @webproxy baut einen mit nginx, mit allen vier Aufgaben.
 
 ### Drei Ebenen
 

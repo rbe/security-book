@@ -89,6 +89,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `schwachstellen` | Schwachstellen und Warnmeldungen |
 | `owasp` | Webanwendungen und OWASP |
 | `fremde-eingaben` | Fremde Eingaben und Cookies |
+| `webproxy` | Der Webproxy als Türsteher |
 | `angriffe-simulieren` | Angriffe im Labor simulieren |
 | `reagieren` | Reagieren und verbessern |
 | `glossar` | Glossar |
@@ -207,6 +208,7 @@ office, without the lab.
 | `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter @zentrale-anmeldung | 10.10.10.5 |
 | `wacht` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @ueberwachen | 10.10.50.20 |
 | `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
+| `proxy` (232) | web proxy in both directions: nginx, OAuth2 Proxy, Dex, Coraza, ClamAV, Squid; in the DMZ, only in chapter @webproxy | 10.10.30.20 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
@@ -642,7 +644,7 @@ Privacy Framework (chapters @buero-cloud and @andere-wissen), the addresses of D
 figures of the Verizon DBIR, the browsers' default for `SameSite` and their support for
 `setHTML()` (chapter @fremde-eingaben), the guidance of the
 Datenschutzkonferenz on cameras (chapter @besuch-und-dienstleister), the versions of K3s, Kubernetes and
-Istio (chapter @kubernetes), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+Istio (chapter @kubernetes), of OAuth2 Proxy, Dex, Coraza and CRS and the law on private use of the internet at work (chapter @webproxy), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**
