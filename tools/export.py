@@ -16,8 +16,8 @@ BLOCK = re.compile(r'^(?P<indent>(?:> ?| +)?)```(?P<language>\w+) \{on="(?P<on>[
 README = """# Code of the book "{title}"
 
 Every program, configuration and command that the book prints, sorted by chapter. `make export` in the
-repository of the book writes this folder from the chapters. Please report mistakes there: a change made
-here is lost with the next export.
+[repository of the book](https://github.com/rbe/security-book) writes this folder from the chapters.
+Please report mistakes there: a change made here is lost with the next export.
 
 - A folder with the name of a machine or a system holds the files that belong there, under their real
   paths: `setting-up-pf/fw/etc/pf.conf` is `/etc/pf.conf` on the machine `fw`.

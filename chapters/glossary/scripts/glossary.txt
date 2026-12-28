@@ -161,68 +161,68 @@ workplaces|CEO fraud|Chef-Betrug|Fraudsters pose as management or as a business 
 workplaces|SPF (Sender Policy Framework)|SPF|DNS entry that states which servers may send email for a domain.|DNS-Eintrag, der festlegt, welche Server für eine Domain E-Mails verschicken dürfen.
 workplaces|DKIM (DomainKeys Identified Mail)|DKIM|Digital signature of the sending domain in an email.|Digitale Signatur der absendenden Domain in einer E-Mail.
 workplaces|DMARC (Domain-based Message Authentication, Reporting and Conformance)|DMARC|DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM.|DNS-Eintrag, der Empfängern sagt, was mit E-Mails geschehen soll, die weder SPF noch DKIM bestehen.
-central-login|LAPS (Local Administrator Password Solution)|LAPS||Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
+central-login|LAPS (Local Administrator Password Solution)|LAPS|Gives every Windows computer an administrator password of its own that changes regularly.|Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort.
 office-backup|3-2-1 rule|3-2-1-Regel|Three copies on two kinds of storage, one of them in another place.|Drei Kopien auf zwei Arten von Speicher, eine davon an einem anderen Ort.
 office-backup|RPO (recovery point objective)|RPO|How much work may be lost at most in an outage, measured as the time since the last backup.|Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung.
 office-backup|RTO (recovery time objective)|RTO|How long restoring may take at most.|Wie lange die Wiederherstellung höchstens dauern darf.
 office-backup|deduplication|Deduplizierung|Equal parts of several versions are stored only once.|Gleiche Teile mehrerer Versionen werden nur einmal gespeichert.
-server-backup|append-only|Nur-Hinzufügen||Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert.
+server-backup|append-only|Nur-Hinzufügen|An operating mode of a storage that accepts new data but refuses deleting and overwriting.|Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert.
 office-backup|restore|Rücksicherung|Bringing data back from a backup.|Wiederherstellen von Daten aus einer Datensicherung.|en
-central-login|directory service|Verzeichnisdienst||Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle.
-central-login|domain|Domäne||Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet.|en
-central-login|domain controller|Domänencontroller||Server, der die Domäne führt und Anmeldungen prüft.
-central-login|Active Directory (AD)|Active Directory||Verzeichnisdienst von Microsoft für Windows-Netze.
-central-login|Kerberos|Kerberos||Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht.
-central-login|tier model|Ebenenmodell||Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an.
-monitoring|logging|Protokollierung||Aufzeichnen von Ereignissen auf Systemen und im Netz.|en
-monitoring|intrusion detection (IDS)|Angriffserkennung||Beobachtet Verkehr oder Rechner und meldet Auffälliges.
-monitoring|intrusion prevention (IPS)|Angriffsverhinderung||Sitzt im Weg des Verkehrs und kann ihn unterbrechen.
-monitoring|SIEM (Security Information and Event Management)|SIEM||Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle.
-monitoring|detection signature|Signatur||Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur.|de
-monitoring|baseline|Normalzustand||Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt.|en
-monitoring|false positive|Fehlalarm||Alarm, obwohl nichts vorliegt.
-monitoring|false negative|Übersehener Angriff||Kein Alarm, obwohl ein Angriff stattfindet.
-monitoring|time synchronization|Zeitabgleich||Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle.
-vulnerabilities|CVE (Common Vulnerabilities and Exposures)|CVE||Eindeutige Nummer für eine bekannte Schwachstelle.
-vulnerabilities|EUVD (European Vulnerability Database)|EUVD||Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA.
-vulnerabilities|CVSS (Common Vulnerability Scoring System)|CVSS||Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko.
-vulnerabilities|KEV (Known Exploited Vulnerabilities)|KEV||Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden.
-vulnerabilities|EPSS (Exploit Prediction Scoring System)|EPSS||Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird.
-vulnerabilities|advisory|Warnmeldung||Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe.|en
-vulnerabilities|errata|Errata||Nummerierte Korrekturen zu einer OpenBSD-Version.
+central-login|directory service|Verzeichnisdienst|Keeps the accounts, groups and computers of a network in one place.|Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle.
+central-login|domain|Domäne|All the accounts and computers that a directory service manages together.|Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet.|en
+central-login|domain controller|Domänencontroller|The server that runs the domain and checks logins.|Server, der die Domäne führt und Anmeldungen prüft.
+central-login|Active Directory (AD)|Active Directory|Microsoft's directory service for Windows networks.|Verzeichnisdienst von Microsoft für Windows-Netze.
+central-login|Kerberos|Kerberos|A login method with tickets that expire. The password does not travel over the network.|Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht.
+central-login|tier model|Ebenenmodell|Division of the computers by the damage they could cause. An account signs in only on its own tier.|Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an.
+monitoring|logging|Protokollierung|Recording events on systems and in the network.|Aufzeichnen von Ereignissen auf Systemen und im Netz.|en
+monitoring|intrusion detection (IDS)|Angriffserkennung|Watches traffic or computers and reports what is unusual.|Beobachtet Verkehr oder Rechner und meldet Auffälliges.
+monitoring|intrusion prevention (IPS)|Angriffsverhinderung|Sits in the way of the traffic and can interrupt it.|Sitzt im Weg des Verkehrs und kann ihn unterbrechen.
+monitoring|SIEM (Security Information and Event Management)|SIEM|Collects messages from many sources and links them in one place.|Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle.
+monitoring|detection signature|Signatur|Description of a known attack pattern. Not to be confused with the digital signature.|Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur.|de
+monitoring|baseline|Normalzustand|Observed usual behavior from which anything unusual stands out.|Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt.|en
+monitoring|false positive|Fehlalarm|An alarm although there is nothing.|Alarm, obwohl nichts vorliegt.
+monitoring|false negative|Übersehener Angriff|No alarm although an attack is taking place.|Kein Alarm, obwohl ein Angriff stattfindet.
+monitoring|time synchronization|Zeitabgleich|All systems get their time from the same source.|Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle.
+vulnerabilities|CVE (Common Vulnerabilities and Exposures)|CVE|Unique number for a known vulnerability.|Eindeutige Nummer für eine bekannte Schwachstelle.
+vulnerabilities|EUVD (European Vulnerability Database)|EUVD|European database for vulnerabilities, run by the agency ENISA.|Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA.
+vulnerabilities|CVSS (Common Vulnerability Scoring System)|CVSS|Score from 0 to 10 for the severity of a vulnerability, not for the risk.|Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko.
+vulnerabilities|KEV (Known Exploited Vulnerabilities)|KEV|Catalog of the American agency CISA with vulnerabilities that are known to be exploited.|Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden.
+vulnerabilities|EPSS (Exploit Prediction Scoring System)|EPSS|Estimated probability that a vulnerability will be exploited in the next 30 days.|Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird.
+vulnerabilities|advisory|Warnmeldung|Message about a vulnerability, the affected versions and the remedy.|Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe.|en
+vulnerabilities|errata|Errata|Numbered fixes for a version of OpenBSD.|Nummerierte Korrekturen zu einer OpenBSD-Version.
 common-attacks|zero-day|Zero-Day-Lücke|Vulnerability that is exploited before a fix exists.|Schwachstelle, die ausgenutzt wird, bevor es eine Korrektur gibt.
-vulnerabilities|CERT (Computer Emergency Response Team)|CERT||Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI.
-vulnerabilities|vulnerability scan|Schwachstellenscan||Automatischer Vergleich von Systemen mit bekannten Schwachstellen.
-vulnerabilities|backport|Backport||Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich.
-vulnerabilities|patch management|Updateplan||Fester Ablauf mit Fristen für das Einspielen von Korrekturen.
-owasp|OWASP (Open Worldwide Application Security Project)|OWASP||Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10.
-owasp|access control|Zugriffskontrolle||Prüfung, ob eine angemeldete Person etwas darf.
-owasp|injection|Injection||Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt.|en
-owasp|cross-site scripting (XSS)|Cross-Site-Scripting||Eingeschleuster Programmcode läuft im Browser anderer Besucher.
-owasp|security misconfiguration|Fehlkonfiguration||Unsichere Einrichtung eines an sich brauchbaren Systems.
-owasp|software supply chain|Software-Lieferkette||Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht.
-owasp|SBOM (software bill of materials)|SBOM||Liste aller Bestandteile einer Software.
-owasp|insecure design|Unsicherer Entwurf||Fehler im Plan, den auch sauberes Programmieren nicht behebt.
-owasp|session|Sitzung||Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.|both
-owasp|web application firewall (WAF)|Web Application Firewall||Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht.
-owasp|ASVS (Application Security Verification Standard)|ASVS||Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen.
-simulating-attacks|penetration test|Penetrationstest||Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme.
-simulating-attacks|attack simulation|Angriffssimulation||Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen.
-simulating-attacks|exploit|Exploit||Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt.|en
-simulating-attacks|stop criterion|Abbruchkriterium||Vorher festgelegtes Ereignis, bei dem ein Test sofort endet.
-simulating-attacks|kill chain|Angriffskette||Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen.
-simulating-attacks|MITRE ATT&CK|MITRE ATT&CK||Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken.
-simulating-attacks|password guessing|Passwortraten||Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten.
-simulating-attacks|exfiltration|Datenabfluss||Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz.|en
-responding|security incident|Sicherheitsvorfall||Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde.
-responding|containment|Eindämmung||Maßnahmen, damit ein Vorfall sich nicht ausbreitet.|en
-responding|evidence preservation|Beweissicherung||Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.
-responding|lessons learned|Nachbereitung||Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen.
+vulnerabilities|CERT (Computer Emergency Response Team)|CERT|Group of experts that warns about vulnerabilities and helps with incidents, in Germany for example CERT-Bund at the BSI.|Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI.
+vulnerabilities|vulnerability scan|Schwachstellenscan|Automatic comparison of systems with known vulnerabilities.|Automatischer Vergleich von Systemen mit bekannten Schwachstellen.
+vulnerabilities|backport|Backport|A fix that is carried over into an older version of a program. The version number stays almost the same.|Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich.
+vulnerabilities|patch management|Updateplan|Fixed process with deadlines for installing fixes.|Fester Ablauf mit Fristen für das Einspielen von Korrekturen.
+owasp|OWASP (Open Worldwide Application Security Project)|OWASP|Non-profit organization for the security of applications, known for the Top 10.|Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10.
+owasp|access control|Zugriffskontrolle|Check whether a signed-in person is allowed to do something.|Prüfung, ob eine angemeldete Person etwas darf.
+owasp|injection|Injection|An input is executed as part of a command instead of being treated as text.|Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt.|en
+owasp|cross-site scripting (XSS)|Cross-Site-Scripting|Injected program code runs in the browser of other visitors.|Eingeschleuster Programmcode läuft im Browser anderer Besucher.
+owasp|security misconfiguration|Fehlkonfiguration|Insecure setup of a system that is usable in itself.|Unsichere Einrichtung eines an sich brauchbaren Systems.
+owasp|software supply chain|Software-Lieferkette|All the components, tools and ways from others that an application is made of.|Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht.
+owasp|SBOM (software bill of materials)|SBOM|List of all the components of a piece of software.|Liste aller Bestandteile einer Software.
+owasp|insecure design|Unsicherer Entwurf|A mistake in the plan that clean programming cannot repair either.|Fehler im Plan, den auch sauberes Programmieren nicht behebt.
+owasp|session|Sitzung|The state "signed in" between browser and application, usually tied to a cookie.|Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden.|both
+owasp|web application firewall (WAF)|Web Application Firewall|Filter in front of a web application that recognizes typical attack patterns. It does not repair mistakes in the application.|Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht.
+owasp|ASVS (Application Security Verification Standard)|ASVS|Verifiable security requirements by OWASP in three levels.|Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen.
+simulating-attacks|penetration test|Penetrationstest|Commissioned attempt to actually exploit vulnerabilities, to show how far an attacker would get.|Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme.
+simulating-attacks|attack simulation|Angriffssimulation|Targeted imitation of a behavior set beforehand, to prove protection and detection.|Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen.
+simulating-attacks|exploit|Exploit|Program or input that actually takes advantage of a vulnerability.|Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt.|en
+simulating-attacks|stop criterion|Abbruchkriterium|Event set beforehand at which a test ends immediately.|Vorher festgelegtes Ereignis, bei dem ein Test sofort endet.
+simulating-attacks|kill chain|Angriffskette|Sequence of the steps of an attack. Each one is an opportunity to detect and interrupt it.|Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen.
+simulating-attacks|MITRE ATT&CK|MITRE ATT&CK|Freely accessible collection of observed attacker behavior, ordered by tactics and techniques.|Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken.
+simulating-attacks|password guessing|Passwortraten|Trying many passwords for one account or one password for many accounts.|Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten.
+simulating-attacks|exfiltration|Datenabfluss|Moving data out of the network without permission.|Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz.|en
+responding|security incident|Sicherheitsvorfall|Event in which a security objective has been violated or very probably has been.|Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde.
+responding|containment|Eindämmung|Measures that keep an incident from spreading.|Maßnahmen, damit ein Vorfall sich nicht ausbreitet.|en
+responding|evidence preservation|Beweissicherung|Capturing traces, volatile ones first, after that working only with copies.|Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien.
+responding|lessons learned|Nachbereitung|Evaluation of an incident with causes, tasks and dates.|Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen.
 emergency|fallback operation|Notbetrieb|The most important work goes on with prepared means while the IT is down.|Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt.
 requirements|NIS-2 (NIS 2 Directive)|NIS-2|EU directive on the cybersecurity of important organizations. Germany puts it into practice in the BSI Act.|EU-Richtlinie zur Cybersicherheit wichtiger Einrichtungen. Deutschland setzt sie im BSI-Gesetz um.
 requirements|IT-Grundschutz|IT-Grundschutz|The BSI's previous method, with a compendium and modules. Since October 2026 replaced step by step by Grundschutz++.|Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst.
 permission|IS penetration test|IS-Penetrationstest|Commissioned security test of IT systems by specialists, following the guide of the BSI.|Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
-owasp|IS web check|IS-Webcheck||Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
+owasp|IS web check|IS-Webcheck|Security test of a web application over the internet according to the BSI's guide.|Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
 risks|protection class|Schutzklasse|Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed.|Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind.
 risks|security level|Sicherheitsstufe|Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be.|Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein.
 requirements|Grundschutz++|Grundschutz++|The BSI's method for information security (BSI Standard 300-1) with a machine-readable catalog of requirements.|Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen.
@@ -300,21 +300,21 @@ office-cloud|guest account|Gastkonto|Entry for a person from outside in your own
 office-cloud|Data Act|Data Act|EU regulation that, among other things, governs changing the cloud provider.|EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt.
 office-cloud|C5 (Cloud Computing Compliance Criteria Catalogue)|C5|Criteria catalog of the BSI for cloud services. A type 2 report proves that the measures worked over a period.|Kriterienkatalog des BSI für Cloud-Dienste. Ein Testat vom Typ 2 belegt die Wirkung über einen Zeitraum.
 office-cloud|CLOUD Act (Clarifying Lawful Overseas Use of Data Act)|CLOUD Act|US law under which providers must hand over data they control, even if it is stored in another country.|US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen.
-untrusted-input|input validation|Eingabeprüfung||Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
-untrusted-input|output encoding|Ausgabeumwandlung||Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
-untrusted-input|sanitization|Bereinigung||Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|de
-untrusted-input|command injection|Befehlsinjektion||Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt.
-untrusted-input|prompt injection|Prompt Injection||Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll.
-untrusted-input|SameSite|SameSite||Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?.
-untrusted-input|HttpOnly|HttpOnly||Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann.
-untrusted-input|content security policy (CSP)|Content Security Policy||Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf.
-untrusted-input|CSRF (cross-site request forgery, XSRF)|CSRF||Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte.
-untrusted-input|CSRF token|CSRF-Token||Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt.
-untrusted-input|origin|Herkunft||Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server.|both
-untrusted-input|clickjacking|Clickjacking||Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten.
-untrusted-input|open redirect|Offene Weiterleitung||Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat.
-untrusted-input|SSRF (server-side request forgery)|SSRF||Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht.
-untrusted-input|path traversal|Pfadausbruch||Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien.
+untrusted-input|input validation|Eingabeprüfung|Check on arrival whether an entry makes sense at all, for example only digits in an invoice number.|Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer.
+untrusted-input|output encoding|Ausgabeumwandlung|Converts special characters so that the receiver reads them as text and not as a command.|Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl.
+untrusted-input|sanitization|Bereinigung|Removes everything from other people's HTML that can execute program code, and leaves harmless formatting in place.|Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen.|de
+untrusted-input|command injection|Befehlsinjektion|An input is executed on the server as part of a command on the command line.|Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt.
+untrusted-input|prompt injection|Prompt Injection|Text that slips foreign instructions to an AI model, for example in an email that it is supposed to summarize.|Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll.
+untrusted-input|SameSite|SameSite|Setting of a cookie: does the browser send it along even if another website triggers the request?|Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?
+untrusted-input|HttpOnly|HttpOnly|Setting of a cookie that keeps program code on the page from reading it.|Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann.
+untrusted-input|Content Security Policy (CSP)|Content Security Policy|A website's instruction to the browser about which program code may run on its pages.|Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf.
+untrusted-input|CSRF (cross-site request forgery, XSRF)|CSRF|Another website triggers a request in a signed-in user's browser that the user did not want.|Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte.
+untrusted-input|CSRF token|CSRF-Token|Random number in the application's own form by which it recognizes that the request comes from its page.|Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt.
+untrusted-input|origin|Herkunft|Protocol, name and port of the page that a request comes from. The browser tells the server.|Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server.|both
+untrusted-input|clickjacking|Clickjacking|A page embedded invisibly catches clicks that were meant for another button.|Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten.
+untrusted-input|open redirect|Offene Weiterleitung|A trusted address redirects to any target that somebody has written into the link.|Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat.
+untrusted-input|SSRF (server-side request forgery)|SSRF|A server requests an address for an attacker who cannot reach it themselves.|Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht.
+untrusted-input|path traversal|Pfadausbruch|An input such as ../ leads out of the intended folder to other files.|Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien.
 kubernetes|Kubernetes|Kubernetes|Software that starts many containers on several computers, distributes them and keeps them running.|Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält.
 kubernetes|cluster|Cluster|All computers that Kubernetes manages together.|Alle Rechner, die Kubernetes gemeinsam verwaltet.|en
 kubernetes|pod|Pod|Smallest unit in Kubernetes: one or more containers with a common address.|Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse.
@@ -332,17 +332,17 @@ confining-services|seccomp|seccomp|Filter in the Linux kernel that leaves a prog
 confining-services|Landlock|Landlock|Protection in the Linux kernel with which a program restricts itself to certain files.|Schutz im Linux-Kernel, mit dem ein Programm sich selbst auf bestimmte Dateien beschränkt.
 confining-services|capability|Capability|Single piece of the rights of `root` that a program can get or lose.|Einzelnes Stück der Rechte von `root`, das ein Programm bekommen oder verlieren kann.|en
 confining-services|system call|Systemaufruf|A program's request to the kernel to do something, for example to open a file.|Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen.
-web-proxy|rate limiting|Rate Limiting||Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf.
-web-proxy|OpenID Connect (OIDC)|OpenID Connect||Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist.
-web-proxy|PKCE (Proof Key for Code Exchange)|PKCE||Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen.
-web-proxy|core rule set (CRS)|Core Rule Set||Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert.
-web-proxy|forward proxy|Forward Proxy||Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann.
-web-proxy|TLS inspection|TLS Inspection||Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen.
-web-proxy|ICAP (Internet Content Adaptation Protocol)|ICAP||Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht.
-online-shop|customer registry|Kundenkartei||Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus.
-online-shop|HMAC (hash-based message authentication code)|HMAC||Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen.
-online-shop|PCI DSS (Payment Card Industry Data Security Standard)|PCI DSS||Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet.
+web-proxy|rate limiting|Rate Limiting|Limit on how many requests somebody may make in a period of time.|Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf.
+web-proxy|OpenID Connect (OIDC)|OpenID Connect|Method by which a central login tells an application who somebody is.|Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist.
+web-proxy|PKCE (Proof Key for Code Exchange)|PKCE|Addition to OAuth: only whoever began a login can redeem its one-time code.|Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen.
+web-proxy|Core Rule Set (CRS)|Core Rule Set|Free ruleset by OWASP that supplies a web application firewall with the attack patterns.|Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert.
+web-proxy|forward proxy|Forward Proxy|Computer through which workplaces go to the internet and which can check and block in the process.|Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann.
+web-proxy|TLS inspection|TLS Inspection|Opening encrypted connections at a proxy in order to check the content.|Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen.
+web-proxy|ICAP (Internet Content Adaptation Protocol)|ICAP|Protocol by which a proxy hands content to a virus scanner.|Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht.
+online-shop|customer registry|Kundenkartei|Here: the only system behind a shop that knows the person who belongs to an identifier. It answers questions and does not hand out whole records.|Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus.
+online-shop|HMAC (hash-based message authentication code)|HMAC|Check value that includes a secret key. Without the key, it can neither be computed nor compared by trying things out.|Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen.
+online-shop|PCI DSS (Payment Card Industry Data Security Standard)|PCI DSS|The card companies' set of rules for everybody who deals with payment cards. How much of it applies depends on how the shop integrates payment.|Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet.
 own-scripts|credential|Credential|Secret that systemd puts into a folder of its own for a service at startup. Other users and services do not see it.|Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht.|en
 own-scripts|ShellCheck|ShellCheck|Program that reads shell scripts and reports typical mistakes without running them.|Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen.
-rented-servers|cloud-init|cloud-init||Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet.
-rented-servers|metadata service|Metadatendienst||Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel.
+rented-servers|cloud-init|cloud-init|A program that sets up a new server at its first start according to a text file supplied with it.|Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet.
+rented-servers|metadata service|Metadatendienst|A service of the cloud provider at `169.254.169.254` that gives a server information about itself, sometimes access keys too.|Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel.

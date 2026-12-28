@@ -315,3 +315,5 @@ Die zehn Risiken sind die Landkarte. Kapitel @untrusted-input geht an die Stelle
 5. OWASP Application Security Verification Standard 5.0.0, <https://github.com/OWASP/ASVS>
 6. OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 7. BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
+
+<!-- translated from 7addc3962714105f81ec6594ae5c88e09772db7e -->

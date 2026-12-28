@@ -132,11 +132,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Container** (container). Abgegrenzte Programme, die sich den Kernel ihres Hosts teilen. *Kapitel @lab*
 
-**Content Security Policy** (content security policy, CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Kapitel @untrusted-input*
+**Content Security Policy** (CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Kapitel @untrusted-input*
 
 **Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @what-others-know*
 
-**Core Rule Set** (core rule set, CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Kapitel @web-proxy*
+**Core Rule Set** (CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Kapitel @web-proxy*
 
 **Credential** (credential). Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht. *Kapitel @own-scripts*
 
@@ -542,7 +542,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Salt** (salt). Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. *Kapitel @cryptography*
 
-**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?. *Kapitel @untrusted-input*
+**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst? *Kapitel @untrusted-input*
 
 **SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Kapitel @owasp*
 

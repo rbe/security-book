@@ -612,3 +612,5 @@ Alles in diesem Kapitel setzt voraus, dass jemand die Anwendung ändern kann. Of
 21. OWASP: File Upload Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html>
 
 Die Zuordnung zu den Kategorien folgt den Listen in OWASP Top 10:2025, <https://top10.owasp.org/2025/>.
+
+<!-- translated from 6e34e687fe72c8cef2aa58269a2fe20285b03312 -->

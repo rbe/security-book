@@ -478,3 +478,5 @@ Die Sicherung schreibt jetzt jede Nacht auf, ob sie gelungen ist. Noch liest das
 2. restic: rest-server, Version 0.13.0, Beschreibung der Optionen, <https://github.com/restic/rest-server/blob/v0.13.0/README.md>
 3. restic: Handbuch, Version 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
 4. Proxmox VE: Handbuchseite vzdump(1), Version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>
+
+<!-- translated from 4bca01fc923585140ab9bd54bf6b92433e7f0f8b -->

@@ -329,3 +329,5 @@ Du bist am Ende des Weges und zugleich wieder am Anfang: Nimm die Risikoliste au
 1. NIST SP 800-61 Revision 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management, April 2025, <https://csrc.nist.gov/pubs/sp/800/61/r3/final>
 2. BSI-Gesetz, § 32 Meldepflichten, <https://www.gesetze-im-internet.de/bsig_2025/__32.html>
 3. DENIC: Final Report: DNS Outage of 5 May 2026, 11. Juni 2026, <https://blog.denic.de/en/final-report-dns-outage-of-5-may-2026/>
+
+<!-- translated from 1bbec39427bab945f9c82df2d30b67b99259f270 -->

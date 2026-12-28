@@ -1,77 +1,76 @@
-# Datensicherung, die niemand löschen kann
+# Backups That Nobody Can Delete
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du eine Datensicherung bauen, die ein Einbrecher
-  auf dem Server nicht löschen kann, und beweisen, dass sich daraus alles wiederherstellen
-  lässt.
-- **Prerequisites:** Kapitel @lab, @office-backup, @keys-and-certificates,
-  @setting-up-pf und @hardening-servers. Aus Kapitel @office-backup brauchst du die 3-2-1-Regel
-  und die beiden Zahlen für Verlust und Dauer.
+- **Learning goal:** After this chapter you can build a backup that an intruder on the server
+  cannot delete, and prove that everything can be restored from it.
+- **Prerequisites:** Chapters @lab, @office-backup, @keys-and-certificates, @setting-up-pf and
+  @hardening-servers. From chapter @office-backup you need the 3-2-1 rule and the two numbers for
+  loss and duration.
 
 ## Opening scene
 A friend who audits networks asks Jonas to delete his own backup, as if someone else sat at his
-computer. The browser fills in the password of the NAS, and three clicks lead to "Alle löschen".
+computer. The browser fills in the password of the NAS, and three clicks lead to "Delete all".
 What is left is the disk from Friday, and it is Thursday.
 
 ## Outline and content
-- Drei Klicks
-- Was der neue Fall verlangt
+- Three clicks
+- What the new case demands
   When one lost week is too much. A copy that is made every day and cannot be changed. A table:
   five kinds of damage and which copy survives each. 3-2-1, RPO and RTO are known from chapter
   @office-backup.
-- Holen statt bringen
+- Fetch instead of deliver
   Why pulling is better is explained in chapter @office-backup; only refer to it. `vault`
   pulls from `web`; rule 3 already allows it. `offsite` takes the second copy. In a real
   network `vault` stands in the Technikverwaltung with its own entry in the matrix, and `offsite`
   in another building behind the tunnel of chapter @vpn.
-  - Die beiden Rechner anlegen
+  - Creating the two computers
     Clones of the template, on `vmbr0` until their packages are installed. `offsite` gets its own
     administrator password.
-- Die Sicherung einrichten
-  - Auf `web`: ein Konto, das nur lesen kann
+- Setting up the backup
+  - On `web`: an account that can only read
     Account `backup-reader`, one forced command (`rrsync -ro /srv` through `sudo`), and a key with
     `restrict` and `from`.
-  - Auf `vault`: die Gegenprobe zuerst
+  - On `vault`: the counter-check first
     Reading works; writing and a shell are refused.
-  - Versionen aufbewahren mit restic
+  - Keeping versions with restic
     `restic` is known from the USB disk; why one copy is not enough. The password goes on the
     same sheet as the one of the USB disk.
-  - Das Skript
+  - The script
     `pull-backup`: stops at the first error, reports `OK` with the number of changed files or
     `FAILED`, treats an empty source as an error, deletes after 90 days as in chapter
     @data-protection. An unusually high number of changed files is a cheap alarm for an attack.
-- Die zweite Kopie: nur hinzufügen
+- The second copy: append only
   `rest-server` with `--append-only` and TLS on `offsite`, script `copy-backup`.
-  - Der Beweis: als Einbrecher löschen
+  - The proof: deleting as an intruder
     403, and the number of versions stays the same.
-  - Und wer räumt dort auf?
+  - And who cleans up there?
     `offsite` itself, with `--keep-within`, never with a rule that counts versions.
-- Zurück auf den Server
+- Back onto the server
   `snapshots`, `diff`, `find`, `dump` as a tar archive. Dump the parent folder, or the project
   folder loses its group and setgid.
-  - Üben mit Servern
+  - Practicing with servers
     Two more levels for the table in chapter @office-backup.
-- Datenbanken und ganze Maschinen
+- Databases and whole machines
   A dump before the backup. `vzdump`, test restore with the network cable unplugged, nightly
   job. Proxmox Backup Server is only named.
-- Übung: Der Schaden und der Weg zurück
+- Exercise: The damage and the way back
 
 ## Figures
-- `backup-path.svg`: Der Rechner vault holt Daten von web und schickt neue Versionen an offsite,
-  das nur Hinzufügen erlaubt. Caption: „Jede Verbindung beginnt beim Sicherungsrechner. Die
-  roten Wege gibt es nicht.“
+- `backup-path.svg`: The computer vault fetches data from web and sends new versions to offsite,
+  which only permits adding Caption: "Every connection starts at the backup computer. The red ways
+  do not exist."
 
 ## Exercise
 Random data overwrites three of five files, and the fifth is deleted. The restore is proven with
 checksums and timed.
 
-- Teil A: Bauen (90 Minuten)
-- Teil B: Der Schaden (10 Minuten)
-- Teil C: Zurück (30 Minuten)
-- Teil D: Der Einbrecher auf `vault` (45 Minuten)
-- Teil E: Der leere Ordner (15 Minuten)
-- Teil F: Papier (15 Minuten)
+- Part A: Building (90 minutes)
+- Part B: The damage (10 minutes)
+- Part C: Back (30 minutes)
+- Part D: The intruder on `vault` (45 minutes)
+- Part E: The empty folder (15 minutes)
+- Part F: Paper (15 minutes)
 
 ## Take care
 - Run everything between three Debian machines. The script must fail for an unknown host, for
@@ -89,10 +88,10 @@ checksums and timed.
   Proxmox VE (vzdump, qmrestore), dumps of databases, cron, a copy to another place.
 
 ## New terms
-Nur-Hinzufügen (append-only).
+append-only.
 
 ## Sources
-- Handbuchseite rrsync(1), rsync 3.5.0, <https://download.samba.org/pub/rsync/rrsync.1>
-- restic: rest-server, Version 0.13.0, Beschreibung der Optionen, <https://github.com/restic/rest-server/blob/v0.13.0/README.md>
-- restic: Handbuch, Version 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
-- Proxmox VE: Handbuchseite vzdump(1), Version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>
+- Manual page rrsync(1), rsync 3.5.0, <https://download.samba.org/pub/rsync/rrsync.1>
+- restic: rest-server, version 0.13.0, description of the options, <https://github.com/restic/rest-server/blob/v0.13.0/README.md>
+- restic: manual, version 0.18.0, Removing backup snapshots, section "Security considerations in append-only mode", <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
+- Proxmox VE: manual page vzdump(1), version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>

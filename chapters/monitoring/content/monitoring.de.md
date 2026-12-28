@@ -492,3 +492,5 @@ Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu 
 6. OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
 7. rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>
 8. Oneconsult: Deception-basierte Verteidigung mit Canarytokens, iX 2/2024, <https://www.oneconsult.com/wp-content/uploads/2024/02/Deception-basierte-Verteidigung-mit-Canarytokens_ix.2024.02.106_110.pdf>
+
+<!-- translated from 6581c56bbc0b0f11e1d1cc04967b103fd3d39246 -->

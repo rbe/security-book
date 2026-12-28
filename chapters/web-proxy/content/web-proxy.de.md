@@ -664,3 +664,5 @@ Der Türsteher steht, und die Anwendung dahinter ist noch immer dieselbe. Wer ei
 11. UIMC: Privatnutzung, Bericht über das Hinweispapier der Bundesnetzagentur, 28. Oktober 2025, <https://www.uimc.de/privatnutzung-bnetzag/>
 12. de lege data: Bericht über den Jahresbericht 2024 der LDI NRW, Juli 2024, <https://www.delegedata.de/2024/07/endlich-keine-anwendbarkeit-des-fernmeldegeheimnisses-fuer-arbeitgeber-bei-erlaubter-geduldeter-privater-nutzung-von-betrieblichen-e-mail-oder-internetdiensten-datenschutzbehoerde-nrw/>
 13. Squid: ssl_bump, <http://www.squid-cache.org/Doc/config/ssl_bump/>
+
+<!-- translated from 98be40fc40bbc687fa626d0c46387ce49be85f2b -->
