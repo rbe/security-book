@@ -1,0 +1,17 @@
+Attack surface before and after hardening = Angriffsfläche vor und nach der Härtung
+On the left a server with six ways in from outside, on the right the same server with two ways in. Four were removed or blocked. = Links ein Server mit sechs Zugängen von außen, rechts derselbe Server mit zwei Zugängen. Vier wurden entfernt oder gesperrt.
+Before = Vorher
+After = Nachher
+SSH with password = SSH mit Passwort
+web service = Webdienst
+old print service = alter Druckdienst
+database open = Datenbank offen
+account from the past = Konto von früher
+missing updates = fehlende Updates
+SSH with key = SSH mit Schlüssel
+print service removed = Druckdienst entfernt
+database only local = Datenbank nur lokal
+account locked = Konto gesperrt
+updates run by themselves = Updates laufen selbst
+Server = Server
+Server = Server

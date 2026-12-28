@@ -88,14 +88,14 @@ on server sh -c 'systemctl start docker; docker load -q -i /tmp/image.tar; docke
 on server sh -c 'docker run -d --name docker -p 8082:80 nginx:alpine; podman run -d --name podman -p 8081:80 docker.io/library/nginx:alpine' > /dev/null
 as_jonas 'podman run -d --name rootless -p 8083:80 docker.io/library/nginx:alpine' > /dev/null 2>&1
 wait_for 60 on server curl -sf -o /dev/null http://127.0.0.1:8083
-reached() { [ "$(status "10.10.30.10:$1" guest)" = 200 ] && echo erreichbar || echo gesperrt; }
+reached() { [ "$(status "10.10.30.10:$1" guest)" = 200 ] && echo reachable || echo blocked; }
 column() {  # column NUMBER TEXT: all three containers against one column of the table
     local row started port
     while IFS= read -r row; do
         started=${row%%|*}
         case $started in Docker) port=8082 ;; *root) port=8081 ;; *) port=8083 ;; esac
         is "$2: $started" "$(echo "$row" | cut -d'|' -f"$1")" reached $port
-    done < <(table '| Gestartet mit | ohne Firewall |' | tr -d '*')
+    done < <(table '| Started with | without firewall |' | tr -d '*')
 }
 column 2 "no firewall"
 on server sh -c 'ufw default deny incoming; ufw allow 22/tcp; ufw --force enable' > /dev/null
@@ -107,15 +107,15 @@ block 'type filter hook forward priority 0; policy drop' hardening-servers |
 works "the rule set of chapter hardening-servers" on server nft -f /tmp/rules.nft
 column 4 "rule set"
 on server nft insert rule inet filter input tcp dport 8083 accept
-is "jonas: open the published port in input" erreichbar reached 8083
+is "jonas: open the published port in input" reachable reached 8083
 on server nft insert rule inet filter forward tcp dport 80 accept
-is "root: without the line for answers it stays closed" gesperrt reached 8081
+is "root: without the line for answers it stays closed" blocked reached 8081
 on server nft insert rule inet filter forward ct state established,related accept
-is "root: open the port of the container in forward" erreichbar reached 8081
-is "Docker: the same" erreichbar reached 8082
+is "root: open the port of the container in forward" reachable reached 8081
+is "Docker: the same" reachable reached 8082
 on server nft flush ruleset
-is "flush ruleset: the container of root is gone" gesperrt reached 8081
+is "flush ruleset: the container of root is gone" blocked reached 8081
 is "although nmap says open" "8081 open" ports guest 10.10.30.10 8081
-is "the one of jonas is not affected" erreichbar reached 8083
+is "the one of jonas is not affected" reachable reached 8083
 on server podman network reload --all > /dev/null
-is "podman network reload brings it back" erreichbar reached 8081
+is "podman network reload brings it back" reachable reached 8081
