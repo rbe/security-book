@@ -1,53 +1,55 @@
-# Bei mir ist doch nichts zu holen
+# There Is Nothing to Steal Here
 
 Read Part A and step 3 of `../book.md` first, "Rules for part I" included.
 
-- **Learning goal:** Nach diesem Kapitel weißt du, was bei dir zu holen ist, und kannst sagen,
-  was du zuerst schützt.
-- **Prerequisites:** keine. Du brauchst Papier, einen Stift und eine Dreiviertelstunde.
+- **Learning goal:** After this chapter you know what there is to steal at your place, and you can
+  say what you will protect first.
+- **Prerequisites:** none. You need paper, a pen and three quarters of an hour.
 
 ## Opening scene
 Mira's aunt Helga, 74, seems to ask the whole family and her choir for voucher cards. Her mailbox
-was taken over. "Wer soll denn mein Postfach haben wollen?" The cousin has already paid.
+was taken over. "Who would want my mailbox?" The cousin has already paid.
 
 ## Outline and content
-- Post von Tante Helga
-- Dich sucht niemand, gefunden wirst du trotzdem
-  Programs try everybody, like someone who pulls at every car door in a car park. Table with
+- Mail from Aunt Helga
+- Nobody is looking for you, but you will be found
+  Programs try everybody, like someone who pulls at every car door in a parking lot. Table with
   figures from the CyMon survey 2026: 27 of 100 ever affected, 11 of 100 in the last twelve
   months, a third *of these* lost money, 55 of 100 see little or no risk for themselves.
-- Was bei dir zu holen ist
+- What there is to steal
   Table: what you have, what somebody makes of it. Mailbox, shop account, personal data, photos,
   devices, good name.
-  - Das Postfach ist der Generalschlüssel
-    "Passwort vergessen" sends a link to the mailbox.
-- Nicht jeder Schaden braucht einen Täter
+  - The mailbox is the master key
+    "Forgot password" sends a link to the mailbox.
+- Not every loss needs a thief
   Phone in the lake, broken disk, a child that tidies up.
-- Was zuerst?
+- What comes first?
   Three questions: what can't be replaced, what costs money, what is nobody's business. A bicycle
   lock is good enough. Table of five habits with the chapters @one-password, @urgent-mail,
   @pinboard, @your-computer, @your-phone and @photos-gone.
-- Übung: Deine Liste
+- Exercise: Your list
 
 ## Figures
-- `master-key.svg`: whoever has the mail password gets into four other accounts. Caption:
-  „Wer dein Postfach hat, klickt überall auf ‚Passwort vergessen‘ und wartet auf die Post.“
+- `master-key.svg`: whoever has the mail password gets into four other accounts. Caption: "Whoever
+  has your mailbox clicks "Forgot password" everywhere and waits for the mail."
 
 ## Exercise
 The reader keeps the list for chapter @one-password. Part A: ten things, three columns, no
-passwords. Part B: search the mailbox for forgotten accounts. Part C: "Passwort vergessen" at a
+passwords. Part B: search the mailbox for forgotten accounts. Part C: "Forgot password" at a
 harmless account, expectation first, do not click the link. Counter-check: the old password still
 works.
 
-- Teil A: Aufschreiben (15 Minuten)
-- Teil B: Was hängt am Postfach? (15 Minuten)
-- Teil C: Der Beweis (10 Minuten)
+- Part A: Write it down (15 minutes)
+- Part B: What depends on the mailbox? (15 minutes)
+- Part C: The proof (10 minutes)
 
 ## Take care
 "A third" refers to the people affected in the last twelve months, not to everybody.
 
 ## New terms
-None. The chapter has no list "Neue Begriffe".
+None. The chapter has no list "New terms".
 
 ## Sources
-- BSI und Polizeiliche Kriminalprävention der Länder und des Bundes: Befragung zur Cybersicherheit 2026, Kurzbericht. 3.060 Interviews vom 6. bis 12. Januar 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
+- BSI and the crime prevention program of the German police (Polizeiliche Kriminalprävention der Länder und des Bundes): Befragung zur Cybersicherheit 2026, Kurzbericht (survey on cybersecurity, in German). 3,060 interviews from January 6 to 12, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
+
+Aunt Helga, her message and Mira's list are invented.

@@ -205,3 +205,5 @@ Willst du wissen, wie Jonas das im Büro mit vielen Geräten löst, lies später
 4. FRITZ!: WLAN-Gastzugang in FRITZ!Box einrichten, Wissensdokument 294, <https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/294_WLAN-Gastzugang-in-FRITZ-Box-einrichten?market=de-de>
 5. BSI: Smarthome, den Wohnraum sicher vernetzen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Internet-der-Dinge-Smart-leben/Smart-Home/smart-home_node.html>
 6. Verbraucherzentrale: Öffentliche WLAN-Netze sicher nutzen, Stand 26. Januar 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/oeffentliche-wlannetze-sicher-nutzen-darauf-sollten-sie-achten-19264>
+
+<!-- translated from 14066b24790f6562f1fe558900d7169fa031ad3a -->

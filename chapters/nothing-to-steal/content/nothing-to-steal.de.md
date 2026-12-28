@@ -162,3 +162,5 @@ Willst du Risiken gründlicher abwägen, zum Beispiel für einen Verein oder ein
 1. BSI und Polizeiliche Kriminalprävention der Länder und des Bundes: Befragung zur Cybersicherheit 2026, Kurzbericht. 3.060 Interviews vom 6. bis 12. Januar 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
 
 Tante Helga, ihre Nachricht und Miras Liste sind erfunden.
+
+<!-- translated from 938574a5e618dd70bb2e63d72bb66cbd257bf06d -->

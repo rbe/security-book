@@ -1,0 +1,12 @@
+One password for everything, and separate passwords = Ein Passwort für alles und eigene Passwörter
+At the top, the stolen password also works at the shop and in the mailbox. At the bottom, every account has its own password, and only the garden shop is affected. = Oben gilt das gestohlene Passwort auch beim Händler und im Postfach. Unten hat jedes Konto ein eigenes Passwort, und nur der Gartenversand ist betroffen.
+The same password everywhere = Überall dasselbe Passwort
+A separate one for each account = Für jedes Konto ein eigenes
+Tulip2019! = Tulpe2019!
+Password A = Passwort A
+Password B = Passwort B
+Password C = Passwort C
+Garden shop = Gartenversand
+stolen = gestohlen
+Big shop = Großer Händler
+Mailbox = Postfach

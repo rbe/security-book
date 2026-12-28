@@ -228,3 +228,5 @@ Am Montag erzählt Mira die Geschichte im Büro. Die Chefin hört zu und fragt d
 5. BSI und Polizeiliche Kriminalprävention: Gehackter Account, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Fremdzugriff_Account.pdf?__blob=publicationFile>
 6. BSI und Polizeiliche Kriminalprävention: Identitätsdiebstahl, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Identit%C3%A4tsdiebstahl.pdf?__blob=publicationFile>
 7. BSI und Polizeiliche Kriminalprävention: Infektion mit Schadprogrammen, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
+
+<!-- translated from 6a2c245933092c9fb1abe91bbb9a23fc408654c6 -->

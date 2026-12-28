@@ -20,11 +20,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Active Directory** (AD). Verzeichnisdienst von Microsoft für Windows-Netze. *Chapter @central-login*
 
-**ad filter** (Werbefilter). Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können. *Chapter @your-phone*
+**ad filter** (Werbefilter). A directory service on the network that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them. *Chapter @your-phone*
 
-**administrator account** (Administratorkonto). Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf. *Chapter @your-computer*
+**administrator account** (Administratorkonto). An account that may install programs and change all settings of a computer. *Chapter @your-computer*
 
-**advertising ID** (Werbe-ID). Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen. *Chapter @what-others-know*
+**advertising ID** (Werbe-ID). A number of a phone that lets advertising networks connect what somebody does in different apps. *Chapter @what-others-know*
 
 **advisory** (Warnmeldung). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Chapter @vulnerabilities*
 
@@ -34,7 +34,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **antispoofing**. Regeln, die Pakete mit unmöglicher Absenderadresse verwerfen. *Chapter @setting-up-pf*
 
-**antivirus** (Virenschutz). Programm, das bekannte Schadsoftware erkennt und aufhält. *Chapter @your-computer*
+**antivirus** (Virenschutz). A program that detects known malware and stops it. *Chapter @your-computer*
 
 **app consent** (OAuth; App-Berechtigung). Erlaubnis für ein fremdes Programm, ohne Passwort auf Postfach oder Dateien zuzugreifen. Bleibt bestehen, bis jemand sie widerruft. *Chapter @office-cloud*
 
@@ -68,7 +68,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **backport**. Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich. *Chapter @vulnerabilities*
 
-**backup** (Datensicherung). Zweite Fassung von Daten, die den Verlust der ersten übersteht. *Chapter @photos-gone*
+**backup** (Datensicherung). A second version of data that survives the loss of the first. *Chapter @photos-gone*
 
 **baseline** (Normalzustand). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Chapter @monitoring*
 
@@ -90,7 +90,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **capture filter** (Mitschnittfilter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Chapter @traffic-analysis*
 
-**card blocking hotline** (Sperr-Notruf). Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen. *Chapter @urgent-mail*
+**card blocking hotline** (Sperr-Notruf). The German phone number 116 116, where cards and online banking can be blocked. *Chapter @urgent-mail*
 
 **CARP** (Common Address Redundancy Protocol). Lässt mehrere OpenBSD-Rechner eine gemeinsame Adresse bedienen, damit einer ausfallen darf. *Chapter @running-pf*
 
@@ -110,7 +110,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **chain of trust** (Vertrauenskette). Folge von Signaturen vom Serverzertifikat bis zu einer bereits vertrauten Wurzel. *Chapter @cryptography*
 
-**chargeback** (Rückbuchung). Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt. *Chapter @it-happened*
+**chargeback** (Rückbuchung). A procedure by which a bank takes back a card payment. *Chapter @it-happened*
 
 **ClickFix**. Masche, bei der eine Website dich dazu bringt, einen schädlichen Befehl selbst einzufügen und zu starten. *Chapter @common-attacks*
 
@@ -122,13 +122,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **cloud administrator account** (Verwaltungskonto). Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person. *Chapter @office-cloud*
 
-**cloud storage** (Onlinespeicher). Speicherplatz bei einem Anbieter, erreichbar über das Internet. *Chapter @photos-gone*
+**cloud storage** (Onlinespeicher). Storage space with a provider, reached over the internet. *Chapter @photos-gone*
 
 **cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Chapter @rented-servers*
 
 **cluster**. Alle Rechner, die Kubernetes gemeinsam verwaltet. *Chapter @kubernetes*
 
-**code word** (Codewort). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Chapter @urgent-mail*
+**code word** (Codewort). An agreed word by which people who trust each other recognize one another on the phone. *Chapter @urgent-mail*
 
 **command injection** (Befehlsinjektion). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Chapter @untrusted-input*
 
@@ -142,11 +142,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **containment** (Eindämmung). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Chapter @responding*
 
-**content blocker** (Inhaltsblocker). Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt. *Chapter @what-others-know*
+**content blocker** (Inhaltsblocker). A browser extension that does not even let ads and trackers load. *Chapter @what-others-know*
 
 **content security policy** (CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Chapter @untrusted-input*
 
-**cookie**. Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Chapter @what-others-know*
+**cookie**. A small piece of data that a website stores in the browser in order to recognize it. *Chapter @what-others-know*
 
 **core rule set** (CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Chapter @web-proxy*
 
@@ -172,7 +172,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Data Act**. EU-Verordnung, die unter anderem den Wechsel des Cloud-Anbieters regelt. *Chapter @office-cloud*
 
-**data breach** (Datenleck). Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern. *Chapter @one-password*
+**data breach** (Datenleck). Data of a service that was stolen or published by mistake, often with mail addresses and passwords. *Chapter @one-password*
 
 **data minimization** (Datenminimierung). Nur so viele Daten verarbeiten, wie der Zweck verlangt. *Chapter @data-protection*
 
@@ -200,7 +200,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **device code** (Gerätecode). Code, mit dem man ein Gerät ohne Tastatur anmeldet. Betrüger schicken eigene Codes, um in fremde Konten zu kommen. *Chapter @office-cloud*
 
-**device encryption** (Geräteverschlüsselung). Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut. *Chapter @your-computer*
+**device encryption** (Geräteverschlüsselung). Makes the content of a device unreadable without a sign-in or a key, even if somebody removes the disk. *Chapter @your-computer*
 
 **digital signature** (Digitale Signatur). Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten. *Chapter @cryptography*
 
@@ -236,7 +236,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **emergency access account** (break-glass account; Notfallkonto). Konto für den Fall, dass die üblichen Verwaltungskonten oder die zentrale Anmeldung ausfallen. *Chapter @office-cloud*
 
-**emergency card** (Notfallkarte). Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall. *Chapter @it-happened*
+**emergency card** (Notfallkarte). A sheet of paper with the first steps and phone numbers for an emergency. *Chapter @it-happened*
 
 **encapsulation** (Kapselung). Jede Schicht verpackt die Daten der Schicht darüber in einen eigenen Umschlag. *Chapter @network-and-command-line*
 
@@ -260,7 +260,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### F
 
-**factory reset** (Zurücksetzen). Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten. *Chapter @your-phone*
+**factory reset** (Zurücksetzen). Returns a device to the state in which it was delivered, and erases the personal data. *Chapter @your-phone*
 
 **fallback operation** (Notbetrieb). Die wichtigste Arbeit läuft mit vorbereiteten Mitteln weiter, während die IT ausfällt. *Chapter @emergency*
 
@@ -292,7 +292,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **guest account** (Gastkonto). Eintrag für eine Person von außen im eigenen Bereich beim Cloud-Anbieter. *Chapter @office-cloud*
 
-**guest network** (Gastnetz). Eigenes Netz für Besucher, das nur ins Internet führt. *Chapter @pinboard*
+**guest network** (Gastnetz). A network of its own for visitors that leads only to the internet. *Chapter @pinboard*
 
 ### H
 
@@ -302,7 +302,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **HMAC** (hash-based message authentication code). Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen. *Chapter @online-shop*
 
-**home network** (Heimnetz). Netz für die Geräte der Menschen, die in einer Wohnung leben. *Chapter @pinboard*
+**home network** (Heimnetz). The network for the devices of the people who live in a home. *Chapter @pinboard*
 
 **hook** (Haken). Stelle auf dem Weg eines Pakets durch den Linux-Kernel, an der nftables eine Kette prüft. *Chapter @setting-up-pf*
 
@@ -318,13 +318,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **ICAP** (Internet Content Adaptation Protocol). Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht. *Chapter @web-proxy*
 
-**identity theft** (Identitätsdiebstahl). Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen. *Chapter @it-happened*
+**identity theft** (Identitätsdiebstahl). Somebody uses another person's data to pose as them, for example to order things. *Chapter @it-happened*
 
 **IEEE 802.1X** (802.1X). Anmeldung am Netz mit persönlichem Konto oder Zertifikat statt mit gemeinsamem Passwort. *Chapter @university-network*
 
 **IKEv2** (Internet Key Exchange version 2). Protokoll, mit dem IPsec-Gegenstellen sich ausweisen und Schlüssel vereinbaren. *Chapter @vpn*
 
-**IMEI** (International Mobile Equipment Identity). Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl. *Chapter @your-phone*
+**IMEI** (International Mobile Equipment Identity). The unique serial number of a cell phone, important for the police report after a theft. *Chapter @your-phone*
 
 **informational self-determination** (Informationelle Selbstbestimmung). Das Recht, grundsätzlich selbst zu entscheiden, wer die eigenen Daten bekommt und wofür. In Deutschland aus dem Grundgesetz abgeleitet. *Chapter @data-protection*
 
@@ -392,7 +392,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **macro** (Makro). Name für einen Wert in `pf.conf`, etwa eine Schnittstelle oder Adresse. *Chapter @setting-up-pf*
 
-**mail forwarding** (Mail-Weiterleitung). Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt. *Chapter @it-happened*
+**mail forwarding** (Mail-Weiterleitung). A mailbox setting that sends every incoming mail on to another address as well. *Chapter @it-happened*
 
 **maintenance zone** (Wartungszone). Eigener Netzbereich, aus dem ein Dienstleister nur bestimmte Systeme erreicht, und nur nach Absprache. *Chapter @vpn*
 
@@ -402,7 +402,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **managed service provider** (MSP). Dienstleister, der die IT seiner Kunden laufend betreut und dafür Zugang hat. *Chapter @visitors-and-providers*
 
-**master password** (Masterpasswort). Das eine Passwort, das den Passwortmanager öffnet. *Chapter @one-password*
+**master password** (Masterpasswort). The one password that opens the password manager. *Chapter @one-password*
 
 **metadata** (Metadaten). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Chapter @traffic-analysis*
 
@@ -460,11 +460,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **packet filter** (Paketfilter). Firewall, die nach Adressen, Ports und Protokollen entscheidet. *Chapter @planning-firewalls*
 
-**passkey**. Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert. *Chapter @one-password*
+**passkey**. A key in the phone, in the computer or on a security key that replaces the password and works only on the real site. *Chapter @one-password*
 
 **password guessing** (Passwortraten). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Chapter @simulating-attacks*
 
-**password manager** (Passwortmanager). Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt. *Chapter @one-password*
+**password manager** (Passwortmanager). A program that creates passwords, stores them encrypted and enters them on the right site. *Chapter @one-password*
 
 **password spraying**. Ausprobieren eines verbreiteten Passworts bei vielen Konten, damit keine Sperre greift. *Chapter @common-attacks*
 
@@ -478,7 +478,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **penetration test** (Penetrationstest). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Chapter @simulating-attacks*
 
-**permission** (Berechtigung). Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen. *Chapter @your-phone*
+**permission** (Berechtigung). What an app is allowed to use, such as the location, the camera or the contacts. *Chapter @your-phone*
 
 **permission to test** (Testerlaubnis). Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum. *Chapter @permission*
 
@@ -488,7 +488,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **pfsync**. Gleicht die Zustandstabelle zwischen mehreren pf-Firewalls ab. *Chapter @running-pf*
 
-**phishing**. Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Chapter @urgent-mail*
+**phishing**. A message or website that poses as somebody familiar to get hold of login data or money. *Chapter @urgent-mail*
 
 **physical access control** (Zutrittskontrolle). Regelt, wer einen Raum oder ein Gebäude betreten darf. *Chapter @visitors-and-providers*
 
@@ -540,9 +540,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **records of processing activities** (Verzeichnis von Verarbeitungstätigkeiten). Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen. *Chapter @data-protection*
 
-**recovery code** (Ersatzcode). Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist. *Chapter @one-password*
+**recovery code** (Ersatzcode). A code on paper that works once and helps when the second proof is lost. *Chapter @one-password*
 
-**recovery key** (Wiederherstellungsschlüssel). Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht. *Chapter @your-computer*
+**recovery key** (Wiederherstellungsschlüssel). A long string of characters that opens an encrypted device when the sign-in no longer works. *Chapter @your-computer*
 
 **remote access** (Fernzugang). VPN-Verbindung eines einzelnen Geräts ins Netz. *Chapter @vpn*
 
@@ -556,7 +556,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **revocation certificate** (Widerrufszertifikat). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Chapter @cryptography*
 
-**right of access** (Auskunft). Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat. *Chapter @what-others-know*
+**right of access** (Auskunft). The right to learn from a company which data it has stored about you. *Chapter @what-others-know*
 
 **risk** (Risiko). Combination of how likely something is and how great the damage would be. *Chapter @risks*
 
@@ -566,7 +566,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **route**. Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Chapter @network-and-command-line*
 
-**router**. Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet. *Chapter @pinboard*
+**router**. A device that connects one network to another, at home the apartment to the internet. *Chapter @pinboard*
 
 **RPO** (recovery point objective). Wie viel Arbeit bei einem Ausfall höchstens verloren gehen darf, gemessen als Zeit seit der letzten Sicherung. *Chapter @office-backup*
 
@@ -594,7 +594,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **scope** (Testumfang). Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht. *Chapter @permission*
 
-**screen lock** (Bildschirmsperre). Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen. *Chapter @your-phone*
+**screen lock** (Bildschirmsperre). Locks a device until a code, a finger or a face opens it. *Chapter @your-phone*
 
 **SDM cube** (SDM-Würfel). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Chapter @requirements*
 
@@ -624,7 +624,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **ShellCheck**. Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen. *Chapter @own-scripts*
 
-**shock call** (Schockanruf). Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt. *Chapter @urgent-mail*
+**shock call** (Schockanruf). A call with an invented emergency that pushes the person called into a quick payment. *Chapter @urgent-mail*
 
 **SIEM** (Security Information and Event Management). Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle. *Chapter @monitoring*
 
@@ -664,7 +664,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **SYN scan** (SYN-Scan). Portscan, der den TCP-Handshake nicht abschließt. *Chapter @nmap*
 
-**synchronization** (Abgleich). Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall. *Chapter @photos-gone*
+**synchronization** (Abgleich). Keeps data the same on several devices. Deleting something therefore works everywhere. *Chapter @photos-gone*
 
 **system call** (Systemaufruf). Bitte eines Programms an den Kernel, etwas zu tun, zum Beispiel eine Datei zu öffnen. *Chapter @confining-services*
 
@@ -698,7 +698,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **tunnel**. Verpacken von Paketen in andere Pakete für den Transport. *Chapter @vpn*
 
-**two-factor authentication** (Zwei-Faktor-Anmeldung). Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon. *Chapter @one-password*
+**two-factor authentication** (Zwei-Faktor-Anmeldung). Signing in with two different proofs, mostly a password and a phone. *Chapter @one-password*
 
 ### U
 
@@ -706,7 +706,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **unveil**. Systemaufruf von OpenBSD, mit dem ein Programm nennt, welche Pfade es braucht. *Chapter @confining-services*
 
-**update**. Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken. *Chapter @your-computer*
+**update**. A repair or improvement of a program by its maker. It often closes security gaps. *Chapter @your-computer*
 
 **UPnP** (Universal Plug and Play). Verfahren, mit dem sich Geräte und Programme selbst eine Portweiterleitung im Router einrichten. *Chapter @wifi*
 
@@ -732,7 +732,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **web application firewall** (WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Chapter @owasp*
 
-**Wi-Fi** (WLAN). Funknetz, über das sich Geräte ohne Kabel verbinden. *Chapter @pinboard*
+**Wi-Fi** (WLAN). A wireless network that connects devices without a cable. *Chapter @pinboard*
 
 **WireGuard**. Schlankes VPN-Protokoll mit festen, modernen Verfahren. *Chapter @vpn*
 

@@ -195,3 +195,5 @@ Warum so ein Schlüssel auf einer falschen Seite nicht passt, erklärt später A
 5. Verbraucherzentrale NRW: So finden Sie heraus, ob Ihre Login-Daten gestohlen wurden, Stand 6. August 2026, <https://www.verbraucherzentrale.nrw/node/92617>
 
 Mira, der Gartenversand und die Saugroboter sind erfunden.
+
+<!-- translated from de1e1d3a1a698efb10ddbadef556c0c8639abe85 -->

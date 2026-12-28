@@ -1,15 +1,15 @@
-# Jetzt ist es passiert
+# Now It Has Happened
 
 Read Part A and step 3 of `../book.md` first, "Rules for part I" included.
 
-- **Learning goal:** Nach diesem Kapitel weißt du, was du in der ersten Stunde tust, wenn Geld, ein
-  Konto oder ein Gerät in fremde Hände gerät. An deinem Kühlschrank hängt eine Notfallkarte, mit der
-  auch jemand anderes zurechtkommt.
-- **Prerequisites:** keine. Steckst du gerade mitten im Ernstfall, lies nur den nächsten Kasten und
-  die Tabelle in Abschnitt @the-first-hour. Für die Übung brauchst du Papier, einen Stift und
-  einen zweiten Menschen.
-- **Box before "Zum Stand":** three steps for a reader who is in the middle of it.
-- **Box "Zum Stand":** follows BSI, police and Verbraucherzentrale; no real case was played through;
+- **Learning goal:** After this chapter you know what to do in the first hour when money, an
+  account or a device gets into the wrong hands. An emergency card hangs on your fridge that
+  somebody else can use too.
+- **Prerequisites:** none. If you are in the middle of an emergency, read only the next box and
+  the table in section @the-first-hour. For the exercise you need paper, a pen and a second
+  person.
+- **Box before "Tested with":** three steps for a reader who is in the middle of it.
+- **Box "Tested with":** follows BSI, police and the consumer advice centers; no real case was played through;
   no legal advice.
 
 ## Opening scene
@@ -17,56 +17,57 @@ Sunday, 10:40. Helga whispers into the landline: a man "from Microsoft" is repai
 wants a second approval in the banking app. Mira says: hang up.
 
 ## Outline and content
-- Sonntag, 10:40 Uhr
-- Die erste Stunde
+- Sunday, 10:40
+- The first hour
   What is still running? Table: disconnect, money, mailbox, warn others, notes, each with a reason.
   Without the router the landline is usually dead too.
-- Wenn Geld weg ist
+- When money is gone
   Table by way of payment with the time limits. The bank must refund payments made without the
   customer. A payment approved after a deception is a case for advice. Box: false helpers.
-- Wenn ein Konto nicht mehr dir gehört
+- When an account is no longer yours
   Still able to log in, or not. Sessions, recovery address, mail forwarding.
-  - Bestellungen in deinem Namen
-- Wenn dein Gerät betroffen ist
+  - Orders in your name
+- When your device is affected
   Disconnect, then off at home; in an office it stays on. The backup disk stays unplugged. Scan, set up
   again, change passwords.
-  - Der Erpresserbrief auf dem Bildschirm
-  - Das Telefon ist weg
+  - The ransom note on the screen
+  - The phone is gone
     Only a link to section @gone-now-what.
-- Aufschreiben und anzeigen
-  - Was du zu Helga sagst
-- Die Karte am Kühlschrank
+- Write it down and report it
+  - What you say to Helga
+- The card on the fridge
   The card as a text block. No password and no hiding place on it.
-- Übung: Der Probealarm
+- Exercise: The drill
 
 ## Figures
-- `first-hour.svg`: five steps from left to right. Caption: „Von links nach rechts wird es weniger
-  eilig. Was dich nicht betrifft, überspringst du.“
+- `first-hour.svg`: five steps from left to right. Caption: "From left to right it gets less
+  urgent. Skip what does not concern you."
 
 ## Exercise
 Part A: fill it in and check every number. Part B: a second person plays the case without help. Part
 C: the same case with the card, phone and computer out of use.
 
-- Teil A: Die Karte (15 Minuten)
-- Teil B: Ohne Karte (5 Minuten)
-- Teil C: Der Beweis (10 Minuten)
-- Teil D: Aufhängen (5 Minuten)
+- Part A: The card (15 minutes)
+- Part B: Without the card (5 minutes)
+- Part C: The proof (10 minutes)
+- Part D: Put it up (5 minutes)
 
 ## Take care
+- Two boxes "Outside Germany", only in the English edition: refunds after a payment, and which lines
+  of the emergency card change.
 - Nobody calls 116 116 for a test.
-- Not every bank takes part in the Sperr-Notruf.
+- Not every bank takes part in the card blocking hotline.
 - No promise that money comes back.
-- The chapter ends part I and leads to Kapitel @risks.
+- The chapter ends part I and leads to chapter @risks.
 
 ## New terms
-Rückbuchung (chargeback), Mail-Weiterleitung (mail forwarding), Identitätsdiebstahl (identity theft),
-Notfallkarte (emergency card).
+chargeback, mail forwarding, identity theft, emergency card.
 
 ## Sources
-- Verbraucherzentrale: Internet-Betrug, so können Sie versuchen, Ihr Geld zurückzuholen, Stand 3. August 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/internetbetrug-so-koennen-sie-versuchen-ihr-geld-zurueckzuholen-33155>
-- Verbraucherzentrale: Kreditkartenbetrug und Kontobetrug, das können Sie jetzt tun, Stand 16. Oktober 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinedienste/kreditkartenbetrug-und-kontobetrug-das-koennen-sie-jetzt-tun-105564>
-- BaFin: Betrug, Bafin warnt vor angeblichen Hilfsangeboten, 4. Mai 2026, <https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/weitere/2026/meldung_2026_05_04_bafin_warnt_vor_angeblichen_hilfsangeboten.html>
-- BSI: Notfallplan gehacktes E-Mail-Konto, Hilfe für Betroffene, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Identitaetsdiebstahl/Hilfe-fuer-Betroffene/hilfe-fuer-betroffene.html>
-- BSI und Polizeiliche Kriminalprävention: Gehackter Account, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Fremdzugriff_Account.pdf?__blob=publicationFile>
-- BSI und Polizeiliche Kriminalprävention: Identitätsdiebstahl, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Identit%C3%A4tsdiebstahl.pdf?__blob=publicationFile>
-- BSI und Polizeiliche Kriminalprävention: Infektion mit Schadprogrammen, Checkliste für den Ernstfall, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
+- Verbraucherzentrale: Internet-Betrug, so können Sie versuchen, Ihr Geld zurückzuholen (getting your money back after online fraud, in German), as of August 3, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/internetbetrug-so-koennen-sie-versuchen-ihr-geld-zurueckzuholen-33155>
+- Verbraucherzentrale: Kreditkartenbetrug und Kontobetrug, das können Sie jetzt tun (credit card and account fraud, in German), as of October 16, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinedienste/kreditkartenbetrug-und-kontobetrug-das-koennen-sie-jetzt-tun-105564>
+- BaFin: Betrug, Bafin warnt vor angeblichen Hilfsangeboten (warning against false offers of help, in German), May 4, 2026, <https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/weitere/2026/meldung_2026_05_04_bafin_warnt_vor_angeblichen_hilfsangeboten.html>
+- BSI: Notfallplan gehacktes E-Mail-Konto, Hilfe für Betroffene (emergency plan for a hacked mail account, in German), retrieved on December 24, 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Identitaetsdiebstahl/Hilfe-fuer-Betroffene/hilfe-fuer-betroffene.html>
+- BSI and the crime prevention program of the German police: Gehackter Account, Checkliste für den Ernstfall (hacked account, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Fremdzugriff_Account.pdf?__blob=publicationFile>
+- BSI and the crime prevention program of the German police: Identitätsdiebstahl, Checkliste für den Ernstfall (identity theft, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Identit%C3%A4tsdiebstahl.pdf?__blob=publicationFile>
+- BSI and the crime prevention program of the German police: Infektion mit Schadprogrammen, Checkliste für den Ernstfall (malware infection, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
