@@ -1,0 +1,47 @@
+# Proves: isolating one computer, the emergency rule set from all four zones, evidence on fw.
+# Not covered: the snapshot with memory on Proxmox VE, everything that people decide.
+
+start_lab
+machine wacht vmbr50 10.10.50.20/24 10.10.50.1
+fw sh -c 'echo "inet 10.10.50.1 255.255.255.0" > /etc/hostname.vio3; chmod 640 /etc/hostname.vio3; sh /etc/netstart vio3'
+for name in admin gast web wacht; do listen $name 22 514 3000; done
+lab_rules | rules "the normal rule set"
+
+echo "--- Step 2: contain"
+background gast sh -c 'sleep 300 | nc 10.10.30.10 3000'
+background admin sh -c 'sleep 300 | nc 10.10.30.10 22'
+sleep 3
+is "two connections to web are open" 2 connections 10.10.30.10
+fw sh -c "$(commands 'pfctl -t gesperrt -T add 10.10.30.10')" > /dev/null 2>&1
+is "both are ended" 0 connections 10.10.30.10
+prove web fw 10.10.30.1 22 filtered
+is "web gets no ping either" 1 on web sh -c 'ping -c 1 -W 2 10.10.30.1 > /dev/null; echo $?'
+fw pfctl -q -t gesperrt -T delete 10.10.30.10
+
+echo "--- Step 3: evidence"
+fw mkdir -p /var/vorfall
+works "states and log are saved" fw sh -c "$(commands 'pfctl -ss > zustaende.txt')"
+works "the log can be read later" fw sh -c 'tcpdump -n -r /var/vorfall/pflog >/dev/null'
+
+echo "--- The emergency rule set"
+background gast sh -c 'sleep 300 | nc 10.10.30.10 3000'
+background admin sh -c 'sleep 300 | nc 10.10.10.1 22'
+sleep 3
+block '# /etc/pf.notfall' | put fw /etc/pf.notfall
+works "it loads as printed" fw sh -c "$(commands 'pfctl -nf /etc/pf.notfall')"
+is "guests and DMZ: open connections are ended" 0 connections 10.10.20.10
+is "the session of admin on fw stays" 1 connections 10.10.10.10
+prove admin fw 10.10.10.1 22 open
+prove admin wacht 10.10.50.20 22 open
+prove admin wacht 10.10.50.20 514 filtered
+for from in admin gast web wacht; do
+    for to in admin:10.10.10.10 gast:10.10.20.10 web:10.10.30.10 wacht:10.10.50.20; do
+        [ $from = ${to%:*} ] && continue
+        [ $from-${to%:*} = admin-wacht ] && continue
+        is "$from to ${to%:*}: nothing" "22 filtered, 514 filtered, 3000 filtered" ports $from ${to#*:} 22,514,3000
+    done
+done
+prove gast fw 10.10.20.1 22 filtered
+works "fw still delivers its log to wacht" fw nc -z -w 3 10.10.50.20 514
+works "the normal rules come back" fw pfctl -f /etc/pf.conf
+prove gast web 10.10.30.10 3000 open

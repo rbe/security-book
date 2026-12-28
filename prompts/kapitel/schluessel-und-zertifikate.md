@@ -67,6 +67,10 @@ of allowed names and the revocation.
 ## Take care
 The YubiKey commands were checked only against the manuals, not with a device. Say so.
 
+## Tests
+- `lab.sh`: the signature of the OpenBSD image, parts A to D and F of the exercise, httpd on OpenBSD
+  with client certificates and a revocation list. Not covered: everything with a YubiKey.
+
 ## New terms
 SSH-Schlüssel (SSH key), Client-Zertifikat (client certificate), Gegenseitiges TLS (mutual TLS,
 mTLS), Sperrliste (certificate revocation list, CRL),

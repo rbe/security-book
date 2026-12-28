@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @schluessel-und-zertifikate, @firewalls-planen und @systeme-haerten. Du brauchst auf dem Proxmox-Host weitere 4 GB Arbeitsspeicher und 20 GB Platz.
 
-> **Zum Stand:** Die Beispiele liefen im Dezember 2026 mit K3s 1.37.4 in einem Cluster aus einem einzigen Rechner. Das war eine Testmaschine mit Ubuntu 24.04 und nicht das Labor auf Proxmox. Die Installation ohne Internet folgt der Anleitung von K3s und wurde so nicht durchgespielt. Das Beispiel mit Istio 1.32.2 lief in der Betriebsart mit einem Proxy je Pod. Die neuere Betriebsart „Ambient“ ist nur nachgelesen.
+> **Zum Stand:** Die Beispiele liefen im Dezember 2026 mit K3s 1.37.4 in einem Cluster aus einem einzigen Rechner. Das war eine virtuelle Testmaschine mit Debian 13 und nicht das Labor auf Proxmox. Auch die Installation ohne Internet lief dort. Das Beispiel mit Istio 1.32.2 lief in der Betriebsart mit einem Proxy je Pod, allerdings unter Ubuntu 24.04. Die neuere Betriebsart „Ambient“ ist nur nachgelesen.
 
 ## Ein Cluster für drei Programme
 

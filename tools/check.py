@@ -1,5 +1,5 @@
-"""Checks the order of the repository: the chapter list, the shape of the chapters, images, sources
-and prompts. Run with: make check"""
+"""Checks the order of the repository: the chapter list, the shape of the chapters, images, sources,
+tests and prompts. Run with: make check"""
 import re
 import sys
 from pathlib import Path
@@ -10,6 +10,8 @@ PROMPTS = ROOT / "prompts" / "kapitel"
 # What every chapter ends with, in this order. A chapter without new terms leaves out that list.
 ENDING = ["## Übung", "## Zusammenfassung", "### Kontrollfragen", "### Neue Begriffe", "### Ausblick", "## Quellen {-}"]
 OPTIONAL = "### Neue Begriffe"
+# A test is named after the machine it runs on. Everything else in tests/ is a helper that a test uses.
+MACHINES = {"debian.sh", "lab.sh", "windows.ps1", "macos.sh"}
 
 problems = []
 
@@ -52,6 +54,20 @@ def check_images(label, text):
     compare(f"{label}, images", set(re.findall(r"\]\(\.\./images/([^)]+)\)", text)), {path.name for path in (CHAPTERS / label / "images").glob("*")})
 
 
+def check_tests(label):
+    files = {path.name: read(path) for path in (CHAPTERS / label / "tests").glob("*") if path.is_file()}
+    tests = MACHINES & files.keys()
+    for name in sorted(files.keys() - MACHINES):
+        if not any(name in files[test] for test in tests):
+            problems.append(f"{label}: no test uses tests/{name}")
+    for name in sorted(tests):
+        if not files[name].startswith("# Proves: "):
+            problems.append(f"{label}: tests/{name} must start with what it proves")
+    section = re.search(r"^## Tests\n(.+?)(?=^## )", read(PROMPTS / f"{label}.md"), re.M | re.S)
+    listed = set(re.findall(r"^- `([^`]+)`: ", section[1], re.M)) if section else set()
+    compare(f"{label}, tests in prompts/kapitel/{label}.md", tests, listed)
+
+
 def check_prompt(label, text):
     """The prompt has the chapter's learning goal, prerequisites and sources word for word,
     and its outline names the sections of the chapter in the same order."""
@@ -86,6 +102,7 @@ if not problems:
             check_shape(name, chapter)
             check_sources(name, chapter)
             check_prompt(name, chapter)
+            check_tests(name)
 if problems:
     sys.exit("\n".join(problems))
 print(f"{len(labels)} chapters are in order")

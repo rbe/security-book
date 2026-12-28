@@ -61,6 +61,12 @@ measuring and goes too far on purpose once.
 No instructions for breaking out of a container. No AppArmor profiles of one's own. Kubernetes
 has its own chapter, @kubernetes. The firewall of Proxmox is only read up, and the box says so.
 
+## Tests
+- `lab.sh`: nginx behind the fence with its grades and error messages, the table about containers,
+  the Juice Shop as a service, the table about containers and host firewalls with Docker and Podman,
+  what "flush ruleset" breaks, and processes with pledge on OpenBSD. Not covered: automatic updates
+  of images, the firewall of Proxmox VE, OpenRC.
+
 ## New terms
 pledge, unveil, seccomp, Landlock, Capability (capability), Systemaufruf (system call).
 

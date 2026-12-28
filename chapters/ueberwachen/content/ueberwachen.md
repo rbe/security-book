@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzverkehr-analysieren, @nmap, @pf-betreiben und @systeme-haerten. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt @daten-die-du-nebenbei-siehst, denn Überwachung betrifft immer auch Menschen.
 
-> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Ubuntu 24.04. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt. Der Köder aus Abschnitt @köder-ein-alarm-ohne-fehlalarme lief auf einer einzelnen Maschine mit Debian 13, ohne den Weg über `wacht`.
+> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit den Versionen 7.0.3 und 7.0.10 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Debian 13. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt. Der Köder aus Abschnitt @köder-ein-alarm-ohne-fehlalarme lief auf einer einzelnen Maschine mit Debian 13, ohne den Weg über `wacht`.
 
 ## Die Warnung, die niemand sah
 
@@ -205,6 +205,12 @@ Prüfen und starten:
 
 ### Auslösen
 
+Das Regelwerk auf `fw` lässt von `admin` nur die Ports 22 und 3000 zu `web` durch. Einen Portscan hält es auf, bevor Suricata ihn sieht, und seine Spuren stehen im pflog. Für diesen Versuch erlaubst du deshalb vorübergehend alles von `admin` zu `web`. Die zusätzliche Regel steht nur im Speicher und nicht in der Datei:
+
+```console
+fw# (cat /etc/pf.conf; echo 'pass in on vio0 inet from 10.10.10.10 to 10.10.30.10') | pfctl -f -
+```
+
 Scanne von `admin` aus mit `nmap -F 10.10.30.10`. In `/var/log/suricata/fast.log` erscheint:
 
 ```text
@@ -217,7 +223,7 @@ Eine Zeile für hundert Anfragen, genau so war es gedacht. Und jetzt derselbe Sc
 # nmap -sS -p 1-30 --max-rate 1 10.10.30.10
 ```
 
-In unserem Versuch blieb das Protokoll **leer**. Der Scan hat dasselbe herausgefunden, nur unbemerkt.
+In unserem Versuch blieb das Protokoll **leer**. Der Scan hat dasselbe herausgefunden, nur unbemerkt. Lade auf `fw` danach wieder das richtige Regelwerk mit `pfctl -f /etc/pf.conf`.
 
 Das ist kein Fehler der Regel, sondern eine Grenze jeder Schwelle (threshold). Senkst du sie auf fünf Anfragen in zehn Minuten, erwischst du den langsamen Scan, aber auch jeden Browser. Du kannst sie nicht abschaffen, nur bewusst wählen. Und du kannst eine zweite Regel danebenstellen, die anders hinsieht: In der DMZ hat ein *Arbeitsplatz* an Port 113 nie etwas zu suchen, auch nicht einmal pro Woche. Solche Regeln auf Unmögliches brauchen keine Schwelle.
 

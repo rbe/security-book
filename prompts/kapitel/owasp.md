@@ -67,6 +67,9 @@ Everything runs only against Juice Shop in the lab. Do not print solutions to it
 beyond a hint. Name the document and version for all OWASP content, because the lists change
 between editions.
 
+## Tests
+- `debian.sh`: the example for injection with SQLite. Not covered: ZAP and Juice Shop.
+
 ## New terms
 OWASP (Open Worldwide Application Security Project), Zugriffskontrolle (access control),
 Injection (injection), Cross-Site-Scripting (cross-site scripting, XSS), Fehlkonfiguration

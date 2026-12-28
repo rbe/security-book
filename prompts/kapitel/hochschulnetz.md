@@ -96,6 +96,12 @@ drops a staff address that arrives from the student VPN, and run the scan once w
 counter-check. Say that assigning VPN addresses by group was not tested, unless you tested
 it. Use only facts from the public report for the case.
 
+## Tests
+- `lab.sh`: VLANs, the flat network against the zones, what an institute can and cannot decide in
+  its anchor, the script for expired rules, the trap in the guest rules, the pair of firewalls with
+  a running transfer. Not covered: 802.1X and RADIUS, addresses by group in the VPN, real switches
+  and access points.
+
 ## New terms
 802.1X (IEEE 802.1X), RADIUS (Remote Authentication Dial-In User Service), VLAN (virtual LAN),
 Sprungrechner (jump host), Vorgeschalteter Webproxy (reverse proxy), Science DMZ, Zero Trust

@@ -9,6 +9,7 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Kapitel `angriffe-simulieren` behandelt Planung, Nachweis und Bericht, aber keine Anleitungen zum Eindringen. Auch Kapitel `haeufige-angriffe` erklärt Angriffe nur so weit, wie es die Abwehr braucht. Die Übung von Kapitel `angriffe-simulieren` ist noch nicht im Labor durchgespielt.
 - Mit `[PRÜFEN: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es keine.
 - Die Beispiele für OpenBSD (pf, httpd, WireGuard, CARP und pfsync) liefen auf OpenBSD 8.0 in virtuellen Maschinen. Was in einem Kapitel ausprobiert wurde und was nicht, steht immer am Anfang unter „Zum Stand“.
+- Die Tests dazu liegen beim Kapitel in `tests/` und lassen sich wiederholen (Abschnitt [Testen](#testen)). Kapitel `labor` hat keine, weil sie einen Rechner mit Proxmox VE bräuchten.
 - Die Ausgaben von `nmap` und `ufw` in Teil II stammen aus einem Nachbau des Büronetzes mit Netzwerk-Namensräumen auf Debian 13. Einrichtung und Messung aus Kapitel `wlan` sind an keinem echten Router ausprobiert.
 - Die DNS-Filter und die Browser-Erweiterung (Kapitel `dein-telefon`, `andere-wissen` und `wlan`) sind nicht auf echten Telefonen und an keinem echten Router ausprobiert. DNSSEC-Prüfung und Sperrliste in `unbound` liefen auf OpenBSD 8.0 mit einer eigenen Übungszone.
 - Die Kästen „Dasselbe mit nftables“ liefen auf Debian 13 zwischen nachgebildeten Netzen, das Grundregelwerk auch mit den Werkzeugen von Alpine. Ein ganzes Alpine wurde nicht gestartet.
@@ -22,7 +23,7 @@ Ein deutschsprachiges Buch in drei Teilen: „Sicher im Alltag“ für alle, die
 - Kapitel `eigene-skripte` und `gemietete-server` liefen auf einer Testmaschine mit Debian 13, nicht im Labor auf Proxmox VE und nicht bei einem Cloud-Anbieter.
 - Kapitel `online-shop` enthält ein Modell mit erfundenen Kunden, das auf Debian 13 lief. Ein fertiges Shop-Programm und ein echter Zahlungsdienst sind nicht ausprobiert.
 - Kapitel `kubernetes` lief mit K3s auf einer einzelnen Testmaschine, nicht im Labor auf Proxmox VE.
-- Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in Containern, nicht im Labor auf Proxmox VE.
+- Datensicherung und zentrale Anmeldung (Kapitel `datensicherung` und `zentrale-anmeldung`) liefen in einem Nachbau, nicht im Labor auf Proxmox VE.
 - Die Übungsseite aus Kapitel `fremde-eingaben` lief mit Firefox 153 ESR und Chromium 159 in einem Nachbau, nicht im Labor auf Proxmox VE. Safari ist nicht geprüft.
 - Die rechtlichen Abschnitte (Kapitel `erlaubnis`, `datenschutz`, `buero-cloud`, `vorgaben`, `notfall`, `fremde-eingaben`, `webproxy`, `online-shop` und `reagieren`) sind nicht juristisch geprüft.
 - Vor jeder Veröffentlichung neu nachsehen: Schritt 5 in [`prompts/buch.md`](prompts/buch.md) listet Gesetze, Fristen, Preise und Versionen auf, die sich im Dezember 2026 gerade änderten.
@@ -41,6 +42,7 @@ $ make check      # Kapitel, Quellen, Bilder und erzeugte Dateien prüfen
 $ make open-marks # offene Prüfstellen anzeigen
 $ make diagrams   # Diagramme neu zeichnen
 $ make glossary   # Glossar neu erzeugen
+$ make test LABEL=vpn  # die Tests eines Kapitels ausführen
 $ make image      # nur das Image bauen
 $ make help       # alle Ziele
 $ make -j4        # alles, vier Formate gleichzeitig
@@ -52,6 +54,33 @@ Das Image beruht auf Ubuntu 26.04 LTS mit den normalen Paketen dieser Version. D
 
 Mit `make RUN=` laufen stattdessen die Werkzeuge, die auf dem Rechner installiert sind.
 
+## Testen
+
+Jedes Kapitel, dessen Einrichtung sich nachbauen lässt, hat Tests in `tests/`. Sie nehmen Befehle, Dateien und Tabellen aus dem Text des Kapitels und vergleichen das Ergebnis mit dem, was dort steht. So fällt auf, wenn eine neue Version von OpenBSD oder Debian etwas ändert oder wenn jemand den Text ändert und den Befehl dabei beschädigt.
+
+```console
+$ make test LABEL=vpn                          # ein Kapitel
+$ make test LABEL="pf-einrichten pf-betreiben" # mehrere
+$ make test                                    # alle, das dauert Stunden
+$ make test LABEL=vpn OPENBSD=8.1              # mit einer anderen Version von OpenBSD
+```
+
+| Datei | Läuft auf |
+|---|---|
+| `debian.sh` | Debian 13 in einem Container, in dem jeder Rechner des Büronetzes ein Netzwerk-Namensraum ist |
+| `lab.sh` | demselben Container, dazu `fw` mit OpenBSD und bei Bedarf ein Debian-Server als virtuelle Maschinen |
+| `windows.ps1` | Windows 11 oder Windows Server 2025 |
+| `macos.sh` | macOS 26 |
+
+Der Kommentar am Anfang jeder Datei sagt, was sie nachweist und was nicht. `debian.sh` und `lab.sh` ändern nichts an deinem Rechner. Ihr Container braucht `--privileged`, weil er eigene Netze anlegt. Beim ersten Mal lädt er OpenBSD vom offiziellen Server, prüft die Signatur und installiert es ohne Rückfragen. Mit KVM dauert das einige Minuten, ohne KVM rund zehn Minuten. Die fertigen Platten bleiben in `build/lab/`. Ausprobiert ist das auf einem Linux-Rechner mit x86-64, auf ARM und auf macOS nicht. Hinter einem Proxy gibt `PODMAN_OPTIONS` dem Container weitere Optionen mit, etwa ein eigenes Zertifikat.
+
+Die Dateien für Windows und macOS legen Konten an und ändern die Firewall. Starte sie nur auf einem Rechner, den du danach wegwirfst, zum Beispiel auf einer Testmaschine von GitHub:
+
+```console
+PS> ./tools/lab/run.ps1 -Label host-firewalls -Throwaway
+$ ./tools/lab/run.sh host-firewalls --throwaway
+```
+
 ## Aufbau
 
 Alles, was zu einem Kapitel gehört, liegt in einem Verzeichnis:
@@ -60,7 +89,8 @@ Alles, was zu einem Kapitel gehört, liegt in einem Verzeichnis:
 chapters/pf-einrichten/
 ├── content/pf-einrichten.md       Text mit Übung, Kontrollfragen und Quellen
 ├── images/                        Diagramme, im Text als ../images/router.svg verlinkt
-└── scripts/diagrams.py            zeichnet die Diagramme dieses Kapitels
+├── scripts/diagrams.py            zeichnet die Diagramme dieses Kapitels
+└── tests/lab.sh                   prüft die Befehle dieses Kapitels
 ```
 
 | Pfad | Inhalt |
@@ -71,6 +101,7 @@ chapters/pf-einrichten/
 | `ROADMAP.md` | Ideen für weitere Themen, wird nicht ins Buch übernommen |
 | `prompts/` | Prompts, mit denen sich das Buch nachbauen lässt, und der Buchplan `buchplan.md` |
 | `tools/` | Was alle Kapitel gemeinsam nutzen: Filter, Formatvorlagen, Zeichenhilfe `svg.py`, Prüfung `check.py` |
+| `tools/lab/` | Was die Tests gemeinsam nutzen: Container-Image, virtuelle Maschinen, Vergleiche |
 
 ### Reihenfolge, Teile und Nummern
 

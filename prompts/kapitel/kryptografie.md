@@ -84,6 +84,11 @@ No SSH, no own CA and no client certificates here; they are in chapter
 @schluessel-und-zertifikate. The sign-in with a security key was checked only against documents,
 not with a device. Say so.
 
+## Tests
+- `debian.sh`: checksums, signatures with signify, a certificate as shown, GPG with two people and
+  the exercise with a changed bill. Not covered: the YubiKey, the certificate of a site on the
+  internet, mail programs.
+
 ## New terms
 Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric
 encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature),

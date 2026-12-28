@@ -75,6 +75,12 @@ Boxes with nftables for the tunnel rules, the segment size and the maintenance d
 Only the remote access can be tested in the lab. Say that the site-to-site examples,
 WireGuard and IPsec, were checked for syntax only.
 
+## Tests
+- `lab.sh`: remote access with WireGuard and its three proofs, what an eavesdropper sees, the stolen
+  laptop, the maintenance zone with an open session, the MTU rule, valid site-to-site files. Not
+  covered: a tunnel between two sites, IPsec with a real partner, clients on Windows, macOS and
+  phones.
+
 ## New terms
 VPN (virtual private network), Tunnel (tunnel), WireGuard, IPsec (Internet Protocol
 Security), IKEv2 (Internet Key Exchange version 2), Fernzugang (remote access),

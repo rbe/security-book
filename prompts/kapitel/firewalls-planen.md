@@ -85,6 +85,10 @@ five risks from chapter @risiken. Part E plays devil's advocate.
 ## Take care
 Rules come from the need, not from ports. No pf syntax yet.
 
+## Tests
+- `lab.sh`: the planned proof table against the finished rule set of chapter "pf-einrichten", and
+  that drop and return look to nmap as the chapter says.
+
 ## New terms
 Paketfilter (packet filter), Zustandsverfolgung (stateful inspection),
 Application-Layer-Firewall (application-layer firewall), Default Deny (default deny), Zone

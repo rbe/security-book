@@ -73,6 +73,15 @@ closed port.
 Explain why a service on 127.0.0.1 is something else than one on 0.0.0.0. Chapters @nmap and @schwachstellen
 build on it.
 
+## Tests
+- `debian.sh`: the commands for Linux with the services of the office server, "refused" against
+  "timed out", the door on port 8000, also on loopback only. Not covered: Windows and macOS (own
+  files), a phone as the second device.
+- `windows.ps1`: the commands for Windows about addresses, routes, ports and programs, and the own
+  door on port 8000. Not covered: ping, a second device, the question of the firewall.
+- `macos.sh`: the commands for macOS about addresses, routes, ports and programs, and the own door.
+  Not covered: ping, a second device.
+
 ## New terms
 OSI-Modell (OSI model), Kapselung (encapsulation), PDU (protocol data unit), MAC-Adresse (media
 access control address), Gateway (gateway), Port (port), Protokoll (protocol), TCP-Handshake

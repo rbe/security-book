@@ -62,6 +62,10 @@ Boxes with nftables for containment and for the emergency rule set.
   "Wo anfangen?" belong to chapter @notfall.
 - The emergency rule set ran on OpenBSD 8.0 in a virtual machine.
 
+## Tests
+- `lab.sh`: isolating one computer, the emergency rule set from all four zones, evidence on fw. Not
+  covered: the snapshot with memory on Proxmox VE, everything that people decide.
+
 ## New terms
 Sicherheitsvorfall (security incident), Eindämmung (containment), Beweissicherung (evidence
 preservation), Nachbereitung (lessons learned).

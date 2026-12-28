@@ -64,6 +64,11 @@ Fault 1 needs two steps: a table with `persist` keeps its entries when the file 
 The third fault shows only after the first two are fixed. Test the faulty rule set before
 you print it. `authpf`, `syspatch` and `sysupgrade` were not run; say so.
 
+## Tests
+- `lab.sh`: reading and filtering the log, blocking without reloading, connection limit, anchors,
+  the three faults of the exercise, keeping old versions, syntax of the CARP and macOS examples. Not
+  covered: authpf, syspatch and sysupgrade. The pair of firewalls runs in "hochschulnetz".
+
 ## New terms
 Anker (anchor), pflog, Verbindungsgrenze (connection limit), Rückfallplan (rollback plan), CARP
 (Common Address Redundancy Protocol), pfsync.

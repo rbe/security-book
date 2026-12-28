@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @labor, @sicherung-buero, @schluessel-und-zertifikate, @pf-einrichten und @systeme-haerten. Aus Kapitel @sicherung-buero brauchst du die 3-2-1-Regel und die beiden Zahlen für Verlust und Dauer.
 
-> **Zum Stand:** Alle Befehle zwischen `web`, `tresor` und `fern` liefen im Dezember 2026 auf Debian 13 mit restic 0.18.0, rest-server 0.13.0 und rsync 3.5.0, allerdings in Containern und ohne die Firewall dazwischen. Die Befehle für ganze Maschinen liefen mit Proxmox VE 9.3 in einem Container, mit einer Testplatte statt eines echten Servers. Nicht ausprobiert wurden die Kopie durch einen echten Tunnel, die Auszüge der Datenbanken und eine Rücksicherung auf echter Proxmox-Hardware.
+> **Zum Stand:** Alle Befehle zwischen `web`, `tresor` und `fern` liefen im Dezember 2026 auf Debian 13 mit restic 0.18.0, rest-server 0.13.0 und rsync 3.5.0, allerdings in einem Nachbau des Labornetzes mit `fw` auf OpenBSD 8.0 und nicht auf Proxmox. Die Befehle für ganze Maschinen liefen mit Proxmox VE 9.3 in einem Container, mit einer Testplatte statt eines echten Servers. Nicht ausprobiert wurden die Kopie durch einen echten Tunnel, die Auszüge der Datenbanken und eine Rücksicherung auf echter Proxmox-Hardware.
 
 ## Drei Klicks
 

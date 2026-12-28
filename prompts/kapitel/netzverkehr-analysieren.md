@@ -58,6 +58,13 @@ watches a scan from both sides.
 
 ## Take care
 Switch forwarding on `fw` on for this chapter and say how to switch it off again.
+The rule set that OpenBSD ships answers for every address behind it, so `nmap -sn` reports all of
+them. The hint for part D names the way out, `nmap -sn -PE`.
+
+## Tests
+- `lab.sh`: the three cases as they look in a capture, where the packet stops, what an eavesdropper
+  sees with and without TLS, the inventory of the lab before there are rules, a scan seen from web.
+  Not covered: Wireshark with its windows.
 
 ## New terms
 Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter
