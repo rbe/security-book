@@ -210,7 +210,7 @@ Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du muss
 >
 > Den Inhalt lädst du allein, aus einer eigenen Datei:
 >
-> ```text {on="Debian 13, nftables"}
+> ```text {on="Debian 13, nftables" file="/etc/nftables.guestnet"}
 > flush chain inet fw guestnet
 > add rule inet fw guestnet ip daddr 10.10.30.10 tcp dport 443 accept
 > ```
@@ -380,7 +380,7 @@ Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung (mobile device m
 
 Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
 
-```text {on="fw, OpenBSD 8.0, pf"}
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf.three-mistakes"}
 lan   = "vio0"
 guest = "vio1"
 dmz   = "vio2"

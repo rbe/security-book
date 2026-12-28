@@ -57,7 +57,7 @@ Für die Matrix ist der Anbieter eine eigene Zone mit niedrigem Vertrauen. Der g
 
 Zwischen dem ersten Start und deinem ersten Handgriff steht der Server ungeschützt im Netz. Die Lücke schließt **cloud-init**: Fast alle Anbieter geben dem Server beim Bestellen eine Textdatei mit, die *user data*, und das Programm arbeitet sie beim ersten Start ab.
 
-```yaml {on="cloud-init"}
+```yaml {on="cloud-init" file="user-data"}
 #cloud-config
 package_update: true
 package_upgrade: true

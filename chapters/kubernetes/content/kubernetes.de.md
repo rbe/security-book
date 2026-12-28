@@ -89,7 +89,7 @@ Für die Übung brauchst du ein einziges Abbild, einen nginx, der ohne Administr
 
 Schreibe die Einstellungen nach `/etc/rancher/k3s/config.yaml`:
 
-```yaml {on="cluster, Debian 13, K3s"}
+```yaml {on="cluster, Debian 13, K3s" file="/etc/rancher/k3s/config.yaml"}
 write-kubeconfig-mode: "0600"
 secrets-encryption: true
 disable: [traefik, servicelb, metrics-server, local-storage]
@@ -130,7 +130,7 @@ Der Knoten muss `Ready` zeigen und der Pod `coredns` den Zustand `Running`. Lege
 
 Die Datei `services.yaml` beschreibt den Namespace `services` mit drei Pods und dem Service `pdf`:
 
-```yaml {on="cluster, Debian 13, K3s"}
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -200,7 +200,7 @@ Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist
 
 Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `rules.yaml`:
 
-```yaml {on="cluster, Debian 13, K3s"}
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -301,7 +301,7 @@ Besser wird es mit dem Verfahren aus Abschnitt @which-service-may-call-which: ei
 
 Jeder Dienst bekommt dafür ein eigenes **Dienstkonto** (service account), im Pod mit `serviceAccountName: accounting` eingetragen. Auf diesen Namen lautet das Zertifikat. Bei Istio, einem verbreiteten Mesh, sieht die Liste so aus [4]:
 
-```yaml {on="Kubernetes, Istio"}
+```yaml {on="Kubernetes, Istio" file="mesh.yaml"}
 apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
@@ -348,7 +348,7 @@ Für drei Dienste ist ein Mesh zu viel. Dort genügt nginx mit der Liste aus Kap
 
 Ein Container teilt sich den Kernel mit seinem Knoten (Kapitel @lab). Wie dicht er ist, hängt davon ab, womit er gestartet wird. Die folgende Datei `too-much.yaml` ist gültig, und ein Cluster ohne weitere Regeln führt sie aus:
 
-```yaml {on="cluster, Debian 13, K3s"}
+```yaml {on="cluster, Debian 13, K3s" file="too-much.yaml"}
 apiVersion: v1
 kind: Pod
 metadata:
@@ -387,7 +387,7 @@ Die Meldung zählt jeden Verstoß einzeln auf und liest sich wie eine Aufgabenli
 
 So sieht der PDF-Dienst aus, wenn er die strengste Stufe besteht. Die Datei heißt `pdf-strict.yaml`:
 
-```yaml {on="cluster, Debian 13, K3s"}
+```yaml {on="cluster, Debian 13, K3s" file="pdf-strict.yaml"}
 apiVersion: v1
 kind: Pod
 metadata:

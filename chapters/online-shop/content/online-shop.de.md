@@ -120,7 +120,7 @@ Beide Regeln erlauben nur den Weg. Wer am anderen Ende spricht, prüft das Clien
 
 Das folgende Programm ist die Kundenkartei in klein. Es zeigt die Stellen, auf die es ankommt, und ersetzt kein fertiges Produkt: Der Zahlungsdienst ist eine Datei, die Buchhaltung eine zweite, und die Zähler sind nach einem Neustart leer.
 
-```python {on="web, Debian 13, Python"}
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 """Customer registry: answers questions, never hands out a whole customer."""
 import csv, datetime, http.server, json, secrets, sqlite3, ssl, sys, time
 

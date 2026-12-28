@@ -39,7 +39,7 @@ LAB      := localhost/$(NAME)-lab:$(firstword $(shell cksum < tools/lab/Containe
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all $(LANGS) $(FORMATS) parts image check test status translated open-marks diagrams glossary release clean help
+.PHONY: all $(LANGS) $(FORMATS) parts image check test status translated open-marks diagrams glossary export release clean help
 .DELETE_ON_ERROR:
 
 all: $(LANGS)                 ## Build both editions in all four formats, and one PDF per part
@@ -115,6 +115,10 @@ diagrams: image               ## Redraw the diagrams of both editions from the c
 
 glossary: image               ## Rebuild the glossary chapter of both editions and check its terms
 	@$(RUN) python3 $(GLOSSARY)
+
+export: image                 ## Write the code of all chapters to build/examples
+	rm -rf $(OUT)/examples
+	@$(RUN) python3 tools/export.py $(OUT)/examples
 
 release: check                ## Like all, but stops at open marks and missing translations
 	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi

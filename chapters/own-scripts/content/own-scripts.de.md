@@ -94,7 +94,7 @@ Der dritte Weg hat einen Preis. Von selbst aktualisiert sich dann nichts mehr, u
 
 So sieht der nächtliche Bericht nach dem Aufräumen aus. Der Kopf nennt den Zweck und jemanden, der sich kümmert:
 
-```bash {on="web, Debian 13, Bash"}
+```bash {on="web, Debian 13, Bash" file="/usr/local/bin/send-report"}
 #!/bin/bash
 # Sends the disk report to the portal once a day.
 # Owner: Jonas. Token expires: 2027-06-30. Started by: send-report.timer
@@ -115,7 +115,7 @@ Das Token steht in keinem Argument: `printf` ist ein Teil der Shell und taucht i
 
 Die Rechte vergibt `/etc/systemd/system/send-report.service`:
 
-```ini {on="web, Debian 13, systemd"}
+```ini {on="web, Debian 13, systemd" file="/etc/systemd/system/send-report.service"}
 [Unit]
 Description=Send the disk report to the portal
 
@@ -132,7 +132,7 @@ SystemCallFilter=@system-service
 
 `DynamicUser=yes` erfindet für jeden Lauf einen Benutzer, den es danach nicht mehr gibt. Er darf fast nirgends schreiben, und `/tmp` hat er für sich allein. Die übrigen Zeilen kennst du aus Kapitel @confining-services. Den Zeitpunkt bestimmt `/etc/systemd/system/send-report.timer`:
 
-```ini {on="web, Debian 13, systemd"}
+```ini {on="web, Debian 13, systemd" file="/etc/systemd/system/send-report.timer"}
 [Timer]
 OnCalendar=*-*-* 02:30
 Persistent=true
@@ -149,7 +149,7 @@ Du spielst auf `web` erst den Vorgänger und dann Jonas. Lege vorher einen Siche
 
 **Teil A: Finden (20 Minuten).** Speichere dieses Skript als `/usr/local/bin/report.sh` und schreibe zu jeder Zeile auf, was daran schiefgehen kann. *Starte es nicht.*
 
-```sh {on="web, Debian 13, sh"}
+```sh {on="web, Debian 13, sh" file="/usr/local/bin/report.sh"}
 #!/bin/sh
 TARGET=/srv/reports
 PASSWORD=secret
@@ -170,7 +170,7 @@ Vergleiche deine Liste mit der von ShellCheck:
 
 **Teil B: Der Empfänger (15 Minuten).** Damit du etwas zum Hinschicken hast, speichere dieses Programm als `portal.py` und starte es als normaler Benutzer mit `python3 portal.py`:
 
-```python {on="web, Debian 13, Python"}
+```python {on="web, Debian 13, Python" file="portal.py"}
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 class Portal(BaseHTTPRequestHandler):

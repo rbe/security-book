@@ -412,7 +412,7 @@ Du startest eine kleine Testseite, der jeder Schutz fehlt, und schaltest einen n
 
 **Teil A: Vorbereiten (20 Minuten).** Speichere das Programm auf `admin` als `testpage.py`. Jedes Wort beim Start schaltet einen Schutz ein:
 
-```python {on="admin, Debian 13, Python"}
+```python {on="admin, Debian 13, Python" file="testpage.py"}
 # testpage.py: small page without protection. For the lab only!
 # Every word on the command line switches one protection on:
 #   python3 testpage.py escape csp httponly samesite post origin
@@ -490,7 +490,7 @@ $ python3 testpage.py
 
 Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `stranger.html` und starte dort einen kleinen Webserver:
 
-```html {on="office, Debian 13"}
+```html {on="office, Debian 13" file="stranger.html"}
 <!DOCTYPE html>
 <title>Prize draw</title>
 <form method="post" action="http://10.10.30.10:3000/approve">

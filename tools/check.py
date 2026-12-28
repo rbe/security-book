@@ -122,8 +122,8 @@ def check_prompt(label, text, language):
 
 
 def code_blocks(text):
-    """Every code block of a chapter: the block, its language, and the label beside it, {on="fw, OpenBSD 8.0"}."""
-    return re.findall(r'^((?:> | +)?```(\w*)(?: \{on="([^"\n]+)"\})?\n.*?^(?:> | +)?```$)', text, re.M | re.S)
+    """Every code block of a chapter: the block, its language, and its attributes: {on="fw, OpenBSD 8.0" file="/etc/pf.conf"}."""
+    return re.findall(r'^((?:> | +)?```(\w*)(?: \{(on="[^"\n]+"(?: file="[^"\n]+")?)\})?\n.*?^(?:> | +)?```$)', text, re.M | re.S)
 
 
 def check_code_labels(label, text):
@@ -139,7 +139,7 @@ def check_translation(label, english, german):
         problems.append(f"{label}: the German sections differ from the English ones. "
                         "A German heading names the English label: ## Titel {#english-label}")
     if [on for *_, on in code_blocks(english)] != [on for *_, on in code_blocks(german)]:
-        problems.append(f"{label}: the labels beside the code differ between the German chapter and the English one")
+        problems.append(f"{label}: machines and file names of the code differ between the German chapter and the English one")
     code = [[block for block, language, _ in code_blocks(text) if language != "text"] for text in (english, german)]
     if code[0] != code[1]:
         problems.append(f"{label}: the code in the German chapter differs from the English one")

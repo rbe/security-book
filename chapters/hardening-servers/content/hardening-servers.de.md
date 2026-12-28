@@ -68,7 +68,7 @@ Du kennst das Vorgehen aus Kapitel @network-and-command-line: lauschende Dienste
 
 Nützlich ist eine eigene Datei für die SSH-Einstellungen. Auf Debian liest `sshd` alles aus `/etc/ssh/sshd_config.d/`:
 
-```text {on="Debian 13, SSH"}
+```text {on="Debian 13, SSH" file="/etc/ssh/sshd_config.d/10-hardening.conf"}
 # /etc/ssh/sshd_config.d/10-hardening.conf
 PermitRootLogin no
 PasswordAuthentication no
@@ -90,7 +90,7 @@ X11Forwarding no
 
 Arbeite als normaler Benutzer und hole dir Administratorrechte nur für einzelne Befehle. Auf Linux und macOS geschieht das mit `sudo`, auf OpenBSD mit `doas`. Beide können Rechte eng begrenzen. Die Regel für `doas` in `/etc/doas.conf` liest sich fast wie pf [2]:
 
-```text {on="OpenBSD 8.0"}
+```text {on="OpenBSD 8.0" file="/etc/doas.conf"}
 permit persist jonas as root
 permit nopass backup-reader as root cmd /usr/local/bin/send-backup
 ```
@@ -143,7 +143,7 @@ Jeder Vorschlag trägt ein Kürzel, etwa `DEB-0280`. Mit `lynis show details DEB
 
 Geh die Vorschläge durch und entscheide bei jedem: umsetzen, begründet ablehnen oder später. Die abgelehnten schreibst du in die Datei `/etc/lynis/custom.prf`, dann verschwinden sie aus dem Bericht:
 
-```text {on="Debian 13"}
+```text {on="Debian 13" file="/etc/lynis/custom.prf"}
 skip-test=DEB-0280
 ```
 
@@ -186,7 +186,7 @@ Achte auf `--permanent`. Ohne diesen Zusatz gilt eine Änderung sofort, ist aber
 
 Meist lohnt es sich, nftables unmittelbar zu benutzen. Die ganze Konfiguration steht in einer lesbaren Datei, `/etc/nftables.conf`:
 
-```text {on="Debian 13, nftables"}
+```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 #!/usr/sbin/nft -f
 flush ruleset
 
@@ -275,7 +275,7 @@ Mira darf Dateien ablegen, sich aber nicht auf dem Server anmelden. Dafür sorgt
 
 Ersetze den Inhalt von `/etc/samba/smb.conf`:
 
-```text {on="Debian 13, Samba"}
+```text {on="Debian 13, Samba" file="/etc/samba/smb.conf"}
 [global]
     server role = standalone server
     server min protocol = SMB3

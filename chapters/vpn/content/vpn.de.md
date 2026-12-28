@@ -94,7 +94,7 @@ Der private Schlüssel ist eine zufällige Folge von 32 Bytes:
 
 Lege damit die Datei `/etc/hostname.wg0` an:
 
-```text {on="fw, OpenBSD 8.0, WireGuard"}
+```text {on="fw, OpenBSD 8.0, WireGuard" file="/etc/hostname.wg0"}
 wgkey PRIVATE_KEY_FW
 wgport 51820
 inet 10.10.40.1 255.255.255.0
@@ -119,7 +119,7 @@ Auf `guest`. Das Paket `wireguard-tools` ist aus der Vorlage schon vorhanden:
 
 Ausgegeben wird der *öffentliche* Schlüssel. Der private bleibt in der Datei. Lege nun `/etc/wireguard/office.conf` an:
 
-```text {on="guest, Debian 13, WireGuard"}
+```text {on="guest, Debian 13, WireGuard" file="/etc/wireguard/office.conf"}
 [Interface]
 PrivateKey = PRIVATE_KEY_LAPTOP
 Address = 10.10.40.2/32
@@ -236,7 +236,7 @@ Die zweite Zeile legt beim Einschalten die Route an. In die andere Richtung gilt
 
 Ist die Gegenseite ein fremdes Gerät, führt oft kein Weg an IPsec vorbei. OpenBSD bringt dafür `iked` mit. Die beiden Seiten tauschen ihre öffentlichen Schlüssel aus, `iked` legt sie unter `/etc/iked/pubkeys/` ab. Die Konfiguration in `/etc/iked.conf` ist kurz:
 
-```text {on="fw, OpenBSD 8.0, iked"}
+```text {on="fw, OpenBSD 8.0, iked" file="/etc/iked.conf"}
 ikev2 "branch" active esp \
         from 10.10.10.0/24 to 10.20.10.0/24 \
         peer 198.51.100.7 \
@@ -312,7 +312,7 @@ anchor "maintenance" in on wg0 from $maintenance                         # (15)
 
 Die eigentliche Regel wartet in `/etc/pf.maintenance`:
 
-```text {on="fw, OpenBSD 8.0, pf"}
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.maintenance"}
 pass in log on wg0 inet proto tcp from 10.10.41.2 to 10.10.30.10 port 22
 ```
 

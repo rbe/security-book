@@ -125,7 +125,7 @@ Lade das Regelwerk wie immer mit der Rettungsleine aus Abschnitt @from-the-matri
 
 **Der Empfang.** `rsyslog` ist seit Kapitel @lab in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `loghost` die Datei `/etc/rsyslog.d/10-receive.conf` an:
 
-```text {on="loghost, Debian 13, rsyslog"}
+```text {on="loghost, Debian 13, rsyslog" file="/etc/rsyslog.d/10-receive.conf"}
 module(load="imtcp")
 input(type="imtcp" port="514")
 template(name="per_host" type="string" string="/var/log/remote/%FROMHOST-IP%/%$YEAR%-%$MONTH%-%$DAY%.log")
@@ -189,7 +189,7 @@ In echten Netzen bekommt der Sensor über einen Spiegelanschluss des Switches ei
 
 Installiere `suricata` in der Vorlage und erzeuge `web` neu, damit die Maschine nicht ans Produktivnetz muss. Schreibe dann `/etc/suricata/rules/lab.rules`:
 
-```text {on="web, Debian 13, Suricata"}
+```text {on="web, Debian 13, Suricata" file="/etc/suricata/rules/lab.rules"}
 alert tcp any any -> 10.10.30.0/24 any (msg:"LAB port scan suspected"; flags:S,12; threshold: type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
 alert tcp any any -> 10.10.30.0/24 22 (msg:"LAB many SSH connections"; flags:S,12; threshold: type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000002; rev:1;)
 ```
@@ -340,7 +340,7 @@ Der Befehl läuft dauerhaft. `cron` versucht trotzdem jede Minute, ihn zu starte
 
 **2. Die Regel und die Nachricht.** Auf `loghost` entsteht `/etc/rsyslog.d/05-alarm.conf`. Die Nummer 05 sorgt dafür, dass die Datei vor `10-receive.conf` gelesen wird, denn dort endet die Verarbeitung mit `stop`:
 
-```text {on="loghost, Debian 13, rsyslog"}
+```text {on="loghost, Debian 13, rsyslog" file="/etc/rsyslog.d/05-alarm.conf"}
 module(load="ommail")
 template(name="subject" type="string" string="ALARM: DMZ wants into the LAN")
 
@@ -386,7 +386,7 @@ In `/etc/smtpd-access` steht eine Zeile mit `office`, einem Leerzeichen und den 
 
 Ein kaputter Alarmweg sieht genauso aus wie ein ruhiger Tag. Lass `loghost` deshalb jeden Morgen schreiben, auch wenn nichts war. Diese Datei liegt ausführbar unter `/etc/cron.daily/report`:
 
-```sh {on="loghost, Debian 13"}
+```sh {on="loghost, Debian 13" file="/etc/cron.daily/report"}
 #!/bin/sh
 # Daily report by mail: proves that the mail path works and names silent hosts
 silent=$(for dir in /var/log/remote/*/; do

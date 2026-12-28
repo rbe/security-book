@@ -197,7 +197,7 @@ office# apt install /var/tmp/member/*.deb
 
 Dann kommen zwei Dateien. In `/etc/krb5.conf`:
 
-```text {on="office, Debian 13, Samba"}
+```text {on="office, Debian 13, Samba" file="/etc/krb5.conf"}
 [libdefaults]
     default_realm = AD.LAB.EXAMPLE
     dns_lookup_kdc = true
@@ -205,7 +205,7 @@ Dann kommen zwei Dateien. In `/etc/krb5.conf`:
 
 Und in `/etc/samba/smb.conf`:
 
-```text {on="office, Debian 13, Samba"}
+```text {on="office, Debian 13, Samba" file="/etc/samba/smb.conf"}
 [global]
     workgroup = LAB
     realm = AD.LAB.EXAMPLE
@@ -244,7 +244,7 @@ Sind alle Rechner beigetreten, sperre das Beitrittskonto bis zum nächsten Mal m
 
 Bis hierher darf *jedes* Konto der Domäne auf *jeden* Rechner, auch `Administrator`. Die Einschränkung ist eine Zeile in `/etc/security/pam_winbind.conf`. Auf `office`:
 
-```text {on="office, Debian 13, Samba"}
+```text {on="office, Debian 13, Samba" file="/etc/security/pam_winbind.conf"}
 [global]
 require_membership_of = LAB\office
 ```
@@ -281,7 +281,7 @@ Die Tür steht offen. Beim Schlüssel prüft SSH die Datei `authorized_keys` und
 
 Zwei Einstellungen schließen das. `AllowGroups` prüft die Gruppe bei jeder Art der Anmeldung. Und für Domänenkonten verlangt SSH *beides*, Schlüssel und Passwort. Lege auf `admin` neben der Datei aus Abschnitt @the-seven-steps eine zweite an:
 
-```text {on="admin, Debian 13"}
+```text {on="admin, Debian 13" file="/etc/ssh/sshd_config.d/20-domain.conf"}
 # /etc/ssh/sshd_config.d/20-domain.conf
 AllowGroups server-admins
 Match Group server-admins

@@ -66,7 +66,7 @@ Fang mit den Diensten an, die aus dem Netz erreichbar sind. Vorher sollte erledi
 
 systemd startet unter Debian die Dienste und kann jeden dabei einengen. Den Zaun schreibst du in eine eigene Datei neben die des Pakets, dann überlebt er Updates. Für nginx heißt sie `/etc/systemd/system/nginx.service.d/fence.conf`:
 
-```text {on="web, Debian 13, nginx"}
+```text {on="web, Debian 13, nginx" file="/etc/systemd/system/nginx.service.d/fence.conf"}
 [Service]
 NoNewPrivileges=yes
 ProtectSystem=strict
@@ -173,7 +173,7 @@ Der wichtigste Schalter steht gar nicht im Befehl: *wer* ihn eingibt. Startest d
 
 Eine lange Befehlszeile tippt niemand zweimal gleich. Podman kann einen Container als Dienst von systemd starten. Die Datei `~/.config/containers/systemd/juice.container` hält alles fest:
 
-```text {on="web, Debian 13, Podman"}
+```text {on="web, Debian 13, Podman" file="~/.config/containers/systemd/juice.container"}
 [Unit]
 Description=Juice Shop
 
@@ -241,7 +241,7 @@ Wer den Proxmox-Host übernimmt, hat jede Maschine darauf, auch die Firewall und
 
 Proxmox bringt eine eigene Firewall mit. Nach der Installation ist sie aus. Schaltest du sie in `/etc/pve/firewall/cluster.fw` ein, sperrt sie Verbindungen von außen, lässt aber das *ganze* Netz, in dem der Host steht, weiter an die Verwaltung [9]. Im Büro mit eigener Zone für die Verwaltung passt das. Hängt der Host zwischen allen Arbeitsplätzen, hilft es wenig. Weitere erlaubte Rechner stehen in der Gruppe `management`:
 
-```text {on="Proxmox VE, firewall"}
+```text {on="Proxmox VE, firewall" file="/etc/pve/firewall/cluster.fw"}
 [OPTIONS]
 enable: 1
 

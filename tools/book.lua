@@ -303,7 +303,7 @@ end
 local function code(b)
   local on = b.attributes.on
   if not on then return nil end
-  b.attributes.on = nil
+  b.attributes.on, b.attributes.file = nil, nil  -- "file" is for tools/export.py
   local parts = pandoc.List{}
   for part in on:gmatch('[^,%s][^,]*') do parts:insert(part) end
   if latex then

@@ -111,7 +111,7 @@ A chapter without an English text has no `diagrams.de.txt` yet. Its `diagrams.py
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book can be rebuilt with, and the book plan `plan.md` |
-| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py` |
+| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](https://github.com/rbe/security-book-examples) |
 | `tools/lab/` | What the tests share: container image, virtual machines, comparisons |
 
 ### A new chapter

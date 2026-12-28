@@ -173,7 +173,7 @@ In einem Netz mit eigener Firewall bekommt die Karte aus Abschnitt @the-emergenc
 
 Das Regelwerk für die mittlere Zeile bereitest du an einem ruhigen Tag vor. Es lässt nichts mehr zwischen den Zonen durch. Übrig bleiben dein Zugang zur Firewall und zur Sammelstelle sowie die eigenen Protokolle der Firewall:
 
-```text {on="fw, OpenBSD 8.0, pf"}
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.emergency"}
 # /etc/pf.emergency on fw: nothing between the zones, only admin may reach loghost
 lan     = "vio0"
 logzone = "vio3"
@@ -201,7 +201,7 @@ Laden allein genügt nicht, denn bestehende Verbindungen laufen weiter. Beende s
 
 > **Dasselbe mit nftables: das Regelwerk „Notfall“.** Es ist eine zweite Datei, zum Beispiel `/etc/nftables.emergency`:
 >
-> ```text {on="Debian 13, nftables"}
+> ```text {on="Debian 13, nftables" file="/etc/nftables.emergency"}
 > flush ruleset
 > table inet fw {
 >   chain input {

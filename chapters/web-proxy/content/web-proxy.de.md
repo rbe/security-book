@@ -109,7 +109,7 @@ Kopiere `ca.pem` nach `office` und importiere sie in Firefox unter „Zertifikat
 
 Diese Datei ist der wichtigste Teil des ganzen Aufbaus. Lege sie als `/etc/nginx/lab/headers.conf` an:
 
-```text {on="proxy, Debian 13, nginx"}
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/lab/headers.conf"}
 # Everything the application believes is set here, never passed on.
 proxy_set_header Host              $host;
 proxy_set_header X-Real-IP         $remote_addr;
@@ -125,7 +125,7 @@ proxy_set_header X-User            $user;
 
 Die Datei `/etc/nginx/conf.d/shop.conf`:
 
-```text {on="proxy, Debian 13, nginx"}
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
 limit_req_zone $binary_remote_addr zone=pages:10m    rate=10r/s;
 limit_req_zone $binary_remote_addr zone=login:10m rate=1r/s;
 limit_req_status 429;
@@ -240,7 +240,7 @@ Das passende Modul von nginx gehört zur kostenpflichtigen Ausgabe [5]. Mit der 
 
 Lege als normaler Benutzer auf `proxy` die Datei `dex.yaml` an:
 
-```yaml {on="proxy, Debian 13, Podman"}
+```yaml {on="proxy, Debian 13, Podman" file="dex.yaml"}
 issuer: https://login.lab.example
 storage:
   type: memory
@@ -263,7 +263,7 @@ staticPasswords:
 
 Und `oauth2-proxy.cfg`:
 
-```text {on="proxy, Debian 13, Podman"}
+```text {on="proxy, Debian 13, Podman" file="oauth2-proxy.cfg"}
 provider = "oidc"
 oidc_issuer_url = "https://login.lab.example"
 provider_ca_files = ["/etc/lab/ca.pem"]
@@ -336,7 +336,7 @@ Die letzte Zeile ist die Szene aus Kapitel @owasp. Die Nummer ist gültig, nur d
 1. **Beobachten,** einige Wochen lang.
 2. **Fehlalarme** (false positives) durchsehen. Die Suche nach `1 or 2 = 3` hielt das CRS für einen Angriff. Eine Ausnahme ist so eng wie möglich: *eine* Regel, *ein* Feld, *eine* Adresse. Die Nummer der Regel steht in `podman logs waf` hinter `id`. Lege `exceptions/search.conf` an und starte den Container neu:
 
-   ```text {on="proxy, Debian 13, Coraza"}
+   ```text {on="proxy, Debian 13, Coraza" file="exceptions/search.conf"}
    SecRule REQUEST_FILENAME "@streq /rest/products/search" \
        "id:100001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=RULE_NUMBER;ARGS:q"
    ```
@@ -375,7 +375,7 @@ systemctl restart clamav-daemon
 
 Der Juice Shop lässt sich nicht ändern. Belege nimmt deshalb ein eigenes kleines Programm an. Es setzt die Regeln aus Abschnitt @the-server-as-a-messenger-ssrf-and-paths um: Größe begrenzen, die Art am Inhalt erkennen, prüfen lassen, unter neuem Namen und außerhalb des Webverzeichnisses ablegen.
 
-```python {on="proxy, Debian 13, Python"}
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
 #!/usr/bin/env python3
 """Receives documents from strangers: checks size and type, scans, stores under a new name."""
 import os, secrets, subprocess, tempfile
@@ -426,7 +426,7 @@ Wenn der Scanner nicht antwortet, sagt das Programm 503 und speichert nichts. Da
 
 Als Dienst bekommt es einen eigenen Benutzer und einen Zaun wie in Kapitel @confining-services, `/etc/systemd/system/intake.service`:
 
-```text {on="proxy, Debian 13"}
+```text {on="proxy, Debian 13" file="/etc/systemd/system/intake.service"}
 [Service]
 User=receipts
 ExecStart=/usr/bin/python3 /usr/local/bin/intake.py
@@ -502,7 +502,7 @@ chown -R proxy: /var/spool/squid/ssl_db
 
 `/etc/squid/squid.conf` ersetzt du ganz:
 
-```text {on="proxy, Debian 13, Squid"}
+```text {on="proxy, Debian 13, Squid" file="/etc/squid/squid.conf"}
 http_port 10.10.30.20:3128 ssl-bump tls-cert=/etc/squid/inspect.pem generate-host-certificates=on
 sslcrtd_program /usr/lib/squid/security_file_certgen -s /var/spool/squid/ssl_db -M 4MB
 tls_outgoing_options cafile=/etc/ssl/certs/ca-certificates.crt

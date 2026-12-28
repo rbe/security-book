@@ -384,7 +384,7 @@ chapters/LABEL/
   tests/                debian.sh, lab.sh, windows.ps1, macos.sh: the tests, named after the machine
 chapters/glossary/scripts/
   glossary.txt, glossary.py, intro.md, intro.de.md, self-test.md, self-test.de.md
-tools/                  shared: svg.py, check.py, translation.py, odt_lines.py, book.lua, book.css, pdf.tex,
+tools/                  shared: svg.py, check.py, translation.py, export.py, odt_lines.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
 tools/lab/              what the tests share: container image, virtual machines, checks
 prompts/                the prompts, and the plan in plan.md
@@ -503,6 +503,11 @@ Stops with a list of everything that is out of order:
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
+
+## tools/export.py
+`make export` writes the code of all chapters to `build/examples`, the content of `rbe/security-book-examples`.
+It takes the English text of a chapter, and the German one until there is one. It stops when two blocks of a
+chapter are the same file.
 
 ## tools/translation.py
 The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
@@ -645,6 +650,11 @@ then the operating system with its version, then the program or framework if the
 `on="Windows 11"`, `on="web, Debian 13, nginx"`, `on="Proxmox VE"`. Two machines are written
 `admin/web`. The labels hold names only, so they are the same in both editions. A `text` block with a
 configuration, a log or an output has a label too. A form, a letter or a mail has none.
+
+If a block is a whole file, it also names the file: ` ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"} `.
+The book does not print this name, so the text says it as well. `make export` uses it: all code of the book
+is available in the repository `rbe/security-book-examples`, one folder per chapter, one per machine, and
+`commands.md` for commands and excerpts. The chapters are the source. Nothing is edited over there.
 
 <example>
 The command `ping` sends a question to a computer and waits for an answer. But silence alone proves

@@ -183,7 +183,7 @@ Diese Kopie ist dein Rückweg. Sie enthält immer das letzte Regelwerk, von dem 
 
 Ersetze den Inhalt von `/etc/pf.conf`:
 
-```text {on="fw, OpenBSD 8.0, pf"}
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # /etc/pf.conf on fw
 # Plan: rule matrix from chapter @planning-firewalls, numbers in brackets
 
@@ -231,7 +231,7 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 
 > **Dasselbe mit nftables: das ganze Regelwerk.**
 >
-> ```text {on="Debian 13, nftables"}
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 > #!/usr/sbin/nft -f
 > flush ruleset
 >
@@ -453,7 +453,7 @@ Beide Dienste gehören zu OpenBSD. `dhcpd` verteilt Adressen, `unbound` beantwor
 
 Ein Eintrag in `/etc/dhcpd.conf`:
 
-```text {on="fw, OpenBSD 8.0"}
+```text {on="fw, OpenBSD 8.0" file="/etc/dhcpd.conf"}
 subnet 10.10.10.0 netmask 255.255.255.0 {
         option routers 10.10.10.1;
         option domain-name-servers 10.10.10.1;

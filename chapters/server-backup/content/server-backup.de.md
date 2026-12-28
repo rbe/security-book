@@ -96,14 +96,14 @@ web# visudo -f /etc/sudoers.d/backup-reader
 
 In die Datei kommen zwei Zeilen. Die erste reicht den Wunsch des Gegenübers an `rrsync` weiter, damit es ihn prüfen kann:
 
-```text {on="web, Debian 13"}
+```text {on="web, Debian 13" file="/etc/sudoers.d/backup-reader"}
 Defaults:backup-reader env_keep += "SSH_ORIGINAL_COMMAND"
 backup-reader ALL=(root) NOPASSWD: /usr/bin/rrsync -ro /srv
 ```
 
 Nun der öffentliche Schlüssel. Schreibe in `/home/backup-reader/.ssh/authorized_keys` alles in *eine* Zeile:
 
-```text {on="web, Debian 13"}
+```text {on="web, Debian 13" file="/home/backup-reader/.ssh/authorized_keys"}
 restrict,from="10.10.10.40",command="sudo /usr/bin/rrsync -ro /srv" ssh-ed25519 AAAA... vault
 ```
 
@@ -119,7 +119,7 @@ web# chmod 600 /home/backup-reader/.ssh/authorized_keys
 
 Damit `ssh web` das richtige Konto und den richtigen Schlüssel nimmt, kommt in `/root/.ssh/config`:
 
-```text {on="vault, Debian 13"}
+```text {on="vault, Debian 13" file="/root/.ssh/config"}
 Host web
     HostName 10.10.30.10
     User backup-reader
@@ -163,7 +163,7 @@ Verschlüsselt sind nur die Versionen unter `/srv/restic`. Das Abbild daneben is
 
 Speichere es auf `vault` als `/usr/local/bin/pull-backup` und mache es mit `chmod 755` ausführbar:
 
-```sh {on="vault, Debian 13, restic"}
+```sh {on="vault, Debian 13, restic" file="/usr/local/bin/pull-backup"}
 #!/bin/sh
 # Pulls the data of one host, stores a new version, deletes versions older than 90 days
 set -eu
@@ -223,7 +223,7 @@ offsite# htpasswd -nB vault > users.htpasswd
 
 `htpasswd` fragt nach einem neuen Passwort. Es ist ein anderes als das von `restic`: Dieses hier öffnet nur die Tür, jenes entschlüsselt die Daten. In `/etc/default/restic-rest-server` steht danach:
 
-```text {on="offsite, Debian 13, restic"}
+```text {on="offsite, Debian 13, restic" file="/etc/default/restic-rest-server"}
 LISTEN=10.10.10.41:8000
 BACKUP_DIR=/srv/offsite
 ARGS="--append-only --private-repos --htpasswd-file /etc/restic-rest-server/users.htpasswd --tls --tls-cert /etc/restic-rest-server/offsite.crt --tls-key /etc/restic-rest-server/offsite.key"
@@ -238,7 +238,7 @@ LISTEN 0      4096     10.10.10.41:8000       0.0.0.0:*
 
 Bringe `offsite.crt` (und *nur* diese Datei) nach `/root/offsite.crt` auf `vault`. Die Zugangsdaten kommen dort in `/root/offsite.env`, lesbar allein für `root`:
 
-```sh {on="vault, Debian 13, restic"}
+```sh {on="vault, Debian 13, restic" file="/root/offsite.env"}
 export RESTIC_REPOSITORY=rest:https://10.10.10.41:8000/vault/
 export RESTIC_REST_USERNAME=vault RESTIC_REST_PASSWORD=THE-NEW-PASSWORD
 export RESTIC_CACERT=/root/offsite.crt RESTIC_PASSWORD_FILE=/root/restic-password
@@ -254,7 +254,7 @@ vault# restic init --from-repo /srv/restic \
 
 Das zweite Skript, `/usr/local/bin/copy-backup`, ist kurz:
 
-```sh {on="vault, Debian 13, restic"}
+```sh {on="vault, Debian 13, restic" file="/usr/local/bin/copy-backup"}
 #!/bin/sh
 # Copies new versions to the second backup host, which only accepts additions
 set -eu
@@ -267,7 +267,7 @@ logger -s -t backup "OK copy to offsite"
 
 Die Zeile für `cron` lautet jetzt:
 
-```text {on="vault, Debian 13"}
+```text {on="vault, Debian 13" file="/etc/cron.d/backup"}
 0 2 * * * root /usr/local/bin/pull-backup web && /usr/local/bin/copy-backup
 ```
 

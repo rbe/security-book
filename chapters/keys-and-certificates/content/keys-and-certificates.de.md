@@ -362,7 +362,7 @@ $ curl --cacert certificate.pem --cert forged.pem --key forged.key https://web.l
 
 **Teil D: Ausweisen und dürfen (45 Minuten).** Stelle auf `web` mit den Befehlen aus Teil C zwei weitere Client-Zertifikate aus, für `accounting` und `webshop`. Lege eine Datei `ca.cnf` an, mit der die Zertifizierungsstelle eine Sperrliste führt:
 
-```text {on="web, Debian 13, OpenSSL"}
+```text {on="web, Debian 13, OpenSSL" file="ca.cnf"}
 [ca]
 default_ca = lab
 [lab]
