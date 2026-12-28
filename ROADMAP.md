@@ -1289,22 +1289,46 @@ Gleiche Antworten: eine Zone. Verschiedene Antworten: prüfen, ob eine Grenze lo
 6. **Teilen oder zusammenlegen,** bis kein einzelner Einbruch das Büro lahmlegt und jemand die Regeln noch pflegen kann.
 7. **Festhalten:** je Zone Zweck, Zuständige, was hineindarf und warum es sie gibt. Danach Matrix und Nachweis wie in `@firewalls-planen`.
 
-**Durchgerechnet** am 27. Dezember 2026 mit einem kleinen Skript für ein erfundenes Büro mit 26 Geräten: zwölf Arbeitsplätze, ein Rechner für die Verwaltung, Dateiserver, Datensicherung, zwei Drucker, drei Kameras, Webserver, fünf Geräte von Gästen. Gezählt sind die Geräte, die von einem übernommenen aus erreichbar sind, notfalls über mehrere Stationen:
+**Durchgerechnet** am 27. Dezember 2026 mit einem kleinen Skript für ein erfundenes Büro mit 26 Geräten: zwölf Arbeitsplätze, ein Rechner für die Administration, Dateiserver, Datensicherung, zwei Drucker, drei Kameras, Webserver, fünf Geräte von Gästen. Gezählt sind die Geräte, die von einem übernommenen aus erreichbar sind, notfalls über mehrere Stationen:
 
 | Aufteilung | Felder der Matrix | von einer Kamera | von einem Arbeitsplatz | Sicherung vom Arbeitsplatz erreichbar? |
 |---|---|---|---|---|
 | ein Netz für alles | 0 | 25 | 25 | ja |
 | nur Gäste getrennt | 2 | 20 | 20 | ja |
 | fünf Zonen wie in `@firewalls-planen` | 20 | 4 | 20 | **ja** |
-| sieben: dazu Verwaltung und Datensicherung | 42 | 4 | 18 | **nein** |
+| sieben: dazu Administration und Datensicherung | 42 | 4 | 18 | **nein** |
 | acht: dazu Drucker und Kameras getrennt | 56 | 2 | 15 | nein |
 
 - Das Gastnetz allein hilft gegen Gäste und gegen sonst nichts.
-- Fünf Zonen halten die Kamera auf, aber nicht den Arbeitsplatz, und dort beginnt der Angriff mit dem Mailanhang. Der Rechner für die Verwaltung steht im selben Netz, und die Sicherung steht bei den Servern.
+- Fünf Zonen halten die Kamera auf, aber nicht den Arbeitsplatz, und dort beginnt der Angriff mit dem Mailanhang. Der Rechner für die Administration steht im selben Netz, und die Sicherung steht bei den Servern.
 - Zwei weitere Zonen nehmen dem Angreifer die Datensicherung. Die Zahl der Geräte sinkt kaum, der Schaden sehr.
-- Die achte Zone bringt wenig und kostet 14 weitere Felder. **Hier würde das Büro aufhören.**
+- Drucker und Kameras zu trennen, bringt wenig und kostet 14 weitere Felder. **Hier würde das Büro aufhören,** solange niemand Personal und Finanzen im Haus bearbeitet.
 
 Die Rechnung nimmt an, dass jeder erlaubte Weg zur Übernahme genügt. Das ist absichtlich zu streng. Sie zeigt Unterschiede zwischen Plänen und keine Wahrscheinlichkeiten.
+
+**Die Variante mit Personal und Finanzen.** Wer Gehälter, Personalakten und Zahlungen im Haus bearbeitet, bekommt bei Frage 2 eine andere Antwort als am übrigen Arbeitsplatz. Dafür lohnt eine achte Zone, eine andere als die in der letzten Zeile der Tabelle:
+
+- **Hinein** gehören die Rechner von Personal und Finanzen und ihre Daten auf einem eigenen Server, mindestens auf einer eigenen virtuellen Maschine.
+- **Hinein verbinden** dürfen sich nur Administration und Datensicherung. Arbeitsplätze, Gäste, Geräte und DMZ dürfen es nicht.
+- **Hinaus** geht nur, was die Arbeit braucht: Bank, Finanzamt, Lohnabrechnung. Gedruckt wird auf einem eigenen Drucker in der Zone.
+
+Der Gewinn liegt vor allem im Schutz vor den Nachbarn. Durchgerechnet am 28. Dezember 2026 mit demselben Modell, ergänzt um einen Server für die Gehälter (27 Geräte, zwei der zwölf Arbeitsplätze gehören zu Personal und Finanzen):
+
+| Aufteilung | Felder der Matrix | von einem gewöhnlichen Arbeitsplatz | Gehälter von dort erreichbar? |
+|---|---|---|---|
+| sieben Zonen | 42 | 19 | **ja** |
+| acht: dazu Personal und Finanzen | 56 | 16 | **nein** |
+
+Was die Zone nicht löst:
+
+- **Die Administration** kommt weiter an alles heran. Dagegen hilft Verschlüsselung mit einem Schlüssel, den sie nicht hat, oder wenigstens ein Protokoll, das jemand anderes prüft. Ihr Rechner muss mindestens so gut geschützt sein wie diese Zone.
+- **Die Datensicherung** enthält jetzt auch Gehälter. Dieser Teil braucht einen eigenen Schlüssel und eigene Rechte für die Wiederherstellung.
+- **Gemeinsame Dienste** wie Dateiserver, Drucker oder zentrale Anmeldung können zur Brücke werden. Wer die zentrale Anmeldung übernimmt, meldet sich in der Zone einfach an.
+- **Anhänge von Fremden** sind hier Alltag: Bewerbungen und Rechnungen. Man öffnet sie außerhalb der Zone oder in einer abgeschotteten Ansicht.
+- **Gestohlene Passwörter** funktionieren von überall, wenn Lohn oder Bank in der Cloud liegen. Dafür braucht es den zweiten Faktor.
+- **Personal gegen Finanzen** ist eine Frage der Zugriffsrechte. Zwei Zonen lohnen erst bei verschiedenen Leuten und Systemen.
+
+Ein sehr kleines Büro beginnt mit einem eigenen Rechner und einer verschlüsselten Ablage.
 
 **Wann eine Zone mehr schadet als nützt**
 
@@ -1319,19 +1343,20 @@ Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-fi
 
 1. Der Plan ist nicht das Netz. Die Leitung des Dienstleisters und das Testgerät stehen nicht darin.
 2. „Er ist im LAN, also darf er“ ist kein Grund. Die Zone ersetzt keine Anmeldung.
-3. Die gemeinsame Verwaltung verbindet alles, was man getrennt hat. Sie ist selbst eine Zone, und zwar die wichtigste.
+3. Die gemeinsame Administration verbindet alles, was man getrennt hat. Sie ist selbst eine Zone, und zwar die wichtigste.
 4. Ein erlaubter Weg ist kein sicherer Weg. Er ist der Teil, den man überwachen muss.
 
 **VLAN oder eigenes Kabel?** Für ein Büro genügen VLANs, wenn die Switches richtig eingestellt sind (`@hochschulnetz`). Bei sehr hohem Schutzbedarf rät das BSI davon ab (NET.1.1.A36) [1]. Auch ein Proxmox-Host, auf dem alle Zonen liegen, ist eine gemeinsame Stelle, siehe Nr. 11.
 
-**Einführen, ohne den Betrieb zu stoppen.** Mit der Zone beginnen, die am meisten bringt und am wenigsten stört: Gäste, dann Geräte ohne Updates, dann Datensicherung und Verwaltung, zuletzt Server und Arbeitsplätze. Vor jedem Umzug mitschneiden, wer mit dem Gerät spricht. ASD nennt alte und aus dem Internet erreichbare Systeme als frühe Kandidaten [4].
+**Einführen, ohne den Betrieb zu stoppen.** Mit der Zone beginnen, die am meisten bringt und am wenigsten stört: Gäste, dann Geräte ohne Updates, dann Datensicherung und Administration, zuletzt Server und Arbeitsplätze. Vor jedem Umzug mitschneiden, wer mit dem Gerät spricht. ASD nennt alte und aus dem Internet erreichbare Systeme als frühe Kandidaten [4].
 
 **Ein Beispiel aus dem Buch:** `wacht` in `@ueberwachen`. Frage 6 trifft zu, denn Protokolle braucht man nach dem Einbruch. Deshalb hat die Sammelstelle eine eigene Zone, obwohl dort nur ein Rechner steht.
 
 ### Platz im Buch
 
 - **`@firewalls-planen`**, Ausbau von „Schritt 1: Zonen festlegen“: die sechs Fragen, das Durchspielen, die Tabelle. Danach folgt Nr. 8. Wird das Kapitel zu lang, werden beide zusammen ein eigenes Kapitel davor.
-- **Sieben Zonen statt fünf.** Entschieden von Ralf am 28. Dezember 2026: Das Buch empfiehlt dem kleinen Büro sieben Zonen. Die Tabelle bekommt zwei Zeilen dazu, Verwaltung und Datensicherung, mit dem Hinweis, dass man mit weniger anfangen darf.
+- **Sieben Zonen statt fünf.** Entschieden von Ralf am 28. Dezember 2026: Das Buch empfiehlt dem kleinen Büro sieben Zonen. Die Tabelle bekommt zwei Zeilen dazu, Administration und Datensicherung, mit dem Hinweis, dass man mit weniger anfangen darf.
+- **Acht Zonen als Variante** für Büros, die Personal und Finanzen im Haus bearbeiten, mit einem Bild, das beide Aufteilungen vergleicht. Die Empfehlung bleibt bei sieben. Die Zone der IT heißt „Administration“, weil man bei „Verwaltung“ an Personal und Finanzen denkt.
 - **`@wlan`** (Teil II): ein Kasten mit den sechs Fragen in Kurzform für Büros, deren Router nur ein Gastnetz kann.
 - **`@hochschulnetz`**: nur ein Verweis.
 
@@ -1345,9 +1370,12 @@ Dann helfen oft einfachere Mittel: die Firewall auf dem Gerät selbst (`@host-fi
 ### Offen
 
 - Die Rechnung ist ein Modell. Die Zahlen gelten für dieses erfundene Büro und diese Wege.
-- Das Labor hat bisher keine Zone für Verwaltung oder Datensicherung. Ob es sie bekommt, hängt an `@labor` und `@datensicherung`.
+- Das Labor hat bisher keine Zone für Administration oder Datensicherung. Ob es sie bekommt, hängt an `@labor` und `@datensicherung`.
 - Trennung ohne Zonen, bei der jeder Zugriff einzeln geprüft wird (Zero Trust), bleibt bei `@hochschulnetz` und Nr. 6.
 - Netze für Maschinen und Anlagen (OT) haben mit IEC 62443 eine eigene Norm für Zonen. Sie ist nicht frei zugänglich und wurde nicht gelesen.
+
+- Ob die Administration auch die Arbeitsplätze erreichen darf, ist nicht entschieden. Im Modell darf sie es nicht.
+- Die Sammelstelle für Protokolle fehlt in beiden Aufteilungen. Mit ihr kommt je eine Zone dazu.
 
 ### Quellen
 
