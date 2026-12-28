@@ -88,7 +88,7 @@ the periods. Part E lists the services with owner and key and changes the easies
   (transfer of data to the USA).
 - Where Microsoft's own pages contradict each other (second factor for emergency accounts), follow the
   newer rule and say so.
-- Building servers and networks at a cloud provider is not a topic of the book.
+- Servers rented at a cloud provider belong to chapter @gemietete-server.
 - No legal advice.
 
 ## New terms

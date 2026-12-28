@@ -323,6 +323,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: vier-zaeune.svg zeigt, woran ein Zaun ansetzt; weg-zum-container.svg zeigt, warum ufw den Container nicht sieht
 - Umfang: 13 Seiten
 
+### Eigene Skripte, die nichts verraten
+- Datei: chapters/eigene-skripte/content/eigene-skripte.md
+- Lernziel: eigene Skripte ohne verratene Geheimnisse und mit Zaun betreiben
+- Inhalte: Orte für Geheimnisse; Abbruch bei Fehlern; fremder Code und Prüfsummen; Skript, Dienst und Zeitgeber
+- Voraussetzungen: @systeme-haerten, @dienste-einsperren
+- Übung: das geerbte Skript lesen, neu schreiben, kaputt machen, belauschen
+- Diagramme: weg-des-geheimnisses.svg
+- Umfang: 8 Seiten
+
 ### Kubernetes: viele Container, ein Cluster
 - Datei: chapters/kubernetes/content/kubernetes.md
 - Lernziel: Der Leser kann entscheiden, ob er Kubernetes braucht, und in einem kleinen Cluster festlegen, welcher Dienst welchen rufen darf, was ein Container darf und wer den Cluster bedient.
@@ -331,6 +340,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Übung: Einen offenen Cluster messen, Regeln laden, einen Pod mit zu vielen Rechten abweisen, Rechte abfragen
 - Diagramme: vier-grenzen.svg zeigt, an welcher Stelle Netz, Zertifikat, Pod-Stufe und Rollen greifen, weil sie leicht verwechselt werden
 - Umfang: 16 Seiten
+
+### Gemietete Server in der Cloud
+- Datei: chapters/gemietete-server/content/gemietete-server.md
+- Lernziel: einen gemieteten Server gehärtet bestellen und das Konto dahinter schützen
+- Inhalte: Zuständigkeit; Konto; Firewall des Anbieters und eigene; cloud-init; Metadatendienst; was offen steht
+- Voraussetzungen: @schluessel-und-zertifikate, @firewalls-planen, @systeme-haerten, @fremde-eingaben
+- Übung: eine Maschine richtet sich mit cloud-init selbst ein; Metadatendienst sperren
+- Diagramme: firewall-des-anbieters.svg
+- Umfang: 8 Seiten
 
 ### Datensicherung, die niemand löschen kann
 - Datei: chapters/datensicherung/content/datensicherung.md
@@ -474,7 +492,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 2. **Warnmeldungen (CVE, OpenBSD-Errata, BSI):** eigenes Kapitel @schwachstellen.
 3. **pf auf macOS:** nur im Vergleich, `socketfilterfw` steht im Vordergrund.
 4. **Laborplattform:** Proxmox VE für virtuelle Maschinen, Podman für Container.
-5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Mobilgeräte stehen in @dein-telefon und @arbeitsplaetze, die Cloud in @buero-cloud. Eigene Server und Netze bei einem Cloud-Anbieter sind kein Thema.
+5. **Grenzen des Themas:** Kapitel @reagieren (Reagieren), VPN und WLAN gehören dazu. Mobilgeräte stehen in @dein-telefon und @arbeitsplaetze, die Cloud in @buero-cloud. Server bei einem Cloud-Anbieter stehen in @gemietete-server.
 6. **Reihenfolge:** erst Risiken, Recht und Datenschutz, dann Technik. Das gilt je Teil: Teil II beginnt mit den Kapiteln @risiken bis @datenschutz, Teil III mit @vorgaben und @labor.
 7. **Große Netze:** eigenes Kapitel @hochschulnetz statt einer Erweiterung von Kapitel @host-firewalls.
 8. **Anrede:** du.

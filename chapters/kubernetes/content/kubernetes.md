@@ -543,7 +543,7 @@ Kubernetes, Cluster, Pod, NetworkPolicy, Service Mesh, Dienstkonto, Pod Security
 
 ### Ausblick
 
-Ein Cluster startet abgestürzte Dienste von allein neu. Gelöschte Daten bringt er nicht zurück. Kapitel @datensicherung baut eine Sicherung, an die auch ein Administrator nicht herankommt.
+Ein Cluster startet abgestürzte Dienste von allein neu. Wer keine eigenen Rechner dafür hat, mietet welche. Worauf es dabei ankommt, zeigt Kapitel @gemietete-server.
 
 ## Quellen {-}
 

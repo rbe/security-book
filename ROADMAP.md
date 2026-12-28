@@ -32,25 +32,19 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 14 | Online verkaufen, ohne dass der Shop die Kunden kennt | im Buch | Kapitel `@online-shop`, Kasten in `@buero-cloud` |
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
 | 16 | Netzzonen planen | im Buch | `@firewalls-planen` und `@wlan` |
+| 17 | Änderungen und Tests jenseits der Firewall | im Buch | `@systeme-haerten` |
+| 18 | Menschen kommen, wechseln, gehen | im Buch | `@arbeitsplaetze` |
+| 19 | Switches und andere Netzgeräte | im Buch | `@hochschulnetz` |
+| 20 | Zu Hause, auf Reisen, fremde USB-Sticks | im Buch | `@arbeitsplaetze` |
+| 21 | Telefonieren über das Internet | im Buch | `@wlan` |
+| 22 | Eigene Skripte sicher schreiben | im Buch | Kapitel `@eigene-skripte` |
+| 23 | Rollen und eine Leitlinie auf einer Seite | im Buch | `@notfall` |
+| 24 | Gemietete Server in der Cloud | im Buch | Kapitel `@gemietete-server` |
+| 25 | Köder | im Buch | `@ueberwachen` |
+| 26 | Industrie- und Gebäudetechnik (OT) | im Buch | `@firewalls-planen` |
 
-Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang.
-
-**Reihenfolge:** Es fehlt noch der Eingang.
+Alle Themen vom Dezember 2026 stehen im Buch.
 
 ## Eingang
 
-Aus dem Vergleich mit den Katalogen des BSI vom 27. Dezember 2026. Die ersten fünf fehlen im Buch oder sind dort dünn:
-
-- **Änderungen und Tests jenseits der Firewall.** Der Ablauf aus `@pf-betreiben` für alle Server: Testumgebung, Freigabe, Rückweg, Eintrag ins Protokoll. Platz: `@systeme-haerten`.
-- **Menschen kommen, wechseln, gehen.** Eine Prüfliste für den ersten Tag, den Wechsel der Aufgabe und den letzten Tag. Das Ausscheiden steht verteilt in `@wlan`, `@arbeitsplaetze`, `@buero-cloud` und `@schluessel-und-zertifikate`, der Anfang fehlt. Platz: `@arbeitsplaetze`.
-- **Switches und andere Netzgeräte.** Verwaltung, Updates, ungenutzte Anschlüsse, DHCP Snooping und Dynamic ARP Inspection, die in `@haeufige-angriffe` nur genannt werden. Platz: `@hochschulnetz`.
-- **Arbeiten zu Hause und auf Reisen, fremde USB-Sticks.** Mithören, Mitlesen, Papier unterwegs, Grenzkontrollen, der gefundene Stick. Platz: `@arbeitsplaetze`.
-- **Telefonieren über das Internet (VoIP).** Eigenes Netz für Telefone, Zugangsdaten der Anlage, teure Anrufe auf fremde Rechnung. Platz: `@wlan` oder `@hochschulnetz`.
-
-Diese fünf wurden am 24. Dezember 2026 zuerst weggelassen. Seit dem 28. Dezember kommen auch sie ins Buch, jeweils kurz:
-
-- **Sicher programmieren,** nur ein kurzes Kapitel für eigene Skripte: Geheimnisse, fremde Bausteine, Updates. Der Umgang mit fremden Eingaben steht schon in `@fremde-eingaben`.
-- **Rollen und eine Leitlinie auf einer Seite:** Wer ist für Sicherheit zuständig, und was hat die Leitung beschlossen? Ohne Zertifizierung.
-- **Gemietete Server in der Cloud:** Firewallregeln und Rechte beim Anbieter. `@buero-cloud` behandelt nur fertige Dienste.
-- **Köder (honeypots):** ein Konto oder eine Adresse, die niemand benutzt. Jeder Zugriff ist ein Alarm.
-- **Industrie- und Gebäudetechnik (OT),** eine Seite: warum sie anders ist und in eine eigene Zone gehört.
+Zurzeit leer. Eine Zeile mit der Idee genügt.

@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @schluessel-und-zertifikate, @host-firewalls und @pf-einrichten. Arbeitsplätze, Telefone und E-Mail behandelt Kapitel @arbeitsplaetze.
 
-> **Zum Stand:** Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Freigabe und Rechte aus Abschnitt @eine-freigabe-mit-gruppenrechten wurden mit Samba 4.22 auf Debian 13 geprüft.
+> **Zum Stand:** Die gezeigte Ausgabe von Lynis stammt aus Version 3.0.9 auf einer Ubuntu-Testmaschine. Freigabe und Rechte aus Abschnitt @eine-freigabe-mit-gruppenrechten wurden mit Samba 4.22 auf Debian 13 geprüft. Der Wecker aus Abschnitt @ändern-mit-rückweg lief auf Debian 13.
 
 ## Dreimal dasselbe Passwort
 
@@ -343,6 +343,50 @@ Einen Server von Hand zu härten, ist eine gute Übung. Beim zehnten schleichen 
 
 Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*, sind alle künftigen Kopien gehärtet.
 
+## Ändern mit Rückweg
+
+Ein gehärteter Server bleibt es nicht, wenn jeder nebenbei etwas umstellt. Für die Firewall gibt es dafür einen festen Ablauf (Kapitel @pf-betreiben). Auf allen anderen Servern genügt derselbe Gedanke, abgestuft nach Größe:
+
+| Änderung | Wer stimmt zu? | Wo zuerst? | Weg zurück |
+|---|---|---|---|
+| **Klein:** ein neues Konto, ein Sicherheitsupdate | niemand, es ist einmal vorab erlaubt | direkt | bekannt und schon benutzt |
+| **Normal:** neuer Dienst, neue Hauptversion, neue Rechte | eine zweite Person | auf einer Kopie | Sicherungspunkt oder alte Datei, ausprobiert |
+| **Dringend:** Lücke wird gerade ausgenutzt | wer Bereitschaft hat | direkt | wie „normal“, die Zustimmung kommt am nächsten Tag |
+
+Eine normale Änderung hat sechs Schritte:
+
+1. **Warum?** Ein Satz, dazu der Tag und wer etwas davon merkt.
+2. **Auf der Kopie probieren.** In Proxmox ist sie mit `qm clone` in Minuten da. Trenne sie vom echten Netz, sonst verschickt sie echte Mails. Das BSI verlangt für Tests eine eigene, abgetrennte Umgebung [6]. Echte Kundendaten gehören nicht hinein.
+3. **Prüfen lassen.** Fast jeder Dienst kann seine Konfiguration lesen, ohne sie zu benutzen.
+4. **Rückweg vorbereiten,** bevor du anfängst.
+5. **Ändern und nachweisen.** Geht das Neue, und geht das Alte noch?
+6. **Aufschreiben:** was, wann, wer, Ergebnis. Ein Eintrag in Git ist genug.
+
+| Dienst | Prüft, ohne zu ändern |
+|---|---|
+| SSH | `sshd -t` |
+| nginx | `nginx -t` |
+| nftables | `nft -c -f /etc/nftables.conf` |
+| Samba | `testparm -s` |
+| sudo | `visudo -c` |
+| systemd | `systemd-analyze verify /etc/systemd/system/NAME.service` |
+
+Eine richtige Schreibweise heißt noch nicht, dass du danach hineinkommst. Für Änderungen am eigenen Zugang stellst du deshalb einen Wecker, der alles zurücksetzt, wenn du ihn nicht abstellst:
+
+```console
+# cp -p /etc/ssh/sshd_config /root/sshd_config.alt
+# systemd-run --on-active=10min --unit=rueckweg \
+    sh -c 'cp -p /root/sshd_config.alt /etc/ssh/sshd_config; systemctl restart ssh'
+```
+
+Jetzt änderst du die Datei, prüfst mit `sshd -t`, startest `ssh` neu und meldest dich in einem *zweiten* Fenster an. Klappt das, stellst du den Wecker ab:
+
+```console
+# systemctl stop rueckweg.timer
+```
+
+Klappt es nicht, wartest du zehn Minuten.
+
 ## Übung: Vorher und nachher
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
@@ -362,12 +406,16 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 
 **Teil E: Die Host-Firewall (60 Minuten).** Setze die Aufgabe aus Abschnitt @die-host-firewall-auf-servern auf `gast` mit nftables um. Damit du die Wirkung der Host-Firewall siehst, musst du auf `fw` vorübergehend den Weg freigeben: von LAN und DMZ zum Gastnetz, Port 22. Führe die Nachweise von `admin` und von `web`. Setze danach in der nft-Datei die Zeile `tcp dport 22 drop` einmal vor und einmal hinter die Erlaubnis. Sage das Ergebnis vorher voraus und vergleiche es mit Übung @übung-von-der-matrix-zum-bestandenen-test, Teil D. Ergänze zum Schluss deine Regelmatrix aus Kapitel @firewalls-planen um eine Spalte „innerhalb der Zone“. Was müssen Geräte derselben Zone voneinander wirklich?
 
+**Teil F: Der Wecker (20 Minuten).** Stelle auf `web` den Rückweg aus Abschnitt @ändern-mit-rückweg auf zwei Minuten und lege den SSH-Dienst absichtlich auf Port 2222. Stelle den Wecker *nicht* ab. Weise mit `ss -tln` nach, dass Port 22 von allein wiederkommt.
+
 <details>
 <summary>Lösungshinweise</summary>
 
 **Teil D:** `ss -tlnp` zeigt für `smbd` nur `127.0.0.1:445`. Kann Jonas nach dem Schließen noch eine Datei überschreiben, fehlt das `chown`. Bekommt Mira schon beim Verbinden eine Absage, fehlt sie in der Gruppe `buero` oder hat noch kein Samba-Passwort. Aufräumen: `apt purge samba smbclient`, dann `rm -r /srv/projekte` und `userdel -r mira`.
 
 **Teil E:** Vergiss nicht, die vorübergehende Regel auf `fw` wieder zu entfernen und die Nachweistabelle aus Kapitel @pf-einrichten noch einmal zu prüfen. Steht die Sperre vor der Erlaubnis, ist SSH gesperrt, denn die erste passende Regel entscheidet. Dahinter hat sie für die Verwaltung keine Wirkung. Bei pf war es genau umgekehrt. Was Geräte derselben Zone voneinander müssen, lautet bei Arbeitsplätzen meist „nichts“. Bei Servern können es Datenbankverbindungen oder Datensicherungen sein, und zwar benannte zwischen bestimmten Rechnern.
+
+**Teil F:** `sshd -t` meldet keinen Fehler, denn Port 2222 ist eine gültige Einstellung. Von `admin` aus kämst du trotzdem nicht mehr hinein, weil Regelwerk und Host-Firewall nur Port 22 erlauben. Genau solche Fehler findet eine Prüfung der Schreibweise nicht.
 
 </details>
 
@@ -388,6 +436,7 @@ Ein kleiner Anfang ist die Vorlage aus Kapitel @labor. Härtest du die *Vorlage*
 - Auf Linux-Servern steht die Host-Firewall in einer nftables-Datei: `inet` für beide IP-Versionen, bestehende Verbindungen ausdrücklich erlaubt. Docker umgeht `ufw`, also wird von außen gemessen.
 - Auf gemeinsamen Laufwerken schreibt nur die Projektgruppe, in abgeschlossenen Projekten niemand.
 - Lynis zeigt Veränderungen, keine absolute Sicherheit.
+- Eine Änderung beginnt mit dem Rückweg. Für den eigenen Zugang stellt ihn ein Wecker sicher.
 
 ### Kontrollfragen
 
@@ -425,3 +474,4 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn 
 3. Lynis, <https://cisofy.com/lynis/>
 4. CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
 5. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
+6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine OPS.1.1.3 Patch- und Änderungsmanagement und OPS.1.1.6 Software-Tests und -Freigaben, Anforderung A13, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>

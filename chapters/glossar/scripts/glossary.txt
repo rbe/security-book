@@ -342,3 +342,7 @@ webproxy|ICAP|Internet Content Adaptation Protocol|Protokoll, mit dem ein Proxy 
 online-shop|Kundenkartei|customer registry|Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus.
 online-shop|HMAC|hash-based message authentication code|Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen.
 online-shop|PCI DSS|Payment Card Industry Data Security Standard|Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet.
+eigene-skripte|Credential|credential|Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht.
+eigene-skripte|ShellCheck|ShellCheck|Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen.
+gemietete-server|cloud-init|cloud-init|Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet.
+gemietete-server|Metadatendienst|metadata service|Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel.

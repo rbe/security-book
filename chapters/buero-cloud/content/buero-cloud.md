@@ -251,7 +251,7 @@ Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben un
 
 Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [29]. Maßgeblich ist der Bericht zu deinem Dienst.
 
-Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Den Aufbau eigener Server und Netze bei einem Cloud-Anbieter behandelt dieses Buch nicht.
+Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Wenn du statt fertiger Dienste eigene Server mietest, lies in Teil III Kapitel @gemietete-server.
 
 ## Übung: Aufräumen am eigenen Konto
 

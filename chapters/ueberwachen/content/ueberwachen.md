@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @netzverkehr-analysieren, @nmap, @pf-betreiben und @systeme-haerten. Kläre außerhalb des Labors vorab die Fragen aus Abschnitt @daten-die-du-nebenbei-siehst, denn Überwachung betrifft immer auch Menschen.
 
-> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Ubuntu 24.04. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt.
+> **Zum Stand:** Die Versuche mit Suricata wurden in einem Nachbau des Labornetzes mit Version 7.0.3 durchgeführt. Der Alarmweg aus Abschnitt @vom-alarm-zum-menschen wurde mit OpenBSD 8.0 und Debian 13 in virtuellen Maschinen ausprobiert, einschließlich Neustart der Firewall. Die Protokollzone aus Abschnitt @zentral-sammeln kam danach hinzu. Regeln, Nachweis und Alarmweg liefen mit ihr noch einmal, die Firewall auf OpenBSD 8.0, die übrigen Rechner als Netzwerk-Namensräume unter Ubuntu 24.04. Die Befehle auf dem Proxmox-Host sind nicht ausgeführt. Der Köder aus Abschnitt @köder-ein-alarm-ohne-fehlalarme lief auf einer einzelnen Maschine mit Debian 13, ohne den Weg über `wacht`.
 
 ## Die Warnung, die niemand sah
 
@@ -253,6 +253,41 @@ Jede Regel, die ein Mensch zu sehen bekommt, muss drei Fragen bestehen:
 
 Schon einer davon hätte in der Fallstudie jemanden früher als am sechsten Tag wecken können.
 
+## Köder: ein Alarm ohne Fehlalarme
+
+Regeln auf Unmögliches sind die besten. Mit einem **Köder** (honeypot, bei einzelnen Daten honeytoken) stellst du das Unmögliche selbst her: etwas, das niemand braucht und das nur findet, wer herumsucht. Jede Berührung ist ein Alarm.
+
+Der kleinste Köder ist ein Name. Lege in die Freigabe des Büros eine Datei `zugang-alt.txt`:
+
+```text
+Archivserver web, Benutzer svc-archiv, Passwort Sommer-Archiv-2019
+```
+
+Das Konto `svc-archiv` gibt es nirgends. Wer es benutzt, hat die Datei gelesen und wollte hinein. Auf `wacht` kommt in `/etc/rsyslog.d/05-alarm.conf` eine zweite Regel dazu, mit derselben Aktion `ommail` wie in Abschnitt @vom-alarm-zum-menschen:
+
+```text
+if ($msg contains "svc-archiv") then {
+    action(type="omfile" file="/var/log/alarm.log")
+}
+```
+
+Ein Versuch mit `ssh svc-archiv@10.10.30.10` hinterlässt auf `web` eine Zeile, die sofort weitergereicht wird:
+
+```text
+sshd-session[2044]: Invalid user svc-archiv from 10.10.10.30 port 35266
+```
+
+Damit weißt du zweierlei: Jemand liest Dateien, die ihn nichts angehen, und von welcher Adresse aus.
+
+| Köder | Schlägt an, wenn | Achte darauf |
+|---|---|---|
+| Name eines Kontos, das es nicht gibt | jemand sich damit anmeldet | Der Name muss in jeder Anmeldung auftauchen, die du sammelst |
+| Unbenutzte Adresse im LAN | jemand das Netz absucht | Virenschutz und Inventar suchen auch, nimm sie aus |
+| Datei, die beim Öffnen eine Adresse aufruft | jemand sie öffnet, auch außerhalb des Hauses | Viele Programme fragen vorher, dann bleibt es still |
+| Ein ganzer Scheinserver | jemand ihn angreift | Er ist ein echter Server mehr, der gepflegt und eingesperrt werden muss |
+
+Fang mit dem ersten an und lass den letzten weg. Ein Köder ersetzt nichts: Wer ihn nicht findet, löst nichts aus [8]. Weihe eine zweite Person ein, damit niemand die Datei gutmütig aufräumt oder das Konto anlegt. Echte Passwörter gehören nie hinein, auch keine ähnlichen.
+
 ## Rechner überwachen mit Wazuh
 
 Mit einigen Dutzend Rechnern wird das Durchsuchen von Textdateien mühsam. Ein **SIEM** (Security Information and Event Management) sammelt Meldungen vieler Quellen, verknüpft sie und zeigt sie an einer Stelle. **Wazuh** ist ein verbreitetes freies System dieser Art. Auf den überwachten Rechnern läuft ein Agent, in der Mitte stehen Server, Speicher und Oberfläche. Der Agent erkennt unter anderem veränderte Systemdateien, auffällige Anmeldungen und bekannte Schwachstellen.
@@ -376,6 +411,8 @@ Damit ist auch der fünfte Alarm aus Abschnitt @fehlalarme-und-normalzustand erl
 
 **Teil F: Der Zettel (15 Minuten).** Schreibe zu deinem besten Alarm den Zettel aus Abschnitt @vom-alarm-zum-menschen. Gib ihn jemandem, der nicht dabei war. Versteht die Person, was zu tun ist?
 
+**Teil G: Der Köder (20 Minuten).** Lege den Namen aus Abschnitt @köder-ein-alarm-ohne-fehlalarme aus, ergänze die Regel und melde dich von `buero` mit `ssh svc-archiv@10.10.30.10` an. Wie lange dauert es bis zur Zeile in `alarm.log`? Durchsuche danach eine Woche lang nichts mehr und sieh nach, ob der Köder allein geblieben ist.
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -390,6 +427,8 @@ alert tcp 10.10.30.10 any -> 10.10.10.0/24 any (msg:"LABOR DMZ will ins LAN"; fl
 Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewall sperrt den Versuch, Suricata meldet ihn trotzdem, weil es auf dem Absender läuft. Auf einem übernommenen Rechner könnte der Angreifer es abschalten. Denselben Alarm liefert unabhängig davon das pflog auf `fw`, wenn du es wie in Abschnitt @vom-alarm-zum-menschen weiterleitest.
 
 **Teil E:** Fange vorn an: Steht die Sperre im pflog? Läuft auf `fw` das `tcpdump` der Weiterleitung? Steht die Zeile auf `wacht` unter `/var/log/entfernt/10.10.50.1`? Steht sie in `alarm.log`? Erst danach suchst du beim Mailprogramm mit `journalctl -u opensmtpd`. Bleibt nur die zweite Nachricht aus, ist nichts kaputt: Innerhalb von fünf Minuten kommt absichtlich keine.
+
+**Teil G:** Es sind Sekunden. Kommt nichts an, prüfe zuerst auf `web`, ob die Zeile mit `Invalid user` im Protokoll steht, und dann den Weg wie in Teil E. Schlägt der Köder ohne dich an, ist das ein Vorfall, bis das Gegenteil feststeht.
 
 </details>
 
@@ -410,6 +449,7 @@ Auslösen lässt sie sich auf `web` mit `nc -z -w 1 10.10.10.10 22`. Die Firewal
 - Jede Schwelle lässt langsame Angriffe durch. Regeln auf Unmögliches brauchen keine Schwelle.
 - Zu viele Alarme sind so gut wie keine.
 - Auch das Ausbleiben von Meldungen ist eine Meldung. Ein täglicher Bericht beweist, dass der Weg zum Menschen noch steht.
+- Ein Köder ist ein Name oder eine Datei, die niemand braucht. Jede Berührung ist ein Alarm.
 
 ### Kontrollfragen
 
@@ -445,3 +485,4 @@ Du merkst jetzt, wenn etwas geschieht. Noch besser ist es, die Lücke vorher zu 
 5. Zeek Documentation, <https://docs.zeek.org>
 6. OpenBSD-Handbuchseite crontab(5), <https://man.openbsd.org/crontab.5>
 7. rsyslog: ommail, Mail Output Module, <https://docs.rsyslog.com/doc/configuration/modules/ommail.html>
+8. Oneconsult: Deception-basierte Verteidigung mit Canarytokens, iX 2/2024, <https://www.oneconsult.com/wp-content/uploads/2024/02/Deception-basierte-Verteidigung-mit-Canarytokens_ix.2024.02.106_110.pdf>

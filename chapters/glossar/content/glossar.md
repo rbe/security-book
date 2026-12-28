@@ -124,6 +124,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen. *Kapitel @buero-cloud*
 
+**cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Kapitel @gemietete-server*
+
 **Cluster** (cluster). Alle Rechner, die Kubernetes gemeinsam verwaltet. *Kapitel @kubernetes*
 
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
@@ -135,6 +137,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Cookie** (cookie). Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen. *Kapitel @andere-wissen*
 
 **Core Rule Set** (core rule set, CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Kapitel @webproxy*
+
+**Credential** (credential). Geheimnis, das systemd einem Dienst beim Start in einen eigenen Ordner legt. Andere Benutzer und Dienste sehen es nicht. *Kapitel @eigene-skripte*
 
 **Credential Stuffing** (credential stuffing). Ausprobieren von Zugangsdaten, die bei einem anderen Dienst gestohlen wurden. *Kapitel @haeufige-angriffe*
 
@@ -380,6 +384,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Metadaten** (metadata). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Kapitel @netzverkehr-analysieren*
 
+**Metadatendienst** (metadata service). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Kapitel @gemietete-server*
+
 **Minimale Rechte** (least privilege). Jeder bekommt nur die Rechte, die für die Aufgabe nötig sind. *Kapitel @systeme-haerten*
 
 **MITRE ATT&CK**. Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken. *Kapitel @angriffe-simulieren*
@@ -565,6 +571,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Service Mesh** (service mesh). Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt. *Kapitel @kubernetes*
 
 **Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel @systeme-haerten*
+
+**ShellCheck**. Programm, das Shell-Skripte liest und typische Fehler meldet, ohne sie auszuführen. *Kapitel @eigene-skripte*
 
 **Sicherheitsschlüssel** (security key). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Kapitel @kryptografie*
 

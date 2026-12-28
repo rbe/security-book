@@ -52,6 +52,9 @@ with the same weak password. Whoever had it on the first had the other two for f
     @datensicherung.
 - Einmal richtig, dann immer gleich
   Configuration as text, Ansible as an outlook.
+- Ändern mit Rückweg
+  Small, normal and urgent changes. Six steps. Commands that check without changing. A timer that
+  restores the old file.
 - Übung: Vorher und nachher
 
 ## Figures
@@ -67,6 +70,7 @@ diagonal of the rule matrix.
 - Teil C: Noch einmal messen (15 Minuten)
 - Teil D: Das gemeinsame Laufwerk (45 Minuten)
 - Teil E: Die Host-Firewall (60 Minuten)
+- Teil F: Der Wecker (20 Minuten)
 
 ## Take care
 Say at the end of the chapter what was tested. In the first edition:
@@ -85,3 +89,4 @@ privilege), Rechteausweitung (privilege escalation), Setgid (setgid).
 - Lynis, <https://cisofy.com/lynis/>
 - CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
 - Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine OPS.1.1.3 Patch- und Änderungsmanagement und OPS.1.1.6 Software-Tests und -Freigaben, Anforderung A13, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>

@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @risiken, @wlan, @host-firewalls und @firewalls-planen bis @vpn.
 
-> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1]. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen.
+> **Zum Stand:** Die Beispiele gelten für pf auf **OpenBSD** und folgen dem PF User’s Guide. Zonenmodell, Anker, VLANs und das Firewall-Paar wurden auf OpenBSD 8.0 in virtuellen Maschinen aufgebaut und gemessen. Die Fallstudie stützt sich auf den veröffentlichten Bericht der betroffenen Hochschule [1]. Die Kästen mit nftables liefen auf Debian 13 mit nftables 1.1.3 zwischen nachgebildeten Netzen. Die Schutzfunktionen der Switches sind nicht ausprobiert und folgen der Dokumentation von Cisco.
 
 ## Sechs Tage im Februar
 
@@ -409,6 +409,23 @@ Der Messrechner mit dem Betriebssystem von 2008 lässt sich nicht aktualisieren,
 
 Ein Campus hat Dutzende Technikräume, und in jedem steht ein Switch, an dem mehrere Zonen hängen. Wer davorsteht, umgeht jede Regel auf der Firewall. Führe sie deshalb als eigene Liste: Raum, was darin steht, wer einen Schlüssel hat, wer ihn zuletzt geprüft hat. Lagerraum für Putzmittel und Verteiler vertragen sich nicht. Fremdfirmen bekommen Begleitung oder wenigstens einen Eintrag im Schlüsselbuch (Kapitel @besuch-und-dienstleister).
 
+### Der Switch passt mit auf
+
+Die Firewall sieht nur, was zwischen den Zonen läuft. Innerhalb einer Zone steht allein der **Switch** zwischen den Geräten. Ein verwaltbarer Switch kann dort Angriffe abwehren, die in Kapitel @haeufige-angriffe nur genannt sind:
+
+| Funktion | Wehrt ab | Stolperstelle |
+|---|---|---|
+| **Unbenutzte Anschlüsse aus,** sonst in ein leeres VLAN | das Notebook an der Dose im Flur | jemand muss sie bei Bedarf einschalten |
+| **Port Security:** nur wenige Hardwareadressen je Anschluss | den heimlichen zweiten Switch | Dockingstationen und Telefone zählen mit |
+| **DHCP Snooping:** Adressen verteilt nur der Anschluss des echten Servers | den falschen Router, der sich per DHCP einträgt | erst den Anschluss des Servers als vertrauenswürdig eintragen |
+| **Dynamic ARP Inspection:** vergleicht ARP mit der Liste aus DHCP Snooping | ARP-Spoofing | Geräte mit fester Adresse fehlen in der Liste und fliegen aus dem Netz [11] |
+
+Die letzten beiden gehören zusammen und werden in dieser Reihenfolge eingeschaltet. Lass die Liste erst einige Tage wachsen und trage Drucker und Server mit fester Adresse von Hand ein. Beginne mit *einem* VLAN, in dem du selbst sitzt.
+
+**Der Switch ist auch ein Rechner.** Er braucht Updates, ein eigenes Passwort statt des Werkspassworts, ein Ablaufdatum für den Support und eine Sicherung seiner Konfiguration. Verwaltet wird er nur aus dem Verwaltungsnetz und mit SSH oder HTTPS, nie mit Telnet. Unbenutzte Anschlüsse abzuschalten und die Verwaltung abzutrennen, steht auch in den Anforderungen des BSI [10].
+
+Die Namen unterscheiden sich je nach Hersteller. Ein billiger Switch ohne Verwaltung kann nichts davon.
+
 ### Wer entscheidet?
 
 | Aufgabe | Institut | Rechenzentrum | Leitung |
@@ -519,3 +536,5 @@ Die Wege sind begrenzt. In der Fallstudie genügte am Ende aber auch ein schwach
 7. OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 8. NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
 9. Dart u. a.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
+10. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.3.1 Router und Switches, Anforderungen A1, A13 und A19, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+11. Cisco: Troubleshoot Dynamic ARP Inspection (DAI), <https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html>

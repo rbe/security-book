@@ -35,8 +35,8 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
 5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
 6. Three parts for three readers: beginners, people who look after a small office on the side, and
-   administrators. Phones and cloud services are part of the book, building
-   servers at a cloud provider is not.
+   administrators. Phones and cloud services are part of the book, and so are
+   servers rented at a cloud provider, in one short chapter.
 7. "BSI IT-Grundschutz" means Grundschutz++. The old Kompendium appears only as
    context, and as the source of rules that name its module numbers.
 8. DSK means Datenschutzkonferenz.
@@ -82,7 +82,9 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
 | `systeme-haerten` | Server härten |
 | `dienste-einsperren` | Dienste und Container einsperren |
+| `eigene-skripte` | Eigene Skripte, die nichts verraten |
 | `kubernetes` | Kubernetes: viele Container, ein Cluster |
+| `gemietete-server` | Gemietete Server in der Cloud |
 | `datensicherung` | Datensicherung, die niemand löschen kann |
 | `zentrale-anmeldung` | Zentrale Anmeldung und Administratorkonten |
 | `ueberwachen` | Überwachen und erkennen |
@@ -212,6 +214,7 @@ office, without the lab.
 | `wacht` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @ueberwachen | 10.10.50.20 |
 | `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
 | `proxy` (232) | web proxy in both directions: nginx, OAuth2 Proxy, Dex, Coraza, ClamAV, Squid; in the DMZ, only in chapter @webproxy | 10.10.30.20 |
+| `miete` (240) | plays the rented server, sets itself up with cloud-init; at `vmbr0`, deleted after the exercise, only in chapter @gemietete-server | by DHCP |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
@@ -648,7 +651,8 @@ figures of the Verizon DBIR, the browsers' default for `SameSite` and their supp
 `setHTML()` (chapter @fremde-eingaben), the guidance of the
 Datenschutzkonferenz on cameras (chapter @besuch-und-dienstleister), the versions of K3s, Kubernetes and
 Istio (chapter @kubernetes), of OAuth2 Proxy, Dex, Coraza and CRS and the law on private use of the internet at work (chapter @webproxy),
-the final version of the EDPB recommendations 2/2025 and PCI DSS (chapter @online-shop), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
+the final version of the EDPB recommendations 2/2025 and PCI DSS (chapter @online-shop), the defaults of cloud firewalls and of the metadata service (chapter
+@gemietete-server), of Podman and Docker (chapter @dienste-einsperren), the versions of OpenBSD, Proxmox VE, Samba, Windows, Wazuh and
 ATT&CK, and BSI C5.
 
 **Done when**

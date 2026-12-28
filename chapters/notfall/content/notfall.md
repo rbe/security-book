@@ -56,6 +56,38 @@ Wächst das Büro, kommen eigene Server dazu oder verlangt ein Kunde Nachweise, 
 - **Erledigt ist, was geprüft ist.** Die dritte Spalte in den Tabellen ist die eigentliche Liste.
 - **Schreib auf, was du *nicht* tust,** und lass die Leitung es abnicken. Ein bewusst getragenes Risiko ist in Ordnung (Abschnitt @vier-arten-mit-einem-risiko-umzugehen). Eines, das nur du kennst, wird im Ernstfall deines.
 
+## Eine Seite, die die Chefin unterschreibt
+
+Jonas hat einen Plan, aber keinen Auftrag. Beim ersten Streit um ein gesperrtes Programm fragt jemand: „Wer sagt das?“ Die Antwort muss vorher feststehen. Für das BSI liegt die Verantwortung bei der Leitung. Sie beschließt eine **Leitlinie** (security policy) und benennt jemanden, der sich kümmert und direkt an sie berichten darf [6].
+
+Im kleinen Büro passt das auf eine Seite:
+
+```text
+Informationssicherheit im Planungsbüro
+
+Wozu:       Wir wollen Termine halten, auch wenn die IT ausfällt, und die Daten
+            von Bauherren und Beschäftigten schützen.
+Gilt für:   alle, die hier arbeiten, und alle Geräte, auf denen Arbeit liegt.
+
+Leitung:    trägt die Verantwortung, gibt Zeit und Geld, entscheidet über Risiken.
+Jonas:      kümmert sich, prüft, berichtet jedes Vierteljahr der Leitung.
+            Darf im Notfall Geräte und Zugänge sofort sperren, auch nachts.
+Mira:       vertritt Jonas. Kennt die Notfallkarte und den Umschlag im Tresor.
+Alle:       melden sofort, was ihnen seltsam vorkommt. Niemand bekommt dafür Ärger.
+
+Drei Regeln ohne Ausnahme:
+            1. Zweiter Faktor für jedes Konto, das von außen erreichbar ist.
+            2. Neue Kontonummern gelten erst nach einem Rückruf.
+            3. Kein Projekt nur auf einem einzelnen Gerät.
+Ausnahmen:  schriftlich, mit Ablaufdatum, von der Leitung.
+
+Nächste Durchsicht: Januar 2028          Unterschrift: ____________
+```
+
+Zwei Zeilen sind die wichtigsten. „Darf sofort sperren“ erspart im Ernstfall die Suche nach jemandem, der es erlaubt. „Niemand bekommt dafür Ärger“ entscheidet, ob du nach fünf Minuten davon erfährst.
+
+Wer für den Datenschutz zuständig ist, steht nur dabei, wenn ihr jemanden benennen müsst (Kapitel @datenschutz). Kümmern und Kontrollieren sollten nicht in derselben Hand liegen: Einmal im Jahr sieht jemand anderes nach, ob stimmt, was im Bericht steht.
+
 ## Die erste Viertelstunde
 
 Unter Druck denkt niemand gut. Deshalb entscheidest du heute, was am Montag gilt, und es passt in eine Tabelle:
@@ -212,6 +244,7 @@ Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Damit 
 | | Gastnetz und Router von innen und von außen messen | @wlan |
 | | Einen ganzen Projektordner zurückholen, Zeit messen | @sicherung-buero |
 | **jährlich** | Risikoliste neu bewerten, mit der Leitung | @risiken |
+| | Die unterschriebene Seite durchsehen, Rechte nach Aufgabenwechseln prüfen | @notfall, @arbeitsplaetze |
 | | Verzeichnis der Verarbeitungen durchsehen | @datenschutz |
 | | Vorfall am Tisch durchspielen, Notfallkarte erneuern | @notfall |
 | | Geräte ohne künftige Updates ersetzen | @arbeitsplaetze |
@@ -272,6 +305,7 @@ Es gibt keine perfekte Lösung. Gut war die Übung, wenn Teil B nicht leer gebli
 - Meldefristen laufen ab Kenntnis, auch am Wochenende.
 - Für jeden wichtigen Dienst steht fest, wie lange er fehlen darf und was ihn so lange ersetzt.
 - Ein Kalender mit Terminen und Namen hält am Leben, was du eingerichtet hast.
+- Eine unterschriebene Seite legt fest, wer sich kümmert und wer im Notfall sperren darf.
 
 ### Kontrollfragen
 
@@ -309,3 +343,4 @@ Damit ist der zweite Teil dieses Buchs zu Ende, und für viele Büros ist das de
 3. Zentrale Ansprechstellen Cybercrime der Polizeien, <https://www.allianz-fuer-cybersicherheit.de/ACS/ZACs>
 4. Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
 5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de/dok/13035678>
+6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein ISMS.1 Sicherheitsmanagement, Anforderungen A1, A3 und A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
