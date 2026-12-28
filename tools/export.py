@@ -62,8 +62,6 @@ def export(out):
     readme = README.format(title=title)
     for label in re.findall(r"^[a-z].*$", (ROOT / "chapters/order.txt").read_text(encoding="utf-8"), re.M):
         source = ROOT / f"chapters/{label}/content/{label}.md"
-        if not source.exists():
-            source = source.with_suffix(".de.md")
         commands, files, last = [], [], None
         for section, m, code in blocks(source.read_text(encoding="utf-8")):
             if section != last:

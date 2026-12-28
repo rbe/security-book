@@ -1,8 +1,7 @@
 """Small helpers that draw the book's diagrams in one style. Used by chapters/*/scripts/diagrams.py.
 
 The scripts hold the English texts. With BOOK_LANG=de, every text is looked up in diagrams.de.txt beside
-the script, one "English = German" per line, and the picture is saved as name.de.svg.
-A chapter without an English text still has German texts in its script, and only name.de.svg."""
+the script, one "English = German" per line, and the picture is saved as name.de.svg."""
 import os
 import re
 import sys
@@ -23,7 +22,6 @@ LABELS = [line for line in ORDER.splitlines() if line and line[0] != "#"]
 GERMAN = os.environ.get("BOOK_LANG") == "de"
 SCRIPT = Path(sys.argv[0]).resolve()
 CHAPTER = SCRIPT.parents[1] if len(SCRIPT.parents) > 1 else SCRIPT.parent
-HAS_ENGLISH = (CHAPTER / "content" / f"{CHAPTER.name}.md").exists()
 HAS_GERMAN = (CHAPTER / "content" / f"{CHAPTER.name}.de.md").exists()
 WORDS = SCRIPT.with_name("diagrams.de.txt")
 WORDS = dict(line.split(" = ", 1) for line in WORDS.read_text(encoding="utf-8").splitlines() if " = " in line) if WORDS.exists() else {}
@@ -32,7 +30,7 @@ missing = []
 
 def translate(text):
     """The text in the language of this run. Texts without letters stay as they are."""
-    if not GERMAN or not HAS_ENGLISH or not re.search(r"[^\W\d_]", re.sub(r"@[\w-]+", "", text)):
+    if not GERMAN or not re.search(r"[^\W\d_]", re.sub(r"@[\w-]+", "", text)):
         return text
     if text not in WORDS:
         missing.append(text)
@@ -90,8 +88,8 @@ class Drawing:
 
     def save(self, name):
         """Write to the images folder of the chapter whose script is running. With CHECK=1, only
-        report a file that differs. A picture is drawn only for the languages the chapter exists in."""
-        if not (HAS_GERMAN if GERMAN else HAS_ENGLISH):
+        report a file that differs. The German picture is drawn once the chapter has a German text."""
+        if GERMAN and not HAS_GERMAN:
             return
         if GERMAN and missing:
             sys.exit(f"Missing in {CHAPTER.name}/scripts/diagrams.de.txt: " + "; ".join(missing))

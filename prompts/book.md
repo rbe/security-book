@@ -13,9 +13,6 @@ rest. A chapter writer reads Part A, step 3 and one file from `chapters/`.
 | 6 | checked commands and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
 
-The first edition was written in German. Until every chapter has an English text, the section
-"From German to English" at the end of step 4 says how a chapter gets one.
-
 # Part A: for every step
 
 ## Goal
@@ -56,8 +53,8 @@ mistake shows up while translating, correct the English chapter first.
 - `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
 - Labels, file names, machine names, code and its comments are English in both editions, so that one set
   of commands is tested once.
-- A chapter is translated after I have approved its English version. Until then, an edition shows
-  the text of the other language with a note.
+- A chapter is translated after I have approved its English version. Until then, the German
+  edition shows the English text with a note.
 - A German chapter ends with a hidden line that names the English version it follows. `make status`
   lists the chapters that are missing or behind.
 
@@ -146,7 +143,7 @@ The files in `prompts/`, the plan included, use the same labels.
 **Files**
 - Everything of a chapter (content, images, scripts, tests) lies in its folder.
 - Everything in the repository is in English, except the German edition: files with `.de.` in their
-  name, German titles and terms, and prompts of chapters that have no English text yet.
+  name, German titles and terms.
 - Change generated files at their source: figures in `diagrams.py` and `diagrams.de.txt`, chapter
   @glossary in `glossary.txt`, the intro or the self-test.
 - Change a term everywhere: text, figures, glossary, plan, both editions.
@@ -478,7 +475,7 @@ box. Every SVG has `<title>` and `<desc>`, a white background and Helvetica.
 
 With `BOOK_LANG=de`, the same script writes `name.de.svg`, once the chapter has a German text. Every text
 with letters is looked up in `diagrams.de.txt`, one `English = German` per line, and a missing one stops the
-run. As long as a chapter has no English text, its script holds the German words and draws only `name.de.svg`.
+run.
 
 Colors (fill, stroke): blue `#e0ecf8`, `#1d4e89`; green `#e3f1e5`, `#2f6b3a`; yellow
 `#fdf0d5`, `#8a5a00`; red `#f9e1de`, `#9b2c1f`; gray `#f1f5f9`, `#64748b`; white `#ffffff`,
@@ -506,20 +503,19 @@ when a file is out of date.
 
 ## tools/export.py
 `make export` writes the code of all chapters to `build/examples`, the content of `rbe/security-book-examples`.
-It takes the English text of a chapter, and the German one until there is one. It stops when two blocks of a
+It takes the English text of a chapter. It stops when two blocks of a
 chapter are the same file.
 
 ## tools/translation.py
 The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
 English file, so `git diff ID chapters/LABEL/content/LABEL.md` shows what changed since. A chapter is
-missing in one language, unmarked, behind or current. A chapter that is behind is reported but does not stop `make check`,
+not translated yet, unmarked, behind or current. A chapter that is behind is reported but does not stop `make check`,
 because the English edition may move ahead.
 
 ## The tests
 A test does what the chapter tells the reader and compares the result with what the chapter
 promises. It takes commands, files and tables out of the chapter's own code blocks instead of
-repeating them, so that a change in the text is tested too. It reads the English chapter, and the German
-one as long as there is no English text. It starts with a comment `Proves: ...`
+repeating them, so that a change in the text is tested too. It reads the English chapter. It starts with a comment `Proves: ...`
 and, where needed, `Not covered: ...`.
 
 `make test` starts `tools/lab/run.sh LABEL` in a container per chapter: Debian 13 with all programs,
@@ -748,24 +744,6 @@ the difference.
 3. `make check` reports nothing, and `make status` does not name the chapter.
 
 **Report also** terms you translated for the first time, and mistakes you corrected in the English chapter.
-
-## From German to English
-The first edition exists only in German. A chapter gets its English text once, in this order:
-
-1. Read the whole German chapter. Write `content/LABEL.md` from it: the same statements in the same order, in
-   sentences that an English author would write, by the rules of step 3 and "Germany in English" in Part A.
-   Replace a comparison or joke that does not work in English.
-2. Take the title and the headings from `CONTENTS.md`. Their labels must be those of the German headings.
-3. Copy commands, files and outputs unchanged. What is still German in them becomes English in both
-   editions, and the tests run again.
-4. Write the English words into `scripts/diagrams.py` and the German ones into `scripts/diagrams.de.txt`. Look
-   at every figure in both languages.
-5. Add the English explanations to `glossary.txt`. The list "New terms" has the English names.
-6. Change learning goal, headings, captions and terms in `prompts/chapters/LABEL.md` to English.
-7. If you find a mistake, correct both texts.
-8. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`, then `make check`.
-
-Chapter @risks comes first and is shown to me. After my approval, it is the model for the others.
 
 # Step 5: the glossary
 

@@ -51,9 +51,8 @@ wait_for() {  # wait_for SECONDS COMMAND...: repeats a command until it succeeds
     done
 }
 
-chapter() {  # chapter [LABEL]: the file with the text of a chapter, the English one if there is one
-    local file=$BOOK/chapters/${1:-$LABEL}/content/${1:-$LABEL}
-    [ -f "$file.md" ] && echo "$file.md" || echo "$file.de.md"
+chapter() {  # chapter [LABEL]: the file with the English text of a chapter
+    echo "$BOOK/chapters/${1:-$LABEL}/content/${1:-$LABEL}.md"
 }
 
 cut_blocks() {  # cut_blocks CHAPTER.md DIRECTORY: writes every code block into a file of its own

@@ -2,11 +2,11 @@
 
 A book in three parts: "Safe in Everyday Life" for everybody who uses a computer, a phone and Wi-Fi, "The Small Office", and "Networks and Servers" for administrators and technically skilled readers in universities, small companies and home labs. The main example is pf on OpenBSD, joined by Linux, Windows and macOS. Laws, authorities and standards are those of Germany and the EU.
 
-The book has two editions from this repository. English is the main language, and German is the translation. The book was first written in German, so the German text is complete and the English one is being added chapter by chapter. As long as a chapter is not translated, the English edition shows the German text with a note. `make status` lists what is missing.
+The book has two editions from this repository. English is the main language, and German is the translation. As long as a new chapter is not translated, the German edition shows the English text with a note. `make status` lists what is missing.
 
 ## State
 
-- All chapters are written in German. The lab (chapter `lab`) is needed only in part III.
+- All chapters are written in English and translated into German. The lab (chapter `lab`) is needed only in part III.
 - The instructions in part I follow the BSI, the police and the consumer advice centers. They were not tried with real phones, private computers, a router or accounts of particular providers.
 - Chapter `simulating-attacks` covers planning, proof and report, but has no instructions for breaking in. Chapter `common-attacks` too explains attacks only as far as the defense needs it. The exercise of chapter `simulating-attacks` has not been played through in the lab yet.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now there are none.
@@ -43,7 +43,7 @@ $ make de         # only the German edition: build/it-security-de.*
 $ make pdf        # only one format, in both languages
 $ make parts      # one PDF per part, each with a glossary of its terms
 $ make check      # check chapters, contents, translations, sources, images and generated files
-$ make status     # which chapters are missing in one language, or behind
+$ make status     # which chapters are not translated yet, or behind
 $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
@@ -100,8 +100,6 @@ chapters/setting-up-pf/
 └── tests/lab.sh                   checks the commands of this chapter
 ```
 
-A chapter without an English text has no `diagrams.de.txt` yet. Its `diagrams.py` holds the German words itself and draws only `name.de.svg`.
-
 | Path | Content |
 |---|---|
 | `CONTENTS.md` | Table of contents: parts, chapters with German titles, sections |
@@ -132,8 +130,6 @@ A change of content starts in the English chapter and is then carried over to th
 4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
 
 If the English chapter changes later, `make status` reports the German one as behind and names the command that shows the change.
-
-For a chapter that exists only in German, the way is the other one for this first time: translate it into English, move the words of the figures, and run the same commands. From then on English comes first.
 
 ### Order, parts and numbers
 

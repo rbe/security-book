@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @permission, @nmap, @lab and @keys-and-certificates. You work only in the lab. Outside it, the rules from section @data-you-see-along-the-way apply.
 
-> **Tested with:** The captures in this chapter come from a replica of the lab network and are shortened by technical extras.
+> **Tested with:** The captures in this chapter come from a replica of the lab network, with technical extras left out.
 
 ## Three opinions and one capture
 

@@ -213,4 +213,4 @@ Wie ein Büro dieselbe Regel für Überweisungen aufschreibt, steht in Abschnitt
 
 Mira, ihr Paket und die Nachrichten in der Übung sind erfunden.
 
-<!-- translated from 5c78bc5c2de784391d629253412fafb750dedaa2 -->
+<!-- translated from 0f98c5fbcd1bbb1b0302fae7840022059e8cf524 -->
