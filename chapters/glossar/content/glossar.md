@@ -68,6 +68,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Authentizität** (authenticity). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Kapitel @risiken*
 
+**Autorisierung** (authorization). Prüfung, was jemand darf, nachdem feststeht, wer er ist. *Kapitel @schluessel-und-zertifikate*
+
 ### B
 
 **Backport** (backport). Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich. *Kapitel @schwachstellen*
@@ -76,7 +78,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bedrohung** (threat). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Kapitel @risiken*
 
-**Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen? *Kapitel @risiken*
+**Bedrohungsmodell** (threat model). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?. *Kapitel @risiken*
 
 **Befehlsinjektion** (command injection). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Kapitel @fremde-eingaben*
 
@@ -119,6 +121,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Client-Zertifikat** (client certificate). Zertifikat, mit dem sich ein Gerät oder eine Person gegenüber einem Server ausweist. *Kapitel @schluessel-und-zertifikate*
 
 **CLOUD Act** (Clarifying Lawful Overseas Use of Data Act). US-Gesetz, nach dem Anbieter Daten herausgeben müssen, über die sie verfügen, auch wenn diese in einem anderen Land liegen. *Kapitel @buero-cloud*
+
+**Cluster** (cluster). Alle Rechner, die Kubernetes gemeinsam verwaltet. *Kapitel @kubernetes*
 
 **Codewort** (code word). Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen. *Kapitel @eilige-mail*
 
@@ -171,6 +175,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Delegierte Regelpflege** (delegated administration). Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen. *Kapitel @hochschulnetz*
 
 **Denial of Service** (denial of service, DoS). Angriff, der einen Dienst durch Überlastung oder Absturz unerreichbar macht. *Kapitel @haeufige-angriffe*
+
+**Dienstkonto** (service account). Konto, mit dem sich ein Programm ausweist, nicht ein Mensch. *Kapitel @kubernetes*
 
 **Digitale Signatur** (digital signature). Mit einem privaten Schlüssel erzeugter Nachweis über Herkunft und Unversehrtheit von Daten. *Kapitel @kryptografie*
 
@@ -320,6 +326,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel @schwachstellen*
 
+**Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Kapitel @kubernetes*
+
 ### L
 
 **LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Kapitel @zentrale-anmeldung*
@@ -367,6 +375,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **NAS** (network attached storage). Speichergerät im Netz, das Ordner für mehrere Rechner bereitstellt. *Kapitel @sicherung-buero*
 
 **NAT** (network address translation). Umschreiben von Adressen an einer Netzgrenze. Kein Ersatz für Firewallregeln. *Kapitel @firewalls-planen*
+
+**NetworkPolicy** (network policy). Regel in Kubernetes, welche Pods einander über das Netz erreichen dürfen. *Kapitel @kubernetes*
 
 **Netzsegmentierung** (network segmentation). Aufteilung eines Netzes in Zonen, zwischen denen kontrolliert wird. *Kapitel @firewalls-planen*
 
@@ -428,6 +438,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Phishing** (phishing). Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen. *Kapitel @eilige-mail*
 
+**Pod** (pod). Kleinste Einheit in Kubernetes: ein oder mehrere Container mit gemeinsamer Adresse. *Kapitel @kubernetes*
+
+**Pod Security Standards** (pod security standards). Drei Stufen, die festlegen, was ein Pod auf seinem Knoten darf. *Kapitel @kubernetes*
+
 **Port** (port). Nummer von 0 bis 65535, die auf einem Rechner einen Dienst bezeichnet. *Kapitel @netzwerk-und-kommandozeile*
 
 **Portscan** (port scan). Systematisches Prüfen, welche Ports eines Rechners offen sind. *Kapitel @nmap*
@@ -466,6 +480,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Risiko** (risk). Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe. *Kapitel @risiken*
 
+**Rollenbasierte Zugriffskontrolle** (role-based access control, RBAC). Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen. *Kapitel @kubernetes*
+
 **Route** (route). Eintrag, der festlegt, über welchen Weg ein Zielnetz erreicht wird. *Kapitel @netzwerk-und-kommandozeile*
 
 **Router** (router). Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet. *Kapitel @pinnwand*
@@ -488,7 +504,7 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Salt** (salt). Zufallswert, der vor dem Hashen an ein Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben. *Kapitel @kryptografie*
 
-**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst? *Kapitel @fremde-eingaben*
+**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?. *Kapitel @fremde-eingaben*
 
 **SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Kapitel @owasp*
 
@@ -511,6 +527,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Science DMZ**. Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen. *Kapitel @hochschulnetz*
 
 **SDM-Würfel** (SDM cube). Suchhilfe des Standard-Datenschutzmodells mit drei Seiten: Vorgänge oder Phasen, Ebenen und Gewährleistungsziele. *Kapitel @vorgaben*
+
+**Service Mesh** (service mesh). Schicht aus Proxys, die Verbindungen zwischen Diensten verschlüsselt, ausweist und erlaubt oder ablehnt. *Kapitel @kubernetes*
 
 **Setgid** (setgid). Kennzeichen an einem Ordner, durch das neue Dateien dessen Gruppe übernehmen. *Kapitel @systeme-haerten*
 
@@ -611,6 +629,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Vertraulichkeit** (confidentiality). Nur Berechtigte können Informationen lesen. *Kapitel @risiken*
 
 **Verwaltungskonto** (administrator account). Eigenes Konto nur zum Verwalten, getrennt vom Alltagskonto derselben Person. *Kapitel @buero-cloud*
+
+**Verwirrter Stellvertreter** (confused deputy). Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus. *Kapitel @schluessel-und-zertifikate*
 
 **Verzeichnis von Verarbeitungstätigkeiten** (records of processing activities). Liste aller Verarbeitungen personenbezogener Daten mit Zweck, Datenarten, Empfängern und Löschfristen. *Kapitel @datenschutz*
 

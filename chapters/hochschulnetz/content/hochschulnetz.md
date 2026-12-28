@@ -296,7 +296,7 @@ Das ist eine Richtung, kein Produkt zum Kaufen. Fang mit diesen Schritten an:
 
 1. Eine zentrale Anmeldung mit zweitem Faktor vor allen wichtigen Anwendungen.
 2. Netzzugang nach Person: 802.1X im Kabel- und Funknetz (Abschnitt @wlan-mit-eigener-anmeldung), VPN-Gruppen nach Rolle.
-3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus).
+3. Zusätzliche Bedingungen für Kritisches: Die Prüfungsverwaltung öffnet sich nur auf verwalteten Geräten. Prüfen kann der Webproxy das mit Client-Zertifikaten (Abschnitt @client-zertifikate-auch-der-besucher-weist-sich-aus). Dieselbe Frage zwischen Programmen behandelt Abschnitt @welcher-dienst-darf-welchen-rufen.
 
 Zonen werden dadurch nicht überflüssig. Sie fangen auf, was bei der Prüfung durchrutscht.
 

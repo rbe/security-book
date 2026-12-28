@@ -35,6 +35,7 @@ pf-betreiben
 vpn
 hochschulnetz
 systeme-haerten
+kubernetes
 datensicherung
 zentrale-anmeldung
 ueberwachen

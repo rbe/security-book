@@ -80,6 +80,7 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 | `vpn` | VPN einrichten und betreiben |
 | `hochschulnetz` | Große Netze absichern am Beispiel einer Hochschule |
 | `systeme-haerten` | Server härten |
+| `kubernetes` | Kubernetes: viele Container, ein Cluster |
 | `datensicherung` | Datensicherung, die niemand löschen kann |
 | `zentrale-anmeldung` | Zentrale Anmeldung und Administratorkonten |
 | `ueberwachen` | Überwachen und erkennen |
@@ -203,6 +204,7 @@ office, without the lab.
 | `tresor` (213), `fern` (214) | backup hosts, in the LAN, from chapter @datensicherung | 10.10.10.40, .41 |
 | `konten` (215) | Samba domain controller for `ad.labor.example`, only in chapter @zentrale-anmeldung | 10.10.10.5 |
 | `wacht` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @ueberwachen | 10.10.50.20 |
+| `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
 
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in

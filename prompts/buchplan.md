@@ -305,6 +305,15 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@wlan` meint das Kapitel in `c
 - Diagramme: angriffsflaeche.svg vergleicht ein System vorher und nachher, weil der Effekt vieler kleiner Schritte sonst nicht sichtbar wird
 - Umfang: 12 Seiten
 
+### Kubernetes: viele Container, ein Cluster
+- Datei: chapters/kubernetes/content/kubernetes.md
+- Lernziel: Der Leser kann entscheiden, ob er Kubernetes braucht, und in einem kleinen Cluster festlegen, welcher Dienst welchen rufen darf, was ein Container darf und wer den Cluster bedient.
+- Inhalte: Begriffe, Aufwand und Nutzen; K3s auf einem Rechner ohne Internet; NetworkPolicy und ihre stille Wirkungslosigkeit; Service Mesh mit Zertifikaten; Pod Security Standards; Rollen, Dienstkonten, Secrets; fünf Fragen an einen Anbieter
+- Voraussetzungen: Kapitel @labor, @schluessel-und-zertifikate, @firewalls-planen, @systeme-haerten
+- Übung: Einen offenen Cluster messen, Regeln laden, einen Pod mit zu vielen Rechten abweisen, Rechte abfragen
+- Diagramme: vier-grenzen.svg zeigt, an welcher Stelle Netz, Zertifikat, Pod-Stufe und Rollen greifen, weil sie leicht verwechselt werden
+- Umfang: 16 Seiten
+
 ### Datensicherung, die niemand löschen kann
 - Datei: chapters/datensicherung/content/datensicherung.md
 - Lernziel: Der Leser kann eine Datensicherung bauen, die ein Einbrecher auf dem Server nicht löschen kann, und die Rücksicherung beweisen.
@@ -443,6 +452,7 @@ Alle Versionen werden beim Schreiben des jeweiligen Kapitels geprüft.
 
 | Werkzeug | Gruppe | Zweck | Systeme | Lizenz | Kapitel |
 |---|---|---|---|---|---|
+| K3s, kubectl | Labor | Kubernetes in einem Programm | Linux | Apache 2.0 | @kubernetes |
 | nmap | Analyse | Hosts, Ports, Dienste finden | Linux, Windows, macOS, OpenBSD | NPSL | @nmap |
 | tcpdump | Analyse | Mitschnitt auf der Kommandozeile | Linux, macOS, OpenBSD | BSD | @netzverkehr-analysieren |
 | Wireshark, tshark | Analyse | Mitschnitte auswerten | Linux, Windows, macOS | GPL | @netzverkehr-analysieren |

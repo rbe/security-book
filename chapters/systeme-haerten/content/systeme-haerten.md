@@ -416,7 +416,7 @@ Härtung, Angriffsfläche, Minimale Rechte, Rechteausweitung, nftables, Setgid. 
 
 ### Ausblick
 
-Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn alles andere versagt, entscheidet die Datensicherung, ob aus dem Vorfall eine Anekdote wird oder das Ende. In der Fallstudie hat sie die Hochschule gerettet. Kapitel @datensicherung baut eine, die auch ein Administrator auf dem Server nicht löschen kann.
+Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn alles andere versagt, entscheidet die Datensicherung, ob aus dem Vorfall eine Anekdote wird oder das Ende. In der Fallstudie hat sie die Hochschule gerettet. Kapitel @datensicherung baut eine, die auch ein Administrator auf dem Server nicht löschen kann. Vorher kommt ein Kapitel für alle, die viele Container auf einmal betreiben: Kapitel @kubernetes. Wer keinen Cluster hat, überspringt es.
 
 ## Quellen {-}
 

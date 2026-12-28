@@ -21,7 +21,7 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 3 | E-Mail: Anbieter und Transport | im Buch | `@andere-wissen`, `@buero-cloud` und `@arbeitsplaetze` |
 | 4 | Alternativen aus der EU | im Buch | `@buero-cloud` und `@andere-wissen` |
 | 5 | [Web Application Firewall](#5-web-application-firewall) | ausgearbeitet | Teil III: neues Kapitel mit Nr. 7, sonst `@owasp` |
-| 6 | [Welcher Dienst darf welchen rufen?](#6-welcher-dienst-darf-welchen-rufen) | ausgearbeitet | Teil III: `@schluessel-und-zertifikate`; Kubernetes offen |
+| 6 | Welcher Dienst darf welchen rufen? | im Buch | `@schluessel-und-zertifikate` und Kapitel `@kubernetes` |
 | 7 | [Der Webproxy als Türsteher](#7-der-webproxy-als-türsteher) | ausgearbeitet | Teil III: neues Kapitel nach `@fremde-eingaben`, zusammen mit Nr. 5 |
 | 8 | Zonen: Wer darf die Verbindung beginnen? | im Buch | `@firewalls-planen`, Verweise in `@ueberwachen` und `@hochschulnetz` |
 | 9 | [Physische Sicherheit](#9-türen-schränke-besucher-physische-sicherheit) | ausgearbeitet | Teil II: neues Kapitel nach `@arbeitsplaetze` |
@@ -33,9 +33,9 @@ Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgesch
 | 15 | Fremde Eingaben: prüfen, umwandeln, bereinigen | im Buch | Teil III: Kapitel `@fremde-eingaben` |
 | 16 | Netzzonen planen | im Buch | `@firewalls-planen` und `@wlan` |
 
-Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen: Kubernetes mit einem kleinen Cluster im Labor (Nr. 6), Besucher und Dienstleister (Nr. 9 und 10), Dienste und Container einsperren (Nr. 11 und 13), der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
+Alle Themen kommen ins Buch, das ist seit dem 28. Dezember 2026 entschieden, auch die zehn aus dem Eingang. Neue Kapitel bekommen außerdem: Besucher und Dienstleister (Nr. 9 und 10), Dienste und Container einsperren (Nr. 11 und 13), der Webproxy (Nr. 5 und 7) und der Entwurf eines Onlineshops (Nr. 14). Alles andere kommt in vorhandene Kapitel. nftables (Nr. 12) steht dort als Kasten neben jedem Beispiel für pf. Der Webproxy prüft Uploads und den ausgehenden Verkehr des Büros, beides mit Übung.
 
-**Reihenfolge:** 6, dann 9 und 10, 11 und 13, 5 und 7, 12, 14, zuletzt der Eingang.
+**Reihenfolge:** 9 und 10, 11 und 13, 5 und 7, 12, 14, zuletzt der Eingang.
 
 ## Eingang
 
@@ -129,112 +129,6 @@ Coraza oder ModSecurity vor den Juice Shop auf `web` setzen. Erwartung vorher au
 3. Linux Compatible: OWASP CRS 4.32.0 and 4.25.3, <https://www.linuxcompatible.org/story/owasp-crs-4320-and-4253-ship-sameday-fixes-for-wafbypass-redos-bugs/>. Vor dem Schreiben die Meldung des Projekts selbst nachlesen.
 4. WAFFLED: Exploiting Parsing Discrepancies to Bypass Web Application Firewalls, 2025, gelesen wurde die Zusammenfassung, <https://arxiv.org/abs/2503.10846v1>
 5. CNCF: Navigating the ingress-nginx retirement, 9. Juli 2026, <https://cncf.io/blog/2026/07/09/navigating-the-ingress-nginx-retirement>
-
----
-
-## 6. Welcher Dienst darf welchen rufen?
-
-*Nachgesehen am 26. Dezember 2026.*
-
-**Was das Buch schon sagt.** `@schluessel-und-zertifikate` baut eine eigene Zertifizierungsstelle, stellt Jonas ein Client-Zertifikat aus und verlangt es in nginx und `httpd`. Verbindungen zwischen Servern kommen dort nur als Stichwort vor. `@hochschulnetz` verlangt, dass die Datenbank nur Verbindungen der Anwendung annimmt, und erklärt den Grundgedanken von Zero Trust. Es fehlt der Schritt vom **Ausweisen** zum **Dürfen**: Ein gültiges Zertifikat sagt, wer anruft. Ob er diesen Dienst benutzen darf, ist eine zweite Frage. Kubernetes kommt im Buch bisher nicht vor.
-
-### Kern
-
-**Das Beispiel.** Ein interner Dienst erzeugt PDF-Dateien. Die Buchhaltung braucht ihn für Rechnungen. Der Webshop steht im selben Netz und soll ihn nicht erreichen. Wird der Webshop übernommen, könnte ein Angreifer sonst Rechnungen im Namen der Firma erzeugen oder den Dienst dazu bringen, interne Adressen abzurufen (server-side request forgery, SSRF).
-
-| Schutz | Entscheidet nach | Lücke |
-|---|---|---|
-| Netz: pf, Host-Firewall, NetworkPolicy | Adresse und Port | Wer an der erlaubten Adresse sitzt, darf alles. Laufen zwei Dienste auf einem Host, haben sie dieselbe Adresse |
-| gemeinsames Passwort oder API-Schlüssel | Kenntnis des Geheimnisses | wandert in Konfigurationen und Protokolle, und niemand weiß, wer es alles hat |
-| Client-Zertifikat, nur geprüft | „von unserer Zertifizierungsstelle“ | **jeder** eigene Dienst kommt hinein, auch der Webshop |
-| Client-Zertifikat **und** Liste erlaubter Namen | Name im Zertifikat | Betrieb: ausstellen, erneuern, sperren |
-
-Die dritte Zeile ist der Fehler, um den es geht. Ausprobiert am 26. Dezember 2026 mit nginx 1.24 und einer kleinen eigenen Zertifizierungsstelle:
-
-| Anrufer | nur `ssl_verify_client on` | dazu Liste erlaubter Namen |
-|---|---|---|
-| ohne Zertifikat | 400 | 400 |
-| Webshop, gültiges Zertifikat | **200** | 403 |
-| Buchhaltung, gültiges Zertifikat | 200 | 200 |
-
-Die Liste besteht aus wenigen Zeilen:
-
-```text
-map $ssl_client_s_dn $darf {
-    default            0;
-    "CN=buchhaltung"   1;
-}
-# im server-Block, nach ssl_client_certificate und ssl_verify_client on:
-if ($darf = 0) { return 403; }
-```
-
-**Was auch das nicht löst:**
-
-- Wer die *Buchhaltung* übernimmt, hat deren Schlüssel und darf alles, was sie darf. Der PDF-Dienst muss also trotzdem prüfen, welche Vorlagen und Adressen er annimmt.
-- Leitet die Buchhaltung Wünsche des Webshops weiter, kommt der Webshop über den Umweg doch hinein (confused deputy).
-- Das Zertifikat nennt den Dienst, nicht den Menschen dahinter.
-- Endet TLS auf einem Proxy, gilt die Warnung aus `@schluessel-und-zertifikate`: Den Namen in der Kopfzeile darf nur der Proxy setzen.
-
-**Öffentliche Zertifikate taugen dafür nicht mehr.** Let's Encrypt stellt seit dem 8. Juli 2026 keine Zertifikate mehr aus, mit denen sich ein Client ausweisen kann. Der Anlass sind Vorgaben von Google Chrome, und als Ersatz nennt Let's Encrypt eine eigene Zertifizierungsstelle [1]. Das bestätigt den Rat aus `@schluessel-und-zertifikate`.
-
-#### In Kubernetes
-
-Ohne weitere Regeln darf dort jeder Pod jeden anderen erreichen [2]. Zwei Ebenen ergänzen sich:
-
-1. **NetworkPolicy** erlaubt Verbindungen zwischen Pods nach Label und Port. Sie wirkt nur, wenn das Netz-Plugin sie durchsetzt. Sonst nimmt der Cluster die Regel an, und **nichts passiert**. TLS und ein Protokoll der abgewiesenen Verbindungen gehören nicht dazu [2].
-2. **Service Mesh**, zum Beispiel Istio. Es gibt jedem Dienst ein Zertifikat auf den Namen seines ServiceAccounts und erneuert es selbst. Eine `AuthorizationPolicy` legt fest, wer rufen darf [3]:
-
-```yaml
-apiVersion: security.istio.io/v1
-kind: AuthorizationPolicy
-metadata:
-  name: pdf-nur-buchhaltung
-  namespace: dienste
-spec:
-  selector:
-    matchLabels:
-      app: pdf
-  action: ALLOW
-  rules:
-  - from:
-    - source:
-        principals: ["cluster.local/ns/dienste/sa/buchhaltung"]
-```
-
-Drei Fallen stehen in der Anleitung von Istio [3][4]:
-
-- Ohne eine solche Regel ist alles erlaubt.
-- Die Voreinstellung `PERMISSIVE` nimmt auch unverschlüsselte Verbindungen an. Erst `STRICT` verlangt das Zertifikat.
-- Steht im Ambient-Modus ein weiterer Proxy (waypoint) im Weg, sieht das Ziel dessen Namen und nicht den des Anrufers. Die Regel gehört dann an den Waypoint.
-
-Laufen mehrere Dienste unter demselben ServiceAccount, sind sie für das Mesh derselbe Anrufer. Jeder Dienst braucht einen eigenen.
-
-**Wann welcher Aufwand** (Vorschlag): Bei zwei oder drei Diensten genügen Firewall und nginx mit Liste. Ein Service Mesh lohnt sich erst, wenn ohnehin ein Cluster mit vielen Diensten läuft und jemand ihn betreut.
-
-### Platz im Buch
-
-- **`@schluessel-und-zertifikate`**, neuer Abschnitt nach „Client-Zertifikate“: die Tabelle mit den drei Anrufern und die Liste. Das passt ohne neue Voraussetzungen.
-- **`@hochschulnetz`**, bei „Drei Ebenen“ und „Zugriff nach Rolle statt nach Standort“: ein Verweis darauf.
-- **`@owasp`**: Verweis bei der Zugriffskontrolle. Es ist dieselbe Frage („Darf der das?“), nur zwischen Programmen.
-- **Kubernetes** hat noch keinen Platz. Es bräuchte ein eigenes Kapitel in Teil III mit einem kleinen Cluster im Labor.
-
-### Übung und Nachweis
-
-Auf `web` einen Dienst mit Zertifikatspflicht einrichten und Zertifikate für `buchhaltung` und `webshop` ausstellen. Erwartet sind die sechs Ergebnisse der Tabelle oben. Danach das Zertifikat der Buchhaltung sperren: Jetzt scheitert auch sie. Gegenprobe: Ein neues Zertifikat auf denselben Namen kommt wieder hinein.
-
-### Offen
-
-- **Entscheidung für Ralf:** Soll Kubernetes ins Buch? **Vorschlag:** zuerst nur den Teil ohne Cluster schreiben. Er ist für jeden Leser von Teil III brauchbar, und das Labor kann ihn schon.
-- Die Beispiele für Kubernetes sind nicht ausgeführt, nur mit der Anleitung abgeglichen.
-- Dieselbe Prüfung mit `httpd` oder `relayd` auf OpenBSD: Können sie nach dem Namen im Zertifikat entscheiden? Nicht nachgesehen.
-- Erneuerung ohne Handarbeit außerhalb von Kubernetes, etwa mit einer kleinen Zertifizierungsstelle, die ACME spricht.
-
-### Quellen
-
-1. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, 14. Mai 2025, später ergänzt, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
-2. Kubernetes: Network Policies (Fassung 1.33), <https://v1-33.docs.kubernetes.io/docs/concepts/services-networking/networkpolicies/>
-3. Istio: Use Layer 4 security policy, <https://istio.io/latest/docs/ambient/usage/l4-policy/>
-4. Istio: PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
 
 ---
 
@@ -794,7 +688,7 @@ Das trägt. Es verbindet drei bekannte Grundsätze: Daten trennen, Antworten sta
 | **Antworten statt Daten:** „ab 18: ja“ statt Geburtsdatum | der Shop braucht den Wert nicht | jede neue Frage muss entworfen werden |
 | **Eigener Anmeldedienst** (OpenID Connect, Nr. 7) | der Shop sieht keine Passwörter | fällt er aus, kommt niemand ins Konto |
 | **Felder verschlüsseln,** Schlüssel außerhalb der Datenbank | eine gestohlene Sicherung nützt wenig | Suchen und Sortieren wird schwer |
-| **Enge Rechte je Dienst** (Nr. 6), Obergrenzen, Protokoll | Massenabfragen fallen auf und werden gebremst | Grenzen müssen zum Geschäft passen |
+| **Enge Rechte je Dienst** (`@schluessel-und-zertifikate`), Obergrenzen, Protokoll | Massenabfragen fallen auf und werden gebremst | Grenzen müssen zum Geschäft passen |
 | **Gastbestellung und Löschfristen** | was nicht da ist, kann niemand stehlen | weniger Daten für Werbung |
 
 **Wie es beweglich bleibt.** Das Geschäft braucht selten Daten und meistens Antworten. Eine neue Frage („Hat der Kunde schon einmal bestellt?“) ist eine neue, benannte Schnittstelle mit eigenem Recht. Eine Abfrage „gib mir den ganzen Kunden“ gibt es nicht. Auswertungen laufen mit einer eigenen Kennung und ohne Namen. Der Kundendienst am Telefon öffnet einen einzelnen Kunden, mit Grund und Protokoll.
@@ -836,7 +730,7 @@ Shop und Tresor stehen in getrennten Zonen. Fragt der Shop den Tresor, beginnt d
 
 ### Platz im Buch
 
-**Vorschlag:** neues Kapitel in Teil III nach `@fremde-eingaben`, nach dem Webproxy aus Nr. 5 und 7. Es ist ein Entwurfskapitel und setzt Nr. 6 und Kapitel `@firewalls-planen` voraus. Die drei Schritte für kleine Shops passen zusätzlich als Kasten in `@buero-cloud`.
+**Vorschlag:** neues Kapitel in Teil III nach `@fremde-eingaben`, nach dem Webproxy aus Nr. 5 und 7. Es ist ein Entwurfskapitel und setzt `@schluessel-und-zertifikate` und `@firewalls-planen` voraus. Die drei Schritte für kleine Shops passen zusätzlich als Kasten in `@buero-cloud`.
 
 ### Übung und Nachweis
 
