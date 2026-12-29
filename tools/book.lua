@@ -369,7 +369,8 @@ local function grid(t)
   -- LaTeX hyphenates the first word of a cell only if something stands before it
   s = s:gsub('\\raggedright\\arraybackslash', '%0\\hspace{0pt}'):gsub('(\\begin{minipage}%b[]{\\linewidth}\\raggedright)\n', '%1\\rule{0pt}{2.8ex}\\hspace{0pt}')
   s = s:gsub('\\linewidth %- %d+\\tabcolsep', ('\\linewidth - %d\\tabcolsep - %d\\arrayrulewidth'):format(2 * n, n + 1))
-  s = s:gsub('\\toprule\\noalign{}\n', '\\hline\\rowcolor{tablehead}\n')
+  -- The ground of the header row keeps .4pt away from the lines, or it hides them on a screen
+  s = s:gsub('\\toprule\\noalign{}\n', '\\hline\\noalign{\\vskip.4pt}\\rowcolor{tablehead}[\\dimexpr\\tabcolsep-.4pt\\relax]\n')
   s = s:gsub('\\midrule\\noalign{}\n', ''):gsub('\\bottomrule\\noalign{}\n', '')
   s = s:gsub(' \\\\\n', ' \\\\ \\hline\n')
   return pandoc.RawBlock('latex', s)
