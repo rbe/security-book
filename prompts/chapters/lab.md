@@ -1,13 +1,12 @@
-# Das Labor
+# The Lab
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel besitzt du ein abgeschottetes Labor, in dem du alles
-  aus diesem Buch ausprobieren darfst, und kannst beweisen, dass es dein echtes Netz nicht
-  erreicht.
-- **Prerequisites:** Kapitel @permission. Du brauchst einen Rechner, auf dem Proxmox VE bereits
-  läuft, und Zugang zu dessen Kommandozeile. Adressen, Netze und Ports erklärt Kapitel
-  @network-and-command-line.
+- **Learning goal:** After this chapter you own a sealed-off lab in which you may try out
+  everything from this book, and you can prove that it does not reach your real network.
+- **Prerequisites:** Chapter @permission. You need a computer on which Proxmox VE is already
+  running, and access to its command line. Chapter @network-and-command-line explains addresses,
+  networks and ports.
 
 ## Opening scene
 In the lunch break Jonas switches off an old protocol on the file server, installs the updates
@@ -16,41 +15,41 @@ back, and twelve people who want to work. He had the permission. He lacked a pla
 cost nothing, and a way back.
 
 ## Outline and content
-- Nur schnell in der Mittagspause
-- Der Plan
-  - Virtuelle Maschine oder Container?
+- Just quickly over lunch
+- The lab plan
+  - Virtual machine or container?
     And why vulnerable apps run in a VM.
-- Der Aufbau
-  Keep the label `das-lab-aufbau`; many chapters use it. Six steps on Proxmox VE. Commands
+- Building the lab
+  Keep the label `building-the-lab`; many chapters use it. Six steps on Proxmox VE. Commands
   with `qm`.
-  - Schritt 1: Drei Netze ohne Ausgang
+  - Step 1: Three networks without an exit
     IPv6 switched off on the host.
-  - Schritt 2: Die Firewall mit OpenBSD
+  - Step 2: The firewall with OpenBSD
     The machine `fw`.
-  - Schritt 3: Eine Vorlage für die Debian-Maschinen
+  - Step 3: A template for the Debian machines
     With all tools for the later chapters.
-  - Schritt 4: Adressen vergeben
-  - Schritt 5: Die verwundbare Anwendung starten
+  - Step 4: Assigning addresses
+  - Step 5: Starting the vulnerable application
     Juice Shop with Podman.
-  - Schritt 6: Der Weg zurück
+  - Step 6: The way back
     Snapshots.
-  - Ab Kapitel @central-login: ein Arbeitsplatz mit Browser
+  - From chapter @central-login on: a workplace with a browser
     The optional fifth machine `office`. It is installed on `vmbr0` and then moved to the LAN.
-- Die Trennung nachweisen
+- Proving the separation
   Three pings with a counter-check, and a look at the bridges from the host.
-  - Wenn etwas nicht stimmt
+  - If something is wrong
     A table of causes.
-  - Laborregeln
+  - Lab rules
     Five rules.
-- Übung: Dein Labor
+- Exercise: Your lab
 
 ## Figures
-- `lab-network.svg`: Labornetz mit der Firewall fw und drei Netzen, getrennt vom Produktivnetz.
-  Caption: „Das Labor. Zwischen den Laborbrücken und dem Produktivnetz gibt es keine
-  Verbindung.“
-- `vm-and-container.svg`: Vergleich: Virtuelle Maschinen haben je einen eigenen Kernel,
-  Container teilen sich einen. Caption: „Eine virtuelle Maschine bringt ihren eigenen Kernel
-  mit, Container teilen sich den Kernel ihres Hosts.“
+- `lab-network.svg`: Lab network with the firewall fw and three networks, separated from the
+  production network Caption: "The lab. There is no connection between the lab bridges and the
+  production network."
+- `vm-and-container.svg`: Comparison: virtual machines each have a kernel of their own, containers
+  share one Caption: "A virtual machine brings its own kernel, containers share the kernel of
+  their host."
 
 ## Exercise
 Part B deletes something on `web` and rolls back. Part C has three ideas that do or do not
@@ -58,20 +57,19 @@ belong in the lab: real customer data, five minutes on `vmbr0`, an update tested
 Part D records the normal state: services on `web`, the port from inside and outside, the
 hardware address of `fw`. Later chapters compare with it.
 
-- Teil A: Aufbauen (etwa 2 bis 3 Stunden)
-- Teil B: Der Rückweg (10 Minuten)
-- Teil C: Entscheiden (10 Minuten)
-- Teil D: Der Normalzustand (30 Minuten)
+- Part A: Building (about 2 to 3 hours)
+- Part B: The way back (10 minutes)
+- Part C: Deciding (10 minutes)
+- Part D: The normal state (30 minutes)
 
 ## Take care
 The use of the Proxmox web interface was not checked; say so. Forwarding on `fw` stays off
 here. Chapter @traffic-analysis switches it on; chapter @setting-up-pf makes it permanent.
 
 ## New terms
-Isoliertes Labor (isolated lab), Virtuelle Maschine (virtual machine), Sicherungspunkt
-(snapshot), Hypervisor (hypervisor), Container (container).
+isolated lab, virtual machine, snapshot, hypervisor, container.
 
 ## Sources
-- Proxmox VE Storage, Tabelle „Available storage types“, <https://pve.proxmox.com/pve-docs/chapter-pvesm.html>
+- Proxmox VE Storage, table "Available storage types", <https://pve.proxmox.com/pve-docs/chapter-pvesm.html>
 
-Technische Grundlagen: Proxmox VE Administration Guide, <https://pve.proxmox.com/pve-docs/>; OpenBSD FAQ, Teil 4 (Installation) und Teil 6 (Netzwerk), <https://www.openbsd.org/faq/>; Podman-Dokumentation, <https://docs.podman.io>; OWASP Juice Shop, <https://hub.docker.com/r/bkimminich/juice-shop>.
+Technical basics: Proxmox VE Administration Guide, <https://pve.proxmox.com/pve-docs/>; OpenBSD FAQ, part 4 (installation) and part 6 (networking), <https://www.openbsd.org/faq/>; Podman documentation, <https://docs.podman.io>; OWASP Juice Shop, <https://hub.docker.com/r/bkimminich/juice-shop>.

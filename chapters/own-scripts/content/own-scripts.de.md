@@ -55,7 +55,7 @@ Eine Shell macht nach einem Fehler mit der nächsten Zeile weiter. Bei einer Sic
 | `rm -r $TARGTE/old`, vertippt statt `$TARGET` | aus der leeren Variablen wird `rm -r /old` | `set -u`: Unbekannte Variablen brechen ab |
 | `cd /srv/report; rm *`, Ordner fehlt | gelöscht wird, wo du gerade bist | `set -e`: Der erste Fehler bricht ab |
 | `make-backup \| gzip > x.gz` | `make-backup` scheitert, `gzip` meldet Erfolg | `set -o pipefail` |
-| `ls $file` bei „Plan Nord.pdf“ | zwei Dateien, `Plan` und `North.pdf` | Anführungszeichen: `"$file"` |
+| `ls $file` bei „Plan North.pdf“ | zwei Dateien, `Plan` und `North.pdf` | Anführungszeichen: `"$file"` |
 | `/tmp/report` als fester Name | jemand anderes legt die Datei vorher an | `mktemp` |
 
 Aus den ersten drei Zeilen wird ein Kopf, der in jedes Skript gehört:
@@ -254,3 +254,5 @@ Ein Skript mit Zaun läuft auf einer Maschine. Sind es dreißig Dienste auf mehr
 
 1. pip: Secure installs, <https://pip.pypa.io/en/stable/topics/secure-installs/>
 2. Spracklen u. a.: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, 2024, <https://arxiv.org/abs/2406.10279v1>
+
+<!-- translated from ebbe6078e87668db9919a6f78e74ca9291f2a133 -->

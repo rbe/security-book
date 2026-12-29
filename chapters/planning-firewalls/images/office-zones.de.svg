@@ -5,23 +5,21 @@
 <rect width="860" height="1400" fill="#ffffff"/>
 <text x="10" y="28" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Acht Zonen: mit Protokollen</text>
 <rect x="10" y="50" width="740" height="74" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="380" y="81.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration (management)</text>
+<text x="380" y="81.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration</text>
 <text x="380" y="104.45" font-size="17" text-anchor="middle" fill="#0f172a">1 Rechner der IT, verwaltet alle Zonen außer Gäste</text>
 <rect x="765" y="50" width="85" height="74" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="807.5" y="92.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
 <rect x="10" y="200" width="110" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="65" y="246.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Geräte</text>
-<text x="65" y="269.45" font-size="17" text-anchor="middle" fill="#0f172a">(devices)</text>
-<text x="65" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">Drucker</text>
-<text x="65" y="315.45" font-size="17" text-anchor="middle" fill="#0f172a">Kameras</text>
+<text x="65" y="257.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Geräte</text>
+<text x="65" y="280.95" font-size="17" text-anchor="middle" fill="#0f172a">Drucker</text>
+<text x="65" y="303.95" font-size="17" text-anchor="middle" fill="#0f172a">Kameras</text>
 <rect x="175" y="200" width="110" height="150" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="230" y="246.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Server</text>
 <text x="230" y="269.45" font-size="17" text-anchor="middle" fill="#0f172a">Dateien,</text>
 <text x="230" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">auch</text>
 <text x="230" y="315.45" font-size="17" text-anchor="middle" fill="#0f172a">Gehälter</text>
 <rect x="545" y="200" width="120" height="150" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="605" y="269.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Sicherung</text>
-<text x="605" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">(backup)</text>
+<text x="605" y="280.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Sicherung</text>
 <rect x="715" y="200" width="135" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
 <text x="782.5" y="269.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">5 DMZ</text>
 <text x="782.5" y="292.45" font-size="17" text-anchor="middle" fill="#0f172a">Webserver</text>
@@ -29,10 +27,9 @@
 <text x="380" y="471.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">6 Arbeitsplätze (LAN)</text>
 <text x="380" y="494.45" font-size="17" text-anchor="middle" fill="#0f172a">12 Rechner, auch Personal und Finanzen</text>
 <rect x="765" y="440" width="85" height="74" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="807.5" y="471.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">7 Gäste</text>
-<text x="807.5" y="493.6" font-size="16" text-anchor="middle" fill="#0f172a">(guests)</text>
+<text x="807.5" y="482.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">7 Gäste</text>
 <rect x="10" y="560" width="840" height="74" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="430" y="591.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">8 Protokolle (logs)</text>
+<text x="430" y="591.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">8 Protokolle</text>
 <text x="430" y="614.45" font-size="17" text-anchor="middle" fill="#0f172a">Die Zonen 1 bis 6 liefern hier ab. Von hier beginnt keine Verbindung.</text>
 <polyline points="65,124 65,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <polyline points="230,124 230,196" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
@@ -57,26 +54,23 @@
 <text x="392" y="542" font-size="15" text-anchor="start" fill="#0f172a">Protokolle</text>
 <text x="10" y="698" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Neun Zonen: mit Personal und Finanzen</text>
 <rect x="10" y="720" width="740" height="74" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="380" y="751.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration (management)</text>
+<text x="380" y="751.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration</text>
 <text x="380" y="774.45" font-size="17" text-anchor="middle" fill="#0f172a">1 Rechner der IT, verwaltet alle Zonen außer Gäste</text>
 <rect x="765" y="720" width="85" height="74" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="807.5" y="762.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
 <rect x="10" y="870" width="110" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="65" y="916.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Geräte</text>
-<text x="65" y="939.45" font-size="17" text-anchor="middle" fill="#0f172a">(devices)</text>
-<text x="65" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">Drucker</text>
-<text x="65" y="985.45" font-size="17" text-anchor="middle" fill="#0f172a">Kameras</text>
+<text x="65" y="927.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">2 Geräte</text>
+<text x="65" y="950.95" font-size="17" text-anchor="middle" fill="#0f172a">Drucker</text>
+<text x="65" y="973.95" font-size="17" text-anchor="middle" fill="#0f172a">Kameras</text>
 <rect x="175" y="870" width="110" height="150" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="230" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">3 Server</text>
 <text x="230" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">Dateien</text>
 <rect x="335" y="870" width="160" height="98" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="415" y="891.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">9 Personal,</text>
-<text x="415" y="913.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Finanzen</text>
-<text x="415" y="935.6" font-size="16" text-anchor="middle" fill="#0f172a">(HR, finance)</text>
-<text x="415" y="957.6" font-size="16" text-anchor="middle" fill="#0f172a">eigener Server</text>
+<text x="415" y="902.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">9 Personal,</text>
+<text x="415" y="924.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Finanzen</text>
+<text x="415" y="946.6" font-size="16" text-anchor="middle" fill="#0f172a">eigener Server</text>
 <rect x="545" y="870" width="120" height="150" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="605" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Sicherung</text>
-<text x="605" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">(backup)</text>
+<text x="605" y="950.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4 Sicherung</text>
 <rect x="715" y="870" width="135" height="150" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
 <text x="782.5" y="939.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">5 DMZ</text>
 <text x="782.5" y="962.45" font-size="17" text-anchor="middle" fill="#0f172a">Webserver</text>
@@ -84,10 +78,9 @@
 <text x="380" y="1141.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">6 Arbeitsplätze (LAN)</text>
 <text x="380" y="1164.45" font-size="17" text-anchor="middle" fill="#0f172a">10 Rechner</text>
 <rect x="765" y="1110" width="85" height="74" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="807.5" y="1141.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">7 Gäste</text>
-<text x="807.5" y="1163.6" font-size="16" text-anchor="middle" fill="#0f172a">(guests)</text>
+<text x="807.5" y="1152.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">7 Gäste</text>
 <rect x="10" y="1230" width="840" height="74" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
-<text x="430" y="1261.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">8 Protokolle (logs)</text>
+<text x="430" y="1261.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">8 Protokolle</text>
 <text x="430" y="1284.45" font-size="17" text-anchor="middle" fill="#0f172a">Die Zonen 1 bis 6 und 9 liefern hier ab. Von hier beginnt keine Verbindung.</text>
 <polyline points="65,794 65,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <polyline points="230,794 230,866" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>

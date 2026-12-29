@@ -1,13 +1,12 @@
-# Kubernetes: viele Container, ein Cluster
+# Kubernetes: Many Containers, One Cluster
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du entscheiden, ob du Kubernetes brauchst, und
-  in einem kleinen Cluster festlegen, welcher Dienst welchen rufen darf, was ein Container darf
-  und wer den Cluster bedient.
-- **Prerequisites:** Kapitel @lab, @keys-and-certificates, @planning-firewalls und
-  @hardening-servers. Du brauchst auf dem Proxmox-Host weitere 4 GB Arbeitsspeicher und 20 GB
-  Platz.
+- **Learning goal:** After this chapter you can decide whether you need Kubernetes, and in a small
+  cluster you can define which service may call which, what a container may do and who operates
+  the cluster.
+- **Prerequisites:** Chapters @lab, @keys-and-certificates, @planning-firewalls and
+  @hardening-servers. On the Proxmox host, you need another 4 GB of memory and 20 GB of space.
 
 ## Opening scene
 The service provider runs the office website, the PDF service and the accounting program in one
@@ -15,55 +14,55 @@ cluster. From a shell in the container of the order form, one line reaches the P
 Nobody made a mistake; nobody set anything.
 
 ## Outline and content
-- Ein Cluster für drei Programme
-- Was Kubernetes tut
+- A cluster for three programs
+- What Kubernetes does
   Table of terms: cluster, node, pod, service, namespace, API server.
-  - Brauchst du das?
+  - Do you need it?
     Not for three programs on one server. A minor version gets fixes for about 14 months.
-- Vier Grenzen, und wer sie zieht
+- Four borders, and who draws them
   Network, identity, pod, API: means and factory state of each.
-- Ein kleiner Cluster im Labor
-  - Schritt 1: Ein Netz für sich allein
+- A small cluster in the lab
+  - Step 1: A network of its own
     VM `cluster` (217) alone on `vmbr60`, 10.10.60.10, without a way out. The gateway does not
     exist, but K3s needs a default route.
-  - Schritt 2: Laden, solange es Internet gibt
+  - Step 2: Download while there is internet
     K3s with its image archive, one nginx image that plays all three services.
-  - Schritt 3: Umziehen und starten
-  - Schritt 4: Drei Dienste
+  - Step 3: Move and start
+  - Step 4: Three services
     Print `services.yaml` in full: `pdf`, `accounting`, `webshop`.
-- Wer darf wen erreichen?
+- Who may reach whom?
   Measure, then print `rules.yaml` in full: block all, allow DNS, allow the one way on both
   ends.
-  - Angenommen heißt nicht durchgesetzt
+  - Accepted does not mean enforced
     It happened to us: without `ipset` K3s skipped the controller, accepted the rules and
     enforced nothing. Quote the log line.
-- Wer ist der Anrufer?
+- Who is calling?
   Service mesh with Istio: `PeerAuthentication` STRICT and `AuthorizationPolicy`. Measured
   table with three callers. Who may create pods may also use another service account.
-- Was darf ein Pod?
+- What may a pod do?
   A valid pod that mounts the disk of the node. Pod Security Standards, the strict PDF service
   printed in full.
-- Wer darf den Cluster bedienen?
+- Who may operate the cluster?
   RBAC, `kubectl auth can-i`, the master key `k3s.yaml`, tokens in pods, Secrets are only
   Base64, ports 6443 and 10250.
-  - Was sonst noch dazugehört
-- Fünf Fragen an einen fremden Cluster
+  - What else belongs to it
+- Five questions for somebody else's cluster
   For readers whose provider runs the cluster.
-- Übung: Vom offenen zum geschlossenen Cluster
+- Exercise: From the open to the closed cluster
 
 ## Figures
-- `four-borders.svg`: Vier Grenzen in einem Cluster: Netz, Zertifikat, Pod und API. Caption:
-  „Vier Grenzen in einem Cluster. Ab Werk steht keine von ihnen so, wie du sie brauchst.“
+- `four-borders.svg`: Four borders in a cluster: network, certificate, pod and API Caption: "Four
+  borders in a cluster. Out of the box, none of them stands the way you need it."
 
 ## Exercise
 In the lab, on a machine of its own. Every step is measured with a counter-check; at the end
 the reader gives the default account too many rights and takes them away again.
 
-- Teil A: Bauen (60 Minuten)
-- Teil B: Alle reden mit allen (15 Minuten)
-- Teil C: Regeln (30 Minuten)
-- Teil D: Einsperren (30 Minuten)
-- Teil E: Rechte (20 Minuten)
+- Part A: Building (60 minutes)
+- Part B: Everybody talks to everybody (15 minutes)
+- Part C: Rules (30 minutes)
+- Part D: Confining (30 minutes)
+- Part E: Rights (20 minutes)
 
 ## Take care
 The examples ran with K3s 1.37.4 on one Debian 13 machine without internet, not on Proxmox, and
@@ -76,14 +75,13 @@ too many rights reaches only in the reader's own lab.
   the service mesh with Istio, more than one computer, the commands on the Proxmox host.
 
 ## New terms
-Kubernetes, Cluster (cluster), Pod (pod), NetworkPolicy (network policy), Service Mesh (service
-mesh), Dienstkonto (service account), Pod Security Standards (pod security standards),
-Rollenbasierte Zugriffskontrolle (role-based access control, RBAC).
+Kubernetes, cluster, pod, network policy, service mesh, service account, pod security standards,
+role-based access control.
 
 ## Sources
 - Kubernetes: Patch Releases, <https://kubernetes.io/releases/patch-releases/>
-- K3s: Air-Gap Install, <https://docs.k3s.io/installation/airgap>, Veröffentlichungen: <https://github.com/k3s-io/k3s/releases>
+- K3s: Air-Gap Install, <https://docs.k3s.io/installation/airgap>, releases: <https://github.com/k3s-io/k3s/releases>
 - Kubernetes: Network Policies, <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
-- Istio: Authorization Policy, <https://istio.io/latest/docs/reference/config/security/authorization-policy/>, und PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
+- Istio: Authorization Policy, <https://istio.io/latest/docs/reference/config/security/authorization-policy/>, and PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
 - Istio: Ambient and Kubernetes NetworkPolicy, <https://istio.io/latest/docs/ambient/usage/networkpolicy/>
 - Kubernetes: Pod Security Standards, <https://kubernetes.io/docs/concepts/security/pod-security-standards/>

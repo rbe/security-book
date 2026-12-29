@@ -168,7 +168,7 @@ Auf OpenBSD 8.0 ausprobiert: Ohne Zertifikat, mit einem fremden und mit einem ge
 
 > **Vorsicht beim Webproxy:** Endet TLS auf einem Proxy, prüft dieser das Zertifikat und reicht den Namen meist in einer Kopfzeile weiter. Die Anwendung dahinter darf diese Zeile nur vom Proxy annehmen. Der Proxy muss eine gleichnamige Zeile, die von außen kommt, entfernen. Sonst schreibt sich ein Angreifer seinen Ausweis selbst.
 
-Ein Client-Zertifikat erkennt zunächst ein *Gerät*. Ob der richtige Mensch davorsitzt, sagt es nicht, solange der Schlüssel als Datei herumliegt. An etwas, das man in der Hand hält, bindest du ihn im nächsten Abschnitt.
+Ein Client-Zertifikat erkennt zunächst ein *Gerät*. Ob der richtige Mensch davorsitzt, sagt es nicht, solange der Schlüssel als Datei herumliegt. An etwas, das man in der Hand hält, bindest du ihn in Abschnitt @the-yubikey-in-operation.
 
 ## Welcher Dienst darf welchen rufen? {#which-service-may-call-which}
 
@@ -474,3 +474,5 @@ Der Zugang zu deinem Labor hängt jetzt an Schlüsseln. Was über die Leitungen 
 4. Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
 5. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
 6. nginx: Module ngx_http_ssl_module und ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>
+
+<!-- translated from 5b056925357ef469521cbd53d927b72f6cbb98aa -->

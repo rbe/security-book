@@ -1,14 +1,14 @@
 """Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
-pic = Drawing(880, 400, "Angriffsfläche vor und nach der Härtung", "Links ein Server mit sechs Zugängen von außen, rechts derselbe Server mit zwei Zugängen. Vier wurden entfernt oder gesperrt.")
-pic.text(215, 30, "Vorher", 18, True); pic.text(660, 30, "Nachher", 18, True)
-before = ("SSH mit Passwort", "Webdienst", "alter Druckdienst", "Datenbank offen", "Konto von früher", "fehlende Updates")
+pic = Drawing(880, 400, "Attack surface before and after hardening", "On the left a server with six ways in from outside, on the right the same server with two ways in. Four were removed or blocked.")
+pic.text(215, 30, "Before", 18, True); pic.text(660, 30, "After", 18, True)
+before = ("SSH with password", "web service", "old print service", "database open", "account from the past", "missing updates")
 for i, z in enumerate(before):
     y = 50 + i * 56
     pic.box(15, y, 200, 42, z, "red"); pic.line((215, y + 21), (291, y + 21), color="red")
 pic.box(295, 50, 120, 322, ["Server"], "gray")
-after = (("SSH mit Schlüssel", 1), ("Webdienst", 1), ("Druckdienst entfernt", 0), ("Datenbank nur lokal", 0), ("Konto gesperrt", 0), ("Updates laufen selbst", 0))
+after = (("SSH with key", 1), ("web service", 1), ("print service removed", 0), ("database only local", 0), ("account locked", 0), ("updates run by themselves", 0))
 for i, (z, remains) in enumerate(after):
     y = 50 + i * 56
     pic.box(460, y, 210, 42, z, "yellow" if remains else "green", bool(remains), dashed=not remains)

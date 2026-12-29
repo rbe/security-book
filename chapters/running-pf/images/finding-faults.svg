@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Finding faults in pf</title>
+<desc id="d">Decision tree: does the packet arrive, does pf block it, does it go out, does an answer come. Every branch names the cause.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<rect x="30" y="15" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="54.6" font-size="16" text-anchor="middle" fill="#0f172a">Does the packet reach the firewall?</text>
+<rect x="580" y="15" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="43.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Look before the firewall</text>
+<text x="725" y="64.75" font-size="15" text-anchor="middle" fill="#0f172a">Route, cable, destination name</text>
+<polyline points="410,49 576,49" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="39" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">no</text>
+<polyline points="220,83 220,119" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="107" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">yes</text>
+<rect x="30" y="123" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="162.6" font-size="16" text-anchor="middle" fill="#0f172a">Is there a block in pflog?</text>
+<rect x="580" y="123" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="151.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Check the rule it names</text>
+<text x="725" y="172.75" font-size="15" text-anchor="middle" fill="#0f172a">Order, table</text>
+<polyline points="410,157 576,157" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="147" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">yes</text>
+<polyline points="220,191 220,227" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="215" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">no</text>
+<rect x="30" y="231" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="270.6" font-size="16" text-anchor="middle" fill="#0f172a">Does it go out on the other side?</text>
+<rect x="580" y="231" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Block without log, or</text>
+<text x="725" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">forwarding switched off</text>
+<polyline points="410,265 576,265" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="255" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">no</text>
+<polyline points="220,299 220,335" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="323" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">yes</text>
+<rect x="30" y="339" width="380" height="68" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="378.6" font-size="16" text-anchor="middle" fill="#0f172a">Does an answer come back?</text>
+<rect x="580" y="339" width="290" height="68" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="725" y="367.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Look behind the firewall</text>
+<text x="725" y="388.75" font-size="15" text-anchor="middle" fill="#0f172a">Service, way back</text>
+<polyline points="410,373 576,373" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="493" y="363" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">no</text>
+<polyline points="220,407 220,443" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="232" y="431" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">yes</text>
+<rect x="30" y="447" width="380" height="42" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="220" y="473.25" font-size="15" text-anchor="middle" fill="#0f172a">Network is fine: check the application</text>
+</svg>

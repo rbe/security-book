@@ -204,7 +204,7 @@ Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adres
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: alles-zu
+  name: deny-all
   namespace: services
 spec:
   podSelector: {}
@@ -263,7 +263,7 @@ spec:
 
 So liest du sie:
 
-- `podSelector: {}` meint alle Pods im Namespace. `alles-zu` erlaubt nichts und sperrt deshalb beide Richtungen, eingehend (Ingress) und ausgehend (Egress).
+- `podSelector: {}` meint alle Pods im Namespace. `deny-all` erlaubt nichts und sperrt deshalb beide Richtungen, eingehend (Ingress) und ausgehend (Egress).
 - Mehrere Regeln addieren sich. Es gibt nur Erlaubnisse und keine Reihenfolge, anders als bei pf.
 - `resolve-names` brauchst du immer. Ohne sie findet kein Pod mehr einen Namen, und alles sieht kaputt aus.
 - Der erlaubte Weg steht zweimal da, einmal beim Empfänger und einmal beim Absender. Fehlt eine Hälfte, bleibt er zu.
@@ -514,7 +514,7 @@ Die zweite Zeile nimmt sie wieder weg. Fahre `cluster` danach herunter oder setz
 ## Zusammenfassung
 
 - Kubernetes lohnt sich bei vielen Diensten auf mehreren Rechnern und braucht jemanden, der es pflegt.
-- Ab Werk erreicht jeder Pod jeden anderen. Beginne mit `alles-zu` und erlaube einzeln.
+- Ab Werk erreicht jeder Pod jeden anderen. Beginne mit `deny-all` und erlaube einzeln.
 - Eine NetworkPolicy kann angenommen und wirkungslos sein. Nur die Messung zählt.
 - Labels sind Text. Mit Zertifikaten je Dienst und einer Liste erlaubter Namen weiß der Empfänger, wer anruft.
 - Wer Pods ohne Einschränkung anlegen darf, ist Administrator des Knotens. Setze die Stufe `restricted`.
@@ -522,7 +522,7 @@ Die zweite Zeile nimmt sie wieder weg. Fahre `cluster` danach herunter oder setz
 
 ### Kontrollfragen
 
-1. Nach dem Laden von `alles-zu` meldet jedes Programm, es finde keine Namen. Was fehlt?
+1. Nach dem Laden von `deny-all` meldet jedes Programm, es finde keine Namen. Was fehlt?
 2. Warum reicht es nicht, wenn `kubectl get networkpolicy` alle Regeln zeigt?
 3. Eine Kollegin darf Pods anlegen, aber keine Secrets lesen. Warum ist diese Trennung löchrig?
 4. In einem Cluster läuft ein Service Mesh. Der Betreiber sagt: „Alles ist verschlüsselt, also darf nur, wer soll.“ Was fragst du?
@@ -553,3 +553,5 @@ Ein Cluster startet abgestürzte Dienste von allein neu. Wer keine eigenen Rechn
 4. Istio: Authorization Policy, <https://istio.io/latest/docs/reference/config/security/authorization-policy/>, und PeerAuthentication, <https://istio.io/docs/reference/config/security/peer_authentication>
 5. Istio: Ambient and Kubernetes NetworkPolicy, <https://istio.io/latest/docs/ambient/usage/networkpolicy/>
 6. Kubernetes: Pod Security Standards, <https://kubernetes.io/docs/concepts/security/pod-security-standards/>
+
+<!-- translated from bc3564fb907843f3bddecbe740c7d9f395b961d8 -->

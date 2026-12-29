@@ -1,12 +1,11 @@
-# Netzverkehr analysieren
+# Analyzing Network Traffic
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du eine Verbindung mitschneiden, erklären, warum
-  sie gelingt oder scheitert, und einen Portscan im Mitschnitt erkennen.
-- **Prerequisites:** Kapitel @permission, @nmap, @lab und @keys-and-certificates. Du
-  arbeitest nur im Labor. Außerhalb gelten die Regeln aus Abschnitt
-  @data-you-see-along-the-way.
+- **Learning goal:** After this chapter you can capture a connection, explain why it succeeds or
+  fails, and recognize a port scan in the capture.
+- **Prerequisites:** Chapters @permission, @nmap, @lab and @keys-and-certificates. You work only
+  in the lab. Outside it, the rules from section @data-you-see-along-the-way apply.
 
 ## Opening scene
 The project software has not loaded since Monday. The vendor blames the firewall, the
@@ -14,47 +13,47 @@ service provider the server, Jonas the cable. Ten seconds of capture settle it: 
 server refuses at once, so an update had switched the service off.
 
 ## Outline and content
-- Drei Meinungen und ein Mitschnitt
-- Wo man messen muss
+- Three opinions and one capture
+- Where to measure
   A table and a figure of the measuring points; why the wrong point is the most common error in
   thinking.
-- tcpdump: mitschneiden auf der Kommandozeile
+- tcpdump: capturing on the command line
   The first call.
-  - Filter, die du ständig brauchst
-  - Nützliche Optionen
-- Drei Verbindungen lesen
+  - Filters you need all the time
+  - Useful options
+- Reading three connections
   The three side by side.
-  - Fall 1: Die Verbindung gelingt
-  - Fall 2: Der Dienst fehlt
+  - Case 1: The connection succeeds
+  - Case 2: The service is missing
     Reset.
-  - Fall 3: Jemand verwirft das Paket
+  - Case 3: Somebody discards the packet
     Silence.
-  - Merkhilfe
-- Was ein Lauscher sieht
+  - Memory aid
+- What an eavesdropper sees
   HTTP against HTTPS.
-- Wireshark: dieselben Daten, besser sortiert
-  - Zwei Arten von Filtern
+- Wireshark: the same data, better sorted
+  - Two kinds of filters
     Capture filters against display filters.
-  - Drei Funktionen für den Anfang
-- Eine Störung Schritt für Schritt eingrenzen
-- So sieht ein Scan von der anderen Seite aus
+  - Three functions to begin with
+- Narrowing down a fault step by step
+- What a scan looks like from the other side
   In a capture on `web`: one source, many ports, short time.
-- Übung: Der Vergleich
+- Exercise: The comparison
 
 ## Figures
-- `measuring-points.svg`: Drei Messpunkte im Labornetz und was an ihnen sichtbar ist. Caption:
-  „Derselbe Verbindungsversuch, drei Messpunkte. Erst der Vergleich zeigt, wo ein Paket verloren
-  geht.“
+- `measuring-points.svg`: Three measuring points in the lab network and what is visible at each of
+  them Caption: "The same connection attempt, three measuring points. Only the comparison shows
+  where a packet gets lost."
 
 ## Exercise
 Part B produces the three cases. Part C measures one of them at three points at once. Part E
 watches a scan from both sides.
 
-- Teil A: Klartext und verschlüsselt (30 Minuten)
-- Teil B: Drei Verläufe (20 Minuten)
-- Teil C: Der richtige Messpunkt (20 Minuten)
-- Teil D: Das Labor erfassen (30 Minuten)
-- Teil E: Beide Seiten eines Scans (20 Minuten)
+- Part A: Plain text and encrypted (30 minutes)
+- Part B: Three patterns (20 minutes)
+- Part C: The right measuring point (20 minutes)
+- Part D: Surveying the lab (30 minutes)
+- Part E: Both sides of a scan (20 minutes)
 
 ## Take care
 Switch forwarding on `fw` on for this chapter and say how to switch it off again.
@@ -67,9 +66,8 @@ them. The hint for part D names the way out, `nmap -sn -PE`.
   Not covered: Wireshark with its windows.
 
 ## New terms
-Paket (packet), Mitschnitt (packet capture), Mitschnittfilter (capture filter), Anzeigefilter
-(display filter), Promiscuous Mode (promiscuous mode), Metadaten (metadata).
+packet, packet capture, capture filter, display filter, promiscuous mode, metadata.
 
 ## Sources
-- tcpdump: Handbuch und Filtersprache, <https://www.tcpdump.org/manpages/>
+- tcpdump: manual and filter language, <https://www.tcpdump.org/manpages/>
 - Wireshark User’s Guide, <https://www.wireshark.org/docs/wsug_html_chunked/>

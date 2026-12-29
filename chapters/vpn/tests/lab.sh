@@ -34,7 +34,7 @@ echo "--- Step 6: the three proofs"
 while IFS='|' read -r attempt state rule; do
     set -- $attempt
     prove guest "$5 through the tunnel" "$5" "$4" "$state"
-done < <(table '| Versuch durch den Tunnel |')
+done < <(table '| Attempt through the tunnel |')
 has "there was a handshake" 'latest handshake' on guest wg show
 on fw tcpdump -ni vio1 -c 6 host 10.10.20.10 > outside.log 2>/dev/null &
 on fw tcpdump -ni wg0 -c 2 tcp > inside.log 2>/dev/null &

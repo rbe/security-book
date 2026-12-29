@@ -233,7 +233,7 @@ proof_table() {  # every field of the proof table in chapter "setting-up-pf"
         esac
         prove "$from" "$to" "$address" 22 "$ssh"
         prove "$from" "$to" "$address" 3000 "$app"
-    done < <(table '| Von | Nach | 22 | 3000 |' setting-up-pf)
+    done < <(table '| From | To | 22 | 3000 |' setting-up-pf)
 }
 
 pflog() {  # pflog [FILTER]: what pf logged. pflogd writes only once a minute, unless it is told to

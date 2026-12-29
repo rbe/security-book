@@ -1,90 +1,88 @@
-# pf auf OpenBSD einrichten
+# Setting Up pf on OpenBSD
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du eine Regelmatrix als `pf.conf` umsetzen,
-  prüfen und laden, ohne dich auszusperren.
-- **Prerequisites:** Kapitel @lab, @nmap und @planning-firewalls. Du brauchst die Regelmatrix und die Nachweistabelle
-  aus Abschnitt @from-the-need-to-the-rule-matrix.
+- **Learning goal:** After this chapter you can turn a rule matrix into a `pf.conf`, check it and
+  load it without locking yourself out.
+- **Prerequisites:** Chapters @lab, @nmap and @planning-firewalls. You need the rule matrix and
+  the proof table from section @from-the-need-to-the-rule-matrix.
 
 ## Opening scene
 Jonas changes a rule at home over SSH and the cursor stops. The new file lacks the line
 that allows remote access, and the office is forty minutes away.
 
 ## Outline and content
-- Fünf Sekunden Stille
-- Warum OpenBSD
+- Five seconds of silence
+- Why OpenBSD
   One whole, read code, secure by default. Two limits: packages, and six-month releases of which
   only the two newest are maintained.
-- Wie pf denkt
-  - Eine Regel lesen
-  - Die letzte passende Regel gewinnt
+- How pf thinks
+  - Reading a rule
+  - The last matching rule wins
     And `quick`.
-  - Zustände gibt es geschenkt
-  - Ein Paket kommt zweimal vorbei
+  - States come for free
+  - A packet comes by twice
     A forwarded packet passes twice.
-  - Und unter Linux?
+  - And on Linux?
     Chains and hooks, four differences to pf, Alpine and Debian side by side. After this, a box
     "Dasselbe mit nftables" follows each pf example.
-- Bausteine für lesbare Regeln
+- Building blocks for readable rules
   Macros, lists and tables.
-- Die Matrix wird zum Regelwerk
-  - Schritt 1: Weiterleitung dauerhaft einschalten
-  - Schritt 2: Die alte Datei aufheben
+- From the matrix to the rule set
+  - Step 1: Switch on forwarding permanently
+  - Step 2: Keep the old file
     As `pf.conf.good`.
-  - Schritt 3: Das Regelwerk schreiben
+  - Step 3: Write the ruleset
     Print the whole file.
-  - Schritt 4: Prüfen, ohne zu laden
+  - Step 4: Check without loading
     `pfctl -nf`.
-  - Schritt 5: Laden mit Rettungsleine
+  - Step 5: Load with a lifeline
     The 120-second lifeline.
-  - Schritt 6: Ansehen, was gilt
-- Der Nachweis
+  - Step 6: See what applies
+- The proof
   From every zone, table row by table row.
-- Vom Labor zum echten Anschluss
-  - Adressen übersetzen
+- From the lab to the real line
+  - Translating addresses
     `nat-to`.
-  - Einen Dienst veröffentlichen
+  - Publishing a service
     `rdr-to`.
-  - Unmögliche Adressen sperren
+  - Blocking impossible addresses
     Also uRPF.
-  - Adressen vergeben und Namen auflösen
+  - Assigning addresses and resolving names
     `dhcpd` and `unbound`. `unbound` listens only on the firewall itself until `interface` and
     `access-control` are set.
-  - Der Namensserver prüft und filtert
+  - The name server validates and filters
     `unbound` on OpenBSD validates DNSSEC as delivered. Proof with a good name, a broken one and
     the broken one with `+cd`. `domain-insecure` for one domain. Blocking with `local-zone ...
     always_nxdomain`; a filtering provider as `forward-zone` can lead to `SERVFAIL`. Port 853 is
     closed, DoH on 443 gets through.
-  - Der Weg vom Büro ins Internet
+  - The way from the office into the internet
     Rules 21 to 25 for DNS, time, web and mail, with `! <internal>`. For two weeks rule 20
     allows and logs the rest; it stands first, so it only matches what no other rule covers.
     Then a proof table, and `pfctl -F states`, because connections that exist when the rules
     are loaded go on. Servers reach only DNS and their update sources (rules 26 and 27),
     through the table `<updates>` that `cron` refills every hour. Say that port 443 stays open.
-  - Was bei IPv6 anders ist
+  - What is different with IPv6
     With the rules.
-- Häufige Fehler
+- Common mistakes
   One table.
-- Übung: Von der Matrix zum bestandenen Test
+- Exercise: From the matrix to the passed test
 
 ## Figures
-- `rule-evaluation.svg`: Ein Paket durchläuft die Regeln, einmal
-  ohne und einmal mit quick. Caption: „Ohne `quick` entscheidet die letzte
-  passende Regel, mit `quick` die erste.“
-- `router.svg`: Router mit Internetanschluss, LAN und DMZ sowie
-  den Diensten dhcpd und unbound. Caption: „OpenBSD als Router für ein kleines
-  Büro.“
+- `rule-evaluation.svg`: A packet passes through the rules, once without and once with quick
+  Caption: "Without `quick`, the last matching rule decides, with `quick` the first."
+- `router.svg`: Router with an internet connection, LAN and DMZ, and the services dhcpd and
+  unbound Caption: "OpenBSD as a router for a small office."
 
 ## Exercise
 Part A implements the rule set and proves it. Part B adds rule 6. Part D predicts the effect
 of rule order.
 
-- Teil A: Umsetzen (45 Minuten)
-- Teil B: Erweitern (20 Minuten)
-- Teil C: Aussperren üben (15 Minuten)
-- Teil D: Reihenfolge (15 Minuten)
-- Teil E: Dieselbe Matrix mit Linux (60 Minuten, freiwillig)
+- Part A: Putting it into practice (45 minutes)
+- Part B: Extending (20 minutes)
+- Part C: Practicing a lockout (15 minutes)
+- Part D: Order (15 minutes)
+- Part E: The same matrix with Linux (60 minutes, optional)
 
 ## Take care
 The boxes with nftables carry the same rule numbers as pf. The rule set must give the same proof table
@@ -106,21 +104,17 @@ networks inside one machine; `ntpd` and `cron` were not part of that test. Valid
   covered: a real internet line, ntpd, cron, dnssec.works, a filtering DNS provider.
 
 ## New terms
-Regelwerk (ruleset), Makro (macro), Tabelle (table), Zustandstabelle (state table),
-Antispoofing (antispoofing), Adressfälschung (spoofing), uRPF (unicast reverse path
-forwarding), Paketweiterleitung (IP forwarding),
-Kette (chain),
-Haken (hook).
+ruleset, macro, table, state table, antispoofing, spoofing, uRPF, IP forwarding, chain, hook.
 
 ## Sources
-- OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, besonders „Packet Filtering“, „Tables“, „Network Address Translation“, „Traffic Redirection“ und „Building a Router“
-- OpenBSD-Handbuchseite pf.conf(5), <https://man.openbsd.org/pf.conf.5>
-- OpenBSD-Handbuchseite pfctl(8), <https://man.openbsd.org/pfctl.8>
-- OpenBSD-Handbuchseite unbound.conf(5), <https://man.openbsd.org/unbound.conf.5>
+- OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, especially "Packet Filtering", "Tables", "Network Address Translation", "Traffic Redirection" and "Building a Router"
+- OpenBSD manual page pf.conf(5), <https://man.openbsd.org/pf.conf.5>
+- OpenBSD manual page pfctl(8), <https://man.openbsd.org/pfctl.8>
+- OpenBSD manual page unbound.conf(5), <https://man.openbsd.org/unbound.conf.5>
 - OpenBSD FAQ: Introduction, <https://www.openbsd.org/faq/faq1.html>
 - OpenBSD: Security, <https://www.openbsd.org/security.html>
-- OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, und Package Management, <https://www.openbsd.org/faq/faq15.html>
-- nftables: Dokumentation der Anweisungen, Abschnitt „Verdict statement“, <https://git.netfilter.org/nftables/tree/doc/statements.txt>
+- OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, and Package Management, <https://www.openbsd.org/faq/faq15.html>
+- nftables: documentation of the statements, section "Verdict statement", <https://git.netfilter.org/nftables/tree/doc/statements.txt>
 - Alpine Linux: Nftables, <https://wiki.alpinelinux.org/wiki/Nftables>
 
-Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
+Further reading: Peter N. M. Hansteen, *The Book of PF*, 4th edition, No Starch Press 2026.

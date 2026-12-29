@@ -341,3 +341,5 @@ Fertige Dienste und Container hast du jetzt im Griff. Die gefährlichsten Zeilen
 7. Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
 8. Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 9. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
+
+<!-- translated from 1583a79c80fd54a47fc12c65006f85d5de58052d -->

@@ -1,76 +1,76 @@
-# Server härten
+# Hardening Servers
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du einen Server nach einer Checkliste härten,
-  die Verbesserung messen, eine Host-Firewall mit nftables schreiben und eine Freigabe bauen, in
-  der jede Gruppe nur ihr eigenes Projekt ändern darf.
-- **Prerequisites:** Kapitel @keys-and-certificates, @host-firewalls und @setting-up-pf.
-  Arbeitsplätze, Telefone und E-Mail behandelt Kapitel @workplaces.
+- **Learning goal:** After this chapter you can harden a server with a checklist, measure the
+  improvement, write a host firewall with nftables and build a share in which every group may
+  change only its own project.
+- **Prerequisites:** Chapters @keys-and-certificates, @host-firewalls and @setting-up-pf. Chapter
+  @workplaces deals with workplaces, phones and email.
 
 ## Opening scene
 In the case from chapter @university-network, three servers had the same old local administrator account
 with the same weak password. Whoever had it on the first had the other two for free.
 
 ## Outline and content
-- Dreimal dasselbe Passwort
-- Angriffsfläche und minimale Rechte
-- Die sieben Schritte
-  - Schritt 1: Aktuell halten
+- The same password three times
+- Attack surface and least privilege
+- The seven steps
+  - Step 1: Keep it up to date
     A table per system.
-  - Schritt 2: Weglassen
-  - Schritt 3: Zugänge
-  - Schritt 4: Rechte
+  - Step 2: Leave things out
+  - Step 3: Access
+  - Step 4: Permissions
     `doas`, `sudo`.
-  - Schritt 5: Host-Firewall
-  - Schritt 6: Daten auf dem Datenträger
+  - Step 5: Host firewall
+  - Step 6: Data on the disk
     And why disk encryption does not protect a running server, with a pointer to the table in
     chapter @data-protection.
-  - Schritt 7: Aufzeichnen und Zeit
-- Messen mit Lynis
+  - Step 7: Logging and time
+- Measuring with Lynis
   Why the index is not a grade.
-- Besonderheiten der Systeme
+- What is special about each system
   What is worth it on each system.
-- Die Host-Firewall auf Servern
+- The host firewall on servers
   nftables as the filter behind everything. SSH only from 10.10.10.0/24.
-  - Der Weg mit Zonen: firewalld
-  - Der direkte Weg: nft
+  - The way with zones: firewalld
+  - The direct way: nft
     One complete file. The first matching rule wins. Docker gets past `ufw`; details in chapter @confining-services.
-  - pf und nft nebeneinander
+  - pf and nft side by side
     One table.
-- Eine Freigabe mit Gruppenrechten
+- A share with group permissions
   Carries out what section @shared-drives-one-project-not-all decided, on a Linux
   server.
-  - Ordner und Gruppen anlegen
+  - Creating folders and groups
     Rights go to groups; one folder per project with setgid.
-  - Die Freigabe
+  - The share
     Samba (SMB3, encrypted).
-  - Der Beweis
+  - The proof
     As a second user who can read but not overwrite, rename or delete, with `smbclient`.
-  - Projekte schließen
+  - Closing projects
     `chown` and `chmod` (both are needed). Root is not stopped by this; pointer to chapter
     @server-backup.
-- Einmal richtig, dann immer gleich
+- Right once, then always the same
   Configuration as text, Ansible as an outlook.
-- Ändern mit Rückweg
+- Changing with a way back
   Small, normal and urgent changes. Six steps. Commands that check without changing. A timer that
   restores the old file.
-- Übung: Vorher und nachher
+- Exercise: Before and after
 
 ## Figures
-- `attack-surface.svg`: Vor und nach der Härtung: Aus vielen Zugängen werden wenige. Caption:
-  „Dasselbe System vor und nach der Härtung. Kein einzelner Schritt ist groß, die Summe schon.“
+- `attack-surface.svg`: Before and after hardening: many ways in become few Caption: "The same
+  system before and after hardening. No single step is large, but the sum is."
 
 ## Exercise
 Part E uses nftables on `guest` and tests from two zones, predicts the rule order, and fills the
 diagonal of the rule matrix.
 
-- Teil A: Messen (20 Minuten)
-- Teil B: Härten (60 Minuten)
-- Teil C: Noch einmal messen (15 Minuten)
-- Teil D: Das gemeinsame Laufwerk (45 Minuten)
-- Teil E: Die Host-Firewall (60 Minuten)
-- Teil F: Der Wecker (20 Minuten)
+- Part A: Measuring (20 minutes)
+- Part B: Hardening (60 minutes)
+- Part C: Measuring again (15 minutes)
+- Part D: The shared drive (45 minutes)
+- Part E: The host firewall (60 minutes)
+- Part F: The timer (20 minutes)
 
 ## Take care
 Say at the end of the chapter what was tested. In the first edition:
@@ -86,13 +86,12 @@ Say at the end of the chapter what was tested. In the first edition:
   management network, "web" for every other one.
 
 ## New terms
-nftables, Härtung (hardening), Angriffsfläche (attack surface), Minimale Rechte (least
-privilege), Rechteausweitung (privilege escalation), Setgid (setgid).
+hardening, attack surface, least privilege, privilege escalation, nftables, setgid.
 
 ## Sources
-- Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
-- OpenBSD-Handbuchseiten doas.conf(5) und syspatch(8), <https://man.openbsd.org>
+- Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, April 29, 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf> (post-mortem report on the Akira cyberattack, in German)
+- OpenBSD manual pages doas.conf(5) and syspatch(8), <https://man.openbsd.org>
 - Lynis, <https://cisofy.com/lynis/>
 - CIS Benchmarks, <https://www.cisecurity.org/cis-benchmarks>
-- Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
-- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine OPS.1.1.3 Patch- und Änderungsmanagement und OPS.1.1.6 Software-Tests und -Freigaben, Anforderung A13, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+- Samba: manual page smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
+- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine OPS.1.1.3 Patch- und Änderungsmanagement and OPS.1.1.6 Software-Tests und -Freigaben, requirement A13, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4> (modules on patch and change management and on software tests and releases, in German)

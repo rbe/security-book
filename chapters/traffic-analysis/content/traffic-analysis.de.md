@@ -177,7 +177,7 @@ Host: 10.10.30.10
 <h1>Secret project list</h1>
 ```
 
-Dieselbe Seite über HTTPS abgerufen, ergibt nur unlesbare Zeichen. Eine Suche nach dem Wort „Geheim“ im Mitschnitt findet nichts. Ganz unsichtbar bist du trotzdem nicht. Das Programm `tshark` zerlegt den Mitschnitt:
+Dieselbe Seite über HTTPS abgerufen, ergibt nur unlesbare Zeichen. Eine Suche nach dem Wort „Secret“ im Mitschnitt findet nichts. Ganz unsichtbar bist du trotzdem nicht. Das Programm `tshark` zerlegt den Mitschnitt:
 
 ```console {on="web, Debian 13"}
 $ tshark -r tls.pcap -Y tls
@@ -353,3 +353,5 @@ Du kannst jetzt messen, was in einem Netz erreichbar ist und was wirklich darüb
 
 1. tcpdump: Handbuch und Filtersprache, <https://www.tcpdump.org/manpages/>
 2. Wireshark User’s Guide, <https://www.wireshark.org/docs/wsug_html_chunked/>
+
+<!-- translated from 7c7721bc3e8aae482e4bfd526f30208ec62bcea2 -->
