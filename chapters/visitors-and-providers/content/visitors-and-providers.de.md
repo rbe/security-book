@@ -211,4 +211,4 @@ Türen, Rechner und Verträge sind geordnet. Irgendwann klickt trotzdem jemand, 
 5. BSI-Gesetz, § 28 und Anlage 1, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein OPS.1.2.5 Fernwartung, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
-<!-- translated from 1862d5500f073faeb85d9e42a84fc92bf4f34695 -->
+<!-- translated from 91584449f0cb28c28eb85090c581edfe1852bbb0 -->

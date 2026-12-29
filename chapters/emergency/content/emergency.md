@@ -85,9 +85,9 @@ Exceptions:  in writing, with an expiration date, by the management.
 Next review: January 2028                Signature: ____________
 ```
 
-Two lines are the most important. "May block at once" saves you from looking for somebody who permits it when it matters. "Nobody gets into trouble for it" decides if you hear about it after five minutes.
+Two lines are the most important. "May block at once" saves you from looking for somebody who permits it when it matters. "Nobody gets into trouble for it" decides whether you hear about it after five minutes.
 
-Who is responsible for data protection is on the page only if you have to appoint somebody (chapter @data-protection). Taking care and checking should not be in the same hands: once a year, somebody else looks to see if what the report says is true.
+Who is responsible for data protection is on the page only if you have to appoint somebody (chapter @data-protection). Taking care and checking should not be in the same hands: once a year, somebody else looks to see whether what the report says is true.
 
 ## The first quarter of an hour
 
@@ -132,7 +132,7 @@ Some reports are mandatory and have short deadlines. The clock runs from the mom
 
 Encryption by extortionists is a personal data breach too, even if nothing got out, because the data is no longer available. If you still lack details within the 72 hours, report what you know and hand in the rest later [2]. Give your reasons in writing if you do *not* report. The EU is negotiating a longer deadline and a higher threshold for the report. That has not been decided, and the 72 hours apply (chapter @data-protection).
 
-Larger companies in certain sectors also have to report significant incidents to the BSI, and within 24 hours at that. It is best to clear up today, and not on the day of the incident, if the office is one of them (section @nis-2-ten-points-and-a-signature).
+Larger companies in certain sectors also have to report significant incidents to the BSI, and within 24 hours at that. It is best to clear up today, and not on the day of the incident, whether the office is one of them (section @nis-2-ten-points-and-a-signature).
 
 > **Outside Germany:** The 72 hours come from the GDPR and apply in the whole EU. The report goes to the data protection authority of your country, and significant incidents go to the national cyber security authority. The United Kingdom has 72 hours too. In the United States, the deadlines depend on the state and the industry. Enter your own authorities on the card.
 
@@ -326,7 +326,7 @@ There is no perfect solution. The exercise was good if part B did not stay empty
 2. The content of the memory is lost, and important traces with it. Disconnected from the network, the computer does no further damage in the office.
 3. From Monday, 9 a.m., because that is when the breach became known. They end on Thursday at 9 a.m.
 4. It finds only what is known. Additional accounts, changed settings or unknown back doors may be left behind.
-5. He knows the dependencies, but not the deadlines. The management knows if the salaries or the building application come first.
+5. He knows the dependencies, but not the deadlines. The management knows whether the salaries or the building application come first.
 
 </details>
 

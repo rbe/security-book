@@ -10,8 +10,6 @@ The book can be made again with these prompts. There are two kinds, and the book
 
 Only the current version of each prompt is here. Older ones are in the Git history.
 
-As long as a chapter has no English text, its prompt quotes learning goal, headings, captions and terms in German, because `make check` compares them word for word with the chapter. They change to English together with the chapter.
-
 ## Rebuild the book
 
 Work through the seven steps in `book.md` in order. This works best with a model that can write files and run commands, for example Claude Code. The whole folder `prompts/` must be in the repository. Three calls as examples:

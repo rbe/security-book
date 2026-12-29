@@ -227,4 +227,4 @@ Im Büro schützt sich jetzt jeder Rechner auch vor seinem Nachbarn. Was er sons
 2. Microsoft: New-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule>
 3. Apple Community: Protokollschalter von socketfilterfw unter macOS 26, <https://discussions.apple.com/thread/256159586>
 
-<!-- translated from 1fd0115dab67c3baa111e9ad0cc45be4055d84b0 -->
+<!-- translated from 58c36e96d1748c5fc7c45fedf82905a7fcf4b2ac -->

@@ -368,4 +368,4 @@ Damit ist das Büro einmal durchgegangen, vom Router bis zum geteilten Ordner. D
 33. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
 34. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, mit Verweis auf die AGB von GMX und WEB.DE, Ziffer 5.3, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
 
-<!-- translated from f4adc44e8e64b4a438c760c65a3051ff7f2e3e2e -->
+<!-- translated from cc9c697d1e7a62c6fcd4f75ab92b4e3efabd4d61 -->

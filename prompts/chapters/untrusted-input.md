@@ -44,7 +44,8 @@ both, and the first check question asks which trace tells them apart.
     One header line, and what the server must do: random number, new one after login, logout and expiry
     on the server, no rights in the cookie. No local storage.
   - Does this need a banner?
-    § 25 TDDDG.
+    Section 25 TDDDG.
+    A box "Outside Germany", only in the English edition, names the ePrivacy Directive behind it.
 - Foreign code in the browser: XSS
   Stored, reflected, DOM-based.
   - It depends on the place

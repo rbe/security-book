@@ -132,7 +132,7 @@ The Wi-Fi is one side of the router, the internet connection is the other. In it
 - **Port forwarding,** in the menu sometimes called *port sharing*. The router passes requests at a port on to a device in the office. With this service, the device is then on the internet, with every flaw it has.
 - **UPnP** (Universal Plug and Play). It allows a program or device to set up a forwarding *itself*, without anybody asking you. That is convenient for game consoles, and for malware too. In an office it should be switched off, in the menu often under *independent port sharing*.
 
-With IPv6 there are such openings too. There, every device has an address of its own that is valid everywhere, and the router only decides if it lets requests to it through.
+With IPv6 there are such openings too. There, every device has an address of its own that is valid everywhere, and the router only decides whether it lets requests to it through.
 
 Go through the list of port forwardings once a year and ask the questions from section @needed-or-not about each one. The most dangerous is one for the remote control of Windows (Remote Desktop, RDP, port 3389). In an analysis by Sophos from 2021, just under a third of the attacks examined began with it. Moving the service to a different port does not help [2].
 
@@ -181,7 +181,7 @@ Chapter @vpn shows how a VPN works inside and how you limit the access to single
 
 ### Looking at what is open from outside
 
-The router's interface shows what has been set. If it is true, you can see only from the street. All you need is a laptop that is connected to the cell phone network through your phone:
+The router's interface shows what has been set. Whether that is true, you can see only from the street. All you need is a laptop that is connected to the cell phone network through your phone:
 
 1. Read the public IPv4 address in the router's interface.
 2. Connect the laptop to your phone's hotspot. Switch off the Wi-Fi on the phone, otherwise you are measuring from inside again after all.
@@ -259,7 +259,7 @@ What you expect is that all ports are `filtered`. Every open one belongs to a po
 
 1. After the recording, the attack takes place without any further connection and can take months. What matters is that the password cannot be guessed, not how old it is.
 2. With WPA2, hardly. Whoever knows the password and records how the connection is set up can decrypt other people's traffic. WPA3 prevents that. In any case, rely on HTTPS or your VPN.
-3. That only shows that the way out works. If the ways in are blocked, you have to check separately.
+3. That only shows that the way out works. Whether the ways in are blocked, you have to check separately.
 4. A scan of all ports finds it, and `nmap -sV` recognizes what is behind it. The access belongs behind a VPN, and the port forwarding disappears.
 5. Delete the access of exactly this device. Beforehand, it must have had an access of its own, and the hard disk must have been encrypted. Otherwise the key lies open on the disk until you have blocked it.
 

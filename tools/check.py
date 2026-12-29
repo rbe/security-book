@@ -104,18 +104,18 @@ def check_tests(label):
     compare(f"{label}, tests in prompts/chapters/{label}.md", tests, listed)
 
 
-def check_prompt(label, text, language):
+def check_prompt(label, text):
     """The prompt has the chapter's learning goal, prerequisites and sources word for word,
     and its outline names the sections of the chapter in the same order."""
     prompt = " ".join(read(PROMPTS / f"{label}.md").split())
-    for name, printed in zip(START["en"], START[language]):
-        wanted = re.search(rf"^\*\*{printed}:\*\* (.+)", text, re.M)[1]
+    for name in START["en"]:
+        wanted = re.search(rf"^\*\*{name}:\*\* (.+)", text, re.M)[1]
         if f"**{name}:** {' '.join(wanted.split())}" not in prompt:
             problems.append(f"{label}: **{name}** in prompts/chapters/{label}.md differs from the chapter")
-    for source in re.findall(r"^\d+\. (.+)", split_sources(text, language)[1], re.M):
+    for source in re.findall(r"^\d+\. (.+)", split_sources(text, "en")[1], re.M):
         if f"- {' '.join(source.split())}" not in prompt:
             problems.append(f"{label}: source missing in prompts/chapters/{label}.md: {source[:60]}")
-    wanted = [title(section) for section in sections(text, language)]
+    wanted = [title(section) for section in sections(text, "en")]
     outline = [line for line in re.findall(r"^- (.+)", read(PROMPTS / f"{label}.md"), re.M) if line in wanted]
     if outline != wanted:
         problems.append(f"{label}: the outline in prompts/chapters/{label}.md differs from the chapter")
@@ -221,6 +221,9 @@ if not problems:
     for name in labels:
         texts = {language: CHAPTERS / name / "content" / f"{name}{suffix}.md" for language, suffix in (("en", ""), ("de", ".de"))}
         texts = {language: read(path) for language, path in texts.items() if path.exists()}
+        if "en" not in texts:
+            problems.append(f"{name}: no English text")
+            continue
         for language, text in texts.items():
             check_images(name, text, language)
             if name != "glossary":
@@ -229,9 +232,7 @@ if not problems:
                 check_code_labels(f"{name} ({language})", text)
         if name == "glossary":
             continue
-        # The prompt describes the English chapter, and the German one until there is an English one
-        language = "en" if "en" in texts else "de"
-        check_prompt(name, texts[language], language)
+        check_prompt(name, texts["en"])
         check_tests(name)
         if translation.state(name)[0] == "current":  # one that is behind may differ
             check_translation(name, texts["en"], texts["de"])

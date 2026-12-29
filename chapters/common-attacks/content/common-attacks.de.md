@@ -421,4 +421,4 @@ Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen
 
 Das Tempo in der Tabelle in Abschnitt @attacks-on-accounts ist angenommen, die Dauer daraus berechnet. Die Beispiele in der Übung sind erfunden.
 
-<!-- translated from faaee859109f6e118373756ed790e413b773b70c -->
+<!-- translated from fbc8134d8c287fd3abfb796ec406c6c61f069819 -->

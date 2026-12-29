@@ -300,7 +300,7 @@ For you, that has a good side. You do not have to stop every attack at the first
 | Callback rule | CEO fraud, false account numbers | @workplaces |
 | Agreement with the provider | DDoS | @attacks-on-availability |
 
-At the end of the afternoon, Jonas sends the questionnaire back. The empty boxes now hold a sentence, for zero-day for example: "We cannot prevent them. The web server is in a zone of its own and cannot reach the office network." The customer calls and asks if they may use this wording themselves.
+At the end of the afternoon, Jonas sends the questionnaire back. The empty boxes now hold a sentence, for zero-day for example: "We cannot prevent them. The web server is in a zone of its own and cannot reach the office network." The customer calls and asks whether they may use this wording themselves.
 
 ## Exercise: The list for your network
 
@@ -353,7 +353,7 @@ Carry the empty fields over as risks into your list from chapter @risks.
 5. Possibly somebody is trying to exploit a memory error and has failed so far. With the update, it would no longer be an issue. It is *not* a zero-day, because the fix has been there for two weeks.
 6. Credential stuffing. Length does not help if the password is stolen elsewhere. Confidentiality is violated. A separate password for every service or a second factor would have prevented it.
 
-**Part B:** The remembered address has to be one of those that belong to the router. Many routers have several, one each for cable, Wi-Fi and the internet connection, and they often differ only in the last digit. If the value is completely different, check if a second device is in between, for example a Wi-Fi repeater. Look at the label and not only in the web interface. If somebody really is in the middle, then over the network you may be asking exactly the one you distrust.
+**Part B:** The remembered address has to be one of those that belong to the router. Many routers have several, one each for cable, Wi-Fi and the internet connection, and they often differ only in the last digit. If the value is completely different, check whether a second device is in between, for example a Wi-Fi repeater. Look at the label and not only in the web interface. If somebody really is in the middle, then over the network you may be asking exactly the one you distrust.
 
 **Part D:** In the planning office, the field "Evidence, date" would stay empty in several lines. At this point in the book, that is to be expected. If a field contains only "firewall", check it with special care: which of the five places from figure @points-of-attack does it cover?
 

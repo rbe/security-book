@@ -32,6 +32,7 @@ second example company and appears only here.
   A hijacked shop may still ask. The limit can be abused. The registry is the best target.
 - What the law demands of the design
   Guest orders, eight years for invoices, PCI DSS, possible changes of the GDPR.
+  A box "Outside Germany", only in the English edition, says which of these rules hold elsewhere.
 - And the wine shop?
   Three cheap steps for a small shop.
 - Exercise: Play the stolen shop

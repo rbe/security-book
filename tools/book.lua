@@ -7,8 +7,7 @@ local str   = pandoc.utils.stringify
 local WORDS = {
   en = {chapter = 'Chapter', glossary = 'Glossary', at_the_end = 'at the end', part = 'part',
         intro = 'These are the terms that occur in this part, with their German names and the chapter ' ..
-                'that explains them. The chapter numbers are those of the whole book.',
-        untranslated = 'This chapter has not been translated yet. Here is the German text.'},
+                'that explains them. The chapter numbers are those of the whole book.'},
   de = {chapter = 'Kapitel', glossary = 'Glossar', at_the_end = 'am Ende', part = 'Teil',
         intro = 'Hier stehen die Begriffe, die in diesem Teil vorkommen, mit der englischen Bezeichnung und dem ' ..
                 'Kapitel, das sie erklärt. Die Kapitelnummern gelten für das ganze Buch.',
@@ -132,10 +131,10 @@ local function name_parts(list, part, parts, only)
   return out
 end
 
--- Until a chapter is translated, the text in the other language stands in for it.
+-- Until a chapter is translated, the German edition shows its English text.
 local function untranslated(c)
   local file = PANDOC_STATE.input_files[c]
-  return file and (file:match('%.de%.md$') ~= nil) ~= (lang == 'de')
+  return lang == 'de' and file and not file:match('%.de%.md$')
 end
 
 local function number(doc)

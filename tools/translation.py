@@ -3,7 +3,7 @@
 A German chapter ends with a line that names the English text it follows: the id that Git gives to
 the content of that file. If the English chapter changes, the ids differ and the translation is behind.
 
-make status                  list chapters that lack a language or are behind
+make status                  list chapters that are not translated yet or are behind
 make translated CHAPTER=x    note that the German chapter x now follows the English one
 """
 import hashlib
@@ -27,10 +27,8 @@ def git_id(path):
 
 
 def state(label):
-    """Return "german only", "missing", "unmarked", "behind" or "current", and the id the translation follows."""
+    """Return "missing", "unmarked", "behind" or "current", and the id the translation follows."""
     english, german = paths(label)
-    if not english.exists():
-        return "german only", None
     if not german.exists():
         return "missing", None
     match = STAMP.search(german.read_text(encoding="utf-8"))
@@ -52,8 +50,7 @@ def report():
         if name == "current":
             continue
         open_work += 1
-        text = {"german only": "no English text yet",
-                "missing": "not translated yet",
+        text = {"missing": "not translated yet",
                 "unmarked": f"German text without a mark, run: make translated CHAPTER={label}",
                 "behind": f"behind, see: git diff {(old or '')[:12]} chapters/{label}/content/{label}.md"}[name]
         print(f"{label}: {text}")

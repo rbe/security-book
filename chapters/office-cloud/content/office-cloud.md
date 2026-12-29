@@ -58,7 +58,7 @@ An office with twelve people does not need a rule book of its own here. With the
 - Old sign-in methods that know no second factor are blocked.
 - Signing in with a device code is blocked. What that is comes in a moment.
 
-For tenants created since October 2019, the switch has been on from the beginning. For older ones, not necessarily. And whoever wanted to set up rules of their own at some point (Conditional Access) had to switch it off for that. Check if those rules were then really created.
+For tenants created since October 2019, the switch has been on from the beginning. For older ones, not necessarily. And whoever wanted to set up rules of their own at some point (Conditional Access) had to switch it off for that. Check whether those rules were then really created.
 
 Google calls the second factor *2-Step Verification*. In the administration you can allow it or enforce it. What is meant is: enforce. Allowed means that it is used by the three people who would have used it anyway.
 
@@ -68,7 +68,7 @@ Google calls the second factor *2-Step Verification*. In the administration you 
 
 With that, she has given **app consent** (the technology is called OAuth). The app gets a key of its own to her mailbox. For that it needs neither Mira's password nor her second factor, and changing the password does not reliably take the key away from it. With a calendar program, that is intended. Attackers build apps with friendly names and the same questions.
 
-You decide if employees may settle something like that on their own. According to Microsoft's instructions, everybody may at first, as long as the app demands nothing that an administrator has to permit [7]. Since 2025, Microsoft has been excluding more and more from this, but only for tenants that have left this setting to the maker. Do not rely on what happens to be the default at the moment, and set it yourself: an administrator approves new apps. That costs Jonas perhaps ten short requests a year. With Google, you find the same thing under the access of third-party apps [8].
+You decide whether employees may settle something like that on their own. According to Microsoft's instructions, everybody may at first, as long as the app demands nothing that an administrator has to permit [7]. Since 2025, Microsoft has been excluding more and more from this, but only for tenants that have left this setting to the maker. Do not rely on what happens to be the default at the moment, and set it yourself: an administrator approves new apps. That costs Jonas perhaps ten short requests a year. With Google, you find the same thing under the access of third-party apps [8].
 
 ### The code that somebody else ordered
 
@@ -114,7 +114,7 @@ Paul is leaving at the end of January. Deleting his account at once would be tho
 1. **Beforehand:** Paul puts his project files in the shared area. What is there belongs to the office and does not depend on any single account.
 2. **On the last day:** Block the sign-in and end all sessions. The account continues to exist.
 3. **On the same day:** Go through forwarding rules, app consents and the devices with the second factor. Take away administration rights. An automatic reply names the successor.
-4. **In the weeks after:** Transfer files to a named person. The mailbox may also contain private things. So settle in writing if private mail is allowed there and who may open the mailbox later, before the first case comes up.
+4. **In the weeks after:** Transfer files to a named person. The mailbox may also contain private things. So settle in writing whether private mail is allowed there and who may open the mailbox later, before the first case comes up.
 5. **On the date set:** Delete the account, and only when the copy from the next section has been shown to contain everything that has to be kept.
 
 From then on, a clock is running. With Microsoft, the OneDrive of a deleted account continues to exist for 30 days by default and then moves for 93 days into a recycle bin that only administrators can see [13]. With Google, a deleted account can be restored for 20 days. After that it is gone [14].
@@ -180,7 +180,7 @@ A new service is booked in five minutes. These questions take an hour, and after
 | How do we get everything out? | in a common format, started by yourself, already tried out | "on request" |
 | What happens after you cancel? | a period for collecting the data, then deletion with a confirmation | no information |
 
-> **You also sell online?** Three steps keep the damage small if there is a break-in: send people to the payment service's page to pay, offer orders as a guest, and delete addresses after shipping, while the invoice is kept separately. Before you buy a shop program, ask if it can do that. The reasons are in chapter @online-shop.
+> **You also sell online?** Three steps keep the damage small if there is a break-in: send people to the payment service's page to pay, offer orders as a guest, and delete addresses after shipping, while the invoice is kept separately. Before you buy a shop program, ask whether it can do that. The reasons are in chapter @online-shop.
 
 **When you move out**, a law has been helping since September 12, 2025. Under the EU's **Data Act**, the contract with a cloud provider has to regulate the switch [25]: at most two months' notice, after that as a rule at most 30 days for the move, and at least another 30 days in which you can still retrieve your data. From January 12, 2027, the switch itself may no longer cost anything. There are exceptions for some services. So do not rely on the law alone, and try out the export while you are satisfied.
 
@@ -239,7 +239,7 @@ Whoever has been using an address *at the provider*, such as `planning-office@gm
 
 ### Reading the audit report: BSI C5
 
-You cannot check a provider's data center yourself. That is what the BSI's **C5** (Cloud Computing Compliance Criteria Catalogue) is for. It sets minimum requirements for cloud services. An auditor examines if the provider fulfills them and issues an *attestation report*, not a certificate. You should tell two kinds apart [29]:
+You cannot check a provider's data center yourself. That is what the BSI's **C5** (Cloud Computing Compliance Criteria Catalogue) is for. It sets minimum requirements for cloud services. An auditor examines whether the provider fulfills them and issues an *attestation report*, not a certificate. You should tell two kinds apart [29]:
 
 - **Type 1:** On a *key date*, the safeguards are suitably designed.
 - **Type 2:** Over a *period*, they have been shown to work. That is worth a good deal more.
@@ -261,7 +261,7 @@ The current version, C5:2026, was published in the spring of 2026. Until the mid
 
 **Part B: What is shared? (20 minutes)** In your online storage, find the view with the shared files. Choose a link for anyone and open it in a private browser window where you are not signed in. End the share and open it once more in a new private window.
 
-**Part C: Getting it back (15 minutes, to be continued a day later)** Create a test file, delete it and empty the recycle bin. Find out if and how you can still get it back now.
+**Part C: Getting it back (15 minutes, to be continued a day later)** Create a test file, delete it and empty the recycle bin. Find out whether and how you can still get it back now.
 
 **Part D: Paul leaves (20 minutes, on paper)** Today is March 2. Jonas deleted Paul's account on February 1 instead of blocking it. Today the boss asks for a cost estimate that was only in Paul's OneDrive. What are the chances, and what would they be with Google? What if she only asks in July?
 

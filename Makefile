@@ -8,10 +8,9 @@ BOOK_de  := $(NAME)-de
 # Order of the chapters, and the numbers of the parts that already have chapters
 LABELS   := $(shell awk '/^[a-z]/' chapters/order.txt)
 PARTS    := $(shell awk '/^[^a-z]/ {n++} /^[a-z]/ && !seen[n]++ {print n}' chapters/order.txt)
-# An edition shows a chapter in the other language as long as it is not translated
-FILES_en := $(foreach label,$(LABELS),chapters/$(label)/content/$(label).md)
-CHAPTERS_en := $(foreach file,$(FILES_en),$(firstword $(wildcard $(file) $(file:.md=.de.md))))
-CHAPTERS_de := $(foreach file,$(FILES_en),$(firstword $(wildcard $(file:.md=.de.md) $(file))))
+# The German edition shows the English text of a chapter as long as it is not translated
+CHAPTERS_en := $(foreach label,$(LABELS),chapters/$(label)/content/$(label).md)
+CHAPTERS_de := $(foreach file,$(CHAPTERS_en),$(firstword $(wildcard $(file:.md=.de.md) $(file))))
 CHAPTERS := $(sort $(CHAPTERS_en) $(CHAPTERS_de))
 IMAGES   := $(sort $(wildcard chapters/*/images/*.svg))
 DIAGRAMS := $(sort $(wildcard chapters/*/scripts/diagrams.py))
@@ -101,7 +100,7 @@ test:                         ## Run the tests of the chapters: all, or LABEL="v
 	done; \
 	[ -z "$$failed" ] || { echo "Failed:$$failed"; exit 1; }
 
-status: image                 ## List chapters that lack a language, or whose translation is behind
+status: image                 ## List chapters whose translation is missing or behind
 	@$(RUN) python3 tools/translation.py
 
 translated: image             ## CHAPTER=label: note that the German chapter follows the English one

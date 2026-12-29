@@ -579,4 +579,4 @@ Die Rechner, Laufwerke und Konten sind geordnet. Bleibt die Frage, wer an die Ge
 19. U.S. Customs and Border Protection: Border Search of Electronic Devices, abgerufen am 28. Dezember 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
 20. § 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html>
 
-<!-- translated from 1ae7cad932b668db851790841c6727c1611dc1d5 -->
+<!-- translated from cfeff82f896731f7d76a4b79daa9ea186508fda5 -->
