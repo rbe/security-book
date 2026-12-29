@@ -142,6 +142,8 @@ The files in `prompts/`, the plan included, use the same labels.
 - Names of technical terms follow the next section.
 
 **Files**
+- After every new idea or change, update the docs and prompts in the same pull request (rule by Ralf).
+  `CLAUDE.md` in the root lists the files to go through.
 - Everything of a chapter (content, images, scripts, tests) lies in its folder.
 - Everything in the repository is in English, except the German edition: files with `.de.` in their
   name, German titles and terms.
@@ -399,6 +401,7 @@ to each other.
 ```
 Containerfile           image with all tools for the build
 Makefile
+CLAUDE.md               rules for everybody who changes the book: docs and prompts follow every change
 CONTENTS.md             table of contents
 metadata.yaml           settings for pandoc, both editions
 metadata.en.yaml        title and language of the English edition
@@ -440,7 +443,7 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `all` | both editions: `build/it-security.*` in English, `build/it-security-de.*` in German |
 | `en`, `de` | one edition in all four formats, with one PDF per part |
 | `html` | one file per edition with embedded images and `tools/book.css` |
-| `docx`, `odt` | with the style templates `tools/reference.*`, and `tools/odt_lines.py` for the lines in LibreOffice tables |
+| `docx`, `odt` | with the style templates `tools/reference.*`, and `tools/odt_lines.py` for the borders in LibreOffice tables |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
 | `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
@@ -487,10 +490,16 @@ are relative to the chapter file.
 - A chapter without a text in the language of the edition starts with a note that says so.
 - Images fill the text width.
 - Table columns get widths by content, so that long cells wrap in PDF and Word.
-- Rows of a table have a thin line between them, in every format. HTML gets it from `book.css`, Word from
-  `reference.docx`, the PDF from the filter, LibreOffice from `tools/odt_lines.py` after pandoc.
-- The label `{on="..."}` of a code block stands beside it in the margin, one part per line, the first in
-  bold. On a narrow screen it stands above the block.
+- Every table cell has a full border, in every format, as in *Art of Coding*. HTML gets it from `book.css`, Word
+  from `reference.docx`, the PDF from the filter, LibreOffice from `tools/odt_lines.py` after pandoc. The
+  header row is shaded, except in LibreOffice. In the PDF, long words in a cell are hyphenated.
+- The label `{on="..."}` of a code block becomes a mark beside it in the margin, in the look of *Art of
+  Coding*: the first part in white on a colored ground, the others below it, one per line. Two short systems
+  share the ground (`on="Linux, macOS"`), and a name that is too long for the margin goes on below it. The
+  color names the operating system: OpenBSD green, Linux and Proxmox VE amber, Windows blue, macOS gray, several
+  systems amber, no system dark. In HTML, the block has a line in the same color at its left edge, and on a
+  narrow screen the mark stands above the block. The colors stand in `book.css`, `pdf.tex`, `book.lua` and
+  `reference.odt`.
 - For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
   `{-}` stay unnumbered.
 

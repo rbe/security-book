@@ -534,6 +534,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 16. **Zones:** eight zones for a small office, a ninth for staff and finance. Fewer are fine to begin with.
 17. **Kubernetes:** a chapter of its own, with a small cluster in the lab.
 18. **Art of Coding:** the other book is linked for depth, with one or two links per chapter. Everything needed is explained here.
+19. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
+20. **The look of both books (29 December 2026):** tables have full borders, and the marks beside code are colored labels, as in *Art of Coding*. The marks keep their own content, machine and system.
 
 ## 4. Tools
 
