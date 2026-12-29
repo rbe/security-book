@@ -46,6 +46,8 @@ Nobody made a mistake; nobody set anything.
   RBAC, `kubectl auth can-i`, the master key `k3s.yaml`, tokens in pods, Secrets are only
   Base64, ports 6443 and 10250.
   - What else belongs to it
+    Images with a fixed version, three kinds of updates, logs sent out of the cluster, backup of the
+    YAML files and of the data.
 - Five questions for somebody else's cluster
   For readers whose provider runs the cluster.
 - Exercise: From the open to the closed cluster

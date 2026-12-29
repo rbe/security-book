@@ -37,7 +37,7 @@ times "no", and a proof behind every "yes".
     The threshold analysis in three steps, and the nine criteria.
   - How does it work?
   - An excerpt as an example
-    With the levels gering, mittel, hoch.
+    With the levels low, medium, high.
 - One risk analysis, two questions
   The mnemonic "data protection asks what can happen to whom, IT security asks how to solve
   it" and where it is too simple; the four types of risk from CON.2.
@@ -57,7 +57,7 @@ times "no", and a proof behind every "yes".
 - From duty to measure with the SDM
   From the original text of the SDM and with the same personnel files. Opening scene: Jonas
   ticks off the authorization concept, while sick notes lie in the mailbox and the scanner
-  and the calendar says "Reha".
+  and the calendar says "rehab".
   - Step 1: Prepare
     The legal question first; purpose and what is not a purpose.
   - Step 2: Break down
@@ -107,7 +107,7 @@ office and its guest Wi-Fi from the exercise of chapter @data-protection.
 
 ## Take care
 State openly that no lawyer reviewed the chapter. Read every article in the original law. EUR-Lex
-refuses scripts; chapter file `datenschutz.md` names the way around. Check the current state of
+refuses scripts; chapter file `data-protection.md` names the way around. Check the current state of
 the EU Digital Omnibus (national DPIA lists), the list and the versions of the SDM building
 blocks, and whether the SDM covers Grundschutz++ by now. Keep the licence notes for the SDM and
 the catalog. Say which standards were available only as a description (ISO).

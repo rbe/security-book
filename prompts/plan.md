@@ -1,6 +1,6 @@
 # Book plan: IT Security in Germany
 
-State: December 28, 2026. Systems: OpenBSD 8.0 (main example), Linux, Windows, macOS. Lab: Proxmox VE and Podman. `[CHECK]` means: syntax, version, license or law has not been checked against a source.
+State: December 29, 2026. Systems: OpenBSD 8.0 (main example), Linux, Windows, macOS. Lab: Proxmox VE and Podman. `[CHECK]` means: syntax, version, license or law has not been checked against a source.
 
 The way through the book: first understand, then see, then protect, then monitor, test and respond.
 
@@ -96,7 +96,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Assessing Risks (Risiken einschätzen)
 - File: chapters/risks/content/risks.md
 - Learning goal: The reader can name the five greatest risks to a network, rate them and put them in order of urgency.
-- Contents: Security objectives, protection requirement, protection classes of DIN 66399, threat, vulnerability, risk, types of attackers, threat model, defense in depth, weighing benefit and effort
+- Contents: Security objectives, protection requirement, protection classes of DIN 66399, threat, vulnerability, risk, types of attackers, threat model, four ways to treat a risk, defense in depth, weighing benefit and effort
 - Prerequisites: none
 - Exercise: Write a risk list for your own network with likelihood, damage and measure
 - Figures: cycle.svg shows plan, protect, detect and respond as a circle, because in text the repetition easily looks like a single run
@@ -114,7 +114,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Data Protection in the Office (Datenschutz im Büro)
 - File: chapters/data-protection/content/data-protection.md
 - Learning goal: The reader can fill in the record of processing for a system, set a deletion period and prove that it is kept, and notices when a project needs a closer look.
-- Contents: Difference between IT security and data protection, seven protection goals, GDPR, BDSG and state law, roles, Datenschutzkonferenz (DSK), pseudonymization and anonymization, special categories and criminal offenses (Articles 9 and 10), record of processing, technical and organizational measures with authorization concept, encryption and defaults, processing on behalf, deletion concept with retention periods, rights of the data subjects, AI services in the office, signs that an impact assessment is needed
+- Contents: Difference between IT security and data protection, seven protection goals, GDPR, BDSG and state law, roles, Datenschutzkonferenz (DSK), pseudonymization and anonymization, special categories and criminal offenses (Articles 9 and 10), record of processing, technical and organizational measures with authorization concept, encryption and defaults, processing on behalf, deletion concept with retention periods, rights of the data subjects, data breaches, AI services in the office, signs that an impact assessment is needed
 - Prerequisites: chapters @risks, @permission
 - Exercise: Write the record and the deletion period for a system of your own, look for the oldest entry and, as a counter-check, for one from today
 - Figures: two-views.svg shows what both fields have in common and what not
@@ -123,7 +123,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Network and Command Line (Netzwerk und Kommandozeile)
 - File: chapters/network-and-command-line/content/network-and-command-line.md
 - Learning goal: The reader can show addresses, routes, open ports and their processes on each of the four systems.
-- Contents: Model with four layers and OSI model with seven, TCP, UDP, ports, IPv4 and IPv6; shell and PowerShell; commands compared: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD); address plan of the office network 192.168.10.0/24, which part II uses
+- Contents: Model with four layers and OSI model with seven, TCP, UDP, ports, IPv4 and IPv6, routes, DNS; shell and PowerShell; commands compared: `ip`, `ss` (Linux), `Get-NetTCPConnection` (Windows), `ifconfig`, `lsof` (macOS), `ifconfig`, `netstat`, `fstat` (OpenBSD); checking a port from outside with `nc` and `Test-NetConnection`; address plan of the office network 192.168.10.0/24, which part II uses
 - Prerequisites: chapter @permission; a computer of your own and a phone
 - Exercise: List all listening services of your own computer, open a port yourself and visit it from the phone, then rate each service as needed or not
 - Figures: layers.svg assigns protocols and tools to the layers; osi-model.svg puts the seven OSI layers with their data units beside the four; tcp-handshake.svg shows how a connection starts, because later chapters build on it
@@ -132,7 +132,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Understanding and Using Cryptography (Kryptografie verstehen und anwenden)
 - File: chapters/cryptography/content/cryptography.md
 - Learning goal: The reader can check a TLS certificate and a checksum, sign a file, and say what encryption does not help against.
-- Contents: Symmetric and asymmetric methods, hash, signature, certificate and chain of trust, TLS, GPG, why a YubiKey protects more than a file, FIDO2, storing passwords, limits of cryptography; where the building blocks return in the book
+- Contents: Symmetric and asymmetric methods, hash, signature, certificate and chain of trust, TLS, GPG, why a YubiKey protects more than a file, FIDO2, storing passwords, quantum computers, limits of cryptography; where the building blocks return in the book
 - Prerequisites: chapter @network-and-command-line
 - Exercise: Check a download, compare two certificates, sign with two GPG directories and detect a forgery, protect an account with a method that phishing cannot reach
 - Figures: chain-of-trust.svg shows the way from the server certificate to the root; tls-steps.svg shows from when on data is encrypted; fido2.svg shows why a FIDO2 signature cannot be passed on
@@ -159,8 +159,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Wi-Fi and Router in the Office (WLAN und Router im Büro)
 - File: chapters/wifi/content/wifi.md
 - Learning goal: The reader can set up Wi-Fi and router of an office, separate the guest network, and prove what cannot be reached from there and from the street.
-- Contents: WPA2, WPA3 with SAE, protected management frames, one password for all or a login per person; evil twin and forced disconnection, each with detection and defense; guest network of the router; remote administration, port forwarding, UPnP and IPv6; name server with a filter; six questions for further zones; access from the road through the router's VPN; measuring from outside
-- Prerequisites: chapters @common-attacks, @nmap
+- Contents: WPA2, WPA3 with SAE, protected management frames, one password for all or a login per person; evil twin and forced disconnection, each with detection and defense; guest network of the router; remote administration, port forwarding, UPnP and IPv6; name server with a filter; phone calls over the internet; six questions for further zones; access from the road through the router's VPN; measuring from outside
+- Prerequisites: chapters @network-and-command-line, @common-attacks, @nmap
 - Exercise: Check guest network and router of your own network and measure with nmap from the guest network and through the phone
 - Figures: wifi-zones.svg shows the way of two radio networks through the router, because the separation happens behind the radio link
 - Pages: 10
@@ -177,7 +177,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Workplaces, Email and Accounts (Arbeitsplätze, E-Mail und Konten)
 - File: chapters/workplaces/content/workplaces.md
 - Learning goal: The reader can secure the workplaces and phones of a small office and prepare it for fraudulent email.
-- Contents: Windows (rights, antivirus, Office, BitLocker, updates), Macs; company phone and private phone with a work profile, rule for phones; rights on shared drives; SPF, DKIM, DMARC, DNSSEC, DANE and MTA-STS, call-back rule, short drills; accounts at domain and mail providers
+- Contents: Windows (rights, antivirus, Office, BitLocker, updates), Macs; company phone and private phone with a work profile, rule for phones; rights on shared drives; SPF, DKIM, DMARC, DNSSEC, DANE and MTA-STS, call-back rule, short drills; accounts at domain and mail providers; joining, moving, leaving; at home, on the road, USB sticks from others
 - Prerequisites: chapters @cryptography, @common-attacks, @host-firewalls
 - Exercise: Measure a computer before and after, separate a phone, try write access, query SPF, DMARC, DS and TLSA, fill in the table of accounts
 - Figures: none, because tables show the tour better
@@ -213,7 +213,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Where to Start, and What to Do in an Emergency (Wo anfangen, und was im Notfall)
 - File: chapters/emergency/content/emergency.md
 - Learning goal: The reader knows where to start in an office network that has grown for years, and has an emergency card, a plan for working without IT, and a calendar.
-- Contents: First week, first month, first quarter; the first quarter of an hour in an emergency; duties to report, police, ransom, what to say; emergency card; fallback operation, UPS; calendar with all checks of part II
+- Contents: First week, first month, first quarter; a policy with roles on one page; the first quarter of an hour in an emergency; duties to report, police, ransom, what to say; emergency card; fallback operation, UPS; calendar with all checks of part II
 - Prerequisites: chapters @risks, @workplaces, @office-backup
 - Exercise: Play an incident at the table, fill in the emergency card, plan a day without the server
 - Figures: none, because card and tables are printed
@@ -234,7 +234,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - File: chapters/lab/content/lab.md
 - Learning goal: The reader has a sealed-off lab and can prove that it does not reach the real network.
 - Contents: Virtual machines on Proxmox VE 9.3 (OpenBSD, Debian), separate networks and snapshots; containers with Podman in a Linux machine of their own, because containers share the kernel of their host and separate less than virtual machines; rules for the lab
-- Prerequisites: chapter @permission
+- Prerequisites: chapters @permission, @network-and-command-line
 - Exercise: Build the lab with three networks, prove with `ping` that the production network cannot be reached, destroy a machine and reset it; write down the normal state
 - Figures: lab-network.svg shows machines, networks and the border to the production network, because all later exercises refer to it; vm-and-container.svg compares the separation of both techniques
 - Pages: 12
@@ -242,7 +242,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Keys and Certificates in Operation (Schlüssel und Zertifikate im Betrieb)
 - File: chapters/keys-and-certificates/content/keys-and-certificates.md
 - Learning goal: The reader can switch SSH access to keys without getting locked out, run a certificate authority for client certificates, and name owner and expiry of every key.
-- Contents: Checking the download of OpenBSD with `signify`; SSH with keys, host keys; certificates for your own services and their renewal; client certificates with your own certificate authority and revocation list; which service may call which; YubiKey for SSH and GPG; register of keys and certificates
+- Contents: Checking the download of OpenBSD with `signify`; SSH with keys, host keys; certificates for your own services and their renewal; client certificates with your own certificate authority and revocation list; which service may call which, with a list of allowed names; YubiKey for SSH and GPG; register of keys and certificates
 - Prerequisites: chapters @cryptography, @lab
 - Exercise: Switch SSH in the lab to keys, make and check a certificate, try a login with a real and a forged client certificate, enter everything in a register
 - Figures: client-certificate.svg shows how both sides identify themselves
@@ -252,7 +252,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - File: chapters/traffic-analysis/content/traffic-analysis.md
 - Learning goal: The reader can capture a connection and explain why it works or fails.
 - Contents: `tcpdump`, Wireshark, `tshark`, capture filters and display filters, DNS, TCP and TLS in the capture, sparing use of personal data; traces of a scan
-- Prerequisites: chapters @permission, @network-and-command-line, @cryptography, @lab, @nmap
+- Prerequisites: chapters @permission, @network-and-command-line, @cryptography, @lab, @keys-and-certificates, @nmap
 - Exercise: Capture one HTTP and one HTTPS request in the lab and compare what can be read; watch a scan from both sides
 - Figures: measuring-points.svg shows which traffic can be seen at which point of the network, because a wrong measuring point is the most common mistake in thinking
 - Pages: 16
@@ -260,7 +260,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Understanding and Planning Firewalls (Firewalls verstehen und planen)
 - File: chapters/planning-firewalls/content/planning-firewalls.md
 - Learning goal: The reader can assign devices to zones by their risk, write a rule matrix for a network with three zones, and justify every rule.
-- Contents: Packet filter, stateful inspection, application-layer firewall, default deny, zones and DMZ, six questions for each device, eight zones for a small office and a ninth for staff and finance, who may start the connection, incoming and outgoing traffic, NAT is not a protection concept, IPv6, rule matrix, documentation
+- Contents: Packet filter, stateful inspection, application-layer firewall, default deny, zones and DMZ, six questions for each device, eight zones for a small office and a ninth for staff and finance, who may start the connection, more than one DMZ, industrial and building technology (OT), incoming and outgoing traffic, NAT is not a protection concept, IPv6, rule matrix, documentation
 - Prerequisites: chapters @risks, @network-and-command-line, @nmap, @traffic-analysis
 - Exercise: Write the rule matrix for LAN, guest network and DMZ, and enter the expected nmap state in every cell
 - Figures: office-zones.svg compares eight and nine zones; zones.svg shows zones and allowed directions, because the matrix does not show the paths; state-table.svg shows why answers need no rule of their own
@@ -269,7 +269,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Setting Up pf on OpenBSD (pf auf OpenBSD einrichten)
 - File: chapters/setting-up-pf/content/setting-up-pf.md
 - Learning goal: The reader can turn a rule matrix into a `pf.conf` without getting locked out.
-- Contents: Structure of `pf.conf`, macros, lists, tables; the last matching rule wins, the exception `quick`; `block all`; implicit state; NAT and forwarding; `antispoof`, `urpf-failed`; router with `net.inet.ip.forwarding=1`, `dhcpd` and `unbound`; checking DNSSEC and blocking names with `unbound`; checking with `pfctl -nf`, loading with `pfctl -f`, showing with `pfctl -sr`; the same rules in nftables
+- Contents: Structure of `pf.conf`, macros, lists, tables; the last matching rule wins, the exception `quick`; `block all`; implicit state; NAT and forwarding; `antispoof`, `urpf-failed`; router with `net.inet.ip.forwarding=1`, `dhcpd` and `unbound`; checking DNSSEC and blocking names with `unbound`; the way from the office into the internet, IPv6; checking with `pfctl -nf`, loading with `pfctl -f`, showing with `pfctl -sr`; the same rules in nftables
 - Prerequisites: chapters @lab, @nmap, @planning-firewalls
 - Exercise: Turn the matrix of chapter @planning-firewalls into a rule set and test it with nmap from every zone against the expected states
 - Figures: rule-evaluation.svg leads a packet through the rule set, with and without `quick`; router.svg shows interfaces, networks and services of the router
@@ -278,7 +278,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Running pf (pf betreiben)
 - File: chapters/running-pf/content/running-pf.md
 - Learning goal: The reader can change rules in operation, find faults and bring back the old state.
-- Contents: Logging with `log`, `pflog0` and `/var/log/pflog`; states and counters (`pfctl -ss`, `-si`); anchors; tables at run time; connection limits with `max-src-conn-rate` and `overload`; `authpf`; version control, rollback plan, regular review of the rules; overview of failover with CARP and pfsync; differences between pf on OpenBSD, FreeBSD (the base of OPNsense) and macOS
+- Contents: Logging with `log`, `pflog0` and `/var/log/pflog`; states and counters (`pfctl -ss`, `-si`); anchors; tables at run time; connection limits with `max-src-conn-rate` and `overload`; `authpf`; version control, rollback plan, regular review of the rules; overview of failover with CARP and pfsync; updates of the firewall itself; differences between pf on OpenBSD, FreeBSD (the base of OPNsense) and macOS
 - Prerequisites: chapters @traffic-analysis, @nmap, @setting-up-pf
 - Exercise: Find three prepared faults in the rule set with the help of pflog, repair them and check with nmap
 - Figures: finding-faults.svg leads as a decision tree from the symptom to the cause; carp.svg shows the takeover when a firewall fails
@@ -296,7 +296,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Securing Large Networks: The Example of a University (Große Netze absichern am Beispiel einer Hochschule)
 - File: chapters/university-network/content/university-network.md
 - Learning goal: The reader can divide a network with many user groups, applications and kinds of data into zones, share the rules among several people in charge, and prove the separation.
-- Contents: What is different: thousands of users, private devices, independent institutes, open research, old lab systems; case study: the attack on the Berliner Hochschule für Technik in 2024, from the stolen student account through VPN and labs to the central servers; protection requirement of data and applications, and the zones that follow from it; VLANs, one pf anchor per institute, tables per user group, CARP and pfsync for two firewalls; publishing applications through a reverse proxy, separate database zone, administration only through a jump host; access by role: VPN groups with a second factor, 802.1X, the idea of zero trust; Wi-Fi with a personal login: 802.1X, RADIUS, eduroam; Science DMZ for large amounts of data; operation: exceptions with an expiry date, responsibilities, introduction in steps (log first, then block), limits of pf
+- Contents: What is different: thousands of users, private devices, independent institutes, open research, old lab systems; case study: the attack on the Berliner Hochschule für Technik in 2024, from the stolen student account through VPN and labs to the central servers; protection requirement of data and applications, and the zones that follow from it; VLANs, one pf anchor per institute, tables per user group, CARP and pfsync for two firewalls; publishing applications through a reverse proxy, separate database zone, administration only through a jump host; access by role: VPN groups with a second factor, 802.1X, the idea of zero trust; Wi-Fi with a personal login: 802.1X, RADIUS, eduroam; Science DMZ for large amounts of data; technical rooms; switches with port security, DHCP snooping and Dynamic ARP Inspection; operation: exceptions with an expiry date, responsibilities, introduction in steps (log first, then block), limits of pf
 - Prerequisites: chapters @risks, @planning-firewalls, @setting-up-pf, @running-pf, @vpn, @wifi, @host-firewalls
 - Exercise: Build five zones and two institute anchors in the lab, assume a stolen student account and prove with nmap what can be reached from there; then switch off one firewall and check whether connections survive
 - Figures: campus-zones.svg shows zones and allowed ways, because as text they can no longer be taken in; anchors.svg shows who looks after which part of the rule set; attack-path.svg shows the way of the case study and the points where a separation cuts it
@@ -305,8 +305,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Hardening Servers (Server härten)
 - File: chapters/hardening-servers/content/hardening-servers.md
 - Learning goal: The reader can harden a server by a checklist and measure the improvement.
-- Contents: Attack surface, updates, least privilege, `doas` and `sudo`, multi-factor authentication, SSH configuration, check with Lynis, host firewall on servers with `nft` and `firewall-cmd`, share with group permissions (Samba), what is special about each system, changes with a way back
-- Prerequisites: chapters @keys-and-certificates, @host-firewalls, @setting-up-pf
+- Contents: Attack surface, updates, least privilege, `doas` and `sudo`, multi-factor authentication, SSH configuration, check with Lynis, host firewall on servers with `nft` and `firewall-cmd`, share with group permissions (Samba), what is special about each system, configuration as text, changes with a way back
+- Prerequisites: chapters @host-firewalls, @workplaces, @keys-and-certificates, @setting-up-pf
 - Exercise: Run Lynis before and after hardening and justify the differences; allow only SSH from the LAN on `guest` with nftables and measure from two zones
 - Figures: attack-surface.svg compares a system before and after, because the effect of many small steps cannot be seen otherwise
 - Pages: 12
@@ -314,7 +314,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Confining Services and Containers (Dienste und Container einsperren)
 - File: chapters/confining-services/content/confining-services.md
 - Learning goal: The reader can confine a service and a container so that an intruder inside can do little, and can check whether both still work and from where they can be reached.
-- Contents: Four fences around a service; pledge and unveil; switches of systemd on nginx; Podman made tight, six rules, a container as a service; Docker, Podman and the host firewall; the Proxmox host
+- Contents: Four fences around a service; pledge and unveil; switches of systemd on nginx; Podman made tight, without administrator rights because of race conditions in runc, six rules, a container as a service; Docker, Podman and the host firewall; the Proxmox host
 - Prerequisites: chapters @lab, @setting-up-pf, @hardening-servers
 - Exercise: Put a fence around nginx and go too far on purpose, tighten Juice Shop, publish a port without an address
 - Figures: four-fences.svg shows where a fence takes hold; path-to-the-container.svg shows why ufw does not see the container
@@ -323,8 +323,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Scripts of Your Own That Give Nothing Away (Eigene Skripte, die nichts verraten)
 - File: chapters/own-scripts/content/own-scripts.md
 - Learning goal: The reader can run scripts of their own that give no secrets away and stand behind a fence.
-- Contents: Places for secrets; stopping at errors; code from others and checksums; script, service and timer
-- Prerequisites: chapters @hardening-servers, @confining-services
+- Contents: Places for secrets; stopping at errors; race conditions with `mktemp` and `flock`; code from others and from AI, checksums; script, service and timer
+- Prerequisites: chapters @lab, @hardening-servers, @confining-services
 - Exercise: Read the inherited script, write it anew, break it, eavesdrop on it
 - Figures: path-of-the-secret.svg shows where a secret becomes visible on its way
 - Pages: 8
@@ -341,7 +341,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Kubernetes: Many Containers, One Cluster (Kubernetes: viele Container, ein Cluster)
 - File: chapters/kubernetes/content/kubernetes.md
 - Learning goal: The reader can decide whether Kubernetes is needed, and can define in a small cluster which service may call which, what a container may do, and who operates the cluster.
-- Contents: Terms, effort and benefit; K3s on one computer without internet; NetworkPolicy and how it silently does nothing; service mesh with certificates; Pod Security Standards; roles, service accounts, secrets; five questions for a provider
+- Contents: Terms, effort and benefit; K3s on one computer without internet; NetworkPolicy and how it silently does nothing; service mesh with certificates; Pod Security Standards; roles, service accounts, secrets; images, updates, logs and backup; five questions for a provider
 - Prerequisites: chapters @lab, @keys-and-certificates, @planning-firewalls, @hardening-servers
 - Exercise: Measure an open cluster, load rules, have a pod with too many rights refused, query rights
 - Figures: four-borders.svg shows where network, certificate, pod level and roles take hold, because they are easily confused
@@ -351,7 +351,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - File: chapters/rented-servers/content/rented-servers.md
 - Learning goal: The reader can order a rented server already hardened and protect the account behind it.
 - Contents: Who is responsible; account; firewall of the provider and your own; cloud-init; metadata service; what is left open
-- Prerequisites: chapters @keys-and-certificates, @planning-firewalls, @hardening-servers
+- Prerequisites: chapters @office-cloud, @keys-and-certificates, @planning-firewalls, @hardening-servers
 - Exercise: A machine sets itself up with cloud-init; block the metadata service
 - Figures: provider-firewall.svg shows both firewalls on the way to the server
 - Pages: 8
@@ -377,7 +377,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Monitoring and Detecting (Überwachen und erkennen)
 - File: chapters/monitoring/content/monitoring.md
 - Learning goal: The reader can collect logs centrally and write an alarm rule that demonstrably fires.
-- Contents: What is worth logging, `syslogd`, event viewer, unified log of macOS; detecting attacks in the network (Suricata, Zeek) and on hosts (Wazuh); decoys; normal state, false alarms, time synchronization, retention
+- Contents: What is worth logging, `syslogd`, event viewer, unified log of macOS; detecting attacks in the network (Suricata, Zeek) and on hosts (Wazuh, SIEM); decoys; normal state, false alarms, the way from the alarm to a person, time synchronization, retention
 - Prerequisites: chapters @traffic-analysis, @nmap, @running-pf, @hardening-servers
 - Exercise: Set up a rule for port scans, trigger it with nmap, and adjust the threshold until daily traffic causes no more alarms
 - Figures: log-paths.svg shows the way from the device to the alarm; sensor-position.svg compares sensors in front of and behind the firewall
@@ -386,7 +386,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Vulnerabilities and Advisories (Schwachstellen und Warnmeldungen)
 - File: chapters/vulnerabilities/content/vulnerabilities.md
 - Learning goal: The reader can read an advisory and give reasons for acting now, later or not at all.
-- Contents: CVE, CVSS and its limits, OpenBSD errata, warnings of the BSI, vendor notes, sources of news, databases of vulnerabilities and incidents, vulnerability scan with Greenbone, false alarms, update plan
+- Contents: CVE, CVSS and its limits, exploited vulnerabilities (KEV, EPSS), words in advisories such as use after free and race condition, OpenBSD errata, warnings of the BSI, vendor notes, sources of news, databases of vulnerabilities and incidents, vulnerability scan with Greenbone, false alarms, update plan
 - Prerequisites: chapters @risks, @nmap, @hardening-servers
 - Exercise: Scan a lab machine, confirm or refute three findings by hand and order them by risk
 - Figures: decision.svg leads from the advisory to the measure, because several conditions work together
@@ -395,7 +395,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Web Applications and OWASP (Webanwendungen und OWASP)
 - File: chapters/owasp/content/owasp.md
 - Learning goal: The reader can assign a web application to the ten OWASP risks and name a countermeasure for each.
-- Contents: What OWASP is; all ten categories of the Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); prevention with the Cheat Sheets; testing with the Web Security Testing Guide 4.2; requirements from ASVS 5.0.0; ZAP
+- Contents: What OWASP is; all ten categories of the Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); prevention with the Cheat Sheets; testing with the Web Security Testing Guide 4.2; requirements from ASVS 5.0.0; ZAP; two clicks at the same time; questions to a vendor, IS web check
 - Prerequisites: chapters @lab, @cryptography, @traffic-analysis, @monitoring
 - Exercise: Test the deliberately vulnerable application OWASP Juice Shop with ZAP as a Podman container in the lab, assign two findings to a category and look for their traces in the log; let two clicks meet on one voucher
 - Figures: request-path.svg shows a web request from the browser to the database and where each of the ten risks arises
@@ -423,7 +423,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - File: chapters/online-shop/content/online-shop.md
 - Learning goal: The reader can divide an online shop so that a break-in at the shop reveals little.
 - Contents: Who knows what; answers instead of data; an identifier for every purpose; course of an order; network; model of the customer registry; limits; guest orders, retention, PCI DSS; three steps for small shops
-- Prerequisites: chapters @data-protection, @keys-and-certificates, @planning-firewalls, @untrusted-input
+- Prerequisites: chapters @data-protection, @lab, @keys-and-certificates, @planning-firewalls, @untrusted-input
 - Exercise: Build the model, take over the shop, delete customers
 - Figures: knowledge.svg shows which part knows what about a customer
 - Pages: 12
@@ -440,7 +440,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Responding and Improving (Reagieren und verbessern)
 - File: chapters/responding/content/responding.md
 - Learning goal: The reader can act in the right order after an incident and has a yearly plan.
-- Contents: Recognize the incident, contain it, preserve evidence, recover, evaluate; reporting under the BSI Act; emergency rule set; recurring checks for servers and firewall
+- Contents: Event or incident, with the outage of .de in May 2026; recognize the incident, contain it, preserve evidence, recover, evaluate; reporting under the BSI Act; emergency rule set; recurring checks for servers and firewall
 - Prerequisites: chapters @emergency, @running-pf, @hardening-servers, @monitoring
 - Exercise: Play an incident at the table; write an emergency rule set and load it in the lab
 - Figures: steps.svg shows steps and responsibilities side by side, because both are needed at once in an emergency
@@ -466,7 +466,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 | Basic knowledge for everyday life | @nothing-to-steal, @one-password, @urgent-mail, @your-computer, @your-phone, @pinboard, @photos-gone, @what-others-know, @it-happened |
 | Common attacks | @common-attacks; defense in the chapters named there |
 | Race conditions, use after free | @common-attacks, @owasp, @own-scripts, @vulnerabilities, @confining-services |
-| AI services and AI agents | @what-others-know, @data-protection, @untrusted-input, @ai-agents |
+| AI services and AI agents | @what-others-know, @data-protection, @office-cloud, @own-scripts, @untrusted-input, @ai-agents |
+| A lab cut off from the real network | @lab |
 | Tools: analysis | @traffic-analysis, @nmap, @vulnerabilities |
 | Tools: monitoring | @running-pf, @monitoring |
 | Tools: attack simulation | @owasp |
@@ -485,8 +486,28 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 | Backup | @photos-gone (at home), @office-backup and @office-cloud (office), @server-backup (servers) |
 | Workplaces, phones, email | @workplaces |
 | Cloud services | @photos-gone (at home), @office-cloud (office, audit reports) |
-| Where to start, emergency, fallback operation | @it-happened (at home), @emergency (office), @responding (servers) |
+| Where to start, policy and roles, emergency, fallback operation | @it-happened (at home), @emergency (office), @responding (servers) |
 | Central login | @central-login |
+| Network zones, who may start a connection, OT | @planning-firewalls, @wifi, @monitoring, @university-network |
+| The same rules with nftables | @setting-up-pf, @running-pf, @vpn, @university-network, @online-shop, @responding; @hardening-servers (servers) |
+| DNSSEC, filters against ads and tracking | @your-phone, @what-others-know, @wifi, @workplaces, @setting-up-pf |
+| Email transport, choosing and changing the provider | @what-others-know, @workplaces, @office-cloud |
+| Alternatives from the EU | @what-others-know, @office-cloud |
+| People who join, move and leave; at home and on the road | @workplaces, @office-cloud |
+| Visitors, keys, rooms | @visitors-and-providers, @university-network |
+| Service providers and remote maintenance | @visitors-and-providers, @vpn |
+| Phone calls over the internet | @wifi |
+| Switches and other network devices | @university-network |
+| Hardening servers, changes with a way back | @hardening-servers |
+| Confining services and containers | @confining-services |
+| Kubernetes | @kubernetes |
+| Which service may call which | @keys-and-certificates, @kubernetes |
+| Scripts without secrets, code from others | @own-scripts |
+| Rented servers | @rented-servers |
+| Web proxy: limits, login, web application firewall, scanned files, outgoing traffic | @web-proxy |
+| An online shop that knows little about its customers | @online-shop, short version in @office-cloud |
+| Decoys | @monitoring |
+| Penetration test and attack simulation | @simulating-attacks, ordering one in @permission |
 | VPN | @vpn, @university-network |
 | Wi-Fi | @pinboard (at home), @wifi, @university-network |
 | Complex networks (university) | @university-network |
@@ -508,6 +529,11 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 11. **Three parts:** beginners, small office, administration. Only part III needs the lab. The examples in part II play in the office network 192.168.10.0/24.
 12. **Two editions:** English is the main language, German the translation. Commands, files and machine names are the same in both.
 13. **Germany and the EU:** the English edition keeps BSI, GDPR, BDSG and German criminal law, and explains them in English. A short box says what readers in other countries should look up at home.
+14. **Attacks:** explained as far as the defense needs it, without instructions for breaking in.
+15. **nftables:** a box beside each pf example, for Debian and Alpine. pf stays the main text.
+16. **Zones:** eight zones for a small office, a ninth for staff and finance. Fewer are fine to begin with.
+17. **Kubernetes:** a chapter of its own, with a small cluster in the lab.
+18. **Art of Coding:** the other book is linked for depth, with one or two links per chapter. Everything needed is explained here.
 
 ## 4. Tools
 
@@ -516,24 +542,47 @@ All versions are checked while the chapter is written.
 | Tool | Group | Purpose | Systems | License | Chapter |
 |---|---|---|---|---|---|
 | K3s, kubectl | Lab | Kubernetes in one program | Linux | Apache 2.0 | @kubernetes |
+| Istio | Lab | Service mesh: certificates between services | Kubernetes | Apache 2.0 | @kubernetes |
+| cloud-init | Lab | Set up a new server from one file | Linux | Apache 2.0 or GPLv3 | @rented-servers |
 | nmap | Analysis | Find hosts, ports, services | Linux, Windows, macOS, OpenBSD | NPSL | @nmap |
 | tcpdump | Analysis | Capture on the command line | Linux, macOS, OpenBSD | BSD | @traffic-analysis |
 | Wireshark, tshark | Analysis | Evaluate captures | Linux, Windows, macOS | GPL | @traffic-analysis |
 | Lynis | Analysis | Check system hardening | Linux, macOS, OpenBSD [CHECK] | GPL | @hardening-servers |
 | Greenbone Community Edition | Analysis | Look for vulnerabilities | Linux [CHECK] | [CHECK] | @vulnerabilities |
 | OpenSSL | Analysis | Check certificates and TLS, your own certificate authority | all four; on OpenBSD LibreSSL [CHECK] | [CHECK] | @cryptography, @keys-and-certificates |
+| ndiff | Analysis | Compare two scans | as nmap | as nmap | @nmap |
+| dig | Analysis | Query DNS: SPF, DMARC, DS, TLSA | Linux, macOS, OpenBSD | MPL 2.0 (BIND) | @workplaces, @setting-up-pf |
+| debsecan | Analysis | List known vulnerabilities of installed packages | Debian | GPL | @vulnerabilities |
+| jq | Analysis | Query the catalog of Grundschutz++ | Linux, Windows, macOS, OpenBSD | MIT | @requirements |
+| ShellCheck | Analysis | Find mistakes in shell scripts | Linux, Windows, macOS, OpenBSD | GPLv3 | @own-scripts |
+| signify | Cryptography | Check signed downloads | OpenBSD; Linux as a package | ISC | @cryptography, @keys-and-certificates |
+| OpenSSH | Cryptography | Remote access with keys | all four | BSD | @keys-and-certificates, @hardening-servers |
+| acme-client | Cryptography | Get and renew certificates | OpenBSD | ISC | @keys-and-certificates |
 | GnuPG (gpg) | Cryptography | Encrypt and sign files and mails | Linux, Windows (Gpg4win), macOS, OpenBSD | GPL | @cryptography |
 | ykman | Cryptography | Set up a YubiKey | [CHECK] | [CHECK] | @keys-and-certificates |
 | restic, rest-server | Backup | Encrypted versions, a second copy that can only be added to | Linux, Windows, macOS, OpenBSD; here Debian | BSD | @office-backup, @server-backup |
+| rsync, rrsync | Backup | Fetch files with an account that can only read | Linux | GPLv3 | @server-backup |
+| vzdump | Backup | Back up whole virtual machines | Proxmox VE | Part of Proxmox VE | @server-backup |
+| LAPS | Login | A different administrator password on every computer | Windows | Part of Windows | @central-login |
 | Samba | Login | Domain controller, shares | Linux | GPL | @hardening-servers, @central-login |
 | pflog, pflogd | Monitoring | Record the decisions of pf | OpenBSD | [CHECK] | @running-pf |
 | syslogd | Monitoring | Collect logs | OpenBSD; Linux with variants [CHECK] | [CHECK] | @monitoring |
+| rsyslog | Monitoring | Collect logs in one place | Linux | GPLv3, LGPLv3 and Apache 2.0 | @monitoring |
+| OpenSMTPD | Monitoring | Deliver the mail with the alarm | OpenBSD, Linux | ISC | @monitoring |
 | Suricata | Monitoring | Detect attacks in network traffic | [CHECK] | [CHECK] | @monitoring |
 | Zeek | Monitoring | Log network traffic as events | [CHECK] | BSD | @monitoring |
 | Wazuh | Monitoring | Monitor hosts, evaluate alarms | Agents: Linux, Windows, macOS [CHECK] | GPLv2 [CHECK] | @monitoring |
 | ZAP | Attack simulation | Test web applications | Linux, Windows, macOS [CHECK] | Apache 2.0 [CHECK] | @owasp |
 | OWASP Juice Shop | Attack simulation | Vulnerable practice application | [CHECK] | [CHECK] | @owasp |
 | pf, pfctl | Firewall | Packet filter, main example | OpenBSD; differently on FreeBSD, macOS | [CHECK] | @setting-up-pf, @running-pf |
+| unbound | DNS | Name server that validates DNSSEC and blocks names | OpenBSD | BSD | @setting-up-pf |
+| nginx | Web | Web server and web proxy | Linux | BSD | @keys-and-certificates, @confining-services, @web-proxy |
+| OAuth2 Proxy, Dex | Web | Login in front of an application | Linux | MIT, Apache 2.0 | @web-proxy |
+| Coraza with CRS | Web | Web application firewall | Linux | Apache 2.0 | @web-proxy |
+| ClamAV | Web | Scan files for malware | Linux | GPLv2 | @web-proxy |
+| Squid | Web | Proxy for outgoing traffic | Linux | GPL | @web-proxy |
+| systemd-analyze | Confinement | Show which limits a service has | Linux | Part of systemd | @confining-services |
+| pledge, unveil | Confinement | Programs that confine themselves | OpenBSD | Part of OpenBSD | @confining-services |
 | ufw | Firewall | Control the packet filter | Linux | [CHECK] | @host-firewalls |
 | nft, firewall-cmd | Firewall | Control the packet filter | Linux | [CHECK] | @hardening-servers |
 | New-NetFirewallRule, netsh advfirewall | Firewall | Control the Windows firewall | Windows | Part of Windows | @host-firewalls |

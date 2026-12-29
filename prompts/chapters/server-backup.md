@@ -22,7 +22,7 @@ What is left is the disk from Friday, and it is Thursday.
 - Fetch instead of deliver
   Why pulling is better is explained in chapter @office-backup; only refer to it. `vault`
   pulls from `web`; rule 3 already allows it. `offsite` takes the second copy. In a real
-  network `vault` stands in the Technikverwaltung with its own entry in the matrix, and `offsite`
+  network `vault` stands in the management zone with its own entry in the matrix, and `offsite`
   in another building behind the tunnel of chapter @vpn.
   - Creating the two computers
     Clones of the template, on `vmbr0` until their packages are installed. `offsite` gets its own

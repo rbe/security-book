@@ -4,6 +4,61 @@ A book in three parts: "Safe in Everyday Life" for everybody who uses a computer
 
 The book has two editions from this repository. English is the main language, and German is the translation. As long as a new chapter is not translated, the German edition shows the English text with a note. `make status` lists what is missing.
 
+## Topics
+
+The [table of contents](CONTENTS.md) lists every section. The names in the last column are the folders in `chapters/`.
+
+| Part | Topic | Chapter |
+|---|---|---|
+| I | What there is to steal, and what to protect first | `nothing-to-steal` |
+| I | Passwords, password manager, second factor, passkeys | `one-password` |
+| I | False messages, calls and shops | `urgent-mail` |
+| I | Computer and phone: updates, accounts, apps, loss, ad filter | `your-computer`, `your-phone` |
+| I | Wi-Fi at home and guest network | `pinboard` |
+| I | Backup of photos and files, disposal of old devices | `photos-gone` |
+| I | Privacy, tracking, AI chats, choice of provider, right of access | `what-others-know` |
+| I | The first hour after an incident | `it-happened` |
+| II | Risks, protection requirement, defense in depth | `risks` |
+| II | German criminal law, permission to test | `permission` |
+| II | GDPR and BDSG, deletion, AI services in the office | `data-protection` |
+| II | Networks, OSI model, command line on four systems | `network-and-command-line` |
+| II | Encryption, signatures, TLS, GPG, YubiKey | `cryptography` |
+| II | Common attacks, from phishing to use after free, race conditions and DDoS | `common-attacks` |
+| II | Inventory of a network with nmap | `nmap` |
+| II | Wi-Fi, router, DNS filter and phone calls in the office | `wifi` |
+| II | Firewalls of Linux, Windows and macOS | `host-firewalls` |
+| II | Workplaces, phones, shared drives, email (SPF, DKIM, DMARC, DNSSEC, DANE), joining and leaving | `workplaces` |
+| II | Physical security, service providers, remote maintenance | `visitors-and-providers` |
+| II | Backup with a NAS and USB disks | `office-backup` |
+| II | Cloud services, sharing, alternatives from the EU | `office-cloud` |
+| II | Where to start, policy, emergency card, working without IT | `emergency` |
+| III | NIS-2, Grundschutz++, impact assessment, Standard Data Protection Model | `requirements` |
+| III | A lab with Proxmox VE and Podman | `lab` |
+| III | SSH keys, certificates, client certificates between services | `keys-and-certificates` |
+| III | tcpdump and Wireshark | `traffic-analysis` |
+| III | Network zones, rule matrix, industrial and building technology (OT) | `planning-firewalls` |
+| III | pf on OpenBSD, the same with nftables, DNSSEC, IPv6 | `setting-up-pf`, `running-pf` |
+| III | WireGuard, IPsec, access on call | `vpn` |
+| III | VLANs, 802.1X, switches, two firewalls | `university-network` |
+| III | Hardening, changes with a way back | `hardening-servers` |
+| III | Confined services and containers | `confining-services` |
+| III | Scripts without secrets, code from others | `own-scripts` |
+| III | AI agents, prompt injection with consequences, MCP | `ai-agents` |
+| III | Kubernetes | `kubernetes` |
+| III | Rented servers, cloud-init, metadata service | `rented-servers` |
+| III | Backups that an intruder cannot delete | `server-backup` |
+| III | Central login, administrator tiers, LAPS | `central-login` |
+| III | Logs, intrusion detection, decoys, alarms | `monitoring` |
+| III | Advisories, CVE and CVSS, vulnerability scan | `vulnerabilities` |
+| III | OWASP Top 10, ZAP | `owasp` |
+| III | Injection, XSS, CSRF, SSRF, cookies | `untrusted-input` |
+| III | Web proxy, login in front of an application, web application firewall, virus scanner | `web-proxy` |
+| III | An online shop that knows little about its customers | `online-shop` |
+| III | Penetration test, attack simulation, MITRE ATT&CK | `simulating-attacks` |
+| III | Incident response, evidence, reporting, yearly plan | `responding` |
+
+Terms from all chapters, in English and German, are in `glossary`.
+
 ## State
 
 - All chapters are written in English and translated into German. The lab (chapter `lab`) is needed only in part III.
@@ -117,7 +172,7 @@ chapters/setting-up-pf/
 
 1. Write the prompt `prompts/chapters/LABEL.md`. Step 3 of [`prompts/book.md`](prompts/book.md) explains its shape.
 2. Write the text in `chapters/LABEL/content/LABEL.md`, with `scripts/diagrams.py`, the folder `images/` and `tests/` where needed.
-3. Add `LABEL` to `chapters/order.txt` under its part, and the chapter to `CONTENTS.md` and `prompts/plan.md`.
+3. Add `LABEL` to `chapters/order.txt` under its part, and the chapter to `CONTENTS.md`, to `prompts/plan.md` with its topics in section 2, and to [Topics](#topics).
 4. Add new terms to `chapters/glossary/scripts/glossary.txt`, with their German names.
 5. Run `make diagrams glossary check`, then `make`.
 

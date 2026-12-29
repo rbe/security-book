@@ -41,6 +41,7 @@ passed. Detection worked; the way to a person was missing.
   A name of an account that doesn't exist, in a file on the share, and one rule for it. Table of
   four decoys with their traps.
 - Monitoring computers with Wazuh
+  What a SIEM is, and that it answers no question by itself.
   As the next step. Check the current version.
 - From the alarm to the human
   A note that says what to do.

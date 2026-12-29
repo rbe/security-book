@@ -34,7 +34,8 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 2. The reader is addressed as "you", in German as "du".
 3. Process, law and data protection come before technology, once per part.
 4. pf on OpenBSD is the main firewall example. Linux, Windows and macOS follow.
-5. The lab runs on Proxmox VE (virtual machines) and Podman (containers).
+5. The lab runs on Proxmox VE (virtual machines) and Podman (containers). Kubernetes has a chapter of
+   its own with a small cluster.
 6. Three parts for three readers: beginners, people who look after a small office on the side, and
    administrators. Phones and cloud services are part of the book, and so are
    servers rented at a cloud provider, in one short chapter.
@@ -193,7 +194,7 @@ office, without the lab.
 | `guest` (221) | Debian, guest network | 10.10.20.10 |
 | `web` (231) | Debian with Podman, Juice Shop on port 3000, DMZ | 10.10.30.10 |
 | `office` (212) | Debian with Xfce and Firefox, in the LAN, from chapter @central-login | 10.10.10.30 |
-| `vault` (213), `fern` (214) | backup hosts, in the LAN, from chapter @server-backup | 10.10.10.40, .41 |
+| `vault` (213), `offsite` (214) | backup hosts, in the LAN, from chapter @server-backup | 10.10.10.40, .41 |
 | `accounts` (215) | Samba domain controller for `ad.lab.example`, only in chapter @central-login | 10.10.10.5 |
 | `loghost` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @monitoring | 10.10.50.20 |
 | `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
@@ -205,11 +206,11 @@ office, without the lab.
   the Debian template (900, `debian-template`) beforehand. A tool for the machines of chapter @lab
   goes into the template in section @building-the-lab. A machine that a later chapter adds gets its own
   packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
-- The Debian interface is `ens18`. The snapshot is called "sauber".
+- The Debian interface is `ens18`. The snapshot is called `clean`.
 - The log zone 10.10.50.0/24 (firewall .1) is added in chapter @monitoring. All zones deliver to it, and
   no connection starts there.
 - WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch office is
-  10.20.10.0/24. Chapter @university-network has its own bridge and addresses.
+  10.20.10.0/24. The maintenance zone for service providers is 10.10.41.0/24. Chapter @university-network has its own bridge and addresses.
 
 ### Reference versions and how to test
 | System | Version (December 2026) | Tests |
@@ -238,6 +239,9 @@ they run.
 | 10 to 13 | university zones | | chapter @university-network |
 | 14 | `admin` | `loghost` | SSH (chapter @monitoring) |
 | 15 | maintenance zone | `web` | SSH, only while the anchor `maintenance` is loaded (chapter @vpn) |
+| 16 | LAN, guests | `proxy` | TCP 443 (chapter @web-proxy) |
+| 17 | LAN | `proxy` | TCP 3128 (chapter @web-proxy) |
+| 18 | `admin` | `proxy` | SSH (chapter @web-proxy) |
 | 20 | LAN | internet | everything, logged, for two weeks (section @from-the-lab-to-the-real-line) |
 | 21, 22 | LAN | firewall | DNS, time (section @from-the-lab-to-the-real-line) |
 | 23 to 25 | LAN | internet | web, mail at the provider (section @from-the-lab-to-the-real-line) |
@@ -312,27 +316,43 @@ draw diagrams yet.
 
 Required items:
 - important security terms explained in the text, and a glossary
+- everyday life at home: passwords and passkeys, false messages, computer, phone, Wi-Fi, photos, privacy,
+  and the first hour after an incident
 - tools for analysis, for monitoring, and for simulating attacks on one's own network
+- a lab that is cut off from the real network, and the proof of it
 - nmap: host discovery, port scans, service and version detection, the Nmap Scripting
   Engine, and checking one's own firewall rules from outside
 - OWASP: what it is, all ten categories of the Top 10:2025, prevention and testing
-- firewalls: concepts, planning, setup, administration, command line
+- firewalls: concepts, planning, setup, administration, command line, and the same rules with nftables
+- planning network zones, who may start a connection, and industrial and building technology (OT)
+- DNS: DNSSEC, and filters against ads and tracking
 - untrusted input: validation, output encoding, sanitization, all common kinds of injection, XSS,
   CSRF, SSRF, and cookies with their secure settings
-- VPN, Wi-Fi, and a large network with many user groups
+- the web proxy: limits, a login in front, web application firewall, scanned files, outgoing traffic
+- an online shop that knows little about its customers
+- VPN, Wi-Fi, phone calls over the internet, switches, and a large network with many user groups
 - security objectives, protection requirement, protection classes (Schutzziele, Schutzbedarf, Schutzklassen) and Grundschutz++; vulnerability advisories
 - the most common attacks on users and networks, each with a text and a diagram: phishing,
-  ransomware, brute force, man-in-the-middle, buffer overflow, zero-day, DDoS and others
+  ransomware, brute force, man-in-the-middle, buffer overflow, use after free, race conditions, zero-day,
+  DDoS and others
 - data protection: GDPR, BDSG, DSK, impact assessment, technical and organizational measures, deletion concept, rights of the data
   subjects, and one risk analysis for both views
-- TLS client certificates, GPG and YubiKey
+- TLS client certificates, which service may call which, GPG and YubiKey
 - the OSI model
 - central login, administrator accounts and Windows workplaces
 - shared drives, fraudulent email and accounts outside the house
+- email transport (SPF, DKIM, DMARC, DANE, MTA-STS), choosing and changing the provider, and
+  alternatives from the EU
+- people who join, move and leave; working at home and on the road; roles and a policy on one page
+- physical security: visitors, keys, rooms; service providers and remote maintenance
+- the office in the cloud: administrator accounts, sharing, recycle bins, a mailbox that was taken over
 - phones used for work, and private phones with office data
 - outgoing traffic from the office to the internet
 - backup and restore, proven by a restore: at home, in the small office, and for servers
-- AI services in the office
+- AI services at home and in the office, and AI agents that act by themselves
+- hardening servers, and changes with a way back
+- confining services and containers, scripts without secrets, Kubernetes, and rented servers
+- decoys that raise an alarm without false alarms
 - NIS-2, staff training, working while the IT is down, and where to start in a network that has
   grown for years
 - command line for Linux, Windows and macOS
@@ -364,8 +384,8 @@ from one repository. It starts empty, except for `prompts/`, which holds the pla
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
 2. Write the Python helpers for figures, glossary, checks and translation, and what the tests share.
-3. Write `README.md`: state of the book, how to build and test, how to edit figures and glossary, how to
-   translate, what each folder holds.
+3. Write `README.md`: topics with their chapters, state of the book, how to build and test, how to edit
+   figures and glossary, how to translate, what each folder holds.
 
 Tools: GNU make, pandoc 3, Python 3 (standard library only), XeLaTeX, `rsvg-convert`
 (librsvg), the DejaVu fonts and Liberation Sans (it stands in for Helvetica in the figures).
@@ -499,6 +519,7 @@ dark `#334155` (default for lines), and red and green like the box strokes.
 Stops with a list of everything that is out of order:
 - a folder or a chapter prompt that is missing in `order.txt`, or the other way round
 - in `plan.md`, a label that does not exist or a prerequisite that comes later
+- a chapter that is missing in the table of required items in `plan.md`, or under "Topics" in `README.md`
 - parts, chapters, titles or an order in `CONTENTS.md` that differ from `plan.md` or `order.txt`, and
   sections that differ from the chapters
 - a chapter that does not start or end as the house style says
@@ -869,7 +890,7 @@ as a German book. Read them yourself, because consistency shows only to somebody
 
 **Deliberate, leave as it is:**
 - the order of the chapters and the house style
-- the notes on what was not tested, that no lawyer reviewed chapters @permission, @data-protection and @requirements, and that chapter @simulating-attacks has
+- the notes on what was not tested, that no lawyer reviewed the legal sections (`README.md` lists the chapters), and that chapter @simulating-attacks has
   no instructions for breaking in
 - tested commands and outputs: do not reword them for the sake of style, because then they are
   no longer tested

@@ -11,7 +11,7 @@ Read Part A and step 3 of `../book.md` first.
 ## Opening scene
 Monday, 7:50. Mira is the first in the office, and her screen shows a ransom note. Jonas is at
 the dentist and cannot be reached. Next to the network cupboard hangs a sheet of paper that says
-RUHE. The chapter first covers the weeks before, so that this sheet exists, and then the Monday
+KEEP CALM. The chapter first covers the weeks before, so that this sheet exists, and then the Monday
 itself.
 
 ## Outline and content
