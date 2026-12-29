@@ -45,13 +45,13 @@ block '<title>Prize draw</title>' | put office /srv/stranger/stranger.html
 background office python3 -m http.server --directory /srv/stranger 8000
 browser() { on office python3 "$TESTS/browser.py" "$1" 2>&1; }
 while IFS='|' read -r words expected; do
-    case $words in keiner) switches= ;; alle) switches='escape csp httponly samesite post origin' ;; *) switches=$words ;; esac
+    case $words in none) switches= ;; all) switches='escape csp httponly samesite post origin' ;; *) switches=$words ;; esac
     on web pkill -f testpage.py
     # shellcheck disable=SC2086
     background web python3 testpage.py $switches
     wait_for 10 on web nc -z 127.0.0.1 3000
     is "protection: $words" "$expected" browser page
-done < <(table '| Schutz | 1. Titel | 2. Cookie' | tr -d '*')
+done < <(table '| Protection | 1. Title | 2. Cookie' | tr -d '*')
 
 echo "--- The tables"
 on office openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -subj /CN=example -keyout key.pem -out cert.pem 2>/dev/null
@@ -63,15 +63,15 @@ number=0
 while IFS='|' read -r place expected; do
     number=$((number + 1))
     has "$place: $expected" "^place $number: ${expected%%,*}$" cat results
-done < <(table '| Ausgabe | Lief der Code? |' | tr -d '*')
+done < <(table '| Output | Did the code run? |' | tr -d '*')
 while IFS='|' read -r trigger lax strict origin; do
-    case $trigger in Formular*POST*) name='foreign form' ;; Link*) name='foreign link' ;; *Schwester*) name='form on the sister' ;; *) name='own form' ;; esac
+    case $trigger in Form*POST*) name='foreign form' ;; Link*) name='foreign link' ;; *sister*) name='form on the sister' ;; *) name='own form' ;; esac
     has "$trigger" "^$name: ${lax%%,*} ${strict%%,*} ${origin%%,*}$" cat results
-done < <(table '| Auslöser | `SameSite=Lax`' | tr -d '*')
-for line in 'csp stops the code: ja' 'frame without a rule, foreign: geladen' 'frame with none, foreign: leer' \
-    'frame with self, foreign: leer' 'frame with self, own: geladen' \
-    'cookie of the sister: inhalt session=fremd; session=echt' 'with __Host-: inhalt'; do
+done < <(table '| Trigger | `SameSite=Lax`' | tr -d '*')
+for line in 'csp stops the code: yes' 'frame without a rule, foreign: loaded' 'frame with none, foreign: empty' \
+    'frame with self, foreign: empty' 'frame with self, own: loaded' \
+    'cookie of the sister: content session=foreign; session=real' 'with __Host-: content'; do
     has "$line" "^$line$" cat results
 done
-is "a cookie without SameSite" "after 0 seconds: ausgeführt
-after 125 seconds: gesperrt" browser default
+is "a cookie without SameSite" "after 0 seconds: executed
+after 125 seconds: blocked" browser default

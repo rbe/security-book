@@ -510,7 +510,7 @@ Die Testseite öffnest du in Firefox unter `http://10.10.30.10:3000`, die fremde
 1. Kommentar `<script>document.title = 'Hello from a stranger'</script>`
 2. Kommentar `<script>document.title = 'Cookie: ' + document.cookie</script>`
 3. auf der fremden Seite der Knopf „Collect your prize“
-4. auf der fremden Seite der Link „Mehr erfahren“
+4. auf der fremden Seite der Link „Learn more“
 
 **Teil C: Schutz für Schutz (40 Minuten).** Beende das Programm mit Strg+C und starte es mit je einem Wort neu: `escape`, `csp`, `httponly`, `samesite`, `origin`, dann `samesite post` zusammen. Melde dich nach jedem Start neu an. Schreibe **vorher** auf, welche der vier Versuche noch gelingen, und prüfe es dann. Die Gegenprobe ist jedes Mal der Knopf „Approve“ auf der eigenen Seite: Er muss weiter funktionieren. Starte zum Schluss mit allen sechs Wörtern.
 
@@ -612,3 +612,5 @@ Alles in diesem Kapitel setzt voraus, dass jemand die Anwendung ändern kann. Of
 21. OWASP: File Upload Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html>
 
 Die Zuordnung zu den Kategorien folgt den Listen in OWASP Top 10:2025, <https://top10.owasp.org/2025/>.
+
+<!-- translated from 6e34e687fe72c8cef2aa58269a2fe20285b03312 -->

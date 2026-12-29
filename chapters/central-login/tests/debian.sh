@@ -80,15 +80,15 @@ send "$account\r"
 expect assword:
 send "$password\r"
 expect {
-    -re {[$#] $}                  { puts ja }
-    -re {incorrect|denied|failure} { puts nein }
-    eof                           { puts nein }
+    -re {[$#] $}                  { puts yes }
+    -re {incorrect|denied|failure} { puts no }
+    eof                           { puts no }
     timeout                       { puts "no answer" }
 }
 END
 }
 for name in office admin; do for user in mira jonas-adm Administrator; do
-    is "before: $user gets into $name" ja login $name $user
+    is "before: $user gets into $name" yes login $name $user
 done; done
 block 'require_membership_of = LAB' | put office /etc/security/pam_winbind.conf
 block 'require_membership_of = LAB' | sed 's/office/server-admins/' | put admin /etc/security/pam_winbind.conf
@@ -96,11 +96,11 @@ block 'visudo -f /etc/sudoers.d' | tail -1 | put admin /etc/sudoers.d/server-adm
 while IFS='|' read -r user first second; do
     is "$user on office: $first" "$first" login office "$user"
     is "$user on admin: $second" "${second%%,*}" login admin "$user"
-done < <(table '| Konto | `office` | `admin` |' | tr -d '*')
+done < <(table '| Account | `office` | `admin` |' | tr -d '*')
 has "jonas-adm may use sudo on admin" '\(ALL : ALL\) ALL' on admin sudo -l -U jonas-adm
 
 echo "--- The back door"
-envelope=Umschlag-$(openssl rand -hex 8)
+envelope=envelope-$(openssl rand -hex 8)
 emergency="groupadd -f ssh-users; useradd -m -s /bin/bash -G ssh-users rescue; echo rescue:$envelope | chpasswd"
 on admin sh -c "$emergency"
 on accounts ssh-keygen -q -t ed25519 -N "" -f /root/.ssh/id_ed25519
@@ -117,19 +117,19 @@ ssh_login() {  # ssh_login METHODS ADDRESS ACCOUNT: with a key, a password or bo
 log_user 0
 set timeout 20
 lassign $argv methods target password
-spawn ssh -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=$methods -o NumberOfPasswordPrompts=1 $target echo angemeldet
+spawn ssh -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=$methods -o NumberOfPasswordPrompts=1 $target echo signed-in
 expect {
     -re {assword:}       { send "$password\r"; exp_continue }
-    -re {\nangemeldet}   { puts angemeldet }
-    eof                  { puts abgelehnt }
+    -re {\nsigned-in}   { puts signed-in }
+    eof                  { puts refused }
     timeout              { puts "no answer" }
 }
 END
 }
 run accounts "$(typed 'samba-tool user disable mira' | head -1)" > /dev/null
-is "the disabled account gets in with its key" angemeldet ssh_login publickey 10.10.10.30 mira
-is "even on admin, without the right group" angemeldet ssh_login publickey 10.10.10.10 mira
-is "but not with the password" abgelehnt ssh_login password 10.10.10.30 mira
+is "the disabled account gets in with its key" signed-in ssh_login publickey 10.10.10.30 mira
+is "even on admin, without the right group" signed-in ssh_login publickey 10.10.10.10 mira
+is "but not with the password" refused ssh_login password 10.10.10.30 mira
 block 'AuthenticationMethods publickey,password' | put admin /etc/ssh/sshd_config.d/20-domain.conf
 printf 'AllowGroups ssh-users\nPasswordAuthentication no\nPermitRootLogin no\n' | put admin /etc/ssh/sshd_config.d/10-lab.conf
 works "sshd accepts both files" on admin sshd -t
@@ -137,11 +137,11 @@ sshd_on admin
 run accounts 'samba-tool user enable mira' > /dev/null
 while IFS='|' read -r attempt expected; do
     methods=publickey user=jonas-adm
-    case $attempt in *'mit beidem'* | *'und Passwort'*) methods=publickey,password ;; 'nur mit Passwort') methods=password ;; mira*) user=mira ;; esac
-    case $attempt in *gesperrt) run accounts 'samba-tool user disable jonas-adm' > /dev/null; sleep 2 ;; esac
-    is "$attempt" "$expected" ssh_login $methods 10.10.10.10 $user
-    case $attempt in *gesperrt) run accounts 'samba-tool user enable jonas-adm' > /dev/null ;; esac
-done < <(table '| Versuch | Ergebnis |')
+    case $attempt in *'with both'* | *'and password'*) methods=publickey,password ;; 'only with the password') methods=password ;; mira*) user=mira ;; esac
+    case $attempt in *locked) run accounts 'samba-tool user disable jonas-adm' > /dev/null; sleep 2 ;; esac
+    is "$attempt" "${expected/signed in/signed-in}" ssh_login $methods 10.10.10.10 $user
+    case $attempt in *locked) run accounts 'samba-tool user enable jonas-adm' > /dev/null ;; esac
+done < <(table '| Attempt | Result |')
 
 echo "--- Both messages"
 on accounts sed -i "/^\[global\]/a $(block 'auth_audit:3' | sed 's/^ *//')" /etc/samba/smb.conf
@@ -160,5 +160,5 @@ fails "a change by root on accounts itself is not" on accounts grep -i 'Group Ch
 echo "--- When the login itself fails"
 has "the backup" 'Backup succeeded' run accounts "$(typed 'samba-tool domain backup offline')"
 on accounts pkill -x samba
-is "the emergency account works without accounts" ja login admin rescue "$envelope"
-is "mira does not" nein login office mira
+is "the emergency account works without accounts" yes login admin rescue "$envelope"
+is "mira does not" no login office mira

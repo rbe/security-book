@@ -296,3 +296,5 @@ Irgendwann ist der Alarm keine Übung mehr. Kapitel @responding zeigt, was dann 
 3. Zur Fallstudie: Berliner Hochschule für Technik, Post-Mortem-Bericht zum Akira-Cyberangriff, 29. April 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf>
 
 Zum Weiterlesen: BSI: Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2, November 2016, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Sicherheitsberatung/Pentest_Webcheck/Leitfaden_Penetrationstest.pdf>.
+
+<!-- translated from f4d0c3438bbb91d6fff587421be3260173f40d35 -->

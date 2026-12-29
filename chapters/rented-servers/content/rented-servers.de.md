@@ -241,3 +241,5 @@ Ob im eigenen Schrank oder gemietet: Ein Klick, ein Defekt oder ein Erpresser ka
 4. cloud-init: Security Hardening, <https://docs.cloud-init.io/en/26.1/explanation/hardening.html>
 5. AWS: Defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities, <https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/>
 6. AWS: Instance-Metadaten-Services für den Zugriff auf Instance-Metadaten verwenden, <https://docs.aws.amazon.com/de_de/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html>
+
+<!-- translated from 730fe13bd82ddb56dfd7bf7384c36c16ebfb7031 -->

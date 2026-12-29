@@ -14,11 +14,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### A
 
-**access control** (Zugriffskontrolle). Prüfung, ob eine angemeldete Person etwas darf. *Chapter @owasp*
+**access control** (Zugriffskontrolle). Check whether a signed-in person is allowed to do something. *Chapter @owasp*
 
 **access point** (Zugangspunkt). Device that connects Wi-Fi clients to the wired network. *Chapter @wifi*
 
-**Active Directory** (AD). Verzeichnisdienst von Microsoft für Windows-Netze. *Chapter @central-login*
+**Active Directory** (AD). Microsoft's directory service for Windows networks. *Chapter @central-login*
 
 **ad filter** (Werbefilter). A directory service on the network that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them. *Chapter @your-phone*
 
@@ -26,7 +26,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **advertising ID** (Werbe-ID). A number of a phone that lets advertising networks connect what somebody does in different apps. *Chapter @what-others-know*
 
-**advisory** (Warnmeldung). Mitteilung über eine Schwachstelle, betroffene Versionen und Abhilfe. *Chapter @vulnerabilities*
+**advisory** (Warnmeldung). Message about a vulnerability, the affected versions and the remedy. *Chapter @vulnerabilities*
 
 **anchor** (Anker). Named part of a pf ruleset that can be loaded on its own. *Chapter @running-pf*
 
@@ -38,7 +38,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **app consent** (OAuth; App-Berechtigung). Permission for an outside program to access a mailbox or files without a password. It stays until somebody withdraws it. *Chapter @office-cloud*
 
-**append-only** (Nur-Hinzufügen). Betriebsart eines Speichers, die neue Daten annimmt, aber Löschen und Überschreiben verweigert. *Chapter @server-backup*
+**append-only** (Nur-Hinzufügen). An operating mode of a storage that accepts new data but refuses deleting and overwriting. *Chapter @server-backup*
 
 **application-layer firewall** (Application-Layer-Firewall). Firewall that understands the content of an application and decides accordingly. *Chapter @planning-firewalls*
 
@@ -48,11 +48,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **asset inventory** (Bestandsverzeichnis). List of all devices and services with their purpose and the person responsible. *Chapter @nmap*
 
-**ASVS** (Application Security Verification Standard). Prüfbare Sicherheitsanforderungen von OWASP in drei Stufen. *Chapter @owasp*
+**ASVS** (Application Security Verification Standard). Verifiable security requirements by OWASP in three levels. *Chapter @owasp*
 
 **asymmetric encryption** (Asymmetrische Verschlüsselung). Method with a public key and a private key. *Chapter @cryptography*
 
-**attack simulation** (Angriffssimulation). Gezieltes Nachstellen eines festgelegten Verhaltens, um Schutz und Erkennung zu belegen. *Chapter @simulating-attacks*
+**attack simulation** (Angriffssimulation). Targeted imitation of a behavior set beforehand, to prove protection and detection. *Chapter @simulating-attacks*
 
 **attack surface** (Angriffsfläche). All places where an attack could start. *Chapter @hardening-servers*
 
@@ -66,11 +66,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### B
 
-**backport**. Korrektur, die in eine ältere Programmversion übernommen wird. Die Versionsnummer bleibt dabei fast gleich. *Chapter @vulnerabilities*
+**backport**. A fix that is carried over into an older version of a program. The version number stays almost the same. *Chapter @vulnerabilities*
 
 **backup** (Datensicherung). A second version of data that survives the loss of the first. *Chapter @photos-gone*
 
-**baseline** (Normalzustand). Beobachtetes übliches Verhalten, von dem sich Auffälliges abhebt. *Chapter @monitoring*
+**baseline** (Normalzustand). Observed usual behavior from which anything unusual stands out. *Chapter @monitoring*
 
 **BDSG** (Federal Data Protection Act). The German Federal Data Protection Act. It supplements the GDPR for federal authorities and private bodies in Germany. *Chapter @data-protection*
 
@@ -98,7 +98,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **CEO fraud** (Chef-Betrug). Fraudsters pose as management or as a business partner and get somebody to make a payment. *Chapter @workplaces*
 
-**CERT** (Computer Emergency Response Team). Gruppe von Fachleuten, die vor Schwachstellen warnt und bei Vorfällen hilft, in Deutschland etwa CERT-Bund beim BSI. *Chapter @vulnerabilities*
+**CERT** (Computer Emergency Response Team). Group of experts that warns about vulnerabilities and helps with incidents, in Germany for example CERT-Bund at the BSI. *Chapter @vulnerabilities*
 
 **certificate** (Zertifikat). Signed statement that a public key belongs to a name. *Chapter @cryptography*
 
@@ -114,7 +114,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **ClickFix**. Trick in which a website gets you to paste and start a harmful command yourself. *Chapter @common-attacks*
 
-**clickjacking**. Eine unsichtbar eingebettete Seite fängt Klicks ab, die einem anderen Knopf galten. *Chapter @untrusted-input*
+**clickjacking**. A page embedded invisibly catches clicks that were meant for another button. *Chapter @untrusted-input*
 
 **client certificate** (Client-Zertifikat). Certificate with which a device or a person identifies itself to a server. *Chapter @keys-and-certificates*
 
@@ -124,13 +124,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **cloud storage** (Onlinespeicher). Storage space with a provider, reached over the internet. *Chapter @photos-gone*
 
-**cloud-init**. Programm, das einen neuen Server beim ersten Start nach einer mitgegebenen Textdatei einrichtet. *Chapter @rented-servers*
+**cloud-init**. A program that sets up a new server at its first start according to a text file supplied with it. *Chapter @rented-servers*
 
 **cluster**. All computers that Kubernetes manages together. *Chapter @kubernetes*
 
 **code word** (Codewort). An agreed word by which people who trust each other recognize one another on the phone. *Chapter @urgent-mail*
 
-**command injection** (Befehlsinjektion). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Chapter @untrusted-input*
+**command injection** (Befehlsinjektion). An input is executed on the server as part of a command on the command line. *Chapter @untrusted-input*
 
 **confidentiality** (Vertraulichkeit). Only people who are allowed to can read the information. *Chapter @risks*
 
@@ -140,31 +140,31 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **container**. Isolated programs that share the kernel of their host. *Chapter @lab*
 
-**containment** (Eindämmung). Maßnahmen, damit ein Vorfall sich nicht ausbreitet. *Chapter @responding*
+**containment** (Eindämmung). Measures that keep an incident from spreading. *Chapter @responding*
 
 **content blocker** (Inhaltsblocker). A browser extension that does not even let ads and trackers load. *Chapter @what-others-know*
 
-**content security policy** (CSP). Vorgabe einer Website an den Browser, welcher Programmcode auf ihren Seiten laufen darf. *Chapter @untrusted-input*
+**Content Security Policy** (CSP). A website's instruction to the browser about which program code may run on its pages. *Chapter @untrusted-input*
 
 **cookie**. A small piece of data that a website stores in the browser in order to recognize it. *Chapter @what-others-know*
 
-**core rule set** (CRS). Freies Regelwerk von OWASP, das einer Web Application Firewall die Angriffsmuster liefert. *Chapter @web-proxy*
+**Core Rule Set** (CRS). Free ruleset by OWASP that supplies a web application firewall with the attack patterns. *Chapter @web-proxy*
 
 **credential**. Secret that systemd puts into a folder of its own for a service at startup. Other users and services do not see it. *Chapter @own-scripts*
 
 **credential stuffing**. Trying sign-in details that were stolen from another service. *Chapter @common-attacks*
 
-**cross-site scripting** (XSS; Cross-Site-Scripting). Eingeschleuster Programmcode läuft im Browser anderer Besucher. *Chapter @owasp*
+**cross-site scripting** (XSS; Cross-Site-Scripting). Injected program code runs in the browser of other visitors. *Chapter @owasp*
 
-**CSRF** (cross-site request forgery, XSRF). Eine fremde Website löst im Browser eines angemeldeten Benutzers eine Anfrage aus, die er nicht wollte. *Chapter @untrusted-input*
+**CSRF** (cross-site request forgery, XSRF). Another website triggers a request in a signed-in user's browser that the user did not want. *Chapter @untrusted-input*
 
-**CSRF token** (CSRF-Token). Zufallszahl im eigenen Formular, an der eine Anwendung erkennt, dass die Anfrage von ihrer Seite kommt. *Chapter @untrusted-input*
+**CSRF token** (CSRF-Token). Random number in the application's own form by which it recognizes that the request comes from its page. *Chapter @untrusted-input*
 
-**customer registry** (Kundenkartei). Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus. *Chapter @online-shop*
+**customer registry** (Kundenkartei). Here: the only system behind a shop that knows the person who belongs to an identifier. It answers questions and does not hand out whole records. *Chapter @online-shop*
 
-**CVE** (Common Vulnerabilities and Exposures). Eindeutige Nummer für eine bekannte Schwachstelle. *Chapter @vulnerabilities*
+**CVE** (Common Vulnerabilities and Exposures). Unique number for a known vulnerability. *Chapter @vulnerabilities*
 
-**CVSS** (Common Vulnerability Scoring System). Punktwert von 0 bis 10 für die Schwere einer Schwachstelle, nicht für das Risiko. *Chapter @vulnerabilities*
+**CVSS** (Common Vulnerability Scoring System). Score from 0 to 10 for the severity of a vulnerability, not for the risk. *Chapter @vulnerabilities*
 
 ### D
 
@@ -196,7 +196,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **denial of service** (DoS). Attack that makes a service unreachable by overload or by a crash. *Chapter @common-attacks*
 
-**detection signature** (Signatur). Beschreibung eines bekannten Angriffsmusters. Nicht zu verwechseln mit der digitalen Signatur. *Chapter @monitoring*
+**detection signature** (Signatur). Description of a known attack pattern. Not to be confused with the digital signature. *Chapter @monitoring*
 
 **device code** (Gerätecode). Code for signing in a device without a keyboard. Fraudsters send codes of their own to get into other people's accounts. *Chapter @office-cloud*
 
@@ -204,7 +204,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **digital signature** (Digitale Signatur). Proof of the origin and integrity of data, made with a private key. *Chapter @cryptography*
 
-**directory service** (Verzeichnisdienst). Führt Konten, Gruppen und Rechner eines Netzes an einer Stelle. *Chapter @central-login*
+**directory service** (Verzeichnisdienst). Keeps the accounts, groups and computers of a network in one place. *Chapter @central-login*
 
 **display filter** (Anzeigefilter). Determines after the recording which packets are shown. Nothing is lost. *Chapter @traffic-analysis*
 
@@ -224,9 +224,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **DNSSEC** (DNS Security Extensions). Extension of DNS with digital signatures, by which forged answers can be recognized. *Chapter @common-attacks*
 
-**domain** (Domäne). Gesamtheit der Konten und Rechner, die ein Verzeichnisdienst gemeinsam verwaltet. *Chapter @central-login*
+**domain** (Domäne). All the accounts and computers that a directory service manages together. *Chapter @central-login*
 
-**domain controller** (Domänencontroller). Server, der die Domäne führt und Anmeldungen prüft. *Chapter @central-login*
+**domain controller** (Domänencontroller). The server that runs the domain and checks logins. *Chapter @central-login*
 
 **DS record** (delegation signer; DS-Eintrag). Fingerprint of the key of a signed domain, kept at the level above it. *Chapter @workplaces*
 
@@ -244,19 +244,19 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **encryption in transit** (Transportverschlüsselung). Protects data on the way between two computers, for example with TLS. At both ends it lies open. *Chapter @data-protection*
 
-**EPSS** (Exploit Prediction Scoring System). Geschätzte Wahrscheinlichkeit, dass eine Schwachstelle in den nächsten 30 Tagen ausgenutzt wird. *Chapter @vulnerabilities*
+**EPSS** (Exploit Prediction Scoring System). Estimated probability that a vulnerability will be exploited in the next 30 days. *Chapter @vulnerabilities*
 
-**errata**. Nummerierte Korrekturen zu einer OpenBSD-Version. *Chapter @vulnerabilities*
+**errata**. Numbered fixes for a version of OpenBSD. *Chapter @vulnerabilities*
 
-**EUVD** (European Vulnerability Database). Europäische Datenbank für Schwachstellen, betrieben von der Behörde ENISA. *Chapter @vulnerabilities*
+**EUVD** (European Vulnerability Database). European database for vulnerabilities, run by the agency ENISA. *Chapter @vulnerabilities*
 
-**evidence preservation** (Beweissicherung). Festhalten von Spuren, Flüchtiges zuerst, danach Arbeit nur mit Kopien. *Chapter @responding*
+**evidence preservation** (Beweissicherung). Capturing traces, volatile ones first, after that working only with copies. *Chapter @responding*
 
 **evil twin** (Falscher Zugangspunkt). Strange Wi-Fi network that carries the name of a known one. Also called a fake access point. *Chapter @wifi*
 
-**exfiltration** (Datenabfluss). Unbefugtes Hinausschaffen von Daten aus dem eigenen Netz. *Chapter @simulating-attacks*
+**exfiltration** (Datenabfluss). Moving data out of the network without permission. *Chapter @simulating-attacks*
 
-**exploit**. Programm oder Eingabe, die eine Schwachstelle tatsächlich ausnutzt. *Chapter @simulating-attacks*
+**exploit**. Program or input that actually takes advantage of a vulnerability. *Chapter @simulating-attacks*
 
 ### F
 
@@ -264,9 +264,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **fallback operation** (Notbetrieb). The most important work goes on with prepared means while the IT is down. *Chapter @emergency*
 
-**false negative** (Übersehener Angriff). Kein Alarm, obwohl ein Angriff stattfindet. *Chapter @monitoring*
+**false negative** (Übersehener Angriff). No alarm although an attack is taking place. *Chapter @monitoring*
 
-**false positive** (Fehlalarm). Alarm, obwohl nichts vorliegt. *Chapter @monitoring*
+**false positive** (Fehlalarm). An alarm although there is nothing. *Chapter @monitoring*
 
 **FIDO2**. Open standard for signing in with key pairs. The signature is valid only for the real website and so resists phishing. *Chapter @cryptography*
 
@@ -276,7 +276,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **firewall profile** (Profil). Set of rules that applies depending on the connected network, for example private or public. *Chapter @host-firewalls*
 
-**forward proxy**. Rechner, über den Arbeitsplätze ins Internet gehen und der dabei prüfen und sperren kann. *Chapter @web-proxy*
+**forward proxy**. Computer through which workplaces go to the internet and which can check and block in the process. *Chapter @web-proxy*
 
 ### G
 
@@ -300,7 +300,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **hash function** (Hashfunktion). Calculates from any data a short fingerprint that cannot be calculated back. *Chapter @cryptography*
 
-**HMAC** (hash-based message authentication code). Prüfwert, in den ein geheimer Schlüssel eingeht. Ohne den Schlüssel lässt er sich weder berechnen noch durch Probieren vergleichen. *Chapter @online-shop*
+**HMAC** (hash-based message authentication code). Check value that includes a secret key. Without the key, it can neither be computed nor compared by trying things out. *Chapter @online-shop*
 
 **home network** (Heimnetz). The network for the devices of the people who live in a home. *Chapter @pinboard*
 
@@ -310,13 +310,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **host-based firewall** (Host-Firewall). Firewall on the computer itself. It also protects within a zone. *Chapter @host-firewalls*
 
-**HttpOnly**. Einstellung eines Cookies, mit der Programmcode auf der Seite es nicht lesen kann. *Chapter @untrusted-input*
+**HttpOnly**. Setting of a cookie that keeps program code on the page from reading it. *Chapter @untrusted-input*
 
 **hypervisor**. Software that runs virtual machines and separates them from each other. *Chapter @lab*
 
 ### I
 
-**ICAP** (Internet Content Adaptation Protocol). Protokoll, mit dem ein Proxy Inhalte an einen Virenscanner reicht. *Chapter @web-proxy*
+**ICAP** (Internet Content Adaptation Protocol). Protocol by which a proxy hands content to a virus scanner. *Chapter @web-proxy*
 
 **identity theft** (Identitätsdiebstahl). Somebody uses another person's data to pose as them, for example to order things. *Chapter @it-happened*
 
@@ -328,17 +328,17 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **informational self-determination** (Informationelle Selbstbestimmung). The right to decide for yourself, in principle, who gets your data and for what. In Germany it is derived from the constitution. *Chapter @data-protection*
 
-**injection**. Eine Eingabe wird als Teil eines Befehls ausgeführt statt als Text behandelt. *Chapter @owasp*
+**injection**. An input is executed as part of a command instead of being treated as text. *Chapter @owasp*
 
-**input validation** (Eingabeprüfung). Prüfung beim Eingang, ob eine Angabe überhaupt sinnvoll ist, etwa nur Ziffern in einer Rechnungsnummer. *Chapter @untrusted-input*
+**input validation** (Eingabeprüfung). Check on arrival whether an entry makes sense at all, for example only digits in an invoice number. *Chapter @untrusted-input*
 
-**insecure design** (Unsicherer Entwurf). Fehler im Plan, den auch sauberes Programmieren nicht behebt. *Chapter @owasp*
+**insecure design** (Unsicherer Entwurf). A mistake in the plan that clean programming cannot repair either. *Chapter @owasp*
 
 **integrity** (Integrität). Data is complete and unchanged, or a change is noticed. *Chapter @risks*
 
-**intrusion detection** (IDS; Angriffserkennung). Beobachtet Verkehr oder Rechner und meldet Auffälliges. *Chapter @monitoring*
+**intrusion detection** (IDS; Angriffserkennung). Watches traffic or computers and reports what is unusual. *Chapter @monitoring*
 
-**intrusion prevention** (IPS; Angriffsverhinderung). Sitzt im Weg des Verkehrs und kann ihn unterbrechen. *Chapter @monitoring*
+**intrusion prevention** (IPS; Angriffsverhinderung). Sits in the way of the traffic and can interrupt it. *Chapter @monitoring*
 
 **IP forwarding** (Paketweiterleitung). Setting that turns a computer into a router. *Chapter @setting-up-pf*
 
@@ -348,7 +348,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **IS penetration test** (IS-Penetrationstest). Commissioned security test of IT systems by specialists, following the guide of the BSI. *Chapter @permission*
 
-**IS web check** (IS-Webcheck). Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI. *Chapter @owasp*
+**IS web check** (IS-Webcheck). Security test of a web application over the internet according to the BSI's guide. *Chapter @owasp*
 
 **isolated lab** (Isoliertes Labor). Test environment without a connection to the production network and the internet. *Chapter @lab*
 
@@ -360,11 +360,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### K
 
-**Kerberos**. Anmeldeverfahren mit befristeten Tickets, bei dem das Passwort nicht über das Netz geht. *Chapter @central-login*
+**Kerberos**. A login method with tickets that expire. The password does not travel over the network. *Chapter @central-login*
 
-**KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Chapter @vulnerabilities*
+**KEV** (Known Exploited Vulnerabilities). Catalog of the American agency CISA with vulnerabilities that are known to be exploited. *Chapter @vulnerabilities*
 
-**kill chain** (Angriffskette). Abfolge der Schritte eines Angriffs. Jeder ist eine Gelegenheit zum Erkennen und Unterbrechen. *Chapter @simulating-attacks*
+**kill chain** (Angriffskette). Sequence of the steps of an attack. Each one is an opportunity to detect and interrupt it. *Chapter @simulating-attacks*
 
 **Kubernetes**. Software that starts many containers on several computers, distributes them and keeps them running. *Chapter @kubernetes*
 
@@ -372,17 +372,17 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Landlock**. Protection in the Linux kernel with which a program restricts itself to certain files. *Chapter @confining-services*
 
-**LAPS** (Local Administrator Password Solution). Gibt jedem Windows-Rechner ein eigenes, wechselndes Administratorpasswort. *Chapter @central-login*
+**LAPS** (Local Administrator Password Solution). Gives every Windows computer an administrator password of its own that changes regularly. *Chapter @central-login*
 
 **lateral movement** (Laterale Bewegung). An attacker works their way from one computer they took over to the next. *Chapter @host-firewalls*
 
 **least privilege** (Minimale Rechte). Everybody gets only the rights that the task requires. *Chapter @hardening-servers*
 
-**lessons learned** (Nachbereitung). Auswertung eines Vorfalls mit Ursachen, Aufgaben und Terminen. *Chapter @responding*
+**lessons learned** (Nachbereitung). Evaluation of an incident with causes, tasks and dates. *Chapter @responding*
 
 **listening service** (Lauschender Dienst). Program that waits for connections on a port. *Chapter @network-and-command-line*
 
-**logging** (Protokollierung). Aufzeichnen von Ereignissen auf Systemen und im Netz. *Chapter @monitoring*
+**logging** (Protokollierung). Recording events on systems and in the network. *Chapter @monitoring*
 
 **loopback**. Interface of a computer to itself, `127.0.0.1` and `::1`. *Chapter @network-and-command-line*
 
@@ -406,9 +406,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **metadata** (Metadaten). Details about a communication, such as who with whom, when and how much. Visible even with encryption. *Chapter @traffic-analysis*
 
-**metadata service** (Metadatendienst). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Chapter @rented-servers*
+**metadata service** (Metadatendienst). A service of the cloud provider at `169.254.169.254` that gives a server information about itself, sometimes access keys too. *Chapter @rented-servers*
 
-**MITRE ATT&CK**. Frei zugängliche Sammlung beobachteten Angreiferverhaltens, geordnet nach Taktiken und Techniken. *Chapter @simulating-attacks*
+**MITRE ATT&CK**. Freely accessible collection of observed attacker behavior, ordered by tactics and techniques. *Chapter @simulating-attacks*
 
 **mobile device management** (MDM; Geräteverwaltung). Service with which a business sets rules on phones and computers and deletes work data remotely. *Chapter @workplaces*
 
@@ -436,21 +436,21 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### O
 
-**open redirect** (Offene Weiterleitung). Eine vertraute Adresse leitet auf ein beliebiges Ziel weiter, das jemand in den Link geschrieben hat. *Chapter @untrusted-input*
+**open redirect** (Offene Weiterleitung). A trusted address redirects to any target that somebody has written into the link. *Chapter @untrusted-input*
 
-**OpenID Connect** (OIDC). Verfahren, mit dem eine zentrale Anmeldung einer Anwendung mitteilt, wer jemand ist. *Chapter @web-proxy*
+**OpenID Connect** (OIDC). Method by which a central login tells an application who somebody is. *Chapter @web-proxy*
 
 **OpenPGP**. Open standard for encrypted and signed messages. The users themselves check that the keys are genuine. *Chapter @cryptography*
 
-**origin** (Herkunft). Protokoll, Name und Port der Seite, von der eine Anfrage ausgeht. Der Browser nennt sie dem Server. *Chapter @untrusted-input*
+**origin** (Herkunft). Protocol, name and port of the page that a request comes from. The browser tells the server. *Chapter @untrusted-input*
 
 **OS detection** (Betriebssystemerkennung). Estimating the operating system from peculiarities of its network answers. *Chapter @nmap*
 
 **OSI model** (OSI-Modell). Division of the tasks in a network into seven layers, from Physical (1) to Application (7). *Chapter @network-and-command-line*
 
-**output encoding** (Ausgabeumwandlung). Wandelt Sonderzeichen so um, dass der Empfänger sie als Text liest und nicht als Befehl. *Chapter @untrusted-input*
+**output encoding** (Ausgabeumwandlung). Converts special characters so that the receiver reads them as text and not as a command. *Chapter @untrusted-input*
 
-**OWASP** (Open Worldwide Application Security Project). Gemeinnützige Organisation für die Sicherheit von Anwendungen, bekannt durch die Top 10. *Chapter @owasp*
+**OWASP** (Open Worldwide Application Security Project). Non-profit organization for the security of applications, known for the Top 10. *Chapter @owasp*
 
 ### P
 
@@ -462,21 +462,21 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **passkey**. A key in the phone, in the computer or on a security key that replaces the password and works only on the real site. *Chapter @one-password*
 
-**password guessing** (Passwortraten). Ausprobieren vieler Passwörter für ein Konto oder eines Passworts für viele Konten. *Chapter @simulating-attacks*
+**password guessing** (Passwortraten). Trying many passwords for one account or one password for many accounts. *Chapter @simulating-attacks*
 
 **password manager** (Passwortmanager). A program that creates passwords, stores them encrypted and enters them on the right site. *Chapter @one-password*
 
 **password spraying**. Trying one common password on many accounts, so that no lockout is triggered. *Chapter @common-attacks*
 
-**patch management** (Updateplan). Fester Ablauf mit Fristen für das Einspielen von Korrekturen. *Chapter @vulnerabilities*
+**patch management** (Updateplan). Fixed process with deadlines for installing fixes. *Chapter @vulnerabilities*
 
-**path traversal** (Pfadausbruch). Eine Eingabe wie ../ führt aus dem vorgesehenen Ordner hinaus zu anderen Dateien. *Chapter @untrusted-input*
+**path traversal** (Pfadausbruch). An input such as ../ leads out of the intended folder to other files. *Chapter @untrusted-input*
 
-**PCI DSS** (Payment Card Industry Data Security Standard). Regelwerk der Kartenfirmen für alle, die mit Zahlungskarten zu tun haben. Wie viel davon gilt, hängt davon ab, wie der Shop das Bezahlen einbindet. *Chapter @online-shop*
+**PCI DSS** (Payment Card Industry Data Security Standard). The card companies' set of rules for everybody who deals with payment cards. How much of it applies depends on how the shop integrates payment. *Chapter @online-shop*
 
 **PDU** (protocol data unit). Data unit of a layer: segment or datagram (4), packet (3), frame (2). *Chapter @network-and-command-line*
 
-**penetration test** (Penetrationstest). Beauftragter Versuch, Schwachstellen tatsächlich auszunutzen, um zu zeigen, wie weit ein Angreifer käme. *Chapter @simulating-attacks*
+**penetration test** (Penetrationstest). Commissioned attempt to actually exploit vulnerabilities, to show how far an attacker would get. *Chapter @simulating-attacks*
 
 **permission** (Berechtigung). What an app is allowed to use, such as the location, the camera or the contacts. *Chapter @your-phone*
 
@@ -492,7 +492,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **physical access control** (Zutrittskontrolle). Controls who may enter a room or a building. *Chapter @visitors-and-providers*
 
-**PKCE** (Proof Key for Code Exchange). Zusatz zu OAuth: Nur wer eine Anmeldung begonnen hat, kann ihren Einmalcode einlösen. *Chapter @web-proxy*
+**PKCE** (Proof Key for Code Exchange). Addition to OAuth: only whoever began a login can redeem its one-time code. *Chapter @web-proxy*
 
 **pledge**. System call of OpenBSD with which a program promises what it will still do. *Chapter @confining-services*
 
@@ -512,7 +512,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **promiscuous mode**. Mode in which a network card also accepts packets that are not addressed to it. *Chapter @traffic-analysis*
 
-**prompt injection**. Text, der einem KI-Modell fremde Anweisungen unterschiebt, etwa in einer Mail, die es zusammenfassen soll. *Chapter @untrusted-input*
+**prompt injection**. Text that slips foreign instructions to an AI model, for example in an email that it is supposed to summarize. *Chapter @untrusted-input*
 
 **protected management frames** (Geschützte Verwaltungsrahmen). Protection of the Wi-Fi control messages, for example against forged disconnections. *Chapter @wifi*
 
@@ -536,7 +536,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **ransomware** (Erpressungssoftware). Malware that encrypts data and demands money for the key. *Chapter @common-attacks*
 
-**rate limiting**. Begrenzung, wie viele Anfragen jemand in einer Zeit stellen darf. *Chapter @web-proxy*
+**rate limiting**. Limit on how many requests somebody may make in a period of time. *Chapter @web-proxy*
 
 **records of processing activities** (Verzeichnis von Verarbeitungstätigkeiten). List of all processing of personal data with purpose, kinds of data, recipients and deletion periods. *Chapter @data-protection*
 
@@ -584,11 +584,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **salt**. Random value that is added to a password before hashing, so that equal passwords give different hashes. *Chapter @cryptography*
 
-**SameSite**. Einstellung eines Cookies: Schickt der Browser es auch mit, wenn eine fremde Website die Anfrage auslöst?. *Chapter @untrusted-input*
+**SameSite**. Setting of a cookie: does the browser send it along even if another website triggers the request? *Chapter @untrusted-input*
 
-**sanitization** (Bereinigung). Entfernt aus fremdem HTML alles, was Programmcode ausführen kann, und lässt harmlose Formatierung stehen. *Chapter @untrusted-input*
+**sanitization** (Bereinigung). Removes everything from other people's HTML that can execute program code, and leaves harmless formatting in place. *Chapter @untrusted-input*
 
-**SBOM** (software bill of materials). Liste aller Bestandteile einer Software. *Chapter @owasp*
+**SBOM** (software bill of materials). List of all the components of a piece of software. *Chapter @owasp*
 
 **Science DMZ**. Separate area for very large research data with a few known partners. *Chapter @university-network*
 
@@ -602,13 +602,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **security defaults** (Sicherheitsstandards). Switch in Microsoft 365 that requires a second factor from everybody and blocks old sign-in methods. *Chapter @office-cloud*
 
-**security incident** (Sicherheitsvorfall). Ereignis, bei dem ein Schutzziel verletzt ist oder sehr wahrscheinlich verletzt wurde. *Chapter @responding*
+**security incident** (Sicherheitsvorfall). Event in which a security objective has been violated or very probably has been. *Chapter @responding*
 
 **security key** (Sicherheitsschlüssel). Small device that keeps private keys and signs only after a touch or a PIN. *Chapter @cryptography*
 
 **security level** (Sicherheitsstufe). Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be. *Chapter @risks*
 
-**security misconfiguration** (Fehlkonfiguration). Unsichere Einrichtung eines an sich brauchbaren Systems. *Chapter @owasp*
+**security misconfiguration** (Fehlkonfiguration). Insecure setup of a system that is usable in itself. *Chapter @owasp*
 
 **security objective** (Schutzziel). Property that data or systems should have, above all confidentiality, integrity and availability. *Chapter @risks*
 
@@ -616,7 +616,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **service mesh**. Layer of proxies that encrypts and identifies connections between services and permits or refuses them. *Chapter @kubernetes*
 
-**session** (Sitzung). Zustand „angemeldet“ zwischen Browser und Anwendung, meist an ein Cookie gebunden. *Chapter @owasp*
+**session** (Sitzung). The state "signed in" between browser and application, usually tied to a cookie. *Chapter @owasp*
 
 **setgid**. Mark on a folder that makes new files take over its group. *Chapter @hardening-servers*
 
@@ -626,7 +626,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **shock call** (Schockanruf). A call with an invented emergency that pushes the person called into a quick payment. *Chapter @urgent-mail*
 
-**SIEM** (Security Information and Event Management). Sammelt und verknüpft Meldungen vieler Quellen an einer Stelle. *Chapter @monitoring*
+**SIEM** (Security Information and Event Management). Collects messages from many sources and links them in one place. *Chapter @monitoring*
 
 **site-to-site VPN** (Standortkopplung). VPN connection between two networks. *Chapter @vpn*
 
@@ -636,7 +636,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **social engineering**. Deceiving people so that they give something away or do something. *Chapter @common-attacks*
 
-**software supply chain** (Software-Lieferkette). Alle fremden Bestandteile, Werkzeuge und Wege, aus denen eine Anwendung entsteht. *Chapter @owasp*
+**software supply chain** (Software-Lieferkette). All the components, tools and ways from others that an application is made of. *Chapter @owasp*
 
 **special categories of personal data** (Besondere Kategorien personenbezogener Daten). Especially sensitive details under Art. 9 GDPR, for example on health, religion or trade union membership. Processing them is forbidden unless an exception applies. *Chapter @data-protection*
 
@@ -650,7 +650,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **SSID** (service set identifier). Name under which a Wi-Fi network is visible. *Chapter @wifi*
 
-**SSRF** (server-side request forgery). Ein Server ruft für einen Angreifer eine Adresse ab, die dieser selbst nicht erreicht. *Chapter @untrusted-input*
+**SSRF** (server-side request forgery). A server requests an address for an attacker who cannot reach it themselves. *Chapter @untrusted-input*
 
 **Standard Data Protection Model** (SDM; Standard-Datenschutzmodell). Method of the German Data Protection Conference for deriving technical and organizational measures from legal rules. *Chapter @data-protection*
 
@@ -658,7 +658,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **stateful inspection** (Zustandsverfolgung). The firewall remembers permitted connections and lets their answers through. *Chapter @planning-firewalls*
 
-**stop criterion** (Abbruchkriterium). Vorher festgelegtes Ereignis, bei dem ein Test sofort endet. *Chapter @simulating-attacks*
+**stop criterion** (Abbruchkriterium). Event set beforehand at which a test ends immediately. *Chapter @simulating-attacks*
 
 **symmetric encryption** (Symmetrische Verschlüsselung). Encrypting and decrypting with the same key. Fast, but the key must be handed over safely. *Chapter @cryptography*
 
@@ -686,15 +686,15 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **threshold analysis** (Schwellwertanalyse). Preliminary check of whether a data protection impact assessment is needed. *Chapter @requirements*
 
-**tier model** (Ebenenmodell). Einteilung der Rechner nach Schadenshöhe. Ein Konto meldet sich nur auf seiner Ebene an. *Chapter @central-login*
+**tier model** (Ebenenmodell). Division of the computers by the damage they could cause. An account signs in only on its own tier. *Chapter @central-login*
 
-**time synchronization** (Zeitabgleich). Alle Systeme beziehen ihre Uhrzeit aus derselben Quelle. *Chapter @monitoring*
+**time synchronization** (Zeitabgleich). All systems get their time from the same source. *Chapter @monitoring*
 
 **time-limited exception** (Ausnahme mit Ablaufdatum). Special rule that ends by itself unless there is a new reason for it. *Chapter @university-network*
 
 **TLS** (Transport Layer Security). Protocol that encrypts connections and proves the identity of the server, for example with HTTPS. *Chapter @cryptography*
 
-**TLS inspection**. Öffnen verschlüsselter Verbindungen an einem Proxy, um den Inhalt zu prüfen. *Chapter @web-proxy*
+**TLS inspection**. Opening encrypted connections at a proxy in order to check the content. *Chapter @web-proxy*
 
 **tunnel**. Wrapping packets in other packets for transport. *Chapter @vpn*
 
@@ -726,11 +726,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **vulnerability** (Schwachstelle). A gap through which a threat can take effect. *Chapter @risks*
 
-**vulnerability scan** (Schwachstellenscan). Automatischer Vergleich von Systemen mit bekannten Schwachstellen. *Chapter @vulnerabilities*
+**vulnerability scan** (Schwachstellenscan). Automatic comparison of systems with known vulnerabilities. *Chapter @vulnerabilities*
 
 ### W
 
-**web application firewall** (WAF). Filter vor einer Webanwendung, der typische Angriffsmuster erkennt. Fehler in der Anwendung behebt er nicht. *Chapter @owasp*
+**web application firewall** (WAF). Filter in front of a web application that recognizes typical attack patterns. It does not repair mistakes in the application. *Chapter @owasp*
 
 **Wi-Fi** (WLAN). A wireless network that connects devices without a cable. *Chapter @pinboard*
 

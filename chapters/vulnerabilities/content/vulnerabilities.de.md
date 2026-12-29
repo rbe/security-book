@@ -294,3 +294,5 @@ Bekannte Lücken in fertigen Programmen lassen sich nachschlagen. In selbst entw
 8. BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
 9. Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
 10. FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
+
+<!-- translated from 962b09e3f0944b6a03979aa2440a34aeb4506aad -->

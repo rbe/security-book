@@ -1,12 +1,12 @@
-# Fremde Eingaben und Cookies
+# Untrusted Input and Cookies
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du zu jeder Eingabe einer Webanwendung sagen, wo sie zum
-  Befehl werden könnte und welcher Schutz dorthin gehört. Außerdem kannst du die Cookies einer Anwendung
-  prüfen.
-- **Prerequisites:** Kapitel @lab und @owasp. Python musst du nicht können, die Beispiele sind kurz
-  und werden erklärt.
+- **Learning goal:** After this chapter you can say for every input of a web application where it
+  could become a command and which protection belongs there. You can also check the cookies of an
+  application.
+- **Prerequisites:** Chapters @lab and @owasp. You do not have to know Python; the examples are
+  short and are explained.
 
 ## Opening scene
 The small web application from chapter @owasp now has comments, and the boss releases credit notes with
@@ -15,69 +15,74 @@ office chairs open. Two explanations: the comment (XSS) or the other page (CSRF)
 both, and the first check question asks which trace tells them apart.
 
 ## Outline and content
-- „Ich habe da nicht draufgeklickt“
-- Wer hält Text für einen Befehl?
+- "I never clicked on that"
+- Who takes text for a command?
   Every receiver has its own language. Input is more than the form.
-  - Prüfen, umwandeln, bereinigen
+  - Validate, encode, sanitize
     Three kinds of protection that people mix up, and separating command and data, which beats them.
-- Injection hat viele Sprachen
+- Injection speaks many languages
   Every kind by its principle, with a harmless example ("Hallo von fremd") and its defense.
-  - Datenbanken: SQL und Verwandte
+  - Databases: SQL and relatives
     Only what goes beyond chapter @owasp: column names, raw SQL in an ORM, NoSQL.
-  - Kommandozeile
+  - Command line
     No shell, a list of arguments, and `--`.
-  - Vorlagen
+  - Templates
     `{{ 7 * 7 }}` in Jinja2.
-  - Dateien, die beim Lesen etwas tun
+  - Files that do something when they are read
     XML with external references, stored objects such as `pickle`.
-  - Protokolle, Mails, Verzeichnisse, Tabellen
+  - Logs, emails, directories, spreadsheets
     A table. The forged log line is shown, because it hits the evidence.
-  - KI-Modelle
+  - AI models
     Prompt injection: no reliable prevention, so limit the consequences.
-- Cookies: der Ausweis im Browser
-  - Die Einstellungen
+- Cookies: the ID card in the browser
+  - The settings
     A table with every attribute, what it does and what happens without it. Leaving out `Domain` is
     stricter. The default without `SameSite` differs between Chromium and Firefox.
-  - Der Name kann auch schützen
+  - The name can protect too
     `__Host-` against a sister address.
-  - So sieht ein gutes Sitzungs-Cookie aus
+  - What a good session cookie looks like
     One header line, and what the server must do: random number, new one after login, logout and expiry
     on the server, no rights in the cookie. No local storage.
-  - Braucht das ein Banner?
+  - Does this need a banner?
     § 25 TDDDG.
-- Fremder Code im Browser: XSS
+- Foreign code in the browser: XSS
   Stored, reflected, DOM-based.
-  - Auf die Stelle kommt es an
+  - It depends on the place
     A table of places in the page: did the code run?
-  - Wenn fremdes HTML erwünscht ist
+  - When HTML from others is wanted
     DOMPurify, `setHTML()`.
-  - Das zweite Netz: Content Security Policy
+  - The second net: Content Security Policy
     Report-only first. `HttpOnly` and CSP do not replace encoding.
-- Fremde Seiten, eigener Ausweis: CSRF
+- Foreign pages, your ID card: CSRF
   A table of triggers against `Lax`, `Strict` and an origin check. GET never changes anything, token or
   origin (`Sec-Fetch-Site`, then `Origin`). XSS defeats every protection against CSRF.
-  - Wenn der Klick echt ist, aber nicht die Seite
+  - When the click is real, but the page is not
     Clickjacking and open redirects.
-- Der Server als Bote: SSRF und Pfade
-  - Eine Adresse vom Benutzer
+- The server as a messenger: SSRF and paths
+  - An address from the user
     Why a block list fails, a list of allowed targets, no redirects, and the firewall as second barrier.
-  - Ein Dateiname vom Benutzer
-  - Dateien von Fremden
+  - A file name from the user
+  - Files from strangers
     Uploads, and who scans what: web application firewall, virus scanner, application.
-- Alle Angriffe auf einen Blick
+- All attacks at a glance
   Attack, who is deceived, protection, OWASP category.
-  - Woran du es merkst
-  - Was du ohne Quelltext tun kannst
+  - How you notice
+  - What you can do without the source code
     Look at headers and cookies, four more questions to the vendor, a browser profile of its own.
-- Übung: Eine Seite Stück für Stück absichern
+- Exercise: Securing a page piece by piece
 
 ## Figures
-- `receivers.svg`: Eine Eingabe, fünf Empfänger (Datenbank, Kommandozeile, Vorlage, Dateisystem,
-  Browser), jeder mit Angriff und Schutz.
-- `csrf.svg`: Fremde und eigene Seite lösen im Browser der Chefin eine Anfrage aus, das Cookie reist
-  mit, die Anwendung entscheidet nach der Herkunft.
-- `ssrf.svg`: Der Angreifer nennt der Anwendung eine interne Adresse. Die Liste erlaubter Ziele und pf
-  halten die Anfrage auf.
+- `receivers.svg`: An input goes from the application to five receivers: database, command line,
+  template, file system and browser. Next to each one is the attack and the matching protection
+  Caption: "The same input, five receivers. Each one needs a protection of its own."
+- `csrf.svg`: The boss's browser has the application's cookie. A foreign page triggers a request
+  to the application, and the browser adds the cookie. The application checks the origin and
+  rejects it Caption: "The foreign page never sees the cookie. It is enough that the browser adds
+  it. The application recognizes the difference by the origin."
+- `ssrf.svg`: An attacker gives the application an internal address. The application requests it.
+  A list of allowed targets in the application and the firewall behind it stop the request
+  Caption: "The attacker cannot get at the internal service, but the application can. Two
+  barriers, one behind the other, take this way from it."
 
 ## Exercise
 A small page in Python (standard library only, about 70 lines) has a login that only sets a cookie, a
@@ -90,11 +95,11 @@ site with one form and one link. Open it by its address, because Firefox warns w
 The reader writes down a prediction for each protection before testing it. The counter-check is the
 button on the page itself.
 
-- Teil A: Vorbereiten (20 Minuten)
-- Teil B: Ohne Schutz (15 Minuten)
-- Teil C: Schutz für Schutz (40 Minuten)
-- Teil D: Cookies ansehen (15 Minuten)
-- Teil E: Der zweite Zaun (10 Minuten)
+- Part A: Preparing (20 minutes)
+- Part B: Without protection (15 minutes)
+- Part C: Protection by protection (40 minutes)
+- Part D: Looking at cookies (15 minutes)
+- Part E: The second fence (10 minutes)
 
 ## Take care
 - Explain each attack by its principle. The weight lies on the defense. No payload does more than show a
@@ -112,14 +117,13 @@ button on the page itself.
   addresses, Juice Shop.
 
 ## New terms
-Eingabeprüfung (input validation), Ausgabeumwandlung (output encoding), Bereinigung (sanitization),
-Befehlsinjektion (command injection), Prompt Injection, SameSite, HttpOnly, Content Security Policy (CSP),
-CSRF (cross-site request forgery, XSRF), CSRF-Token (CSRF token), Herkunft (origin), Clickjacking, Offene
-Weiterleitung (open redirect), SSRF (server-side request forgery), Pfadausbruch (path traversal).
+input validation, output encoding, sanitization, command injection, prompt injection, SameSite,
+HttpOnly, Content Security Policy, CSRF, CSRF token, origin, clickjacking, open redirect, SSRF,
+path traversal.
 
 ## Sources
 - OWASP: Input Validation Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html>
-- OWASP: NoSQL Security Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html>. Einen Überblick über alle Arten gibt das Injection Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html>
+- OWASP: NoSQL Security Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html>. The Injection Prevention Cheat Sheet gives an overview of all kinds, <https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html>
 - OWASP: OS Command Injection Defense Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html>
 - OWASP Web Security Testing Guide 4.2: Testing for Server-side Template Injection, <https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection/>
 - OWASP: XML External Entity Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html>
@@ -129,9 +133,9 @@ Weiterleitung (open redirect), SSRF (server-side request forgery), Pfadausbruch 
 - OWASP: CSV Injection, <https://community.owasp.org/attacks/CSV_Injection>
 - OWASP GenAI Security Project: LLM01:2026 Prompt Injection, <https://genai.owasp.org/llm2026/llm012026-prompt-injection/>
 - MDN: Set-Cookie, <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie>; Secure cookie configuration, <https://developer.mozilla.org/docs/Web/Security/Practical_implementation_guides/Cookies>
-- Mozilla: Bug 1617609, Enable sameSite=lax by default, geschlossen mit „wontfix“, <https://bugzilla.mozilla.org/show_bug.cgi?id=1617609>
+- Mozilla: Bug 1617609, Enable sameSite=lax by default, closed as "wontfix", <https://bugzilla.mozilla.org/show_bug.cgi?id=1617609>
 - OWASP: Session Management Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html>
-- § 25 TDDDG, <https://www.gesetze-im-internet.de/ttdsg/__25.html>
+- Section 25 TDDDG, <https://www.gesetze-im-internet.de/ttdsg/__25.html> (in German)
 - OWASP: Cross Site Scripting Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html>
 - Web platform features: Sanitizer API, <https://web-platform-dx.github.io/web-features-explorer/features/sanitizer/>
 - OWASP: Cross-Site Request Forgery Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html>
@@ -139,4 +143,5 @@ Weiterleitung (open redirect), SSRF (server-side request forgery), Pfadausbruch 
 - OWASP: Unvalidated Redirects and Forwards Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html>
 - OWASP: Server-Side Request Forgery Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
 - OWASP: File Upload Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html>
-- OWASP Top 10:2025, <https://top10.owasp.org/2025/>
+
+The assignment to the categories follows the lists in OWASP Top 10:2025, <https://top10.owasp.org/2025/>.

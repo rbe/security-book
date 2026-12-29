@@ -1,0 +1,14 @@
+Two firewalls and one account = Zwei Firewalls und ein Konto
+The internet reaches the rented server only through the provider's firewall and then through the server's own. A second server in the private network gets past the provider's firewall and meets only the server's own. The account with the provider stands above everything: it can change and delete firewall, server and snapshots. = Das Internet erreicht den gemieteten Server nur durch die Firewall des Anbieters und danach durch die eigene. Ein zweiter Server im privaten Netz kommt an der Firewall des Anbieters vorbei und trifft nur auf die eigene. Das Konto beim Anbieter steht über allem: Es kann Firewall, Server und Schnappschüsse ändern und löschen.
+and office = und Büro
+at the provider = beim Anbieter
+of the provider = des Anbieters
+its own firewall = eigene Firewall
+second server = zweiter Server
+private network = privates Netz
+may be unfiltered = je nach Anbieter ungefiltert
+Provider account = Konto beim Anbieter
+changes and deletes all = ändert und löscht alles
+Internet = Internet
+Firewall = Firewall
+Server = Server

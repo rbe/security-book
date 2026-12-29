@@ -465,3 +465,5 @@ Die Rechner sind gehärtet, die Daten gesichert, die Konten aufgeteilt. Jede die
 5. Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
 6. Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
 7. Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), Version 4.22, <https://www.samba.org/samba/docs/current/man-html/>
+
+<!-- translated from 3f26a1e3fe9ffd54fe2c47dd38bb9839f9c0a353 -->
