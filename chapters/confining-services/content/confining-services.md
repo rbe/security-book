@@ -160,7 +160,7 @@ Not every application can take this. The Juice Shop from chapter @lab ran with `
 
 The most important switch is not in the command at all: *who* enters it. If you start Podman as Jonas, the process on the host belongs to Jonas as well, even if it thinks it is `root` in the container. If you start it as `root`, it is `root` outside too. If somebody breaks out, that makes all the difference. That is why the lab starts its containers as a normal user.
 
-In November 2025, this mattered. `runc`, which starts the containers for Docker, Podman and many others, had two race conditions (section @attacks-on-programs): whoever could influence the start of a container swapped a file for a link at the right moment and got out to the host (`CVE-2025-31133` and `CVE-2025-52565`). According to the maintainers, it helps against both if `root` in the container is a different user on the host [10]. With Podman as Jonas, that is always so.
+In November 2025, this mattered. `runc`, which starts the containers for Docker, for most Kubernetes clusters and on some systems for Podman, had two race conditions (section @attacks-on-programs): whoever could influence the start of a container swapped a file for a link at the right moment and got out to the host (`CVE-2025-31133` and `CVE-2025-52565`). According to the maintainers, it helps against both if `root` in the container is a different user on the host [10]. With Podman as Jonas, that is always so.
 
 ### Six rules for operation
 

@@ -160,7 +160,7 @@ Nicht jede Anwendung hält das aus. Der Juice Shop aus Kapitel @lab lief mit `--
 
 Der wichtigste Schalter steht gar nicht im Befehl: *wer* ihn eingibt. Startest du Podman als Jonas, gehört der Prozess auf dem Host auch Jonas, selbst wenn er sich im Container für `root` hält. Startest du es als `root`, ist er auch draußen `root`. Bricht jemand aus, macht das den ganzen Unterschied. Deshalb startet das Labor seine Container als normaler Benutzer.
 
-Im November 2025 kam es darauf an. `runc`, das die Container für Docker, Podman und viele andere startet, hatte zwei Wettläufe (Abschnitt @attacks-on-programs): Wer den Start eines Containers beeinflussen konnte, tauschte im richtigen Augenblick eine Datei gegen einen Verweis aus und kam so auf den Host (`CVE-2025-31133` und `CVE-2025-52565`). Laut den Entwicklern hilft gegen beide, wenn `root` im Container auf dem Host ein anderer Benutzer ist [10]. Mit Podman als Jonas ist das immer so.
+Im November 2025 kam es darauf an. `runc`, das die Container für Docker, für die meisten Kubernetes-Cluster und auf manchen Systemen für Podman startet, hatte zwei Wettläufe (Abschnitt @attacks-on-programs): Wer den Start eines Containers beeinflussen konnte, tauschte im richtigen Augenblick eine Datei gegen einen Verweis aus und kam so auf den Host (`CVE-2025-31133` und `CVE-2025-52565`). Laut den Entwicklern hilft gegen beide, wenn `root` im Container auf dem Host ein anderer Benutzer ist [10]. Mit Podman als Jonas ist das immer so.
 
 ### Sechs Regeln für den Betrieb
 
@@ -345,4 +345,4 @@ Fertige Dienste und Container hast du jetzt im Griff. Die gefährlichsten Zeilen
 9. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
 10. runc: container breakout vulnerabilities, oss-security, 5. November 2025, <https://www.openwall.com/lists/oss-security/2025/11/05/3>
 
-<!-- translated from befdb57af37f10484fc468b0185d8e6640df3d8e -->
+<!-- translated from b748e49ed4a9c271b860739225e059c80dfbddfd -->

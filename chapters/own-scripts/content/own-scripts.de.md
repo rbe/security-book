@@ -68,7 +68,7 @@ set -euo pipefail
 
 `pipefail` kennt nicht jede Shell, deshalb steht oben `bash`. Auch mit diesem Kopf übersieht die Shell manche Fehler, zum Beispiel in einer Bedingung nach `if`. Prüfe das Ergebnis, das dir wichtig ist, deshalb selbst.
 
-Die letzten beiden Zeilen sind Wettläufe (Abschnitt @attacks-on-programs). Wer erst nachsieht, ob der Name frei ist, und dann schreibt, lässt eine Lücke. `mktemp` wählt einen zufälligen Namen und legt die Datei im selben Schritt an. Ist der Name vergeben, schlägt der Schritt fehl. `flock` macht dasselbe mit dem Recht zu laufen. Starte in einem Fenster `flock --nonblock ~/report.lock sleep 60` und in einem zweiten das hier:
+Die letzten beiden Zeilen sind Wettläufe (Abschnitt @attacks-on-programs). Wer erst nachsieht, ob der Name frei ist, und dann schreibt, lässt eine Lücke. `mktemp` wählt einen zufälligen Namen und legt die Datei im selben Schritt an. Ist der Name schon vergeben, nimmt es einen anderen. `flock` macht dasselbe mit dem Recht zu laufen. Starte in einem Fenster `flock --nonblock ~/report.lock sleep 60` und in einem zweiten das hier:
 
 ```console {on="web, Debian 13"}
 $ flock --nonblock ~/report.lock echo "second run"; echo $?
@@ -267,4 +267,4 @@ Ein Skript tut genau, was darin steht, Fehler eingeschlossen. Ein KI-Agent entsc
 1. pip: Secure installs, <https://pip.pypa.io/en/stable/topics/secure-installs/>
 2. Spracklen u. a.: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, 2024, <https://arxiv.org/abs/2406.10279v1>
 
-<!-- translated from af8afdc61c06e6ed1a14c0009c8adec9a5b8f779 -->
+<!-- translated from 4a94741962f9a5cd318df71300856ae859f776e7 -->

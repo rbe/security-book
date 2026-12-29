@@ -68,7 +68,7 @@ set -euo pipefail
 
 Not every shell knows `pipefail`, that is why it says `bash` at the top. Even with this header, the shell overlooks some errors, for example in a condition after `if`. So check the result that matters to you yourself.
 
-The last two rows are race conditions (section @attacks-on-programs). First looking whether the name is free and then writing leaves a gap. `mktemp` picks a random name and creates the file in the same step, and if the name is taken, the step fails. `flock` does the same with the right to run. Start `flock --nonblock ~/report.lock sleep 60` in one window and this in a second one:
+The last two rows are race conditions (section @attacks-on-programs). First looking whether the name is free and then writing leaves a gap. `mktemp` picks a random name and creates the file in the same step. If the name is already taken, it picks another one. `flock` does the same with the right to run. Start `flock --nonblock ~/report.lock sleep 60` in one window and this in a second one:
 
 ```console {on="web, Debian 13"}
 $ flock --nonblock ~/report.lock echo "second run"; echo $?

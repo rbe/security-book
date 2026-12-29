@@ -67,7 +67,7 @@ Taking one away does not make everything safe. An agent without a way out can st
 | Network | only the addresses it needs | chapters @planning-firewalls and @web-proxy |
 | Log | which tool, when, with which values | chapter @monitoring |
 
-An agent that calculates with a real language model needs at least one way out: to that model. Allow exactly this address, and remember that everything the agent reads travels there. This is why it needs a contract like any other AI service (chapter @data-protection).
+An agent that works with a real language model needs at least one way out: to that model. Allow exactly this address, and remember that everything the agent reads travels there. This is why it needs a contract like any other AI service (chapter @data-protection).
 
 The BSI names five measures against planted instructions, from cleaning the input to a filter on what goes out, and says itself that they do not finally solve the problem [5]. Together with the French agency ANSSI, it advises against running such systems fully autonomously [6].
 

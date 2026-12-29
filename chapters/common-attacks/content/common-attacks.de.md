@@ -248,7 +248,7 @@ In der eben genannten Liste steht der Zugriff nach Freigabe auf Platz 7. Zählt 
 
 **Woran du es merkst:** Kaum, manchmal an einem Absturz. In Warnmeldungen steht „use after free“ oder allgemeiner „memory corruption“.
 
-**Was schützt:** Dasselbe wie beim Pufferüberlauf, allem voran das Update. Starte das Programm danach neu, denn ein Browser, der seit drei Wochen offen ist, ist noch der alte. Wer programmiert, findet beide Fehler zum Ausprobieren, samt den Werkzeugen, die sie bemerken: Es gibt dazu das Kapitel ["Memory: where the data lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
+**Was schützt:** Dasselbe wie beim Pufferüberlauf, allem voran das Update. Starte das Programm danach neu, denn ein Browser, der seit drei Wochen offen ist, ist noch der alte. Wer programmiert, findet beide Fehler zum Ausprobieren, samt den Werkzeugen, die sie bemerken, im Kapitel ["Memory: where the data lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
 
 ### Eingaben, die zu Befehlen werden
 
