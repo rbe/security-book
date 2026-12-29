@@ -51,6 +51,8 @@ Ein Nein kommt ohne Begründung. Auch eine unbekannte Kennung ergibt nur „nein
 
 Auswertungen brauchen ebenfalls keine Namen. „Wie viele Kunden kaufen Riesling zweimal?“ beantwortet der Shop aus seinen eigenen Kennungen.
 
+Wie man ein Programm in Teile zerlegt, die wenig voneinander wissen, behandelt das Kapitel ["Software architecture: arranging the whole"](https://github.com/rbe/software-development-book/blob/main/chapters/architecture/content/architecture.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
+
 > **Ein eingetipptes Geburtsdatum ist eine Behauptung.** Die Kundenkartei rechnet richtig, aber mit dem, was der Kunde angegeben hat. Ob das für eine Ware genügt oder ob jemand an der Haustür einen Ausweis sehen muss, klärst du rechtlich und nicht technisch.
 
 ## Eine Kennung für jeden Zweck {#an-identifier-for-every-purpose}
@@ -440,4 +442,4 @@ Der Shop weiß wenig, und du hast ihn selbst schon einmal übernommen. Wie du ei
 8. Adyen: SAQ A eligibility, <https://docs.adyen.com/development-resources/pci-dss-compliance-guide/saq-a-eligibility>
 9. datenschutzticker.de: Digital Omnibus: EU-Rat legt Standpunkt zu Änderungen der DSGVO und ePrivacy-RL fest, November 2026, <https://www.datenschutzticker.de/2026/11/digital-omnibus-eu-rat-legt-standpunkt-zu-aenderungen-der-dsgvo-und-eprivacy-rl-fest/>
 
-<!-- translated from 7ecff11c99410d98ff40a9d071c3673c21e4b130 -->
+<!-- translated from 8d483c3d1fd7a335bac036f2a1afe3253f26927f -->

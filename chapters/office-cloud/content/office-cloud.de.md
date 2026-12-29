@@ -68,7 +68,7 @@ Bei Google heißt der zweite Faktor *2-Step Verification*. In der Verwaltung kan
 
 Damit hat sie eine **App-Berechtigung** (app consent, technisch OAuth) erteilt. Die App bekommt einen eigenen Schlüssel zu ihrem Postfach. Sie braucht dafür weder Miras Passwort noch ihren zweiten Faktor, und eine Änderung des Passworts nimmt ihr den Schlüssel nicht zuverlässig weg. Bei einem Kalenderprogramm ist das gewollt. Angreifer bauen Apps mit freundlichem Namen und denselben Fragen.
 
-Ob Mitarbeiter so etwas allein entscheiden, legst du fest. Laut Microsofts Anleitung dürfen das zunächst alle, solange die App nichts verlangt, was ein Verwalter erlauben muss [7]. Seit 2025 nimmt Microsoft davon immer mehr aus, aber nur bei Mandanten, die diese Einstellung dem Hersteller überlassen haben. Verlass dich nicht darauf, was gerade voreingestellt ist, und stell es selbst ein: Neue Apps genehmigt ein Verwalter. Das kostet Jonas im Jahr vielleicht zehn kurze Anfragen. Bei Google findest du dasselbe unter dem Zugriff von Drittanbieter-Apps [8].
+Ob Mitarbeiter so etwas allein entscheiden, legst du fest. Laut Microsofts Anleitung dürfen das zunächst alle, solange die App nichts verlangt, was ein Verwalter erlauben muss [7]. Seit 2025 nimmt Microsoft davon immer mehr aus, aber nur bei Mandanten, die diese Einstellung dem Hersteller überlassen haben. Verlass dich nicht darauf, was gerade voreingestellt ist, und stell es selbst ein: Neue Apps genehmigt ein Verwalter. Das kostet Jonas im Jahr vielleicht zehn kurze Anfragen. Bei Google findest du dasselbe unter dem Zugriff von Drittanbieter-Apps [8]. Auch KI-Assistenten kommen auf diesem Weg: Sie bitten auf einmal um Postfach, Kalender und Dateien, und manche handeln auch selbst (Kapitel @ai-agents).
 
 ### Der Code, den jemand anderes bestellt hat
 
@@ -368,4 +368,4 @@ Damit ist das Büro einmal durchgegangen, vom Router bis zum geteilten Ordner. D
 33. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
 34. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, mit Verweis auf die AGB von GMX und WEB.DE, Ziffer 5.3, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
 
-<!-- translated from cc9c697d1e7a62c6fcd4f75ab92b4e3efabd4d61 -->
+<!-- translated from 15b2bfb78395b76d2eb46ddafead7fbdef8aab8d -->

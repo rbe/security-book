@@ -57,6 +57,7 @@ After an error, a shell carries on with the next line. For a backup or for delet
 | `make-backup \| gzip > x.gz` | `make-backup` fails, `gzip` reports success | `set -o pipefail` |
 | `ls $file` with "Plan North.pdf" | two files, `Plan` and `North.pdf` | quotation marks: `"$file"` |
 | `/tmp/report` as a fixed name | somebody else creates the file first | `mktemp` |
+| the job starts while the last run is still busy | two runs write to the same files | `flock` |
 
 The first three rows turn into a header that belongs in every script:
 
@@ -66,6 +67,15 @@ set -euo pipefail
 ```
 
 Not every shell knows `pipefail`, that is why it says `bash` at the top. Even with this header, the shell overlooks some errors, for example in a condition after `if`. So check the result that matters to you yourself.
+
+The last two rows are race conditions (section @attacks-on-programs). First looking whether the name is free and then writing leaves a gap. `mktemp` picks a random name and creates the file in the same step. If the name is already taken, it picks another one. `flock` does the same with the right to run. Start `flock --nonblock ~/report.lock sleep 60` in one window and this in a second one:
+
+```console {on="web, Debian 13"}
+$ flock --nonblock ~/report.lock echo "second run"; echo $?
+1
+```
+
+The second run gives up at once, reports an error and prints nothing else. For services with a timer you do not need this, because systemd does not start a service that is still running a second time.
 
 **ShellCheck** reads a script and finds such places without running it. For the mistyped example, it reports `SC2034`: `TARGET` gets a value, but nobody uses it. That is the clue to the typing error.
 
@@ -88,7 +98,9 @@ For Python, the same is built in: `pip install --require-hashes -r requirements.
 
 The third way has a price. Nothing updates itself anymore, and you have to read the vendor's announcements.
 
-**And code from AI?** It is code from others. Read it before you run it, and give the assistant no real secrets. Pay special attention to package names: in a study from 2024, 19.7 percent of the suggested packages did not exist at all [2]. Attackers can register such names themselves. Whoever then installs without checking gets their package.
+What to look at in a foreign library is shown in the chapter ["Libraries, legacy code and open source"](https://github.com/rbe/software-development-book/blob/main/chapters/other-peoples-code/content/other-peoples-code.md) of *Art of Coding*, our book on software development.
+
+**And code from AI?** It is code from others. Read it before you run it, and give the assistant no real secrets. Pay special attention to package names: in a study from 2024, 19.7 percent of the suggested packages did not exist at all [2]. Attackers can register such names themselves. Whoever then installs without checking gets their package. How to work with such an assistant so that you still understand the result is the subject of ["Coding with AI"](https://github.com/rbe/software-development-book/blob/main/chapters/coding-with-ai/content/coding-with-ai.md) in the same book.
 
 ## A script with a fence
 
@@ -248,7 +260,7 @@ credential, ShellCheck. Short explanations are in the glossary (chapter @glossar
 
 ### What comes next
 
-A script with a fence runs on one machine. When there are thirty services on several machines, a manager takes over starting, separating and distributing them. Chapter @kubernetes builds one.
+A script does exactly what is written in it, mistakes included. An AI agent decides for itself what to do next. Chapter @ai-agents puts a fence around that too.
 
 ## Sources {-}
 

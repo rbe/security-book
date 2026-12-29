@@ -29,6 +29,7 @@ database, the internet. The web server needs none of it, and nobody had forbidde
 - Tightening containers
   Measured table: default and tight. The Juice Shop does not stand `--read-only`.
   - Without administrator rights
+    The two race conditions in runc of November 2025, and why user namespaces helped.
   - Six rules for operation
   - As a service, with all switches in one file
     A Quadlet file for the Juice Shop.
@@ -60,6 +61,7 @@ measuring and goes too far on purpose once.
 ## Take care
 No instructions for breaking out of a container. No AppArmor profiles of one's own. Kubernetes
 has its own chapter, @kubernetes. The firewall of Proxmox is only read up, and the box says so.
+One link to the chapter `containers` of *Art of Coding*, at the containers (rules in `../book.md`).
 
 ## Tests
 - `lab.sh`: nginx behind the fence with its grades and error messages, the table about containers,
@@ -80,3 +82,4 @@ pledge, unveil, seccomp, Landlock, capability, system call.
 - Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
 - Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 - Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
+- runc: container breakout vulnerabilities, oss-security, November 5, 2025, <https://www.openwall.com/lists/oss-security/2025/11/05/3>

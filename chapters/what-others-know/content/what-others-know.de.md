@@ -105,7 +105,7 @@ Du musst deshalb nicht darauf verzichten. Behandle den Chat wie eine hilfsbereit
 | „Wie gratuliere ich zum Achtzigsten?“ | den Streit in der Familie, mit Namen |
 | „Wie merke ich mir Passwörter?“ | ein Passwort, egal welches |
 
-Suche außerdem in den Einstellungen nach *Verlauf*, *Datenkontrolle* oder *Training* und schalte die Verwendung deiner Eingaben aus. Und prüfe Antworten, auf die es ankommt. Der Chat klingt auch dann sicher, wenn er sich irrt. Bei Gesundheit und Geld fragst du einen Menschen.
+Suche außerdem in den Einstellungen nach *Verlauf*, *Datenkontrolle* oder *Training* und schalte die Verwendung deiner Eingaben aus. Und prüfe Antworten, auf die es ankommt. Der Chat klingt auch dann sicher, wenn er sich irrt. Bei Gesundheit und Geld fragst du einen Menschen. Willst du mit so einem Chat lernen wie Lena, zeigt das Kapitel ["AI as your tutor"](https://github.com/rbe/software-development-book/blob/main/chapters/ai-as-tutor/content/ai-as-tutor.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch), wie das geht, ohne ihm das Denken zu überlassen.
 
 > **Vorsicht:** Für Unterlagen aus dem Büro gelten eigene Regeln, auch wenn du nur schnell einen Satz verschönern willst. Frag vorher. Mehr dazu steht in Abschnitt @what-you-have-to-deliver.
 
@@ -267,4 +267,4 @@ Wie ein Büro mit den Daten anderer Leute umgehen muss, steht in Kapitel @data-p
 16. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
 17. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
 
-<!-- translated from 864c495008f8eb59125c2012c25a2b42d60db28d -->
+<!-- translated from 979a535bfb705d3ec5d8bcd87dfa1e18393e0cab -->

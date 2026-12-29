@@ -303,6 +303,8 @@ Ein Verbot hilft wenig, solange der Dienst nützlich ist und auf jedem Telefon l
 | Wie eingestellt? | Training mit Eingaben aus, gespeicherter Verlauf aus, soweit niemand ihn braucht |
 | Wer prüft das Ergebnis? | Ein Mensch, bevor es verwendet wird. Solche Systeme formulieren auch Falsches überzeugend |
 
+Warum das so ist, erklärt das Kapitel ["How a language model works"](https://github.com/rbe/software-development-book/blob/main/chapters/understanding-ai/content/understanding-ai.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
+
 Der verbreitete Trick, einfach die Namen zu löschen, genügt meist nicht. „Der Zahnarzt, der in Musterdorf neben der Kirche baut“ ist auch ohne Namen zu erkennen (Abschnitt @the-rules-gdpr-bdsg-and-state-law). Und nicht alles Schützenswerte sind Personendaten: Ein Angebot, ein Vertragsentwurf oder ein Passwort in einer Konfigurationsdatei gehören ebenso wenig in ein fremdes Eingabefeld.
 
 Für das Büro passt die Regel auf eine halbe Seite:
@@ -316,11 +318,12 @@ Nur nach   Kundendaten und Projektdaten, wenn die Leitung den
 Freigabe:  Zweck eingetragen hat (Verzeichnis, Abschnitt @what-you-have-to-deliver).
 Verboten:  Private Konten für Büroarbeit. Personalakten,
            Gesundheitsdaten, Passwörter, Schlüssel.
+Agenten:   Nur nach Freigabe, mit eigenem Konto.
 Immer:     Ergebnis selbst prüfen. Wer es verschickt, steht dafür ein.
 Fehler:    Etwas Falsches eingegeben? Sofort melden, kein Ärger.
 ```
 
-Liest ein Assistent eure Postfächer oder Ordner mit, stellt sich noch eine technische Frage: Er sieht, was das Konto sieht, mit dem er läuft. Ein großzügiges Leserecht fiel bisher kaum auf, weil niemand alle Ordner durchsucht. Der Assistent tut es in Sekunden. Räum also zuerst die Rechte auf (Abschnitt @shared-drives-one-project-not-all).
+Liest ein Assistent eure Postfächer oder Ordner mit, stellt sich noch eine technische Frage: Er sieht, was das Konto sieht, mit dem er läuft. Ein großzügiges Leserecht fiel bisher kaum auf, weil niemand alle Ordner durchsucht. Der Assistent tut es in Sekunden. Räum also zuerst die Rechte auf (Abschnitt @shared-drives-one-project-not-all). Kann er auch handeln, etwa Mails verschicken, ist er ein Agent, und um den geht es in Kapitel @ai-agents.
 
 Setzt eine KI Menschen in eine Reihenfolge, etwa Bewerbungen, reicht diese halbe Seite nicht. Dann prüfst du die Folgenabschätzung aus Abschnitt @the-data-protection-impact-assessment und Art. 22 DSGVO, der automatisierte Einzelentscheidungen begrenzt.
 
@@ -499,4 +502,4 @@ Damit steht der Rahmen: Du kennst deine Risiken, deine Erlaubnis und die Rechte 
 20. Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
 21. Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
 
-<!-- translated from 69af9cc194c7c602c3b9e1e865fdb7c3ee19c432 -->
+<!-- translated from 0c4f8f5ff33a1e836c2ac60ca3f7778be52edb35 -->

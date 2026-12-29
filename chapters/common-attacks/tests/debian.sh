@@ -1,5 +1,5 @@
 # Proves: the output for the neighbour table and for the program with the too small buffer, and that
-#   the corrected line does not fail.
+#   the corrected line does not fail. The program that reads memory it has given back.
 # Not covered: everything else. The chapter explains attacks, this test does not carry any out.
 
 machine jonas vmbr1 192.168.10.20/24
@@ -20,3 +20,9 @@ is "a short name" "Hello Jonas" ./greeting Jonas
 has "a long name stops the program" 'stack smashing detected' ./greeting $long
 program snprintf > right.c; gcc -w -fstack-protector-strong -o greeting right.c
 is "the corrected line cuts the name" "Hello Jonas-f" ./greeting $long
+
+{ printf '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n'; block 'free(role);'; echo 'return 0; }'; } > role.c
+gcc -w -o role role.c
+is "the old address shows the new text" "$(block '$ ./role' | sed 1d)" ./role
+gcc -w -fsanitize=address -o role role.c
+has "a testing tool reports it" 'heap-use-after-free' ./role

@@ -1,5 +1,5 @@
 # Proves: what other users see of a secret, the errors that run on without "set -euo pipefail", what
-#   ShellCheck finds in the inherited script, the report with its three faults, the unit files.
+#   flock refuses, what ShellCheck finds in the inherited script, the report with its three faults, the unit files.
 # Not covered: the fence and the credentials of systemd itself, the timer. A directory made here
 #   stands for the one that systemd hands to the service.
 
@@ -19,6 +19,9 @@ run() { on web bash -c "$1"; echo "exit $?"; }
 is "without pipefail the backup looks fine" "exit 0" run 'set -eu; false | gzip > /tmp/x.gz'
 is "with pipefail it fails" "exit 1" run 'set -euo pipefail; false | gzip > /tmp/x.gz'
 has "set -u stops at the mistyped name" 'TARGTE: unbound variable' run 'set -u; TARGET=/srv; echo $TARGTE/old'
+background web runuser -u jonas -- sh -c 'cd; exec flock --nonblock report.lock sleep 20'
+sleep 1
+is "flock refuses the second run" 1 on web su - jonas -c "$(commands 'second run')"
 is "without quotes one file becomes two" "2 1" on web bash -c 'f="Plan North.pdf"; set -- $f; a=$#; set -- "$f"; echo "$a $#"'
 
 echo "--- Part A: the inherited script (only read, never started)"

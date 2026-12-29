@@ -106,6 +106,7 @@ Office of the EU serves the same texts at `https://publications.europa.eu/resour
 plus the CELEX number. Say which standards were available only as a description (ISO, DIN).
 Check the retention periods in § 257 HGB and § 147 AO; they were shortened for vouchers once
 already. Keep the licence note for the SDM.
+One link to the chapter `understanding-ai` of *Art of Coding*, at the AI services (rules in `../book.md`).
 
 ## New terms
 data protection, informational self-determination, personal data, special categories of personal

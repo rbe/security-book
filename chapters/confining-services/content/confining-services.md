@@ -136,7 +136,7 @@ Nor does a fence replace a network rule. Who the web server may talk to in your 
 
 ## Tightening containers
 
-A container already is a cage, just with the door wide open. All containers share the kernel of the host, and by default the user inside is usually `root`. A few switches change a lot. This is what we measured with Podman and the small image `alpine:3.23`:
+A container already is a cage, just with the door wide open. All containers share the kernel of the host, and by default the user inside is usually `root`. How to build an image yourself is described in the chapter ["Containers: it runs the same everywhere"](https://github.com/rbe/software-development-book/blob/main/chapters/containers/content/containers.md) of *Art of Coding*, our book on software development. Here it is about running it, and a few switches change a lot. This is what we measured with Podman and the small image `alpine:3.23`:
 
 | In the container | Default | Tightened |
 |---|---|---|
@@ -159,6 +159,8 @@ Not every application can take this. The Juice Shop from chapter @lab ran with `
 ### Without administrator rights
 
 The most important switch is not in the command at all: *who* enters it. If you start Podman as Jonas, the process on the host belongs to Jonas as well, even if it thinks it is `root` in the container. If you start it as `root`, it is `root` outside too. If somebody breaks out, that makes all the difference. That is why the lab starts its containers as a normal user.
+
+In November 2025, this mattered. `runc`, which starts the containers for Docker, for most Kubernetes clusters and on some systems for Podman, had two race conditions (section @attacks-on-programs): whoever could influence the start of a container swapped a file for a link at the right moment and got out to the host (`CVE-2025-31133` and `CVE-2025-52565`). According to the maintainers, it helps against both if `root` in the container is a different user on the host [10]. With Podman as Jonas, that is always so.
 
 ### Six rules for operation
 
@@ -328,7 +330,7 @@ pledge, unveil, seccomp, Landlock, capability, system call. Short explanations a
 
 ### What comes next
 
-You now have ready-made services and containers under control. The most dangerous lines on a server are often the ones written in-house, and chapter @own-scripts is about those. After that, chapter @kubernetes deals with many containers on several computers. There, the same switches turn up again under different names. If you have no cluster, read on in chapter @server-backup.
+You now have ready-made services and containers under control. The most dangerous lines on a server are often the ones written in-house, and chapter @own-scripts is about those. Chapter @ai-agents puts the same fence around AI agents. After that, chapter @kubernetes deals with many containers on several computers. There, the same switches turn up again under different names. If you have no cluster, read on in chapter @server-backup.
 
 ## Sources {-}
 
@@ -341,3 +343,4 @@ You now have ready-made services and containers under control. The most dangerou
 7. Podman: podman-container.unit(5), <https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html>
 8. Docker: Packet filtering and firewalls, <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 9. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
+10. runc: container breakout vulnerabilities, oss-security, November 5, 2025, <https://www.openwall.com/lists/oss-security/2025/11/05/3>

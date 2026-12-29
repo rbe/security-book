@@ -110,6 +110,7 @@ button on the page itself.
 - `Secure` and `Sec-Fetch-Site` do not work over plain HTTP to an address in the lab. Say so.
 - Web application firewall and virus scanner get one line each, because the roadmap plans a chapter on
   the web proxy.
+- One link to the chapter `web-application` of *Art of Coding*, at XSS (rules in `../book.md`).
 
 ## Tests
 - `debian.sh`: the short examples in Python, the table of the exercise with "testseite.py" and the

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Use after free</title>
+<desc id="d">Three states of the same place in memory. First the role guest lies there. Then the place is given back. Then the text of a stranger lies there, and the old address still leads to it.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="150" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Moved in</text>
+<rect x="50" y="60" width="200" height="45" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="150" y="87.75" font-size="15" text-anchor="middle" fill="#0f172a">old address (the key)</text>
+<polyline points="150,105 150,156" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="50" y="160" width="200" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="150" y="201.3" font-size="18" text-anchor="middle" fill="#0f172a">"guest"</text>
+<text x="150" y="255" font-size="15" text-anchor="middle" fill="#0f172a">the role of the user</text>
+<text x="450" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Moved out</text>
+<rect x="350" y="60" width="200" height="45" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="450" y="87.75" font-size="15" text-anchor="middle" fill="#0f172a">old address (the key)</text>
+<polyline points="450,105 450,156" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="350" y="160" width="200" height="70" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="450" y="201.3" font-size="18" text-anchor="middle" fill="#0f172a">free</text>
+<text x="450" y="255" font-size="15" text-anchor="middle" fill="#0f172a">the memory is given back</text>
+<text x="750" y="30" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Somebody else moves in</text>
+<rect x="650" y="60" width="200" height="45" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="750" y="87.75" font-size="15" text-anchor="middle" fill="#0f172a">old address (the key)</text>
+<polyline points="750,105 750,156" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="650" y="160" width="200" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="750" y="201.3" font-size="18" text-anchor="middle" fill="#0f172a">"admin"</text>
+<text x="750" y="255" font-size="15" text-anchor="middle" fill="#0f172a">the text of a stranger</text>
+<polyline points="255,195 345,195" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="555,195 645,195" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="450" y="305" font-size="16" text-anchor="middle" fill="#9b2c1f" font-weight="bold">The program looks at the old address and reads: admin</text>
+</svg>

@@ -38,6 +38,7 @@ university-network
 hardening-servers
 confining-services
 own-scripts
+ai-agents
 kubernetes
 rented-servers
 server-backup

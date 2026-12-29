@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @lab, @cryptography, @traffic-analysis and @monitoring. You practice only on the deliberately vulnerable application Juice Shop in the lab.
 
-> **Tested with:** The descriptions of the ten risks are our own summaries. The injection example was run with Python and SQLite.
+> **Tested with:** The descriptions of the ten risks are our own summaries. The examples for injection and for the voucher were run with Python and SQLite.
 
 ## A number in the address bar
 
@@ -112,7 +112,7 @@ The same input, no match. (That passwords are compared in plain text here would 
 
 **How to recognize it:** Enter a single apostrophe into every field. A database error message is a clear sign.
 
-**What helps:** Queries with placeholders (prepared statements), automatic conversion on output (output encoding), strict validation of inputs and a database login with minimal rights. Chapter @untrusted-input goes through the other kinds of injection one by one.
+**What helps:** Queries with placeholders (prepared statements), automatic conversion on output (output encoding), strict validation of inputs and a database login with minimal rights. Chapter @untrusted-input goes through the other kinds of injection one by one. How a program of your own talks to a database from the start is shown in the chapter ["Databases: data that stays"](https://github.com/rbe/software-development-book/blob/main/chapters/databases/content/databases.md) of *Art of Coding*, our book on software development.
 
 ### A06: Insecure Design
 
@@ -121,6 +121,26 @@ The same input, no match. (That passwords are compared in plain text here would 
 **How to recognize it:** For every function, ask a question as in exercise @exercise-your-rule-matrix, Part D: *How would I abuse this?* A thousand orders, negative quantities, two clicks at the same time?
 
 **What helps:** A threat model *before* development (chapter @risks). For every requirement, also write one that says what must *not* be possible.
+
+**Two clicks at the same time** are such a case. A voucher may be redeemed once. The application first asks whether it is unused, and then marks it as used. Every step is right, and yet there is a race condition (section @attacks-on-programs): if two clicks arrive together, both can ask before one of them has marked it.
+
+```sql {on="SQLite"}
+-- wrong: two steps, and a second click fits in between
+SELECT used FROM vouchers;
+UPDATE vouchers SET used = 1;
+
+-- right: one step that checks and acts
+UPDATE vouchers SET used = 1 WHERE used = 0;
+```
+
+With the second version, the database does both in one step. The application then only looks at how many rows were changed: with 1, the voucher counts, with 0, somebody was faster. In our trial, two clicks met 200 times:
+
+```text {on="Python, SQLite"}
+wrong: redeemed twice in 191 of 200 runs
+right: redeemed twice in 0 of 200 runs
+```
+
+The same holds for the last seat, the credit of an account and a link that may be used once. ["Concurrency: several things at once"](https://github.com/rbe/software-development-book/blob/main/chapters/concurrency/content/concurrency.md) in *Art of Coding* goes further into this.
 
 ### A07: Authentication Failures
 
@@ -256,6 +276,55 @@ Juice Shop is a deliberately vulnerable web shop by OWASP with more than a hundr
 
 **Part E: Checking a vendor (20 minutes).** Ask the six questions from section @if-you-do-not-write-the-program-yourself about an application that you really use. Look for the answers in the documentation and the contract.
 
+**Part F: One voucher, two clicks (15 minutes).** On `admin`, save this program as `voucher.py`. It lets two clicks arrive at the same moment, 200 times for each version:
+
+```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
+import sqlite3
+import threading
+
+
+def wrong(db):
+    used, = db.execute("SELECT used FROM vouchers").fetchone()
+    if used:
+        return False
+    db.execute("UPDATE vouchers SET used = 1")
+    return True
+
+
+def right(db):
+    return db.execute("UPDATE vouchers SET used = 1 WHERE used = 0").rowcount == 1
+
+
+def two_clicks(redeem):
+    db = sqlite3.connect("shop.db", isolation_level=None)
+    db.execute("DROP TABLE IF EXISTS vouchers")
+    db.execute("CREATE TABLE vouchers (used INTEGER)")
+    db.execute("INSERT INTO vouchers VALUES (0)")
+    db.close()
+    accepted, start = [], threading.Barrier(2)
+
+    def click():
+        db = sqlite3.connect("shop.db", isolation_level=None)
+        start.wait()
+        if redeem(db):
+            accepted.append("yes")
+        db.close()
+
+    clicks = [threading.Thread(target=click) for _ in range(2)]
+    for thread in clicks:
+        thread.start()
+    for thread in clicks:
+        thread.join()
+    return len(accepted)
+
+
+for redeem in (wrong, right):
+    twice = sum(two_clicks(redeem) == 2 for _ in range(200))
+    print(f"{redeem.__name__}: redeemed twice in {twice} of 200 runs")
+```
+
+Start it with `python3 voucher.py`. Write down beforehand which number you expect for each version. Then think of an application you use: what may happen only once there, and how would you ask the vendor about it?
+
 <details>
 <summary>Hints</summary>
 
@@ -265,12 +334,15 @@ Juice Shop is a deliberately vulnerable web shop by OWASP with more than a hundr
 
 **Part D:** For Suricata with our lab rules, these accesses are invisible, because they are ordinary web requests. Only the application itself knows that person A has just requested B's basket. This is exactly what A09 is about.
 
+**Part F:** The first number depends on the computer and changes with every run. It can also be small. The second one must be 0 every time. A useful question to the vendor: "What happens if two people redeem the same voucher in the same second, and how did you test it?"
+
 </details>
 
 ### How to check your solution
 
 - Three findings of your own are described, assigned and given a countermeasure.
 - At least one finding did not come from the scanner.
+- `voucher.py` reports 0 for `right`. The counter-check is `wrong`: if it reports 0 too, the clicks never met, and the test has proved nothing.
 - `web` has been rolled back to the snapshot from before the exercise.
 
 ## Summary
@@ -279,6 +351,7 @@ Juice Shop is a deliberately vulnerable web shop by OWASP with more than a hundr
 - Everything that comes from the browser can be made up. The check happens on the server.
 - The OWASP Top 10:2025 put the most important risks in order. In first place is the question: Is this person allowed to do that?
 - Injection disappears when command and data are handed over separately.
+- What may happen only once is checked and carried out in one step.
 - When something fails, access is denied, not granted.
 - Scanners find settings, not errors in reasoning.
 - Whoever buys sets requirements with the ASVS before signing.

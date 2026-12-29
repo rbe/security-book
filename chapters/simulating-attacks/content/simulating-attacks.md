@@ -42,6 +42,8 @@ For the boss's question, you need no exploit. You only have to assume that someb
 
 The sentence contains everything you need: starting point, behavior, expected protection, expected detection and a deadline. Take the claims from the risk list (chapter @risks) and begin with the largest risk.
 
+Developers do the same with their programs. The chapter ["Testing: tests that prove something"](https://github.com/rbe/software-development-book/blob/main/chapters/first-tests/content/first-tests.md) of *Art of Coding*, our book on software development, is about that.
+
 ### Scope and stop criteria
 
 The scope of the test names addresses, period and methods, and also what is *not* part of it. In addition there are **stop criteria**: events at which the test ends immediately, without discussion. Good criteria can be recognized even by somebody who does not know the test:

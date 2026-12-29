@@ -149,3 +149,31 @@ pic.box(665, 120, 90, 90, ["Firewall"], "blue"); pic.box(800, 120, 90, 90, ["Ser
 pic.box(200, 350, 120, 50, "Customer", "white", 0); pic.line((320, 375), (465, 375), (465, 262), dashed=True); pic.cross(465, 246)
 pic.text(490, 380, "no longer gets through", anchor="start", italic=True); pic.text(710, 240, "blocks too late", italic=True)
 pic.save("ddos.svg")
+
+pic = Drawing(900, 330, "Use after free", "Three states of the same place in memory. First the role guest lies there. Then the place is given back. Then the text of a stranger lies there, and the old address still leads to it.")
+for x, title, content, color, note, link in (
+        (20, "1. Moved in", ['"guest"'], "blue", "the role of the user", "dark"),
+        (320, "2. Moved out", ["free"], "gray", "the memory is given back", "dark"),
+        (620, "3. Somebody else moves in", ['"admin"'], "red", "the text of a stranger", "red")):
+    pic.text(x + 130, 30, title, 17, True)
+    pic.box(x + 30, 60, 200, 45, ["old address (the key)"], "yellow", 0)
+    pic.line((x + 130, 105), (x + 130, 156), color=link)
+    pic.box(x + 30, 160, 200, 70, content, color, 0, 18, dashed=color == "gray"); pic.text(x + 130, 255, note)
+for x in (255, 555): pic.line((x, 195), (x + 90, 195))
+pic.text(450, 305, "The program looks at the old address and reads: admin", 16, True, color="red")
+pic.save("use-after-free.svg")
+
+pic = Drawing(900, 420, "Faster than the check", "Two clicks run side by side in time. Both ask whether the voucher is unused and get a yes. Only then does each redeem it. Below, checking and redeeming is one step, and the second click comes too late.")
+def click(y, name, steps):
+    pic.box(20, y, 110, 46, name, "blue", 0)
+    for x, width, words, color in steps: pic.box(x, y, width, 46, words, color, 0)
+pic.text(20, 30, "Two steps: a gap between them", 17, True, "start", "red")
+click(50, "1st click", ((160, 200, "unused? yes", "yellow"), (470, 200, "redeem", "red")))
+click(110, "2nd click", ((240, 200, "unused? yes", "yellow"), (550, 200, "redeem", "red")))
+pic.text(885, 110, "redeemed twice", 15, True, "end", "red")
+pic.text(20, 215, "One step: nobody gets in between", 17, True, "start", "green")
+click(235, "1st click", ((160, 300, "redeem, if unused: yes", "green"),))
+click(295, "2nd click", ((470, 300, "redeem, if unused: no", "gray"),))
+pic.text(885, 268, "redeemed once", 15, True, "end", "green")
+pic.line((160, 375), (870, 375)); pic.text(515, 402, "Time")
+pic.save("race.svg")

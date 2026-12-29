@@ -42,6 +42,16 @@ Die wichtigste Zusatzfrage beantworten zwei freie Quellen:
 
 Eine „mittlere“ Lücke im KEV-Katalog ist dringender als eine „kritische“, die bisher nur in einem Fachaufsatz vorkommt.
 
+### Wörter in Warnmeldungen
+
+Drei Ausdrücke kommen immer wieder vor. Abschnitt @attacks-on-programs erklärt die Fehler dahinter:
+
+- **Out-of-bounds write:** Das Programm schreibt über das Ende seines Speichers hinaus. Der Pufferüberlauf ist das bekannteste Beispiel.
+- **Use after free** (Zugriff nach Freigabe): Das Programm benutzt Speicher, den es schon zurückgegeben hat.
+- **Race condition** (Wettlauf): Zwei Dinge geschehen gleichzeitig, und das falsche ist schneller. `CVE-2024-6387` ist so ein Fall, im SSH-Server. Damit konnte jemand von außen und ohne Anmeldung Code ausführen. OpenBSD war dank eines sicheren Verfahrens von 2001 nicht betroffen [11].
+
+Bei den ersten beiden gehst du davon aus, dass fremder Code laufen kann, auch wenn die Meldung nur von einem Absturz spricht. Bei `CVE-2024-1086`, einem Zugriff nach Freigabe im Linux-Kernel, wird ein lokaler Benutzer zum Administrator. Die Schwachstelle steht seit dem 30. Mai 2024 im KEV-Katalog und wird nachweislich für Erpressungssoftware benutzt [12]. Sie steckt in `nf_tables`, dem Teil, der Pakete filtert. Die Firewall selbst war die Schwachstelle, deshalb hätte keine Regel geholfen. Ein Update half.
+
 Gegen eine Zero-Day-Lücke (Abschnitt @attacks-on-programs) hilft kein Update, weil es noch keine Korrektur gibt. Dagegen helfen die Schichten aus den vorigen Kapiteln.
 
 ## Woher die Meldungen kommen {#where-the-advisories-come-from}
@@ -294,5 +304,7 @@ Bekannte Lücken in fertigen Programmen lassen sich nachschlagen. In selbst entw
 8. BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de>
 9. Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
 10. FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
+11. Qualys: regreSSHion, Remote Unauthenticated Code Execution Vulnerability in OpenSSH server, 1. Juli 2024, <https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server>
+12. CISA: Known Exploited Vulnerabilities Catalog, CVE-2024-1086, <https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-1086>
 
-<!-- translated from 962b09e3f0944b6a03979aa2440a34aeb4506aad -->
+<!-- translated from 279c61173674895614fb1ce4fe83e5b36e4f4123 -->

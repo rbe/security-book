@@ -1,4 +1,4 @@
-# Proves: the example for injection with SQLite.
+# Proves: the examples for injection and for the voucher with SQLite.
 # Not covered: ZAP and Juice Shop.
 
 {
@@ -14,3 +14,9 @@ END
     block '# right: the input always stays text' | sed 's/^db.execute(\(.*\))$/print("safe:   ", db.execute(\1).fetchall())/'
 } > injection.py
 is "the printed results" "$(block 'unsafe: ['; block 'safe:    []')" python3 injection.py
+
+block 'def two_clicks' > voucher.py
+python3 voucher.py > clicks
+sed 's/^/      /' clicks
+has "two steps: the voucher counts twice" '^wrong: redeemed twice in [1-9][0-9]* of 200 runs$' cat clicks
+has "one step: never" '^right: redeemed twice in 0 of 200 runs$' cat clicks

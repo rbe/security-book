@@ -21,6 +21,7 @@ not help.
 - The ten risks
   The Top 10:2025, each with the pattern *What it is*, *How to recognize it*, *What helps*.
   Short Python examples for A01, A05 and A10, the one for A05 really run with SQLite.
+  A06 shows two clicks on one voucher, wrong and right, with measured numbers.
   Only the overview: A01 names CSRF and SSRF, A05 shows SQL injection and one paragraph on XSS, A07 the
   session. The other kinds of injection, and cookies, are in chapter @untrusted-input.
   - A01: Broken Access Control
@@ -62,14 +63,16 @@ Part C compares with ZAP.
 - Part C: Having it tested (30 minutes)
 - Part D: Looking for traces (30 minutes)
 - Part E: Checking a vendor (20 minutes)
+- Part F: One voucher, two clicks (15 minutes)
 
 ## Take care
 Everything runs only against Juice Shop in the lab. Do not print solutions to its challenges
 beyond a hint. Name the document and version for all OWASP content, because the lists change
 between editions.
+Two links to *Art of Coding*: `databases` at A05, `concurrency` at A06 (rules in `../book.md`).
 
 ## Tests
-- `debian.sh`: the example for injection with SQLite. Not covered: ZAP and Juice Shop.
+- `debian.sh`: the examples for injection and for the voucher with SQLite. Not covered: ZAP and Juice Shop.
 
 ## New terms
 OWASP, access control, injection, cross-site scripting, security misconfiguration, software supply

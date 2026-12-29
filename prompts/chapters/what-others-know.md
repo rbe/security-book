@@ -63,6 +63,7 @@ calendar.
 - If the link asks for a login in the first step, the proof is worthless.
 - Names of settings change often. Give words to look for.
 - No claim that a provider is safe or unsafe.
+- One link to the chapter `ai-as-tutor` of *Art of Coding*, at the questions to the machine (rules in `../book.md`).
 
 ## New terms
 cookie, advertising ID, right of access, content blocker.

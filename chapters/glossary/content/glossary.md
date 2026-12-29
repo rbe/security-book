@@ -28,6 +28,8 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **advisory** (Warnmeldung). Message about a vulnerability, the affected versions and the remedy. *Chapter @vulnerabilities*
 
+**AI agent** (KI-Agent). Program that lets a language model choose the next step and carries it out. *Chapter @ai-agents*
+
 **anchor** (Anker). Named part of a pf ruleset that can be loaded on its own. *Chapter @running-pf*
 
 **anonymization** (Anonymisierung). Changing data until nobody can restore the link to a person with reasonable effort. *Chapter @data-protection*
@@ -312,6 +314,8 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **HttpOnly**. Setting of a cookie that keeps program code on the page from reading it. *Chapter @untrusted-input*
 
+**human in the loop** (Mensch in der Schleife). A person without whose yes a program does not carry out a step. *Chapter @ai-agents*
+
 **hypervisor**. Software that runs virtual machines and separates them from each other. *Chapter @lab*
 
 ### I
@@ -411,6 +415,8 @@ Each entry names the term, a second name where there is one, the German term whe
 **MITRE ATT&CK**. Freely accessible collection of observed attacker behavior, ordered by tactics and techniques. *Chapter @simulating-attacks*
 
 **mobile device management** (MDM; Geräteverwaltung). Service with which a business sets rules on phones and computers and deletes work data remotely. *Chapter @workplaces*
+
+**Model Context Protocol** (MCP). Standard by which AI assistants find tools of other programs and call them. *Chapter @ai-agents*
 
 **MTA-STS** (Mail Transfer Agent Strict Transport Security). Rule on a website that lets mail to a domain be delivered only encrypted. *Chapter @workplaces*
 
@@ -529,6 +535,8 @@ Each entry names the term, a second name where there is one, the German term whe
 **purpose limitation** (Zweckbindung). Data is used only for the purpose that was set before it was collected. *Chapter @data-protection*
 
 ### R
+
+**race condition** (Wettlauf). The result depends on which of two things happens first, for example a change between checking and acting. *Chapter @common-attacks*
 
 **RADIUS** (Remote Authentication Dial-In User Service). Protocol with which an access point or switch asks a central server whether a login is right. *Chapter @university-network*
 
@@ -696,6 +704,8 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **TLS inspection**. Opening encrypted connections at a proxy in order to check the content. *Chapter @web-proxy*
 
+**tool use** (Werkzeugaufruf). A language model names a function and its values, and the program around it calls the function. *Chapter @ai-agents*
+
 **tunnel**. Wrapping packets in other packets for transport. *Chapter @vpn*
 
 **two-factor authentication** (Zwei-Faktor-Anmeldung). Signing in with two different proofs, mostly a password and a phone. *Chapter @one-password*
@@ -713,6 +723,8 @@ Each entry names the term, a second name where there is one, the German term whe
 **UPS** (uninterruptible power supply; USV). A battery that keeps devices running for some minutes during a power cut. *Chapter @emergency*
 
 **uRPF** (unicast reverse path forwarding). Check of whether the way back to the sender address leads through the same interface. *Chapter @setting-up-pf*
+
+**use after free** (Zugriff nach Freigabe). A program uses memory that it has already given back. Something else may lie there by then. *Chapter @common-attacks*
 
 ### V
 

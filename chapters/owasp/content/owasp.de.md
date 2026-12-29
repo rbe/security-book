@@ -4,7 +4,7 @@
 
 **Voraussetzungen:** Kapitel @lab, @cryptography, @traffic-analysis und @monitoring. Geübt wird ausschließlich an der absichtlich verwundbaren Anwendung Juice Shop im Labor.
 
-> **Zum Stand:** Die Beschreibungen der zehn Risiken sind eigene Zusammenfassungen. Das Beispiel zur Injection wurde mit Python und SQLite ausgeführt.
+> **Zum Stand:** Die Beschreibungen der zehn Risiken sind eigene Zusammenfassungen. Die Beispiele zur Injection und zum Gutschein wurden mit Python und SQLite ausgeführt.
 
 ## Eine Zahl in der Adresszeile {#a-number-in-the-address-bar}
 
@@ -112,7 +112,7 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 
 **Woran man es erkennt:** Gib in jedes Feld einen einzelnen Apostroph ein. Eine Datenbankfehlermeldung ist ein deutliches Zeichen.
 
-**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten. Kapitel @untrusted-input geht die übrigen Arten der Injection einzeln durch.
+**Was hilft:** Abfragen mit Platzhaltern (prepared statements), automatische Umwandlung bei der Ausgabe (output encoding), strenge Prüfung der Eingaben und eine Datenbankanmeldung mit minimalen Rechten. Kapitel @untrusted-input geht die übrigen Arten der Injection einzeln durch. Wie ein eigenes Programm von Anfang an mit einer Datenbank spricht, zeigt das Kapitel ["Databases: data that stays"](https://github.com/rbe/software-development-book/blob/main/chapters/databases/content/databases.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
 
 ### A06: Insecure Design (unsicherer Entwurf)
 
@@ -121,6 +121,26 @@ Zu dieser Gruppe gehört auch **Cross-Site-Scripting** (XSS). Dabei schleust jem
 **Woran man es erkennt:** Stelle zu jeder Funktion eine Frage wie in Übung @exercise-your-rule-matrix, Teil D: *Wie würde ich das missbrauchen?* Tausend Bestellungen, negative Mengen, zwei Klicks gleichzeitig?
 
 **Was hilft:** Ein Bedrohungsmodell *vor* der Entwicklung (Kapitel @risks). Zu jeder Anforderung auch eine schreiben, was *nicht* gehen darf.
+
+**Zwei Klicks gleichzeitig** sind so ein Fall. Ein Gutschein darf einmal eingelöst werden. Die Anwendung fragt zuerst, ob er noch unbenutzt ist, und trägt ihn dann als benutzt ein. Jeder Schritt ist richtig, und doch ist es ein Wettlauf (race condition, Abschnitt @attacks-on-programs): Kommen zwei Klicks zusammen an, können beide fragen, bevor einer ihn eingetragen hat.
+
+```sql {on="SQLite"}
+-- wrong: two steps, and a second click fits in between
+SELECT used FROM vouchers;
+UPDATE vouchers SET used = 1;
+
+-- right: one step that checks and acts
+UPDATE vouchers SET used = 1 WHERE used = 0;
+```
+
+In der zweiten Fassung erledigt die Datenbank beides in einem Schritt. Die Anwendung sieht danach nur noch nach, wie viele Zeilen geändert wurden: Bei 1 gilt der Gutschein, bei 0 war jemand schneller. In unserem Versuch trafen 200-mal zwei Klicks aufeinander:
+
+```text {on="Python, SQLite"}
+wrong: redeemed twice in 191 of 200 runs
+right: redeemed twice in 0 of 200 runs
+```
+
+Dasselbe gilt für den letzten Sitzplatz, das Guthaben eines Kontos und einen Link, der nur einmal benutzt werden darf. Mehr dazu steht in *Art of Coding* unter ["Concurrency: several things at once"](https://github.com/rbe/software-development-book/blob/main/chapters/concurrency/content/concurrency.md).
 
 ### A07: Authentication Failures (Schwächen bei der Anmeldung)
 
@@ -254,6 +274,55 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 **Teil E: Anbieter prüfen (20 Minuten).** Stelle die sechs Fragen aus Abschnitt @if-you-do-not-write-the-program-yourself zu einer Anwendung, die du wirklich benutzt. Suche die Antworten in Dokumentation und Vertrag.
 
+**Teil F: Ein Gutschein, zwei Klicks (15 Minuten).** Speichere dieses Programm auf `admin` als `voucher.py`. Es lässt zwei Klicks im selben Augenblick ankommen, 200-mal für jede Fassung:
+
+```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
+import sqlite3
+import threading
+
+
+def wrong(db):
+    used, = db.execute("SELECT used FROM vouchers").fetchone()
+    if used:
+        return False
+    db.execute("UPDATE vouchers SET used = 1")
+    return True
+
+
+def right(db):
+    return db.execute("UPDATE vouchers SET used = 1 WHERE used = 0").rowcount == 1
+
+
+def two_clicks(redeem):
+    db = sqlite3.connect("shop.db", isolation_level=None)
+    db.execute("DROP TABLE IF EXISTS vouchers")
+    db.execute("CREATE TABLE vouchers (used INTEGER)")
+    db.execute("INSERT INTO vouchers VALUES (0)")
+    db.close()
+    accepted, start = [], threading.Barrier(2)
+
+    def click():
+        db = sqlite3.connect("shop.db", isolation_level=None)
+        start.wait()
+        if redeem(db):
+            accepted.append("yes")
+        db.close()
+
+    clicks = [threading.Thread(target=click) for _ in range(2)]
+    for thread in clicks:
+        thread.start()
+    for thread in clicks:
+        thread.join()
+    return len(accepted)
+
+
+for redeem in (wrong, right):
+    twice = sum(two_clicks(redeem) == 2 for _ in range(200))
+    print(f"{redeem.__name__}: redeemed twice in {twice} of 200 runs")
+```
+
+Starte es mit `python3 voucher.py`. Schreib vorher auf, welche Zahl du bei jeder Fassung erwartest. Denk dann an eine Anwendung, die du benutzt: Was darf dort nur einmal geschehen, und wie würdest du den Anbieter danach fragen?
+
 <details>
 <summary>Lösungshinweise</summary>
 
@@ -263,12 +332,15 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 **Teil D:** Für Suricata mit unseren Laborregeln sind diese Zugriffe unsichtbar, denn es sind gewöhnliche Webanfragen. Nur die Anwendung selbst weiß, dass Person A gerade den Warenkorb von B angefragt hat. Genau das meint A09.
 
+**Teil F:** Die erste Zahl hängt vom Rechner ab und ändert sich bei jedem Lauf. Sie kann auch klein sein. Die zweite muss jedes Mal 0 sein. Eine brauchbare Frage an den Anbieter: „Was geschieht, wenn zwei Leute denselben Gutschein in derselben Sekunde einlösen, und wie habt ihr das getestet?“
+
 </details>
 
 ### So prüfst du deine Lösung
 
 - Drei eigene Funde sind beschrieben, zugeordnet und mit einer Gegenmaßnahme versehen.
 - Mindestens ein Fund stammt nicht vom Scanner.
+- `voucher.py` meldet bei `right` 0. Die Gegenprobe ist `wrong`: Steht auch dort 0, sind sich die Klicks nie begegnet, und der Test hat nichts bewiesen.
 - `web` ist auf den Sicherungspunkt von vor der Übung zurückgesetzt.
 
 ## Zusammenfassung
@@ -277,6 +349,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 - Alles, was vom Browser kommt, kann erfunden sein. Geprüft wird auf dem Server.
 - Die OWASP Top 10:2025 ordnen die wichtigsten Risiken. An erster Stelle steht die Frage: Darf diese Person das?
 - Injection verschwindet, wenn Befehl und Daten getrennt übergeben werden.
+- Was nur einmal geschehen darf, wird in einem Schritt geprüft und ausgeführt.
 - Im Fehlerfall wird verweigert, nicht durchgelassen.
 - Scanner finden Einstellungen, keine Denkfehler.
 - Wer einkauft, stellt Anforderungen mit dem ASVS, bevor er unterschreibt.
@@ -316,4 +389,4 @@ Die zehn Risiken sind die Landkarte. Kapitel @untrusted-input geht an die Stelle
 6. OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 7. BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
 
-<!-- translated from 7addc3962714105f81ec6594ae5c88e09772db7e -->
+<!-- translated from 4505b92e03d66488443a119d828d143fa156a04f -->
