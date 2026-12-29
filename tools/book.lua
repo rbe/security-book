@@ -296,35 +296,84 @@ local function image(i)
   return i
 end
 
--- The label beside a code block says where the code belongs: ```console {on="fw, OpenBSD 8.0, pf"}
--- The first part is the machine or the system, and each part gets a line of its own.
--- PDF, Word and LibreOffice show it in the margin, HTML too if the window is wide enough.
+-- The mark beside a code block says where the code belongs: ```console {on="fw, OpenBSD 8.0, pf"}
+-- The first part is the machine or the system. It stands on a colored ground, and each further part gets a
+-- line of its own below it. Two short systems share the ground: {on="Linux, macOS"}.
+-- The color names the operating system. LaTeX and HTML take it from pdf.tex and book.css, Word and
+-- LibreOffice from here and from reference.odt.
+local COLORS = {program = '334155', openbsd = '2F6B3A', some = '8A5A00', linux = '8A5A00', macos = '64748B', windows = '1D4E89'}
+local SYSTEMS = {OpenBSD = 'openbsd', Linux = 'linux', Debian = 'linux', Fedora = 'linux', ['Red Hat'] = 'linux',
+                 ['Proxmox VE'] = 'linux', macOS = 'macos', Windows = 'windows'}
+
+-- The operating system of one part, with or without a version: "OpenBSD 8.0"
+local function system(part)
+  for name, kind in pairs(SYSTEMS) do
+    if part == name or part:sub(1, #name + 1) == name .. ' ' then return kind end
+  end
+end
+
 local function code(b)
   local on = b.attributes.on
   if not on then return nil end
   b.attributes.on, b.attributes.file = nil, nil  -- "file" is for tools/export.py
-  local parts = pandoc.List{}
-  for part in on:gmatch('[^,%s][^,]*') do parts:insert(part) end
+  local parts, kind = pandoc.List{}, nil
+  for part in on:gmatch('[^,%s][^,]*') do
+    parts:insert(part)
+    local found = system(part)
+    if found then kind = (kind and kind ~= found) and 'some' or found end
+  end
+  kind = kind or 'program'
+  -- The margin has room for about 13 characters on the colored ground. What does not fit goes on below it.
+  if parts[2] and system(parts[1]) and system(parts[2]) and #parts[1] + #parts[2] <= 11 then
+    parts[1] = parts[1] .. ', ' .. parts:remove(2)
+  end
+  if #parts[1] > 13 then
+    local first, second = parts[1]:match('^(.-) (.*)$')
+    if first then parts[1] = first; parts:insert(2, second) end
+  end
+  local name = parts:remove(1)
+
   if latex then
-    local rest = table.concat(parts, '\\\\', 2)
-    return {pandoc.RawBlock('latex', ('\\begin{labelled}{%s}{%s}'):format(parts[1], rest)), b,
-            pandoc.RawBlock('latex', '\\end{labelled}')}
+    return {pandoc.RawBlock('latex', ('\\sidemark{%s}{%s}{%s}'):format(kind, name, table.concat(parts, '\\\\'))), b}
+  elseif html then
+    local text = pandoc.Inlines{pandoc.Strong{pandoc.Str(name)}}
+    for _, part in ipairs(parts) do text:extend{pandoc.LineBreak(), pandoc.Str(part)} end
+    return pandoc.Div({pandoc.Div({pandoc.Para(text)}, pandoc.Attr('', {'mark'})), b}, pandoc.Attr('', {'side', kind}))
   elseif FORMAT == 'odt' then
-    local lines = ('<text:span text:style-name="Strong_20_Emphasis">%s</text:span>'):format(parts[1])
-    for i = 2, #parts do lines = lines .. '<text:line-break/>' .. parts[i] end
-    return {pandoc.RawBlock('opendocument',
-      '<text:p text:style-name="Code_20_Label_20_Anchor"><draw:frame draw:style-name="Code_20_Label_20_Frame" ' ..
-      'text:anchor-type="paragraph" svg:x="-0.92in" svg:y="0.05in" svg:width="0.85in"><draw:text-box fo:min-height="0.1in">' ..
-      '<text:p text:style-name="Code_20_Label">' .. lines .. '</text:p></draw:text-box></draw:frame></text:p>'), b}
+    local function line(style, text) return '<text:p text:style-name="' .. style .. '">' .. text .. '</text:p>' end
+    return {pandoc.RawBlock('opendocument', '<text:p text:style-name="Side_20_Mark_20_Anchor"><draw:frame ' ..
+      'draw:style-name="Side_20_Mark_20_Frame" text:anchor-type="paragraph" svg:width="0.95in" svg:x="-1in" svg:y="0.03in">' ..
+      '<draw:text-box fo:min-height="0.1in">' .. line('Side_20_Mark_20_' .. kind, name) ..
+      table.concat(parts:map(function(text) return line('Side_20_Mark', text) end)) ..
+      '</draw:text-box></draw:frame></text:p>'), b}
   end
-  if html then
-    local label = parts:map(function(part) return pandoc.Span(pandoc.Str(part)) end)
-    return pandoc.Div({pandoc.Div(pandoc.Plain(label), pandoc.Attr('', {'on'})), b}, pandoc.Attr('', {'code'}))
+  local function line(text, color, ground)
+    return '<w:p><w:pPr><w:pStyle w:val="SideMark"/><w:framePr w:w="1200" w:hSpace="120" w:wrap="around" ' ..
+      'w:vAnchor="text" w:hAnchor="page" w:x="150" w:y="30"/></w:pPr><w:r><w:rPr><w:color w:val="' .. color .. '"/>' ..
+      (ground and '<w:shd w:val="clear" w:color="auto" w:fill="' .. ground .. '"/>' or '') ..
+      '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r></w:p>'
   end
-  local lines = ('<w:r><w:rPr><w:b/></w:rPr><w:t>%s</w:t></w:r>'):format(parts[1])
-  for i = 2, #parts do lines = lines .. ('<w:r><w:br/><w:t>%s</w:t></w:r>'):format(parts[i]) end
-  return {pandoc.RawBlock('openxml', '<w:p><w:pPr><w:pStyle w:val="CodeLabel"/><w:keepNext/><w:framePr w:w="1180" ' ..
-          'w:hSpace="60" w:wrap="around" w:vAnchor="text" w:hAnchor="page" w:x="200" w:y="60"/></w:pPr>' .. lines .. '</w:p>'), b}
+  return {pandoc.RawBlock('openxml', line(name, 'FFFFFF', COLORS[kind]) ..
+    table.concat(parts:map(function(text) return line(text, COLORS[kind]) end))), b}
+end
+
+-- LaTeX draws a table without lines between the rows. This puts a border around every cell.
+local function grid(t)
+  local n = #t.colspecs
+  local s = pandoc.write(pandoc.Pandoc{t}, 'latex')
+  s = s:gsub('\\begin{longtable}(%b[]){@{}(.-)@{}}\n', function(position, columns)
+    columns = columns:gsub('\n%s*>', '|>'):gsub('^|?', '|'):gsub('%s*$', '|')
+    if not columns:find('>') then columns = '|' .. columns:gsub('|', ''):gsub('%a', '%0|') end
+    return '\\begin{longtable}' .. position .. '{' .. columns .. '}\n'
+  end, 1)
+  -- LaTeX hyphenates the first word of a cell only if something stands before it
+  s = s:gsub('\\raggedright\\arraybackslash', '%0\\hspace{0pt}'):gsub('(\\begin{minipage}%b[]{\\linewidth}\\raggedright)\n', '%1\\rule{0pt}{2.8ex}\\hspace{0pt}')
+  s = s:gsub('\\linewidth %- %d+\\tabcolsep', ('\\linewidth - %d\\tabcolsep - %d\\arrayrulewidth'):format(2 * n, n + 1))
+  -- The ground of the header row keeps .4pt away from the lines, or it hides them on a screen
+  s = s:gsub('\\toprule\\noalign{}\n', '\\hline\\noalign{\\vskip.4pt}\\rowcolor{tablehead}[\\dimexpr\\tabcolsep-.4pt\\relax]\n')
+  s = s:gsub('\\midrule\\noalign{}\n', ''):gsub('\\bottomrule\\noalign{}\n', '')
+  s = s:gsub(' \\\\\n', ' \\\\ \\hline\n')
+  return pandoc.RawBlock('latex', s)
 end
 
 -- Column widths follow the content: the longest word always fits, the rest is shared out.
@@ -360,21 +409,8 @@ local function tab(t)
   end
   for c = 1, n do t.colspecs[c] = {t.colspecs[c][1], w[c] / sum} end
   if latex then
-    -- A thin line between the rows
-    local first = true
-    for _, body in ipairs(t.bodies) do
-      for _, row in ipairs(body.body) do
-        local cell = row.cells[1].contents
-        if not first then
-          local line = pandoc.RawInline('latex', '\\rowline ')
-          if cell[1] and cell[1].content then cell[1].content:insert(1, line) else cell:insert(1, pandoc.Plain{line}) end
-          row.cells[1].contents = cell
-        end
-        first = false
-      end
-    end
-    local size = n >= 6 and '\\scriptsize' or '\\small'
-    return {pandoc.RawBlock('latex', '{' .. size), t, pandoc.RawBlock('latex', '}')}
+    local size = n >= 6 and '\\scriptsize\\setlength{\\tabcolsep}{3pt}' or '\\small'
+    return {pandoc.RawBlock('latex', '{' .. size), grid(t), pandoc.RawBlock('latex', '}')}
   end
   return t
 end
@@ -394,5 +430,6 @@ local function breakable(b)
   end}
 end
 
-return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab, CodeBlock = code},
-        latex and {Para = breakable, Plain = breakable} or {}}
+-- "breakable" comes before the tables, because the table filter turns them into finished LaTeX
+return {{Pandoc = number}, {Blocks = blocks}, latex and {Para = breakable, Plain = breakable} or {},
+        {Image = image, Table = tab, CodeBlock = code}}

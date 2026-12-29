@@ -12,16 +12,23 @@
 % The caption text already contains the number
 \usepackage{caption}
 \captionsetup{labelformat=empty,font={small,it}}
-% The thin line between two rows of a table
-\newcommand{\rowline}{\specialrule{0.03em}{0.3ex}{0.5ex}}
-% The label in the margin beside a code block says where the code belongs
-\makeatletter
-\newenvironment{labelled}[2]{%
-  \par\addpenalty{-100}\nointerlineskip
-  \hbox to 0pt{\hss\vtop to 0pt{\kern\labeldrop\hbox{\parbox[t]{21mm}{%
-    \raggedleft\hyphenpenalty10000\sffamily\fontsize{7.5}{9}\selectfont
-    \textcolor[HTML]{1D4E89}{\textbf{#1}}\\\textcolor[HTML]{475569}{#2}}}\vss}\hskip 2mm}%
-  \nobreak\@beginparpenalty\@M}{}
-\makeatother
-\newlength{\labeldrop}
-\setlength{\labeldrop}{5.4mm}
+% A border around every table cell, and room inside it
+\usepackage{longtable,array,calc,colortbl}
+\definecolor{tablehead}{HTML}{F1F5F9}
+\definecolor{tableline}{HTML}{94A3B8}
+\arrayrulecolor{tableline}
+\renewcommand{\arraystretch}{1.35}
+% The mark in the margin beside a code block says where the code belongs. The color names the operating system
+\definecolor{mark-program}{HTML}{334155}
+\definecolor{mark-openbsd}{HTML}{2F6B3A}
+\definecolor{mark-some}{HTML}{8A5A00}
+\definecolor{mark-linux}{HTML}{8A5A00}
+\definecolor{mark-macos}{HTML}{64748B}
+\definecolor{mark-windows}{HTML}{1D4E89}
+\usepackage{needspace}
+% #1 color, #2 machine or system, #3 the lines below it
+\newcommand{\sidemark}[3]{\par\needspace{5\baselineskip}\noindent
+  \smash{\llap{\raisebox{-11pt}{\sffamily\fontsize{7.5}{9}\selectfont
+    \renewcommand{\arraystretch}{1}\setlength{\fboxsep}{2pt}%
+    \begin{tabular}[t]{@{}r@{}}\colorbox{mark-#1}{\color{white}\bfseries #2}\\[2pt]#3\end{tabular}\hspace{.5em}}}}%
+  \par\nobreak\vskip-\baselineskip\vskip-\parskip}

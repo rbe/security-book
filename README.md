@@ -158,6 +158,7 @@ chapters/setting-up-pf/
 
 | Path | Content |
 |---|---|
+| `CLAUDE.md` | Rules for everybody who changes the book, above all: update docs and prompts with every change |
 | `CONTENTS.md` | Table of contents: parts, chapters with German titles, sections |
 | `chapters/` | The chapters, one folder each |
 | `chapters/order.txt` | The parts of the book, and the chapters in order |

@@ -9,12 +9,15 @@ pre{background:#f1f5f9;padding:.8rem;overflow-x:auto;font-size:.88rem;line-heigh
 blockquote{border-left:4px solid #1d4e89;margin-left:0;padding-left:1rem}
 details{border:1px solid #cbd5e1;border-radius:6px;padding:.5rem 1rem}
 summary{cursor:pointer;font-weight:bold}
-/* The label beside a code block: in the margin of a wide window, else above the block */
-.on{font:.75rem/1.35 Helvetica,Arial,sans-serif;color:#475569;margin-bottom:-.7rem}
-.on span{margin-right:.6em}
-.on span:first-child{color:#1d4e89;font-weight:bold}
-@media (min-width:64rem){
-.code{position:relative}
-.on{position:absolute;right:100%;top:.8rem;width:8rem;margin:0 .8rem 0 0;text-align:right}
-.on span{display:block;margin:0}
-}
+/* The mark beside a code block: in the margin of a wide window, else above the block */
+.side{position:relative;--mark:#334155}
+.side.openbsd{--mark:#2f6b3a}
+.side.some,.side.linux{--mark:#8a5a00}
+.side.macos{--mark:#64748b}
+.side.windows{--mark:#1d4e89}
+.side pre{border-left:4px solid var(--mark)}
+.mark{position:absolute;right:calc(100% + .8rem);top:.2rem;text-align:right;white-space:nowrap}
+blockquote .mark{right:calc(100% + 2.2rem)}
+.mark p{margin:0;font:.78rem/1.6 Helvetica,Arial,sans-serif;color:var(--mark)}
+.mark strong{background:var(--mark);color:#fff;padding:.15rem .45rem;border-radius:3px}
+@media (max-width:66rem){.mark{position:static;text-align:left}.mark br{display:none}.mark strong{margin-right:.4rem}}
