@@ -54,7 +54,7 @@ changed a rule yesterday, or was it the day before? And what stood there before?
 A trainee "improved" the rule set: the reader finds three faults from pflog, not by reading the
 file.
 
-- Aufgabe (60 Minuten)
+- Task (60 minutes)
 
 ## Take care
 Each pf example has a box with nftables: log, states, blocking, connection limit, chains instead of

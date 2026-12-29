@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 
 ## Opening scene
 The office moved its file server, and the backup kept saving the old folder, now empty. Every
-morning it reported "Erfolgreich, 0 Fehler". After eight months Jonas deletes a project by
+morning it reported "Successful, 0 errors". After eight months Jonas deletes a project by
 mistake and finds out what the report was worth.
 
 ## Outline and content

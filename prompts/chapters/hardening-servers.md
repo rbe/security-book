@@ -30,7 +30,7 @@ with the same weak password. Whoever had it on the first had the other two for f
 - Measuring with Lynis
   Why the index is not a grade.
 - What is special about each system
-  What is worth it on each system.
+  What is worth it on each system. On Linux, AppArmor and SELinux stay switched on.
 - The host firewall on servers
   nftables as the filter behind everything. SSH only from 10.10.10.0/24.
   - The way with zones: firewalld

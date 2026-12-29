@@ -35,7 +35,8 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
   - Databases: look up and compare
     Each with its use, its limit and the address. For software you build: OSV.dev and the
     GitHub Advisory Database (OSV includes it, one is enough). For incidents: EuRepoC, VERIS
-    Community Database, Verizon DBIR. Do not repeat NVD, EUVD, KEV and EPSS from 20.2. Say
+    Community Database, Verizon DBIR. Do not repeat NVD, EUVD, KEV and EPSS from section
+    @the-language-of-advisories. Say
     clearly that incident collections show examples and patterns, not how likely an attack
     on the reader is.
   - Reading OpenBSD errata
@@ -44,7 +45,7 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
 - Deciding in five minutes
   Four questions that lead to a deadline: immediately, 3 days, 2 weeks, next regular update.
   - When there is no fix yet
-    For the zero-day gap point to 6.6. The layers of the earlier chapters help here.
+    For the zero-day gap point to section @attacks-on-programs. The layers of the earlier chapters help here.
   - Has somebody already been here?
 - Let it search: the vulnerability scan
   Greenbone.

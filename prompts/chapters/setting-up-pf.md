@@ -25,7 +25,7 @@ that allows remote access, and the office is forty minutes away.
     A forwarded packet passes twice.
   - And on Linux?
     Chains and hooks, four differences to pf, Alpine and Debian side by side. After this, a box
-    "Dasselbe mit nftables" follows each pf example.
+    "The same with nftables" follows each pf example.
 - Building blocks for readable rules
   Macros, lists and tables.
 - From the matrix to the rule set

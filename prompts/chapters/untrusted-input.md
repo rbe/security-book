@@ -21,7 +21,7 @@ both, and the first check question asks which trace tells them apart.
   - Validate, encode, sanitize
     Three kinds of protection that people mix up, and separating command and data, which beats them.
 - Injection speaks many languages
-  Every kind by its principle, with a harmless example ("Hallo von fremd") and its defense.
+  Every kind by its principle, with a harmless example ("Hello from a stranger") and its defense.
   - Databases: SQL and relatives
     Only what goes beyond chapter @owasp: column names, raw SQL in an ORM, NoSQL.
   - Command line
@@ -87,7 +87,7 @@ both, and the first check question asks which trace tells them apart.
 
 ## Exercise
 A small page in Python (standard library only, about 70 lines) has a login that only sets a cookie, a
-comment field and a button "Freigeben". It starts without any protection. Each word on the command line
+comment field and a button "Approve". It starts without any protection. Each word on the command line
 switches one on: `escape`, `csp`, `httponly`, `samesite`, `post`, `origin`. It runs on `web` on port 3000
 in place of Juice Shop, so no firewall rule changes. A second page on `office`, port 8000, plays the foreign
 site with one form and one link. Open it by its address, because Firefox warns when a form goes from
@@ -108,8 +108,7 @@ button on the page itself.
 - Run every example and every row of the tables, in Firefox ESR (the browser of the lab) and in Chromium.
   Say in the text where they differ.
 - `Secure` and `Sec-Fetch-Site` do not work over plain HTTP to an address in the lab. Say so.
-- Web application firewall and virus scanner get one line each, because the roadmap plans a chapter on
-  the web proxy.
+- Web application firewall and virus scanner get one line each, because chapter @web-proxy covers both.
 - One link to the chapter `web-application` of *Art of Coding*, at XSS (rules in `../book.md`).
 
 ## Tests

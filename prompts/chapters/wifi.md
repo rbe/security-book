@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 
 ## Opening scene
 The note with the Wi-Fi password is known from chapter @pinboard. In the router Jonas finds
-something worse: a port forwarding called "Notfall" that a service provider set up four years
+something worse: a port forwarding called "Emergency" that a service provider set up four years
 ago. Since then the remote access of the office server has been open to the internet.
 
 ## Outline and content
@@ -24,7 +24,7 @@ ago. Since then the remote access of the office server has been open to the inte
   A table: one password, one per person or device, 802.1X. The last one only as a pointer to
   section @wi-fi-with-a-personal-login.
 - Attacks: understand, notice, prevent
-  Each attack with *Erkennen* and *Abwehren* only.
+  Each attack with *Notice* and *Prevent* only.
   - The fake access point
     Evil twin.
   - The forced sign-off

@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 
 ## Opening scene
 The service provider retires and Jonas gets the old firewall: 140 rules, named "temp",
-"test2" and "Hr. Krause Drucker NEU". He dares not delete any. What is missing is not
+"test2" and "Mr. Krause printer NEW". He dares not delete any. What is missing is not
 technology but the plan.
 
 ## Outline and content
