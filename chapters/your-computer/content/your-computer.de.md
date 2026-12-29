@@ -178,3 +178,5 @@ Betreust du mehrere Windows-Rechner in einem Büro, findest du das Gleiche grün
 5. Microsoft: Device Encryption in Windows, <https://support.microsoft.com/help/4502379/windows-10-device-encryption>
 
 Mira, Lena und das Freistellprogramm sind erfunden.
+
+<!-- translated from 22dfc32fc418df5394440cb24354c3729810863c -->

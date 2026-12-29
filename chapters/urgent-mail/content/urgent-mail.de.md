@@ -212,3 +212,5 @@ Wie ein Büro dieselbe Regel für Überweisungen aufschreibt, steht in Abschnitt
 10. Microsoft: Think before you Click(Fix), Analyzing the ClickFix social engineering technique, 21. August 2025, <https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/>
 
 Mira, ihr Paket und die Nachrichten in der Übung sind erfunden.
+
+<!-- translated from 5c78bc5c2de784391d629253412fafb750dedaa2 -->

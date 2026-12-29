@@ -1,10 +1,10 @@
 """Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
-pic = Drawing(760, 400, "Das Postfach als Generalschlüssel", "Vier Konten schicken neue Passwörter an dasselbe Postfach. Wer es öffnet, kommt an alle vier.")
-pic.box(20, 150, 150, 100, ["Fremder", "hat dein", "Mail-Passwort"], "red")
-pic.box(290, 135, 170, 130, ["Dein Postfach", "„Hier ist der Link", "für ein neues", "Passwort“"], "yellow", size=14)
-accounts = [["Onlineshop"], ["Soziales Netzwerk"], ["Fotos in der Cloud"], ["Telefonkonto"]]
+pic = Drawing(760, 400, "The mailbox as a master key", "Four accounts send new passwords to the same mailbox. Whoever opens it gets into all four.")
+pic.box(20, 150, 150, 100, ["Stranger", "has your", "mail password"], "red")
+pic.box(290, 135, 170, 130, ["Your mailbox", '"Here is the link', "for a new", 'password"'], "yellow", size=14)
+accounts = [["Online shop"], ["Social network"], ["Photos in the cloud"], ["Phone account"]]
 pic.line((170, 200), (286, 200), color="red")
 for i, name in enumerate(accounts):
     y = 20 + i * 95

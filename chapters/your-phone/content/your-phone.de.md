@@ -212,3 +212,5 @@ Ein Schaffner hat das Telefon in Göttingen abgegeben, und Mira holt es am Abend
 8. Google: DNS over TLS support in Android P Developer Preview, 13. April 2018, <https://security.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html>
 9. DNS4EU: For Public, abgerufen am 28. Dezember 2026, <https://joindns4.eu/for-public>; DNS set up guidelines, <https://joindns4.eu/dns-guidelines>
 10. uBlock Origin, inoffizielle Anleitung zur Erweiterung, abgerufen am 28. Dezember 2026, <https://ublockorigin.com/>
+
+<!-- translated from e1080bb1f09bf2d07eead62a5721e01a328967ae -->

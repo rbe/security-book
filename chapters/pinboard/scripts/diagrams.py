@@ -1,11 +1,11 @@
 """Draws the diagrams of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
-pic = Drawing(760, 400, "Heimnetz und Gastnetz", "Ein Router spannt zwei WLANs auf. Aus dem Heimnetz geht es ins Internet und zu Drucker und Fotos. Aus dem Gastnetz geht es nur ins Internet.")
-pic.box(20, 60, 180, 90, ["Dein Telefon", "im Heimnetz", "(home network)"], "blue")
-pic.box(20, 260, 180, 90, ["Telefon vom Besuch", "im Gastnetz", "(guest network)"], "yellow", size=14)
-pic.box(310, 60, 130, 290, ["Router", "zwei WLANs"], "gray")
-pic.box(560, 60, 180, 90, ["Deine Geräte", "Drucker, Fotos,", "Rechner"], "green")
+pic = Drawing(760, 400, "Home network and guest network", "One router creates two Wi-Fi networks. The home network leads to the internet and to the printer and photos. The guest network leads only to the internet.")
+pic.box(20, 60, 180, 90, ["Your phone", "in your", "home network"], "blue")
+pic.box(20, 260, 180, 90, ["Visitor's phone", "in the", "guest network"], "yellow", size=14)
+pic.box(310, 60, 130, 290, ["Router", "two networks"], "gray")
+pic.box(560, 60, 180, 90, ["Your devices", "Printer, photos,", "computers"], "green")
 pic.box(560, 260, 180, 90, ["Internet"], "white")
 pic.line((200, 105), (306, 105), dashed=True)
 pic.line((200, 305), (306, 305), dashed=True)

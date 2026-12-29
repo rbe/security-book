@@ -1,38 +1,38 @@
-your-computer|update|Update||Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken.
-your-computer|administrator account|Administratorkonto||Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf.
-your-computer|antivirus|Virenschutz||Programm, das bekannte Schadsoftware erkennt und aufhält.
-your-computer|device encryption|Geräteverschlüsselung||Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut.
-your-computer|recovery key|Wiederherstellungsschlüssel||Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht.
-your-phone|screen lock|Bildschirmsperre||Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen.
-your-phone|permission|Berechtigung||Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen.|en
-your-phone|IMEI (International Mobile Equipment Identity)|IMEI||Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl.
-your-phone|factory reset|Zurücksetzen||Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten.
-your-phone|ad filter|Werbefilter||Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können.
-photos-gone|backup|Datensicherung||Zweite Fassung von Daten, die den Verlust der ersten übersteht.
-photos-gone|synchronization|Abgleich||Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall.
-photos-gone|cloud storage|Onlinespeicher||Speicherplatz bei einem Anbieter, erreichbar über das Internet.
-what-others-know|cookie|Cookie||Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen.
-what-others-know|advertising ID|Werbe-ID||Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen.
-what-others-know|right of access|Auskunft||Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat.
-what-others-know|content blocker|Inhaltsblocker||Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt.
-it-happened|chargeback|Rückbuchung||Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt.
-it-happened|mail forwarding|Mail-Weiterleitung||Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt.
-it-happened|identity theft|Identitätsdiebstahl||Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen.
-it-happened|emergency card|Notfallkarte||Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall.
-one-password|data breach|Datenleck||Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern.
-one-password|password manager|Passwortmanager||Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt.
-one-password|master password|Masterpasswort||Das eine Passwort, das den Passwortmanager öffnet.
-one-password|two-factor authentication|Zwei-Faktor-Anmeldung||Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon.
-one-password|recovery code|Ersatzcode||Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist.
-one-password|passkey|Passkey||Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert.
-urgent-mail|phishing|Phishing||Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen.
-urgent-mail|shock call|Schockanruf||Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt.
-urgent-mail|code word|Codewort||Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen.
-urgent-mail|card blocking hotline|Sperr-Notruf||Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen.
-pinboard|router|Router||Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet.
-pinboard|Wi-Fi|WLAN||Funknetz, über das sich Geräte ohne Kabel verbinden.
-pinboard|home network|Heimnetz||Netz für die Geräte der Menschen, die in einer Wohnung leben.
-pinboard|guest network|Gastnetz||Eigenes Netz für Besucher, das nur ins Internet führt.
+your-computer|update|Update|A repair or improvement of a program by its maker. It often closes security gaps.|Reparatur oder Verbesserung eines Programms durch den Hersteller. Sie schließt oft Sicherheitslücken.
+your-computer|administrator account|Administratorkonto|An account that may install programs and change all settings of a computer.|Konto, das Programme einbauen und alle Einstellungen eines Rechners ändern darf.
+your-computer|antivirus|Virenschutz|A program that detects known malware and stops it.|Programm, das bekannte Schadsoftware erkennt und aufhält.
+your-computer|device encryption|Geräteverschlüsselung|Makes the content of a device unreadable without a sign-in or a key, even if somebody removes the disk.|Macht den Inhalt eines Geräts ohne Anmeldung oder Schlüssel unlesbar, auch wenn jemand den Datenträger ausbaut.
+your-computer|recovery key|Wiederherstellungsschlüssel|A long string of characters that opens an encrypted device when the sign-in no longer works.|Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht.
+your-phone|screen lock|Bildschirmsperre|Locks a device until a code, a finger or a face opens it.|Sperrt ein Gerät, bis Code, Finger oder Gesicht es öffnen.
+your-phone|permission|Berechtigung|What an app is allowed to use, such as the location, the camera or the contacts.|Erlaubnis für eine App, etwa Standort, Kamera oder Kontakte zu benutzen.|en
+your-phone|IMEI (International Mobile Equipment Identity)|IMEI|The unique serial number of a cell phone, important for the police report after a theft.|Eindeutige Seriennummer eines Mobiltelefons, wichtig für die Anzeige nach einem Diebstahl.
+your-phone|factory reset|Zurücksetzen|Returns a device to the state in which it was delivered, and erases the personal data.|Versetzt ein Gerät in den Zustand der Auslieferung und löscht dabei die persönlichen Daten.
+your-phone|ad filter|Werbefilter|A directory service on the network that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them.|Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können.
+photos-gone|backup|Datensicherung|A second version of data that survives the loss of the first.|Zweite Fassung von Daten, die den Verlust der ersten übersteht.
+photos-gone|synchronization|Abgleich|Keeps data the same on several devices. Deleting something therefore works everywhere.|Hält Daten auf mehreren Geräten gleich. Löschen wirkt dadurch überall.
+photos-gone|cloud storage|Onlinespeicher|Storage space with a provider, reached over the internet.|Speicherplatz bei einem Anbieter, erreichbar über das Internet.
+what-others-know|cookie|Cookie|A small piece of data that a website stores in the browser in order to recognize it.|Kleiner Datensatz, den eine Website im Browser ablegt, um ihn wiederzuerkennen.
+what-others-know|advertising ID|Werbe-ID|A number of a phone that lets advertising networks connect what somebody does in different apps.|Nummer eines Telefons, mit der Werbenetze das Verhalten in verschiedenen Apps zusammenführen.
+what-others-know|right of access|Auskunft|The right to learn from a company which data it has stored about you.|Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat.
+what-others-know|content blocker|Inhaltsblocker|A browser extension that does not even let ads and trackers load.|Erweiterung für den Browser, die Werbung und Verfolger gar nicht erst laden lässt.
+it-happened|chargeback|Rückbuchung|A procedure by which a bank takes back a card payment.|Verfahren, mit dem eine Bank eine Kartenzahlung wieder zurückholt.
+it-happened|mail forwarding|Mail-Weiterleitung|A mailbox setting that sends every incoming mail on to another address as well.|Einstellung im Postfach, die jede eingehende Mail an eine andere Adresse mitschickt.
+it-happened|identity theft|Identitätsdiebstahl|Somebody uses another person's data to pose as them, for example to order things.|Jemand gibt sich mit fremden Daten als eine andere Person aus, etwa um zu bestellen.
+it-happened|emergency card|Notfallkarte|A sheet of paper with the first steps and phone numbers for an emergency.|Ein Blatt Papier mit den ersten Schritten und Telefonnummern für den Ernstfall.
+one-password|data breach|Datenleck|Data of a service that was stolen or published by mistake, often with mail addresses and passwords.|Gestohlene oder versehentlich veröffentlichte Daten eines Dienstes, oft mit Mailadressen und Passwörtern.
+one-password|password manager|Passwortmanager|A program that creates passwords, stores them encrypted and enters them on the right site.|Programm, das Passwörter erzeugt, verschlüsselt aufbewahrt und auf der richtigen Seite einträgt.
+one-password|master password|Masterpasswort|The one password that opens the password manager.|Das eine Passwort, das den Passwortmanager öffnet.
+one-password|two-factor authentication|Zwei-Faktor-Anmeldung|Signing in with two different proofs, mostly a password and a phone.|Anmeldung mit zwei verschiedenen Nachweisen, meist Passwort und Telefon.
+one-password|recovery code|Ersatzcode|A code on paper that works once and helps when the second proof is lost.|Einmal gültiger Code auf Papier, der hilft, wenn der zweite Nachweis verloren ist.
+one-password|passkey|Passkey|A key in the phone, in the computer or on a security key that replaces the password and works only on the real site.|Schlüssel im Telefon, im Rechner oder auf einem Sicherheitsschlüssel, der das Passwort ersetzt und nur auf der echten Seite funktioniert.
+urgent-mail|phishing|Phishing|A message or website that poses as somebody familiar to get hold of login data or money.|Nachricht oder Website, die sich als vertraute Stelle ausgibt, um an Zugangsdaten oder Geld zu kommen.
+urgent-mail|shock call|Schockanruf|A call with an invented emergency that pushes the person called into a quick payment.|Anruf mit einer erfundenen Notlage, der die angerufene Person zu einer schnellen Zahlung drängt.
+urgent-mail|code word|Codewort|An agreed word by which people who trust each other recognize one another on the phone.|Vereinbartes Wort, an dem sich Vertraute am Telefon erkennen.
+urgent-mail|card blocking hotline|Sperr-Notruf|The German phone number 116 116, where cards and online banking can be blocked.|Telefonnummer 116 116, unter der sich Karten und Onlinebanking sperren lassen.
+pinboard|router|Router|A device that connects one network to another, at home the apartment to the internet.|Gerät, das ein Netz mit einem anderen verbindet, zu Hause die Wohnung mit dem Internet.
+pinboard|Wi-Fi|WLAN|A wireless network that connects devices without a cable.|Funknetz, über das sich Geräte ohne Kabel verbinden.
+pinboard|home network|Heimnetz|The network for the devices of the people who live in a home.|Netz für die Geräte der Menschen, die in einer Wohnung leben.
+pinboard|guest network|Gastnetz|A network of its own for visitors that leads only to the internet.|Eigenes Netz für Besucher, das nur ins Internet führt.
 risks|security objective|Schutzziel|Property that data or systems should have, above all confidentiality, integrity and availability.|Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit.
 risks|confidentiality|Vertraulichkeit|Only people who are allowed to can read the information.|Nur Berechtigte können Informationen lesen.
 risks|integrity|Integrität|Data is complete and unchanged, or a change is noticed.|Daten sind vollständig und unverändert, oder eine Änderung fällt auf.|en

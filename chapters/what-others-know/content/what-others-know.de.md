@@ -266,3 +266,5 @@ Wie ein Büro mit den Daten anderer Leute umgehen muss, steht in Kapitel @data-p
 15. BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
 16. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
 17. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
+
+<!-- translated from 864c495008f8eb59125c2012c25a2b42d60db28d -->
