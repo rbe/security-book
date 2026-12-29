@@ -33,17 +33,17 @@ pinboard|router|Router||Gerät, das ein Netz mit einem anderen verbindet, zu Hau
 pinboard|Wi-Fi|WLAN||Funknetz, über das sich Geräte ohne Kabel verbinden.
 pinboard|home network|Heimnetz||Netz für die Geräte der Menschen, die in einer Wohnung leben.
 pinboard|guest network|Gastnetz||Eigenes Netz für Besucher, das nur ins Internet führt.
-risks|security objective|Schutzziel||Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit.
-risks|confidentiality|Vertraulichkeit||Nur Berechtigte können Informationen lesen.
-risks|integrity|Integrität||Daten sind vollständig und unverändert, oder eine Änderung fällt auf.|en
-risks|availability|Verfügbarkeit||Daten und Dienste sind nutzbar, wenn sie gebraucht werden.|en
-risks|authenticity|Authentizität||Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt.
-risks|threat|Bedrohung||Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler.|en
-risks|vulnerability|Schwachstelle||Eine Lücke, durch die eine Bedrohung wirksam werden kann.
-risks|risk|Risiko||Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe.|both
-risks|residual risk|Restrisiko||Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird.
-risks|threat model|Bedrohungsmodell||Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?.
-risks|defense in depth|Gestaffelte Verteidigung||Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt.
+risks|security objective|Schutzziel|Property that data or systems should have, above all confidentiality, integrity and availability.|Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit.
+risks|confidentiality|Vertraulichkeit|Only people who are allowed to can read the information.|Nur Berechtigte können Informationen lesen.
+risks|integrity|Integrität|Data is complete and unchanged, or a change is noticed.|Daten sind vollständig und unverändert, oder eine Änderung fällt auf.|en
+risks|availability|Verfügbarkeit|Data and services can be used when they are needed.|Daten und Dienste sind nutzbar, wenn sie gebraucht werden.|en
+risks|authenticity|Authentizität|A person, a device or a message really is what it claims to be.|Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt.
+risks|threat|Bedrohung|Something that could do damage, such as a burglar, a fire or a mistake.|Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler.|en
+risks|vulnerability|Schwachstelle|A gap through which a threat can take effect.|Eine Lücke, durch die eine Bedrohung wirksam werden kann.
+risks|risk|Risiko|Combination of how likely something is and how great the damage would be.|Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe.|both
+risks|residual risk|Restrisiko|What is left after all measures and is carried knowingly.|Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird.
+risks|threat model|Bedrohungsmodell|Ordered answer to the questions: what do we protect, from whom, and what can go wrong?|Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?.
+risks|defense in depth|Gestaffelte Verteidigung|Several independent layers of protection, so that the failure of a single one is not enough.|Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt.
 permission|permission to test|Testerlaubnis||Schriftliche Zustimmung des Berechtigten zu einer Sicherheitsprüfung, mit Umfang und Zeitraum.
 permission|scope|Testumfang||Festlegung, welche Systeme und Methoden zu einer Prüfung gehören und welche nicht.|en
 lab|isolated lab|Isoliertes Labor||Testumgebung ohne Verbindung zum produktiven Netz und zum Internet.
@@ -145,7 +145,7 @@ host-firewalls|firewall profile|Profil||Satz von Regeln, der je nach verbundenem
 host-firewalls|Group Policy|Gruppenrichtlinie||Vorgabe, die ein Domänencontroller an Windows-Rechner verteilt.
 host-firewalls|lateral movement|Laterale Bewegung||Ein Angreifer arbeitet sich von einem übernommenen Rechner zum nächsten vor.
 university-network|VLAN (virtual LAN)|VLAN||Logisch getrenntes Netz auf gemeinsamer Hardware.
-risks|protection requirement|Schutzbedarf||Einstufung, wie schwer eine Verletzung der Schutzziele wöge.
+risks|protection requirement|Schutzbedarf|Rating of how bad a violation of the security objectives would be.|Einstufung, wie schwer eine Verletzung der Schutzziele wöge.
 university-network|jump host|Sprungrechner||Einziger, streng gesicherter Weg in die Technikverwaltung.
 university-network|reverse proxy|Vorgeschalteter Webproxy||Nimmt Webanfragen an und reicht sie an interne Anwendungen weiter.
 university-network|Science DMZ|Science DMZ||Eigener Bereich für sehr große Forschungsdaten mit wenigen, bekannten Gegenstellen.
@@ -223,8 +223,8 @@ requirements|NIS-2 (NIS 2 Directive)|NIS-2||EU-Richtlinie zur Cybersicherheit wi
 requirements|IT-Grundschutz|IT-Grundschutz||Bisherige Methode des BSI mit Kompendium und Bausteinen. Seit Oktober 2026 schrittweise durch Grundschutz++ abgelöst.
 permission|IS penetration test|IS-Penetrationstest||Beauftragte Sicherheitsprüfung von IT-Systemen durch Fachleute nach dem Leitfaden des BSI.
 owasp|IS web check|IS-Webcheck||Sicherheitsprüfung einer Webanwendung über das Internet nach dem Leitfaden des BSI.
-risks|protection class|Schutzklasse||Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind.
-risks|security level|Sicherheitsstufe||Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein.
+risks|protection class|Schutzklasse|Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed.|Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind.
+risks|security level|Sicherheitsstufe|Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be.|Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein.
 requirements|Grundschutz++|Grundschutz++||Methode des BSI für Informationssicherheit (BSI-Standard 300-1) mit einem maschinenlesbaren Katalog von Anforderungen.
 data-protection|data protection|Datenschutz||Schutz der Menschen vor den Folgen, die der Umgang mit ihren Daten haben kann.
 data-protection|personal data|Personenbezogene Daten||Alle Informationen, die sich auf eine bestimmte oder bestimmbare Person beziehen.

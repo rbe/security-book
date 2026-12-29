@@ -41,7 +41,7 @@ function Works([string]$Text, [scriptblock]$Command) {
 # Commands TEXT: what is typed in the one code block of the chapter that contains this text
 function Commands([string]$Text) {
     $source = Get-Content -Raw -Encoding utf8 $Chapter
-    $blocks = @([regex]::Matches($source, '(?ms)^```\w*\r?\n(.*?)^```') | ForEach-Object { $_.Groups[1].Value } |
+    $blocks = @([regex]::Matches($source, '(?ms)^```[^\r\n]*\r?\n(.*?)^```') | ForEach-Object { $_.Groups[1].Value } |
         Where-Object { $_.Contains($Text) })
     if ($blocks.Count -ne 1) { Write-Result "one code block contains: $Text" $false "found: $($blocks.Count)"; return '' }
     $more = $false

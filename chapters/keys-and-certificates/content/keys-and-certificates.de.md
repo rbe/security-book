@@ -18,7 +18,7 @@ An einem einzigen Morgen hat Jonas beide Arten von Ärger kennengelernt: einen S
 
 In Kapitel @lab hast du beim Herunterladen von OpenBSD nur die Prüfsumme verglichen. Sie stammt aus derselben Quelle wie die Datei. OpenBSD veröffentlicht zusätzlich eine *signierte* Liste der Prüfsummen und den öffentlichen Schlüssel dazu. Hol die Prüfung jetzt auf dem Proxmox-Host nach, im Ordner mit der heruntergeladenen Datei:
 
-```console
+```console {on="Proxmox VE"}
 # apt install signify-openbsd
 # wget https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256.sig
 # wget https://cdn.openbsd.org/pub/OpenBSD/8.0/openbsd-80-base.pub
@@ -37,7 +37,7 @@ Eine Frage ist damit noch offen: Woher weißt du, dass der *Schlüssel* echt ist
 
 Beim ersten Verbinden fragt SSH, ob du den Schlüssel des Servers kennst:
 
-```text
+```text {on="admin, Debian 13, SSH"}
 The authenticity of host '10.10.10.1 (10.10.10.1)' can't be established.
 ED25519 key fingerprint is SHA256:...
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
@@ -45,7 +45,7 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 Fast alle tippen hier gedankenlos „yes“. Dabei ist es der einzige Moment, in dem ein Angreifer in der Mitte auffallen kann. Zeige den Fingerabdruck stattdessen direkt auf dem Server an, also an dessen Konsole:
 
-```console
+```console {on="OpenBSD 8.0"}
 # ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
@@ -61,7 +61,7 @@ Ein **SSH-Schlüssel** (SSH key) hat keine von beiden. Der private Schlüssel ve
 
 **Schritt 1: Schlüssel erzeugen**, als normaler Benutzer auf `admin`:
 
-```console
+```console {on="admin, Debian 13, SSH"}
 $ ssh-keygen -t ed25519 -C "jonas@admin"
 Generating public/private ed25519 key pair.
 Enter passphrase (empty for no passphrase):
@@ -71,7 +71,7 @@ Vergib eine Passphrase. Sie schützt den Schlüssel, falls dein Rechner gestohle
 
 **Schritt 2: Öffentlichen Schlüssel auf den Server bringen.** Ziel ist `fw`, Benutzer ist der, den du bei der Installation angelegt hast:
 
-```console
+```console {on="admin, Debian 13, SSH"}
 $ ssh-copy-id -i ~/.ssh/id_ed25519.pub jonas@10.10.10.1
 ```
 
@@ -79,13 +79,13 @@ Der Befehl hängt den Schlüssel an die Datei `~/.ssh/authorized_keys` auf dem S
 
 **Schritt 3: Testen.** Melde dich neu an. SSH fragt jetzt nach der *Passphrase des Schlüssels*, nicht mehr nach dem Passwort des Servers:
 
-```console
+```console {on="admin, Debian 13, SSH"}
 $ ssh jonas@10.10.10.1
 ```
 
 **Schritt 4: Passwörter abschalten.** Erst wenn Schritt 3 funktioniert! Ändere als `root` auf dem Server die Datei `/etc/ssh/sshd_config`:
 
-```text
+```text {on="fw, OpenBSD 8.0"}
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 PermitRootLogin no
@@ -93,7 +93,7 @@ PermitRootLogin no
 
 Lass die zweite Zeile nicht weg. Ohne sie kann auf manchen Systemen über einen anderen Weg weiterhin nach dem Passwort gefragt werden. Prüfe die Datei auf Tippfehler, bevor du den Dienst neu startest:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # sshd -t
 # rcctl restart sshd
 ```
@@ -118,7 +118,7 @@ Für öffentlich erreichbare Websites stellt zum Beispiel Let's Encrypt kostenlo
 
 Programme bieten Schalter an, um die Prüfung abzustellen, bei `curl` etwa `-k`. Im Labor ist das in Ordnung. In einem Skript, das im Alltag läuft, macht dieser eine Buchstabe die ganze Verschlüsselung gegenüber einem Angreifer in der Mitte wertlos. Der richtige Weg ist, dem Programm das passende Zertifikat ausdrücklich zu nennen:
 
-```console
+```console {on="admin, Debian 13"}
 $ curl --cacert lab-certificate.pem https://web.lab.example/
 ```
 
@@ -142,14 +142,14 @@ Gut geeignet ist das Verfahren, wo du beide Enden verwaltest: Verwaltungsoberfl�
 
 **Der Server.** In nginx genügen zwei Zeilen im `server`-Block:
 
-```text
+```text {on="web, Debian 13, nginx"}
 ssl_client_certificate /etc/nginx/lab-ca.pem;
 ssl_verify_client      on;
 ```
 
 Der Webserver von OpenBSD kann es ebenfalls. In `/etc/httpd.conf` steht im Abschnitt `tls` [1]:
 
-```text
+```text {on="OpenBSD 8.0, httpd"}
 tls {
     certificate "/etc/ssl/web.crt"
     key         "/etc/ssl/private/web.key"
@@ -183,7 +183,7 @@ Client-Zertifikate gibt es auch für Programme. Das Planungsbüro hat einen klei
 
 Die dritte Zeile ist der verbreitete Fehler. Das Zertifikat sagt, *wer* anruft (Authentisierung, authentication). Ob er *darf*, ist eine zweite Frage (Autorisierung, authorization), und `ssl_verify_client on` stellt sie nicht. In nginx beantwortet sie eine kurze Liste [6]:
 
-```text
+```text {on="web, Debian 13, nginx"}
 map $ssl_client_s_dn $allowed {
     default            0;
     "CN=accounting"   1;
@@ -192,7 +192,7 @@ map $ssl_client_s_dn $allowed {
 
 Im `server`-Block steht dann unter `ssl_verify_client on;`:
 
-```text
+```text {on="web, Debian 13, nginx"}
 if ($allowed = 0) { return 403; }
 ```
 
@@ -235,7 +235,7 @@ Ein YubiKey der Serie 5 enthält mehrere voneinander getrennte Anwendungen, jede
 
 Ändere die voreingestellten PINs, bevor du eine Funktion benutzt. Das Programm `ykman` erledigt das:
 
-```console
+```console {on="Debian 13, YubiKey"}
 $ ykman info
 $ ykman fido access change-pin
 $ ykman piv access change-pin
@@ -252,7 +252,7 @@ Nach acht falschen Versuchen sperrt sich die FIDO2-Anwendung. Dann hilft nur ein
 
 OpenSSH unterstützt FIDO2 seit Version 8.2, die PIN-Abfrage im folgenden Beispiel seit 8.4 [3]. Du erzeugst einen Schlüssel mit der Endung `-sk`:
 
-```console
+```console {on="admin, Debian 13, YubiKey"}
 $ ssh-keygen -t ed25519-sk -O verify-required -C "jonas@yubikey-1"
 $ ssh-copy-id -i ~/.ssh/id_ed25519_sk.pub jonas@10.10.10.1
 ```
@@ -261,7 +261,7 @@ $ ssh-copy-id -i ~/.ssh/id_ed25519_sk.pub jonas@10.10.10.1
 
 Der Server kann beides erzwingen. Trage dazu in `/etc/ssh/sshd_config` ein:
 
-```text
+```text {on="fw, OpenBSD 8.0, SSH"}
 PubkeyAuthOptions verify-required
 ```
 
@@ -275,7 +275,7 @@ Mit `gpg --edit-key jonas@office.example` und dem Befehl `keytocard` verschiebst
 
 Anders als FIDO2 verlangt die OpenPGP-Anwendung ab Werk keine Berührung [4]. Solange das Gerät steckt und die PIN eingegeben ist, könnte ein Schadprogramm es unbemerkt benutzen. Schalte die Berührung für Signatur und Entschlüsselung ein:
 
-```console
+```console {on="Debian 13, YubiKey"}
 $ ykman openpgp keys set-touch sig on
 $ ykman openpgp keys set-touch enc on
 ```
@@ -293,7 +293,7 @@ Der dritte Eintrag aus der Geschichte am Anfang wäre in einer Liste sofort aufg
 
 In die Liste kommen Namen und Orte, nie die privaten Schlüssel selbst. Die Spalte *Gilt bis* gehört zusätzlich in einen Kalender, den mehr als eine Person liest. Das Ablaufdatum einer Datei zeigt `openssl`:
 
-```console
+```console {on="Debian 13, OpenSSL"}
 $ openssl x509 -noout -enddate -in certificate.pem
 ```
 
@@ -313,7 +313,7 @@ Nachweis 1 ist die Gegenprobe. Ohne ihn wüsstest du bei Nachweis 2 nur, dass *n
 
 **Teil B: Zertifikat erzeugen und prüfen (20 Minuten).** Erzeuge auf `web` ein eigenes Zertifikat und starte damit einen kleinen Testserver:
 
-```console
+```console {on="web, Debian 13, OpenSSL"}
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 \
     -subj /CN=web.lab.example \
     -addext "subjectAltName=DNS:web.lab.example,IP:10.10.30.10" \
@@ -323,7 +323,7 @@ $ openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www
 
 Öffne auf `web` ein zweites Fenster und trage `10.10.30.10 web.lab.example` in `/etc/hosts` ein. Rufe die Seite dreimal auf und erkläre die Unterschiede:
 
-```console
+```console {on="admin, Debian 13"}
 $ curl https://web.lab.example:8443/
 $ curl --cacert certificate.pem https://web.lab.example:8443/
 $ curl --cacert certificate.pem https://localhost:8443/
@@ -331,7 +331,7 @@ $ curl --cacert certificate.pem https://localhost:8443/
 
 **Teil C: Beide Seiten weisen sich aus (30 Minuten).** Du baust auf `web` eine kleine Zertifizierungsstelle und stellst Jonas ein Client-Zertifikat aus:
 
-```console
+```console {on="web, Debian 13, OpenSSL"}
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 365 \
     -subj /CN=Lab-CA -keyout ca.key -out ca.pem
 $ openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
@@ -345,14 +345,14 @@ Der zweite Befehl erzeugt einen *Antrag* (`.csr`), der vierte unterschreibt ihn.
 
 Starte den Testserver aus Teil B neu, diesmal mit Pflicht zum Client-Zertifikat:
 
-```console
+```console {on="web, Debian 13, OpenSSL"}
 $ openssl s_server -accept 8443 -key key.pem -cert certificate.pem \
     -CAfile ca.pem -Verify 1 -verify_return_error -www
 ```
 
 Erzeuge als Fälschung noch ein selbst signiertes Zertifikat, das ebenfalls auf `jonas` lautet, und rufe die Seite dreimal auf:
 
-```console
+```console {on="web, Debian 13, OpenSSL"}
 $ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 \
     -subj /CN=jonas -keyout forged.key -out forged.pem
 $ curl --cacert certificate.pem https://web.lab.example:8443/
@@ -362,7 +362,7 @@ $ curl --cacert certificate.pem --cert forged.pem --key forged.key https://web.l
 
 **Teil D: Ausweisen und dürfen (45 Minuten).** Stelle auf `web` mit den Befehlen aus Teil C zwei weitere Client-Zertifikate aus, für `accounting` und `webshop`. Lege eine Datei `ca.cnf` an, mit der die Zertifizierungsstelle eine Sperrliste führt:
 
-```text
+```text {on="web, Debian 13, OpenSSL" file="ca.cnf"}
 [ca]
 default_ca = lab
 [lab]
@@ -374,14 +374,14 @@ default_md       = sha256
 default_crl_days = 30
 ```
 
-```console
+```console {on="web, Debian 13, OpenSSL"}
 $ touch index.txt && echo 01 > crlnumber
 $ openssl ca -config ca.cnf -gencrl -out ca.crl
 ```
 
 Kopiere `certificate.pem`, `key.pem`, `ca.pem` und `ca.crl` nach `/etc/nginx/lab/` und schreibe `/etc/nginx/conf.d/pdf.conf`. Die Datei beginnt mit dem Block `map` aus Abschnitt @which-service-may-call-which. Danach folgt:
 
-```text
+```text {on="web, Debian 13, nginx"}
 server {
     listen 10.10.30.10:8444 ssl;
     ssl_certificate        /etc/nginx/lab/certificate.pem;
@@ -396,7 +396,7 @@ server {
 
 Prüfe mit `nginx -t` und starte mit `systemctl start nginx`. Rufe den Dienst dreimal auf: ohne Zertifikat, als `webshop` und als `accounting`. Entferne dann das `#` vor der Zeile mit `if`, lade neu und wiederhole alle drei Aufrufe. Notiere sechs Ergebnisse. Zum Schluss sperrst du das Zertifikat der Buchhaltung und erneuerst die Liste:
 
-```console
+```console {on="web, Debian 13, OpenSSL"}
 $ openssl ca -config ca.cnf -revoke accounting.pem
 $ openssl ca -config ca.cnf -gencrl -out ca.crl
 ```

@@ -42,13 +42,13 @@ Der Juice Shop aus Kapitel @owasp spielt die Anwendung, die niemand ändern kann
 
 Erzeuge sie aus der Vorlage und lade alles, solange sie noch an `vmbr0` hängt:
 
-```console
+```console {on="Proxmox VE"}
 # qm clone 900 232 --name proxy --full
 # qm set 232 --memory 4096
 # qm start 232
 ```
 
-```console
+```console {on="proxy, Debian 13"}
 proxy# apt update
 proxy# apt install apache2-utils clamav-daemon clamdscan \
     squid-openssl c-icap libc-icap-mod-virus-scan
@@ -72,7 +72,7 @@ Beginne wie immer in der Matrix:
 
 In `/etc/pf.conf` auf `fw` kommen sie vor `pass out inet`. Hast du das Makro `admin` schon aus Kapitel @monitoring, lass die erste Zeile weg:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 admin = "10.10.10.10"
 proxy = "10.10.30.20"
 
@@ -84,7 +84,7 @@ pass in on $lan inet proto tcp from $admin to $proxy port 22         # (18)
 
 Trag auf `proxy`, `office` und `admin` in `/etc/hosts` ein:
 
-```text
+```text {on="proxy, Debian 13"}
 10.10.30.20 shop.lab.example login.lab.example
 ```
 
@@ -92,7 +92,7 @@ Trag auf `proxy`, `office` und `admin` in `/etc/hosts` ein:
 
 Auf `proxy` genügt eine kleine Zertifizierungsstelle, wie du sie aus Kapitel @keys-and-certificates kennst:
 
-```sh
+```sh {on="proxy, Debian 13, nginx"}
 mkdir -p /etc/nginx/lab && cd /etc/nginx/lab
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 365 \
     -subj "/CN=Lab CA" -keyout ca.key -out ca.pem
@@ -109,7 +109,7 @@ Kopiere `ca.pem` nach `office` und importiere sie in Firefox unter „Zertifikat
 
 Diese Datei ist der wichtigste Teil des ganzen Aufbaus. Lege sie als `/etc/nginx/lab/headers.conf` an:
 
-```text
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/lab/headers.conf"}
 # Everything the application believes is set here, never passed on.
 proxy_set_header Host              $host;
 proxy_set_header X-Real-IP         $remote_addr;
@@ -125,7 +125,7 @@ proxy_set_header X-User            $user;
 
 Die Datei `/etc/nginx/conf.d/shop.conf`:
 
-```text
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
 limit_req_zone $binary_remote_addr zone=pages:10m    rate=10r/s;
 limit_req_zone $binary_remote_addr zone=login:10m rate=1r/s;
 limit_req_status 429;
@@ -193,7 +193,7 @@ Hinter `127.0.0.1` stehen die vier Helfer, die in den nächsten Abschnitten dazu
 
 Noch erreicht das ganze LAN den Juice Shop direkt auf Port 3000. Auf `web` bekommt deshalb `/etc/nftables.conf` das Regelwerk aus Abschnitt @the-host-firewall-on-servers. Hinter der Zeile für SSH ergänzt du:
 
-```text
+```text {on="web, Debian 13, nftables"}
     ip saddr 10.10.30.20 tcp dport { 443, 3000 } accept
 ```
 
@@ -240,7 +240,7 @@ Das passende Modul von nginx gehört zur kostenpflichtigen Ausgabe [5]. Mit der 
 
 Lege als normaler Benutzer auf `proxy` die Datei `dex.yaml` an:
 
-```yaml
+```yaml {on="proxy, Debian 13, Podman" file="dex.yaml"}
 issuer: https://login.lab.example
 storage:
   type: memory
@@ -263,7 +263,7 @@ staticPasswords:
 
 Und `oauth2-proxy.cfg`:
 
-```text
+```text {on="proxy, Debian 13, Podman" file="oauth2-proxy.cfg"}
 provider = "oidc"
 oidc_issuer_url = "https://login.lab.example"
 provider_ca_files = ["/etc/lab/ca.pem"]
@@ -287,7 +287,7 @@ cookie_expire = "8h"
 
 Setze für `SECRET_1` und `SECRET_2` je eine eigene Ausgabe von `openssl rand -hex 16` ein, `SECRET_1` in beiden Dateien gleich. Den `HASH` macht dir `htpasswd -BnC 12 mira`, übernimm alles hinter `mira:`. Dann starte beide. Die Dateien enthalten Geheimnisse und wandern deshalb als Secret hinein:
 
-```sh
+```sh {on="proxy, Debian 13, Podman"}
 podman secret create dex dex.yaml
 podman secret create oauth oauth2-proxy.cfg
 podman run -d --name dex -p 127.0.0.1:5556:5556 --cap-drop=all \
@@ -312,7 +312,7 @@ Der Proxy weiß jetzt, *wer* da ist. Ob Mira den Warenkorb Nummer 1 sehen darf, 
 
 pf entscheidet nach Adresse und Port. Port 443 ist offen, damit ist seine Arbeit getan. Eine **Web Application Firewall** (WAF) liest die Anfrage selbst. Sie besteht aus zwei Teilen: einer Maschine, die Anfragen zerlegt, und einem Regelwerk, das Angriffe beschreibt. Das verbreitete freie Regelwerk ist das **CRS** (Core Rule Set) von OWASP. Für neue Installationen empfiehlt das Projekt die Maschine Coraza [7]. Beides gibt es fertig als Container:
 
-```sh
+```sh {on="proxy, Debian 13, Coraza"}
 mkdir -p exceptions
 podman run -d --name waf -p 127.0.0.1:8080:8080 -e BACKEND=10.10.30.10:3000 \
     -e CORAZA_RULE_ENGINE=DetectionOnly -v ./exceptions:/opt/coraza/config.d:ro \
@@ -336,7 +336,7 @@ Die letzte Zeile ist die Szene aus Kapitel @owasp. Die Nummer ist gültig, nur d
 1. **Beobachten,** einige Wochen lang.
 2. **Fehlalarme** (false positives) durchsehen. Die Suche nach `1 or 2 = 3` hielt das CRS für einen Angriff. Eine Ausnahme ist so eng wie möglich: *eine* Regel, *ein* Feld, *eine* Adresse. Die Nummer der Regel steht in `podman logs waf` hinter `id`. Lege `exceptions/search.conf` an und starte den Container neu:
 
-   ```text
+   ```text {on="proxy, Debian 13, Coraza" file="exceptions/search.conf"}
    SecRule REQUEST_FILENAME "@streq /rest/products/search" \
        "id:100001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=RULE_NUMBER;ARGS:q"
    ```
@@ -359,14 +359,14 @@ Bewerbungen, Belege, Baupläne: Viele Anwendungen nehmen Dateien an. Der IT-Grun
 
 „OK“ heißt also auch „konnte nicht hineinsehen“. In `/etc/clamav/clamd.conf` änderst du das. `AlertEncrypted` und `AlertExceedsMax` fehlen dort, hänge sie an:
 
-```text
+```text {on="proxy, Debian 13, ClamAV"}
 AlertEncrypted true
 AlertExceedsMax true
 ```
 
 Eine eigene Erkennungsregel ist eine einzige Zeile. Sie zeigt gut, wie ein Scanner arbeitet: Er vergleicht mit einer Liste. Was nicht darauf steht, findet er nicht.
 
-```sh
+```sh {on="proxy, Debian 13, ClamAV"}
 echo "Receipt-Test:0:*:$(printf LAB-TEST-FILE | od -An -tx1 | tr -d ' \n')" > /var/lib/clamav/lab.ndb
 systemctl restart clamav-daemon
 ```
@@ -375,7 +375,7 @@ systemctl restart clamav-daemon
 
 Der Juice Shop lässt sich nicht ändern. Belege nimmt deshalb ein eigenes kleines Programm an. Es setzt die Regeln aus Abschnitt @the-server-as-a-messenger-ssrf-and-paths um: Größe begrenzen, die Art am Inhalt erkennen, prüfen lassen, unter neuem Namen und außerhalb des Webverzeichnisses ablegen.
 
-```python
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
 #!/usr/bin/env python3
 """Receives documents from strangers: checks size and type, scans, stores under a new name."""
 import os, secrets, subprocess, tempfile
@@ -426,7 +426,7 @@ Wenn der Scanner nicht antwortet, sagt das Programm 503 und speichert nichts. Da
 
 Als Dienst bekommt es einen eigenen Benutzer und einen Zaun wie in Kapitel @confining-services, `/etc/systemd/system/intake.service`:
 
-```text
+```text {on="proxy, Debian 13" file="/etc/systemd/system/intake.service"}
 [Service]
 User=receipts
 ExecStart=/usr/bin/python3 /usr/local/bin/intake.py
@@ -441,7 +441,7 @@ CapabilityBoundingSet=
 WantedBy=multi-user.target
 ```
 
-```sh
+```sh {on="proxy, Debian 13"}
 useradd --system --shell /usr/sbin/nologin receipts
 install -d -o receipts -m 750 /srv/receipts
 systemctl daemon-reload
@@ -486,7 +486,7 @@ Der Proxy liest mit, was Menschen tun: Suchanfragen, Nachrichten, Arzttermine. D
 
 Du brauchst eine zweite Zertifizierungsstelle, nur für diesen Zweck. Ihr Schlüssel ist das Gefährlichste, was dieses Kapitel erzeugt: Wer ihn hat, kann sich gegenüber jedem Rechner im Büro als jede Website ausgeben.
 
-```sh
+```sh {on="proxy, Debian 13, Squid"}
 openssl req -x509 -newkey rsa:3072 -nodes -days 365 -subj "/CN=Inspection proxy of the office" \
     -addext basicConstraints=critical,CA:TRUE,pathlen:0 \
     -addext keyUsage=critical,keyCertSign,cRLSign \
@@ -502,7 +502,7 @@ chown -R proxy: /var/spool/squid/ssl_db
 
 `/etc/squid/squid.conf` ersetzt du ganz:
 
-```text
+```text {on="proxy, Debian 13, Squid" file="/etc/squid/squid.conf"}
 http_port 10.10.30.20:3128 ssl-bump tls-cert=/etc/squid/inspect.pem generate-host-certificates=on
 sslcrtd_program /usr/lib/squid/security_file_certgen -s /var/spool/squid/ssl_db -M 4MB
 tls_outgoing_options cafile=/etc/ssl/certs/ca-certificates.crt
@@ -527,7 +527,7 @@ Die drei Zeilen mit `ssl_bump` entscheiden alles [13]. `peek` schaut nur nach, w
 
 Squid spricht mit dem Virenscanner über **ICAP** (Internet Content Adaptation Protocol). Dazwischen sitzt `c-icap`, das drei Zeilen braucht:
 
-```sh
+```sh {on="proxy, Debian 13, c-icap"}
 printf 'Include clamd_mod.conf\nInclude virus_scan.conf\n' >> /etc/c-icap/c-icap.conf
 echo 'virus_scan.DefaultEngine clamd' >> /etc/c-icap/virus_scan.conf
 sed -i 's/^START=no/START=yes/' /etc/default/c-icap
@@ -557,7 +557,7 @@ Lege vorher einen Sicherungspunkt von `web` und `fw` an. Führe die Schritte 1 b
 
 **Teil B: Die Anmeldung (60 Minuten).** Öffne `https://shop.lab.example` im Browser und melde dich als Mira an. Sieh in den Entwicklerwerkzeugen das Cookie `__Host-login` an. Welche Kennzeichen aus Kapitel @untrusted-input trägt es? Rufe dann `https://shop.lab.example/receipts/` auf. Kopiere das Cookie nach `admin` und versuche, die Chefin zu sein:
 
-```console
+```console {on="admin, Debian 13"}
 $ curl --cacert ca.pem -b '__Host-login=...' \
     -H 'X-User: boss@lab.example' https://shop.lab.example/receipts/
 ```
@@ -566,7 +566,7 @@ $ curl --cacert ca.pem -b '__Host-login=...' \
 
 **Teil D: Dateien (30 Minuten).** Bau zwei Dateien und schick sie hinauf:
 
-```console
+```console {on="admin, Debian 13"}
 $ printf '%%PDF-1.4\nharmless\n' > good.pdf
 $ printf '%%PDF-1.4\nLAB-TEST-FILE\n' > bad.pdf
 $ curl --cacert ca.pem -b '__Host-login=...' --data-binary @bad.pdf \
@@ -577,7 +577,7 @@ Benenne dann ein Programm in `prog.pdf` um. Halte zuletzt den Scanner an, mit `s
 
 **Teil E: Den Weg hinaus öffnen (60 Minuten).** nginx auf `web` spielt das Internet. Lege dort zwei Seiten `store.example` und `bank.example` auf Port 443 an, mit Zertifikaten der Lab CA, und lege `bad.pdf` dazu. Auf `proxy` brauchen beide einen Eintrag in `/etc/hosts`, und die Lab CA muss dort in `/usr/local/share/ca-certificates/` liegen (danach `update-ca-certificates`). Prüfe von `admin` aus:
 
-```console
+```console {on="admin, Debian 13"}
 $ curl -v -x http://10.10.30.20:3128 --cacert inspect-ca.pem https://store.example/
 $ curl -v -x http://10.10.30.20:3128 --cacert ca.pem https://bank.example/
 ```

@@ -51,7 +51,7 @@ Wer eine Regelsammlung gedankenlos von einem System auf ein anderes überträgt,
 
 Der Paketfilter steckt im Linux-Kernel. Zum Bedienen genügt das Programm `ufw` (uncomplicated firewall). Es ist auf Ubuntu vorhanden und auf Debian schnell installiert:
 
-```console
+```console {on="Debian 13, ufw"}
 # ufw default deny incoming
 # ufw default allow outgoing
 # ufw allow from 192.168.10.20 to any port 22 proto tcp
@@ -81,7 +81,7 @@ Die Windows-Firewall ist seit Langem eingeschaltet und sperrt eingehende Verbind
 
 Windows unterscheidet drei **Profile** (firewall profiles): *Domäne*, *Privat* und *Öffentlich*. Je nachdem, wie ein Netz eingestuft ist, gelten andere Regeln. Fast jeder hat schon auf die Frage „Soll Ihr PC in diesem Netzwerk gefunden werden?“ geantwortet, ohne zu wissen, dass er damit das Profil wählt.
 
-```console
+```console {on="Windows 11"}
 PS> Get-NetConnectionProfile
 PS> Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, LogBlocked
 ```
@@ -90,7 +90,7 @@ Steht bei `DefaultInboundAction` der Wert `NotConfigured`, ist nichts eigens fes
 
 ### Die Aufgabe lösen
 
-```console
+```console {on="Windows 11"}
 PS> Set-NetFirewallProfile -All -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow
 PS> New-NetFirewallRule -DisplayName "SSH from Jonas" -Direction Inbound `
       -Protocol TCP -LocalPort 22 -RemoteAddress 192.168.10.20 -Action Allow
@@ -98,7 +98,7 @@ PS> New-NetFirewallRule -DisplayName "SSH from Jonas" -Direction Inbound `
 
 Die Parameter erklärt die Dokumentation von Microsoft [2]. Legt der installierte SSH-Dienst eine eigene, weiter gefasste Regel an, ist die neue wirkungslos: Die alte erlaubt SSH weiterhin allen. Suche deshalb nach vorhandenen Erlaubnissen für denselben Port:
 
-```console
+```console {on="Windows 11"}
 PS> Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True |
       Where-Object { ($_ | Get-NetFirewallPortFilter).LocalPort -contains '22' } |
       Select-Object DisplayName, Profile
@@ -109,7 +109,7 @@ Der Reflex, stattdessen eine zusätzliche *Sperrregel* für „alle anderen“ a
 
 ### Protokoll
 
-```console
+```console {on="Windows 11"}
 PS> Set-NetFirewallProfile -All -LogBlocked True
 ```
 
@@ -121,7 +121,7 @@ Arbeitsplätze müssen einander fast nie direkt erreichen. Sperrst du *zwischen*
 
 Im Netz findest du oft noch den älteren Befehl `netsh advfirewall`. Er funktioniert weiterhin:
 
-```console
+```console {on="Windows 11"}
 PS> netsh advfirewall firewall add rule name="SSH from Jonas" dir=in action=allow protocol=TCP localport=22 remoteip=192.168.10.20
 ```
 
@@ -129,7 +129,7 @@ PS> netsh advfirewall firewall add rule name="SSH from Jonas" dir=in action=allo
 
 Die **Application Firewall** (Programmfirewall) von macOS entscheidet nach *Programmen*, nicht nach Ports und Adressen, und nur für eingehende Verbindungen. In den Systemeinstellungen heißt sie „Firewall“. Auf der Kommandozeile bedienst du sie mit `socketfilterfw`:
 
-```console
+```console {on="macOS 26"}
 # FW=/usr/libexec/ApplicationFirewall/socketfilterfw
 # $FW --setglobalstate on
 # $FW --setstealthmode on

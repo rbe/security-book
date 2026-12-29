@@ -30,7 +30,7 @@ Es gibt auch Grenzen. Pakete, die du nachinstallierst, werden nicht so gründlic
 
 pf-Regeln lesen sich fast wie englische Sätze:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in on vio0 inet proto tcp from 10.10.10.0/24 to 10.10.30.10 port 22
 ```
 
@@ -50,7 +50,7 @@ Fast jeder Teil darf fehlen. Dann gilt die Regel für alles: `block all` sperrt 
 
 Hier unterscheidet sich pf von den meisten anderen Firewalls, und hier entstehen die meisten Fehler. pf geht die Regeln von oben nach unten durch und merkt sich die jeweils letzte, die passt. *Diese* entscheidet am Ende. Passt keine, wird das Paket durchgelassen.
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 block all
 pass in on vio0 proto tcp to port 22
 ```
@@ -59,7 +59,7 @@ Ein SSH-Paket passt auf beide Zeilen. Die zweite steht weiter unten, also wird e
 
 Das Wort `quick` bricht diese Suche ab. Passt eine Regel mit `quick`, gilt sie sofort, und der Rest wird nicht mehr gelesen:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 block in quick from <blocked>
 ```
 
@@ -113,7 +113,7 @@ Als Linux für eine Firewall passt **Alpine** am besten neben OpenBSD: klein, mi
 
 **Makros** (macros) geben Dingen einen Namen. Steht eine Adresse an zehn Stellen und ändert sich, änderst du sie einmal:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 lan = "vio0"
 web = "10.10.30.10"
 ```
@@ -122,7 +122,7 @@ Verwendet werden sie mit einem Dollarzeichen: `on $lan`.
 
 **Listen** fassen in geschweiften Klammern mehrere Werte zusammen. pf macht daraus intern mehrere Regeln:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in on $lan inet proto tcp to $web port { 22 3000 }
 ```
 
@@ -130,7 +130,7 @@ Setze in Listen keine verneinten Werte wie `!10.10.10.5`. Weil daraus einzelne R
 
 **Tabellen** (tables) enthalten viele Adressen und lassen sich im laufenden Betrieb ändern, ohne die Regeln neu zu laden:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 table <blocked> persist file "/etc/pf.blocked"
 ```
 
@@ -166,14 +166,14 @@ Jetzt übersetzen wir die Matrix aus Kapitel @planning-firewalls. Melde dich auf
 
 Die **Paketweiterleitung** (IP forwarding) macht aus dem Rechner einen Router. In Kapitel @traffic-analysis hast du sie von Hand geschaltet. Jetzt soll sie einen Neustart überleben:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # echo 'net.inet.ip.forwarding=1' >> /etc/sysctl.conf
 # sysctl net.inet.ip.forwarding=1
 ```
 
 ### Schritt 2: Die alte Datei aufheben
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # cp -p /etc/pf.conf /etc/pf.conf.good
 ```
 
@@ -183,7 +183,7 @@ Diese Kopie ist dein Rückweg. Sie enthält immer das letzte Regelwerk, von dem 
 
 Ersetze den Inhalt von `/etc/pf.conf`:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # /etc/pf.conf on fw
 # Plan: rule matrix from chapter @planning-firewalls, numbers in brackets
 
@@ -231,7 +231,7 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 
 > **Dasselbe mit nftables: das ganze Regelwerk.**
 >
-> ```text
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 > #!/usr/sbin/nft -f
 > flush ruleset
 >
@@ -280,7 +280,7 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 
 Vergleiche Regel 1 mit dieser bequemeren Fassung:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in proto tcp to port 22
 ```
 
@@ -288,32 +288,32 @@ Auch sie macht SSH möglich, aber aus jedem Netz, zu jedem Ziel, über IPv4 und 
 
 ### Schritt 4: Prüfen, ohne zu laden
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -nf /etc/pf.conf
 ```
 
 Keine Ausgabe bedeutet: Die Datei ist fehlerfrei *geschrieben*. Ob sie das Richtige *tut*, weiß `pfctl` nicht. Mit `-v` zeigt der Befehl zusätzlich, was pf aus Makros und Listen gemacht hat:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -vnf /etc/pf.conf
 ```
 
 ### Schritt 5: Laden mit Rettungsleine
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # (sleep 120; pfctl -f /etc/pf.conf.good) &
 # pfctl -f /etc/pf.conf
 ```
 
 Die erste Zeile wartet zwei Minuten und lädt dann das alte Regelwerk zurück. Hast du dich ausgesperrt, musst du nur warten. Öffne jetzt ein **zweites** Fenster und melde dich neu an. Klappt das, brich die Rettungsleine ab:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # kill %1
 ```
 
 Erst wenn auch die Nachweise aus Abschnitt @the-proof stimmen, wird die neue Datei zur guten:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # cp -p /etc/pf.conf /etc/pf.conf.good
 ```
 
@@ -321,7 +321,7 @@ Beim Neustart lädt OpenBSD `/etc/pf.conf` von selbst.
 
 > **Dasselbe mit nftables: prüfen und laden.**
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # nft -c -f /etc/nftables.conf
 > # cp -p /etc/nftables.conf /etc/nftables.good
 > # (sleep 120; nft -f /etc/nftables.good) &
@@ -346,7 +346,7 @@ Die Zähler sind nützlicher, als sie aussehen. Eine Regel, deren Zähler nach d
 
 Hole die Nachweistabelle aus Kapitel @planning-firewalls hervor und arbeite sie ab. Von `admin`:
 
-```console
+```console {on="admin, Debian 13, nmap"}
 # nmap -n -Pn -sS --reason -p 22,3000 10.10.30.10
 # nmap -n -Pn -sS --reason -p 22 10.10.10.1
 # nmap -n -Pn -sS --reason -p 22 10.10.20.10
@@ -382,7 +382,7 @@ Dem Labor fehlt das Internet. Ein Router für ein kleines Büro braucht zusätzl
 
 ### Adressen übersetzen
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 match out on egress inet from !(egress:network) to any nat-to (egress:0)
 ```
 
@@ -390,7 +390,7 @@ match out on egress inet from !(egress:network) to any nat-to (egress:0)
 
 ### Einen Dienst veröffentlichen
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in on egress inet proto tcp to (egress) port { 80 443 } rdr-to $web
 ```
 
@@ -400,7 +400,7 @@ Eine typische Verwirrung: Aus dem *eigenen* Netz funktioniert die öffentliche A
 
 > **Dasselbe mit nftables: übersetzen und veröffentlichen.** In dieselbe Tabelle kommen zwei Ketten, und in `forward` eine Zeile vor die mit `limit`:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >   chain outgoing {
 >     type nat hook postrouting priority srcnat; policy accept;
 >     oifname $outside masquerade
@@ -411,7 +411,7 @@ Eine typische Verwirrung: Aus dem *eigenen* Netz funktioniert die öffentliche A
 >   }
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     iifname $outside ct status dnat accept
 > ```
 >
@@ -421,7 +421,7 @@ Eine typische Verwirrung: Aus dem *eigenen* Netz funktioniert die öffentliche A
 
 Private Adressen haben im Internet nichts zu suchen. Kommen sie von außen, sind sie gefälscht oder falsch konfiguriert:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 table <private> const { 10/8, 172.16/12, 192.168/16, 127/8, 169.254/16 }
 block in quick on egress from <private>
 block return out quick on egress to <private>
@@ -433,7 +433,7 @@ Eine allgemeinere Prüfung bietet `block in quick from urpf-failed`. pf sieht da
 
 > **Dasselbe mit nftables: unmögliche Adressen.**
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >   set private {
 >     type ipv4_addr; flags interval;
 >     elements = { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 169.254.0.0/16 }
@@ -446,14 +446,14 @@ Eine allgemeinere Prüfung bietet `block in quick from urpf-failed`. pf sieht da
 
 Beide Dienste gehören zu OpenBSD. `dhcpd` verteilt Adressen, `unbound` beantwortet DNS-Anfragen:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # rcctl enable dhcpd unbound
 # rcctl set dhcpd flags vio0
 ```
 
 Ein Eintrag in `/etc/dhcpd.conf`:
 
-```text
+```text {on="fw, OpenBSD 8.0" file="/etc/dhcpd.conf"}
 subnet 10.10.10.0 netmask 255.255.255.0 {
         option routers 10.10.10.1;
         option domain-name-servers 10.10.10.1;
@@ -463,7 +463,7 @@ subnet 10.10.10.0 netmask 255.255.255.0 {
 
 `unbound` hört ab Werk nur auf der Firewall selbst und weist alle anderen ab. In `/var/unbound/etc/unbound.conf` ergänzt du deshalb im Abschnitt `server:` die Adresse im LAN und das Netz, das fragen darf:
 
-```text
+```text {on="fw, OpenBSD 8.0, unbound"}
         interface: 10.10.10.1
         access-control: 10.10.10.0/24 allow
 ```
@@ -482,7 +482,7 @@ Damit DNS nur noch über den eigenen Server läuft (Grundsatz 3 aus Kapitel @pla
 
 Die dritte Zeile gehört dazu: `SERVFAIL` meldet `unbound` auch, wenn die Leitung gestört ist. Den Grund für eine Ablehnung schreibt es nach `/var/log/daemon`:
 
-```console
+```console {on="fw, OpenBSD 8.0, unbound"}
 # grep 'validation failure' /var/log/daemon
 Dec 28 14:19:54 fw unbound: [20228:0] info: validation failure <broken.lab.example. A IN>: signature crypto failed from 10.0.2.2
 ```
@@ -491,13 +491,13 @@ Eine solche Meldung ist selten ein Angriff und meistens ein Fehler des Betreiber
 
 **Filtern.** Derselbe Server kann Namen von Werbenetzen und bekannten Betrugsseiten für unbekannt erklären:
 
-```text
+```text {on="fw, OpenBSD 8.0, unbound"}
         local-zone: "ads.example." always_nxdomain
 ```
 
 Das gilt auch für alles unterhalb des Namens. Prüfe nach jeder Änderung die Datei, bevor du neu lädst:
 
-```console
+```console {on="fw, OpenBSD 8.0, unbound"}
 # unbound-checkconf
 # rcctl reload unbound
 ```
@@ -512,7 +512,7 @@ Für einzelne Namen genügt das. Eine Liste mit Zehntausenden Einträgen musst d
 
 Im Labor hat das LAN kein Ziel außerhalb. Im Büro steht an dieser Stelle fast überall eine Zeile, die alles hinauslässt. Auch der Anhang aus Kapitel @risks nahm diesen Weg. Grundsatz 3 aus Kapitel @planning-firewalls verlangt mehr, und es sind überraschend wenige Regeln:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 mail = "198.51.100.1"        # mail server of your provider
 table <internal> const { 10/8, 172.16/12, 192.168/16 }
 
@@ -530,13 +530,13 @@ Alles andere fällt auf `block log all`. Das trifft den Drucker, der beim Herste
 
 **Und wenn dabei etwas kaputtgeht?** Das wird es. Irgendwo läuft ein Programm für Zeiterfassung, das Port 8443 braucht. Finde es, *bevor* du sperrst. Setze dafür zwei Wochen lang eine Zeile vor die anderen:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in log on $lan inet from $lan:network to ! <internal>                     # (20)
 ```
 
 Sie erlaubt alles und schreibt mit. Weil in pf die letzte passende Regel gewinnt, greift sie nur dort, wo keine der Regeln 21 bis 25 passt. Im Protokoll steht deshalb genau das, was du später sperren würdest:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # tcpdump -n -e -ttt -r /var/log/pflog
 Dec 24 09:35:12.609919 rule 10/(match) pass in on vio0: 10.10.10.10.40076 > 198.51.100.1.25: S ...
 Dec 24 09:35:12.844835 rule 10/(match) pass in on vio0: 10.10.10.10.16483 > 198.51.100.1.8443: S ...
@@ -556,7 +556,7 @@ Verbindungen, die beim Laden schon bestanden, laufen weiter. In unserem Test bli
 
 > **Dasselbe mit nftables: der Weg hinaus.** Diese Zeilen gehören in `forward`, die beiden für Namen und Uhrzeit nach `input`:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # input
 >     # (21)
 >     iifname $lan ip daddr 10.10.10.1 meta l4proto { tcp, udp } th dport 53 accept
@@ -564,7 +564,7 @@ Verbindungen, die beim Laden schon bestanden, laufen weiter. In unserem Test bli
 >     iifname $lan ip daddr 10.10.10.1 udp dport 123 accept
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # forward
 > # (23)
 >     iifname $lan oifname $outside tcp dport { 80, 443 } accept
@@ -580,7 +580,7 @@ Verbindungen, die beim Laden schon bestanden, laufen weiter. In unserem Test bli
 
 **Server bekommen noch weniger.** `web` braucht Namen und seine Updates, sonst nichts. Wer dort einbricht, kann dann weder Werkzeuge nachladen noch Daten abliefern:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 table <updates> persist
 
 pass in on $dmz inet proto { tcp udp } from $web to ($dmz) port 53             # (26)
@@ -589,7 +589,7 @@ pass in on $dmz inet proto tcp from $web to <updates> port { 80 443 }          #
 
 Die Tabelle füllst du nach dem Laden, und `cron` wiederholt es stündlich, weil sich Adressen ändern:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -t updates -T replace deb.debian.org security.debian.org
 ```
 
@@ -601,7 +601,7 @@ Willst du IPv6 benutzen, darfst du ICMP nicht pauschal sperren. Rechner finden e
 
 Für das Labor ergänzt du das Regelwerk aus Abschnitt @from-the-matrix-to-the-rule-set um diese Zeilen. Die Netze heißen hier `fd10:10:10::/64` (LAN), `fd10:10:20::/64` (Gäste) und `fd10:10:30::/64` (Webserver):
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 web6 = "fd10:10:30::10"
 
 # Find neighbors: nothing works without this line
@@ -618,19 +618,19 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 
 > **Dasselbe mit nftables: IPv6.** Die Tabelle heißt `inet` und gilt schon für beide Fassungen. Nötig sind diese Zeilen, die erste in `arrival` *vor* `fib`:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # arrival
 >     icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # input
 >     icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, echo-request } accept
 >     # (1)
 >     iifname $lan ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:10::1 tcp dport 22 accept
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # forward
 >     iifname $lan  ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:30::10 tcp dport { 22, 3000 } accept
 >     iifname $guest ip6 saddr fd10:10:20::/64 ip6 daddr fd10:10:30::10 tcp dport 3000 accept
@@ -667,7 +667,7 @@ Die Weiterleitung schaltest du für IPv6 eigens ein: `sysctl net.inet6.ip6.forwa
 
 **Teil B:**
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 ```
 

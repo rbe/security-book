@@ -18,14 +18,14 @@ Regeln mit dem Wort `log` zeichnen auf. In unserem Regelwerk ist das vor allem `
 
 Die Datei ist nicht als Text lesbar. Du benutzt dafür ein Werkzeug, das du schon kennst:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # tcpdump -n -e -ttt -i pflog0
 # tcpdump -n -e -ttt -r /var/log/pflog
 ```
 
 Der erste Befehl zeigt live, was gerade geschieht, der zweite liest die gespeicherte Datei. Eine Zeile sieht sinngemäß so aus:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 Dec 22 15:06:20.891268 rule 0/(match) block in on vio1: 10.10.20.10.42392 > 10.10.10.10.22: S ...
 ```
 
@@ -41,14 +41,14 @@ Welche Regel die Nummer 0 trägt, verrät `pfctl -vvsr`. Die Zahl hinter dem `@`
 
 Zu den Filtern aus Kapitel @traffic-analysis kommen einige besondere hinzu:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # tcpdump -n -e -ttt -i pflog0 action block and on vio1
 # tcpdump -n -e -ttt -r /var/log/pflog host 10.10.20.10 and port 22
 ```
 
 > **Dasselbe mit nftables: das Protokoll.** Die Zeilen mit `log prefix` landen im Protokoll des Kernels:
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # journalctl -k -f -g 'blocked: '
 > # journalctl -k --since today -g 'SRC=10.10.20.10.*DPT=22 '
 > ```
@@ -82,7 +82,7 @@ Das Protokoll enthält Adressen und damit personenbezogene Daten. Beschränke de
 
 Willst du einem Rechner sofort alle Verbindungen nehmen, etwa weil er sich verdächtig verhält, brauchst du zwei Schritte in dieser Reihenfolge:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -t blocked -T add 10.10.20.10
 # pfctl -k 10.10.20.10
 ```
@@ -98,7 +98,7 @@ Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von d
 > | Welche Regeln werden benutzt? | `nft list ruleset`, aber nur für Regeln mit dem Wort `counter` vor `accept` |
 > | Wie voll ist die Tabelle? | `conntrack -C` |
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # nft add element inet fw blocked { 10.10.20.10 }
 > # conntrack -D -s 10.10.20.10
 > # conntrack -D -d 10.10.20.10
@@ -112,7 +112,7 @@ Der erste verhindert neue Verbindungen, der zweite beendet bestehende, die von d
 
 Die Tabelle `<blocked>` aus Kapitel @setting-up-pf ist dein Schnellschalter:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -t blocked -T add 203.0.113.7
 # pfctl -t blocked -T show
 # pfctl -t blocked -T delete 203.0.113.7
@@ -122,7 +122,7 @@ Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine D
 
 > **Dasselbe mit nftables: Adressen sperren.**
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # nft add element inet fw blocked { 203.0.113.7 }
 > # nft list set inet fw blocked
 > # nft delete element inet fw blocked { 203.0.113.7 }
@@ -134,7 +134,7 @@ Solche Einträge verschwinden beim Neustart. Was bleiben soll, gehört in eine D
 
 Wer hundertmal pro Minute SSH-Anmeldungen versucht, hat sich nicht vertippt. pf kann neue Verbindungen je Absender zählen und Übertreiber in eine Tabelle stecken. Diese Technik nennt man **Verbindungsgrenze** (connection limit):
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 table <guessers> persist
 block in log quick from <guessers>
 
@@ -147,23 +147,23 @@ Gelesen: höchstens 10 gleichzeitige Verbindungen je Absender, höchstens 5 neue
 
 Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeile in der `crontab` von `root` entfernt stündlich alles, was länger als einen Tag nicht aufgefallen ist:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 0 * * * * /sbin/pfctl -t guessers -T expire 86400
 ```
 
 > **Dasselbe mit nftables: Verbindungsgrenze.**
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >   set attempts { type ipv4_addr; flags dynamic; timeout 1m; }
 >   set guessers { type ipv4_addr; flags dynamic,timeout; timeout 1d; }
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # arrival
 >     ip saddr @guessers drop
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # input, before the rule that allows SSH
 >     tcp dport 22 ct state new add @attempts { ip saddr limit rate over 5/minute } \
 >         add @guessers { ip saddr } drop
@@ -177,7 +177,7 @@ Lass Einträge wieder verfallen, denn Adressen wechseln den Besitzer. Diese Zeil
 
 Ein **Anker** (anchor) ist ein Regelwerk im Regelwerk. An seiner Stelle liest pf eine eigene, getrennt verwaltete Regelsammlung [1]:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 anchor "guestnet" on $guest
 load anchor "guestnet" from "/etc/pf.guestnet"
 ```
@@ -186,7 +186,7 @@ Anker helfen dir auf mehrere Arten:
 
 - **Teile getrennt ändern.** Der Inhalt lässt sich allein neu laden, ohne den Rest zu berühren:
 
-  ```console
+  ```console {on="fw, OpenBSD 8.0, pf"}
   # pfctl -a guestnet -nf /etc/pf.guestnet
   # pfctl -a guestnet -f /etc/pf.guestnet
   # pfctl -a guestnet -sr
@@ -199,23 +199,23 @@ Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du muss
 
 > **Dasselbe mit nftables: eigene Ketten statt Anker.** Eine Kette ohne Haken läuft nur, wenn eine andere sie aufruft:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >   chain guestnet { }
 > ```
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >     # forward
 >     iifname $guest jump guestnet
 > ```
 >
 > Den Inhalt lädst du allein, aus einer eigenen Datei:
 >
-> ```text
+> ```text {on="Debian 13, nftables" file="/etc/nftables.guestnet"}
 > flush chain inet fw guestnet
 > add rule inet fw guestnet ip daddr 10.10.30.10 tcp dport 443 accept
 > ```
 >
-> ```console
+> ```console {on="Debian 13, nftables"}
 > # nft -c -f /etc/nftables.guestnet && nft -f /etc/nftables.guestnet
 > ```
 >
@@ -246,7 +246,7 @@ OpenBSD hilft dir von Haus aus. Dateien, die in `/etc/changelist` stehen, werden
 
 Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung (version control). Mit `git` genügt für den Anfang ein Verzeichnis:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # pkg_add git
 # mkdir -m 700 /root/firewall && cd /root/firewall && git init
 # cp /etc/pf.conf . && git add pf.conf && git commit -m "State after chapter @setting-up-pf"
@@ -254,11 +254,11 @@ Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung (version
 
 Im Labor hat `fw` kein Internet, `pkg_add` scheitert dort also. Führe das Verzeichnis dann auf `admin`, wo `git` aus der Vorlage schon vorhanden ist. Stelle die Datei auf `fw` für dein Konto bereit, hier `jonas`, und hole sie von `admin` aus ab:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # install -o jonas -m 600 /etc/pf.conf /home/jonas/
 ```
 
-```console
+```console {on="admin, Debian 13"}
 $ scp jonas@10.10.10.1:pf.conf .
 ```
 
@@ -270,7 +270,7 @@ Nimm auch die anderen Dateien auf, die zur Firewall gehören: `/etc/sysctl.conf`
 
 Ein **Rückfallplan** (rollback plan) beantwortet *vor* der Änderung drei Fragen: Woran merke ich, dass es schiefgegangen ist? Bis wann entscheide ich das? Mit welchem Befehl komme ich zurück? Für pf lautet der Befehl:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -f /etc/pf.conf.good
 ```
 
@@ -316,14 +316,14 @@ Eine einzelne Firewall ist auch ein einzelner Punkt, an dem alles hängt. OpenBS
 
 Einen Ausschnitt der Einrichtung zeigt dieses Beispiel für die gemeinsame Adresse `10.10.10.1`:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # ifconfig carp0 create
 # ifconfig carp0 vhid 1 pass SECRET carpdev vio0 advskew 0 10.10.10.1 netmask 255.255.255.0
 ```
 
 Auf dem zweiten Gerät steht derselbe Befehl mit `advskew 100`. Der höhere Wert macht es zur Reserve. Die Firewallregeln müssen beide Protokolle erlauben:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass on $lan inet proto carp
 pass on $sync proto pfsync
 ```
@@ -365,7 +365,7 @@ macOS enthält neben der Application Firewall aus Kapitel @host-firewalls auch p
 
 Für einzelne Rechner lässt sich damit ausdrücken, was die Application Firewall nicht kann: SSH nur aus `10.10.10.0/24`. Schreibe die Regeln in eine **eigene** Datei und verändere `/etc/pf.conf` nicht:
 
-```text
+```text {on="macOS 26, pf"}
 block in all
 pass in proto tcp from 10.10.10.0/24 to any port 22 flags S/SA keep state
 pass in inet proto icmp all icmp-type echoreq keep state
@@ -380,7 +380,7 @@ Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung (mobile device m
 
 Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
 
-```text
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf.three-mistakes"}
 lan   = "vio0"
 guest = "vio1"
 dmz   = "vio2"

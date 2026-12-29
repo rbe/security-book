@@ -39,7 +39,7 @@ Aus dem Vergleich ergibt sich die Diagnose. Verlässt die Anfrage den Client, er
 
 `tcpdump` gibt es auf Linux, macOS und OpenBSD. Es braucht Administratorrechte. Die Grundform:
 
-```console
+```console {on="Debian 13"}
 # tcpdump -ni ens18 'tcp port 80'
 ```
 
@@ -80,7 +80,7 @@ Die Option `-s` ist gelebter Datenschutz: Für die meisten Fehlersuchen genügen
 
 Damit zwischen den Labornetzen überhaupt etwas fließt, muss `fw` Pakete weiterleiten. Schalte das für dieses Kapitel vorübergehend ein. Auf `fw` als `root`:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # sysctl net.inet.ip.forwarding=1
 net.inet.ip.forwarding: 0 -> 1
 ```
@@ -91,13 +91,13 @@ Du brauchst auf `admin` zwei Fenster: eines für den Mitschnitt, eines für den 
 
 ### Fall 1: Die Verbindung gelingt
 
-```console
+```console {on="admin, Debian 13"}
 $ curl -s http://10.10.30.10:3000/ > /dev/null
 ```
 
 So beginnt ein vollständiger Abruf an einem gewöhnlichen Webserver an Port 80 (gekürzt):
 
-```text
+```text {on="web, Debian 13"}
 15:06:08.572241 IP 10.10.10.10.38682 > 10.10.30.10.80: Flags [S], seq 254084145, win 64240, length 0
 15:06:08.572271 IP 10.10.30.10.80 > 10.10.10.10.38682: Flags [S.], seq 2432224410, ack 254084146, length 0
 15:06:08.572282 IP 10.10.10.10.38682 > 10.10.30.10.80: Flags [.], ack 1, length 0
@@ -125,11 +125,11 @@ Der Port `38682` auf der Seite des Clients ist zufällig gewählt und bei jeder 
 
 ### Fall 2: Der Dienst fehlt
 
-```console
+```console {on="admin, Debian 13"}
 $ curl http://10.10.30.10:8080/
 ```
 
-```text
+```text {on="web, Debian 13"}
 15:03:23.070440 IP 10.10.10.10.54210 > 10.10.30.10.8080: Flags [S], seq 1628658832, length 0
 15:03:23.070504 IP 10.10.30.10.8080 > 10.10.10.10.54210: Flags [R.], seq 0, ack 1628658833, length 0
 ```
@@ -140,7 +140,7 @@ Eine Frage, eine Ablehnung, nach weniger als einer Zehntausendstelsekunde. Das i
 
 Diesen Verlauf erzeugt eine Firewall, die Pakete stillschweigend fallen lässt:
 
-```text
+```text {on="web, Debian 13"}
 15:06:20.891268 IP 10.10.20.10.42392 > 10.10.30.10.443: Flags [S], seq 4149668323, length 0
 15:06:21.911855 IP 10.10.20.10.42392 > 10.10.30.10.443: Flags [S], seq 4149668323, length 0
 15:06:22.935843 IP 10.10.20.10.42392 > 10.10.30.10.443: Flags [S], seq 4149668323, length 0
@@ -164,13 +164,13 @@ Ein leerer Mitschnitt ist kein Beweis für fehlenden Verkehr. Führe die Gegenpr
 
 Jetzt wird anschaulich, wovon Kapitel @cryptography gesprochen hat. Schneide einen unverschlüsselten Abruf mit Inhalt mit:
 
-```console
+```console {on="web, Debian 13"}
 # tcpdump -A -ni ens18 'tcp port 80'
 ```
 
 In der Ausgabe stehen Anfrage und Antwort zum Mitlesen:
 
-```text
+```text {on="web, Debian 13"}
 GET / HTTP/1.1
 Host: 10.10.30.10
 ...
@@ -179,7 +179,7 @@ Host: 10.10.30.10
 
 Dieselbe Seite über HTTPS abgerufen, ergibt nur unlesbare Zeichen. Eine Suche nach dem Wort „Geheim“ im Mitschnitt findet nichts. Ganz unsichtbar bist du trotzdem nicht. Das Programm `tshark` zerlegt den Mitschnitt:
 
-```console
+```console {on="web, Debian 13"}
 $ tshark -r tls.pcap -Y tls
     4   0.006523  10.10.10.10 → 10.10.30.10  TLSv1 1649 Client Hello (SNI=web.lab.example)
     6   0.007631  10.10.30.10 → 10.10.10.10  TLSv1.3 1962 Server Hello, Change Cipher Spec, Application Data, ...
@@ -248,13 +248,13 @@ Notiere bei jedem Schritt Uhrzeit, Ort und Ergebnis. Dafür müssen die Uhren de
 
 In Kapitel @nmap hast du selbst gescannt. Jetzt wechselst du die Rolle. Schalte dafür auf `fw` die Weiterleitung ein und schneide auf `web` nur die eingehenden Verbindungsanfragen mit:
 
-```console
+```console {on="web, Debian 13"}
 # tcpdump -ni ens18 'tcp[tcpflags] & (tcp-syn|tcp-ack) == tcp-syn'
 ```
 
 Scanne dann von `admin` aus mit `nmap -F 10.10.30.10`. Auf `web` erscheinen:
 
-```text
+```text {on="web, Debian 13"}
 15:06:25.596167 IP 10.10.10.10.40896 > 10.10.30.10.554: Flags [S], win 1024, length 0
 15:06:25.596180 IP 10.10.10.10.40896 > 10.10.30.10.445: Flags [S], win 1024, length 0
 15:06:25.596182 IP 10.10.10.10.40896 > 10.10.30.10.110: Flags [S], win 1024, length 0
@@ -275,7 +275,7 @@ Und was tut man gegen Scans aus dem Internet? Wenig, denn sie gehören zum Grund
 
 **Teil A: Klartext und verschlüsselt (30 Minuten).** Rufe von `admin` aus Juice Shop über HTTP an Port 3000 ab und den Testserver aus Kapitel @keys-and-certificates über HTTPS an Port 8443. Schneide beides in getrennte Dateien mit:
 
-```console
+```console {on="web, Debian 13"}
 # tcpdump -ni ens18 -w http.pcap 'host 10.10.30.10 and tcp port 3000'
 # tcpdump -ni ens18 -w https.pcap 'host 10.10.30.10 and tcp port 8443'
 ```
@@ -284,7 +284,7 @@ Beantworte für jede Datei: Welche Adressen sprechen miteinander? Welche Seite w
 
 **Teil B: Drei Verläufe (20 Minuten).** Erzeuge die drei Fälle aus Abschnitt @reading-three-connections und speichere je einen Mitschnitt. Für Fall 3 schaltest du die Weiterleitung auf `fw` wieder aus:
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # sysctl net.inet.ip.forwarding=0
 ```
 

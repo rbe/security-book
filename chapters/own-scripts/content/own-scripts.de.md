@@ -35,7 +35,7 @@ Ein Skript, das nachts allein läuft, kann niemanden fragen. Das Geheimnis muss 
 
 Die dritte Zeile überrascht die meisten. Die Liste der laufenden Programme ist auf Linux für alle sichtbar, samt Argumenten:
 
-```console
+```console {on="web, Debian 13"}
 $ ps -eo user,args | grep passwor[t]
 root     /bin/sh /usr/local/bin/report.sh --password=secret
 ```
@@ -60,7 +60,7 @@ Eine Shell macht nach einem Fehler mit der nächsten Zeile weiter. Bei einer Sic
 
 Aus den ersten drei Zeilen wird ein Kopf, der in jedes Skript gehört:
 
-```bash
+```bash {on="web, Debian 13, Bash"}
 #!/bin/bash
 set -euo pipefail
 ```
@@ -79,7 +79,7 @@ In dieser Reihenfolge suchst du etwas Besseres:
 2. **Paket der Distribution.** Es ist unterschrieben und bekommt mit den übrigen Updates seine Korrekturen.
 3. **Feste Version mit Prüfsumme.** Du lädst einmal, siehst hinein, notierst die Prüfsumme und legst die Datei zu deinem Skript. Beim Einrichten vergleichst du:
 
-```console
+```console {on="web, Debian 13"}
 $ sha256sum -c helper-tool.sha256
 helper-tool-2.4.1.tar.gz: OK
 ```
@@ -94,7 +94,7 @@ Der dritte Weg hat einen Preis. Von selbst aktualisiert sich dann nichts mehr, u
 
 So sieht der nächtliche Bericht nach dem Aufräumen aus. Der Kopf nennt den Zweck und jemanden, der sich kümmert:
 
-```bash
+```bash {on="web, Debian 13, Bash" file="/usr/local/bin/send-report"}
 #!/bin/bash
 # Sends the disk report to the portal once a day.
 # Owner: Jonas. Token expires: 2027-06-30. Started by: send-report.timer
@@ -115,7 +115,7 @@ Das Token steht in keinem Argument: `printf` ist ein Teil der Shell und taucht i
 
 Die Rechte vergibt `/etc/systemd/system/send-report.service`:
 
-```ini
+```ini {on="web, Debian 13, systemd" file="/etc/systemd/system/send-report.service"}
 [Unit]
 Description=Send the disk report to the portal
 
@@ -132,7 +132,7 @@ SystemCallFilter=@system-service
 
 `DynamicUser=yes` erfindet für jeden Lauf einen Benutzer, den es danach nicht mehr gibt. Er darf fast nirgends schreiben, und `/tmp` hat er für sich allein. Die übrigen Zeilen kennst du aus Kapitel @confining-services. Den Zeitpunkt bestimmt `/etc/systemd/system/send-report.timer`:
 
-```ini
+```ini {on="web, Debian 13, systemd" file="/etc/systemd/system/send-report.timer"}
 [Timer]
 OnCalendar=*-*-* 02:30
 Persistent=true
@@ -149,7 +149,7 @@ Du spielst auf `web` erst den Vorgänger und dann Jonas. Lege vorher einen Siche
 
 **Teil A: Finden (20 Minuten).** Speichere dieses Skript als `/usr/local/bin/report.sh` und schreibe zu jeder Zeile auf, was daran schiefgehen kann. *Starte es nicht.*
 
-```sh
+```sh {on="web, Debian 13, sh" file="/usr/local/bin/report.sh"}
 #!/bin/sh
 TARGET=/srv/reports
 PASSWORD=secret
@@ -163,14 +163,14 @@ echo "Report sent"
 
 Vergleiche deine Liste mit der von ShellCheck:
 
-```console
+```console {on="web, Debian 13"}
 # apt install shellcheck curl
 # shellcheck /usr/local/bin/report.sh
 ```
 
 **Teil B: Der Empfänger (15 Minuten).** Damit du etwas zum Hinschicken hast, speichere dieses Programm als `portal.py` und starte es als normaler Benutzer mit `python3 portal.py`:
 
-```python
+```python {on="web, Debian 13, Python" file="portal.py"}
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 class Portal(BaseHTTPRequestHandler):
@@ -186,7 +186,7 @@ HTTPServer(("127.0.0.1", 8080), Portal).serve_forever()
 
 **Teil C: Neu schreiben (45 Minuten).** Lege Skript, Dienst und Zeitgeber aus Abschnitt @a-script-with-a-fence an. Als Adresse nimmst du `http://127.0.0.1:8080/`. Das Token kommt in eine Datei, die nur `root` lesen darf:
 
-```console
+```console {on="web, Debian 13"}
 # install -m 600 /dev/null /etc/send-report.token
 # echo lab-token > /etc/send-report.token
 # chmod 755 /usr/local/bin/send-report

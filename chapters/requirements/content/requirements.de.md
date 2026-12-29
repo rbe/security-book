@@ -96,7 +96,7 @@ Für ein Büro mit zwölf Leuten ist der ganze Katalog zu viel. Als Prüfliste f
 
 Neu ist auch die Form. Der Katalog ist kein Buch mehr, sondern eine Datei im Format OSCAL (Open Security Controls Assessment Language), die Programme lesen können. Mit `jq` ziehst du dir die Liste für ein Thema heraus, hier die Datensicherung:
 
-```console
+```console {on="Debian 13, jq"}
 $ curl -o catalog.json 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/main/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json'
 $ jq -r '.. | objects
     | select(any(.props[]?; .name=="label" and (.value | startswith("NOT.4."))))
@@ -109,7 +109,7 @@ NOT.4.3  Sicherung der Anwendung
 
 Den Wortlaut einer einzelnen Anforderung bekommst du so:
 
-```console
+```console {on="Debian 13, jq"}
 $ jq -r '.. | objects
     | select(any(.props[]?; .name=="label" and .value=="NOT.4.6.1"))
     | .parts[0].prose' catalog.json

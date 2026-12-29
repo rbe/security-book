@@ -380,3 +380,5 @@ Du weißt jetzt, was du schützen willst und wovor. Bevor du dein Netz untersuch
 6. BSI-Standard 200-3: Risikoanalyse auf der Basis von IT-Grundschutz, Version 1.0, Oktober 2017. Stufen nach den Tabellen 8 und 9, Matrix nach Abbildung 3 (S. 26 f.), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/BSI_Standards/standard_200_3.pdf?__blob=publicationFile>
 
 Zum Weiterlesen: Bruce Schneier, *Secrets and Lies. Digital Security in a Networked World*, 15th Anniversary Edition, Wiley 2015.
+
+<!-- translated from 58157ce7b15e462164e47376ab3355650d34bb90 -->

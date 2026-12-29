@@ -57,7 +57,7 @@ Für die Matrix ist der Anbieter eine eigene Zone mit niedrigem Vertrauen. Der g
 
 Zwischen dem ersten Start und deinem ersten Handgriff steht der Server ungeschützt im Netz. Die Lücke schließt **cloud-init**: Fast alle Anbieter geben dem Server beim Bestellen eine Textdatei mit, die *user data*, und das Programm arbeitet sie beim ersten Start ab.
 
-```yaml
+```yaml {on="cloud-init" file="user-data"}
 #cloud-config
 package_update: true
 package_upgrade: true
@@ -110,7 +110,7 @@ Jonas darf hier `sudo` ohne Passwort benutzen, denn ein Passwort hat das Konto n
 
 Prüfe die Datei, bevor du sie benutzt:
 
-```console
+```console {on="cloud-init"}
 $ cloud-init schema --config-file user-data
 Valid schema user-data
 ```
@@ -147,12 +147,12 @@ Im Labor spielt Proxmox den Anbieter. Die Datei liegt statt im Metadatendienst i
 
 **Teil B: Bestellen (30 Minuten).** Erzeuge aus der Vorlage eine Maschine `rental` mit der Nummer 240 und lass sie an `vmbr0`, denn sie braucht das Internet. Installiere cloud-init:
 
-```console
+```console {on="Proxmox VE"}
 # qm clone 900 240 --name rental --full
 # qm start 240
 ```
 
-```console
+```console {on="rental, Debian 13"}
 rental# apt update && apt install cloud-init
 rental# mkdir -p /var/lib/cloud/seed/nocloud
 rental# printf 'instance-id: rental-1\nlocal-hostname: rental\n' \
@@ -161,7 +161,7 @@ rental# printf 'instance-id: rental-1\nlocal-hostname: rental\n' \
 
 Speichere die Datei aus Abschnitt @born-hardened-cloud-init mit *deinem* öffentlichen Schlüssel als `/var/lib/cloud/seed/nocloud/user-data`. Prüfe sie und starte neu:
 
-```console
+```console {on="rental, Debian 13"}
 rental# cloud-init schema --config-file /var/lib/cloud/seed/nocloud/user-data
 rental# reboot
 ```
@@ -170,7 +170,7 @@ rental# reboot
 
 **Teil D: Der Metadatendienst (20 Minuten).** Spiele den Dienst auf der Maschine selbst und frage ihn als `root` und als normaler Benutzer:
 
-```console
+```console {on="rental, Debian 13"}
 rental# ip address add 169.254.169.254/32 dev lo
 rental# mkdir /tmp/meta && echo secret > /tmp/meta/user-data
 rental# python3 -m http.server 80 --bind 169.254.169.254 --directory /tmp/meta &

@@ -297,6 +297,37 @@ local function image(i)
   return i
 end
 
+-- The label beside a code block says where the code belongs: ```console {on="fw, OpenBSD 8.0, pf"}
+-- The first part is the machine or the system, and each part gets a line of its own.
+-- PDF, Word and LibreOffice show it in the margin, HTML too if the window is wide enough.
+local function code(b)
+  local on = b.attributes.on
+  if not on then return nil end
+  b.attributes.on, b.attributes.file = nil, nil  -- "file" is for tools/export.py
+  local parts = pandoc.List{}
+  for part in on:gmatch('[^,%s][^,]*') do parts:insert(part) end
+  if latex then
+    local rest = table.concat(parts, '\\\\', 2)
+    return {pandoc.RawBlock('latex', ('\\begin{labelled}{%s}{%s}'):format(parts[1], rest)), b,
+            pandoc.RawBlock('latex', '\\end{labelled}')}
+  elseif FORMAT == 'odt' then
+    local lines = ('<text:span text:style-name="Strong_20_Emphasis">%s</text:span>'):format(parts[1])
+    for i = 2, #parts do lines = lines .. '<text:line-break/>' .. parts[i] end
+    return {pandoc.RawBlock('opendocument',
+      '<text:p text:style-name="Code_20_Label_20_Anchor"><draw:frame draw:style-name="Code_20_Label_20_Frame" ' ..
+      'text:anchor-type="paragraph" svg:x="-0.92in" svg:y="0.05in" svg:width="0.85in"><draw:text-box fo:min-height="0.1in">' ..
+      '<text:p text:style-name="Code_20_Label">' .. lines .. '</text:p></draw:text-box></draw:frame></text:p>'), b}
+  end
+  if html then
+    local label = parts:map(function(part) return pandoc.Span(pandoc.Str(part)) end)
+    return pandoc.Div({pandoc.Div(pandoc.Plain(label), pandoc.Attr('', {'on'})), b}, pandoc.Attr('', {'code'}))
+  end
+  local lines = ('<w:r><w:rPr><w:b/></w:rPr><w:t>%s</w:t></w:r>'):format(parts[1])
+  for i = 2, #parts do lines = lines .. ('<w:r><w:br/><w:t>%s</w:t></w:r>'):format(parts[i]) end
+  return {pandoc.RawBlock('openxml', '<w:p><w:pPr><w:pStyle w:val="CodeLabel"/><w:keepNext/><w:framePr w:w="1180" ' ..
+          'w:hSpace="60" w:wrap="around" w:vAnchor="text" w:hAnchor="page" w:x="200" w:y="60"/></w:pPr>' .. lines .. '</w:p>'), b}
+end
+
 -- Column widths follow the content: the longest word always fits, the rest is shared out.
 local LINE = 84
 local function tab(t)
@@ -330,10 +361,23 @@ local function tab(t)
   end
   for c = 1, n do t.colspecs[c] = {t.colspecs[c][1], w[c] / sum} end
   if latex then
+    -- A thin line between the rows
+    local first = true
+    for _, body in ipairs(t.bodies) do
+      for _, row in ipairs(body.body) do
+        local cell = row.cells[1].contents
+        if not first then
+          local line = pandoc.RawInline('latex', '\\rowline ')
+          if cell[1] and cell[1].content then cell[1].content:insert(1, line) else cell:insert(1, pandoc.Plain{line}) end
+          row.cells[1].contents = cell
+        end
+        first = false
+      end
+    end
     local size = n >= 6 and '\\scriptsize' or '\\small'
     return {pandoc.RawBlock('latex', '{' .. size), t, pandoc.RawBlock('latex', '}')}
   end
   return t
 end
 
-return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab}}
+return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab, CodeBlock = code}}

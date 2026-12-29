@@ -56,13 +56,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **attack surface** (Angriffsfläche). Alle Stellen, an denen ein Angriff ansetzen könnte. *Chapter @hardening-servers*
 
-**authenticity** (Authentizität). Eine Person, ein Gerät oder eine Nachricht ist wirklich das, wofür sie sich ausgibt. *Chapter @risks*
+**authenticity** (Authentizität). A person, a device or a message really is what it claims to be. *Chapter @risks*
 
 **authorization** (Autorisierung). Prüfung, was jemand darf, nachdem feststeht, wer er ist. *Chapter @keys-and-certificates*
 
 **authorization concept** (Berechtigungskonzept). Festlegung, welche Rolle welche Daten lesen oder ändern darf. *Chapter @data-protection*
 
-**availability** (Verfügbarkeit). Daten und Dienste sind nutzbar, wenn sie gebraucht werden. *Chapter @risks*
+**availability** (Verfügbarkeit). Data and services can be used when they are needed. *Chapter @risks*
 
 ### B
 
@@ -132,7 +132,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **command injection** (Befehlsinjektion). Eine Eingabe wird auf dem Server als Teil eines Befehls der Kommandozeile ausgeführt. *Chapter @untrusted-input*
 
-**confidentiality** (Vertraulichkeit). Nur Berechtigte können Informationen lesen. *Chapter @risks*
+**confidentiality** (Vertraulichkeit). Only people who are allowed to can read the information. *Chapter @risks*
 
 **confused deputy** (Verwirrter Stellvertreter). Ein berechtigter Dienst führt Aufträge eines Unberechtigten aus. *Chapter @keys-and-certificates*
 
@@ -188,7 +188,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **default deny**. Grundregel: Alles ist verboten, was nicht ausdrücklich erlaubt ist. *Chapter @planning-firewalls*
 
-**defense in depth** (Gestaffelte Verteidigung). Mehrere unabhängige Schutzschichten, damit das Versagen einer einzelnen nicht genügt. *Chapter @risks*
+**defense in depth** (Gestaffelte Verteidigung). Several independent layers of protection, so that the failure of a single one is not enough. *Chapter @risks*
 
 **delegated administration** (Delegierte Regelpflege). Bereiche pflegen eigene Regeln innerhalb zentral gesetzter Grenzen. *Chapter @university-network*
 
@@ -334,7 +334,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **insecure design** (Unsicherer Entwurf). Fehler im Plan, den auch sauberes Programmieren nicht behebt. *Chapter @owasp*
 
-**integrity** (Integrität). Daten sind vollständig und unverändert, oder eine Änderung fällt auf. *Chapter @risks*
+**integrity** (Integrität). Data is complete and unchanged, or a change is noticed. *Chapter @risks*
 
 **intrusion detection** (IDS; Angriffserkennung). Beobachtet Verkehr oder Rechner und meldet Auffälliges. *Chapter @monitoring*
 
@@ -516,11 +516,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **protected management frames** (Geschützte Verwaltungsrahmen). Schutz der WLAN-Steuernachrichten, etwa gegen gefälschte Abmeldungen. *Chapter @wifi*
 
-**protection class** (Schutzklasse). Einteilung von 1 bis 3 nach DIN 66399, wie gründlich Datenträger mit bestimmten Daten zu vernichten sind. *Chapter @risks*
+**protection class** (Schutzklasse). Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed. *Chapter @risks*
 
 **protection goal** (Gewährleistungsziel). Eines der sieben Ziele, in die das Standard-Datenschutzmodell die Anforderungen der DSGVO übersetzt. *Chapter @data-protection*
 
-**protection requirement** (Schutzbedarf). Einstufung, wie schwer eine Verletzung der Schutzziele wöge. *Chapter @risks*
+**protection requirement** (Schutzbedarf). Rating of how bad a violation of the security objectives would be. *Chapter @risks*
 
 **protocol** (Protokoll). Vereinbarung, nach der zwei Rechner Daten austauschen. Nicht zu verwechseln mit einer Aufzeichnung, siehe Protokollierung. *Chapter @network-and-command-line*
 
@@ -548,7 +548,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **remote maintenance** (Fernwartung). Arbeiten an einem Gerät über das Netz statt vor Ort, oft durch eine fremde Firma. *Chapter @visitors-and-providers*
 
-**residual risk** (Restrisiko). Was nach allen Maßnahmen übrig bleibt und bewusst getragen wird. *Chapter @risks*
+**residual risk** (Restrisiko). What is left after all measures and is carried knowingly. *Chapter @risks*
 
 **restore** (Rücksicherung). Wiederherstellen von Daten aus einer Datensicherung. *Chapter @office-backup*
 
@@ -558,7 +558,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **right of access** (Auskunft). Recht, von einem Unternehmen zu erfahren, welche Daten es über einen gespeichert hat. *Chapter @what-others-know*
 
-**risk** (Risiko). Verbindung aus Eintrittswahrscheinlichkeit und Schadenshöhe. *Chapter @risks*
+**risk** (Risiko). Combination of how likely something is and how great the damage would be. *Chapter @risks*
 
 **role-based access control** (RBAC; Rollenbasierte Zugriffskontrolle). Rechte hängen an Rollen, und Personen oder Programme bekommen Rollen. *Chapter @kubernetes*
 
@@ -606,11 +606,11 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **security key** (Sicherheitsschlüssel). Kleines Gerät, das private Schlüssel verwahrt und nur nach Berührung oder PIN unterschreibt. *Chapter @cryptography*
 
-**security level** (Sicherheitsstufe). Stufe von 1 bis 7 nach DIN 66399. Je höher, desto kleiner müssen die Teile eines vernichteten Datenträgers sein. *Chapter @risks*
+**security level** (Sicherheitsstufe). Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be. *Chapter @risks*
 
 **security misconfiguration** (Fehlkonfiguration). Unsichere Einrichtung eines an sich brauchbaren Systems. *Chapter @owasp*
 
-**security objective** (Schutzziel). Eigenschaft, die für Daten oder Systeme gelten soll, vor allem Vertraulichkeit, Integrität und Verfügbarkeit. *Chapter @risks*
+**security objective** (Schutzziel). Property that data or systems should have, above all confidentiality, integrity and availability. *Chapter @risks*
 
 **service account** (Dienstkonto). Konto, mit dem sich ein Programm ausweist, nicht ein Mensch. *Chapter @kubernetes*
 
@@ -680,9 +680,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **tenant** (Mandant). Abgeschlossener Bereich eines Kunden bei einem Cloud-Anbieter, mit eigenen Konten und Einstellungen. *Chapter @office-cloud*
 
-**threat** (Bedrohung). Etwas, das Schaden anrichten könnte, etwa ein Einbrecher, ein Brand oder ein Bedienfehler. *Chapter @risks*
+**threat** (Bedrohung). Something that could do damage, such as a burglar, a fire or a mistake. *Chapter @risks*
 
-**threat model** (Bedrohungsmodell). Geordnete Antwort auf die Fragen: Was schützen wir, vor wem, und was kann schiefgehen?. *Chapter @risks*
+**threat model** (Bedrohungsmodell). Ordered answer to the questions: what do we protect, from whom, and what can go wrong? *Chapter @risks*
 
 **threshold analysis** (Schwellwertanalyse). Vorprüfung, ob eine Datenschutz-Folgenabschätzung nötig ist. *Chapter @requirements*
 
@@ -724,7 +724,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **VPN** (virtual private network). Verschlüsselte Verbindung, die entfernte Geräte oder Netze über ein fremdes Netz verbindet. *Chapter @vpn*
 
-**vulnerability** (Schwachstelle). Eine Lücke, durch die eine Bedrohung wirksam werden kann. *Chapter @risks*
+**vulnerability** (Schwachstelle). A gap through which a threat can take effect. *Chapter @risks*
 
 **vulnerability scan** (Schwachstellenscan). Automatischer Vergleich von Systemen mit bekannten Schwachstellen. *Chapter @vulnerabilities*
 

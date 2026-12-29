@@ -24,7 +24,7 @@ Gearbeitet wird im Planungsbüro an zwölf Windows-Rechnern, und dort kommt auch
 
 Öffne die PowerShell als Administrator und halte den Stand fest. Die Gruppe der Administratoren heißt je nach Sprache anders, ihre Nummer `S-1-5-32-544` ist überall gleich:
 
-```console
+```console {on="Windows 11"}
 PS> Get-LocalGroupMember -SID S-1-5-32-544
 PS> Get-MpComputerStatus | Format-List AMRunningMode,RealTimeProtectionEnabled,
       IsTamperProtected,AntivirusSignatureAge
@@ -48,7 +48,7 @@ Die Mindestlänge setzt `net accounts /minpwlen:12`. Mit `/maxpwage:unlimited` s
 
 Ein Schadprogramm darf, was der angemeldete Mensch darf. Das erste Konto, das Windows bei der Einrichtung anlegt, ist ein Administrator, und meist bleibt es dabei. Lege zuerst ein zweites Konto für die Verwaltung an und probiere es aus. Nimm erst dann dem Alltagskonto die Rechte:
 
-```console
+```console {on="Windows 11"}
 PS> $pw = Read-Host -AsSecureString
 PS> New-LocalUser localadmin -Password $pw
 PS> Add-LocalGroupMember -SID S-1-5-32-544 -Member localadmin
@@ -65,7 +65,7 @@ Rechne mit einem Programm, das angeblich Administratorrechte braucht. Oft will e
 
 Windows bringt mit Defender einen brauchbaren Virenschutz mit. Ob er wirklich eingreift, zeigt eine harmlose Testdatei, die EICAR-Datei. Ihr Inhalt ist zwischen den Herstellern vereinbart, und fast alle Programme schlagen darauf an [2]. Hier steht er in zwei Teilen, sonst würde womöglich dieses Buch gemeldet:
 
-```console
+```console {on="Windows 11"}
 PS> $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' +
          '-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
 PS> New-Item -ItemType Directory C:\check
@@ -79,7 +79,7 @@ ThreatName : Virus:DOS/EICAR_Test_File
 
 So soll es aussehen. Beim ersten Versuch für dieses Kapitel sah es anders aus: Der Testrechner meldete Virenschutz und Echtzeitschutz als eingeschaltet, und die Datei ließ sich trotzdem in Ruhe lesen. Die Erklärung stand in einer anderen Liste:
 
-```console
+```console {on="Windows 11"}
 PS> (Get-MpPreference).ExclusionPath
 C:\
 D:\
@@ -93,7 +93,7 @@ Jeder Fund steht im Ereignisprotokoll `Microsoft-Windows-Windows Defender/Operat
 
 Ein Makro ist erst gefährlich, wenn es etwas *startet*. Genau das verbietet eine Regel in Defender aus der Gruppe *Attack Surface Reduction* (ASR), unabhängig von der Ausgabe von Windows und Office [3]. Setze sie zuerst auf Beobachten:
 
-```console
+```console {on="Windows 11"}
 PS> $rule = 'd4f940ab-401b-4efc-aadc-ad5f3c50688a'
 PS> Add-MpPreference -AttackSurfaceReductionRules_Ids $rule `
       -AttackSurfaceReductionRules_Actions AuditMode
@@ -111,7 +111,7 @@ Einschalten lässt sich BitLocker ab der Ausgabe *Pro*. *Home* kennt die einfach
 
 Den Wiederherstellungsschlüssel zeigt `manage-bde`:
 
-```console
+```console {on="Windows 11"}
 PS> manage-bde -protectors -get C:
     Numerical Password:
       ID: {9FE963EA-620B-41E7-9558-62A604CF570D}
@@ -123,7 +123,7 @@ Speichere ihn im Passwortmanager des Büros, zusammen mit dem Namen des Rechners
 
 Ob du mit so einem Schlüssel umgehen kannst, probierst du an einem leeren USB-Stick aus, hier `T:`. Verschlüssele ihn, sperre ihn und öffne ihn *nur* mit dem Wiederherstellungsschlüssel:
 
-```console
+```console {on="Windows 11"}
 PS> Enable-BitLocker T: -UsedSpaceOnly -PasswordProtector -Password $pw
 PS> Set-Content T:\plan.txt hello
 PS> Add-BitLockerKeyProtector T: -RecoveryPasswordProtector
@@ -143,7 +143,7 @@ Das Konto `localadmin` gibt es jetzt auf zwölf Rechnern. Hat es überall dassel
 
 Windows Update kümmert sich um Windows und Office. Das Zeichenprogramm, der PDF-Betrachter und das Werkzeug zum Packen haben jeweils ihre eigene Vorstellung davon, wann es Zeit ist. Eine Liste bekommst du mit einem Befehl:
 
-```console
+```console {on="Windows 11"}
 PS> winget upgrade
 ```
 
@@ -153,7 +153,7 @@ Er zeigt jedes Programm, zu dem `winget` eine neuere Version kennt. `winget upgr
 
 Auf macOS stellst du dieselben Fragen, nur mit anderen Befehlen:
 
-```console
+```console {on="macOS 26"}
 $ fdesetup status
 $ dseditgroup -o checkmember -m mira admin
 $ sysadminctl -screenLock status
@@ -312,7 +312,7 @@ Eine Absenderadresse in einer E-Mail ist so verlässlich wie ein Absender auf ei
 
 Für das Planungsbüro sehen die Einträge so aus. Die Werte für SPF und DKIM nennt dir dein Hoster:
 
-```text
+```text {on="DNS"}
 office.example.                     TXT "v=spf1 include:_spf.hoster.example -all"
 s2026._domainkey.office.example.    TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkq..."
 _dmarc.office.example.              TXT "v=DMARC1; p=none; rua=mailto:dmarc@office.example"
@@ -324,12 +324,12 @@ Vergiss Domains nicht, über die ihr *keine* Post verschickt. Auch sie lassen si
 
 Was für eine Domain eingetragen ist, kann jeder abfragen, auch du bei deinen Geschäftspartnern:
 
-```console
+```console {on="Linux, macOS"}
 $ dig +short TXT office.example
 $ dig +short TXT _dmarc.office.example
 ```
 
-```console
+```console {on="Windows 11"}
 PS> Resolve-DnsName -Type TXT _dmarc.office.example
 ```
 
@@ -355,7 +355,7 @@ Das BSI verlangt von Mailanbietern DANE in beide Richtungen, dazu Berichte über
 
 Nachsehen kannst du alles von außen. Den Namen des Mailservers aus der ersten Antwort setzt du in die letzte Zeile ein:
 
-```console
+```console {on="Linux, macOS"}
 $ dig +short MX office.example
 10 mail.hoster.example.
 $ dig +short DS office.example

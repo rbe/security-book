@@ -46,7 +46,7 @@ Zwei Dinge gehen dabei regelmäßig schief. Ein neuer Kernel wirkt erst nach ein
 
 Du kennst das Vorgehen aus Kapitel @network-and-command-line: lauschende Dienste auflisten, fünf Fragen stellen, abschalten. Dazu kommt hier das Entfernen:
 
-```console
+```console {on="Debian 13"}
 # ss -tulpn
 # systemctl list-unit-files --type=service --state=enabled
 # apt purge PACKAGE
@@ -57,7 +57,7 @@ Du kennst das Vorgehen aus Kapitel @network-and-command-line: lauschende Dienste
 
 - **Persönliche Konten.** „admin“ und „technik“ sagen im Protokoll nichts. Konten von Ausgeschiedenen werden gesperrt, am besten am letzten Arbeitstag:
 
-  ```console
+  ```console {on="Debian 13"}
   # usermod --lock --expiredate 1 NAME
   ```
 
@@ -68,7 +68,7 @@ Du kennst das Vorgehen aus Kapitel @network-and-command-line: lauschende Dienste
 
 Nützlich ist eine eigene Datei für die SSH-Einstellungen. Auf Debian liest `sshd` alles aus `/etc/ssh/sshd_config.d/`:
 
-```text
+```text {on="Debian 13, SSH" file="/etc/ssh/sshd_config.d/10-hardening.conf"}
 # /etc/ssh/sshd_config.d/10-hardening.conf
 PermitRootLogin no
 PasswordAuthentication no
@@ -80,7 +80,7 @@ X11Forwarding no
 
 `AllowGroups` ist dabei der stärkste Eintrag: Wer nicht in der Gruppe ist, kommt nicht hinein, auch nicht mit einem vergessenen Konto. Trage dich selbst ein, *bevor* du die Datei aktivierst:
 
-```console
+```console {on="Debian 13"}
 # groupadd ssh-users
 # usermod -aG ssh-users jonas
 # sshd -t && systemctl reload ssh
@@ -90,7 +90,7 @@ X11Forwarding no
 
 Arbeite als normaler Benutzer und hole dir Administratorrechte nur für einzelne Befehle. Auf Linux und macOS geschieht das mit `sudo`, auf OpenBSD mit `doas`. Beide können Rechte eng begrenzen. Die Regel für `doas` in `/etc/doas.conf` liest sich fast wie pf [2]:
 
-```text
+```text {on="OpenBSD 8.0" file="/etc/doas.conf"}
 permit persist jonas as root
 permit nopass backup-reader as root cmd /usr/local/bin/send-backup
 ```
@@ -99,7 +99,7 @@ Der Benutzer `backup-reader` darf damit genau *einen* Befehl. Bearbeite die ents
 
 Suche anschließend nach Dateien, die jeder verändern darf:
 
-```console
+```console {on="Debian 13"}
 # find / -xdev -type f -perm -0002 2>/dev/null
 ```
 
@@ -123,14 +123,14 @@ Sorge dafür, dass die Uhr stimmt (`timedatectl` auf Linux, `ntpctl -s status` a
 
 Woran erkennst du, dass die Mühe etwas gebracht hat? **Lynis** prüft ein System auf mehrere Hundert Punkte und läuft auf Linux, macOS und OpenBSD [3]:
 
-```console
+```console {on="Debian 13"}
 # apt install lynis
 # lynis audit system --quick
 ```
 
 Am Ende steht eine Zusammenfassung. Auf einer frisch installierten Testmaschine sah sie so aus:
 
-```text
+```text {on="Debian 13"}
   Warnings (3):
   Suggestions (54):
   Hardening index : 58 [###########         ]
@@ -143,7 +143,7 @@ Jeder Vorschlag trägt ein Kürzel, etwa `DEB-0280`. Mit `lynis show details DEB
 
 Geh die Vorschläge durch und entscheide bei jedem: umsetzen, begründet ablehnen oder später. Die abgelehnten schreibst du in die Datei `/etc/lynis/custom.prf`, dann verschwinden sie aus dem Bericht:
 
-```text
+```text {on="Debian 13" file="/etc/lynis/custom.prf"}
 skip-test=DEB-0280
 ```
 
@@ -171,7 +171,7 @@ Der Paketfilter im Linux-Kernel heißt **nftables**. Der ältere Befehl `iptable
 
 Fedora und Red Hat setzen auf `firewalld`. Es ordnet Netzwerkkarten Zonen zu:
 
-```console
+```console {on="Fedora, Red Hat, firewalld"}
 # firewall-cmd --permanent --new-zone=management
 # firewall-cmd --permanent --zone=management --add-source=10.10.10.0/24
 # firewall-cmd --permanent --zone=management --add-service=ssh
@@ -186,7 +186,7 @@ Achte auf `--permanent`. Ohne diesen Zusatz gilt eine Änderung sofort, ist aber
 
 Meist lohnt es sich, nftables unmittelbar zu benutzen. Die ganze Konfiguration steht in einer lesbaren Datei, `/etc/nftables.conf`:
 
-```text
+```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 #!/usr/sbin/nft -f
 flush ruleset
 
@@ -220,7 +220,7 @@ Vieles kennst du von pf, nur in anderer Schreibweise:
 
 Prüfen, laden, dauerhaft einschalten:
 
-```console
+```console {on="Debian 13, nftables"}
 # nft -c -f /etc/nftables.conf
 # (sleep 120; nft flush ruleset) &
 # nft -f /etc/nftables.conf
@@ -257,7 +257,7 @@ Wer welchen Ordner beschreiben darf, hast du in Abschnitt @shared-drives-one-pro
 
 Das Beispiel zeigt einen Linux-Server mit Samba, dem Programm, das Dateien für Windows, macOS und Linux freigibt. Jonas arbeitet am Projekt Nord, Mira am Projekt Süd:
 
-```console
+```console {on="Debian 13, Samba"}
 # apt install samba smbclient
 # groupadd office
 # groupadd p-north
@@ -275,7 +275,7 @@ Mira darf Dateien ablegen, sich aber nicht auf dem Server anmelden. Dafür sorgt
 
 Ersetze den Inhalt von `/etc/samba/smb.conf`:
 
-```text
+```text {on="Debian 13, Samba" file="/etc/samba/smb.conf"}
 [global]
     server role = standalone server
     server min protocol = SMB3
@@ -296,7 +296,7 @@ Ersetze den Inhalt von `/etc/samba/smb.conf`:
 
 Samba führt eigene Passwörter. Danach prüfst du die Datei und startest den Dienst neu:
 
-```console
+```console {on="Debian 13, Samba"}
 # smbpasswd -a jonas
 # smbpasswd -a mira
 # testparm -s
@@ -309,7 +309,7 @@ Port 445 gehört in die Regelmatrix, von den Arbeitsplätzen zum Dateiserver. Au
 
 Dieselbe Prüfung wie am Arbeitsplatz geht auch ohne zweiten Rechner, mit `smbclient`. Melde dich als Mira an und versuche zu überschreiben, umzubenennen und zu löschen. Jonas hat vorher `plan.txt` in seinen Ordner gelegt.
 
-```console
+```console {on="Debian 13, Samba"}
 $ smbclient //127.0.0.1/projects -U mira
 smb: \> cd north
 smb: \north\> get plan.txt
@@ -328,7 +328,7 @@ Lesen geht, ändern nicht. Hätte Mira den Anhang geöffnet, wäre das Projekt S
 
 So nimmst du allen die Schreibrechte an einem fertigen Projekt:
 
-```console
+```console {on="Debian 13"}
 # chown -R root:p-north /srv/projects/north
 # chmod -R g-w /srv/projects/north
 ```
@@ -373,7 +373,7 @@ Eine normale Änderung hat sechs Schritte:
 
 Eine richtige Schreibweise heißt noch nicht, dass du danach hineinkommst. Für Änderungen am eigenen Zugang stellst du deshalb einen Wecker, der alles zurücksetzt, wenn du ihn nicht abstellst:
 
-```console
+```console {on="Debian 13"}
 # cp -p /etc/ssh/sshd_config /root/sshd_config.old
 # systemd-run --on-active=10min --unit=way-back \
     sh -c 'cp -p /root/sshd_config.old /etc/ssh/sshd_config; systemctl restart ssh'
@@ -381,7 +381,7 @@ Eine richtige Schreibweise heißt noch nicht, dass du danach hineinkommst. Für 
 
 Jetzt änderst du die Datei, prüfst mit `sshd -t`, startest `ssh` neu und meldest dich in einem *zweiten* Fenster an. Klappt das, stellst du den Wecker ab:
 
-```console
+```console {on="Debian 13"}
 # systemctl stop way-back.timer
 ```
 
@@ -391,7 +391,7 @@ Klappt es nicht, wartest du zehn Minuten.
 
 **Teil A: Messen (20 Minuten).** Lass Lynis auf der Debian-Vorlage laufen. Sichere Index und Vorschläge in eine Datei mit Datum. Halte auch fest: Zahl der lauschenden Dienste, der eingeschalteten Dienste und der anmeldefähigen Konten.
 
-```console
+```console {on="Debian 13"}
 # lynis audit system --quick --no-colors > lynis-before.txt
 # ss -tuln | tail -n +2 | wc -l
 # systemctl list-unit-files --type=service --state=enabled | grep -c enabled

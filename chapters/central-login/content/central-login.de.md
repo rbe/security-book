@@ -72,14 +72,14 @@ Lege vorher Sicherungspunkte von `admin` und `office` an, denn nach der Übung k
 
 Der neue Rechner entsteht aus der Vorlage und hängt zuerst an `vmbr0`, um Programme zu laden:
 
-```console
+```console {on="Proxmox VE"}
 # qm clone 900 215 --name accounts --full
 # qm start 215
 ```
 
 Lade zuerst die Pakete, die später auf `admin` und `office` gebraucht werden. Die beiden haben kein Internet, stammen aber aus derselben Vorlage. Danach kommt Samba selbst:
 
-```console
+```console {on="accounts, Debian 13"}
 accounts# apt update
 accounts# install -d /var/tmp/member
 accounts# apt install --download-only -o Dir::Cache::archives=/var/tmp/member \
@@ -90,13 +90,13 @@ accounts# poweroff
 
 Fragt die Installation nach einem Standard-Realm, lass das Feld leer. Hänge `accounts` dann mit `qm set 215 --net0 virtio,bridge=vmbr10` ins LAN und gib ihm wie in Abschnitt @building-the-lab Name, SSH-Schlüssel und die Adresse `10.10.10.5`. In `/etc/hosts` muss der Name auf diese Adresse zeigen und nicht auf `127.0.1.1`:
 
-```text
+```text {on="accounts, Debian 13"}
 10.10.10.5  accounts.ad.lab.example  accounts
 ```
 
 Die Domäne heißt `ad.lab.example`. Nimm im echten Netz einen Unterbereich eines Namens, der dir gehört. Das Passwort, das der Befehl verlangt, gehört dem Konto `Administrator`. Denk dir ein langes aus und schreibe es auf Papier.
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# systemctl disable --now smbd nmbd winbind
 accounts# rm /etc/samba/smb.conf
 accounts# samba-tool domain provision --realm=AD.LAB.EXAMPLE --domain=LAB \
@@ -108,7 +108,7 @@ accounts# systemctl enable --now samba-ad-dc
 
 Der Domänencontroller ist auch der DNS-Server der Domäne. Trage ihn auf allen drei Rechnern in `/etc/resolv.conf` ein und prüfe, ob er antwortet:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# cat /etc/resolv.conf
 search ad.lab.example
 nameserver 10.10.10.5
@@ -122,7 +122,7 @@ _ldap._tcp.ad.lab.example has SRV record 0 100 389 accounts.ad.lab.example.
 
 Die Voreinstellung stammt aus einer anderen Zeit:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool domain passwordsettings show
 Password complexity: on
 Minimum password length: 7
@@ -133,7 +133,7 @@ Account lockout threshold (attempts): 0
 
 Sieben Zeichen sind zu wenig, und beliebig viele Rateversuche sind zu viele. Der Wechsel alle 42 Tage führt zu „Sommer2026!“ und danach zu „Herbst2026!“. Besser sind lange Passwörter, die bleiben dürfen, und eine Bremse:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool domain passwordsettings set --min-pwd-length=12 --max-pwd-age=0 \
     --complexity=off --account-lockout-threshold=10 --account-lockout-duration=15 \
     --reset-account-lockout-after=15
@@ -143,7 +143,7 @@ Nach zehn Fehlversuchen ist das Konto fünfzehn Minuten gesperrt. Stelle die Sch
 
 ### Konten und Gruppen
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool user create mira
 accounts# samba-tool user create jonas-adm --description="Manages servers"
 accounts# samba-tool group add office
@@ -154,7 +154,7 @@ accounts# samba-tool group addmembers server-admins jonas-adm
 
 Das Verwaltungskonto kommt zusätzlich in die Gruppe **Protected Users**. Der Domänencontroller nimmt von ihren Mitgliedern das alte Verfahren NTLM (NT LAN Manager) nicht mehr an, dessen Hashes sich nach einem Diebstahl direkt weiterbenutzen lassen (pass the hash), und auf Windows-Rechnern bleibt weniger von ihnen im Speicher zurück [3]:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool group addmembers "Protected Users" jonas-adm
 ```
 
@@ -162,7 +162,7 @@ Konten für Dienste und Rechner gehören dort nicht hinein. Bei Mitgliedern von 
 
 Die Gegenprobe erzwingt einmal NTLM und einmal Kerberos:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# smbclient //accounts.ad.lab.example/netlogon -U jonas-adm --use-kerberos=off -c ls
 session setup failed: NT_STATUS_ACCOUNT_RESTRICTION
 accounts# smbclient //accounts.ad.lab.example/netlogon -U jonas-adm --use-kerberos=required -c ls
@@ -176,7 +176,7 @@ accounts# smbclient //accounts.ad.lab.example/netlogon -U jonas-adm --use-kerber
 
 Ein Rechner tritt der Domäne mit dem Passwort eines Kontos bei, das dazu berechtigt ist. Die meisten Anleitungen nehmen `Administrator`. Du würdest also das wertvollste Passwort der Reihe nach in jeden Arbeitsplatz tippen, und Regel 3 wäre schon am ersten Tag gebrochen. Lege lieber ein Konto an, das nichts kann, außer neue Rechner aufzunehmen:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool user create joiner
 accounts# wbinfo -n joiner
 S-1-5-21-222636298-189783016-1751437086-1110 SID_USER (1)
@@ -191,13 +191,13 @@ Die lange Nummer am Ende ist die deines Kontos aus der Ausgabe davor. Die andere
 
 Kopiere den Ordner `/var/tmp/member` auf beide Rechner und installiere die Pakete von dort:
 
-```console
+```console {on="office, Debian 13, Samba"}
 office# apt install /var/tmp/member/*.deb
 ```
 
 Dann kommen zwei Dateien. In `/etc/krb5.conf`:
 
-```text
+```text {on="office, Debian 13, Samba" file="/etc/krb5.conf"}
 [libdefaults]
     default_realm = AD.LAB.EXAMPLE
     dns_lookup_kdc = true
@@ -205,7 +205,7 @@ Dann kommen zwei Dateien. In `/etc/krb5.conf`:
 
 Und in `/etc/samba/smb.conf`:
 
-```text
+```text {on="office, Debian 13, Samba" file="/etc/samba/smb.conf"}
 [global]
     workgroup = LAB
     realm = AD.LAB.EXAMPLE
@@ -221,7 +221,7 @@ Und in `/etc/samba/smb.conf`:
 
 Die Zeilen mit `idmap` sorgen dafür, dass jedes Konto auf jedem Rechner dieselbe Nummer bekommt. Jetzt der Beitritt:
 
-```console
+```console {on="office, Debian 13, Samba"}
 office# net ads join -U joiner
 Using short domain name -- LAB
 Joined 'OFFICE' to dns domain 'ad.lab.example'
@@ -231,7 +231,7 @@ office# pam-auth-update --enable winbind mkhomedir
 
 Ergänze in `/etc/nsswitch.conf` am Ende der Zeilen `passwd:` und `group:` das Wort `winbind`, falls es dort fehlt. Danach kennt der Rechner Konten, die auf ihm nie angelegt wurden:
 
-```console
+```console {on="office, Debian 13, Samba"}
 office# wbinfo -t
 checking the trust secret for domain LAB via RPC calls succeeded
 office# id mira
@@ -244,14 +244,14 @@ Sind alle Rechner beigetreten, sperre das Beitrittskonto bis zum nächsten Mal m
 
 Bis hierher darf *jedes* Konto der Domäne auf *jeden* Rechner, auch `Administrator`. Die Einschränkung ist eine Zeile in `/etc/security/pam_winbind.conf`. Auf `office`:
 
-```text
+```text {on="office, Debian 13, Samba" file="/etc/security/pam_winbind.conf"}
 [global]
 require_membership_of = LAB\office
 ```
 
 Auf `admin` steht dort `LAB\server-admins`, und diese Gruppe bekommt `sudo`:
 
-```console
+```console {on="admin, Debian 13"}
 admin# visudo -f /etc/sudoers.d/server-admins
 admin# cat /etc/sudoers.d/server-admins
 %server-admins ALL=(ALL:ALL) ALL
@@ -271,7 +271,7 @@ Die beiden unteren Zeilen sind das Ebenenmodell. Wer jetzt `office` übernimmt, 
 
 Das Konto von Mira wird gesperrt. Mira hat aber vor Monaten einen SSH-Schlüssel auf dem Rechner hinterlegt:
 
-```console
+```console {on="accounts/office, Debian 13"}
 accounts# samba-tool user disable mira
 $ ssh mira@10.10.10.30
 mira@office:~$
@@ -281,7 +281,7 @@ Die Tür steht offen. Beim Schlüssel prüft SSH die Datei `authorized_keys` und
 
 Zwei Einstellungen schließen das. `AllowGroups` prüft die Gruppe bei jeder Art der Anmeldung. Und für Domänenkonten verlangt SSH *beides*, Schlüssel und Passwort. Lege auf `admin` neben der Datei aus Abschnitt @the-seven-steps eine zweite an:
 
-```text
+```text {on="admin, Debian 13" file="/etc/ssh/sshd_config.d/20-domain.conf"}
 # /etc/ssh/sshd_config.d/20-domain.conf
 AllowGroups server-admins
 Match Group server-admins
@@ -313,7 +313,7 @@ Steht der Domänencontroller still, kommt niemand mehr irgendwo hinein, auch du 
 
 **Die Sicherung** hilft gegen beides. Samba schreibt die ganze Domäne in eine Datei:
 
-```console
+```console {on="accounts, Debian 13, Samba"}
 accounts# install -d -m 700 /srv/domain
 accounts# samba-tool domain backup offline --targetdir=/srv/domain
 ...
@@ -326,13 +326,13 @@ Darin stecken die Schlüssel aller Konten. Behandle sie wie den Umschlag: Der Si
 
 In einem kleinen Netz melden sich `Administrator` und neue Mitglieder von *Domain Admins* fast nie. Deshalb ist jede solche Meldung ein Grund, zum Telefon zu greifen. Schalte die Aufzeichnung im Abschnitt `[global]` der `smb.conf` auf `accounts` ein und starte `samba-ad-dc` neu:
 
-```text
+```text {on="accounts, Debian 13, Samba"}
     log level = 1 auth_audit:3 dsdb_group_audit:5
 ```
 
 In `/var/log/samba/log.samba` steht dann, gekürzt:
 
-```text
+```text {on="accounts, Debian 13, Samba"}
 Auth: [Kerberos KDC,ENC-TS Pre-authentication] user [Administrator@AD.LAB.EXAMPLE]
   status [NT_STATUS_WRONG_PASSWORD] remote host [ipv4:10.10.10.5:54564]
 Group Change [Added] at [Thu, 24 Dec 2026 09:21:35.735708 UTC] status [Success]
@@ -351,7 +351,7 @@ Wie aus so einer Zeile eine Nachricht auf deinem Telefon wird, zeigt Kapitel @mo
 
 **Proxmox.** Wer den Host verwaltet, kann jede Platte jeder Maschine lesen, auch die von `accounts`. Er gehört auf Ebene 0. Arbeite nicht mit `root@pam`, sondern mit persönlichen Konten in der eigenen Benutzerverwaltung von Proxmox:
 
-```console
+```console {on="Proxmox VE"}
 # pveum group add admins --comment "Server administration"
 # pveum acl modify / --groups admins --roles Administrator
 # pveum user add jonas@pve --groups admins
@@ -364,7 +364,7 @@ Den zweiten Faktor richtet Jonas danach selbst in der Weboberfläche ein, unter 
 
 Für die Arbeitsplätze auf Ebene 2 gibt es kein Domänenkonto mit Administratorrechten, sondern ein lokales je Rechner. Ohne Domäne stehen die Passwörter im Passwortmanager (Abschnitt @windows-workplaces). In einer Domäne übernimmt das **LAPS** (Local Administrator Password Solution). Jeder Rechner denkt sich sein Passwort selbst aus, hinterlegt es im Verzeichnis und wechselt es regelmäßig. LAPS steckt in allen gepflegten Fassungen von Windows 11 und braucht Active Directory oder Entra ID als Ablage [5]. Mit Active Directory sind es vier Schritte [6]:
 
-```console
+```console {on="Windows Server 2025"}
 PS> Update-LapsADSchema
 PS> Set-LapsADComputerSelfPermission -Identity Workplaces
 PS> Set-LapsADReadPasswordPermission -Identity Workplaces `
@@ -387,7 +387,7 @@ Der vierte ist eine Gruppenrichtlinie für die Arbeitsplätze mit dem Ablageort 
 
 **Teil F: Alarm (15 Minuten).** Nimm `mira` von `admin` aus in *Domain Admins* auf und wieder heraus. Finde beide Zeilen im Protokoll:
 
-```console
+```console {on="admin, Debian 13, Samba"}
 admin# samba-tool group addmembers "Domain Admins" mira \
     -H ldap://accounts.ad.lab.example -U Administrator
 ```

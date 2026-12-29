@@ -103,7 +103,7 @@ In Wirklichkeit gibt es Dutzende Labore und größere Netze. Das Muster bleibt d
 
 **Technikverwaltung ist eine Insel.** Hinein führt nur ein **Sprungrechner** (jump host): ein einzelner, streng gepflegter Rechner, an dem man sich mit persönlichem Konto und zweitem Faktor anmeldet. Von dort geht es weiter. Mit SSH ist das für die Berechtigten kein Umweg:
 
-```console
+```console {on="Debian 13"}
 $ ssh -J jump.university.example admin@10.20.190.20
 ```
 
@@ -111,7 +111,7 @@ $ ssh -J jump.university.example admin@10.20.190.20
 
 Ein **VLAN** (virtual LAN) ist ein getrenntes Netz, das sich ein Kabel mit anderen teilt. Jedes Paket trägt die Nummer seines VLANs. Diese Markierung (tag) regelt der Standard IEEE 802.1Q. Ein Anschluss für mehrere VLANs heißt am Switch *Trunk*, einer für ein einzelnes *Access Port*. So genügt der Firewall ein schneller Anschluss für alle Zonen. Für jede gibt es eine Datei, hier `/etc/hostname.vlan130`:
 
-```text
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.vlan130"}
 parent vio0 vnetid 130 description "Lab Physics"
 inet 10.20.130.1 255.255.255.0
 ```
@@ -135,7 +135,7 @@ Ein Institut kann damit den zentralen Rahmen enger machen, aber nie weiter.
 
 Das technische Mittel dafür sind Anker, die du aus Kapitel @running-pf kennst [3]. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 # --- Macros (excerpt) ---
 administration = "vlan110"
 students       = "vlan120"
@@ -187,7 +187,7 @@ load anchor "institute/informatics" from "/etc/pf.institute.informatics"
 
 Studierende tauchen in Regel 12 nicht auf, weder mit `$students` noch mit `$vpn_students`. Für sie sind die Labore gesperrt, egal was ein Institut in seine Datei schreibt. Die Physik erlaubt in ihrer eigenen Datei, was sie braucht:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.institute.physics"}
 # /etc/pf.institute.physics, in charge: Prof. Lind
 instrument = "10.20.130.10"
 pass out inet proto tcp from 10.20.140.0/24 to $instrument port 443   # (P1) evaluation, until 2027-03-31
@@ -200,14 +200,14 @@ Zwei Einzelheiten machen die Aufteilung sicher:
 
 Geprüft und geladen wird jeder Anker einzeln, ohne die übrigen zu berühren:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -a institute/physics -nf /etc/pf.institute.physics
 # pfctl -a institute/physics -f /etc/pf.institute.physics
 ```
 
 > **Dasselbe mit nftables: zwei Stufen.** Aus Ankern werden Ketten, und die Sperre zum Kern steht *vor* den Sprüngen:
 >
-> ```text
+> ```text {on="Debian 13, nftables"}
 >   chain forward {
 >     type filter hook forward priority filter; policy drop;
 >     ct state established,related accept
@@ -261,14 +261,14 @@ Bei 802.1X weist sich auch die *Gegenseite* aus, und zwar mit einem Zertifikat, 
 
 Ein Zugangspunkt strahlt mehrere Netznamen aus und versieht die Pakete jedes Netzes mit einer VLAN-Nummer. Auf der Firewall entsteht daraus je eine Schnittstelle, wie in Abschnitt @the-zones-of-a-university gezeigt. In einem kleineren Netz mit der Nummer 20 für Gäste sieht `/etc/hostname.vlan20` so aus:
 
-```text
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.vlan20"}
 parent vio1 vnetid 20
 inet 10.10.20.1 255.255.255.0
 ```
 
 In `pf.conf` genügen für das Gastnetz wenige Regeln:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 guest  = "vlan20"
 table <internal> const { 10/8, 172.16/12, 192.168/16 }
 
@@ -281,7 +281,7 @@ pass in on $guest inet proto udp to any port 443
 
 Vorsicht, hier versteckt sich eine Falle, die du nach Kapitel @setting-up-pf erkennen kannst. Die Sperre mit `quick` soll verhindern, dass Gäste interne Adressen erreichen. Sie trifft aber auch die Firewall selbst, denn `10.10.20.1` liegt in der Tabelle `<internal>`. Die DNS-Regel darüber hat kein `quick`, wird also überstimmt. Richtig lautet sie:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass in quick on $guest inet proto { tcp udp } to ($guest) port 53
 ```
 
@@ -289,7 +289,7 @@ pass in quick on $guest inet proto { tcp udp } to ($guest) port 53
 
 Um ein OpenBSD-Notebook mit einem WLAN zu verbinden, genügt eine Datei wie `/etc/hostname.iwx0`:
 
-```text
+```text {on="OpenBSD 8.0" file="/etc/hostname.iwx0"}
 join "Office" wpakey "a-long-and-random-password"
 join "eduroam-guest"
 inet autoconf
@@ -342,13 +342,13 @@ Auch das ist eine Zone mit eigenen Regeln und gehört in den Plan.
 
 Eine Firewall für zehntausend Personen darf nicht ausfallen, auch nicht für Updates. In Kapitel @running-pf hast du CARP und pfsync kennengelernt. Für jede Zone gibt es eine gemeinsame Adresse, die als Gateway dient. Beide Geräte brauchen dafür eigene Adressen, zum Beispiel `.2` und `.3`, und teilen sich die `.1`. `/etc/hostname.carp130` auf dem ersten Gerät:
 
-```text
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.carp130"}
 inet 10.20.130.1 255.255.255.0 10.20.130.255 vhid 130 carpdev vlan130 pass SECRET advskew 0
 ```
 
 Auf dem zweiten steht `advskew 100`. Ein eigenes Kabel zwischen beiden überträgt die Zustände, `/etc/hostname.pfsync0`:
 
-```text
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.pfsync0"}
 syncdev vio3 up
 ```
 
@@ -356,7 +356,7 @@ Die Reihenfolge zählt. Mit `up syncdev vio3` meldet OpenBSD 8.0 „Device not c
 
 Das Regelwerk aus Abschnitt @the-rule-set-limits-from-the-center-decisions-on-site braucht für das Paar zwei weitere Zeilen, direkt nach `antispoof`:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass quick on vlan inet proto carp keep state (no-sync)
 pass quick on vio3 inet proto pfsync keep state (no-sync)
 ```
@@ -375,13 +375,13 @@ Technisch ist das alles lösbar. Schwierig wird es am Dienstag um 14 Uhr, wenn e
 
 Ausnahmen wird es immer geben. Gefährlich werden sie, wenn sie bleiben. Eine **Ausnahme mit Ablaufdatum** (time-limited exception) hat immer fünf Angaben: Zweck, Person, Quelle und Ziel, Schutzmaßnahme, Ende. Trage das Ende so in die Regel ein, dass ein Programm es findet:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 pass out inet proto tcp from 10.20.140.0/24 to $instrument port 443   # (P1) evaluation, until 2027-03-31
 ```
 
 Dieses kleine Skript meldet jede Nacht, was abgelaufen ist:
 
-```sh
+```sh {on="fw, OpenBSD 8.0" file="expired.sh"}
 #!/bin/sh
 # expired.sh: shows temporary rules whose date has passed
 today=$(date +%Y-%m-%d)
@@ -395,7 +395,7 @@ for f in "$@"; do
 done
 ```
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # sh expired.sh /etc/pf.conf /etc/pf.institute.*
 ```
 
@@ -456,7 +456,7 @@ Beginne dort, wo der Gewinn am größten und der Widerstand am kleinsten ist. Me
 
 **Teil B: Aufbauen (3 Stunden).** Lege auf Proxmox eine VLAN-fähige Brücke `vmbr40` ohne Netzwerkkarte an, mit den zusätzlichen Zeilen `bridge-vlan-aware yes` und `bridge-vids 2-4094`. Gib `fw` eine Karte daran. Sie heißt dort `vio3`, und diesen Namen setzt du in den Dateien `hostname.vlan…` hinter `parent` ein. Kopiere deine Debian-Vorlage fünfmal und hänge die Kopien mit `tag=` in fünf Zonen: Studierende, Physik, Informatik, Server, Datenbanken:
 
-```console
+```console {on="Proxmox VE"}
 # qm set 241 --net0 virtio,bridge=vmbr40,tag=120
 ```
 

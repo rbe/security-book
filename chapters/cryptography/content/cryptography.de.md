@@ -20,7 +20,7 @@ Bei Kryptografie denken die meisten an Geheimhaltung. In der Praxis sind die bei
 
 Eine **Hashfunktion** (hash function) macht aus beliebig vielen Daten eine kurze Zeichenfolge fester Länge. Dieselben Daten ergeben immer dasselbe Ergebnis. Ändert sich ein einziges Zeichen, sieht das Ergebnis völlig anders aus:
 
-```console
+```console {on="Debian 13"}
 $ echo 'Invoice: 100 Euro' | sha256sum
 b9f212ed0bae6de44b880daa9f90f8b7afea8349070802afcccd628996695db0  -
 $ echo 'Invoice: 900 Euro' | sha256sum
@@ -58,7 +58,7 @@ Dreht man das Prinzip um, entsteht eine **digitale Signatur** (digital signature
 
 OpenBSD liefert dafür das kleine Programm `signify` [1]. Auf Debian heißt es `signify-openbsd` und kommt aus dem gleichnamigen Paket. Es lohnt sich, das einmal selbst auszuprobieren:
 
-```console
+```console {on="Debian 13, signify"}
 $ signify -G -p jonas.pub -s jonas.sec
 $ signify -S -s jonas.sec -m invoice.txt
 $ signify -V -p jonas.pub -m invoice.txt
@@ -67,7 +67,7 @@ Signature Verified
 
 `-G` erzeugt das Schlüsselpaar, `-S` unterschreibt und legt `invoice.txt.sig` an, `-V` prüft. Ändere jetzt ein Zeichen in der Datei und prüfe erneut:
 
-```console
+```console {on="Debian 13, signify"}
 $ signify -V -p jonas.pub -m invoice.txt
 signify: signature verification failed
 ```
@@ -133,14 +133,14 @@ Erlaubt sein sollten nur TLS 1.2 und 1.3. Ältere Versionen und alle Fassungen d
 
 Mit `openssl` fragst du ein Zertifikat ohne Browser ab:
 
-```console
+```console {on="Debian 13, OpenSSL"}
 $ openssl s_client -connect www.openbsd.org:443 -servername www.openbsd.org </dev/null 2>/dev/null \
     | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
 ```
 
 Der erste Teil baut die Verbindung auf, der zweite zerlegt das Zertifikat. Wer lieber klickt, findet dieselben Angaben im Browser hinter dem Symbol links neben der Adresse. Viele Geräte im Büro stellen sich ihr Zertifikat selbst aus. Für einen Netzwerkspeicher sieht das Ergebnis dann so aus:
 
-```console
+```console {on="Debian 13, OpenSSL"}
 subject=CN=nas.office.example
 issuer=CN=nas.office.example
 notBefore=Dec 25 11:02:35 2026 GMT
@@ -185,7 +185,7 @@ Auf Debian heißt das Paket `gnupg`, auf OpenBSD ebenfalls (`pkg_add gnupg`), au
 
 ### Ein Schlüsselpaar anlegen
 
-```console
+```console {on="Debian 13, GnuPG"}
 $ gpg --quick-generate-key "Jonas <jonas@office.example>" default default 2y
 $ gpg --list-keys
 pub   ed25519 2026-12-22 [SC] [expires: 2028-12-21]
@@ -202,7 +202,7 @@ GPG legt außerdem ein **Widerrufszertifikat** (revocation certificate) im Ordne
 
 Anna bekommt Jonas' öffentlichen Schlüssel, spielt ihn ein und prüft eine signierte Rechnung:
 
-```console
+```console {on="Debian 13, GnuPG"}
 $ gpg --import jonas.asc
 $ gpg --verify invoice.txt.asc invoice.txt
 gpg: Good signature from "Jonas <jonas@office.example>" [unknown]
@@ -214,7 +214,7 @@ Beide Aussagen stimmen. Die Unterschrift passt zum Schlüssel, aber dass der Sch
 
 Anna ruft Jonas unter der Nummer an, die sie schon kennt, und lässt sich den Fingerabdruck vorlesen. Stimmt er, hält sie das fest:
 
-```console
+```console {on="Debian 13, GnuPG"}
 $ gpg --quick-lsign-key D7CB35833AAE5932BBB06F9009462D9E50DD28E3
 $ gpg --verify invoice.txt.asc invoice.txt
 gpg: Good signature from "Jonas <jonas@office.example>" [full]
@@ -224,7 +224,7 @@ Aus `unknown` ist `full` geworden, die Warnung ist weg. Der Buchstabe `l` im Bef
 
 ### Verschlüsseln und entschlüsseln
 
-```console
+```console {on="Debian 13, GnuPG"}
 $ gpg --armor --encrypt --sign -r anna@office.example invoice.txt
 $ gpg --decrypt invoice.txt.asc
 ```
@@ -321,7 +321,7 @@ Kryptografie ist selten das schwächste Glied. Angreifer knacken sie nicht, sie 
 
 **Teil C: Signieren und fälschen (25 Minuten, zu Abschnitt @gpg-protecting-files-and-email).** Du brauchst zwei Personen, aber nur einen Rechner. GPG hebt alles, was zu einer Person gehört, in einem Ordner auf. Mit `--homedir` bekommt jede ihren eigenen:
 
-```console
+```console {on="Debian 13, GnuPG"}
 $ mkdir -m 700 gpg-jonas gpg-anna
 $ gpg --homedir gpg-jonas --quick-generate-key "Jonas <jonas@office.example>" default default 1m
 $ gpg --homedir gpg-anna --quick-generate-key "Anna <anna@office.example>" default default 1m

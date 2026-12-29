@@ -52,19 +52,19 @@ Ohne **Zeitabgleich** (time synchronization) lassen sich Ereignisse mehrerer Rec
 
 Einige nützliche Abfragen:
 
-```console
+```console {on="Debian 13, OpenBSD 8.0"}
 # journalctl -u ssh --since "1 hour ago"
 # journalctl -p err -b
 # grep 'Failed password' /var/log/authlog
 ```
 
-```console
+```console {on="Windows 11"}
 PS> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-1)}
 ```
 
 Die Nummer 4625 steht für eine fehlgeschlagene Anmeldung, 4624 für eine erfolgreiche. Auf macOS fragst du das einheitliche Protokoll ab:
 
-```console
+```console {on="macOS 26"}
 $ log show --last 1h --info --predicate 'process == "sshd-session"'
 ```
 
@@ -84,7 +84,7 @@ Eine neue Maschine `loghost` genügt. Im LAN hat sie nichts verloren: `web` steh
 
 **Das Netz.** Lege auf dem Proxmox-Host die Brücke `vmbr50` an, mit denselben Zeilen wie für `vmbr30` in Abschnitt @building-the-lab. Danach bekommt `fw` eine vierte Karte:
 
-```console
+```console {on="Proxmox VE"}
 # ifreload -a
 # qm shutdown 201
 # qm set 201 --net3 virtio,bridge=vmbr50
@@ -93,7 +93,7 @@ Eine neue Maschine `loghost` genügt. Im LAN hat sie nichts verloren: `web` steh
 
 Auf `fw` heißt die neue Karte `vio3`. Hängt dort noch die Karte aus der Übung in Kapitel @university-network, nimm auf dem Host die nächste freie Nummer hinter `--net` und auf `fw` den Namen, den `ifconfig vio` neu anzeigt.
 
-```console
+```console {on="fw, OpenBSD 8.0"}
 # echo 'inet 10.10.50.1 255.255.255.0' > /etc/hostname.vio3
 # sh /etc/netstart vio3
 ```
@@ -109,7 +109,7 @@ Auf `fw` heißt die neue Karte `vio3`. Hängt dort noch die Karte aus der Übung
 
 In der Zeile für die Protokollzone stehen nur Striche, bis auf den Ping aus Regel 2. In `/etc/pf.conf` ergänzt du die Makros, nimmst `$logzone` in die Zeile mit `antispoof` auf und fügst die beiden Regeln vor `pass out inet` ein:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 logzone = "vio3"
 admin   = "10.10.10.10"
 loghost = "10.10.50.20"
@@ -125,7 +125,7 @@ Lade das Regelwerk wie immer mit der Rettungsleine aus Abschnitt @from-the-matri
 
 **Der Empfang.** `rsyslog` ist seit Kapitel @lab in der Vorlage installiert, also auch auf den anderen Debian-Maschinen. Lege auf `loghost` die Datei `/etc/rsyslog.d/10-receive.conf` an:
 
-```text
+```text {on="loghost, Debian 13, rsyslog" file="/etc/rsyslog.d/10-receive.conf"}
 module(load="imtcp")
 input(type="imtcp" port="514")
 template(name="per_host" type="string" string="/var/log/remote/%FROMHOST-IP%/%$YEAR%-%$MONTH%-%$DAY%.log")
@@ -162,7 +162,7 @@ Im Labor läuft das unverschlüsselt. In einem echten Netz benutzt du TLS, bei O
 
 > **Prüfe das Ausbleiben.** Ein Rechner, der plötzlich schweigt, ist verdächtiger als einer, der viel meldet. Diese Zeile auf `loghost` listet Verzeichnisse, in denen heute noch nichts angekommen ist:
 >
-> ```console
+> ```console {on="loghost, Debian 13"}
 > # find /var/log/remote -mindepth 1 -maxdepth 1 -type d ! -newermt "$(date +%F)"
 > ```
 
@@ -189,7 +189,7 @@ In echten Netzen bekommt der Sensor über einen Spiegelanschluss des Switches ei
 
 Installiere `suricata` in der Vorlage und erzeuge `web` neu, damit die Maschine nicht ans Produktivnetz muss. Schreibe dann `/etc/suricata/rules/lab.rules`:
 
-```text
+```text {on="web, Debian 13, Suricata" file="/etc/suricata/rules/lab.rules"}
 alert tcp any any -> 10.10.30.0/24 any (msg:"LAB port scan suspected"; flags:S,12; threshold: type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
 alert tcp any any -> 10.10.30.0/24 22 (msg:"LAB many SSH connections"; flags:S,12; threshold: type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000002; rev:1;)
 ```
@@ -198,7 +198,7 @@ Gelesen: Melde, wenn eine Quelle innerhalb von 10 Sekunden mindestens 20 Verbind
 
 Prüfen und starten:
 
-```console
+```console {on="web, Debian 13, Suricata"}
 # suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/lab.rules
 # suricata -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/lab.rules -i ens18
 ```
@@ -207,19 +207,19 @@ Prüfen und starten:
 
 Das Regelwerk auf `fw` lässt von `admin` nur die Ports 22 und 3000 zu `web` durch. Einen Portscan hält es auf, bevor Suricata ihn sieht, und seine Spuren stehen im pflog. Für diesen Versuch erlaubst du deshalb vorübergehend alles von `admin` zu `web`. Die zusätzliche Regel steht nur im Speicher und nicht in der Datei:
 
-```console
+```console {on="fw, OpenBSD 8.0, pf"}
 fw# (cat /etc/pf.conf; echo 'pass in on vio0 inet from 10.10.10.10 to 10.10.30.10') | pfctl -f -
 ```
 
 Scanne von `admin` aus mit `nmap -F 10.10.30.10`. In `/var/log/suricata/fast.log` erscheint:
 
-```text
+```text {on="web, Debian 13, Suricata"}
 12/22/2026-15:25:03.356368  [**] [1:1000001:1] LAB port scan suspected [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.10.10.10:64978 -> 10.10.30.10:113
 ```
 
 Eine Zeile für hundert Anfragen, genau so war es gedacht. Und jetzt derselbe Scan, aber langsam, mit einer Anfrage pro Sekunde:
 
-```console
+```console {on="admin, Debian 13"}
 # nmap -sS -p 1-30 --max-rate 1 10.10.30.10
 ```
 
@@ -271,7 +271,7 @@ Archive server web, user svc-archive, password Summer-Archive-2019
 
 Das Konto `svc-archive` gibt es nirgends. Wer es benutzt, hat die Datei gelesen und wollte hinein. Auf `loghost` kommt in `/etc/rsyslog.d/05-alarm.conf` eine zweite Regel dazu, mit derselben Aktion `ommail` wie in Abschnitt @from-the-alarm-to-the-human:
 
-```text
+```text {on="loghost, Debian 13, rsyslog"}
 if ($msg contains "svc-archive") then {
     action(type="omfile" file="/var/log/alarm.log")
 }
@@ -279,7 +279,7 @@ if ($msg contains "svc-archive") then {
 
 Ein Versuch mit `ssh svc-archive@10.10.30.10` hinterlässt auf `web` eine Zeile, die sofort weitergereicht wird:
 
-```text
+```text {on="web, Debian 13"}
 sshd-session[2044]: Invalid user svc-archive from 10.10.10.30 port 35266
 ```
 
@@ -332,7 +332,7 @@ Bisher fehlen für diesen Alarm zwei Glieder. Das pflog liegt nur auf `fw`, denn
 
 **1. Das pflog weiterleiten.** `tcpdump` liest es mit, `logger` macht aus jeder Zeile eine gewöhnliche Meldung. Trage auf `fw` mit `crontab -e` als `root` eine Zeile ein:
 
-```text
+```text {on="fw, OpenBSD 8.0, pf"}
 * * * * * -s /usr/sbin/tcpdump -n -e -l -i pflog0 2>/dev/null | /usr/bin/logger -t pf -p local0.info
 ```
 
@@ -340,7 +340,7 @@ Der Befehl läuft dauerhaft. `cron` versucht trotzdem jede Minute, ihn zu starte
 
 **2. Die Regel und die Nachricht.** Auf `loghost` entsteht `/etc/rsyslog.d/05-alarm.conf`. Die Nummer 05 sorgt dafür, dass die Datei vor `10-receive.conf` gelesen wird, denn dort endet die Verarbeitung mit `stop`:
 
-```text
+```text {on="loghost, Debian 13, rsyslog" file="/etc/rsyslog.d/05-alarm.conf"}
 module(load="ommail")
 template(name="subject" type="string" string="ALARM: DMZ wants into the LAN")
 
@@ -358,13 +358,13 @@ Die letzte Zeile begrenzt die Nachrichten auf eine in fünf Minuten [7]. Ein Sca
 
 **3. Auslösen.** Prüfe die Datei mit `rsyslogd -N1`, starte mit `systemctl restart rsyslog` neu und spiele auf `web` den Eindringling:
 
-```console
+```console {on="web, Debian 13"}
 $ nc -z -w 1 10.10.10.10 22
 ```
 
 Wenige Sekunden später liegt auf `loghost` eine Nachricht im Postfach:
 
-```console
+```console {on="loghost, Debian 13"}
 # cat /home/jonas/Maildir/new/*
 ...
 Subject: ALARM: DMZ wants into the LAN
@@ -375,7 +375,7 @@ on vio2: 10.10.30.10.52566 > 10.10.10.10.22: S 3309840430:3309840430(0) win 6424
 
 **4. Aufs Telefon.** Im Labor endet der Weg in diesem Postfach. In einem echten Netz reicht `loghost` die Nachricht an ein Mailkonto weiter. Nimm dafür einen Anbieter, der vom eigenen Netz unabhängig ist, und lass dir dieses Konto auf dem Telefon mit Ton melden. In `/etc/smtpd.conf` ersetzt du die Zeile `action "relay" relay`:
 
-```text
+```text {on="loghost, Debian 13, OpenSMTPD"}
 table access file:/etc/smtpd-access
 action "relay" relay host smtp+tls://office@mail.provider.example:587 auth <access>
 ```
@@ -386,7 +386,7 @@ In `/etc/smtpd-access` steht eine Zeile mit `office`, einem Leerzeichen und den 
 
 Ein kaputter Alarmweg sieht genauso aus wie ein ruhiger Tag. Lass `loghost` deshalb jeden Morgen schreiben, auch wenn nichts war. Diese Datei liegt ausführbar unter `/etc/cron.daily/report`:
 
-```sh
+```sh {on="loghost, Debian 13" file="/etc/cron.daily/report"}
 #!/bin/sh
 # Daily report by mail: proves that the mail path works and names silent hosts
 silent=$(for dir in /var/log/remote/*/; do
@@ -426,7 +426,7 @@ Damit ist auch der fünfte Alarm aus Abschnitt @false-alarms-and-the-normal-stat
 
 **Teil D:** Ein Beispiel für `web`, das jeden ausgehenden Verbindungsversuch ins LAN meldet:
 
-```text
+```text {on="web, Debian 13, Suricata"}
 alert tcp 10.10.30.10 any -> 10.10.10.0/24 any (msg:"LAB DMZ wants into the LAN"; flags:S,12; classtype:policy-violation; sid:1000003; rev:1;)
 ```
 

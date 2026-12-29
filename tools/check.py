@@ -121,13 +121,26 @@ def check_prompt(label, text, language):
         problems.append(f"{label}: the outline in prompts/chapters/{label}.md differs from the chapter")
 
 
+def code_blocks(text):
+    """Every code block of a chapter: the block, its language, and its attributes: {on="fw, OpenBSD 8.0" file="/etc/pf.conf"}."""
+    return re.findall(r'^((?:> | +)?```(\w*)(?: \{(on="[^"\n]+"(?: file="[^"\n]+")?)\})?\n.*?^(?:> | +)?```$)', text, re.M | re.S)
+
+
+def check_code_labels(label, text):
+    """The reader sees beside every command and program where it belongs. Forms and letters have no label."""
+    for block, language, on in code_blocks(text):
+        if language != "text" and not on:
+            problems.append(f"{label}: a code block has no label {{on=\"MACHINE, SYSTEM\"}}: {block.splitlines()[1][:60]}")
+
+
 def check_translation(label, english, german):
     """Same sections, code and citations. Only blocks marked as "text" may be translated."""
     if [section_label(name) for name in sections(english, "en")] != [section_label(name) for name in sections(german, "de")]:
         problems.append(f"{label}: the German sections differ from the English ones. "
                         "A German heading names the English label: ## Titel {#english-label}")
-    code = [[block for block, language in re.findall(r"^((?:> | +)?```(\w*).*?^(?:> | +)?```$)", text, re.M | re.S) if language != "text"]
-            for text in (english, german)]
+    if [on for *_, on in code_blocks(english)] != [on for *_, on in code_blocks(german)]:
+        problems.append(f"{label}: machines and file names of the code differ between the German chapter and the English one")
+    code = [[block for block, language, _ in code_blocks(text) if language != "text"] for text in (english, german)]
     if code[0] != code[1]:
         problems.append(f"{label}: the code in the German chapter differs from the English one")
     if citations(split_sources(english, "en")[0]) != citations(split_sources(german, "de")[0]):
@@ -213,6 +226,7 @@ if not problems:
             if name != "glossary":
                 check_shape(f"{name} ({language})", text, language)
                 check_sources(f"{name} ({language})", text, language)
+                check_code_labels(f"{name} ({language})", text)
         if name == "glossary":
             continue
         # The prompt describes the English chapter, and the German one until there is an English one

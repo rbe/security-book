@@ -71,7 +71,7 @@ Ein **NAS** (network attached storage) ist ein kleiner Rechner mit Platten, der 
 
 Richte auf dem Server ein eigenes Konto für die Sicherung ein. Auf dem Büroserver, einem Linux-Rechner mit Samba, ist das ein Eintrag in `/etc/samba/smb.conf`:
 
-```text
+```text {on="NAS, Debian 13, Samba"}
 [backup]
     path = /srv
     valid users = backup-reader
@@ -83,7 +83,7 @@ Richte auf dem Server ein eigenes Konto für die Sicherung ein. Auf dem Büroser
 
 `force user = root` lässt das Konto jede Datei *lesen*, auch die im Ordner Personal. Deshalb stehen drei Einschränkungen daneben: nur lesen, nur dieses Konto, nur von der Adresse des NAS aus. Auf einem Windows-Server legst du dafür ein Konto an, das im ganzen Datenordner nur das Recht *Lesen* hat.
 
-```console
+```console {on="NAS, Debian 13, Samba"}
 # useradd --system --shell /usr/sbin/nologin backup-reader
 # smbpasswd -a backup-reader
 # testparm -s
@@ -136,7 +136,7 @@ Viele NAS-Geräte haben dafür einen USB-Anschluss und eine Funktion, die beim E
 
 Sag `restic` zuerst, wo die Sicherung liegt. Auf dem Linux-Server ist die Platte hier unter `/media/disk-a` eingebunden:
 
-```console
+```console {on="Debian 13, restic"}
 # export RESTIC_REPOSITORY=/media/disk-a/backup
 # restic init
 enter password for new repository:
@@ -150,7 +150,7 @@ irrecoverably lost.
 
 Unter Windows heißt nur die erste Zeile anders, alles Weitere ist gleich:
 
-```console
+```console {on="Windows 11, restic"}
 PS> $env:RESTIC_REPOSITORY = 'E:\backup'
 ```
 
@@ -158,7 +158,7 @@ PS> $env:RESTIC_REPOSITORY = 'E:\backup'
 
 ### Jeden Freitag
 
-```console
+```console {on="Debian 13, restic"}
 # restic backup /srv
 using parent snapshot 120bce4d
 
@@ -189,7 +189,7 @@ Statt der Platte bei der Chefin kann auch ein Onlinespeicher der andere Ort sein
 
 Die **Rücksicherung** (restore) entscheidet, was die Arbeit bis hierher wert ist. In diesem Beispiel hat ein Schadprogramm in der letzten Woche drei Dateien überschrieben und eine gelöscht, und die Sicherung vom Freitag hat das treu mitgenommen. Verschaffe dir einen Überblick:
 
-```console
+```console {on="Debian 13, restic"}
 # restic snapshots --compact
 ID        Time                 Host    Tags    Size
 ----------------------------------------------------------
@@ -201,7 +201,7 @@ a902e6f7  2026-12-18 15:04:34  server          976.569 KiB
 
 Welcher Stand ist der letzte gute? `restic diff` vergleicht zwei, `restic find` sucht eine Datei in allen:
 
-```console
+```console {on="Debian 13, restic"}
 # restic diff a902e6f7 2249a03e
 M    /srv/projects/north/plan1.txt
 M    /srv/projects/north/plan2.txt
@@ -215,7 +215,7 @@ Found matching entries in snapshot a902e6f7 from 2026-12-18 15:04:34
 
 Also `a902e6f7`. Hole den Ordner an einen *neuen* Platz und nie über das Original. Vielleicht ist dort etwas, das du noch brauchst:
 
-```console
+```console {on="Debian 13, restic"}
 # restic restore a902e6f7 --target /srv/restored --include /srv/projects/north
 Summary: Restored 8 / 6 files/dirs (976.562 KiB / 976.562 KiB) in 0:00
 ```
