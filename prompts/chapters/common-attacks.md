@@ -46,9 +46,14 @@ them.
 - Attacks on programs
   - Buffer overflow
     One wrong and one right line of C, and the real abort by the stack protector.
+  - Use after free
+    A hotel key after checkout. A few lines of C print the role `admin`. Rank and exploited
+    vulnerabilities from the lists of MITRE.
   - Input that turns into commands
     Injection and XSS in words, CSRF and SSRF in one sentence each. The examples are in chapters
     @owasp and @untrusted-input.
+  - Faster than the check
+    Race condition and TOCTOU, one table with the shop, the script and the container.
   - Zero-day: the vulnerability without a fix
     A point in time, not a kind of bug. The time after the fix is the larger problem.
   - The detour through the supplier
@@ -90,9 +95,16 @@ them.
   overflows and overwrites the guard value and the return address Caption: "Like a form with eight
   boxes, where somebody simply writes on into the next field. That field says where the program is
   to continue."
+- `use-after-free.svg`: Three states of one place in memory: the role guest moves in, the place is
+  given back, the text of a stranger moves in, and the old address still leads there Caption: "The
+  address stays the same, the guest changes. The program believes it is reading the role, and it reads
+  what somebody else has put there."
 - `injection.svg`: On the left, input arrives at the database as a command, on the right, a
   comment arrives as program code in the browsers of other visitors Caption: "The same mistake,
   two victims. On the left the operator's database obeys, on the right a visitor's browser."
+- `race.svg`: Two clicks on the same voucher: both ask before either of them has redeemed it, both
+  get a yes, and the voucher is used twice Caption: "Every single step is correct. The mistake is in
+  the gap between asking and redeeming."
 - `zero-day.svg`: Timeline: a vulnerability comes into being, is exploited, a fix appears, the fix
   is installed. Before the fix it is a zero-day, after it a homemade gap Caption: "The maker
   decides how long the yellow part is, you decide how long the red one is."
@@ -104,7 +116,7 @@ them.
   discards has already used up the space."
 
 ## Exercise
-Part A has six short cases with the violated security objective; one looks like a zero-day but is not.
+Part A has seven short cases with the violated security objective; one looks like a zero-day but is not.
 Part B compares the remembered hardware address of the reader's own router with its label. Part
 D is a table with proof and date; empty fields go to the list of risks from chapter @risks.
 
@@ -120,15 +132,17 @@ D is a table with proof and date; empty fields go to the list of risks from chap
 - Machines, rules and tools of the lab stay as they are.
 - The outputs in sections @attacks-on-the-path and @attacks-on-programs come from own runs
   under Linux.
+- One link to the chapter `memory` of *Art of Coding*, at use after free (rules in `../book.md`).
+- Use after free: the C program is so small that it shows the mistake and nothing that can be used.
 
 ## Tests
 - `debian.sh`: the output for the neighbor table and for the program with the too small buffer, and
-  that the corrected line does not fail. Not covered: everything else. The chapter explains attacks,
+  that the corrected line does not fail. The program that reads memory it has given back. Not covered: everything else. The chapter explains attacks,
   this test does not carry any out.
 
 ## New terms
 social engineering, malware, ransomware, ClickFix, brute force, password spraying, credential
-stuffing, ARP, ARP spoofing, DNS spoofing, DNSSEC, buffer overflow, zero-day, denial of service,
+stuffing, ARP, ARP spoofing, DNS spoofing, DNSSEC, buffer overflow, use after free, race condition, zero-day, denial of service,
 DDoS, botnet.
 
 ## Sources
@@ -143,5 +157,6 @@ DDoS, botnet.
 - OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
 - Debian Security Tracker: CVE-2024-3094, <https://security-tracker.debian.org/tracker/CVE-2024-3094>
 - Landesamt für Sicherheit in der Informationstechnik (Bavaria): Leitfaden zur Abwehr von Distributed Denial of Service (DDoS) - Angriffen (guide to fending off DDoS attacks, in German), version 1.0, August 18, 2023, <https://lsi.bayern.de/mam/aktuelles/ddos-prevention-leitfaden_v1_0.pdf>. The BSI has an overview in German at <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Gefaehrdungen/DDoS/ddos_node.html>
+- MITRE: 2025 CWE Top 10 KEV Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_kev_list.html>
 
 The speeds in the table in section @attacks-on-accounts are assumed, and the times are calculated from them. The examples in the exercise are made up.

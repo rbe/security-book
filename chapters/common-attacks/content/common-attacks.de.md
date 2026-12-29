@@ -180,7 +180,7 @@ Im Funk ist es am einfachsten. Der Angreifer spannt ein WLAN mit einem bekannten
 
 ## Angriffe auf Programme {#attacks-on-programs}
 
-Ein Programm erwartet eine bestimmte Eingabe und bekommt eine andere. Behandelt es sie falsch, tut es Dinge, die niemand vorgesehen hat. Die beiden ersten Angriffe dieses Abschnitts sind Spielarten dieses einen Fehlers.
+Ein Programm erwartet eine bestimmte Eingabe und bekommt eine andere. Behandelt es sie falsch, tut es Dinge, die niemand vorgesehen hat. Pufferüberlauf und Injection sind Spielarten dieses einen Fehlers. Beim Zugriff nach Freigabe und beim Wettlauf geht es um die Zeit: Etwas stimmte eben noch und stimmt jetzt nicht mehr.
 
 ### Pufferüberlauf
 
@@ -216,6 +216,40 @@ Der Fehler ist damit noch da, aber statt eines Einbruchs gibt es nur einen Abstu
 
 **Was schützt:** Du reparierst den Fehler nicht selbst, das tut der Hersteller. Deine Mittel sind Updates (Kapitel @vulnerabilities), wenige erreichbare Dienste und Dienste ohne Administratorrechte (Kapitel @hardening-servers). Auch die Wahl des Systems zählt: OpenBSD schaltet Schutzwerte, zufällige Speicheradressen (address space layout randomization, ASLR) und die Trennung von beschreibbarem und ausführbarem Speicher (W^X, „write xor execute“) ab Werk ein [9].
 
+### Zugriff nach Freigabe
+
+Ein Programm leiht sich ein Stück Speicher, gibt es zurück und sieht später noch einmal unter der alten Adresse nach. Inzwischen kann dort etwas anderes liegen. Dieser Fehler heißt **Zugriff nach Freigabe** (use after free). Es ist wie mit einem Hotelschlüssel, den bei der Abreise niemand zurückverlangt hat: Das Zimmer bekommt der nächste Gast, und der alte Schlüssel passt noch.
+
+![Drei Zustände derselben Stelle im Speicher: Die Rolle guest zieht ein, der Platz wird zurückgegeben, der Text eines Fremden zieht ein, und die alte Adresse führt noch immer dorthin](../images/use-after-free.de.svg)
+
+*Abbildung: Die Adresse bleibt, der Gast wechselt. Das Programm meint die Rolle zu lesen und liest, was jemand anderes dort abgelegt hat.*
+
+Zum Angriff wird das, wenn der Angreifer bestimmt, wer als Nächstes einzieht. In diesem Beispiel merkt sich das Programm die Rolle eines Benutzers. Nach dem Abmelden speichert es einen Text von außen:
+
+```c {on="C"}
+char *role = malloc(16);
+strcpy(role, "guest");
+free(role);                          /* signed out, the memory is given back */
+
+char *note = malloc(16);
+strcpy(note, "admin");               /* a text that a stranger has typed in */
+
+printf("role: %s\n", role);          /* wrong: the old address */
+```
+
+```console {on="Debian 13, GCC"}
+$ ./role
+role: admin
+```
+
+Nichts ist abgestürzt, und keine Grenze wurde überschritten. Deshalb bemerkt der Schutzwert aus dem vorigen Abschnitt nichts davon. Für Entwickler gibt es Prüfwerkzeuge, die einen solchen Zugriff im laufenden Programm melden. In Sprachen, die den Speicher selbst verwalten, etwa Python, Java und Go, kann der Fehler im Normalfall nicht vorkommen. Rust lehnt ihn schon beim Übersetzen ab, außer in Teilen, die als `unsafe` markiert sind.
+
+In der eben genannten Liste steht der Zugriff nach Freigabe auf Platz 7. Zählt man nur die Schwachstellen daraus, die nachweislich ausgenutzt werden, kommt er auf Platz 2, noch vor dem Schreiben außerhalb der Grenzen [12]. Oft trifft es Browser und Betriebssystemkerne, denn sie sind groß, in C und C++ geschrieben und verarbeiten ständig fremde Daten.
+
+**Woran du es merkst:** Kaum, manchmal an einem Absturz. In Warnmeldungen steht „use after free“ oder allgemeiner „memory corruption“.
+
+**Was schützt:** Dasselbe wie beim Pufferüberlauf, allem voran das Update. Starte das Programm danach neu, denn ein Browser, der seit drei Wochen offen ist, ist noch der alte. Wer programmiert, findet beide Fehler zum Ausprobieren, samt den Werkzeugen, die sie bemerken: Es gibt dazu das Kapitel ["Memory: where the data lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
+
 ### Eingaben, die zu Befehlen werden
 
 Webanwendungen setzen aus Eingaben Befehle zusammen. Trennt das Programm beides nicht sauber, liest es die Eingabe als Teil des Befehls.
@@ -234,6 +268,24 @@ Injection und XSS führen die eben genannte Liste an, XSS auf Platz 1 und SQL-In
 **Woran du es merkst:** Fehlermeldungen der Datenbank erscheinen auf der Website. Im Protokoll des Webservers stehen Anfragen mit Anführungszeichen und Befehlswörtern.
 
 **Was schützt:** Befehl und Daten getrennt übergeben, Ausgaben entschärfen. Die Kapitel @owasp und @untrusted-input zeigen beides an Beispielen. Benutzt du nur fertige Anwendungen, sind Updates dein Mittel.
+
+### Schneller als die Prüfung
+
+Ein Programm prüft etwas und handelt dann nach der Antwort. Dazwischen vergeht ein Augenblick. Ändert jemand genau dann die Lage, war die Prüfung richtig, und die Handlung ist trotzdem falsch. Das ist ein **Wettlauf** (race condition): Das Ergebnis hängt davon ab, wer schneller ist. Der Sonderfall „geprüft, dann geändert, dann benutzt“ heißt TOCTOU (time of check to time of use).
+
+![Zwei Klicks auf denselben Gutschein: Beide fragen, bevor einer ihn eingelöst hat, beide bekommen ein Ja, und der Gutschein gilt zweimal](../images/race.de.svg)
+
+*Abbildung: Jeder einzelne Schritt ist richtig. Der Fehler steckt in der Lücke zwischen Fragen und Einlösen.*
+
+| Wo | Geprüft | Getan | Was dazwischenkommt |
+|---|---|---|---|
+| Webshop (Abschnitt @the-ten-risks) | Ist der Gutschein unbenutzt? | einlösen | ein zweiter Klick |
+| Skript (Abschnitt @errors-that-simply-carry-on) | Ist der Name in `/tmp` frei? | Datei schreiben | eine fremde Datei mit diesem Namen |
+| Container (Abschnitt @tightening-containers) | Ist das die harmlose Datei? | einbinden | ein Verweis auf eine andere Datei |
+
+**Woran du es merkst:** Etwas ist zweimal geschehen, das nur einmal geschehen darf, und niemand kann es wiederholen. Testet einer allein, zeigt es sich fast nie. In Warnmeldungen steht „race condition“ oder „TOCTOU“.
+
+**Was schützt:** Bei fertigen Programmen das Update. Bei eigenen gehören Prüfen und Handeln in einen einzigen Schritt, in den niemand hineinkommt. Je ein Beispiel zeigen die Abschnitte @the-ten-risks und @errors-that-simply-carry-on.
 
 ### Zero-Day: die Lücke ohne Korrektur
 
@@ -292,7 +344,7 @@ Für dich hat das eine gute Seite. Du musst nicht jeden Angriff an der ersten St
 | Maßnahme | Wirkt gegen | Kapitel |
 |---|---|---|
 | Zweiter Faktor, am besten ein Sicherheitsschlüssel | Phishing, Brute Force, Spraying, Credential Stuffing | @cryptography, @office-cloud |
-| Updates nach Plan | Pufferüberlauf, Injection und XSS in fertigen Programmen, fast alles nach dem Tag der Korrektur | @vulnerabilities |
+| Updates nach Plan | Pufferüberlauf, Zugriff nach Freigabe, Injection und XSS in fertigen Programmen, fast alles nach dem Tag der Korrektur | @vulnerabilities |
 | Verschlüsselung mit geprüfter Gegenseite | Man-in-the-Middle, ARP- und DNS-Spoofing, falsches WLAN | @cryptography, @wifi |
 | Zonen und wenige offene Dienste | Ausbreitung, Zero-Day, ARP-Spoofing durch Gäste | @planning-firewalls bis @running-pf, @university-network |
 | Wenige Rechte | Schadsoftware, Erpressung, Folgen jeder Schwachstelle | @workplaces, @hardening-servers, @central-login |
@@ -312,6 +364,7 @@ Am Ende des Nachmittags schickt Jonas den Fragebogen zurück. In den leeren Käs
 4. Eine Kollegin sollte auf einer Website „zur Prüfung“ die Tasten Windows und R drücken und etwas einfügen. Seitdem ist der Virenschutz aus.
 5. Ein Dienst auf dem Server stürzt seit gestern alle paar Minuten ab. Der Hersteller hat vor zwei Wochen ein Update veröffentlicht: „fixes out-of-bounds write“.
 6. Jemand liest Miras Mails mit. Ihr Passwort war lang und zufällig, aber dasselbe wie in einem Forum, das im Frühjahr gehackt wurde.
+7. Der Hersteller deines Browsers hat heute Morgen ein Update veröffentlicht: „Use after free beim Anzeigen von Seiten. Uns ist bekannt, dass die Lücke ausgenutzt wird.“
 
 **Teil B: Wer ist mein Gateway? (15 Minuten).** Du hältst den Normalzustand fest, an dem du ARP-Spoofing erkennen würdest. Finde zuerst mit Frage 2 aus Abschnitt @four-questions-four-systems die Adresse deines Routers heraus. Schreibe auf, welche beiden Werte gleich sein müssen. Frage dann die Hardwareadresse ab, die sich dein Rechner gemerkt hat. Setze für `ROUTER` die Adresse ein:
 
@@ -352,6 +405,7 @@ Die richtige Adresse steht meist auf dem Aufkleber des Routers oder in seiner We
 4. ClickFix. Der abgeschaltete Virenschutz spricht dafür, dass Schadsoftware läuft, also sind alle Schutzziele betroffen. Der Rechner gehört vom Netz. Aufgehalten hätte es die Regel, nie einen Befehl aus einer Website einzufügen, und den Schaden begrenzt ein Konto ohne Administratorrechte.
 5. Möglicherweise versucht jemand, einen Speicherfehler auszunutzen, und scheitert bisher. Mit dem Update wäre es kein Thema mehr. Es ist *kein* Zero-Day, denn die Korrektur gibt es seit zwei Wochen.
 6. Credential Stuffing. Länge hilft nicht, wenn das Passwort anderswo gestohlen wird. Verletzt ist die Vertraulichkeit. Ein eigenes Passwort je Dienst oder ein zweiter Faktor hätte es verhindert.
+7. Ein Speicherfehler, und bis heute Morgen ein Zero-Day. Eine präparierte Website genügt, um fremde Befehle mit den Rechten des Browsers auszuführen. Bedroht sind also alle Schutzziele. Vor dem Update hätten nur wenige Rechte den Schaden begrenzt. Jetzt hält ihn das Update auf, aber erst, wenn der Browser neu gestartet ist.
 
 **Teil B:** Die gemerkte Adresse muss eine derjenigen sein, die dem Router gehören. Viele Router haben mehrere, je eine für Kabel, WLAN und Internetanschluss, und sie unterscheiden sich oft nur in der letzten Stelle. Weicht der Wert ganz ab, sieh nach, ob ein zweites Gerät dazwischensteht, etwa ein Funkverstärker. Sieh auf dem Aufkleber nach und nicht nur in der Weboberfläche. Sitzt wirklich jemand in der Mitte, fragst du über das Netz womöglich genau den, dem du misstraust.
 
@@ -373,6 +427,7 @@ Die richtige Adresse steht meist auf dem Aufkleber des Routers oder in seiner We
 - Gegen Brute Force, Spraying und Credential Stuffing hilft ein zweiter Faktor. Ein eigenes Passwort je Dienst nimmt dem dritten die Grundlage.
 - ARP-Spoofing, DNS-Spoofing und falsche Zugangspunkte bringen jemanden in die Mitte. Verschlüsselung mit geprüfter Gegenseite macht diesen Platz wertlos.
 - Pufferüberlauf und Injection haben dieselbe Ursache: Eine Eingabe wird nicht geprüft oder nicht vom Befehl getrennt.
+- Zugriff nach Freigabe und Wettlauf sind Fehler in der Zeit. Jeder einzelne Schritt sieht richtig aus, deshalb findet sie niemand durch bloßes Ausprobieren.
 - Zero-Day beschreibt einen Zeitpunkt. Häufiger schadet die Lücke, für die es längst eine Korrektur gibt.
 - Gegen eine volle Leitung hilft nur, wer davor sitzt.
 
@@ -399,7 +454,7 @@ Die richtige Adresse steht meist auf dem Aufkleber des Routers oder in seiner We
 
 ### Neue Begriffe
 
-Social Engineering, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, Password Spraying, Credential Stuffing, ARP, ARP-Spoofing, DNS-Spoofing, DNSSEC, Pufferüberlauf, Zero-Day-Lücke, Denial of Service, DDoS, Botnetz. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
+Social Engineering, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, Password Spraying, Credential Stuffing, ARP, ARP-Spoofing, DNS-Spoofing, DNSSEC, Pufferüberlauf, Zugriff nach Freigabe, Wettlauf, Zero-Day-Lücke, Denial of Service, DDoS, Botnetz. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 ### Ausblick
 
@@ -418,7 +473,8 @@ Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen
 9. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
 10. Debian Security Tracker: CVE-2024-3094, <https://security-tracker.debian.org/tracker/CVE-2024-3094>
 11. Landesamt für Sicherheit in der Informationstechnik (Bayern): Leitfaden zur Abwehr von Distributed Denial of Service (DDoS) - Angriffen, Version 1.0, 18. August 2023, <https://lsi.bayern.de/mam/aktuelles/ddos-prevention-leitfaden_v1_0.pdf>. Eine Übersicht des BSI steht unter <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Gefaehrdungen/DDoS/ddos_node.html>
+12. MITRE: 2025 CWE Top 10 KEV Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_kev_list.html>
 
 Das Tempo in der Tabelle in Abschnitt @attacks-on-accounts ist angenommen, die Dauer daraus berechnet. Die Beispiele in der Übung sind erfunden.
 
-<!-- translated from fbc8134d8c287fd3abfb796ec406c6c61f069819 -->
+<!-- translated from b81a27a53ae54aac2c4628acfec5252fbccdc2bd -->

@@ -68,6 +68,7 @@ guessing, no use of exploits, no attack frameworks. Say so in "Tested with". In 
 edition a safety filter stopped such parts. Do not try to get around such a filter: the
 chapter reaches its goal without them. Say openly that the exercise was not run in the lab,
 unless you ran it.
+One link to the chapter `first-tests` of *Art of Coding*, at the claims (rules in `../book.md`).
 
 ## New terms
 penetration test, attack simulation, exploit, stop criterion, kill chain, MITRE ATT&CK, password

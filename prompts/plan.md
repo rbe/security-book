@@ -141,11 +141,11 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 ### Understanding Common Attacks (Häufige Angriffe verstehen)
 - File: chapters/common-attacks/content/common-attacks.md
 - Learning goal: The reader can explain the most common attacks on people, accounts, networks and programs, name their signs and find the right measure.
-- Contents: Five points of attack, assigned to the OSI layers; phishing and its variants, malware, ransomware, ClickFix; brute force, password spraying, credential stuffing; man in the middle through ARP spoofing, DNS spoofing and evil twins; buffer overflow, injection and XSS, zero-day, supply chain; DoS and DDoS; for each attack its course, signs, protection and the chapter with the defense, without instructions for carrying it out
+- Contents: Five points of attack, assigned to the OSI layers; phishing and its variants, malware, ransomware, ClickFix; brute force, password spraying, credential stuffing; man in the middle through ARP spoofing, DNS spoofing and evil twins; buffer overflow, use after free, injection and XSS, race conditions, zero-day, supply chain; DoS and DDoS; for each attack its course, signs, protection and the chapter with the defense, without instructions for carrying it out
 - Prerequisites: chapters @risks, @network-and-command-line, @cryptography
-- Exercise: Assign six cases to an attack, write down the hardware address of your own router as the normal state, fill in a list of attacks for your own network with proofs
-- Figures: points-of-attack.svg assigns the attacks to the five points; one figure each shows the course of phishing, ransomware, password-attacks, mitm, arp-spoofing, dns-spoofing, evil-twin, buffer-overflow, injection, zero-day, supply-chain and ddos, because paths and sequences are hard to follow as text
-- Pages: 20
+- Exercise: Assign seven cases to an attack, write down the hardware address of your own router as the normal state, fill in a list of attacks for your own network with proofs
+- Figures: points-of-attack.svg assigns the attacks to the five points; one figure each shows the course of phishing, ransomware, password-attacks, mitm, arp-spoofing, dns-spoofing, evil-twin, buffer-overflow, use-after-free, injection, race, zero-day, supply-chain and ddos, because paths and sequences are hard to follow as text
+- Pages: 22
 
 ### What Is in My Network? Taking Stock with nmap (Was ist in meinem Netz? Bestandsaufnahme mit nmap)
 - File: chapters/nmap/content/nmap.md
@@ -329,6 +329,15 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - Figures: path-of-the-secret.svg shows where a secret becomes visible on its way
 - Pages: 8
 
+### The Assistant That Acts by Itself (Der Assistent, der selbst handelt)
+- File: chapters/ai-agents/content/ai-agents.md
+- Learning goal: The reader can decide what an AI agent may do, and can prove that a planted order gets it nowhere.
+- Contents: From chat to agent; private data, foreign text and a way out; limits instead of requests; confirmation and log; the assistant in the office; the coding agent and MCP servers
+- Prerequisites: chapters @lab, @confining-services, @own-scripts
+- Exercise: An obedient agent sends a secret; take away a tool, ask a person, put up a fence
+- Figures: agent-loop.svg shows where the limits belong; three-properties.svg shows what must not come together
+- Pages: 11
+
 ### Kubernetes: Many Containers, One Cluster (Kubernetes: viele Container, ein Cluster)
 - File: chapters/kubernetes/content/kubernetes.md
 - Learning goal: The reader can decide whether Kubernetes is needed, and can define in a small cluster which service may call which, what a container may do, and who operates the cluster.
@@ -388,9 +397,9 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - Learning goal: The reader can assign a web application to the ten OWASP risks and name a countermeasure for each.
 - Contents: What OWASP is; all ten categories of the Top 10:2025 (A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and Alerting Failures, A10 Mishandling of Exceptional Conditions); prevention with the Cheat Sheets; testing with the Web Security Testing Guide 4.2; requirements from ASVS 5.0.0; ZAP
 - Prerequisites: chapters @lab, @cryptography, @traffic-analysis, @monitoring
-- Exercise: Test the deliberately vulnerable application OWASP Juice Shop with ZAP as a Podman container in the lab, assign two findings to a category and look for their traces in the log
+- Exercise: Test the deliberately vulnerable application OWASP Juice Shop with ZAP as a Podman container in the lab, assign two findings to a category and look for their traces in the log; let two clicks meet on one voucher
 - Figures: request-path.svg shows a web request from the browser to the database and where each of the ten risks arises
-- Pages: 24
+- Pages: 25
 
 ### Untrusted Input and Cookies (Fremde Eingaben und Cookies)
 - File: chapters/untrusted-input/content/untrusted-input.md
@@ -446,7 +455,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 - Figures: none, because a list of terms gets no clearer with one
 - Pages: 16
 
-**Estimated total: 705 pages**, for information only.
+**Estimated total: 719 pages**, for information only.
 
 ## 2. Coverage of the required items
 
@@ -456,6 +465,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 | Glossary | @glossary |
 | Basic knowledge for everyday life | @nothing-to-steal, @one-password, @urgent-mail, @your-computer, @your-phone, @pinboard, @photos-gone, @what-others-know, @it-happened |
 | Common attacks | @common-attacks; defense in the chapters named there |
+| Race conditions, use after free | @common-attacks, @owasp, @own-scripts, @vulnerabilities, @confining-services |
+| AI services and AI agents | @what-others-know, @data-protection, @untrusted-input, @ai-agents |
 | Tools: analysis | @traffic-analysis, @nmap, @vulnerabilities |
 | Tools: monitoring | @running-pf, @monitoring |
 | Tools: attack simulation | @owasp |

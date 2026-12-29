@@ -346,6 +346,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **KEV** (Known Exploited Vulnerabilities). Katalog der amerikanischen Behörde CISA mit Schwachstellen, die nachweislich ausgenutzt werden. *Kapitel @vulnerabilities*
 
+**KI-Agent** (AI agent). Programm, das ein Sprachmodell den nächsten Schritt wählen lässt und ihn ausführt. *Kapitel @ai-agents*
+
 **Kubernetes**. Software, die viele Container auf mehreren Rechnern startet, verteilt und am Laufen hält. *Kapitel @kubernetes*
 
 **Kundenkartei** (customer registry). Hier: das einzige System hinter einem Shop, das zu einer Kennung die Person kennt. Es beantwortet Fragen und gibt keine ganzen Datensätze heraus. *Kapitel @online-shop*
@@ -382,6 +384,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Mehr-Faktor-Authentisierung** (multi-factor authentication). Anmeldung mit mindestens zwei verschiedenen Arten von Nachweisen, etwa Wissen und Besitz. *Kapitel @vpn*
 
+**Mensch in der Schleife** (human in the loop). Ein Mensch, ohne dessen Ja ein Programm einen Schritt nicht ausführt. *Kapitel @ai-agents*
+
 **Metadaten** (metadata). Angaben über eine Kommunikation, etwa wer mit wem, wann und wie viel. Auch bei Verschlüsselung sichtbar. *Kapitel @traffic-analysis*
 
 **Metadatendienst** (metadata service). Dienst des Cloud-Anbieters unter `169.254.169.254`, der einem Server Angaben über ihn selbst liefert, manchmal auch Zugangsschlüssel. *Kapitel @rented-servers*
@@ -393,6 +397,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Mitschnitt** (packet capture). Aufzeichnung von Netzverkehr zur späteren Auswertung. *Kapitel @traffic-analysis*
 
 **Mitschnittfilter** (capture filter). Bestimmt vor der Aufnahme, welche Pakete aufgezeichnet werden. Der Rest ist verloren. *Kapitel @traffic-analysis*
+
+**Model Context Protocol** (MCP). Standard, über den KI-Assistenten Werkzeuge anderer Programme finden und aufrufen. *Kapitel @ai-agents*
 
 **MTA-STS** (Mail Transfer Agent Strict Transport Security). Regel auf einer Website, nach der Mails an eine Domain nur verschlüsselt zugestellt werden. *Kapitel @workplaces*
 
@@ -706,6 +712,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Werbefilter** (ad filter). Auskunftsdienst im Netz, der die Adressen von Werbe- und Trackingfirmen nicht herausgibt, sodass Apps und Websites sie nicht laden können. *Kapitel @your-phone*
 
+**Werkzeugaufruf** (tool use). Ein Sprachmodell nennt eine Funktion und ihre Werte, und das Programm darum herum ruft sie auf. *Kapitel @ai-agents*
+
+**Wettlauf** (race condition). Das Ergebnis hängt davon ab, was von zwei Dingen zuerst geschieht, etwa eine Änderung zwischen Prüfen und Handeln. *Kapitel @common-attacks*
+
 **Widerrufszertifikat** (revocation certificate). Vorbereitete Erklärung, die einen OpenPGP-Schlüssel für ungültig erklärt. *Kapitel @cryptography*
 
 **Wiederherstellungsschlüssel** (recovery key). Lange Zeichenfolge, mit der sich ein verschlüsseltes Gerät öffnen lässt, wenn die Anmeldung nicht mehr geht. *Kapitel @your-computer*
@@ -737,6 +747,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zone** (zone). Netzbereich, dessen Systeme denselben Schutz brauchen. *Kapitel @planning-firewalls*
 
 **Zugangspunkt** (access point). Gerät, das WLAN-Clients mit dem Kabelnetz verbindet. *Kapitel @wifi*
+
+**Zugriff nach Freigabe** (use after free). Ein Programm benutzt Speicher, den es schon zurückgegeben hat. Dort kann inzwischen etwas anderes liegen. *Kapitel @common-attacks*
 
 **Zugriffskontrolle** (access control). Prüfung, ob eine angemeldete Person etwas darf. *Kapitel @owasp*
 

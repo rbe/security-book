@@ -23,6 +23,7 @@ The book has two editions from this repository. English is the main language, an
 - Chapter `confining-services` ran on a test machine with Debian 13, not in the lab on Proxmox VE. The firewall of Proxmox VE was only read about.
 - Chapter `web-proxy` ran on a single test machine with Debian 13, not in the lab on Proxmox VE. The virus scanner had only a detection rule of our own, and the second factor was not tried.
 - Chapters `own-scripts` and `rented-servers` ran on a test machine with Debian 13, not in the lab on Proxmox VE and not at a cloud provider.
+- Chapter `ai-agents` ran on a test machine with Debian 13. A short program plays the language model. No real model and no assistant of an office suite was tried.
 - Chapter `online-shop` contains a model with invented customers that ran on Debian 13. A finished shop program and a real payment service were not tried.
 - Chapter `kubernetes` ran with K3s on a single test machine, not in the lab on Proxmox VE.
 - Backup and central login (chapters `server-backup` and `central-login`) ran in a copy, not in the lab on Proxmox VE.

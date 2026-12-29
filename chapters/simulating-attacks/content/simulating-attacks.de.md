@@ -42,6 +42,8 @@ Für die Frage der Chefin brauchst du keinen Exploit. Du musst nur annehmen, das
 
 Der Satz enthält alles, was du brauchst: Ausgangspunkt, Verhalten, erwarteten Schutz, erwartete Erkennung und eine Frist. Hol dir die Behauptungen aus der Risikoliste (Kapitel @risks) und beginne mit dem größten Risiko.
 
+Entwickler machen es mit ihren Programmen genauso. Davon handelt das Kapitel ["Testing: tests that prove something"](https://github.com/rbe/software-development-book/blob/main/chapters/first-tests/content/first-tests.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
+
 ### Umfang und Abbruchkriterien
 
 Der Testumfang nennt Adressen, Zeitraum und Methoden, und ebenso, was *nicht* dazugehört. Dazu kommen **Abbruchkriterien** (stop criteria): Ereignisse, bei denen der Test sofort endet, ohne Diskussion. Gute Kriterien kann auch jemand feststellen, der den Test nicht kennt:
@@ -297,4 +299,4 @@ Irgendwann ist der Alarm keine Übung mehr. Kapitel @responding zeigt, was dann 
 
 Zum Weiterlesen: BSI: Ein Praxis-Leitfaden für IS-Penetrationstests, Version 1.2, November 2016, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Sicherheitsberatung/Pentest_Webcheck/Leitfaden_Penetrationstest.pdf>.
 
-<!-- translated from f4d0c3438bbb91d6fff587421be3260173f40d35 -->
+<!-- translated from f7c605c2a5723c30d0b53b593cd51e0b8b063e6f -->

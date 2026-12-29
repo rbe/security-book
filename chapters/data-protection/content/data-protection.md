@@ -305,6 +305,8 @@ A ban does not help much as long as the service is useful and runs on every phon
 | With which settings? | Training with what is entered off, stored history off as far as nobody needs it |
 | Who checks the result? | A human being, before it is used. Such systems put false things convincingly too |
 
+Why that is so is explained in the chapter ["How a language model works"](https://github.com/rbe/software-development-book/blob/main/chapters/understanding-ai/content/understanding-ai.md) of *Art of Coding*, our book on software development.
+
 The popular trick of simply deleting the names is mostly not enough. "The dentist who is building next to the church in Musterdorf" can be recognized without a name (section @the-rules-gdpr-bdsg-and-state-law). And not everything worth protecting is personal data: an offer, a draft contract or a password in a configuration file belong just as little in somebody else's input field.
 
 For the office, the rule fits on half a page:
@@ -318,11 +320,12 @@ Only after Customer data and project data, once the management has entered
 approval:  the purpose (record, section @what-you-have-to-deliver).
 Forbidden: Private accounts for office work. Personnel files,
            health data, passwords, keys.
+Agents:    Only after approval, with an account of their own.
 Always:    Check the result yourself. Whoever sends it answers for it.
 Mistakes:  Entered something wrong? Report it at once, no trouble.
 ```
 
-If an assistant reads your mailboxes or folders, there is one more technical question: it sees what the account it runs under sees. Until now, a generous right to read hardly mattered, because nobody searches through all the folders. The assistant does it in seconds. So clean up the rights first (section @shared-drives-one-project-not-all).
+If an assistant reads your mailboxes or folders, there is one more technical question: it sees what the account it runs under sees. Until now, a generous right to read hardly mattered, because nobody searches through all the folders. The assistant does it in seconds. So clean up the rights first (section @shared-drives-one-project-not-all). If it can also act, for example send mails, it is an agent, and chapter @ai-agents is about that.
 
 If an AI ranks people, such as job applicants, this half page is not enough. Then you check the impact assessment in section @the-data-protection-impact-assessment, and Art. 22 GDPR, which limits automated decisions about individuals.
 

@@ -51,6 +51,8 @@ A no comes without a reason. Even an unknown identifier only results in "no", ot
 
 Statistics do not need names either. The shop answers "How many customers buy Riesling twice?" from its own identifiers.
 
+How to split a program into parts that know little about each other is the subject of the chapter ["Software architecture: arranging the whole"](https://github.com/rbe/software-development-book/blob/main/chapters/architecture/content/architecture.md) of *Art of Coding*, our book on software development.
+
 > **A date of birth that was typed in is a claim.** The customer registry calculates correctly, but with what the customer stated. Whether that is enough for a product, or whether somebody has to see an ID at the front door, is a question you settle legally and not technically.
 
 ## An identifier for every purpose

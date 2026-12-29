@@ -42,6 +42,16 @@ Two free sources answer the most important additional question:
 
 A "medium" hole in the KEV catalog is more urgent than a "critical" one that so far appears only in an academic paper.
 
+### Words in advisories
+
+Three expressions turn up again and again. Section @attacks-on-programs explains the mistakes behind them:
+
+- **Out-of-bounds write:** the program writes past the end of its memory. The buffer overflow is the best-known example.
+- **Use after free:** the program uses memory that it has already given back.
+- **Race condition:** two things happen at the same time, and the wrong one is faster. `CVE-2024-6387` is one, in the SSH server. It let somebody run code from outside without signing in. OpenBSD was not affected, thanks to a safe mechanism from 2001 [11].
+
+With the first two, assume that foreign code can run, even if the advisory only speaks of a crash. In `CVE-2024-1086`, a use after free in the Linux kernel, a local user becomes administrator. The vulnerability has been in the KEV catalog since May 30, 2024, and it is known to be used for ransomware [12]. It is in `nf_tables`, the part that filters packets. The firewall itself was the weak spot, so no rule would have helped. An update did.
+
 Against a zero-day hole (section @attacks-on-programs), no update helps, because there is no fix yet. What helps is the layers from the previous chapters.
 
 ## Where the advisories come from
@@ -296,3 +306,5 @@ Known holes in finished programs can be looked up. Web applications you develop 
 8. BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de> (in German)
 9. Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
 10. FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
+11. Qualys: regreSSHion, Remote Unauthenticated Code Execution Vulnerability in OpenSSH server, July 1, 2024, <https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server>
+12. CISA: Known Exploited Vulnerabilities Catalog, CVE-2024-1086, <https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-1086>

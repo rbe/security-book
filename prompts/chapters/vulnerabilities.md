@@ -19,6 +19,9 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
   - CVSS: severity, not risk
   - Is it already being exploited?
     KEV and EPSS.
+  - Words in advisories
+    Out-of-bounds write, use after free, race condition, one sentence each. `CVE-2024-6387` and
+    `CVE-2024-1086` as real cases.
 - Where the advisories come from
   A table: vendor, OpenBSD errata, Debian, CERT-Bund (WID), DFN-CERT, CISA. Explain what a
   CERT is and whom CERT-Bund and DFN-CERT serve.
@@ -87,3 +90,5 @@ management.
 - BSI: Open Vulnerability Assessment System (OpenVAS), <https://www.bsi.bund.de> (in German)
 - Greenbone Community Containers, <https://greenbone.github.io/docs/latest/22.4/container/index.html>
 - FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
+- Qualys: regreSSHion, Remote Unauthenticated Code Execution Vulnerability in OpenSSH server, July 1, 2024, <https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server>
+- CISA: Known Exploited Vulnerabilities Catalog, CVE-2024-1086, <https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-1086>

@@ -442,6 +442,17 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Code from others
 - A script with a fence
 
+### The Assistant That Acts by Itself
+
+`ai-agents`, German: Der Assistent, der selbst handelt
+
+- A mail that Mira never wrote
+- From chat to agent
+- Three things that must not meet
+- A request is not a limit
+- The assistant in the office
+- The agent on the administrator's computer
+
 ### Kubernetes: Many Containers, One Cluster
 
 `kubernetes`, German: Kubernetes: viele Container, ein Cluster

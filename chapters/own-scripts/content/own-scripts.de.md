@@ -57,6 +57,7 @@ Eine Shell macht nach einem Fehler mit der nächsten Zeile weiter. Bei einer Sic
 | `make-backup \| gzip > x.gz` | `make-backup` scheitert, `gzip` meldet Erfolg | `set -o pipefail` |
 | `ls $file` bei „Plan North.pdf“ | zwei Dateien, `Plan` und `North.pdf` | Anführungszeichen: `"$file"` |
 | `/tmp/report` als fester Name | jemand anderes legt die Datei vorher an | `mktemp` |
+| der Auftrag startet, während der letzte Lauf noch arbeitet | zwei Läufe schreiben in dieselben Dateien | `flock` |
 
 Aus den ersten drei Zeilen wird ein Kopf, der in jedes Skript gehört:
 
@@ -66,6 +67,15 @@ set -euo pipefail
 ```
 
 `pipefail` kennt nicht jede Shell, deshalb steht oben `bash`. Auch mit diesem Kopf übersieht die Shell manche Fehler, zum Beispiel in einer Bedingung nach `if`. Prüfe das Ergebnis, das dir wichtig ist, deshalb selbst.
+
+Die letzten beiden Zeilen sind Wettläufe (Abschnitt @attacks-on-programs). Wer erst nachsieht, ob der Name frei ist, und dann schreibt, lässt eine Lücke. `mktemp` wählt einen zufälligen Namen und legt die Datei im selben Schritt an. Ist der Name vergeben, schlägt der Schritt fehl. `flock` macht dasselbe mit dem Recht zu laufen. Starte in einem Fenster `flock --nonblock ~/report.lock sleep 60` und in einem zweiten das hier:
+
+```console {on="web, Debian 13"}
+$ flock --nonblock ~/report.lock echo "second run"; echo $?
+1
+```
+
+Der zweite Lauf gibt sofort auf, meldet einen Fehler und schreibt sonst nichts. Für Dienste mit Timer brauchst du das nicht, denn systemd startet einen Dienst, der noch läuft, kein zweites Mal.
 
 **ShellCheck** liest ein Skript und findet solche Stellen, ohne es auszuführen. Beim vertippten Beispiel meldet es `SC2034`: `TARGET` bekommt einen Wert, aber niemand benutzt ihn. Das ist der Hinweis auf den Tippfehler.
 
@@ -88,7 +98,9 @@ Für Python gibt es dasselbe eingebaut: `pip install --require-hashes -r require
 
 Der dritte Weg hat einen Preis. Von selbst aktualisiert sich dann nichts mehr, und die Meldungen des Herstellers musst du lesen.
 
-**Und Code von der KI?** Er ist fremder Code. Lies ihn, bevor du ihn ausführst, und gib dem Assistenten keine echten Geheimnisse. Achte besonders auf Paketnamen: In einer Untersuchung aus dem Jahr 2024 gab es 19,7 Prozent der vorgeschlagenen Pakete gar nicht [2]. Angreifer können solche Namen selbst anmelden. Wer dann ungeprüft installiert, bekommt ihr Paket.
+Worauf du bei einer fremden Bibliothek achtest, zeigt das Kapitel ["Libraries, legacy code and open source"](https://github.com/rbe/software-development-book/blob/main/chapters/other-peoples-code/content/other-peoples-code.md) in *Art of Coding*, unserem Buch über Softwareentwicklung (auf Englisch).
+
+**Und Code von der KI?** Er ist fremder Code. Lies ihn, bevor du ihn ausführst, und gib dem Assistenten keine echten Geheimnisse. Achte besonders auf Paketnamen: In einer Untersuchung aus dem Jahr 2024 gab es 19,7 Prozent der vorgeschlagenen Pakete gar nicht [2]. Angreifer können solche Namen selbst anmelden. Wer dann ungeprüft installiert, bekommt ihr Paket. Wie du mit so einem Assistenten arbeitest und das Ergebnis trotzdem noch verstehst, behandelt ["Coding with AI"](https://github.com/rbe/software-development-book/blob/main/chapters/coding-with-ai/content/coding-with-ai.md) im selben Buch.
 
 ## Ein Skript mit Zaun {#a-script-with-a-fence}
 
@@ -248,11 +260,11 @@ Credential, ShellCheck. Kurze Erklärungen stehen im Glossar (Kapitel @glossary)
 
 ### Ausblick
 
-Ein Skript mit Zaun läuft auf einer Maschine. Sind es dreißig Dienste auf mehreren, übernimmt ein Verwalter das Starten, Trennen und Verteilen. Kapitel @kubernetes baut einen auf.
+Ein Skript tut genau, was darin steht, Fehler eingeschlossen. Ein KI-Agent entscheidet selbst, was er als Nächstes tut. Kapitel @ai-agents zieht auch um ihn einen Zaun.
 
 ## Quellen {-}
 
 1. pip: Secure installs, <https://pip.pypa.io/en/stable/topics/secure-installs/>
 2. Spracklen u. a.: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, 2024, <https://arxiv.org/abs/2406.10279v1>
 
-<!-- translated from ebbe6078e87668db9919a6f78e74ca9291f2a133 -->
+<!-- translated from af8afdc61c06e6ed1a14c0009c8adec9a5b8f779 -->

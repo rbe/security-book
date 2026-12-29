@@ -250,6 +250,19 @@ Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
 numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section @from-the-lab-to-the-real-line. New
 rules are loaded with a lifeline that restores `pf.conf.good` after 120 seconds.
 
+## Links to *Art of Coding*
+The other book is about software development, in `rbe/software-development-book`. It is only read from
+here, never changed. So far, only its English edition exists.
+
+- Not every reader has it. Explain the idea completely here, and point there only for depth: where
+  this book says what a mistake does and the other one shows it in a program that the reader can run.
+- Refer to a chapter by its title, never by its number: `the chapter ["Memory: where the data
+  lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) of *Art of Coding*`.
+  Say at the first mention in a chapter that it is our book on software development. The German edition
+  links the English text and says "(auf Englisch)" until there is a translation.
+- At most one or two links per chapter. The chapter's prompt names them under "Take care".
+- Open the other chapter first, and compare title and link before every release.
+
 ## Names of technical terms
 Readers meet the English names in tools and manuals, and the German names in German laws, forms and
 talks. The glossary has both.
@@ -795,7 +808,10 @@ it, and the text says openly what was not checked.
 Expect faults like these from the first edition: an order of options that the system refuses,
 missing pass rules, a disk too small for the installer, an option that silently does nothing.
 
-Look at these again before every new edition, because they were moving in December 2026: the end
+Compare the titles and links to *Art of Coding* with that book.
+
+Look at these again before every new edition, because they were moving in December 2026: AI agents, MCP
+and the advice of BSI and OWASP on them (chapter @ai-agents), the end
 of the updates for Windows 10 (chapter @your-computer), what AI services do with inputs (chapter
 @what-others-know), the
 reform of Section 202a StGB, Section 38 BDSG, the EU Digital Omnibus, Omnibus IV, the retention periods in

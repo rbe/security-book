@@ -56,6 +56,7 @@ shop.
 ## Take care
 Not legal advice. The printed program must equal `scripts/registry.py`. It is a model and must
 be called one. No shop product is recommended.
+One link to the chapter `architecture` of *Art of Coding*, at answers instead of data (rules in `../book.md`).
 
 ## Tests
 - `debian.sh`: every command of the exercise and the answers in its hints, the two limits, what

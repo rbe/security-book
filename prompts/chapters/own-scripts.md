@@ -17,7 +17,7 @@ run as `root` in line 6, a mistyped variable in the deletion. "It is only a scri
 - Where does the password go?
   Six places and who reads along. Credentials of systemd. A secret that was in Git is burnt.
 - Errors that simply carry on
-  `set -euo pipefail`, quotes, `mktemp`, ShellCheck.
+  `set -euo pipefail`, quotes, `mktemp`, `flock`, ShellCheck. The last two rows are race conditions.
 - Code from others
   `curl | sh`, better ways in order, hashes. Code from an AI is foreign code; invented package
   names.
@@ -44,11 +44,12 @@ for the token as another user.
 Not a chapter on secure programming in general. The topic is the few dozen lines an
 administrator writes. Handling foreign input stays in chapter @untrusted-input. Nobody starts
 the bad script.
+Two links to *Art of Coding*: `other-peoples-code` at code from others, `coding-with-ai` at code from AI (rules in `../book.md`).
 
 ## Tests
 - `debian.sh`: what other users see of a secret, the errors that run on without "set -euo
-  pipefail", what ShellCheck finds in the inherited script, the report with its three faults,
-  the unit files. Not covered: the fence and the credentials of systemd itself, the timer. A
+  pipefail", what flock refuses, what ShellCheck finds in the inherited script, the report with its
+  three faults, the unit files. Not covered: the fence and the credentials of systemd itself, the timer. A
   directory made here stands for the one that systemd hands to the service.
 
 ## New terms

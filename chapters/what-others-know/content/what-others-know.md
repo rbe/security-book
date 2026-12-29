@@ -105,7 +105,7 @@ That does not mean you have to do without it. Treat the chat like a helpful stra
 | "How do I congratulate somebody on their eightieth birthday?" | the quarrel in the family, with names |
 | "How do I remember passwords?" | a password, no matter which one |
 
-Also look in the settings for *History*, *Data controls* or *Training*, and turn off the use of what you enter. And check answers that matter. The chat sounds sure of itself even when it is wrong. For health and money, ask a human being.
+Also look in the settings for *History*, *Data controls* or *Training*, and turn off the use of what you enter. And check answers that matter. The chat sounds sure of itself even when it is wrong. For health and money, ask a human being. If you want to learn with a chat like this, as Lena does, ["AI as your tutor"](https://github.com/rbe/software-development-book/blob/main/chapters/ai-as-tutor/content/ai-as-tutor.md) in *Art of Coding*, our book on software development, shows how to do it without letting it do the thinking for you.
 
 > **Careful:** Papers from the office have rules of their own, even if you only want to polish a sentence quickly. Ask first. There is more about it in section @what-you-have-to-deliver.
 
