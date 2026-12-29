@@ -420,3 +420,5 @@ Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen
 11. Landesamt für Sicherheit in der Informationstechnik (Bayern): Leitfaden zur Abwehr von Distributed Denial of Service (DDoS) - Angriffen, Version 1.0, 18. August 2023, <https://lsi.bayern.de/mam/aktuelles/ddos-prevention-leitfaden_v1_0.pdf>. Eine Übersicht des BSI steht unter <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Gefaehrdungen/DDoS/ddos_node.html>
 
 Das Tempo in der Tabelle in Abschnitt @attacks-on-accounts ist angenommen, die Dauer daraus berechnet. Die Beispiele in der Übung sind erfunden.
+
+<!-- translated from faaee859109f6e118373756ed790e413b773b70c -->

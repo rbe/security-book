@@ -70,7 +70,7 @@ the domain.
   with `samba-tool dsacl`.
 - Changes that root makes directly on the controller do not reach the audit log. Changes
   through LDAP do.
-- Explain credential theft only as far as the defence needs it, without tools or steps.
+- Explain credential theft only as far as the defense needs it, without tools or steps.
 - The first edition ran the domain, the logins and all counter-checks with Samba 4.22 on Debian
   13, three machines in containers. Windows, LAPS and Entra come from Microsoft's documentation; say
   that they were not tried.

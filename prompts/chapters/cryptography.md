@@ -1,13 +1,12 @@
-# Kryptografie verstehen und anwenden
+# Understanding and Using Cryptography
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du die Herkunft einer Datei prüfen, ein
-  Zertifikat und eine Zertifikatswarnung beurteilen und entscheiden, wann GPG oder ein
-  Sicherheitsschlüssel die richtige Wahl ist.
-- **Prerequisites:** Kapitel @network-and-command-line. Für die Übungen genügt dein eigener
-  Rechner. Teil C braucht das Programm GPG, Teil D ein Konto, das Passkeys oder
-  Sicherheitsschlüssel annimmt.
+- **Learning goal:** After this chapter you can check where a file comes from, judge a certificate
+  and a certificate warning, and decide when GPG or a security key is the right choice.
+- **Prerequisites:** Chapter @network-and-command-line. Your own computer is enough for the
+  exercises. Part C needs the program GPG, part D an account that accepts passkeys or security
+  keys.
 
 ## Opening scene
 The office pays an invoice that looks as always, only the account number is new.
@@ -15,69 +14,71 @@ Somebody had access to a mailbox and changed the real invoice. Confidentiality w
 the problem; integrity and authenticity were.
 
 ## Outline and content
-- Die geänderte Kontonummer
-- Die Bausteine
-  - Hashfunktion: der Fingerabdruck
+- The changed account number
+- The building blocks
+  - Hash function: the fingerprint
     With the command for each system.
-  - Symmetrische Verschlüsselung: ein Schlüssel für beide
-  - Asymmetrische Verschlüsselung: zwei Schlüssel, die zusammengehören
-  - Digitale Signatur: Herkunft und Unversehrtheit
+  - Symmetric encryption: one key for both
+  - Asymmetric encryption: two keys that belong together
+  - Digital signature: origin and integrity
     With `signify`. Updates of the operating system work the same way.
-  - Welcher Baustein für welche Aufgabe?
+  - Which building block for which task?
     A table.
-  - Und Quantencomputer?
+  - And quantum computers?
     Post-quantum methods in brief, BSI TR-02102.
-- TLS: Woher weiß der Browser, mit wem er spricht?
-  - Das Zertifikat
+    A box "Outside Germany", only in the English edition, names NIST and other national
+    recommendations.
+- TLS: how does the browser know who it is talking to?
+  - The certificate
     Chain of trust, and what the browser checks.
-  - Der Ablauf
+  - The steps
     What stays readable.
-  - Ein Zertifikat ansehen
+  - Looking at a certificate
     With `openssl`.
-  - Warnungen richtig lesen
+  - Reading warnings correctly
     Including the self-signed certificate of the own router.
-- GPG: Dateien und E-Mails schützen
+- GPG: protecting files and email
   A short note under the heading marks the section as skippable on a first reading and names the
   exercise part belonging to it.
-  - Ein Schlüsselpaar anlegen
-  - Der schwierige Teil: Wem gehört dieser Schlüssel?
+  - Creating a key pair
+  - The hard part: whose key is this?
     The fingerprint.
-  - Verschlüsseln und entschlüsseln
+  - Encrypting and decrypting
     Also signing.
-  - Was GPG bei E-Mails nicht leistet
+  - What GPG does not do for email
     What it does not hide.
-- YubiKey: Schlüssel zum Anfassen
+- YubiKey: keys you can touch
   Only what everybody needs: why a device beats a file. Web sign-in needs FIDO2 only.
-  - Warum Phishing daran scheitert
+  - Why phishing fails against it
     FIDO2 and passkeys.
-  - Regeln für den Alltag
+  - Rules for everyday life
     Always two devices. Points to chapter @keys-and-certificates for the rest.
-- Passwörter aufbewahren
+- Storing passwords
   Argon2id, salt.
-- Wo dir die Bausteine wieder begegnen
+- Where you will meet the building blocks again
   A table: SSH, VPN, Wi-Fi, disk encryption, client certificates, each with its section. Three
   questions to ask about every key.
-- Was Kryptografie nicht kann
-- Übung: Echt oder nicht?
+- What cryptography cannot do
+- Exercise: Real or not?
 
 ## Figures
-- `chain-of-trust.svg`: Vertrauenskette vom Serverzertifikat über die Zwischenstelle zur
-  Wurzelstelle. Caption: „Der Browser prüft die Unterschriften von unten nach oben, bis er bei
-  einer Stelle ankommt, der er schon vertraut.“
-- `tls-steps.svg`: Ablauf einer TLS-Verbindung mit der Grenze zwischen lesbarem und
-  verschlüsseltem Teil. Caption: „Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles
-  verschlüsselt. Lesbar bleibt meist der Name der Website.“
-- `fido2.svg`: Links wird ein Einmalcode von einer Phishing-Seite weitergereicht, rechts
-  verweigert der Sicherheitsschlüssel die Unterschrift für den falschen Namen. Caption: „Ein
-  Code lässt sich weiterreichen. Eine FIDO2-Unterschrift gilt nur für den echten Namen.“
+- `chain-of-trust.svg`: Chain of trust from the server certificate through the intermediate CA to
+  the root CA Caption: "The browser verifies the signatures from the bottom up until it arrives at
+  an authority that it already trusts."
+- `tls-steps.svg`: Steps of a TLS connection with the border between the readable and the
+  encrypted part Caption: "The steps with TLS 1.3. From the server's answer on, almost everything
+  is encrypted. What mostly stays readable is the name of the website."
+- `fido2.svg`: On the left, a phishing site passes on a one-time code, on the right, the security
+  key refuses to sign for the wrong name Caption: "A code can be passed on. A FIDO2 signature is
+  valid only for the real name."
 
 ## Exercise
 Runs on the reader's own computer. Part C plays two people with two GPG folders (`--homedir`).
 
-- Teil A: Ein Download auf dem Prüfstand (15 Minuten)
-- Teil B: Zwei Zertifikate (15 Minuten)
-- Teil C: Signieren und fälschen (25 Minuten, zu Abschnitt @gpg-protecting-files-and-email)
-- Teil D: Ein Konto ohne Phishing (20 Minuten)
+- Part A: A download put to the test (15 minutes)
+- Part B: Two certificates (15 minutes)
+- Part C: Signing and forging (25 minutes, for section @gpg-protecting-files-and-email)
+- Part D: An account without phishing (20 minutes)
 
 ## Take care
 No SSH, no own CA and no client certificates here; they are in chapter
@@ -90,17 +91,13 @@ not with a device. Say so.
   internet, mail programs.
 
 ## New terms
-Symmetrische Verschlüsselung (symmetric encryption), Asymmetrische Verschlüsselung (asymmetric
-encryption), Hashfunktion (hash function), Salt (salt), Digitale Signatur (digital signature),
-Zertifikat (certificate), Zertifizierungsstelle (certificate authority, CA), Vertrauenskette
-(chain of trust), SNI (Server Name Indication), TLS (Transport Layer Security),
-Man-in-the-Middle-Angriff (man-in-the-middle attack), GPG (GNU Privacy Guard), OpenPGP,
-Fingerabdruck (fingerprint), Widerrufszertifikat (revocation certificate), S/MIME,
-Sicherheitsschlüssel (security key), YubiKey, FIDO2.
+symmetric encryption, asymmetric encryption, hash function, salt, digital signature, certificate,
+certificate authority, chain of trust, SNI, TLS, man-in-the-middle attack, GPG, OpenPGP,
+fingerprint, revocation certificate, S/MIME, security key, YubiKey, FIDO2.
 
 ## Sources
-- OpenBSD-Handbuchseite signify(1), <https://man.openbsd.org/signify.1>
+- OpenBSD manual page signify(1), <https://man.openbsd.org/signify.1>
 - OpenSSH: Post-Quantum Cryptography, <https://www.openssh.org/pq.html>
-- BSI: Technische Richtlinie TR-02102, Kryptographische Verfahren: Empfehlungen und Schlüssellängen, Version 2026-01, <https://www.bsi.bund.de>
+- BSI: Technical Guideline TR-02102, Cryptographic Mechanisms: Recommendations and Key Lengths, version 2026-01, <https://www.bsi.bund.de>
 - Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
 - OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>

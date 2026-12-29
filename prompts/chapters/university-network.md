@@ -18,7 +18,7 @@ the public report and look for the places where separation would have stopped th
   A table: property and consequence.
 - Erst die Daten, dann das Netz
   Schutzbedarf (normal, hoch, sehr hoch) per application and who uses it from where. A large
-  organisation needs one level more than chapter @risks; say so.
+  organization needs one level more than chapter @risks; say so.
 - Die Zonen
   Eleven zones as VLANs with 10.20.VLAN.0/24 on the VLAN-aware bridge `vmbr40`: 110
   (Verwaltung), 120 (Studierende), 130 (Labor Physik), 140 (Labor Informatik), 150 (Server), 160

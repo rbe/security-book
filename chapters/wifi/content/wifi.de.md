@@ -283,3 +283,5 @@ Bisher stand der Schutz *zwischen* den Netzen. Innerhalb des Büronetzes kann no
 6. FRITZ!Box 6690 Cable, Hilfe: DNS-Server, abgerufen am 28. Dezember 2026, <https://service.avm.de/help/en/FRITZ-Box-6690-Cable/019p2/hilfe_internet_dnsserver>
 7. Apple: iCloud Private Relay Overview, Dezember 2021, <https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf>
 8. Bundesnetzagentur: Router-Hacking, abgerufen am 28. Dezember 2026, <https://bundesnetzagentur.de/DE/Vportal/TK/Aerger/Faelle/RouterHacking/start.html>
+
+<!-- translated from a9030c7f17b3694daa233909571855fba34811b4 -->

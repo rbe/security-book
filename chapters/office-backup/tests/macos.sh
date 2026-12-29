@@ -2,7 +2,7 @@
 #   stands for the USB disk.
 # Not covered: online storage.
 
-works "installing" sh -c "HOMEBREW_NO_AUTO_UPDATE=1 $(table '| System | Installieren |' | sed -n 's/^macOS mit Homebrew|//p')"
+works "installing" sh -c "HOMEBREW_NO_AUTO_UPDATE=1 $(table '| System | Installation |' | sed -n 's/^macOS with Homebrew|//p')"
 export RESTIC_REPOSITORY=$PWD/disk/backup RESTIC_PASSWORD=test
 mkdir -p disk projects/north
 for number in 1 2 3 4 5; do echo "Plan $number" > projects/north/plan$number.txt; done

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The four network layers</title>
+<desc id="d">Four layers on top of each other: application, transport, internet, link. For each there are a question, protocols and tools.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="860" height="400" fill="#ffffff"/>
+<text x="95" y="32" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Layer</text>
+<text x="315" y="32" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Question</text>
+<text x="535" y="32" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Protocols</text>
+<text x="745" y="32" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Tools</text>
+<rect x="15" y="50" width="160" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="95" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Application</text>
+<text x="95" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">(programs)</text>
+<rect x="195" y="50" width="240" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="315" y="86.25" font-size="15" text-anchor="middle" fill="#0f172a">What is said?</text>
+<rect x="455" y="50" width="170" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="540" y="86.25" font-size="15" text-anchor="middle" fill="#0f172a">HTTP, DNS, SSH</text>
+<rect x="645" y="50" width="200" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="745" y="86.25" font-size="15" text-anchor="middle" fill="#0f172a">curl, dig, openssl</text>
+<rect x="15" y="128" width="160" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="95" y="153.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Transport</text>
+<text x="95" y="174.75" font-size="15" text-anchor="middle" fill="#0f172a">(ports)</text>
+<rect x="195" y="128" width="240" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="315" y="164.25" font-size="15" text-anchor="middle" fill="#0f172a">To which program?</text>
+<rect x="455" y="128" width="170" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="540" y="164.25" font-size="15" text-anchor="middle" fill="#0f172a">TCP, UDP</text>
+<rect x="645" y="128" width="200" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="745" y="164.25" font-size="15" text-anchor="middle" fill="#0f172a">ss, netstat, nc, nmap</text>
+<rect x="15" y="206" width="160" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="95" y="231.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
+<text x="95" y="252.75" font-size="15" text-anchor="middle" fill="#0f172a">(networks)</text>
+<rect x="195" y="206" width="240" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="315" y="242.25" font-size="15" text-anchor="middle" fill="#0f172a">To which computer?</text>
+<rect x="455" y="206" width="170" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="540" y="242.25" font-size="15" text-anchor="middle" fill="#0f172a">IPv4, IPv6, ICMP</text>
+<rect x="645" y="206" width="200" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="745" y="242.25" font-size="15" text-anchor="middle" fill="#0f172a">ip, ping, traceroute</text>
+<rect x="15" y="284" width="160" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="95" y="309.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Link</text>
+<text x="95" y="330.75" font-size="15" text-anchor="middle" fill="#0f172a">(cards)</text>
+<rect x="195" y="284" width="240" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="315" y="320.25" font-size="15" text-anchor="middle" fill="#0f172a">To which card?</text>
+<rect x="455" y="284" width="170" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="540" y="320.25" font-size="15" text-anchor="middle" fill="#0f172a">Ethernet, Wi-Fi</text>
+<rect x="645" y="284" width="200" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="745" y="320.25" font-size="15" text-anchor="middle" fill="#0f172a">ip link, ifconfig</text>
+<text x="430" y="388" font-size="16" text-anchor="middle" fill="#9b2c1f" font-weight="bold">Look for faults from the bottom up</text>
+</svg>

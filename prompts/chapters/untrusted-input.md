@@ -21,7 +21,7 @@ both, and the first check question asks which trace tells them apart.
   - Prüfen, umwandeln, bereinigen
     Three kinds of protection that people mix up, and separating command and data, which beats them.
 - Injection hat viele Sprachen
-  Every kind by its principle, with a harmless example ("Hallo von fremd") and its defence.
+  Every kind by its principle, with a harmless example ("Hallo von fremd") and its defense.
   - Datenbanken: SQL und Verwandte
     Only what goes beyond chapter @owasp: column names, raw SQL in an ORM, NoSQL.
   - Kommandozeile
@@ -97,7 +97,7 @@ button on the page itself.
 - Teil E: Der zweite Zaun (10 Minuten)
 
 ## Take care
-- Explain each attack by its principle. The weight lies on the defence. No payload does more than show a
+- Explain each attack by its principle. The weight lies on the defense. No payload does more than show a
   text, and none is aimed at Juice Shop.
 - Run every example and every row of the tables, in Firefox ESR (the browser of the lab) and in Chromium.
   Say in the text where they differ.

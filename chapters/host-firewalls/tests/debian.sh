@@ -9,7 +9,7 @@ works "ufw accepts the commands" on server sh -e -c "$(commands 'ufw default den
 while IFS='|' read -r from ssh smb; do
     case $from in Jonas*) name=jonas ;; Mira*) name=mira ;; *) name=besuch ;; esac
     is "$name: SSH $ssh, file share $smb" "22 $ssh, 445 $smb" ports $name 192.168.10.10 22,445
-done < <(table '| Von | Port 22 | Port 445 |')
+done < <(table '| From | Port 22 | Port 445 |')
 works "ping is answered" on mira ping -c 1 -W 2 192.168.10.10
 on server ufw allow from 192.168.10.0/24 to any port 445 proto tcp > /dev/null
 is "with the extra permission: the office reaches the share" "445 open" ports mira 192.168.10.10 445

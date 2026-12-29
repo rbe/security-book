@@ -578,3 +578,5 @@ Die Rechner, Laufwerke und Konten sind geordnet. Bleibt die Frage, wer an die Ge
 18. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine ORP.2 Personal (A1 und A2), CON.7 Informationssicherheit auf Auslandsreisen (A3 und A13) und SYS.4.5 Wechseldatenträger (A1), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 19. U.S. Customs and Border Protection: Border Search of Electronic Devices, abgerufen am 28. Dezember 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
 20. § 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html>
+
+<!-- translated from 1ae7cad932b668db851790841c6727c1611dc1d5 -->

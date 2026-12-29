@@ -321,3 +321,5 @@ Die Projektdaten sind gerettet, bevor ihnen etwas zugestoßen ist. Postfächer, 
 1. BSI: Top 10 Ransomware-Maßnahmen, Maßnahme 8, abgerufen am 25. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Top-10-Ransomware-Massnahmen/top-10-ransomware-massnahmen.html>
 2. Synology: WriteOnce White Paper für DSM 7.2, <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/7.2/enu/WriteOnce_White_Paper_enu.pdf>
 3. restic: Handbuch, Backing up, <https://restic.readthedocs.io/en/stable/040_backup.html>
+
+<!-- translated from e9604a27c2647310288741a1427f9acf24d29cef -->

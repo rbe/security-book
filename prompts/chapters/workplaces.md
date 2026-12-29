@@ -1,13 +1,12 @@
-# Arbeitsplätze, E-Mail und Konten
+# Workplaces, Email and Accounts
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du die Rechner und Telefone eines kleinen Büros
-  prüfen und absichern, Schreibrechte auf gemeinsamen Laufwerken aufteilen, dein Büro gegen
-  betrügerische E-Mails wappnen und sagen, wem die Konten bei fremden Firmen gehören.
-- **Prerequisites:** Kapitel @cryptography, @common-attacks und @host-firewalls. Für die
-  Übung brauchst du einen Windows-Rechner oder Mac mit Administratorrechten und einen leeren
-  USB-Stick.
+- **Learning goal:** After this chapter you can check and secure the computers and phones of a
+  small office, divide up write permissions on shared drives, prepare your office for fraudulent
+  emails, and say who owns the accounts at outside companies.
+- **Prerequisites:** Chapters @cryptography, @common-attacks and @host-firewalls. For the exercise
+  you need a Windows computer or a Mac with administrator rights and an empty USB stick.
 
 ## Opening scene
 Jonas walks through the office with a clipboard and writes down what he sees at every desk: who
@@ -15,90 +14,91 @@ is an administrator, what the virus scanner says, which private phone reads the 
 list is longer than he hoped.
 
 ## Outline and content
-- Ein Rundgang mit Klemmbrett
-- Windows-Arbeitsplätze
+- A tour with a clipboard
+- Windows workplaces
   Measure, harden, measure again. Group SIDs instead of localised names.
-  - Vorher messen
+  - Measuring before
     Five commands and a table of good values. `net accounts` sets a length of at least 12 and
     ends the forced change of passwords.
-  - Ohne Administratorrechte arbeiten
+  - Working without administrator rights
     Second account first, then take the rights away. A box on *Administratorschutz*, new since
     August 2026.
-  - Den Virenschutz prüfen, statt ihm zu glauben
+  - Checking the virus protection instead of believing it
     EICAR test file (split in two strings). The status says "on" although an exclusion covers
     the whole drive.
-  - Was Office nicht darf
+  - What Office may not do
     One ASR rule, audit first.
-  - BitLocker und der Schlüssel, der woanders liegt
+  - BitLocker and the key that is somewhere else
     `FullyEncrypted` with `ProtectionStatus` off is no protection. Practise the recovery key on
     a USB stick.
-  - Ein Passwort je Rechner
+  - One password per computer
     Twelve entries in the password manager. Larger networks: point to section
     @laps-no-administrator-password-twice.
-  - Was Windows nicht aktualisiert
+  - What Windows does not update
     `winget upgrade` lists the programs that Windows Update leaves alone.
-  - Und die Macs?
+  - And the Macs?
     The same questions in one table with commands.
-  - Nachher messen
-- Telefone, mit denen gearbeitet wird
+  - Measuring after
+- Phones used for work
   New in the book: phones of the office and private phones with office mail.
-  - Drei Wege
+  - Three ways
     Office phone, private phone with a separate area, private phone without office data. What
     each costs.
-  - Zwei Fächer in einem Gerät
+  - Two compartments in one device
     Work profile on Android, managed Apple account on the iPhone. What the office can see and
     delete, and what it cannot.
-  - Die Telefonregel
+  - The phone rule
     Half a page, signed by both sides. Say who is asked before (data protection, staff council).
-  - Wenn eines fehlt
+  - When one goes missing
     What the office does; the person follows section @gone-now-what.
-- Gemeinsame Laufwerke: ein Projekt, nicht alle
+- Shared drives: one project, not all
   Who must write here, and who must read. The commands for Linux are in section
   @a-share-with-group-permissions.
-  - Einrichten
+  - Setting it up
     The same four rules on a NAS, Windows and Linux.
-  - Ausprobieren
+  - Trying it out
     As a second user: read works, change, rename and delete do not; the own project as
     counter-check.
-  - Projekte schließen
+  - Closing projects
     Nobody writes in a finished project. What this does not stop: copying, and administrators.
-- E-Mail: Technik und eine Regel für Menschen
+- Email: technology and one rule for people
   Three tricks (attachment, phishing, CEO fraud) and what helps against each.
-  - Anhänge entschärfen
+  - Making attachments harmless
     Attachment filters and macros. Office policies need the Enterprise editions of Microsoft
     365; Business editions use the rule in section @windows-workplaces.
-  - Den Absender prüfen: SPF, DKIM und DMARC
+  - Checking the sender: SPF, DKIM and DMARC
     Example records, the way from `none` to `reject`, and what they do not prevent.
-  - Den Weg schützen: DNSSEC, DANE und MTA-STS
+  - Protecting the path: DNSSEC, DANE and MTA-STS
     A table of the three. What the office does itself (sign the domain) and what only the provider can
     do (DANE belongs to the name of the mail server). Switch DNSSEC off before moving the domain. Three
     `dig` queries and a counter-check with a provider from the BSI's E-Mail-Checker.
-  - Die Rückrufregel
+  - The callback rule
     Signed, on half a page. Voices, faces and good German prove nothing any more.
-  - Üben statt belehren
+  - Practicing instead of lecturing
     A table: first day, every three months, twice a year, yearly for the management. Count
     reports, not clicks.
-  - Wenn doch jemand geklickt hat
-- Konten außerhalb des Hauses
+  - When somebody has clicked after all
+- Accounts outside the house
   Domain, mail, line, website, bank, password manager: a table with owner, administrators,
   second factor and way back. Five questions, and the list for leaving staff.
-- Kommen, wechseln, gehen
+- Joining, moving, leaving
   One table with three columns. The change of task is the forgotten one. Who tells the administrator?
-- Zu Hause, unterwegs und der gefundene Stick
+- At home, on the road and the USB stick you found
   Four agreements at home, reading along on the train, searches at borders, found sticks and sticks
   from customers.
-- Übung: Der Rundgang
+  A box "Outside Germany", only in the English edition, explains the works council.
+- Exercise: The tour
 
 ## Exercise
 Everything is done on the reader's own computer, phone and accounts, without the lab.
 
-- Teil A: Ein Arbeitsplatz (30 Minuten)
-- Teil B: Der Stick (20 Minuten)
-- Teil C: Das fremde Projekt (20 Minuten)
-- Teil D: Die eigene Post (30 Minuten)
-- Teil E: Die Konten draußen (30 Minuten)
-- Teil F: Die Telefone (20 Minuten)
-- Teil G: Der erste und der letzte Tag (30 Minuten)
+- Part A: One workplace (30 minutes)
+- Part B: The stick (20 minutes)
+- Part C: Somebody else's project (20 minutes)
+- Part D: Your own mail (30 minutes)
+- Part E: The accounts outside (30 minutes)
+- Part F: The phones (20 minutes)
+- Part G: The first day and the last (30 minutes)
 
 ## Take care
 Say at the end of the chapter what was tested. In the first edition:
@@ -124,12 +124,8 @@ Say at the end of the chapter what was tested. In the first edition:
   covered: switching on FileVault, "fdesetup changerecovery", phones.
 
 ## New terms
-Chef-Betrug (CEO fraud), SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail), DMARC
-(Domain-based Message Authentication, Reporting and Conformance), BYOD (bring your own device),
-Arbeitsprofil (work profile), Geräteverwaltung (mobile device management (MDM)),
-DANE (DNS-based Authentication of Named Entities),
-MTA-STS (Mail Transfer Agent Strict Transport Security),
-DS-Eintrag (delegation signer).
+CEO fraud, SPF, DKIM, DMARC, BYOD, work profile, mobile device management, DANE, MTA-STS, DS
+record.
 
 ## Sources
 - Microsoft: Administrator protection, <https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection>
@@ -138,17 +134,17 @@ DS-Eintrag (delegation signer).
 - Microsoft: Device Encryption in Windows, <https://support.microsoft.com/help/4502379/windows-10-device-encryption>
 - Microsoft: BitLocker overview, <https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/>
 - Microsoft: Find your BitLocker recovery key, <https://support.microsoft.com/help/4530477/windows-10-finding-your-bitlocker-recovery-key>
-- BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein SYS.3.2.1 Allgemeine Smartphones und Tablets, Abschnitte 2.8, 2.9 und Anforderung A10, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/07_SYS_IT_Systeme/SYS_3_2_1_Allgemeine_Smartphones_und_Tablets_Edition_2023.pdf>
-- Google: Android Enterprise, Work Profile, abgerufen am 25. Dezember 2026, <https://www.android.com/intl/en_us/enterprise/work-profile/>
-- Apple: Managing Devices and Corporate Data, abgerufen am 25. Dezember 2026, <https://www.apple.com/business/docs/resources/Managing_Devices_and_Corporate_Data.pdf>
+- BSI: IT-Grundschutz-Kompendium, 2023 edition, module SYS.3.2.1 Allgemeine Smartphones und Tablets (smartphones and tablets in general, in German), sections 2.8, 2.9 and requirement A10, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2023/07_SYS_IT_Systeme/SYS_3_2_1_Allgemeine_Smartphones_und_Tablets_Edition_2023.pdf>
+- Google: Android Enterprise, Work Profile, retrieved on December 25, 2026, <https://www.android.com/intl/en_us/enterprise/work-profile/>
+- Apple: Managing Devices and Corporate Data, retrieved on December 25, 2026, <https://www.apple.com/business/docs/resources/Managing_Devices_and_Corporate_Data.pdf>
 - Microsoft: Macros from the internet are blocked by default in Office, <https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked>
-- BSI: Technische Richtlinie TR-03182, Email Authentication, Version 1.0, 24. Januar 2024, Abschnitte 4.1.1 bis 4.1.11, <https://www.bsi.bund.de/dok/TR-03182>
-- IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Mai 2026, <https://datatracker.ietf.org/doc/rfc9989/>
-- Polizei Berlin: Geschäftsführer-Schwindel (CEO-Fraud), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
-- BSI: Deepfakes, Gefahren und Gegenmaßnahmen, abgerufen am 24. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
-- BSI: TR-03108 Secure Email Transport, Version 2.0, 1. Juni 2023, Abschnitte 4.1.5 bis 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
-- BSI: E-Mail-Checker, abgerufen am 28. Dezember 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
-- CaptainDNS: DANE/TLSA, die Komplettanleitung, abgerufen am 28. Dezember 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>
-- BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine ORP.2 Personal (A1 und A2), CON.7 Informationssicherheit auf Auslandsreisen (A3 und A13) und SYS.4.5 Wechseldatenträger (A1), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
-- U.S. Customs and Border Protection: Border Search of Electronic Devices, abgerufen am 28. Dezember 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
-- § 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html>
+- BSI: Technical Guideline TR-03182, Email Authentication, version 1.0, January 24, 2024, sections 4.1.1 to 4.1.11, <https://www.bsi.bund.de/dok/TR-03182>
+- IETF: RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), May 2026, <https://datatracker.ietf.org/doc/rfc9989/>
+- Berlin police: Geschäftsführer-Schwindel (CEO fraud, in German), <https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.693958.php>
+- BSI: Deepfakes, Gefahren und Gegenmaßnahmen (dangers and countermeasures, in German), retrieved on December 24, 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
+- BSI: TR-03108 Secure Email Transport, version 2.0, June 1, 2023, sections 4.1.5 to 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
+- BSI: E-Mail-Checker (in German), retrieved on December 28, 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
+- CaptainDNS: DANE/TLSA, die Komplettanleitung (the complete guide, in German), retrieved on December 28, 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>
+- BSI: IT-Grundschutz-Kompendium, 2023 edition, modules ORP.2 Personal (personnel, A1 and A2), CON.7 Informationssicherheit auf Auslandsreisen (information security on trips abroad, A3 and A13) and SYS.4.5 Wechseldatenträger (removable media, A1), in German, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+- U.S. Customs and Border Protection: Border Search of Electronic Devices, retrieved on December 28, 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
+- Section 87 of the Works Constitution Act (BetrVG), in German, <https://www.gesetze-im-internet.de/betrvg/__87.html>

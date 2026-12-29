@@ -1,0 +1,15 @@
+Network firewall and host-based firewall = Netzfirewall und Host-Firewall
+The infected computer A reaches computer B in the same network directly. Only the host-based firewall on B stops it. The network firewall stands between them and the guest network. = Der befallene Rechner A erreicht Rechner B im selben Netz direkt. Nur die Host-Firewall auf B stoppt ihn. Zum Gastnetz steht die Netzfirewall dazwischen.
+Office network = Büronetz
+Computer A = Rechner A
+infected = befallen
+Computer B = Rechner B
+with host firewall = mit Host-Firewall
+Computer C = Rechner C
+without host firewall = ohne Host-Firewall
+reaches = erreicht
+Router = Router
+Network firewall = Netzfirewall
+Guest network = Gastnetz
+The network firewall never sees = Die Netzfirewall sieht den
+traffic in the office network = Verkehr im Büronetz nie

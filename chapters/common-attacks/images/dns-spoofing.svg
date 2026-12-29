@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Three places for false DNS answers</title>
+<desc id="d">The laptop asks the router, the router asks the name server, and that asks the entry of the domain. At each place, the answer can be falsified.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450" y="28" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">"What is the address of bank.example?"</text>
+<rect x="15" y="55" width="150" height="95" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="90" y="107.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Laptop</text>
+<rect x="245" y="55" width="150" height="95" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="320" y="86.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Router</text>
+<text x="320" y="107.75" font-size="15" text-anchor="middle" fill="#0f172a">names the</text>
+<text x="320" y="128.75" font-size="15" text-anchor="middle" fill="#0f172a">name server</text>
+<rect x="480" y="55" width="150" height="95" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="555" y="86.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Name server</text>
+<text x="555" y="107.75" font-size="15" text-anchor="middle" fill="#0f172a">searches and</text>
+<text x="555" y="128.75" font-size="15" text-anchor="middle" fill="#0f172a">remembers</text>
+<rect x="735" y="55" width="150" height="95" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="810" y="86.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Entry</text>
+<text x="810" y="107.75" font-size="15" text-anchor="middle" fill="#0f172a">at the domain's</text>
+<text x="810" y="128.75" font-size="15" text-anchor="middle" fill="#0f172a">registrar</text>
+<polyline points="165,102 241,102" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<polyline points="395,102 476,102" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<polyline points="630,102 731,102" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<rect x="210" y="200" width="175" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="297.5" y="231.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1. Setting</text>
+<text x="297.5" y="252.75" font-size="15" text-anchor="middle" fill="#0f172a">points to a strange</text>
+<text x="297.5" y="273.75" font-size="15" text-anchor="middle" fill="#0f172a">name server</text>
+<polyline points="320,200 320,154" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="485" y="200" width="175" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="572.5" y="231.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2. Forged</text>
+<text x="572.5" y="252.75" font-size="15" text-anchor="middle" fill="#0f172a">answer is faster</text>
+<text x="572.5" y="273.75" font-size="15" text-anchor="middle" fill="#0f172a">than the real one</text>
+<polyline points="645,200 680,112" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="705" y="200" width="175" height="95" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="792.5" y="231.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3. Account at</text>
+<text x="792.5" y="252.75" font-size="15" text-anchor="middle" fill="#0f172a">the registrar</text>
+<text x="792.5" y="273.75" font-size="15" text-anchor="middle" fill="#0f172a">taken over</text>
+<polyline points="810,200 810,154" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="210" y="320" width="175" height="60" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="297.5" y="344.75" font-size="15" text-anchor="middle" fill="#0f172a">Router: its own</text>
+<text x="297.5" y="365.75" font-size="15" text-anchor="middle" fill="#0f172a">password, updates</text>
+<rect x="485" y="320" width="175" height="60" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="572.5" y="344.75" font-size="15" text-anchor="middle" fill="#0f172a">DNSSEC, random</text>
+<text x="572.5" y="365.75" font-size="15" text-anchor="middle" fill="#0f172a">port</text>
+<rect x="705" y="320" width="175" height="60" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="792.5" y="344.75" font-size="15" text-anchor="middle" fill="#0f172a">second factor for</text>
+<text x="792.5" y="365.75" font-size="15" text-anchor="middle" fill="#0f172a">the domain account</text>
+<text x="15" y="252" font-size="16" text-anchor="start" fill="#9b2c1f" font-weight="bold">Forgery</text>
+<text x="15" y="355" font-size="16" text-anchor="start" fill="#2f6b3a" font-weight="bold">Defense</text>
+</svg>

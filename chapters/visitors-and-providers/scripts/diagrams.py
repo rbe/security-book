@@ -1,10 +1,10 @@
 """Draws the diagram of this chapter. Run with: make diagrams"""
 from svg import Drawing
 
-pic = Drawing(900, 250, "Fünf Abschnitte mit einem Dienstleister", "Aussuchen, vereinbaren, hereinlassen, beaufsichtigen und verabschieden folgen aufeinander. Unter jedem Abschnitt steht, was am Ende vorliegen muss.")
-steps = [("Aussuchen", "(select)", "zehn Fragen", "beantwortet"), ("Vereinbaren", "(contract)", "Antworten", "im Vertrag"),
-         ("Hereinlassen", "(onboarding)", "eigenes Konto,", "zweiter Faktor"), ("Beaufsichtigen", "(monitoring)", "Anlass, Name,", "Datum notiert"),
-         ("Verabschieden", "(offboarding)", "alles gesperrt", "am letzten Tag")]
+pic = Drawing(900, 250, "Five stages with a service provider", "Choosing, agreeing, letting in, supervising and saying goodbye follow one another. Below each stage is what has to be there at the end.")
+steps = [("Choose", "before the contract", "ten questions", "answered"), ("Agree", "at the signature", "answers", "in the contract"),
+         ("Let in", "on the first day", "own account,", "second factor"), ("Supervise", "at every visit", "reason, name,", "date noted"),
+         ("Say goodbye", "on the last day", "everything", "is blocked")]
 for i, (name, english, first, second) in enumerate(steps):
     x = 15 + i * 178
     pic.box(x, 30, 158, 70, [name, english], "red" if i == 4 else "blue")

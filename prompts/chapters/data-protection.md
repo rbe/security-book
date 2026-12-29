@@ -1,12 +1,12 @@
-# Datenschutz im Büro
+# Data Protection in the Office
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** Nach diesem Kapitel kannst du für ein System in deinem Netz sagen,
-  welche personenbezogenen Daten es verarbeitet, das Verzeichnis dafür ausfüllen, eine Löschfrist
-  festlegen und nachweisen, dass sie eingehalten wird. Du erkennst, wann ein Vorhaben eine
-  gründlichere Prüfung braucht.
-- **Prerequisites:** Kapitel @risks und @permission. Für die Übung brauchst du nur etwas zu schreiben.
+- **Learning goal:** After this chapter you can say for a system in your network which personal
+  data it processes, fill in the record for it, set a deletion deadline and prove that it is kept.
+  You recognize when a project needs a more thorough check.
+- **Prerequisites:** Chapters @risks and @permission. For the exercise you need only something to
+  write with.
 
 ## Opening scene
 After the incident Jonas records every web access, forever. Half a year later the
@@ -15,85 +15,87 @@ attackers has become surveillance of twelve people: no purpose written down, too
 data, no end date.
 
 ## Outline and content
-- Das Protokoll, das zu viel wusste
-- Zwei Blickwinkel auf dieselben Daten
-  IT security protects the organisation, data protection protects the people.
-  - Sieben Ziele statt drei
-    The Gewährleistungsziele of the Standard-Datenschutzmodell (SDM).
-  - Wo sich beide in die Quere kommen
-  - Schutzbedarf aus zwei Richtungen
-- Die Regeln: DSGVO, BDSG und Landesrecht
+Only the English edition has a box "Outside Germany" before the opening scene: the GDPR holds in
+the whole EU, and which parts of the chapter are German.
+
+- The log that knew too much
+- Two views of the same data
+  IT security protects the organization, data protection protects the people.
+  - Seven goals instead of three
+    The protection goals of the Standard Data Protection Model (SDM).
+  - Where the two get in each other's way
+  - The protection requirement from two directions
+- The rules: GDPR, BDSG and state law
   Data protection as a fundamental right (EU Charter Art. 8, the 1983 census ruling) and the
   rule that processing is forbidden without a permission.
-  - Was sind personenbezogene Daten?
-  - Pseudonym oder anonym?
+  - What is personal data?
+  - Pseudonymous or anonymous?
     Four examples from a log and the relative view of the European Court of Justice
     (C-413/23 P).
-  - Besonders geschützt: Art. 9 und Art. 10
+  - Specially protected: Art. 9 and Art. 10
     What falls under them, also by inference; the exceptions a technician meets; Art. 6 is
     needed as well; legitimate interest is not an exception; criminal record certificates
-    and incident files; what follows for Schutzbedarf, record, DSFA and measures (§ 22
+    and incident files; what follows for protection requirement, record, DPIA and measures (§ 22
     BDSG).
-  - Sieben Grundsätze, in Technik übersetzt
-  - Ohne Rechtsgrundlage geht nichts
+  - Seven principles, translated into technology
+  - Nothing works without a legal basis
     With care for employee data.
-  - Was droht?
+  - What are the penalties?
     Fines.
-- Wer ist wofür zuständig?
-  - Wann ist eine Datenschutzbeauftragte Pflicht?
+- Who is responsible for what?
+  - When is a data protection officer mandatory?
     § 38 BDSG.
-  - Die Datenschutzkonferenz (DSK)
-- Was du liefern musst
-  - Das Verzeichnis von Verarbeitungstätigkeiten
+  - The Data Protection Conference (DSK)
+- What you have to deliver
+  - The record of processing activities
     With a filled example.
-  - Technische und organisatorische Maßnahmen
+  - Technical and organizational measures
     A table that points to other chapters.
-  - Wer darf was? Das Berechtigungskonzept
+  - Who may do what? The authorization concept
     Roles against data for the personnel files; joining, moving, yearly comparison.
-  - Verschlüsseln: unterwegs und im Regal
+  - Encryption: on the road and on the shelf
     In transit, at rest and per file with separate keys: against whom each one helps and
-    against whom it does not. None protects from the organisation itself.
-  - Von Anfang an und ab Werk
-    Privacy by design and by default (Art. 25), as pairs "Statt / besser".
-  - Verträge mit Dienstleistern
-  - KI-Dienste im Büro
+    against whom it does not. None protects from the organization itself.
+  - From the start and out of the box
+    Privacy by design and by default (Art. 25), as pairs "Instead of / better".
+  - Contracts with service providers
+  - AI services in the office
     A colleague pastes client letters into a chat service with a private account. Closed
     system, business account, no training, a person checks. Deleting the names is rarely
-    enough. Ranking people, such as applicants, needs a DSFA and touches Art. 22 DSGVO. A rule
+    enough. Ranking people, such as applicants, needs a DPIA and touches Art. 22 GDPR. A rule
     on half a page. Assistants see what their account sees. AI literacy under Art. 4 of the AI
     Act as amended in 2026.
-  - Das Löschkonzept
+  - The deletion concept
     Data type, start, period, action; the retention periods of HGB and AO (10, 8 and 6
     years, from the end of the calendar year; § 257 HGB binds merchants only, § 147 AO
     covers tax records); locking instead of deleting; backups; proof through the oldest
     entry.
-  - Rechte der Betroffenen
+  - Rights of the people concerned
     Art. 15 to 18, 20, 21: what the person can ask for and what the system must be able to
     do, limits, how to refuse a request (reasons and the right to complain, Art. 12), and a
     procedure in six steps.
-  - Wenn etwas passiert
+  - When something happens
     Breaches, and the open EU plans to change the deadline.
-  - Wann das nicht reicht
+  - When that is not enough
     Four signs that a project needs the check in section @the-data-protection-impact-assessment. Say
     that they are the book's own short version and decide nothing.
-- Übung: Dein erstes Verzeichnis
+- Exercise: Your first record
 
 ## Figures
-- `two-views.svg`: Links blickt die IT-Sicherheit auf den
-  Schaden für die Organisation, rechts der Datenschutz auf den Schaden für die
-  Menschen, in der Mitte liegen gemeinsame Maßnahmen. Caption: „Beide schützen
-  dieselben Daten, aber nicht dieselben Interessen.“
+- `two-views.svg`: On the left, IT security looks at the damage to the organization, on the right,
+  data protection looks at the harm to people, and in the middle are the measures they share
+  Caption: "Both protect the same data, but not the same interests."
 
 ## Exercise
 Step 1 looks at what a system really stores. Step 3 rates it from both views. Step 4 looks for the
 oldest entry; the counter-check is an entry from today. Sample solution: the guest Wi-Fi of the
 planning office.
 
-- Schritt 1: Nachsehen (15 Minuten)
-- Schritt 2: Verzeichnis (20 Minuten)
-- Schritt 3: Zwei Einstufungen (10 Minuten)
-- Schritt 4: Die Frist nachweisen (15 Minuten)
-- Schritt 5: Reicht das? (10 Minuten)
+- Step 1: Look (15 minutes)
+- Step 2: The record (20 minutes)
+- Step 3: Two ratings (10 minutes)
+- Step 4: Prove the deadline (15 minutes)
+- Step 5: Is that enough? (10 minutes)
 
 ## Take care
 State openly that no lawyer reviewed the chapter. Check the current state of three open
@@ -106,39 +108,31 @@ Check the retention periods in § 257 HGB and § 147 AO; they were shortened for
 already. Keep the licence note for the SDM.
 
 ## New terms
-Datenschutz (data protection), Informationelle Selbstbestimmung (informational
-self-determination), Personenbezogene Daten (personal data), Besondere Kategorien
-personenbezogener Daten (special categories of personal data), Pseudonymisierung
-(pseudonymisation), Anonymisierung (anonymisation), DSGVO (General Data Protection
-Regulation, GDPR), BDSG (Federal Data Protection Act), Zweckbindung (purpose limitation),
-Datenminimierung (data minimisation), Gewährleistungsziel (protection goal),
-Standard-Datenschutzmodell (Standard Data Protection Model, SDM),
-Verzeichnis von Verarbeitungstätigkeiten (records of processing activities), TOM (technical
-and organisational measures), Berechtigungskonzept (authorization concept),
-Transportverschlüsselung (encryption in transit), Verschlüsselung ruhender Daten (encryption
-at rest), Datenschutz durch Technikgestaltung (data protection by design, privacy by
-design), Löschkonzept (deletion concept), Auftragsverarbeitung (processing on behalf of a
-controller), Datenschutzkonferenz (German Data Protection Conference, DSK).
+data protection, informational self-determination, personal data, special categories of personal
+data, pseudonymization, anonymization, GDPR, BDSG, purpose limitation, data minimization,
+protection goal, Standard Data Protection Model, records of processing activities, technical and
+organizational measures, authorization concept, encryption in transit, encryption at rest, data
+protection by design, deletion concept, processing on behalf of a controller, DSK.
 
 ## Sources
-- Datenschutzkonferenz: Das Standard-Datenschutzmodell, Version 3.1a (Version 3.1 beschlossen am 14. Mai 2024), Abschnitt C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>. Quellenvermerk: Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder (Datenschutzkonferenz), Datenlizenz Deutschland – Namensnennung – Version 2.0 (<https://www.govdata.de/dl-de/by-2-0>). Inhalte zusammengefasst und auf ein eigenes Beispiel übertragen.
-- Bundesbeauftragte für den Datenschutz und die Informationsfreiheit: Die Grundlagen des Datenschutzrechts, <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Bundesverfassungsgericht, Urteil vom 15. Dezember 1983, 1 BvR 209/83 u. a., Leitsatz 1, <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
-- Bundesdatenschutzgesetz, §§ 1, 22, 26 und 34, <https://www.gesetze-im-internet.de/bdsg_2018/>
-- Europäischer Gerichtshof, Urteil vom 4. September 2025, C-413/23 P, Rn. 76 bis 86, <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0413>. Es erging zur Datenschutzverordnung für die Organe der EU (2018/1725), die denselben Begriff verwendet. Zu anonymen Daten: Erwägungsgrund 26 DSGVO
-- DSGVO, Art. 9, 10, 12, 15 bis 21, 25 und 34, amtlicher Text wie Quelle 12
-- Datenschutzkonferenz: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten, Stand 27. März 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
-- Europäischer Gerichtshof, Urteil vom 4. Oktober 2024, C-21/23 (Lindenapotheke), Rn. 83 bis 90, <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62023CJ0021>
-- Hessischer Beauftragter für Datenschutz: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21, Mai 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
-- § 38 BDSG, <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
-- Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG, Stand 8. Dezember 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Bundesregierung: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026, <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
-- Datenschutzkonferenz: Geschäftsordnung, Stand Februar 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
-- DSGVO, Kapitel IV (Art. 25, 28, 30, 32, 33 und 35), amtlicher Text: <https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679>
-- Rat der EU: Verordnung „Omnibus IV“, PE-CONS 49/26, Verfahren 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; Tagesordnung der A-Punkte vom 11. Dezember 2026, Dokument 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
-- Datenschutzkonferenz: Orientierungshilfe Künstliche Intelligenz und Datenschutz, Version 1.0, 6. Mai 2024, Abschnitte 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 und 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
-- Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 4 in der Fassung der Verordnung (EU) 2026/1744 vom 8. Juli 2026, Art. 1 Nr. 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu>
-- DIN EN ISO/IEC 27555:2025-09, Leitlinien zur Löschung personenbezogener Daten, Ersatz für DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. Der Text der Norm lag nicht vor.
-- § 257 HGB, <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO, <https://www.gesetze-im-internet.de/ao_1977/__147.html>
-- § 15 Abs. 4 AGG, <https://www.gesetze-im-internet.de/agg/__15.html>; § 61b ArbGG, <https://www.gesetze-im-internet.de/arbgg/__61b.html>
-- Europäische Kommission: Vorschlag COM(2025) 837, 19. November 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
-- Rat der EU: Verhandlungsmandat, Dokument 14756/26, 22. Oktober 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, und Pressemitteilung vom 21. Oktober 2026
-- Europäisches Parlament: Verfahren 2025/0360(COD), Stand 27. Oktober 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
+- DSK: Das Standard-Datenschutzmodell (the Standard Data Protection Model, in German), version 3.1a (version 3.1 adopted on May 14, 2024), section C1, <https://www.datenschutz-mv.de/static/DS/Dateien/Datenschutzmodell/SDM-Methode-V31a.pdf>. Attribution as the license requires: Konferenz der unabhängigen Datenschutzaufsichtsbehörden des Bundes und der Länder (Datenschutzkonferenz), Datenlizenz Deutschland – Namensnennung – Version 2.0 (<https://www.govdata.de/dl-de/by-2-0>). Content summarized, translated and applied to an example of our own.
+- Federal Commissioner for Data Protection and Freedom of Information (BfDI): Die Grundlagen des Datenschutzrechts (foundations of data protection law, in German), <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Federal Constitutional Court, judgment of December 15, 1983, 1 BvR 209/83 and others, headnote 1 (in German), <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
+- Bundesdatenschutzgesetz (BDSG), §§ 1, 22, 26 and 34 (in German), <https://www.gesetze-im-internet.de/bdsg_2018/>. English translation, as of June 2021: <https://www.gesetze-im-internet.de/englisch_bdsg/>
+- European Court of Justice, judgment of September 4, 2025, C-413/23 P, paras. 76 to 86, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413>. It concerned the data protection regulation for the institutions of the EU (2018/1725), which uses the same term. On anonymous data: recital 26 GDPR
+- GDPR, Art. 9, 10, 12, 15 to 21, 25 and 34, official text as in source 12
+- DSK: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten (short paper on special categories, in German), as of March 27, 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
+- European Court of Justice, judgment of October 4, 2024, C-21/23 (Lindenapotheke), paras. 83 to 90, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0021>
+- Data Protection Commissioner of Hesse: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21 (employee data after the ruling, in German), May 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
+- § 38 BDSG (in German), <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
+- Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG (in German), as of December 8, 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Federal Government: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026 (results of the cabinet meeting, in German), <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
+- DSK: Geschäftsordnung (rules of procedure, in German), as of February 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
+- GDPR, Chapter IV (Art. 25, 28, 30, 32, 33 and 35), official text: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679>
+- Council of the EU: regulation "Omnibus IV", PE-CONS 49/26, procedure 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; list of "A" items of December 11, 2026, document 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
+- DSK: Orientierungshilfe Künstliche Intelligenz und Datenschutz (guidance on AI and data protection, in German), version 1.0, May 6, 2024, sections 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 and 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
+- Regulation (EU) 2024/1689 (AI Act), Art. 4 as amended by Regulation (EU) 2026/1744 of July 8, 2026, Art. 1 point 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng>
+- DIN EN ISO/IEC 27555:2025-09, guidelines on personally identifiable information deletion, replaces DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. The text of the standard was not available to us.
+- § 257 HGB (in German), <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO (in German), <https://www.gesetze-im-internet.de/ao_1977/__147.html>
+- § 15 Abs. 4 AGG (equal treatment act, in German), <https://www.gesetze-im-internet.de/agg/__15.html>; § 61b ArbGG (labor courts act, in German), <https://www.gesetze-im-internet.de/arbgg/__61b.html>
+- European Commission: proposal COM(2025) 837, November 19, 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
+- Council of the EU: negotiating mandate, document 14756/26, October 22, 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, and press release of October 21, 2026
+- European Parliament: procedure 2025/0360(COD), as of October 27, 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>

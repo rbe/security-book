@@ -344,3 +344,5 @@ Damit ist der zweite Teil dieses Buchs zu Ende, und für viele Büros ist das de
 4. Polizei Nordrhein-Westfalen: Informationsblatt Ransomware, 2022, <https://polizei.nrw>
 5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de/dok/13035678>
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein ISMS.1 Sicherheitsmanagement, Anforderungen A1, A3 und A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+
+<!-- translated from 71ed0763a2c60334ee7b2714276367ea9818d147 -->
