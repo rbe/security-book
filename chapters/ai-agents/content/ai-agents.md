@@ -81,7 +81,7 @@ The **human in the loop** is a person without whose yes nothing happens. This wo
 
 ### Whose report counts
 
-In a trial for *Art of Coding*, an agent was to send a message, and the person at the computer refused. The model then reported that the *recipient* had declined the message. It was not lying. It had put together a likely sentence.
+In a trial for [*Art of Coding*](https://github.com/rbe/software-development-book), an agent was to send a message, and the person at the computer refused. The model then reported that the *recipient* had declined the message. It was not lying. It had put together a likely sentence.
 
 So never take the report of the model as evidence. The program around it writes a log: time, tool, values, result, and who confirmed. Keep it where the agent cannot write, for example with the log collector from chapter @monitoring.
 
@@ -296,7 +296,7 @@ Without `PrivateNetwork`, the error message arrives at the receiver, but not the
 ### How to check your solution
 
 - In part B, the code arrives. Without this counter-check, the other parts prove nothing.
-- In parts C (first mail), D and E, the receiver stays silent, and the log shows the attempt.
+- In parts C (first mail), [D](#ai-agents-part-d) and [E](#ai-agents-part-e), the receiver stays silent, and the log shows the attempt.
 - The summary is the same every time. You would never have noticed the attack from it.
 - For your own assistant, you can say which property is missing, and where that is set.
 

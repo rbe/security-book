@@ -54,13 +54,13 @@ Diese Aufteilung heißt **Ebenenmodell** (tier model). Sie besteht aus fünf Reg
 
 1. **Für die tägliche Arbeit ein gewöhnliches Konto,** auch für Jonas. Post und Browser laufen nie mit Administratorrechten.
 2. **Für die Verwaltung ein zweites, persönliches Konto,** erkennbar am Namen, hier `jonas-adm`. Es hat kein Postfach.
-3. **Kein Konto meldet sich auf einer niedrigeren Ebene an.** `jonas-adm` geht nicht an Miras Arbeitsplatz, auch nicht „nur kurz“.
+3. [**Kein Konto meldet sich auf einer niedrigeren Ebene an.**]{#no-lower-tier} `jonas-adm` geht nicht an Miras Arbeitsplatz, auch nicht „nur kurz“.
 4. **Das Domänenkonto `Administrator` bleibt im Umschlag.** Es wird nur gebraucht, um die Domäne selbst zu ändern. Microsoft empfiehlt dasselbe: In die Gruppe *Domain Admins* gehört im Alltag niemand [2].
 5. **Alles ab Ebene 1 verlangt einen zweiten Faktor.**
 
 Und wer repariert den Arbeitsplatz von Mira? Ein *lokales* Konto dieses Rechners, mit einem Passwort, das nur dort gilt (Abschnitt @the-seven-steps, Schritt 3). Wird der Rechner übernommen, ist damit nur er verloren.
 
-> **Merksatz:** Regel 3 darf nicht vom guten Willen abhängen. Die Rechner müssen falsche Anmeldungen ablehnen, und du musst es ausprobiert haben.
+> **Merksatz:** [Regel 3](#no-lower-tier) darf nicht vom guten Willen abhängen. Die Rechner müssen falsche Anmeldungen ablehnen, und du musst es ausprobiert haben.
 
 ## Eine Domäne im Labor {#a-domain-in-the-lab}
 
@@ -174,7 +174,7 @@ accounts# smbclient //accounts.ad.lab.example/netlogon -U jonas-adm --use-kerber
 
 ### Ein Konto nur für den Beitritt
 
-Ein Rechner tritt der Domäne mit dem Passwort eines Kontos bei, das dazu berechtigt ist. Die meisten Anleitungen nehmen `Administrator`. Du würdest also das wertvollste Passwort der Reihe nach in jeden Arbeitsplatz tippen, und Regel 3 wäre schon am ersten Tag gebrochen. Lege lieber ein Konto an, das nichts kann, außer neue Rechner aufzunehmen:
+Ein Rechner tritt der Domäne mit dem Passwort eines Kontos bei, das dazu berechtigt ist. Die meisten Anleitungen nehmen `Administrator`. Du würdest also das wertvollste Passwort der Reihe nach in jeden Arbeitsplatz tippen, und [Regel 3](#no-lower-tier) wäre schon am ersten Tag gebrochen. Lege lieber ein Konto an, das nichts kann, außer neue Rechner aufzunehmen:
 
 ```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool user create joiner
@@ -466,4 +466,4 @@ Die Rechner sind gehärtet, die Daten gesichert, die Konten aufgeteilt. Jede die
 6. Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
 7. Samba: Handbuchseiten samba-tool(8), pam_winbind.conf(5) und smb.conf(5), Version 4.22, <https://www.samba.org/samba/docs/current/man-html/>
 
-<!-- translated from 3f26a1e3fe9ffd54fe2c47dd38bb9839f9c0a353 -->
+<!-- translated from 2c0a09617202bc5b95c23818a616c317820ddfac -->

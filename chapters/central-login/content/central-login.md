@@ -54,13 +54,13 @@ This division is called a **tier model**. It consists of five rules:
 
 1. **An ordinary account for everyday work,** for Jonas too. Email and browser never run with administrator rights.
 2. **A second, personal account for administration,** recognizable by its name, here `jonas-adm`. It has no mailbox.
-3. **No account signs in on a lower tier.** `jonas-adm` does not go to Mira's workplace, not even "just for a moment".
+3. [**No account signs in on a lower tier.**]{#no-lower-tier} `jonas-adm` does not go to Mira's workplace, not even "just for a moment".
 4. **The domain account `Administrator` stays in the envelope.** It is needed only to change the domain itself. Microsoft recommends the same: in everyday life, nobody belongs in the group *Domain Admins* [2].
 5. **Everything from tier 1 up demands a second factor.**
 
 And who repairs Mira's workplace? A *local* account of this computer, with a password that is valid only there (section @the-seven-steps, step 3). If the computer is taken over, only that one is lost.
 
-> **Remember:** Rule 3 must not depend on good will. The computers have to refuse wrong logins, and you must have tried it out.
+> **Remember:** [Rule 3](#no-lower-tier) must not depend on good will. The computers have to refuse wrong logins, and you must have tried it out.
 
 ## A domain in the lab
 
@@ -174,7 +174,7 @@ accounts# smbclient //accounts.ad.lab.example/netlogon -U jonas-adm --use-kerber
 
 ### An account only for joining
 
-A computer joins the domain with the password of an account that is entitled to do so. Most guides use `Administrator`. So you would type the most valuable password into every workplace, one after the other, and rule 3 would be broken on the very first day. Create an account instead that can do nothing except take in new computers:
+A computer joins the domain with the password of an account that is entitled to do so. Most guides use `Administrator`. So you would type the most valuable password into every workplace, one after the other, and [rule 3](#no-lower-tier) would be broken on the very first day. Create an account instead that can do nothing except take in new computers:
 
 ```console {on="accounts, Debian 13, Samba"}
 accounts# samba-tool user create joiner

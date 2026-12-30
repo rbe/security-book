@@ -251,7 +251,7 @@ Mit einem Logo auf der Website ist es nicht getan. Lass dir den Bericht geben un
 
 Zum vierten Punkt führt der Katalog selbst bei ausgewählten Kriterien auf, was Kunden typischerweise beitragen müssen, betont aber, dass diese Liste nicht abschließend ist [29]. Maßgeblich ist der Bericht zu deinem Dienst.
 
-Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Wenn du statt fertiger Dienste eigene Server mietest, lies in Teil III Kapitel @rented-servers.
+Die aktuelle Fassung C5:2026 erschien im Frühjahr 2026. Bis Mitte 2027 wirst du noch Berichte nach C5:2020 sehen, denn verbindlich wird die neue Fassung erst für Stichtage und Prüfzeiträume, die ab dem 1. Juni 2027 liegen oder beginnen [29]. Wenn du statt fertiger Dienste eigene Server mietest, lies in Teil @part-3 Kapitel @rented-servers.
 
 ## Übung: Aufräumen am eigenen Konto
 
@@ -368,4 +368,4 @@ Damit ist das Büro einmal durchgegangen, vom Router bis zum geteilten Ordner. D
 33. European Alternatives: About, abgerufen am 28. Dezember 2026, <https://european-alternatives.eu/about>
 34. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem, mit Verweis auf die AGB von GMX und WEB.DE, Ziffer 5.3, abgerufen am 28. Dezember 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
 
-<!-- translated from 15b2bfb78395b76d2eb46ddafead7fbdef8aab8d -->
+<!-- translated from c3f64ddeb3c9342d0b6ff9013b23adf686142bb2 -->

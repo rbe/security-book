@@ -458,7 +458,7 @@ Social Engineering, Schadsoftware, Erpressungssoftware, ClickFix, Brute Force, P
 
 ### Ausblick
 
-Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen Antwort, einem ungewohnten Ziel, einem Passwort im Klartext. Wie man ihn mitschneidet, zeigt in Teil III Kapitel @traffic-analysis. Vorher brauchst du etwas anderes: einen Überblick, was in deinem Netz überhaupt steht. Den verschafft dir Kapitel @nmap.
+Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen Antwort, einem ungewohnten Ziel, einem Passwort im Klartext. Wie man ihn mitschneidet, zeigt in Teil @part-3 Kapitel @traffic-analysis. Vorher brauchst du etwas anderes: einen Überblick, was in deinem Netz überhaupt steht. Den verschafft dir Kapitel @nmap.
 
 ## Quellen {-}
 
@@ -477,4 +477,4 @@ Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen
 
 Das Tempo in der Tabelle in Abschnitt @attacks-on-accounts ist angenommen, die Dauer daraus berechnet. Die Beispiele in der Übung sind erfunden.
 
-<!-- translated from b81a27a53ae54aac2c4628acfec5252fbccdc2bd -->
+<!-- translated from a3dc912c966a009634fedae2e99f4a8b80d5f16f -->

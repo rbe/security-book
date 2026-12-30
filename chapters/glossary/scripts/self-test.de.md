@@ -2,14 +2,14 @@
 
 Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Unterschied. Nimm die Teile, die du gelesen hast. Fehlt dir höchstens jedes sechste Paar, sitzt der Stoff.
 
-**Teil I**
+**Teil @part-1**
 
 1. Abgleich und Datensicherung
 2. WLAN-Passwort und Router-Passwort
 3. Masterpasswort und Passkey
 4. Bildschirmsperre und Geräteverschlüsselung
 
-**Teil II**
+**Teil @part-2**
 
 5. Schwachstelle und Risiko
 6. Schutzbedarf und Schutzklasse
@@ -20,7 +20,7 @@ Decke die Antworten ab und erkläre zu jedem Paar in ein bis zwei Sätzen den Un
 11. RPO und RTO
 12. Verwaltungskonto und Notfallkonto
 
-**Teil III**
+**Teil @part-3**
 
 13. Digitale Signatur und Signatur in der Angriffserkennung
 14. NAT und Firewallregel

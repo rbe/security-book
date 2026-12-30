@@ -47,7 +47,7 @@ Eine Firewallregel steht nicht darauf. Nach dieser Woche überlebt das Büro ein
 
 Jetzt lohnt sich das Größere, in dieser Reihenfolge: ein NAS, das die Daten selbst abholt (Kapitel @office-backup), Rechte auf dem gemeinsamen Laufwerk (Abschnitt @shared-drives-one-project-not-all), eine eigene Kopie der Daten in der Cloud und geordnete Freigaben (Kapitel @office-cloud), ein getrennter Bereich auf den Telefonen (Abschnitt @phones-used-for-work), die Firewall auf jedem Rechner (Kapitel @host-firewalls). Danach beginnt der Kalender aus Abschnitt @the-office-calendar.
 
-Wächst das Büro, kommen eigene Server dazu oder verlangt ein Kunde Nachweise, geht es in Teil III weiter: mit einer eigenen Firewall und Zonen (Kapitel @planning-firewalls) und mit Alarmen, die einen Menschen erreichen (Kapitel @monitoring).
+Wächst das Büro, kommen eigene Server dazu oder verlangt ein Kunde Nachweise, geht es in Teil @part-3 weiter: mit einer eigenen Firewall und Zonen (Kapitel @planning-firewalls) und mit Alarmen, die einen Menschen erreichen (Kapitel @monitoring).
 
 ### Damit niemand flucht
 
@@ -223,7 +223,7 @@ Der häufigste Ausfall hat mit Angreifern nichts zu tun. Eine unterbrechungsfrei
 
 ## Der Kalender des Büros {#the-office-calendar}
 
-Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Damit schließt sich der Kreislauf aus Kapitel @risks. Diese Tabelle fasst die Prüfungen aus Teil II zusammen:
+Sicherheit entsteht durch Wiederholung, und Wiederholung braucht Termine. Damit schließt sich der Kreislauf aus Kapitel @risks. Diese Tabelle fasst die Prüfungen aus Teil @part-2 zusammen:
 
 | Wann | Was | Kapitel |
 |---|---|---|
@@ -334,7 +334,7 @@ Notbetrieb, USV. Kurze Erklärungen stehen im Glossar (Kapitel @glossary).
 
 Mira hat das Blatt gelesen, das Kabel gezogen und die Chefin angerufen. Um halb zwölf war Jonas da, mit tauber Backe. Der Bauantrag ging um 15:20 Uhr hinaus, auf Papier.
 
-Damit ist der zweite Teil dieses Buchs zu Ende, und für viele Büros ist das der richtige Ort, um aufzuhören und das Gelernte zu pflegen. Betreibst du eigene Server, mehrere Netze oder eine ganze Hochschule, fängt es jetzt erst an. Teil III beginnt mit den Vorgaben, die dann gelten (Kapitel @requirements), und mit einem Labor, in dem du alles kaputt machen darfst (Kapitel @lab).
+Damit ist der zweite Teil dieses Buchs zu Ende, und für viele Büros ist das der richtige Ort, um aufzuhören und das Gelernte zu pflegen. Betreibst du eigene Server, mehrere Netze oder eine ganze Hochschule, fängt es jetzt erst an. Teil @part-3 beginnt mit den Vorgaben, die dann gelten (Kapitel @requirements), und mit einem Labor, in dem du alles kaputt machen darfst (Kapitel @lab).
 
 ## Quellen {-}
 
@@ -345,4 +345,4 @@ Damit ist der zweite Teil dieses Buchs zu Ende, und für viele Büros ist das de
 5. BSI: IT-Notfallkarte „Verhalten bei IT-Notfällen“, <https://www.bsi.bund.de/dok/13035678>
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein ISMS.1 Sicherheitsmanagement, Anforderungen A1, A3 und A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
-<!-- translated from b8095ba637343d34275a94fb08a9b7e6e555e66c -->
+<!-- translated from b7e4e3d127d35113a706a6cdaf98c81f8567f6c9 -->

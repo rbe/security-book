@@ -125,7 +125,7 @@ Das Schloss-Symbol sagt damit nur: Du sprichst verschlüsselt mit dem Inhaber *d
 
 *Abbildung: Ablauf bei TLS 1.3. Ab der Antwort des Servers ist fast alles verschlüsselt. Lesbar bleibt meist der Name der Website.*
 
-Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht, dem *Client Hello*, den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Diese Angabe heißt **SNI** (Server Name Indication). Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel @traffic-analysis, in Teil III, wird das sichtbar.
+Noch *vor* der Verschlüsselung nennt der Client in seiner ersten Nachricht, dem *Client Hello*, den Namen der gewünschten Website, damit ein Server mit mehreren Websites das richtige Zertifikat vorlegen kann. Diese Angabe heißt **SNI** (Server Name Indication). Wer den Verkehr mitliest, erfährt also nicht, was du liest, aber in der Regel, *wo*. In Kapitel @traffic-analysis, in Teil @part-3, wird das sichtbar.
 
 Erlaubt sein sollten nur TLS 1.2 und 1.3. Ältere Versionen und alle Fassungen des Vorgängers SSL sind überholt.
 
@@ -400,4 +400,4 @@ Phishing-Seite, Angreifer in der Mitte, durchprobierte Passwörter: In diesem Ka
 4. Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
 5. OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
 
-<!-- translated from cd5c8d19bccd10330228ee449a5bdd7c21a8577a -->
+<!-- translated from a722ea00942305ddc83fc034455835b825527653 -->

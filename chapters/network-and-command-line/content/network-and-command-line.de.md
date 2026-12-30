@@ -90,11 +90,11 @@ Drei Bereiche sind für private Netze reserviert und werden im Internet nicht we
 
 | Bereich | Schreibweise | Typische Verwendung |
 |---|---|---|
-| `10.0.0.0` bis `10.255.255.255` | `10.0.0.0/8` | Firmen, Hochschulen, das Labor in Teil III |
+| `10.0.0.0` bis `10.255.255.255` | `10.0.0.0/8` | Firmen, Hochschulen, das Labor in Teil @part-3 |
 | `172.16.0.0` bis `172.31.255.255` | `172.16.0.0/12` | Firmen, Container |
 | `192.168.0.0` bis `192.168.255.255` | `192.168.0.0/16` | Router für zu Hause und kleine Büros |
 
-Das Planungsbüro benutzt `192.168.10.0/24`. Diese Adressen begegnen dir in den Beispielen von Teil II immer wieder. In deinem Netz lauten sie anders:
+Das Planungsbüro benutzt `192.168.10.0/24`. Diese Adressen begegnen dir in den Beispielen von Teil @part-2 immer wieder. In deinem Netz lauten sie anders:
 
 | Adresse | Gerät |
 |---|---|
@@ -154,7 +154,7 @@ Die Kommandozeile hat drei Vorteile, die für dieses Buch zählen. Befehle lasse
 
 Das Zeichen selbst tippst du nicht mit. Zeilen ohne Zeichen sind Ausgaben. Für Befehle mit `#` stellst du auf Linux und macOS `sudo` voran, auf OpenBSD `doas`. `doas` braucht dafür einmalig die Datei `/etc/doas.conf`, zum Beispiel mit der Zeile `permit persist :wheel`. Mehr dazu steht in Abschnitt @the-seven-steps. Bis dahin, und auf einem Debian ohne `sudo`, wirst du mit `su -` und dem Passwort von `root` zum Administrator. Auf Windows öffnest du die PowerShell „als Administrator“.
 
-Neben jedem Befehl und jeder Datei steht, wohin sie gehören: zuerst der Rechner, zum Beispiel `web` aus dem Labor in Teil III, dann das Betriebssystem, dann das Programm. Fehlt der Rechner, passt der Befehl auf jeden mit diesem System. `admin/web` heißt: ein Teil auf dem einen, ein Teil auf dem anderen.
+Neben jedem Befehl und jeder Datei steht, wohin sie gehören: zuerst der Rechner, zum Beispiel `web` aus dem Labor in Teil @part-3, dann das Betriebssystem, dann das Programm. Fehlt der Rechner, passt der Befehl auf jeden mit diesem System. `admin/web` heißt: ein Teil auf dem einen, ein Teil auf dem anderen.
 
 ### Vier Werkzeuge für jede Gelegenheit
 
@@ -453,4 +453,4 @@ Du weißt jetzt, welche Türen es gibt. Kapitel @cryptography beschäftigt sich 
 
 Zum Weiterlesen: OpenBSD FAQ, Teil 6: Networking, <https://www.openbsd.org/faq/faq6.html>.
 
-<!-- translated from d3278ab556804316ac1179623de823d03c0aa52b -->
+<!-- translated from 1d8300693e108419dce0d0a76415db99abefe89c -->

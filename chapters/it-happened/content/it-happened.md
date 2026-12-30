@@ -149,7 +149,7 @@ EMERGENCY CARD FOR THE HOME              As of: ______________
 
 No password belongs on the card, and it does not say where the recovery codes are either. After all, every visitor walks past the fridge. Also check whether your bank takes part in the card blocking hotline. Not every bank does [2]. In that case, its own number is the most important one on the page.
 
-> **Outside Germany:** Three lines of the card change: in step 2, use the numbers from your bank cards instead of 116 116, and in step 6, the emergency number of your country and the place where your police take reports of online fraud. The emergency number 112 works in the whole EU.
+> **Outside Germany:** Three lines of the card change: in [step 2](#the-card-on-the-fridge), use the numbers from your bank cards instead of 116 116, and in [step 6](#the-card-on-the-fridge), the emergency number of your country and the place where your police take reports of online fraud. The emergency number 112 works in the whole EU.
 
 ## Exercise: The drill
 

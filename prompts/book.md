@@ -99,6 +99,7 @@ No file holds the number of a chapter, section or figure. The build counts them.
   English heading in lower case with hyphens. Give a heading its own label where two have the same text
   or where it holds a full stop: `## Gone, now what? {#gone-now-what}`.
 - "figure @wifi-zones" becomes the number of the figure `wifi-zones.svg`.
+- "part @part-3" becomes "part III".
 - German chapters use the same labels: "Kapitel @wifi", "Abbildung @wifi-zones". Every German section
   before the exercise names its label: `## Dahinter trennen {#separating-what-comes-behind-it}`. From
   the exercise on, only a section that the text refers to has one.
@@ -107,6 +108,25 @@ No file holds the number of a chapter, section or figure. The build counts them.
 - Chapter and section numbers in other people's documents stay as they are.
 
 The files in `prompts/`, the plan included, use the same labels.
+
+## References are links
+Whatever the text refers to, the reader can click on, in all four formats (rule by Ralf). A reference that is only text
+is a mistake. The build makes the links, so write the reference as usual:
+- A label with the word in front of it: "chapter @wifi", "sections @a and @b", "exercise @c", "figure @d", "part @part-3".
+- `[1, 2]` leads to the entries under "Sources", the terms under "New terms" lead to the glossary.
+- "part B" of an exercise, "step 3", "question 2", "review question 4", "attempt 1", "proof 1", "test 1", "row 4",
+  "case 3", "principle 3", "rule 7", "risk 1", "source 4" (only among the sources) lead to the place with this number.
+  First counts what stands with it: "part C, step 1", "section @the-seven-steps, step 3", "question 1 in chapter @nmap".
+  Otherwise it is the heading or bold beginning ("**Step 3: Test.**") of the chapter, then the last numbered list or table before it
+  in the same section. A rule is searched in its chapter first and then in the whole book, a risk in the table of chapter @risks.
+- Where the build finds nothing, it stops. Where it finds the wrong place, link by hand: `[rule 3](#no-lower-tier)`, and
+  `[the text it means]{#no-lower-tier}` at the place, with the same English label in both editions. Run `make links` after a
+  change and read where these references lead.
+- A number that refers to nothing, such as a rule in a story, is written `[rule 87]{.plain}`.
+- Another book, a website or a document gets a normal link, at every mention that sends the reader there. Sources
+  carry their web address in `<...>`.
+- "This chapter", "the next section" and "the table below" stay words, because the reader is already there.
+- Links are not possible in code, in figures and in headings. There, only the number stands.
 
 ## Rules for the whole book
 **Evidence**
@@ -266,7 +286,7 @@ here, never changed. So far, only its English edition exists.
   lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) of *Art of Coding*`.
   Say at the first mention in a chapter that it is our book on software development. The German edition
   links the English text and says "(auf Englisch)" until there is a translation.
-- At most one or two links per chapter. The chapter's prompt names them under "Take care".
+- At most one or two pointers per chapter. A mere mention of the book links its repository. The chapter's prompt names them under "Take care".
 - Open the other chapter first, and compare title and link before every release.
 
 ## Names of technical terms
@@ -417,7 +437,7 @@ chapters/LABEL/
   tests/                debian.sh, lab.sh, windows.ps1, macos.sh: the tests, named after the machine
 chapters/glossary/scripts/
   glossary.txt, glossary.py, intro.md, intro.de.md, self-test.md, self-test.de.md
-tools/                  shared: svg.py, check.py, translation.py, export.py, odt_lines.py, book.lua, book.css, pdf.tex,
+tools/                  shared: svg.py, check.py, translation.py, export.py, odt_lines.py, book.lua, links.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
 tools/lab/              what the tests share: container image, virtual machines, checks
 prompts/                the prompts, and the plan in plan.md
@@ -446,7 +466,8 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `docx`, `odt` | with the style templates `tools/reference.*`, and `tools/odt_lines.py` for the borders in LibreOffice tables |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
-| `check` | runs `tools/check.py`, finds broken SVG files, and figures or a glossary that no longer fit their source |
+| `check` | runs `tools/check.py`, runs the filter over both editions and stops at a reference that leads nowhere, finds broken SVG files, and figures or a glossary that no longer fit their source |
+| `links` | lists where the references without a label lead ("step 3", "part B", "rule 7"), for both editions |
 | `status` | lists chapters whose translation is missing or behind |
 | `translated CHAPTER=LABEL` | notes that the German chapter follows the current English one |
 | `test` | runs the tests of all chapters, or of those in `LABEL="vpn nmap"`; `OPENBSD=8.1` tries another version |
@@ -502,6 +523,17 @@ are relative to the chapter file.
   `reference.odt`.
 - For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
   `{-}` stay unnumbered.
+
+## tools/links.lua (called by the filter)
+- Turns every reference into a link, as described in Part A under "References are links". The word in front of a number belongs to the link.
+- Every chapter has its label as its id, a figure `figure-NAME`, a part `part-3`, a source `LABEL-source-1`, a term `term-NAME`.
+  A list item, a table row or a code block gets an id once a reference leads there.
+- In the PDF of a single part, a link to another part leads to the page of the chapter in the repository on GitHub, in the language
+  of the edition. "Glossary at the end" leads to the glossary of that PDF.
+- Stops the build at a link without a target, at a label that stands twice, at a source or term that does not exist, and
+  at "part III", "chapter 12" or "figure 3.1" written as text. Numbers under "Sources" belong to other people's documents and stay.
+- LibreOffice gets no bookmark from pandoc for figures and code blocks, so the filter puts it into the caption and beside the mark.
+- With `LINKS=1` in the environment, it lists where the references without a label lead.
 
 ## tools/pdf.tex
 Long command lines wrap, figures stay where they are in the text, captions are small,
