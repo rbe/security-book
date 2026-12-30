@@ -770,14 +770,14 @@ Each entry names the term, a second name where there is one, the German term whe
 
 Cover the answers and explain the difference for each pair in one or two sentences. Take the parts you have read. If you miss no more than one pair in six, you know your stuff.
 
-**Part I**
+**Part @part-1**
 
 1. Synchronization and backup
 2. Wi-Fi password and router password
 3. Master password and passkey
 4. Screen lock and device encryption
 
-**Part II**
+**Part @part-2**
 
 5. Vulnerability and risk
 6. Protection requirement and protection class
@@ -788,7 +788,7 @@ Cover the answers and explain the difference for each pair in one or two sentenc
 11. RPO and RTO
 12. Administrator account and emergency account
 
-**Part III**
+**Part @part-3**
 
 13. Digital signature and detection signature
 14. NAT and firewall rule

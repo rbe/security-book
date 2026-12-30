@@ -90,11 +90,11 @@ Three ranges are reserved for private networks and are not forwarded on the inte
 
 | Range | Notation | Typical use |
 |---|---|---|
-| `10.0.0.0` to `10.255.255.255` | `10.0.0.0/8` | Companies, universities, the lab in part III |
+| `10.0.0.0` to `10.255.255.255` | `10.0.0.0/8` | Companies, universities, the lab in part @part-3 |
 | `172.16.0.0` to `172.31.255.255` | `172.16.0.0/12` | Companies, containers |
 | `192.168.0.0` to `192.168.255.255` | `192.168.0.0/16` | Routers for homes and small offices |
 
-The planning office uses `192.168.10.0/24`. You will meet these addresses again and again in the examples of part II. In your network they are different:
+The planning office uses `192.168.10.0/24`. You will meet these addresses again and again in the examples of part @part-2. In your network they are different:
 
 | Address | Device |
 |---|---|
@@ -154,7 +154,7 @@ The command line has three advantages that count for this book. Commands can be 
 
 You do not type the character itself. Lines without one are output. For commands with `#`, put `sudo` in front on Linux and macOS, and `doas` on OpenBSD. To do that, `doas` needs the file `/etc/doas.conf` once, for example with the line `permit persist :wheel`. There is more about it in section @the-seven-steps. Until then, and on a Debian without `sudo`, you become the administrator with `su -` and the password of `root`. On Windows, open PowerShell "as administrator".
 
-Beside every command and every file it says where they belong: first the computer, for example `web` from the lab in part III, then the operating system, then the program. If there is no computer, the command suits any with this system. `admin/web` means: one part on the one, one part on the other.
+Beside every command and every file it says where they belong: first the computer, for example `web` from the lab in part @part-3, then the operating system, then the program. If there is no computer, the command suits any with this system. `admin/web` means: one part on the one, one part on the other.
 
 ### Four tools for every occasion
 

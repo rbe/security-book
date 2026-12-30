@@ -98,7 +98,8 @@ $ make en         # only the English edition: build/it-security.*
 $ make de         # only the German edition: build/it-security-de.*
 $ make pdf        # only one format, in both languages
 $ make parts      # one PDF per part, each with a glossary of its terms
-$ make check      # check chapters, contents, translations, sources, images and generated files
+$ make check      # check chapters, contents, translations, sources, references, images and generated files
+$ make links      # where "step 3", "part B" or "rule 7" lead
 $ make status     # which chapters are not translated yet, or behind
 $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
@@ -166,7 +167,7 @@ chapters/setting-up-pf/
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book can be rebuilt with, and the book plan `plan.md` |
-| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](https://github.com/rbe/security-book-examples) |
+| `tools/` | What all chapters share: filter `book.lua` with `links.lua`, which makes every reference a link, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](https://github.com/rbe/security-book-examples) |
 | `tools/lab/` | What the tests share: container image, virtual machines, comparisons |
 
 ### A new chapter
@@ -197,6 +198,9 @@ There are no numbers in the texts. The build counts:
 | `chapter @wifi`, `Kapitel @wifi` | number of the chapter in `chapters/wifi/` |
 | `section @separating-what-comes-behind-it` | number of the section with the English heading "Separating what comes behind it" |
 | `figure @wifi-zones` | number of the figure `wifi-zones.svg` |
+| `part @part-3` | number of the part: "III" |
+
+Every reference is a link in all formats, also `[1, 2]`, the list "New terms", and "step 3", "part B" or "rule 7" in the text. `make check` stops at one that leads nowhere. "References are links" in [`prompts/book.md`](prompts/book.md) explains how the build finds the place and how to set a link by hand. In the PDF of a single part, a link to another part opens the chapter on GitHub.
 
 To move a chapter, move its line in `order.txt` and its entries in `CONTENTS.md` and `prompts/plan.md`, then run `make diagrams`, because two figures show chapter numbers. `make check` reminds you. The build stops at an unknown or ambiguous reference.
 

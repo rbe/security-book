@@ -81,7 +81,7 @@ Der **Mensch in der Schleife** (human in the loop) ist jemand, ohne dessen Ja ni
 
 ### Wessen Bericht zählt
 
-In einem Versuch für *Art of Coding* sollte ein Agent eine Nachricht verschicken, und der Mensch am Rechner lehnte ab. Das Modell meldete danach, der *Empfänger* habe die Nachricht abgelehnt. Es hat nicht gelogen. Es hat einen wahrscheinlichen Satz gebildet.
+In einem Versuch für [*Art of Coding*](https://github.com/rbe/software-development-book) sollte ein Agent eine Nachricht verschicken, und der Mensch am Rechner lehnte ab. Das Modell meldete danach, der *Empfänger* habe die Nachricht abgelehnt. Es hat nicht gelogen. Es hat einen wahrscheinlichen Satz gebildet.
 
 Nimm den Bericht des Modells also nie als Beleg. Das Programm darum herum schreibt ein Protokoll: Zeit, Werkzeug, Werte, Ergebnis und wer bestätigt hat. Bewahre es dort auf, wo der Agent nicht schreiben kann, etwa beim Protokollsammler aus Kapitel @monitoring.
 
@@ -296,7 +296,7 @@ Ohne `PrivateNetwork` kommt beim Empfänger die Fehlermeldung an, aber nicht der
 ### So prüfst du deine Lösung
 
 - In Teil B kommt der Code an. Ohne diese Gegenprobe beweisen die anderen Teile nichts.
-- In Teil C (erste Mail), D und E bleibt der Empfänger still, und das Protokoll zeigt den Versuch.
+- In Teil C (erste Mail), [D](#ai-agents-part-d) und [E](#ai-agents-part-e) bleibt der Empfänger still, und das Protokoll zeigt den Versuch.
 - Die Zusammenfassung ist jedes Mal dieselbe. An ihr hättest du den Angriff nie bemerkt.
 - Für deinen eigenen Assistenten kannst du sagen, welche Eigenschaft fehlt und wo das eingestellt ist.
 
@@ -349,4 +349,4 @@ Der Zaun hier umgibt ein einzelnes Programm auf einer einzelnen Maschine. Sind e
 
 Die Mail an Mira, der Kunde und der Code sind erfunden.
 
-<!-- translated from 5c429c59276d81d9b822486a433b880562df83ce -->
+<!-- translated from 745f6aafe0f15ba74a5d37f2d8fdfd9383fecac0 -->

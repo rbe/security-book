@@ -130,7 +130,7 @@ Ein Vertrag endet am Monatsende, ein Zugang erst, wenn ihn jemand sperrt. Grunds
 | VPN in eine eigene Zone, von dort nur zu benannten Systemen | regelmäßige Wartung | der Zugang ist zu, bis jemand anruft |
 | offener Port im Router | nichts | nein, siehe Kapitel @wifi |
 
-Den dritten Weg baut Teil III mit einer Regel, die nur auf Zuruf gilt (Abschnitt @an-access-that-opens-only-on-call). Mit dem VPN deines Routers kommst du ihm nahe: Lege für den Dienstleister einen eigenen Benutzer an und schalte ihn nur für den Termin ein.
+Den dritten Weg baut Teil @part-3 mit einer Regel, die nur auf Zuruf gilt (Abschnitt @an-access-that-opens-only-on-call). Mit dem VPN deines Routers kommst du ihm nahe: Lege für den Dienstleister einen eigenen Benutzer an und schalte ihn nur für den Termin ein.
 
 **Der Haken heißt Telefon.** „Guten Tag, ich rufe von Ihrem IT-Dienstleister an, wir müssten kurz auf den Rechner.“ Der Satz ist oft wahr. Angreifer benutzen ihn, weil er oft wahr ist. Es gilt die Rückrufregel aus Abschnitt @email-technology-and-one-rule-for-people: auflegen und die Nummer aus dem *Vertrag* wählen. Sag deinem Dienstleister vorher, dass ihr das so macht. Ein guter findet das richtig.
 
@@ -211,4 +211,4 @@ Türen, Rechner und Verträge sind geordnet. Irgendwann klickt trotzdem jemand, 
 5. BSI-Gesetz, § 28 und Anlage 1, <https://www.gesetze-im-internet.de/bsig_2025/__28.html>
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein OPS.1.2.5 Fernwartung, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
-<!-- translated from 91584449f0cb28c28eb85090c581edfe1852bbb0 -->
+<!-- translated from 831c3156d1411d47fe695b242d37e350b61f6f83 -->

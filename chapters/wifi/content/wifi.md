@@ -62,7 +62,7 @@ A shared password (pre-shared key, PSK) has a design flaw: you cannot take it aw
 | Who was it? | Unknown | Can be traced | Can be traced |
 | Suitable for | Households, guests | Small office | From about twenty people |
 
-Not all access points offer the middle column. Look for it before you next buy one, because for a small office it is often the best compromise. The right-hand column is called *WPA2-Enterprise* or *WPA3-Enterprise* in the settings, the shared password is called *Personal*. Section @wi-fi-with-a-personal-login in part III shows how it works.
+Not all access points offer the middle column. Look for it before you next buy one, because for a small office it is often the best compromise. The right-hand column is called *WPA2-Enterprise* or *WPA3-Enterprise* in the settings, the shared password is called *Personal*. Section @wi-fi-with-a-personal-login in part @part-3 shows how it works.
 
 If you stay with the shared password, you need a fixed occasion for changing it: whenever somebody leaves who knew it. With twelve people and a list of the devices, that takes an afternoon. Without the list it takes two weeks, because the scanner in the basement only makes itself felt when somebody needs it.
 
@@ -99,7 +99,7 @@ An access point can broadcast several network names at the same time. What matte
 
 In a router with a guest function, the access point and the firewall are in the same box. You switch on the guest network, and the router blocks the way into the office network. That is enough for many offices, as long as you check it by measuring.
 
-If the office has several access points, both networks have to get to the router over the same cable. That is what **VLANs** (virtual LANs) are for, separate networks on a shared cable that mark every packet with a number. The access point, the switch and the router have to know the same numbers. With devices from one maker, a shared interface often does that for you. If you need more than office, guests and devices, you have arrived at a firewall of your own, and so in part III: chapter @planning-firewalls begins with the plan, and the rules for a guest network on an OpenBSD firewall are in section @wi-fi-with-a-personal-login.
+If the office has several access points, both networks have to get to the router over the same cable. That is what **VLANs** (virtual LANs) are for, separate networks on a shared cable that mark every packet with a number. The access point, the switch and the router have to know the same numbers. With devices from one maker, a shared interface often does that for you. If you need more than office, guests and devices, you have arrived at a firewall of your own, and so in part @part-3: chapter @planning-firewalls begins with the plan, and the rules for a guest network on an OpenBSD firewall are in section @wi-fi-with-a-personal-login.
 
 ### Separating guests from each other
 

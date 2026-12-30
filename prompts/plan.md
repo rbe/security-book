@@ -536,6 +536,7 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 18. **Art of Coding:** the other book is linked for depth, with one or two links per chapter. Everything needed is explained here.
 19. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
 20. **The look of both books (29 December 2026):** tables have full borders, and the marks beside code are colored labels, as in *Art of Coding*. The marks keep their own content, machine and system.
+21. **Every reference is a link (30 December 2026):** chapters, sections, figures, parts, steps, rules, sources and glossary terms can be clicked in all formats, in both books. The build makes the links and stops at a reference that leads nowhere.
 
 ## 4. Tools
 

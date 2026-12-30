@@ -458,7 +458,7 @@ social engineering, malware, ransomware, ClickFix, brute force, password sprayin
 
 ### What comes next
 
-Several attacks in this chapter give themselves away in the network traffic: by a false answer, an unusual destination, a password in plaintext. Chapter @traffic-analysis, in part III, shows how to record it. Before that, you need something else: an overview of what is in your network at all. Chapter @nmap gives you that.
+Several attacks in this chapter give themselves away in the network traffic: by a false answer, an unusual destination, a password in plaintext. Chapter @traffic-analysis, in part @part-3, shows how to record it. Before that, you need something else: an overview of what is in your network at all. Chapter @nmap gives you that.
 
 ## Sources {-}
 

@@ -253,7 +253,7 @@ A logo on the website is not enough. Have them give you the report and read four
 
 On the fourth point, the catalog itself lists for selected criteria what customers typically have to contribute, but stresses that this list is not complete [29]. What counts is the report on your service.
 
-The current version, C5:2026, was published in the spring of 2026. Until the middle of 2027 you will still see reports according to C5:2020, because the new version only becomes binding for key dates and examination periods on or after June 1, 2027 [29]. If you rent servers of your own instead of finished services, read chapter @rented-servers in part III.
+The current version, C5:2026, was published in the spring of 2026. Until the middle of 2027 you will still see reports according to C5:2020, because the new version only becomes binding for key dates and examination periods on or after June 1, 2027 [29]. If you rent servers of your own instead of finished services, read chapter @rented-servers in part @part-3.
 
 ## Exercise: Tidying up your own account
 

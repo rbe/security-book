@@ -62,7 +62,7 @@ Ein gemeinsames Passwort (pre-shared key, PSK) hat einen Konstruktionsfehler: Ma
 | Wer war es? | unbekannt | nachvollziehbar | nachvollziehbar |
 | Geeignet für | Haushalt, Gäste | kleines Büro | ab etwa zwanzig Personen |
 
-Die mittlere Spalte bieten nicht alle Zugangspunkte an. Sieh vor dem nächsten Kauf danach, für ein kleines Büro ist sie oft der beste Kompromiss. Die rechte Spalte steht in den Einstellungen als *WPA2-Enterprise* oder *WPA3-Enterprise*, das gemeinsame Passwort als *Personal*. Wie sie funktioniert, zeigt Abschnitt @wi-fi-with-a-personal-login in Teil III.
+Die mittlere Spalte bieten nicht alle Zugangspunkte an. Sieh vor dem nächsten Kauf danach, für ein kleines Büro ist sie oft der beste Kompromiss. Die rechte Spalte steht in den Einstellungen als *WPA2-Enterprise* oder *WPA3-Enterprise*, das gemeinsame Passwort als *Personal*. Wie sie funktioniert, zeigt Abschnitt @wi-fi-with-a-personal-login in Teil @part-3.
 
 Bleibst du beim gemeinsamen Passwort, brauchst du einen festen Anlass zum Wechseln: immer dann, wenn jemand geht, der es kannte. Mit zwölf Personen und einer Liste der Geräte dauert das einen Nachmittag. Ohne die Liste dauert es zwei Wochen, weil sich der Scanner im Keller erst dann meldet, wenn ihn jemand braucht.
 
@@ -99,7 +99,7 @@ Ein Zugangspunkt kann mehrere Netznamen gleichzeitig ausstrahlen. Entscheidend i
 
 In einem Router mit Gastfunktion stecken Zugangspunkt und Firewall im selben Gehäuse. Du schaltest das Gastnetz (guest network) ein, und der Router sperrt den Weg ins Büronetz. Das genügt für viele Büros, solange du es nachmisst.
 
-Hat das Büro mehrere Zugangspunkte, müssen beide Netze über dasselbe Kabel zum Router. Dafür gibt es **VLANs** (virtual LANs), getrennte Netze auf einem gemeinsamen Kabel, die jedes Paket mit einer Nummer markieren. Zugangspunkt, Switch und Router müssen dieselben Nummern kennen. Bei Geräten eines Herstellers erledigt das oft eine gemeinsame Oberfläche. Brauchst du mehr als Büro, Gäste und Geräte, bist du bei einer eigenen Firewall und damit in Teil III: Kapitel @planning-firewalls beginnt mit dem Plan, die Regeln für ein Gastnetz an einer OpenBSD-Firewall stehen in Abschnitt @wi-fi-with-a-personal-login.
+Hat das Büro mehrere Zugangspunkte, müssen beide Netze über dasselbe Kabel zum Router. Dafür gibt es **VLANs** (virtual LANs), getrennte Netze auf einem gemeinsamen Kabel, die jedes Paket mit einer Nummer markieren. Zugangspunkt, Switch und Router müssen dieselben Nummern kennen. Bei Geräten eines Herstellers erledigt das oft eine gemeinsame Oberfläche. Brauchst du mehr als Büro, Gäste und Geräte, bist du bei einer eigenen Firewall und damit in Teil @part-3: Kapitel @planning-firewalls beginnt mit dem Plan, die Regeln für ein Gastnetz an einer OpenBSD-Firewall stehen in Abschnitt @wi-fi-with-a-personal-login.
 
 ### Gäste voneinander trennen
 
@@ -284,4 +284,4 @@ Bisher stand der Schutz *zwischen* den Netzen. Innerhalb des Büronetzes kann no
 7. Apple: iCloud Private Relay Overview, Dezember 2021, <https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf>
 8. Bundesnetzagentur: Router-Hacking, abgerufen am 28. Dezember 2026, <https://bundesnetzagentur.de/DE/Vportal/TK/Aerger/Faelle/RouterHacking/start.html>
 
-<!-- translated from 7c8f9d1cea1dbfc54b733e757a5e00ecd162508d -->
+<!-- translated from 7699b42155b15e4150d86dac5f92f5f01bf322b7 -->

@@ -8,9 +8,9 @@
 
 ## Hundertvierzig Regeln und keine Ahnung {#a-hundred-and-forty-rules-and-no-idea}
 
-Als der Dienstleister des Planungsbüros in Rente geht, bekommt Jonas die Zugangsdaten der alten Firewall. Sie enthält 140 Regeln. Eine heißt „temp“, eine „test2“, eine „Hr. Krause Drucker NEU“. Herr Krause hat das Büro vor sechs Jahren verlassen. Regel 87 erlaubt alles von einer Adresse im Internet, die heute jemand anderem gehört.
+Als der Dienstleister des Planungsbüros in Rente geht, bekommt Jonas die Zugangsdaten der alten Firewall. Sie enthält 140 Regeln. Eine heißt „temp“, eine „test2“, eine „Hr. Krause Drucker NEU“. Herr Krause hat das Büro vor sechs Jahren verlassen. [Regel 87]{.plain} erlaubt alles von einer Adresse im Internet, die heute jemand anderem gehört.
 
-Jonas traut sich nicht, etwas zu löschen, denn irgendetwas könnte davon abhängen. So bleibt alles, wie es ist, und morgen kommt Regel 141 dazu.
+Jonas traut sich nicht, etwas zu löschen, denn irgendetwas könnte davon abhängen. So bleibt alles, wie es ist, und morgen kommt [Regel 141]{.plain} dazu.
 
 Die Firewall tut genau, was in den Regeln steht. Es fehlt der *Plan*, an dem man die Regeln messen könnte. Um diesen Plan geht es hier. Die Übersetzung in Befehle folgt in Kapitel @setting-up-pf.
 
@@ -261,7 +261,7 @@ Schau dir die vielen Striche an. In einer guten Matrix überwiegen sie. Ein Feld
 | 2 | Alle zur Firewall, Ping | Fehlersuche | Jonas | – | jährlich |
 | 3 | LAN zu `web`, TCP 22 | Verwaltung | Jonas | – | jährlich |
 | 4 | LAN zu `web`, TCP 3000 | Interne Nutzung | Jonas | – | jährlich |
-| 5 | Gäste zu `web`, TCP 3000 | Kunden sehen Entwürfe | Chefin | Nr. 5 | halbjährlich |
+| 5 | Gäste zu `web`, TCP 3000 | Kunden sehen Entwürfe | Chefin | Risiko 5 | halbjährlich |
 
 Regel 5 verdient einen zweiten Blick. Wäre es besser, Gäste kämen gar nicht an die Anwendung? Die Matrix beantwortet das nicht. Sie sorgt aber dafür, dass jemand die Frage stellt und eine Zuständige sie entscheidet.
 
@@ -403,4 +403,4 @@ Der Plan steht. In Kapitel @setting-up-pf wird aus der Matrix eine Datei mit etw
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein IND.1 Prozessleit- und Automatisierungstechnik, Anforderungen A5 und A9, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 7. Solarserver: Vernetzte Steuerungssysteme, BSI fordert gesicherte Zugänge, 14. Oktober 2026, <https://www.solarserver.de/2026/10/14/vernetzte-steuerungssysteme-bsi-nennt-schutzmassnahmen/>
 
-<!-- translated from f901e99df6f11d32836a27fb20db7ecd73d46286 -->
+<!-- translated from 4d33de0e78e70318bcf93ee9523e040fdb8cc6ed -->

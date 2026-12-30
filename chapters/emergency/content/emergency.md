@@ -47,7 +47,7 @@ There is no firewall rule on it. After this week, the office survives a bad day,
 
 Now the larger things pay off, in this order: a NAS that fetches the data itself (chapter @office-backup), permissions on the shared drive (section @shared-drives-one-project-not-all), a copy of your own of the data in the cloud and shares in order (chapter @office-cloud), a separate area on the phones (section @phones-used-for-work), the firewall on every computer (chapter @host-firewalls). After that, the calendar from section @the-office-calendar begins.
 
-If the office grows, if you get servers of your own or a customer demands evidence, part III goes on from there: with a firewall of your own and zones (chapter @planning-firewalls), and with alarms that reach a person (chapter @monitoring).
+If the office grows, if you get servers of your own or a customer demands evidence, part @part-3 goes on from there: with a firewall of your own and zones (chapter @planning-firewalls), and with alarms that reach a person (chapter @monitoring).
 
 ### So that nobody curses
 
@@ -227,7 +227,7 @@ The most common outage has nothing to do with attackers. An uninterruptible powe
 
 ## The office calendar
 
-Security comes from repetition, and repetition needs dates. That closes the cycle from chapter @risks. This table brings together the checks from part II:
+Security comes from repetition, and repetition needs dates. That closes the cycle from chapter @risks. This table brings together the checks from part @part-2:
 
 | When | What | Chapter |
 |---|---|---|
@@ -338,7 +338,7 @@ fallback operation, UPS. Short explanations are in the glossary (chapter @glossa
 
 Mira read the sheet, pulled the cable and called the boss. At half past eleven Jonas was there, with a numb cheek. The building application went out at 3:20 p.m., on paper.
 
-With this, the second part of this book is at an end, and for many offices that is the right place to stop and look after what they have learned. If you run servers of your own, several networks or a whole university, it is only just beginning. Part III starts with the requirements that apply then (chapter @requirements), and with a lab in which you may break everything (chapter @lab).
+With this, the second part of this book is at an end, and for many offices that is the right place to stop and look after what they have learned. If you run servers of your own, several networks or a whole university, it is only just beginning. Part @part-3 starts with the requirements that apply then (chapter @requirements), and with a lab in which you may break everything (chapter @lab).
 
 ## Sources {-}
 

@@ -8,9 +8,9 @@
 
 ## A hundred and forty rules and no idea
 
-When the service provider of the planning office retires, Jonas gets the sign-in details for the old firewall. It contains 140 rules. One is called "temp", one "test2", one "Mr. Krause printer NEW". Mr. Krause left the office six years ago. Rule 87 allows everything from an address on the internet that belongs to somebody else today.
+When the service provider of the planning office retires, Jonas gets the sign-in details for the old firewall. It contains 140 rules. One is called "temp", one "test2", one "Mr. Krause printer NEW". Mr. Krause left the office six years ago. [Rule 87]{.plain} allows everything from an address on the internet that belongs to somebody else today.
 
-Jonas does not dare to delete anything, because something might depend on it. So everything stays as it is, and tomorrow rule 141 is added.
+Jonas does not dare to delete anything, because something might depend on it. So everything stays as it is, and tomorrow [rule 141]{.plain} is added.
 
 The firewall does exactly what the rules say. What is missing is the *plan* against which the rules could be measured. This chapter is about that plan. The translation into commands follows in chapter @setting-up-pf.
 
@@ -261,7 +261,7 @@ Look at the many dashes. In a good matrix, they are in the majority. A cell with
 | 2 | Everybody to the firewall, ping | Finding faults | Jonas | – | yearly |
 | 3 | LAN to `web`, TCP 22 | Administration | Jonas | – | yearly |
 | 4 | LAN to `web`, TCP 3000 | Internal use | Jonas | – | yearly |
-| 5 | Guests to `web`, TCP 3000 | Customers see drafts | the boss | No. 5 | every six months |
+| 5 | Guests to `web`, TCP 3000 | Customers see drafts | the boss | risk 5 | every six months |
 
 Rule 5 deserves a second look. Would it be better if guests did not get to the application at all? The matrix does not answer that. But it makes sure that somebody asks the question and that the person responsible decides it.
 

@@ -132,7 +132,7 @@ A contract ends at the end of the month, an access only when somebody blocks it.
 | VPN into a zone of its own, from there only to named systems | Regular maintenance | The access is closed until somebody calls |
 | Open port in the router | Nothing | No, see chapter @wifi |
 
-Part III builds the third way with a rule that applies only on call (section @an-access-that-opens-only-on-call). With your router's VPN you come close to it: create a separate user for the service provider and switch it on only for the appointment.
+Part @part-3 builds the third way with a rule that applies only on call (section @an-access-that-opens-only-on-call). With your router's VPN you come close to it: create a separate user for the service provider and switch it on only for the appointment.
 
 **The catch is called telephone.** "Hello, I'm calling from your IT service provider, we just need to get onto the computer for a moment." The sentence is often true. Attackers use it because it is often true. The callback rule from section @email-technology-and-one-rule-for-people applies: hang up and dial the number from the *contract*. Tell your service provider beforehand that this is how you do it. A good one will approve.
 

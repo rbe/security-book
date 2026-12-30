@@ -10,6 +10,7 @@ For everybody who changes the book, people and AI alike. The full rules are in [
   - `prompts/README.md`: how the prompts are used
   - `README.md`: topics, state, build, structure
   - `ROADMAP.md`: remove an idea that is now in the book
+- **Every reference is a link, never only text** (rule by Ralf, 30 December 2026): chapters, sections, figures, parts of the book and of an exercise, steps, rules, sources, glossary terms, other books and web addresses. The build makes most of them, "References are links" in `prompts/book.md` says how. `make check` stops at one that leads nowhere, and `make links` lists where "step 3" and "rule 7" lead.
 - Compare with the chapter itself, not with memory. Then run `make diagrams glossary check`. The check finds differences in titles, sections, goals, terms, sources and tests, but not a topic that is missing in the plan.
 - A change of content starts in the English chapter and is carried over to the German one. Then run `make translated CHAPTER=LABEL`.
 - Change code only here, in the chapters. The repository `security-book-examples` is generated with `make export`.

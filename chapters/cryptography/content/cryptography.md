@@ -127,7 +127,7 @@ So the padlock symbol only says: you are talking, encrypted, to the owner of *th
 
 *Figure: The steps with TLS 1.3. From the server's answer on, almost everything is encrypted. What mostly stays readable is the name of the website.*
 
-Even *before* the encryption begins, the client names the website it wants in its first message, the *Client Hello*, so that a server with several websites can present the right certificate. This is called **SNI** (Server Name Indication). So whoever listens in on the traffic does not learn what you read, but as a rule they learn *where*. In chapter @traffic-analysis, in part III, this becomes visible.
+Even *before* the encryption begins, the client names the website it wants in its first message, the *Client Hello*, so that a server with several websites can present the right certificate. This is called **SNI** (Server Name Indication). So whoever listens in on the traffic does not learn what you read, but as a rule they learn *where*. In chapter @traffic-analysis, in part @part-3, this becomes visible.
 
 Only TLS 1.2 and 1.3 should be allowed. Older versions and all versions of its predecessor SSL are obsolete.
 

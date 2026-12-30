@@ -25,7 +25,7 @@ RUN      := podman run --rm --network=none --security-opt label=disable -v "$(CU
 COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_paths \
             --metadata-file=metadata.yaml --lua-filter=tools/book.lua \
             --standalone
-DEPS     := chapters/order.txt chapters/glossary/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
+DEPS     := chapters/order.txt chapters/glossary/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua tools/links.lua Makefile Containerfile
 PDF      := --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.tex
 # The tests run in a container of their own, which holds the virtual machines and may change its own
 # network. build/lab keeps what takes long: disks and downloads. PODMAN_OPTIONS adds options, for
@@ -38,7 +38,7 @@ LAB      := localhost/$(NAME)-lab:$(firstword $(shell cksum < tools/lab/Containe
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all $(LANGS) $(FORMATS) parts image check test status translated open-marks diagrams glossary export release clean help
+.PHONY: all $(LANGS) $(FORMATS) parts image check links test status translated open-marks diagrams glossary export release clean help
 .DELETE_ON_ERROR:
 
 all: $(LANGS)                 ## Build both editions in all four formats, and one PDF per part
@@ -83,13 +83,20 @@ $(PARTS:%=$(OUT)/$(BOOK_$(1))-part-%.pdf): $(OUT)/$(BOOK_$(1))-part-%.pdf: $(CHA
 endef
 $(foreach lang,$(LANGS),$(eval $(call EDITION,$(lang))))
 
-check: image                  ## Check chapters, translations, sources, images and generated files
+# Runs the filter over a whole edition without writing a book. It stops at a reference that leads nowhere.
+READ      = pandoc $(COMMON) --metadata-file=metadata.$(1).yaml -t native -o /dev/null $(CHAPTERS_$(1))
+
+check: image                  ## Check chapters, translations, sources, references, images and generated files
 	@$(RUN) sh -c 'export PYTHONPATH=tools CHECK=1; fail=0; \
 	  python3 tools/check.py || fail=1; \
+	  $(foreach lang,$(LANGS),$(call READ,$(lang)) || fail=1;) \
 	  python3 $(GLOSSARY) || fail=1; \
 	  for script in $(DIAGRAMS); do for lang in $(LANGS); do BOOK_LANG=$$lang python3 "$$script" || fail=1; done; done; \
 	  for svg in $(IMAGES); do rsvg-convert "$$svg" >/dev/null || { echo "Broken SVG: $$svg"; fail=1; }; done; \
 	  exit $$fail'
+
+links: image                  ## List where "step 3", "part B" or "rule 7" lead, to read through after a change
+	@$(RUN) sh -c 'export LINKS=1; $(foreach lang,$(LANGS),$(call READ,$(lang)) 2>&1;)'
 
 test:                         ## Run the tests of the chapters: all, or LABEL="vpn nmap"
 	@podman image exists $(LAB) || podman build -t $(LAB) - < tools/lab/Containerfile

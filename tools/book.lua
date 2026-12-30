@@ -2,6 +2,7 @@
 local html  = FORMAT:match('html')
 local latex = FORMAT:match('latex')
 local str   = pandoc.utils.stringify
+local links = dofile('tools/links.lua')  -- makes every reference a link
 
 -- The words that the filter itself writes. The metadata file of the edition sets "lang".
 local WORDS = {
@@ -18,19 +19,21 @@ local lang, words
 -- Numbers. The Markdown files hold labels, and this pass turns them into numbers.
 -- chapters/order.txt gives the order of the chapters and the parts they belong to.
 -- "@memory" becomes the number of the chapter in chapters/memory, "@some-heading" the number of
--- the section with this heading, and "@one-byte" the number of the figure images/one-byte.svg.
+-- the section with this heading, "@one-byte" the number of the figure images/one-byte.svg, and
+-- "@part-3" the number of the part, "III". Each of them is a link to the place.
 -- Both editions use the same labels: a German heading names the English one, "## Titel {#some-heading}",
 -- and "one-byte.de.svg" has the label of "one-byte.svg".
 -- With "-M part=2", only this part remains, with the numbers of the whole book and a glossary of
 -- its own terms.
 local function read_order()
-  local chapters, parts = {}, {}
+  local chapters, parts = {parts = {}}, {}  -- chapters.parts: the English titles
   for line in io.lines('chapters/order.txt') do
     local title = line:match('^#%s*(.-)%s*$')
     if title then
       -- "Part I: English title | Teil I: German title"
       local english, german = title:match('^(.-)%s*|%s*(.+)$')
       parts[#parts + 1] = lang == 'de' and german or english or title
+      chapters.parts[#parts] = english or title
     elseif line:match('%S') then chapters[#chapters + 1] = {label = line:match('%S+'), part = #parts} end
   end
   return chapters, parts
@@ -104,10 +107,11 @@ end
 
 -- In the PDF of a single part, a reference to another part names it: "chapters 28 and 30 in part III".
 -- References joined by "," or "and" form a group. The part stands once for neighbours in the same
--- part, and not at all where the paragraph names it anyway. part(el) is the part a reference leads to.
+-- part, and not at all where the paragraph names it anyway ("part @part-3"). part(el) is the part a reference leads to.
 local joints = {[','] = true, ['and'] = true, ['or'] = true, ['to'] = true, ['und'] = true, ['oder'] = true, ['bis'] = true}
 local function name_parts(list, part, parts, only)
-  local out, group, text = pandoc.Inlines{}, {}, str(list):gsub('Part ', 'part ')
+  local text = str(list):gsub('Part ', 'part '):gsub('@part%-(%d+)', function(n) return parts[tonumber(n)]:match('^%S+ (%w+)') end)
+  local out, group = pandoc.Inlines{}, {}
   local function close()
     local mixed = false
     for _, ref in ipairs(group) do mixed = mixed or ref.part ~= only end
@@ -141,11 +145,14 @@ local function number(doc)
   lang = str(doc.meta.lang or 'en'):sub(1, 2)
   words = WORDS[lang]
   local chapters, parts = read_order()
-  local numbers, part_of, double, errors = {}, {}, {}, {}
+  local numbers, part_of, places, double, errors = {}, {}, {}, {}, {}
   local c, s, f, chapter_of = 0, 0, 0, {}  -- chapter, section, figure
-  local function define(label, n)
+  local function define(label, n, id)
     if numbers[label] then double[label] = true end
-    numbers[label], part_of[label] = n, chapters[c].part
+    numbers[label], part_of[label], places[label] = n, chapters[c].part, {id = id or label, chapter = c}
+  end
+  for n, title in ipairs(parts) do
+    numbers['part-' .. n], places['part-' .. n] = title:match('^%S+ (%w+)'), {id = 'part-' .. n}
   end
 
   -- Collect all numbers and write them into headings and captions. LaTeX numbers headings itself.
@@ -154,6 +161,7 @@ local function number(doc)
       c, s, f = c + 1, 0, 0
       if not chapters[c] then error('More chapters than lines in chapters/order.txt') end
       define(chapters[c].label, tostring(c))
+      b.identifier = chapters[c].label
       if not latex then b.content = pandoc.Inlines(words.chapter .. ' ' .. c .. ': ') .. b.content end
     elseif b.t == 'Header' and b.level == 2 and not b.classes:includes('unnumbered') then
       s = s + 1
@@ -163,7 +171,9 @@ local function number(doc)
       f = f + 1
       doc.blocks[i - 1]:walk{Image = function(img)
         local name = img.src:match('([^/]+)%.svg$') or img.src
-        define(name:gsub('%.de$', ''), c .. '.' .. f)
+        name = name:gsub('%.de$', '')
+        define(name, c .. '.' .. f, 'figure-' .. name)
+        doc.blocks[i - 1].identifier = 'figure-' .. name
       end}
       b.content[1].content[1] = pandoc.Str(str(b):match('^%a+') .. ' ' .. c .. '.' .. f .. ':')
     end
@@ -201,8 +211,8 @@ local function number(doc)
       for i = #list - 3, 1, -1 do
         if (str(list[i]) == '(chapter' or str(list[i]) == '(Kapitel') and list[i + 2].t == 'Cite'
            and list[i + 2].citations[1].id == 'glossary' then
-          list[i] = pandoc.Str(words.at_the_end .. str(list[i + 3]):gsub('^%)', ''))
-          for _ = 1, 3 do list:remove(i + 1) end
+          list[i], list[i + 1] = pandoc.Link(words.at_the_end, '#glossary'), pandoc.Str((str(list[i + 3]):gsub('^%)', '')))
+          for _ = 1, 2 do list:remove(i + 2) end
         end
       end
       return name_parts(list, part, parts, only)
@@ -212,17 +222,18 @@ local function number(doc)
       if chapter.part == only and chapter.label ~= 'glossary' then doc.blocks[i] = pandoc.Blocks{b}:walk(filter)[1] end
     end
   end
-  local blocks = doc.blocks:walk{
-    Cite = function(cite)
-      local label = cite.citations[1].id
-      local n = resolve(label)
-      return cite.content:walk{Str = function(t)
-        local from, to = t.text:find('@' .. label, 1, true)
-        if from then return pandoc.Str(t.text:sub(1, from - 1) .. n .. t.text:sub(to + 1)) end
-      end}
-    end,
-    Code = in_code, CodeBlock = in_code}
-  if #errors > 0 then error('\n' .. table.concat(errors, '\n')) end
+  local function numbered(cite)
+    local label = cite.citations[1].id
+    local n = resolve(label)
+    return cite.content:walk{Str = function(t)
+      local from, to = t.text:find('@' .. label, 1, true)
+      if from then return pandoc.Str(t.text:sub(1, from - 1) .. n .. t.text:sub(to + 1)) end
+    end}, places[label] and places[label].id
+  end
+  -- Links first. What is left stands in headings and image descriptions, where only the number remains.
+  links.add(doc, lang, chapter_of, chapters, places, numbered, errors)
+  local blocks = doc.blocks:walk{Cite = function(cite) return (numbered(cite)) end, Code = in_code, CodeBlock = in_code}
+  local where = links.addresses(blocks, chapter_of, chapters, PANDOC_STATE.input_files, lang == 'en', errors)
 
   -- Add the part headings, and keep only the wanted part
   local out, part, last = pandoc.Blocks{}, nil, nil
@@ -243,7 +254,7 @@ local function number(doc)
       part = chapters[n].part
       if latex then
         local title = parts[part]:gsub('^.-: ', '')
-        out:insert(pandoc.RawBlock('latex', ('\\setcounter{part}{%d}\\part{%s}'):format(part - 1, title)))
+        out:insert(pandoc.RawBlock('latex', ('\\setcounter{part}{%d}\\part{%s}\\label{part-%d}'):format(part - 1, title, part)))
       else
         out:insert(pandoc.Header(1, parts[part], pandoc.Attr('part-' .. part, {'part'})))
       end
@@ -262,7 +273,8 @@ local function number(doc)
     out:extend(part_glossary(glossary, text, bold, chapters, parts, only))
     doc.meta.subtitle = parts[only]
   end
-  doc.blocks = out
+  doc.blocks = links.finish(out, where, errors)
+  if #errors > 0 then error('\n' .. table.concat(errors, '\n')) end
   return doc
 end
 
@@ -279,7 +291,10 @@ local function blocks(bs)
     elseif wait and (b.t == 'Plain' or b.t == 'Para') then
       out:insert(pandoc.Para{pandoc.Strong(b.content)}); wait = false
     elseif caption(b, prev) then
-      out[#out] = pandoc.Figure(prev.content, {long = {pandoc.Plain(b.content[1].content)}}, prev.attr)
+      local text = b.content[1].content
+      -- Pandoc writes no bookmark for a figure into the .odt file, so the caption gets it
+      if FORMAT == 'odt' then text, prev.identifier = {pandoc.Span(text, {id = prev.identifier})}, '' end
+      out[#out] = pandoc.Figure(prev.content, {long = {pandoc.Plain(text)}}, prev.attr)
     else
       out:insert(b)
     end
@@ -341,7 +356,8 @@ local function code(b)
     return pandoc.Div({pandoc.Div({pandoc.Para(text)}, pandoc.Attr('', {'mark'})), b}, pandoc.Attr('', {'side', kind}))
   elseif FORMAT == 'odt' then
     local function line(style, text) return '<text:p text:style-name="' .. style .. '">' .. text .. '</text:p>' end
-    return {pandoc.RawBlock('opendocument', '<text:p text:style-name="Side_20_Mark_20_Anchor"><draw:frame ' ..
+    local bookmark = b.identifier ~= '' and '<text:bookmark text:name="' .. b.identifier .. '"/>' or ''
+    return {pandoc.RawBlock('opendocument', '<text:p text:style-name="Side_20_Mark_20_Anchor">' .. bookmark .. '<draw:frame ' ..
       'draw:style-name="Side_20_Mark_20_Frame" text:anchor-type="paragraph" svg:width="0.95in" svg:x="-1in" svg:y="0.03in">' ..
       '<draw:text-box fo:min-height="0.1in">' .. line('Side_20_Mark_20_' .. kind, name) ..
       table.concat(parts:map(function(text) return line('Side_20_Mark', text) end)) ..
