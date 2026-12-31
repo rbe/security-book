@@ -11,11 +11,10 @@ block "echo 'Invoice: 100 Euro' | sha256sum" > sums
 is "the two printed checksums" "$(grep -- ' -$' sums)" run "$(sed -n 's/^\$ //p' sums)"
 
 echo "--- Signatures with signify"
-signify() { commands "$1" | sed 's/^signify/signify-openbsd/'; }
-run "$(signify 'signify -G -p' | sed 's/ -G / -G -n /; 3d')" > /dev/null
-has "a good signature" 'Signature Verified' run "$(signify 'signify -G -p' | sed -n 3p)"
+run "$(commands 'signify-openbsd -G -p' | sed 's/ -G / -G -n /; 3d')" > /dev/null
+has "a good signature" 'Signature Verified' run "$(commands 'signify-openbsd -G -p' | sed -n 3p)"
 run 'cp invoice.txt real.txt; sed -i s/100/900/ invoice.txt'
-has "a changed bill" 'signature verification failed' run "$(signify 'signify: signature verification failed')"
+is "a changed bill" "$(block 'signature verification failed' | tail -1)" run "$(commands 'signature verification failed')"
 run 'mv real.txt invoice.txt'
 
 echo "--- A certificate"

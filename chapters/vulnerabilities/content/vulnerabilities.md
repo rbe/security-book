@@ -2,7 +2,9 @@
 
 **Learning goal:** After this chapter you can read an advisory and decide, with reasons, whether you act immediately, later or not at all.
 
-**Prerequisites:** Chapters @risks, @nmap and @hardening-servers.
+**Prerequisites:** Chapters @risks, @common-attacks, @nmap and @hardening-servers.
+
+> **Tested with:** The small programs in section @what-the-words-in-an-advisory-mean were built and run on Debian 13 with GCC 14. Advisories, catalogs and trackers change every day, so look up each example anew before you rely on it. Greenbone has not been set up for this book, and `debsecan` has not been run against the live list.
 
 ## 160 new holes, every day
 
@@ -42,17 +44,93 @@ Two free sources answer the most important additional question:
 
 A "medium" hole in the KEV catalog is more urgent than a "critical" one that so far appears only in an academic paper.
 
-### Words in advisories
-
-Three expressions turn up again and again. Section @attacks-on-programs explains the mistakes behind them:
-
-- **Out-of-bounds write:** the program writes past the end of its memory. The buffer overflow is the best-known example.
-- **Use after free:** the program uses memory that it has already given back.
-- **Race condition:** two things happen at the same time, and the wrong one is faster. `CVE-2024-6387` is one, in the SSH server. It let somebody run code from outside without signing in. OpenBSD was not affected, thanks to a safe mechanism from 2001 [11].
-
-With the first two, assume that foreign code can run, even if the advisory only speaks of a crash. In `CVE-2024-1086`, a use after free in the Linux kernel, a local user becomes administrator. The vulnerability has been in the KEV catalog since May 30, 2024, and it is known to be used for ransomware [12]. It is in `nf_tables`, the part that filters packets. The firewall itself was the weak spot, so no rule would have helped. An update did.
-
 Against a zero-day hole (section @attacks-on-programs), no update helps, because there is no fix yet. What helps is the layers from the previous chapters.
+
+## What the words in an advisory mean
+
+Three expressions from chapter @common-attacks turn up in advisories again and again. Here is what happens inside the program, for readers who want to know why "only a crash" is rarely all. You do not have to be able to program. Remember this much: with the first two, assume that foreign code can run, even if the advisory only speaks of a crash.
+
+### Buffer overflow
+
+A program puts input into an area of memory with a fixed size, the buffer. If the input is longer and the program does not check that, the rest overwrites whatever is behind it. Advisories say "buffer overflow", "out-of-bounds write" or "memory corruption".
+
+![Memory as a row of boxes: at the top the name fits, at the bottom it overflows and overwrites the guard value and the return address](../images/buffer-overflow.svg)
+
+*Figure: Like a form with eight boxes, where somebody simply writes on into the next field. That field says where the program is to continue.*
+
+Behind the buffer is data with which the program controls itself, for example the address at which it will continue in a moment. An attacker chooses the input in such a way that the program does not crash, but runs their commands with its rights.
+
+This mainly affects programs in C and C++, where the program has to look after the limits itself. Here is the mistake in one line, with the correction below it:
+
+```c {on="C"}
+char name[8];
+
+strcpy(name, input);                           /* wrong: copies without a limit */
+snprintf(name, sizeof name, "%s", input);      /* right: stops in time */
+```
+
+Today's compilers put a random guard value (stack canary) behind the buffer and check it before the return. A trial with the wrong code and a name that is too long ends like this:
+
+```console {on="Debian 13, GCC"}
+$ ./greeting Jonas
+Hello Jonas
+$ ./greeting Jonas-from-the-planning-office
+*** stack smashing detected ***: terminated
+```
+
+The mistake is still there, but instead of a break-in there is only a crash. In the list of the 25 most dangerous weaknesses of 2025, writing outside the limits is in 5th place, and three kinds of buffer overflow follow in 11th, 14th and 16th place [13]. The choice of system counts too: OpenBSD switches on guard values, random memory addresses (address space layout randomization, ASLR) and the separation of writable and executable memory (W^X, "write xor execute") from the start [14].
+
+### Use after free
+
+A program borrows a piece of memory, gives it back and later looks at the old address again. By then, something else may lie there.
+
+![Three states of one place in memory: the role guest moves in, the place is given back, the text of a stranger moves in, and the old address still leads there](../images/use-after-free.svg)
+
+*Figure: The address stays the same, the guest changes. The program believes it is reading the role, and it reads what somebody else has put there.*
+
+It becomes an attack when the attacker decides who moves in next. In this example, the program remembers the role of a user, and after signing out it stores a text from outside:
+
+```c {on="C"}
+char *role = malloc(16);
+strcpy(role, "guest");
+free(role);                          /* signed out, the memory is given back */
+
+char *note = malloc(16);
+strcpy(note, "admin");               /* a text that a stranger has typed in */
+
+printf("role: %s\n", role);          /* wrong: the old address */
+```
+
+Built and started, it prints:
+
+```console {on="Debian 13, GCC"}
+$ ./role
+role: admin
+```
+
+Nothing crashed, and no limit was crossed. That is why the guard value from above notices nothing. If you count only the vulnerabilities that are known to be exploited, use after free is in 2nd place, ahead of writing outside the limits [15].
+
+A real case is `CVE-2024-1086` in the Linux kernel: a local user becomes administrator. The vulnerability has been in the KEV catalog since May 30, 2024, and it is known to be used for ransomware [12]. It is in `nf_tables`, the part that filters packets. The firewall itself was the weak spot, so no rule would have helped. An update did.
+
+Languages such as Python, Java, Go and Rust normally prevent both mistakes by themselves. Programmers find them in small programs to try out, with the tools that notice them, in the chapter ["Memory: where the data lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) of *Art of Coding*, our book on software development.
+
+### Faster than the check
+
+In a race condition, a program checks something and then acts on the answer. In between, a moment passes. The special case "checked, then changed, then used" is called TOCTOU (time of check to time of use).
+
+![Two clicks on the same voucher: both ask before either of them has redeemed it, both get a yes, and the voucher is used twice](../images/race.svg)
+
+*Figure: Every single step is correct. The mistake is in the gap between asking and redeeming.*
+
+| Where | Checked | Done | What gets in between |
+|---|---|---|---|
+| Script (section @errors-that-simply-carry-on) | Is the name in `/tmp` free? | Write the file | somebody else's file with this name |
+| Container (section @tightening-containers) | Is this the harmless file? | Mount it | a link to another file |
+| Web shop (more in section @the-ten-risks) | Is the voucher unused? | Redeem it | a second click |
+
+A real case is `CVE-2024-6387` in the SSH server. It let somebody run code from outside without signing in. OpenBSD was not affected, thanks to a safe mechanism from 2001 [11].
+
+In a test by one person, such a mistake almost never shows. For finished programs, the update is what helps. In your own scripts, let checking and acting be one step that nobody can get into.
 
 ## Where the advisories come from
 
@@ -131,7 +209,7 @@ On a Debian 12 server, nmap reports `OpenSSH 9.2p1`. The advisory for `CVE-2024-
 
 Not necessarily. During the lifetime of a release, Debian does not change the main version numbers, but carries the *fix* over into the existing version. This is called a **backport**. The last part of the number reveals whether it is included:
 
-```console {on="Debian 13"}
+```console {on="Debian 12"}
 $ dpkg-query -W openssh-server
 openssh-server  1:9.2p1-2+deb12u7
 ```
@@ -202,10 +280,9 @@ Sending a department a report of 180 pages does not create security, but resista
 
 ### A small tool for Debian
 
-For single Debian computers, `debsecan` is often enough. It compares installed packages with the Security Tracker:
+For single Debian computers, `debsecan` is often enough. It compares installed packages with the Security Tracker. It is in the template of the lab, but it fetches the current list from the internet every time. So run it in the template while that hangs on `vmbr0`, or on a real server:
 
 ```console {on="Debian 13"}
-# apt install debsecan
 # debsecan --suite trixie --only-fixed
 ```
 
@@ -265,6 +342,7 @@ Test updates on a less important system first. But do not let the test become an
 - "Is being exploited" beats every score.
 - Without an asset inventory, no advisory can be judged.
 - Four questions: Do we have this? Does it apply? Can anybody get at it? Is it being exploited?
+- Behind "memory corruption" there may be more than a crash: foreign text that turns into commands.
 - Version numbers deceive, because fixes are backported.
 - A scan report is raw material. First sort, then distribute, then measure again.
 - After closing an exploited hole comes the question of who has already been there.
@@ -292,7 +370,7 @@ CVE, EUVD, CVSS, KEV, EPSS, advisory, errata, CERT, vulnerability scan, backport
 
 ### What comes next
 
-Known holes in finished programs can be looked up. Web applications you develop yourself contain something else: mistakes that nobody has described yet, but that almost always follow the same pattern. OWASP has collected these patterns, and chapter @owasp is about them.
+So far, all your servers stand in your own rack. Chapter @rented-servers orders one from a provider. It has a public address from the first second, and an advisory about it cannot wait until Monday.
 
 ## Sources {-}
 
@@ -308,3 +386,6 @@ Known holes in finished programs can be looked up. Web applications you develop 
 10. FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
 11. Qualys: regreSSHion, Remote Unauthenticated Code Execution Vulnerability in OpenSSH server, July 1, 2024, <https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server>
 12. CISA: Known Exploited Vulnerabilities Catalog, CVE-2024-1086, <https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-1086>
+13. MITRE: 2025 CWE Top 25 Most Dangerous Software Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html>
+14. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
+15. MITRE: 2025 CWE Top 10 KEV Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_kev_list.html>

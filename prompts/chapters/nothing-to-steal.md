@@ -26,7 +26,7 @@ was taken over. "Who would want my mailbox?" The cousin has already paid.
 - What comes first?
   Three questions: what can't be replaced, what costs money, what is nobody's business. A bicycle
   lock is good enough. Table of five habits with the chapters @one-password, @urgent-mail,
-  @pinboard, @your-computer, @your-phone and @photos-gone.
+  @photos-gone, @your-computer, @your-phone and @pinboard. Then the chapters @what-others-know, @helping-others and @it-happened.
 - Exercise: Your list
 
 ## Figures
@@ -36,7 +36,8 @@ was taken over. "Who would want my mailbox?" The cousin has already paid.
 ## Exercise
 The reader keeps the list for chapter @one-password. Part A: ten things, three columns, no
 passwords. Part B: search the mailbox for forgotten accounts. Part C: "Forgot password" at a
-harmless account, expectation first, do not click the link. Counter-check: the old password still
+harmless account, expectation first, do not click the link. Explain the private window here, at its first use in the book:
+what it is, the words to look for in the browsers, and that it hides nothing from the website or the provider. Counter-check: the old password still
 works.
 
 - Part A: Write it down (15 minutes)
@@ -47,9 +48,10 @@ works.
 "A third" refers to the people affected in the last twelve months, not to everybody.
 
 ## New terms
-None. The chapter has no list "New terms".
+private window.
 
 ## Sources
 - BSI and the crime prevention program of the German police (Polizeiliche Kriminalprävention der Länder und des Bundes): Befragung zur Cybersicherheit 2026, Kurzbericht (survey on cybersecurity, in German). 3,060 interviews from January 6 to 12, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
+- Mozilla: Common Myths about Private Browsing, retrieved on December 31, 2026, <https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing>
 
 Aunt Helga, her message and Mira's list are invented.

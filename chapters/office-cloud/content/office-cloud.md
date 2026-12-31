@@ -2,9 +2,9 @@
 
 **Learning goal:** After this chapter you know which tasks a cloud provider takes off your hands and which it does not. You can put your office's administrator accounts and shares in order, have a copy of the data outside the service, and know the questions that are asked before signing.
 
-**Prerequisites:** Chapters @data-protection, @workplaces and @office-backup. Your own account with an online service is enough for the exercise. Whoever manages an office with Microsoft or Google can do more of it.
+**Prerequisites:** Chapters @data-protection, @accounts-and-people and @office-backup. Your own account with an online service is enough for the exercise. Whoever manages an office with Microsoft or Google can do more of it.
 
-> **Tested with:** The information comes from the instructions by Microsoft and Google, retrieved on December 24 and 25, 2026. Both companies like to rename their menus. So the chapter names the setting and its purpose, and you find the way there with the search on the administration page. None of it was tried out on real offices, nor were the backup program of a NAS for cloud services, signing in with an emergency account, changing providers, or moving a mailbox. Periods, prices and default settings are the makers' own statements. Check them for your plan before you rely on them. The text on contracts and data protection does not replace legal advice.
+> **Tested with:** The information comes from the instructions by Microsoft and Google, retrieved in December 2026. Both companies like to rename their menus. So the chapter names the setting and its purpose, and you find the way there with the search on the administration page. None of it was tried out on real offices, nor were the backup program of a NAS for cloud services, signing in with an emergency account, changing providers, or moving a mailbox. Periods, prices and default settings are the makers' own statements. Check them for your plan before you rely on them. The text on contracts and data protection does not replace legal advice.
 
 ## The link from two years ago
 
@@ -109,15 +109,19 @@ What remains is what is already there. You should look at what was shared before
 
 ## When somebody leaves
 
-Paul is leaving at the end of January. Deleting his account at once would be thorough and wrong. After a few weeks, everything that belonged only to him would disappear along with the account. The order:
+Paul is leaving at the end of January. Jonas works through the list for everybody who leaves (section @the-last-day-one-list). Only one thing is special in the cloud: whatever belongs to the account disappears with it. Deleting it at once would be thorough and wrong. So there are three steps, with weeks between them:
 
-1. **Beforehand:** Paul puts his project files in the shared area. What is there belongs to the office and does not depend on any single account.
-2. **On the last day:** Block the sign-in and end all sessions. The account continues to exist.
-3. **On the same day:** Go through forwarding rules, app consents and the devices with the second factor. Take away administration rights. An automatic reply names the successor.
-4. **In the weeks after:** Transfer files to a named person. The mailbox may also contain private things. So settle in writing whether private mail is allowed there and who may open the mailbox later, before the first case comes up.
-5. **On the date set:** Delete the account, and only when the copy from the next section has been shown to contain everything that has to be kept.
+1. **Block,** on the last day: the sign-in is blocked, all sessions are ended. The account continues to exist, and it keeps its license, because without one a clock starts too (see below).
+2. **Keep,** in the weeks after: files go to a named person or into the shared area. What is there belongs to the office and does not depend on any single account. The business mail goes into the archive, because it has to be kept for six years (section @what-you-have-to-deliver).
+3. **Delete,** on the date set, and only when somebody has opened the archive and found what has to be kept.
 
-From then on, a clock is running. With Microsoft, the OneDrive of a deleted account continues to exist for 30 days by default and then moves for 93 days into a recycle bin that only administrators can see [13]. With Google, a deleted account can be restored for 20 days. After that it is gone [14].
+From then on, these periods run:
+
+| | Microsoft 365 | Google Workspace |
+|---|---|---|
+| Account | can be restored for 30 days [13] | can be restored for 20 days, after that everything is gone [14] |
+| Mailbox | 30 days, after that it cannot be recovered. The same 30 days run if only the license is taken away [13] | together with the account |
+| Files | OneDrive: 30 days by default, then 93 days in a recycle bin that only administrators can see [15] | Drive: together with the account, unless they were transferred beforehand |
 
 ## The recycle bin is not a backup
 
@@ -125,12 +129,12 @@ Cloud services are well prepared for one click too many. There are recycle bins 
 
 | What was lost | Microsoft 365 | Google Workspace |
 |---|---|---|
-| File deleted | 93 days in the recycle bins together. After that, for 14 days, Microsoft can only bring back the *whole* area [15] | 30 days in the trash, then 25 days through an administrator [16] |
-| Mail deleted | in the folder "Deleted Items", after it is emptied another 14 days, adjustable up to 30 [17] | 30 days in the trash, then 25 days through an administrator [16] |
-| Many files changed | OneDrive can be reset to a point in time in the last 30 days [18] | older versions of the single file |
-| Account deleted | see above, 30 days and 93 days [13] | 20 days [14] |
+| File deleted | 93 days in the recycle bins together. After that, for 14 days, Microsoft can only bring back the *whole* area [16] | 30 days in the trash, then 25 days through an administrator [17] |
+| Mail deleted | in the folder "Deleted Items", after it is emptied another 14 days, adjustable up to 30 [18] | 30 days in the trash, then 25 days through an administrator [17] |
+| Many files changed | OneDrive can be reset to a point in time in the last 30 days [19] | older versions of the single file |
+| Account deleted | mailbox 30 days [13], OneDrive 30 and 93 days [15] | 20 days [14] |
 
-A folder that disappears in March and is missed in November is not in any column any more. It can also go faster: somebody with administration rights empties the recycle bins, or the provider blocks the whole tenant because a payment failed. Then even the longest period does not help.
+A folder that disappears in March and is missed in November is not in any row any more. It can also go faster: somebody with administration rights empties the recycle bins, or the provider blocks the whole tenant because a payment failed. Then even the longest period does not help.
 
 ### A copy of your own
 
@@ -138,11 +142,13 @@ There are three ways. They differ in who can reach the copy:
 
 | Way | For it | Against it |
 |---|---|---|
-| **The provider's backup service**, such as Microsoft 365 Backup | Quickly set up, quick to restore, reaches back years if you like. Charged by volume, 0.15 US dollars per gigabyte and month [19] | Is with the same provider, in the same tenant. If that is gone, the copy is gone with it |
-| **The NAS fetches it** | Is in the office and on the USB disk in a different building. With Synology, the program for Microsoft 365 is included without license costs and covers mailboxes, OneDrive, SharePoint and the files from Teams that are stored there [20] | The NAS gets far-reaching rights in the tenant and has to be protected accordingly. There has to be enough space and bandwidth |
-| **Export by hand** | Costs nothing, helps when moving out | Gets forgotten. With Google, only a Super Admin may start it, it mostly takes 72 hours, at most 14 days, and the result disappears after 60 days [21] |
+| **The provider's backup service**, such as Microsoft 365 Backup | Quickly set up, quick to restore, reaches back years if you like. Charged by volume, 0.15 US dollars per gigabyte and month [20] | Is with the same provider, in the same tenant. If that is gone, the copy is gone with it |
+| **The NAS fetches it** | Is in the office and on the USB disk in a different building. With Synology, the program for Microsoft 365 is included without license costs and covers mailboxes, OneDrive, SharePoint and the files from Teams that are stored there [21] | The NAS gets far-reaching rights in the tenant and has to be protected accordingly. There has to be enough space and bandwidth |
+| **Export by hand** | Costs nothing, helps when moving out | Gets forgotten. With Google, only a Super Admin may start it, it mostly takes 72 hours, at most 14 days, and the result disappears after 60 days [22] |
 
-The planning office already has the NAS, so it takes the second way. So the same chain applies to the cloud as to the office server: the NAS fetches every night, the disk goes to the other building every Friday, and somebody reads the message. The 90 days for which versions are kept apply too, otherwise the deletion period no longer fits (section @what-you-have-to-deliver). So the NAS does not reach further back than the recycle bin for files. Its advantage is that it is outside the tenant. What the office needs for years, such as finished projects, belongs in a folder where nobody may write any more (section @shared-drives-one-project-not-all).
+The planning office already has the NAS, so it takes the second way. So the same chain applies to the cloud as to the office server: the NAS fetches every night, the disk goes to the other building every Friday, and somebody reads the message. The same periods apply too: every version of the last 90 days, then one per month for a year, as the deletion concept says (section @what-you-have-to-deliver). If the program on the NAS knows only one period, set it to a year. So the copy is outside the tenant, and it reaches further back than any recycle bin. The folder from March is still there in November.
+
+It is no archive all the same. What the office needs for years, such as finished projects and the mail of somebody who has left, belongs in the archive *before* it is deleted here (section @the-last-day-one-list).
 
 > **Remember:** Synchronization is not a backup. The folder `OneDrive` on Mira's computer obediently deletes along with the rest.
 
@@ -152,19 +158,19 @@ Then comes the part that matters. **Write down the expectation, test, counter-ch
 
 How do you notice it? Rarely by a warning. Mostly a customer calls and asks about the new bank account. Other signs: mails have disappeared or been read, the folder with sent messages contains something unknown, the account may suddenly not send anything any more, or there is a rule that moves replies with the word "invoice" to the folder for RSS feeds. Nobody opens that one, and the burglar knows it too.
 
-Changing the password is not enough. Whoever is in has a running session, and mostly they have already built themselves a second door. The order, as Microsoft and Google describe it [22] [23]:
+Changing the password is not enough. Whoever is in has a running session, and mostly they have already built themselves a second door. The order, as Microsoft and Google describe it [23] [24]:
 
 1. **Block the account.** With that, everything stands still, for Mira too. With Google, blocking also ends the sessions and the access of apps.
 2. **End the sessions** and change the password, on a different, clean computer. According to Microsoft, an access that has already been granted can still be valid for up to an hour [9]. That is why blocking comes first.
 3. **Look at the second factors.** If there is a phone that Mira does not know, it is removed.
 4. **Look at the app consents** and revoke anything unknown.
-5. **Look at forwarding and rules**, including hidden ones. With Microsoft, only administration by PowerShell shows those. The commands are in the instructions [22].
+5. **Look at forwarding and rules**, including hidden ones. With Microsoft, only administration by PowerShell shows those. The commands are in the instructions [23].
 6. **Check the administration rights.** If the account had any, the whole tenant is concerned: are there new accounts, new administrators, new shares?
 7. **Only then open it again.** After that, warn everybody who got mail from Mira during this time, best of all by phone.
 
 Before you tidy up, take screenshots of the rules, the forwarding and the list of sign-ins. You need them for the question of whether data got out, and the report to the authority depends on that. The deadlines are in chapter @emergency.
 
-You can lock one of the doors today: automatic forwarding to the outside. Since 2021, new tenants with Microsoft no longer allow it by themselves, with older ones it may still be open [24]. Switch it off explicitly and allow exceptions only one by one.
+You can lock one of the doors today: automatic forwarding to the outside. Since 2021, new tenants with Microsoft no longer allow it by themselves, with older ones it may still be open [25]. Switch it off explicitly and allow exceptions only one by one.
 
 ## Buying in, and moving out again
 
@@ -182,12 +188,12 @@ A new service is booked in five minutes. These questions take an hour, and after
 
 > **You also sell online?** Three steps keep the damage small if there is a break-in: send people to the payment service's page to pay, offer orders as a guest, and delete addresses after shipping, while the invoice is kept separately. Before you buy a shop program, ask whether it can do that. The reasons are in chapter @online-shop.
 
-**When you move out**, a law has been helping since September 12, 2025. Under the EU's **Data Act**, the contract with a cloud provider has to regulate the switch [25]: at most two months' notice, after that as a rule at most 30 days for the move, and at least another 30 days in which you can still retrieve your data. From January 12, 2027, the switch itself may no longer cost anything. There are exceptions for some services. So do not rely on the law alone, and try out the export while you are satisfied.
+**When you move out**, a law has been helping since September 12, 2025. Under the EU's **Data Act**, the contract with a cloud provider has to regulate the switch [26]: at most two months' notice, after that as a rule at most 30 days for the move, and at least another 30 days in which you can still retrieve your data. From January 12, 2027, the switch itself may no longer cost anything. There are exceptions for some services. So do not rely on the law alone, and try out the export while you are satisfied.
 
 **With data protection**, the question about the United States always comes up. Two points on it, as of December 2026:
 
-- For certified providers, there is a decision by the European Commission that permits transfers to the United States. The General Court of the European Union dismissed an action against it in September 2025 [26]. The claimant has appealed [27]. In earlier years, the Court of Justice struck down two predecessors of this decision. In addition, in June 2026 the Supreme Court of the United States decided that the president may dismiss the members of the supervisory authority FTC, and the decision relies on the independence of that authority. It remains in force all the same [30]. So write down what you will do if it falls.
-- In November 2025, the data protection commissioner of the state of Hesse came to the conclusion that Microsoft 365 can be operated in line with data protection law *if* the customer fulfills its duties too [28]. These include the record of processing activities, the contracts, and deletion periods that have been set. Other supervisory authorities are not bound by this.
+- For certified providers, there is a decision by the European Commission that permits transfers to the United States. The General Court of the European Union dismissed an action against it in September 2025 [27]. The claimant has appealed [28]. In earlier years, the Court of Justice struck down two predecessors of this decision. In addition, in June 2026 the Supreme Court of the United States decided that the president may dismiss the members of the supervisory authority FTC, and the decision relies on the independence of that authority. It remains in force all the same [29]. So write down what you will do if it falls.
+- In November 2025, the data protection commissioner of the state of Hesse came to the conclusion that Microsoft 365 can be operated in line with data protection law *if* the customer fulfills its duties too [30]. These include the record of processing activities, the contracts, and deletion periods that have been set. Other supervisory authorities are not bound by this.
 
 Neither of these replaces advice. But they show where the work is when the provider has done its part.
 
@@ -223,7 +229,7 @@ All other accounts depend on the mailbox, because the links for resetting go the
 **Choosing the provider.** With email, four questions are added to the seven above:
 
 - Does it accept your own domain? Not everybody does.
-- Does it meet the BSI's requirements for transport? The E-Mail-Checker from section @email-technology-and-one-rule-for-people shows it for the domains of well-known providers in Germany.
+- Does it meet the BSI's requirements for transport? The E-Mail-Checker from section @the-path-of-the-mail shows it for the domains of well-known providers in Germany.
 - Do your mail programs work, or only its own app? Services with end-to-end encryption often do without the usual method, IMAP. Then familiar backup tools no longer work either.
 - How long does it keep things? *You* are the one who has to keep business letters, after the contract has ended too.
 
@@ -233,13 +239,13 @@ All other accounts depend on the mailbox, because the links for resetting go the
 2. Copy the old mail over and count: the same number of mails in three folders of your choice?
 3. Change the `MX` record, on a quiet morning. Send one mail from outside and one to the outside, and check for both which server delivered it.
 4. Look at the old mailbox every day for a few weeks. Some senders remember the old path for a while.
-5. Remove the old provider from SPF and DKIM, save the data, cancel the contract.
+5. Remove the old provider from SPF and DKIM, save the data, cancel the contract. If the domain itself moves too and is signed with DNSSEC, read section @certificates-in-the-name-system-dnssec-and-dane first.
 
 Whoever has been using an address *at the provider*, such as `planning-office@gmx.de`, has to tell every customer. Then keep the old mailbox for at least a year and sign in there regularly. GMX and WEB.DE, two large mail providers in Germany, may give an address to somebody else after twelve months without a sign-in [34]. That person then gets your invoices and the links for resetting passwords. With a domain of your own, that does not happen as long as you pay for it.
 
 ### Reading the audit report: BSI C5
 
-You cannot check a provider's data center yourself. That is what the BSI's **C5** (Cloud Computing Compliance Criteria Catalogue) is for. It sets minimum requirements for cloud services. An auditor examines whether the provider fulfills them and issues an *attestation report*, not a certificate. You should tell two kinds apart [29]:
+You cannot check a provider's data center yourself. That is what the BSI's **C5** (Cloud Computing Compliance Criteria Catalogue) is for. It sets minimum requirements for cloud services. An auditor examines whether the provider fulfills them and issues an *attestation report*, not a certificate. You should tell two kinds apart [35]:
 
 - **Type 1:** On a *key date*, the safeguards are suitably designed.
 - **Type 2:** Over a *period*, they have been shown to work. That is worth a good deal more.
@@ -251,9 +257,9 @@ A logo on the website is not enough. Have them give you the report and read four
 3. Which deviations did the auditor find?
 4. What does *the customer* have to do? The report calls these *complementary user entity controls* (CUEC), in German "korrespondierende Kontrollen der Cloud-Kunden".
 
-On the fourth point, the catalog itself lists for selected criteria what customers typically have to contribute, but stresses that this list is not complete [29]. What counts is the report on your service.
+On the fourth point, the catalog itself lists for selected criteria what customers typically have to contribute, but stresses that this list is not complete [35]. What counts is the report on your service.
 
-The current version, C5:2026, was published in the spring of 2026. Until the middle of 2027 you will still see reports according to C5:2020, because the new version only becomes binding for key dates and examination periods on or after June 1, 2027 [29]. If you rent servers of your own instead of finished services, read chapter @rented-servers in part @part-3.
+The current version, C5:2026, was published in the spring of 2026. Until the middle of 2027 you will still see reports according to C5:2020, because the new version only becomes binding for key dates and examination periods on or after June 1, 2027 [35]. If you rent servers of your own instead of finished services, read chapter @rented-servers in part @part-3.
 
 ## Exercise: Tidying up your own account
 
@@ -278,7 +284,7 @@ The current version, C5:2026, was published in the spring of 2026. Until the mid
 
 **Part C:** With a private account, it is often over once the bin is empty, or only a recovery by the provider helps, for a limited time. If you also had the file on a synchronized computer, it has disappeared there as well. It only comes back reliably from a copy of your own.
 
-**Part D:** From February 1 to March 2, there are 29 days. With the default period of 30 days, the OneDrive still exists, until tomorrow. So Jonas gets the files at once. After that, there would be another 93 days in the administrators' recycle bin, so until about the beginning of June. In July, there would be at most the copy on the NAS, and that too would have forgotten everything that disappeared on February 1 after its 90 days, at the beginning of May. So nothing would be left, unless somebody had put the file in the shared area beforehand. With Google, there would be nothing to be done even on March 2, because the 20 days ended on February 21.
+**Part D:** From February 1 to March 2, there are 29 days. With the default period of 30 days, the OneDrive still exists, until tomorrow. So Jonas gets the files at once. After that, there would be another 93 days in the administrators' recycle bin, so until about the beginning of June. In July, only the copy on the NAS helps. The daily versions from January are forgotten at the beginning of May, but the last one of January stays for a year as a monthly version. If the NAS did not cover Paul's OneDrive, nothing is left, unless somebody had put the file in the shared area beforehand. With Google, there would be nothing to be done even on March 2, because the 20 days ended on February 21.
 
 **Part E:** The switch is complete when three things are right: everything has arrived at the new service, an export from there can be opened, and signing in to the old one fails because the account has been deleted. For "Who owns it?", the legal notice (in Germany the Impressum) gets you further than the home page.
 
@@ -300,8 +306,8 @@ The current version, C5:2026, was published in the spring of 2026. Until the mid
 - The second factor is enforced for everybody. An administrator approves new apps.
 - You enter a device code only if the device is in front of you.
 - Things are shared with specific people and with an end date. Once a quarter, somebody goes through the list.
-- When somebody leaves, the account is first blocked, then emptied, and deleted last.
-- Recycle bins have an expiration date. A copy of your own is outside the service, and bringing it back has been practiced.
+- When somebody leaves, the account is first blocked, then its mail and files are kept, and it is deleted last.
+- Recycle bins have an expiration date. A copy of your own is outside the service, reaches back a year, and bringing it back has been practiced.
 - If a mailbox has been taken over, block it first, then check sessions, second factors, apps and rules.
 - The location of the data center does not say who controls the data. You check a provider's origin and its security separately.
 - Before signing, read the audit report according to C5, above all the part that lists what the customer has to do.
@@ -331,7 +337,7 @@ shared responsibility, tenant, cloud administrator account, emergency access acc
 
 ### What comes next
 
-With this, we have gone through the whole office once, from the router to the shared folder. The list of tasks is now about as long as Jonas's week, and he has Friday afternoon for it. Where do you begin? Chapter @emergency sorts that out, and it also has the sheet ready for the day on which something happens.
+With this, we have gone through the whole office once, from the router to the shared folder. One thing is still missing. The next Monday morning begins with a strange text on Mira's screen, and Jonas cannot be reached. Chapter @emergency has the sheet ready for that day, and a calendar that keeps up what you have built.
 
 ## Sources {-}
 
@@ -347,25 +353,26 @@ With this, we have gone through the whole office once, from the router to the sh
 10. Microsoft: Manage sharing settings for SharePoint and OneDrive, <https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off>
 11. Google: Security checklist for small businesses (1–100 users), <https://knowledge.workspace.google.com/admin/security/security-checklist-for-small-businesses-1-100-users>
 12. Microsoft: Report on file and folder sharing in a SharePoint site, <https://learn.microsoft.com/en-us/sharepoint/sharing-reports>
-13. Microsoft: OneDrive retention and deletion, <https://learn.microsoft.com/en-us/OneDrive/retention-and-deletion>
+13. Microsoft: Delete or restore user mailboxes in Exchange Online, <https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/delete-or-restore-mailboxes>
 14. Google: Restore a recently deleted user, <https://knowledge.workspace.google.com/admin/users/restore-a-recently-deleted-user>
-15. Microsoft: SharePoint data deletion, <https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion>
-16. Google: Recover deleted files and folders for Drive users, <https://knowledge.workspace.google.com/admin/drive/recover-deleted-files-and-folders-for-drive-users>, and Restore a user’s permanently deleted email, <https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email>
-17. Microsoft: Change how long permanently deleted items are kept, <https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention>
-18. Microsoft: Restore your OneDrive, <https://support.microsoft.com/en-gb/onedrive/restore-your-onedrive>
-19. Microsoft: Overview of Microsoft 365 Backup, <https://learn.microsoft.com/microsoft-365/backup/backup-overview>
-20. Synology: Active Backup for Microsoft 365, <https://synology.com/en-au/dsm/feature/active_backup_office365>
-21. Google: Export all your organization’s data, <https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data>
-22. Microsoft: Responding to a compromised email account, <https://learn.microsoft.com/en-US/defender-office-365/responding-to-a-compromised-email-account>
-23. Google: Identify and secure compromised accounts, <https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts>
-24. Microsoft: Control automatic external email forwarding, <https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding>
-25. Regulation (EU) 2023/2854 (Data Act), Articles 25, 29 and 50, <https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng>
-26. General Court of the European Union: judgment of September 3, 2025, Latombe v Commission, T-553/23, <http://data.europa.eu/eli/C/2025/5446/oj>
-27. Court of Justice of the European Union: appeal brought on October 31, 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. No judgment was to be found in December 2026
-28. Data protection commissioner of Hesse (HBDI): Bericht zum Einsatz von Microsoft 365 (report on the use of Microsoft 365, in German), November 15, 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
-29. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), German edition, version 1.1.1, first published on April 7, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
-30. Skadden: Supreme Court Decision Raises New Questions for EU-US Data Transfers, July 2026, <https://www.skadden.com/insights/publications/2026/07/supreme-court-decision-raises-new-questions>
+15. Microsoft: OneDrive retention and deletion, <https://learn.microsoft.com/en-us/OneDrive/retention-and-deletion>
+16. Microsoft: SharePoint data deletion, <https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion>
+17. Google: Recover deleted files and folders for Drive users, <https://knowledge.workspace.google.com/admin/drive/recover-deleted-files-and-folders-for-drive-users>, and Restore a user’s permanently deleted email, <https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email>
+18. Microsoft: Change how long permanently deleted items are kept, <https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention>
+19. Microsoft: Restore your OneDrive, <https://support.microsoft.com/en-gb/onedrive/restore-your-onedrive>
+20. Microsoft: Overview of Microsoft 365 Backup, <https://learn.microsoft.com/microsoft-365/backup/backup-overview>
+21. Synology: Active Backup for Microsoft 365, <https://synology.com/en-au/dsm/feature/active_backup_office365>
+22. Google: Export all your organization’s data, <https://knowledge.workspace.google.com/admin/migrate/export-all-your-organizations-data>
+23. Microsoft: Responding to a compromised email account, <https://learn.microsoft.com/en-US/defender-office-365/responding-to-a-compromised-email-account>
+24. Google: Identify and secure compromised accounts, <https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts>
+25. Microsoft: Control automatic external email forwarding, <https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding>
+26. Regulation (EU) 2023/2854 (Data Act), Articles 25, 29 and 50, <https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng>
+27. General Court of the European Union: judgment of September 3, 2025, Latombe v Commission, T-553/23, <http://data.europa.eu/eli/C/2025/5446/oj>
+28. Court of Justice of the European Union: appeal brought on October 31, 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. No judgment was to be found in December 2026
+29. Skadden: Supreme Court Decision Raises New Questions for EU-US Data Transfers, July 2026, <https://www.skadden.com/insights/publications/2026/07/supreme-court-decision-raises-new-questions>
+30. Data protection commissioner of Hesse (HBDI): Bericht zum Einsatz von Microsoft 365 (report on the use of Microsoft 365, in German), November 15, 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
 31. 18 U.S.C. § 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
 32. heise online: report on an expert opinion by the University of Cologne for the interior ministry about access by US authorities to European cloud data, in German, <https://heise.de/-11111060>
 33. European Alternatives: About, retrieved on December 28, 2026, <https://european-alternatives.eu/about>
 34. Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem (after a year, your old GMX address belongs to somebody else, in German), referring to the terms of GMX and WEB.DE, no. 5.3, retrieved on December 28, 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
+35. BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), German edition, version 1.1.1, first published on April 7, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>

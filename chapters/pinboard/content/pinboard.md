@@ -193,7 +193,7 @@ router, Wi-Fi, home network, guest network. Short explanations are in the glossa
 
 ### What comes next
 
-Mira has thrown her piece of paper away. The photos of nine years are now on the drive in the hallway, well protected from the neighbor's tablet. Then it occurs to her that there is exactly one copy of them. More about that in chapter @photos-gone.
+Mira has thrown her piece of paper away. Meanwhile the family has sent more photos for the empty years, and there are over a thousand by now. Everybody wants to see them. So Mira sends a link around, because that is even quicker than dictating a password.
 
 If you want to know how Jonas solves this in the office with many devices, read chapter @wifi later.
 

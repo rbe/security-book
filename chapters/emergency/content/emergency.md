@@ -1,8 +1,8 @@
-# Where to Start, and What to Do in an Emergency
+# What to Do in an Emergency
 
-**Learning goal:** After this chapter you know where to begin in an office network that has grown over the years, and you have an emergency card, a plan for fallback operation and a calendar with the checks of the year.
+**Learning goal:** After this chapter you know what to do in the first quarter of an hour of an incident and whom to tell, and you have an emergency card, a plan for fallback operation and a calendar with the checks of the year.
 
-**Prerequisites:** Chapters @risks, @workplaces and @office-backup. For the exercise you need two to five people, one of them from the management.
+**Prerequisites:** Chapters @risks, @data-protection, @workplaces and @office-backup. For the exercise you need two to five people, one of them from the management.
 
 > **Tested with:** The information on reporting duties applies to Germany, as of December 2026. It is not legal advice.
 
@@ -14,51 +14,11 @@ Jonas is at the dentist's. His phone is in his coat, and the coat is hanging in 
 
 Mira now has two options. She can switch the computer off, switch it on again and hope. Or she turns around and reads the sheet that has been hanging beside the network cabinet for three weeks. At the top it says: KEEP CALM.
 
-This chapter is written in that order: first the weeks *before*, so that there is such a sheet at all, and then the Monday itself.
-
-## Where to start?
-
-Your network has been running for years, nobody planned it, and you are supposed to make it more secure on the side. Whoever works through all the chapters in order in this situation has reached the firewall rules by March and still has no backup. This list is sorted differently, by benefit per hour.
-
-**Beforehand:** Get the assignment in writing (section @the-written-permission), even in your own company. Whoever introduces a rule that bothers others needs somebody behind them.
-
-### The first week
-
-| Day | What | Done when | Chapter |
-|---|---|---|---|
-| 1 | Bring back a file from the backup | the file can be opened, or you know that there is no backup | @office-backup |
-| 2 | Separate a copy of the data from the network, on a USB disk if need be | the disk is in a cabinet in a different building | @office-backup |
-| 3 | Second factor for mailboxes, the domain and all administrators | you can no longer sign in without it | @cryptography, @workplaces, @office-cloud |
-| 4 | Switch on automatic updates everywhere | the list of devices without automatic updates has been written | @your-computer, @workplaces |
-| 5 | Have the callback rule signed, put up the emergency card | every number on the card has been called once | @workplaces, @emergency |
-
-There is no firewall rule on it. After this week, the office survives a bad day, and that is worth more than any rule in the router.
-
-### The first month
-
-| Week | What | Done when | Chapter |
-|---|---|---|---|
-| 2 | Taking stock: all devices, all open ports, all accounts | there is a name for every line | @nmap, @workplaces |
-| 3 | Tidying up: accounts of people who have left, unknown port forwardings, administrator rights in everyday work | there is a reason for every exception that is left | @wifi, @workplaces |
-| 4 | Guests and devices without updates go into a network of their own | a test from the guest network no longer finds the office | @wifi |
-| 5 | Write the list of risks and rate them with the management | three measures have been decided, with a date | @risks |
-
-### The first three months
-
-Now the larger things pay off, in this order: a NAS that fetches the data itself (chapter @office-backup), permissions on the shared drive (section @shared-drives-one-project-not-all), a copy of your own of the data in the cloud and shares in order (chapter @office-cloud), a separate area on the phones (section @phones-used-for-work), the firewall on every computer (chapter @host-firewalls). After that, the calendar from section @the-office-calendar begins.
-
-If the office grows, if you get servers of your own or a customer demands evidence, part @part-3 goes on from there: with a firewall of your own and zones (chapter @planning-firewalls), and with alarms that reach a person (chapter @monitoring).
-
-### So that nobody curses
-
-- **One change at a time,** announced, with a way back. Never on a Friday.
-- **First observe, then block.** For two weeks, the Office rule from section @windows-workplaces only writes down what it would forbid. That is how you find the accounting software that nobody mentioned. If a setting cannot do that, try it out on a single computer first.
-- **What is done is what has been checked.** The third column in the tables is the actual list.
-- **Write down what you are *not* doing,** and have the management approve it. A risk that is accepted on purpose is fine (section @four-ways-to-treat-a-risk). One that only you know about becomes yours when it matters.
+This chapter makes that sheet, and what belongs to it: who may decide, whom you call, how work goes on without the IT, and a calendar so that it does not have to come to that. If you have not yet begun with the basics, chapter @first-week has the list for the first five days.
 
 ## One page for the boss to sign
 
-Jonas has a plan, but no assignment. At the first argument about a blocked program, somebody asks: "Who says so?" The answer has to be settled beforehand. For the Federal Office for Information Security (BSI), the responsibility is with the management. It adopts a **security policy** and names somebody who takes care of it and may report to it directly [6].
+At the beginning, a mail from the boss was enough as an assignment (section @a-list-by-benefit-per-hour). In an emergency it is not. At the first argument about a blocked program, somebody asks: "Who says so?" The answer has to be settled beforehand. For the Federal Office for Information Security (BSI), the responsibility is with the management. It adopts a **security policy** and names somebody who takes care of it and may report to it directly [1].
 
 In a small office, that fits on one page:
 
@@ -104,7 +64,7 @@ Nobody thinks well under pressure. So you decide today what applies on Monday, a
 
 There is one exception: if files are being encrypted right now and you cannot get a computer off the network fast enough, pull the power plug. Here time counts more than the traces.
 
-After that, you do *not* sign in to the affected computer with the account `localadmin`. The BSI advises against it too [1], because then this password would be lost as well.
+After that, you do *not* sign in to the affected computer with the account `localadmin`. The BSI advises against it too [2], because then this password would be lost as well.
 
 ### And then?
 
@@ -112,7 +72,7 @@ You get help for the cleanup. Choose the service provider for it on a quiet day 
 
 Four sentences apply to every cleanup, no matter who does it:
 
-1. **Set up from scratch, do not clean.** Nobody can be sure of having found everything. As a rule, the BSI advises a complete reinstallation [1].
+1. **Set up from scratch, do not clean.** Nobody can be sure of having found everything. As a rule, the BSI advises a complete reinstallation [2].
 2. **First know how somebody got in, and since when.** Otherwise they are back the following Monday, or the data you bring back brings them along.
 3. **All passwords count as known** that were used on affected computers. They are changed from a clean device.
 4. **Only data comes from the backup,** no programs.
@@ -130,7 +90,7 @@ Some reports are mandatory and have short deadlines. The clock runs from the mom
 | **Insurance** | If there is cyber insurance | according to the contract, often at once |
 | **Contract partners** | If their data is affected | according to the contract |
 
-Encryption by extortionists is a personal data breach too, even if nothing got out, because the data is no longer available. If you still lack details within the 72 hours, report what you know and hand in the rest later [2]. Give your reasons in writing if you do *not* report. The EU is negotiating a longer deadline and a higher threshold for the report. That has not been decided, and the 72 hours apply (chapter @data-protection).
+Encryption by extortionists is a personal data breach too, even if nothing got out, because the data is no longer available. If you still lack details within the 72 hours, report what you know and hand in the rest later [3]. Give your reasons in writing if you do *not* report. The EU is negotiating a longer deadline and a higher threshold for the report. That has not been decided, and the 72 hours apply (chapter @data-protection).
 
 Larger companies in certain sectors also have to report significant incidents to the BSI, and within 24 hours at that. It is best to clear up today, and not on the day of the incident, whether the office is one of them (section @nis-2-ten-points-and-a-signature).
 
@@ -138,11 +98,11 @@ Larger companies in certain sectors also have to report significant incidents to
 
 ### Reporting to the police
 
-The police forces of the German states and the federal police have **central contact points for cybercrime** (Zentrale Ansprechstellen Cybercrime, ZAC) for companies and institutions [3]. Call early. The specialists there also advise on which traces should be secured.
+The police forces of the German states and the federal police have **central contact points for cybercrime** (Zentrale Ansprechstellen Cybercrime, ZAC) for companies and institutions [4]. Call early. The specialists there also advise on which traces should be secured.
 
 ### Ransom
 
-The police explicitly advise against paying [4]. A payment guarantees neither the key nor the silence of the culprits, and it pays for the next attack. The management makes the decision, not the IT people, and it does so after consulting the police and legal advisers. Whoever has practiced a restore does not have to make it at all.
+The police explicitly advise against paying [5]. A payment guarantees neither the key nor the silence of the culprits, and it pays for the next attack. The management makes the decision, not the IT people, and it does so after consulting the police and legal advisers. Whoever has practiced a restore does not have to make it at all.
 
 ### Talking
 
@@ -166,7 +126,7 @@ Next message: tomorrow, 10 a.m., even if there is nothing new.
 
 ## The emergency card
 
-Nobody reads a 60-page manual on a Friday evening. One page, they do. It hangs, **printed out**, beside the network cabinet, and the people responsible have it at home, because a file on the encrypted server does not help. For all employees, the BSI offers a finished IT emergency card in which you only have to enter a phone number [5].
+Nobody reads a 60-page manual on a Friday evening. One page, they do. It hangs, **printed out**, beside the network cabinet, and the people responsible have it at home, because a file on the encrypted server does not help. For all employees, the BSI offers a finished IT emergency card in which you only have to enter a phone number [6].
 
 The card for Jonas and everybody who stands in for him looks like this:
 
@@ -237,21 +197,24 @@ Security comes from repetition, and repetition needs dates. That closes the cycl
 | | Update devices without automatic updates, look at `winget upgrade` | @workplaces |
 | **quarterly** | Take stock with nmap, compare with the last time | @nmap |
 | | Test file on one workplace: does the virus protection react? | @workplaces |
-| | Remove accounts of people who have left and old devices from the mailbox | @workplaces |
+| | Remove old devices from the mailbox, check the lists for everybody who left | @accounts-and-people |
 | | Sign in with the emergency account of the cloud, look at the list of administrators | @office-cloud |
 | | Compare the list of service providers with the outside accounts | @visitors-and-providers |
 | | Go through shares with the outside, guests and app consents | @office-cloud |
 | | Renew the folder for fallback operation | @emergency |
 | | Check deletion periods: how old is the oldest entry? | @data-protection |
-| **every six months** | Test the callback rule, look at SPF and DMARC | @workplaces |
-| | Go through accounts outside the house: contract, second factor, way back | @workplaces |
+| **every six months** | Test the callback rule, look at SPF and DMARC | @office-email |
+| | Go through accounts outside the house: contract, second factor, way back | @accounts-and-people |
 | | Measure the guest network and the router from inside and outside | @wifi |
 | | Bring back a whole project folder, time it | @office-backup |
 | **yearly** | Rate the list of risks again, with the management | @risks |
-| | Review the signed page, check rights after changes of tasks | @emergency, @workplaces |
-| | Review the record of processing activities | @data-protection |
+| | Review the signed page, check rights after changes of tasks | @emergency, @accounts-and-people |
+| | Review the record of processing activities and the information sheet | @data-protection |
+| | Close finished projects, delete what has expired in the archive | @accounts-and-people |
+| | Get at the three most important folders from another computer, as if the server were gone | @office-backup |
 | | Play through an incident at the table, renew the emergency card | @emergency |
-| | Replace devices without future updates | @workplaces |
+| | Go through the column "End of support": update, replace or isolate | @workplaces |
+| | Clear the shelf of old devices, compare the certificates with the list | @accounts-and-people |
 | | Count keys, check the alarm in the network cabinet and the smoke detectors | @visitors-and-providers |
 | | Pull the plug of the UPS, check the battery | @emergency |
 
@@ -276,7 +239,7 @@ This exercise does not need a computer. One person leads and reads aloud.
 
 **Part D: A day without the server (45 minutes).** Fill in the table from section @working-while-the-it-is-down for the five most important services of your organization. Then really try out one substitute, best of all the call forwarding.
 
-**Part E: The calendar (20 minutes).** If there is not much in place yet, enter the week from section @where-to-start. Then carry over the table from section @the-office-calendar. Cross out what does not fit, and give your reasons.
+**Part E: The calendar (20 minutes).** Carry over the table from section @the-office-calendar. Cross out what does not fit, and give your reasons.
 
 <details>
 <summary>Hints</summary>
@@ -303,7 +266,6 @@ There is no perfect solution. The exercise was good if part B did not stay empty
 
 ## Summary
 
-- In a network that has grown over the years, you begin with a restore, a second factor and updates.
 - In an emergency, first write down, then disconnect, then call. Only what cannot be disconnected is switched off.
 - Affected computers are set up from scratch, and until then the last good copy stays in the cabinet.
 - Deadlines for reports run from the moment you know, on weekends too.
@@ -313,7 +275,7 @@ There is no perfect solution. The exercise was good if part B did not stay empty
 
 ### Review questions
 
-1. Why is there not a single firewall rule in the first week?
+1. Why does the signed page say that Jonas may block devices at once?
 2. Mira sees the ransom note. Why should she not switch the computer off?
 3. On Monday at 9 a.m., you discover that customer data got out on Friday. From when do the 72 hours run?
 4. Why is it not enough to clean an infected computer with the virus protection?
@@ -322,7 +284,7 @@ There is no perfect solution. The exercise was good if part B did not stay empty
 <details>
 <summary>Answers</summary>
 
-1. A rule may prevent an incident. A backup that has been tested and a second factor make sure that the office survives it, and they cost less time.
+1. In an emergency there is no time to look for somebody who permits it. If it is settled beforehand, he loses no minutes and nobody can blame him afterwards.
 2. The content of the memory is lost, and important traces with it. Disconnected from the network, the computer does no further damage in the office.
 3. From Monday, 9 a.m., because that is when the breach became known. They end on Thursday at 9 a.m.
 4. It finds only what is known. Additional accounts, changed settings or unknown back doors may be left behind.
@@ -342,9 +304,9 @@ With this, the second part of this book is at an end, and for many offices that 
 
 ## Sources {-}
 
-1. BSI: Ich habe einen Vorfall, Checkliste Technik (I have an incident, checklist for IT staff, in German), retrieved on December 25, 2026, <https://www.bsi.bund.de/DE/IT-Sicherheitsvorfall/Unternehmen/Ich-habe-einen-IT-Sicherheitsvorfall-Checkliste-Technik/ich-habe-einen-it-sicherheitsvorfall-checkliste-technik_node.html>
-2. European Data Protection Board: data protection guide for small business, Data breaches, <https://edpb.europa.eu/sme-data-protection-guide/data-breaches_en>
-3. Central contact points for cybercrime of the police forces (in German), <https://www.allianz-fuer-cybersicherheit.de/ACS/ZACs>
-4. Police of North Rhine-Westphalia: Informationsblatt Ransomware (information sheet on ransomware, in German), 2022, <https://polizei.nrw>
-5. BSI: IT-Notfallkarte "Verhalten bei IT-Notfällen" (IT emergency card, in German), <https://www.bsi.bund.de/dok/13035678>
-6. BSI: IT-Grundschutz-Kompendium, 2023 edition, module ISMS.1 Sicherheitsmanagement (security management, in German), requirements A1, A3 and A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+1. BSI: IT-Grundschutz-Kompendium, 2023 edition, module ISMS.1 Sicherheitsmanagement (security management, in German), requirements A1, A3 and A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
+2. BSI: Ich habe einen Vorfall, Checkliste Technik (I have an incident, checklist for IT staff, in German), retrieved on December 25, 2026, <https://www.bsi.bund.de/DE/IT-Sicherheitsvorfall/Unternehmen/Ich-habe-einen-IT-Sicherheitsvorfall-Checkliste-Technik/ich-habe-einen-it-sicherheitsvorfall-checkliste-technik_node.html>
+3. European Data Protection Board: data protection guide for small business, Data breaches, <https://edpb.europa.eu/sme-data-protection-guide/data-breaches_en>
+4. Central contact points for cybercrime of the police forces (in German), <https://www.allianz-fuer-cybersicherheit.de/ACS/ZACs>
+5. Police of North Rhine-Westphalia: Informationsblatt Ransomware (information sheet on ransomware, in German), 2022, <https://polizei.nrw>
+6. BSI: IT-Notfallkarte "Verhalten bei IT-Notfällen" (IT emergency card, in German), <https://www.bsi.bund.de/dok/13035678>

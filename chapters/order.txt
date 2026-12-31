@@ -2,14 +2,16 @@
 nothing-to-steal
 one-password
 urgent-mail
+photos-gone
 your-computer
 your-phone
 pinboard
-photos-gone
 what-others-know
+helping-others
 it-happened
 
 # Part II: The Small Office | Teil II: Das kleine Büro
+first-week
 risks
 permission
 data-protection
@@ -20,6 +22,8 @@ nmap
 wifi
 host-firewalls
 workplaces
+office-email
+accounts-and-people
 visitors-and-providers
 office-backup
 office-cloud
@@ -27,6 +31,7 @@ emergency
 
 # Part III: Networks and Servers | Teil III: Netze und Server
 requirements
+one-analysis
 lab
 keys-and-certificates
 traffic-analysis
@@ -38,15 +43,15 @@ university-network
 hardening-servers
 confining-services
 own-scripts
-ai-agents
-kubernetes
-rented-servers
 server-backup
 central-login
 monitoring
 vulnerabilities
+rented-servers
+kubernetes
 owasp
 untrusted-input
+ai-agents
 web-proxy
 online-shop
 simulating-attacks

@@ -1,6 +1,7 @@
 # Proves: the domain with Samba, password rules, Protected Users, joining with an account that can
 #   do nothing else, who may log in where, the back door with SSH keys and how it is closed, the
-#   emergency account, the backup, both messages in the log.
+#   emergency account, the backup, both messages in the log, an old ticket after each change of the
+#   krbtgt key, the restore on a new domain controller and joining again.
 # Not covered: Windows, LAPS, Entra ID, Proxmox VE, a restart, loginctl.
 
 domain=ad.lab.example
@@ -158,7 +159,49 @@ sleep 2
 fails "a change by root on accounts itself is not" on accounts grep -i 'Group Change.*Domain Admins.*jonas-adm' $log
 
 echo "--- When the login itself fails"
+block 'dns_lookup_kdc' | put accounts /etc/krb5.conf
+old_ticket() {  # old_ticket MACHINE FILE: asks with this ticket for a service that is new every time
+    local service=$RANDOM$RANDOM
+    on "$1" samba-tool spn add "probe$service/x" mira > /dev/null
+    on "$1" env KRB5CCNAME="/root/$2" kvno "probe$service/x"
+}
+ticket() { on accounts sh -c "echo $password | KRB5CCNAME=/root/$1 kinit mira > /dev/null"; }
+new_key() { run "$1" "$(typed 'setpassword krbtgt --random-password')"; }
+ticket first
+works "a ticket works" old_ticket accounts first
+has "the key of krbtgt changes" "$(block 'setpassword krbtgt --random-password' | tail -1)" new_key accounts
+new_key accounts > /dev/null 2>&1
+works "after two changes the old ticket still works" old_ticket accounts first
+new_key accounts > /dev/null 2>&1
+fails "after three it does not" old_ticket accounts first
+ticket second
+works "a new ticket does" old_ticket accounts second
+
 has "the backup" 'Backup succeeded' run accounts "$(typed 'samba-tool domain backup offline')"
 on accounts pkill -x samba
 is "the emergency account works without accounts" yes login admin rescue "$envelope"
 is "mira does not" no login office mira
+
+echo "--- A new domain controller"
+on accounts ip link set ens18 down
+machine accounts2 vmbr10 10.10.10.5/24
+on accounts sh -c 'cat /srv/domain/*.tar.bz2' | put accounts2 /root/samba-backup-DATE.tar.bz2
+on accounts cat /root/second | put accounts2 /root/second
+printf '10.10.10.5  accounts2.%s  accounts2\n127.0.0.1 localhost\n' $domain | put accounts2 /etc/hosts
+on accounts cat /etc/resolv.conf | put accounts2 /etc/resolv.conf
+on accounts2 rm -f /etc/samba/smb.conf
+works "the restore as printed" run accounts2 "set -e; $(typed 'samba-tool domain backup restore')"
+background accounts2 samba --foreground --no-process-group
+wait_for 60 on accounts2 nc -z 10.10.10.5 389
+works "the name server knows the new one" \
+    wait_for 60 on accounts2 sh -c 'host -t SRV _ldap._tcp.ad.lab.example | grep accounts2'
+works "after the restore a ticket from the backup still works" old_ticket accounts2 second
+new_key accounts2 > /dev/null 2>&1
+fails "after one more change it does not" old_ticket accounts2 second
+has "the accounts are there" jonas-adm on accounts2 samba-tool user list
+works "the entry of office is deleted" on accounts2 samba-tool computer delete office
+on office pkill -x winbindd
+has "office joins again" "Joined 'OFFICE'" join office joiner
+background office winbindd --foreground --no-process-group
+wait_for 20 on office wbinfo -p
+has "and trusts the new one" 'succeeded' on office wbinfo -t

@@ -45,12 +45,15 @@ is "now it is open" open try guest 10.10.30.10 443
 echo "--- Limit for connections"
 block 'set guessers {' | nft_add table arrival
 block 'ip saddr @guessers drop' | nft_add last arrival
-block 'add @attempts { ip saddr limit rate over 5/minute }' | nft_add first input
+block 'add @attempts { ip saddr limit rate over 5/minute }' | nft_add last forward
+block 'iifname $outside tcp dport { 80, 443 } dnat ip to $web' setting-up-pf | sed 's/{ 80, 443 }/2222/' | nft_add table forward
+block 'iifname $outside ct status dnat accept' setting-up-pf | nft_add last forward
+listen web 2222
 nft_rules "the rule set with the limit"
 is "the sixth attempt is refused, and all after it" "open open open open open closed closed closed" \
-    sh -c 'cat | xargs' < <(for i in 1 2 3 4 5 6 7 8; do try admin 10.10.10.1 22; done)
-is "the address can't reach web either" closed try admin 10.10.30.10 22
-has "it is on the list for a day" '10.10.10.10 (timeout 1d )?expires 23h' on fw nft list set inet fw guessers
+    sh -c 'cat | xargs' < <(for i in 1 2 3 4 5 6 7 8; do try internet 198.51.100.2 2222; done)
+has "it is on the list for a day" '198.51.100.1 (timeout 1d )?expires 23h' on fw nft list set inet fw guessers
+is "admin is not affected" open try admin 10.10.30.10 22
 
 echo "--- Back"
 on fw nft flush set inet fw guessers

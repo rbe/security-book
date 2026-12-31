@@ -1,6 +1,6 @@
 # Proves: VLANs, the flat network against the zones, what an institute can and cannot decide in its
-#   anchor, the script for expired rules, the trap in the guest rules, the pair of firewalls with a
-#   running transfer.
+#   anchor, the block to the core at the firewall's own address, the script for expired rules, the pair
+#   of firewalls with a running transfer.
 # Not covered: 802.1X and RADIUS, addresses by group in the VPN, real switches and access points.
 
 start_fw
@@ -45,10 +45,20 @@ is "rule 11: proxy to database" open port 150 10.20.160.10 5432
 is "rule 11: nothing else" filtered port 150 10.20.160.10 22
 is "rule 12 and P1: computer science to the measuring computer" open port 140 10.20.130.10 443
 is "P1 covers only this port" filtered port 140 10.20.130.10 22
+is "rule 12: physics may ask, computer science allows port 22" open port 130 10.20.140.10 22
 is "VPN of staff: physics does not allow it" filtered port 200 10.20.130.10 443
 is "VPN of staff: computer science allows port 22" open port 200 10.20.140.10 22
 is "administration never reaches the labs" filtered port 110 10.20.140.10 22
 is "rule 13: technical administration" open port 190 10.20.130.10 22
+
+echo "--- The core and the firewall's own address"
+ping_gateway() { on clients ping -V 110 -c 1 -w 3 10.20.110.1; }
+ping_rule='pass in quick on vlan110 inet proto icmp to vlan110 icmp-type echoreq'
+{ cat campus.conf; echo "${ping_rule/ quick/}"; } | rules "a rule for ping at the end"
+fails "it has no effect" ping_gateway
+awk -v rule="$ping_rule" '/^block in log quick on \$users/ { print rule } { print }' campus.conf | rules "the rule before the block"
+works "now the gateway answers" ping_gateway
+rules "the rule set as printed, again" < campus.conf
 
 echo "--- Exercise, part D: physics wants to let everybody in"
 echo 'pass out quick inet from any to any' | put fw /etc/pf.institute.physics

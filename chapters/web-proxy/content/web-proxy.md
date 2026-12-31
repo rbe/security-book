@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @lab, @keys-and-certificates, @confining-services, @owasp and @untrusted-input. On the Proxmox host, you need another 4 GB of memory and 20 GB of space.
 
-> **Tested with:** All parts ran together in December 2026 on a test machine with Debian 13, not in the lab on Proxmox: nginx 1.26, OAuth2 Proxy 7.15.6, Dex 2.46.1, Coraza with CRS 4.25.3, ClamAV 1.4.6, Squid 6.13 and c-icap 0.5.10. The browser was `curl`. OAuth2 Proxy ran as a program of the same version that we compiled ourselves, in an image of its own. ClamAV knew only the detection rule from this chapter, because the test machine could not download the large database. We did not try out the second factor, a login through Microsoft or Google, and Keycloak. The section about opening TLS is not legal advice and has not been reviewed by a lawyer.
+> **Tested with:** All parts ran together in December 2026 on a test machine with Debian 13, not in the lab on Proxmox: nginx 1.26, OAuth2 Proxy 7.15.6, Dex 2.46.1, Coraza with CRS 4.25.3, ClamAV 1.4.6, Squid 6.13 and c-icap 0.5.10. The browser was `curl`. For the lines from step 5, we checked with `curl` that they arrive, with a small program in place of OAuth2 Proxy, but not what a real browser does with them. OAuth2 Proxy was the program from the project's release page, in an image we built ourselves, not the ready-made image from `quay.io`. ClamAV knew only the detection rule from this chapter, because the test machine could not download the large database. We did not try out the second factor, a login through Microsoft or Google, and Keycloak. The section about opening TLS is not legal advice and has not been reviewed by a lawyer.
 
 ## A program nobody maintains any more
 
@@ -52,7 +52,7 @@ On the new machine:
 
 ```console {on="proxy, Debian 13"}
 proxy# apt update
-proxy# apt install apache2-utils clamav-daemon clamdscan \
+proxy# apt install clamav-daemon clamdscan \
     squid-openssl c-icap libc-icap-mod-virus-scan
 proxy# systemctl disable --now squid c-icap
 proxy$ podman pull ghcr.io/coreruleset/coraza-crs:4.25-caddy-alpine-lts
@@ -72,10 +72,9 @@ Begin in the matrix, as always:
 | 17 | LAN | `proxy` | TCP 3128 | Checked way to the internet |
 | 18 | `admin` | `proxy` | SSH | Administration |
 
-In `/etc/pf.conf` on `fw`, they go before `pass out inet`. If you already have the macro `admin` from chapter @monitoring, leave out the first line:
+In `/etc/pf.conf` on `fw`, they go before `pass out inet`. The macro `admin` is already there from chapter @setting-up-pf:
 
 ```text {on="fw, OpenBSD 8.0, pf"}
-admin = "10.10.10.10"
 proxy = "10.10.30.20"
 
 # --- To the web proxy ---
@@ -107,7 +106,7 @@ openssl x509 -req -in proxy.csr -CA ca.pem -CAkey ca.key -CAcreateserial \
 
 Copy `ca.pem` to `office` and import it in Firefox under "View Certificates", "Authorities".
 
-### Step 4: The headers
+### Step 4: The headers for the application
 
 This file is the most important part of the whole setup. Create it as `/etc/nginx/lab/headers.conf`:
 
@@ -123,7 +122,45 @@ proxy_set_header X-User            $user;
 
 `X-Forwarded-For` gives the application the visitor's address, because the application itself now sees only the proxy. `X-User` gives the name from the login.
 
-### Step 5: The proxy
+### Step 5: What the proxy adds to the answers
+
+The other direction counts too. The browser protects its user only if the server asks for it, and a program from 2014 does not ask. The proxy can add the missing lines to every answer, without touching the application. Create `/etc/nginx/lab/answers.conf`:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/lab/answers.conf"}
+# Added to every answer, with "always" also to error pages.
+add_header Strict-Transport-Security "max-age=86400" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Content-Security-Policy "frame-ancestors 'self'" always;
+add_header Content-Security-Policy-Report-Only "default-src 'self'" always;
+# If the application sends this line too, only ours remains.
+proxy_hide_header X-Content-Type-Options;
+# The session cookie of the application. Put its name here.
+proxy_cookie_flags session secure httponly samesite=lax;
+```
+
+Each line closes one gap:
+
+| Line | What the browser does |
+|---|---|
+| `Strict-Transport-Security` | calls this name only over HTTPS from now on, even if somebody types or links `http://` |
+| `X-Content-Type-Options` | does not guess what kind of file it has received. An uploaded text does not become a program |
+| `frame-ancestors 'self'` | shows the application only inside its own pages, which stops clickjacking |
+| `...-Report-Only` | reports in its console what a strict Content Security Policy would block, and blocks nothing |
+| `proxy_cookie_flags` | sends the session cookie only encrypted, hides it from program code and leaves it out of most requests from foreign pages |
+
+You know the last three from chapter @untrusted-input. The first is called **HSTS** (HTTP Strict Transport Security). Without it, the very first request may go out unencrypted, and somebody in the same Wi-Fi can answer it instead of your server. With it, the browser remembers the instruction for as many seconds as `max-age` says, here one day. During this time, it also offers no button for getting past a certificate warning [2].
+
+> **Careful:** You cannot take HSTS back from the outside. If your certificate expires, everybody who was there before is locked out until it is renewed. So begin with one day. When renewing the certificate has worked by itself a few times, raise the value to one year (`31536000`). Add `includeSubDomains` only if really every name below this one speaks HTTPS.
+
+Introduce the other lines with care as well:
+
+- **The full Content Security Policy** first runs only as `Report-Only`. Old applications often have program code in the middle of the page, and a strict policy would stop it. Use every function once and read the browser's console. When only expected reports are left, move the rules into the real line, next to `frame-ancestors`.
+- **`httponly`** breaks an application whose own program code reads the cookie. Then leave out this one word and keep the other two.
+- **The Juice Shop gains nothing from the last line.** Its cookie `token` is set by program code in the browser and never passes the proxy as an answer. A proxy can only change what goes through it.
+
+nginx takes `add_header` over from the level above only if there is not a single such line further down [3]. So write no `add_header` into a `location` block, or include the file there again.
+
+### Step 6: The proxy
 
 The file `/etc/nginx/conf.d/shop.conf`:
 
@@ -140,6 +177,7 @@ server {
     client_max_body_size 10m;
 
     include lab/headers.conf;
+    include lab/answers.conf;
     auth_request /oauth2/auth;
     auth_request_set $user $upstream_http_x_auth_request_email;
     error_page 401 = @login;
@@ -197,6 +235,7 @@ server {
     server_name login.lab.example;
     ssl_certificate     /etc/nginx/lab/proxy.pem;
     ssl_certificate_key /etc/nginx/lab/proxy.key;
+    include lab/answers.conf;
     location / {
         limit_req zone=login burst=5 nodelay;
         proxy_set_header Host $host;
@@ -207,9 +246,9 @@ server {
 
 Behind `127.0.0.1` are the four helpers that are added in the next sections: OAuth2 Proxy (4180), Dex (5556), the web application firewall (8080) and the intake for files (8090). Check with `nginx -t` and start with `systemctl enable --now nginx`.
 
-> **The trap with the headers:** nginx takes `proxy_set_header` over from the level above only if there is *not a single* such line further down [2]. If you write even one line of your own into a `location` block, all the others are gone there. We tried it out. Mira was signed in, sent the line `X-User: boss@lab.example` along herself, and the application greeted her as the boss. That is why the lines are in a file that every block with lines of its own includes once more.
+> **The trap with the headers:** nginx takes `proxy_set_header` over from the level above only if there is *not a single* such line further down [4]. If you write even one line of your own into a `location` block, all the others are gone there. We tried it out. Mira was signed in, sent the line `X-User: boss@lab.example` along herself, and the application greeted her as the boss. That is why the lines are in a file that every block with lines of its own includes once more.
 
-### Step 6: Closing the way past
+### Step 7: Closing the way past
 
 So far, the whole LAN still reaches the Juice Shop directly on port 3000. So on `web`, `/etc/nftables.conf` gets the ruleset from section @the-host-firewall-on-servers. After the line for SSH, you add:
 
@@ -233,7 +272,7 @@ A real employee notices nothing of this. A program that tries a million password
 - **Count by the address of the connection,** never by `X-Forwarded-For`. The visitor writes this line themselves. In our experiment, a script with invented addresses got past a limit set up like that entirely. With the setting above, the invented line made no difference.
 - **There are often many people behind one address,** a whole office or a mobile network. Set the limit for normal pages generously, and only the one for the login tightly. Usually only the application or the central login can count per account.
 - **Respond with 429.** By default, nginx says 503, that is, "overloaded", and somebody looks for the fault at the wrong end.
-- **Measure first.** With `limit_req_dry_run on`, nginx counts along but rejects nothing [3]. After a week, you know whom your limit would have hit.
+- **Measure first.** With `limit_req_dry_run on`, nginx counts along but rejects nothing [5]. After a week, you know whom your limit would have hit.
 
 ## Putting the login in front
 
@@ -245,7 +284,7 @@ Two names are constantly mixed up here:
 | Result | access token | an ID token as well |
 | Example | A calendar app reads Mira's appointments | Mira signs in to the time tracking with her office account |
 
-**OpenID Connect** builds on OAuth [4]. For our purpose you need it: the proxy wants to know *who* is coming. This is how it goes:
+**OpenID Connect** builds on OAuth [6]. For our purpose you need it: the proxy wants to know *who* is coming. This is how it goes:
 
 1. Mira opens the time tracking. The proxy does not know her and sends the browser to the central login (identity provider).
 2. There she enters her password and second factor. Neither the proxy nor the old application sees the password.
@@ -256,7 +295,7 @@ This gives even a program from 2014 a second factor. And when somebody leaves th
 
 ### In the lab: Dex and OAuth2 Proxy
 
-The matching nginx module belongs to the commercial edition [5]. With the free one, nginx asks a helper program through `auth_request`, here **OAuth2 Proxy**. The central login is played by **Dex**, a small program that issues ID tokens. It cannot do a second factor itself. In the office, Microsoft Entra ID, Google or a service of your own such as Keycloak is in this place.
+The matching nginx module belongs to the commercial edition [7]. With the free one, nginx asks a helper program through `auth_request`, here **OAuth2 Proxy**. The central login is played by **Dex**, a small program that issues ID tokens. It cannot do a second factor itself. In the office, Microsoft Entra ID, Google or a service of your own such as Keycloak is in this place.
 
 As a normal user on `proxy`, create the file `dex.yaml`:
 
@@ -332,7 +371,7 @@ With `--network=host`, OAuth2 Proxy uses the computer's network, because it has 
 
 Some lines deserve a second look. `redirectURIs` gives the return address in full. Wildcards are forbidden in this place, otherwise the one-time code ends up with somebody else [1]. `code_challenge_method` switches on **PKCE** (Proof Key for Code Exchange): only whoever began the login can redeem the code. And `trusted_proxy_ips` tells OAuth2 Proxy whose headers it may believe. Without this line, it believes everybody.
 
-OAuth2 Proxy itself showed in 2026 how important this is. With certain settings, it believed the header `X-Forwarded-Uri` from a visitor and let them onto protected pages without a login (CVE-2026-40575, severity 9.1, fixed in 7.15.2) [6]. So the doorkeeper needs updates too, and before all the others.
+OAuth2 Proxy itself showed in 2026 how important this is. With certain settings, it believed the header `X-Forwarded-Uri` from a visitor and let them onto protected pages without a login (CVE-2026-40575, severity 9.1, fixed in 7.15.2) [8]. So the doorkeeper needs updates too, and before all the others.
 
 ### What the login does not solve
 
@@ -340,7 +379,7 @@ The proxy now knows *who* is there. It does not know whether Mira may see basket
 
 ## Detecting attack patterns
 
-pf decides by address and port. Port 443 is open, and with that its work is done. A **web application firewall** (WAF) reads the request itself. It consists of two parts: an engine that takes requests apart, and a ruleset that describes attacks. The widely used free ruleset is the **CRS** (Core Rule Set) by OWASP. For new installations, the project recommends the engine Coraza [7]. Both are available ready-made as a container:
+pf decides by address and port. Port 443 is open, and with that its work is done. A **web application firewall** (WAF) reads the request itself. It consists of two parts: an engine that takes requests apart, and a ruleset that describes attacks. The widely used free ruleset is the **CRS** (Core Rule Set) by OWASP. For new installations, the project recommends the engine Coraza [9]. Both are available ready-made as a container:
 
 ```sh {on="proxy, Debian 13, Coraza"}
 mkdir -p exceptions
@@ -374,11 +413,11 @@ The last row is the scene from chapter @owasp. The number is valid, only the per
 3. Switch on **blocking**: delete the container and start it again without the line `CORAZA_RULE_ENGINE`.
 4. **Stricter levels** (paranoia level) only if somebody has time for the false alarms.
 
-A WAF is worthwhile in front of an application that you cannot change, and to bridge the time until an update is there (virtual patching). Give this bridge an expiry date, like every exception from chapter @vulnerabilities. It can be bypassed too: researchers found 1,207 ways past five widely used products, because WAF and application read the same request differently [8]. So its rules need updates like any program. And its log contains what people type. It falls under the rules from chapter @data-protection.
+A WAF is worthwhile in front of an application that you cannot change, and to bridge the time until an update is there (virtual patching). Give this bridge an expiry date, like every exception from chapter @vulnerabilities. It can be bypassed too: researchers found 1,207 ways past five widely used products, because WAF and application read the same request differently [10]. So its rules need updates like any program. And its log contains what people type. It falls under the rules from chapter @data-protection.
 
 ## Checking files from strangers
 
-Job applications, receipts, building plans: many applications accept files. IT-Grundschutz demands a check for malware for published files and a maximum size for uploads (APP.3.2.A3) [9]. First you should know what a virus scanner can do. We put a harmless test file with a detection rule of its own into four kinds of packaging:
+Job applications, receipts, building plans: many applications accept files. IT-Grundschutz demands a check for malware for published files and a maximum size for uploads (APP.3.2.A3) [11]. First you should know what a virus scanner can do. We put a harmless test file with a detection rule of its own into four kinds of packaging:
 
 | File | ClamAV, default | with the two lines below |
 |---|---|---|
@@ -515,15 +554,15 @@ If it is to see more, it has to open the encryption (**TLS inspection**). Toward
 | | Programs with a built-in certificate break off, and somebody has to maintain exceptions |
 | | The browser no longer sees the real certificate. The proxy must check it in its place |
 
-IT-Grundschutz recommends temporary decryption all the same, with the addition that the legal conditions must be observed (NET.3.2.A21) [9]. It is aimed at organizations with an IT department of their own. For the planning office, we advise against it: up-to-date antivirus on every computer and a DNS filter as in section @from-the-lab-to-the-real-line achieve more there and do less harm. Whoever decides in favor should have the skills and the right to do it.
+IT-Grundschutz recommends temporary decryption all the same, with the addition that the legal conditions must be observed (NET.3.2.A21) [11]. It is aimed at organizations with an IT department of their own. For the planning office, we advise against it: up-to-date antivirus on every computer and a DNS filter as in section @from-the-lab-to-the-real-line achieve more there and do less harm. Whoever decides in favor should have the skills and the right to do it.
 
 ### What must be settled beforehand
 
 The proxy reads along with what people do: searches, messages, doctor's appointments. This is a deep intrusion, and "security" alone does not justify it.
 
-- **Works council.** If there is one, it has a say. This applies to every technical device that can monitor behavior or performance (Section 87(1) No. 6 BetrVG, the Works Constitution Act) [10].
+- **Works council.** If there is one, it has a say. This applies to every technical device that can monitor behavior or performance (Section 87(1) No. 6 BetrVG, the Works Constitution Act) [12].
 - **Say it openly.** Everybody knows beforehand, in writing, what is opened, what is not, what is stored, for how long and who may look at it. It cannot be done in secret.
-- **Settle private use.** For a long time, the view was: if the office allows private browsing, it is bound by the secrecy of telecommunications. The Federal Network Agency and several data protection authorities now see this differently, but it has not been settled conclusively [11, 12]. The GDPR applies in any case.
+- **Settle private use.** For a long time, the view was: if the office allows private browsing, it is bound by the secrecy of telecommunications. The Federal Network Agency and several data protection authorities now see this differently, but it has not been settled conclusively [13, 14]. The GDPR applies in any case.
 - **Impact assessment.** With chapter @data-protection, check whether a DPIA is necessary. If all employees are monitored, there is much to be said for one.
 - **Exceptions.** Banks, health insurers, doctors, works council, trade union and lawyers stay closed.
 
@@ -562,7 +601,7 @@ ssl_bump splice private
 ssl_bump bump all
 ```
 
-The three lines with `ssl_bump` decide everything [13]. `peek` only looks at which server the browser means. `splice` passes the connection through unopened, `bump` opens it.
+The three lines with `ssl_bump` decide everything [15]. `peek` only looks at which server the browser means. `splice` passes the connection through unopened, `bump` opens it.
 
 The rest sends every answer to the virus scanner and lets only the office in:
 
@@ -602,9 +641,9 @@ And one more thing belongs to it: with rule 23 from chapter @setting-up-pf, ever
 
 ## Exercise: Measure first, then believe
 
-Beforehand, create a snapshot of `web` and `fw`. Carry out steps 1 to 6 and the sections after them in order. Measure after every part. The browser runs on `office`, the other commands on `admin`.
+Beforehand, create a snapshot of `web` and `fw`. Carry out steps 1 to 7 and the sections after them in order. Measure after every part. The browser runs on `office`, the other commands on `admin`.
 
-**Part A: The way past (30 minutes).** Before step 6, open the Juice Shop directly and through the proxy. Afterwards, do it again. Beforehand, write down what nmap will show for port 3000 from `admin` and from `guest`.
+**Part A: The way past and the answers (40 minutes).** Before step 7, open the Juice Shop directly and through the proxy. Afterwards, do it again. Beforehand, write down what nmap will show for port 3000 from `admin` and from `guest`. When the login works, sign in on `office` and look at the header lines of a page of the shop, in the developer tools under "Network". Which ones come from the Juice Shop, and which from the proxy? What does the console report about the Content Security Policy?
 
 **Part B: The login (60 minutes).** Open `https://shop.lab.example` in the browser and sign in as Mira. In the developer tools, look at the cookie `__Host-login`. Which marks from chapter @untrusted-input does it carry? Then open `https://shop.lab.example/receipts/`. Copy the cookie to `admin` and try to be the boss:
 
@@ -638,7 +677,7 @@ Who issued which certificate? At the end, shut `proxy` down and return to the sn
 <details>
 <summary>Hints</summary>
 
-**Part A:** Before step 6, port 3000 responds directly, and all the effort with the proxy would be for nothing. After it, the port is `filtered` from everywhere except from `proxy`.
+**Part A:** Before step 7, port 3000 responds directly, and all the effort with the proxy would be for nothing. After it, the port is `filtered` from everywhere except from `proxy`. To tell the header lines apart, compare them with the direct answer in section [What you can do without the source code](#what-you-can-do-without-the-source-code). `X-Frame-Options` comes from the Juice Shop, the four lines from step 5 come from the proxy.
 
 **Part B:** The cookie carries `Secure`, `HttpOnly` and `SameSite=Lax`, and the name begins with `__Host-`. The intake responds with `Logged in as: mira@lab.example`, even if you send the boss along.
 
@@ -656,6 +695,7 @@ Who issued which certificate? At the end, shut `proxy` down and return to the sn
 |---|---|
 | Port 3000 on `web`, from `admin` and `guest` | `filtered` |
 | Shop without a cookie | 302 to the login |
+| header lines of any answer | HSTS, `nosniff`, `frame-ancestors` and the policy as `Report-Only`, each of them once |
 | forged line `X-User` | your own name |
 | 20 requests at once to `/receipts/` | some of them 429 |
 | the same with an invented `X-Forwarded-For` | the same |
@@ -667,6 +707,7 @@ Who issued which certificate? At the end, shut `proxy` down and return to the sn
 
 - A web proxy protects an application only if there is no way past it.
 - The proxy itself sets the headers that the application believes, in every block.
+- It also adds to the answers what the browser needs for protection: HSTS, `nosniff`, `frame-ancestors` and flags for the cookie.
 - Counting is by the address of the connection. The limit for the login is tight, for pages wide.
 - OpenID Connect says who somebody is. The application still checks whether they are allowed to do something.
 - A WAF recognizes patterns. First watch, then exceptions, then block.
@@ -680,6 +721,7 @@ Who issued which certificate? At the end, shut `proxy` down and return to the sn
 3. For a year, the WAF has not reported a single attack. Name two explanations.
 4. Through the proxy, Mira sees Jonas's time sheets. Which of the four stations failed?
 5. The boss wants to open the outgoing traffic, "just for security, nobody needs to know". What do you answer?
+6. Jonas sets `max-age` to one year on the first day. A week later the certificate expires. What do the visitors see, and what would have been different without HSTS?
 
 <details>
 <summary>Answers</summary>
@@ -689,12 +731,13 @@ Who issued which certificate? At the end, shut `proxy` down and return to the sn
 3. They all go past it, it is still set to watching, or nobody reads the log.
 4. None. The request is valid, and Mira is signed in. The application does not check whom the sheets belong to.
 5. That it cannot be done in secret: everybody must know beforehand, a works council has a say, and an impact assessment must be considered. Then the question of what the antivirus on the computers does not already do.
+6. An error page without a way past it, until the certificate is renewed. Without HSTS, they could have clicked the warning away, which is no good solution either. So first make the renewal reliable, then raise the value.
 
 </details>
 
 ### New terms
 
-rate limiting, OpenID Connect, PKCE, Core Rule Set, forward proxy, TLS inspection, ICAP. Short explanations are in the glossary (chapter @glossary).
+HTTP Strict Transport Security, rate limiting, OpenID Connect, PKCE, Core Rule Set, forward proxy, TLS inspection, ICAP. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -703,15 +746,17 @@ The doorkeeper is in place, and the application behind it is still the same. Who
 ## Sources {-}
 
 1. IETF: RFC 9700, Best Current Practice for OAuth 2.0 Security, sections 2.1 and 4.13, <https://rfc-editor.org/rfc/rfc9700.html>
-2. nginx: Module ngx_http_proxy_module, <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
-3. nginx: Module ngx_http_limit_req_module, <https://nginx.org/r/limit_req>
-4. OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>
-5. nginx: Module ngx_http_oidc_module, <https://nginx.org/en/docs/http/ngx_http_oidc_module.html>
-6. OSV: CVE-2026-40575, <https://osv.dev/vulnerability/CVE-2026-40575>
-7. OWASP CRS: Migrating CRS 3 to 4, Part 7: Engines, May 11, 2026, <https://coreruleset.org/20260511/migrating-crs-3-to-4-part-7-engines/>
-8. WAFFLED: Exploiting Parsing Discrepancies to Bypass Web Application Firewalls, 2025 (abstract), <https://arxiv.org/abs/2503.10846v1>
-9. BSI: IT-Grundschutz-Kompendium, Edition 2023, modules APP.3.2 and NET.3.2, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4> (in German)
-10. Section 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html> (in German)
-11. UIMC: Privatnutzung, report on the guidance paper of the Federal Network Agency, October 28, 2025, <https://www.uimc.de/privatnutzung-bnetzag/> (private use at work, in German)
-12. de lege data: report on the 2024 annual report of the data protection authority of North Rhine-Westphalia, July 2024, <https://www.delegedata.de/2024/07/endlich-keine-anwendbarkeit-des-fernmeldegeheimnisses-fuer-arbeitgeber-bei-erlaubter-geduldeter-privater-nutzung-von-betrieblichen-e-mail-oder-internetdiensten-datenschutzbehoerde-nrw/> (in German)
-13. Squid: ssl_bump, <http://www.squid-cache.org/Doc/config/ssl_bump/>
+2. MDN: Strict-Transport-Security, <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security>. Further header lines are in the HTTP Headers Cheat Sheet by OWASP, <https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html>
+3. nginx: Module ngx_http_headers_module, <https://nginx.org/en/docs/http/ngx_http_headers_module.html>
+4. nginx: Module ngx_http_proxy_module, <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
+5. nginx: Module ngx_http_limit_req_module, <https://nginx.org/r/limit_req>
+6. OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>
+7. nginx: Module ngx_http_oidc_module, <https://nginx.org/en/docs/http/ngx_http_oidc_module.html>
+8. OSV: CVE-2026-40575, <https://osv.dev/vulnerability/CVE-2026-40575>
+9. OWASP CRS: Migrating CRS 3 to 4, Part 7: Engines, May 11, 2026, <https://coreruleset.org/20260511/migrating-crs-3-to-4-part-7-engines/>
+10. WAFFLED: Exploiting Parsing Discrepancies to Bypass Web Application Firewalls, 2025 (abstract), <https://arxiv.org/abs/2503.10846v1>
+11. BSI: IT-Grundschutz-Kompendium, Edition 2023, modules APP.3.2 and NET.3.2, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4> (in German)
+12. Section 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html> (in German)
+13. UIMC: Privatnutzung, report on the guidance paper of the Federal Network Agency, October 28, 2025, <https://www.uimc.de/privatnutzung-bnetzag/> (private use at work, in German)
+14. de lege data: report on the 2024 annual report of the data protection authority of North Rhine-Westphalia, July 2024, <https://www.delegedata.de/2024/07/endlich-keine-anwendbarkeit-des-fernmeldegeheimnisses-fuer-arbeitgeber-bei-erlaubter-geduldeter-privater-nutzung-von-betrieblichen-e-mail-oder-internetdiensten-datenschutzbehoerde-nrw/> (in German)
+15. Squid: ssl_bump, <http://www.squid-cache.org/Doc/config/ssl_bump/>

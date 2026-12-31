@@ -6,7 +6,7 @@
 
 > **Careful, if it is happening right now:** Hang up. Wi-Fi off. Call **116 116**, the German card blocking hotline, if money is involved. In other countries, call the number on your card. Then read on.
 
-> **Tested with:** The steps follow the checklists of the Federal Office for Information Security (BSI) and the German police, and the advice of the consumer advice centers (Verbraucherzentralen), retrieved on December 24, 2026. No real case of fraud was played through for this chapter. It does not replace legal advice.
+> **Tested with:** The steps follow the checklists of the Federal Office for Information Security (BSI) and the German police, and the advice of the consumer advice centers (Verbraucherzentralen), retrieved on December 24, 2026. The section on the months after was checked on December 31, 2026, against the Code of Civil Procedure, the consumer advice centers and SCHUFA. No real case of fraud was played through for this chapter. It does not replace legal advice.
 
 ## Sunday, 10:40 {#sunday-1040}
 
@@ -77,7 +77,7 @@ In both cases: wherever the same password is still in use, it is used up as well
 
 ### Orders in your name
 
-If you get a reminder for something you never bought, that is **identity theft**. Somebody uses your data to pose as you. Do not throw the letter away. Object to the shop in writing, demand that the order be canceled, check your bank statements and report it to the police [6]. Mira's robot vacuums were such a case.
+If you get a reminder for something you never bought, that is **identity theft**. Somebody uses your data to pose as you. Do not throw the letter away. Object to the shop in writing, demand that the order be canceled, check your bank statements and report it to the police [6]. Mira's robot vacuums were such a case. With one order it is mostly over after that. If more letters come, read on in section @when-the-letters-keep-coming.
 
 ## When your device is affected
 
@@ -113,7 +113,39 @@ In Germany, the quickest way to file a report is often the *Onlinewache*, the on
 
 People who have been taken in are ashamed, and people who are ashamed do not call the next time. The fraudsters count on that. So begin like this: "I'm glad you called." The sentence "How could you?" brings no money back.
 
-Helga, by the way, did one crucial thing right. She reached for the landline before she approved anything a second time.
+Helga knew the rule from chapter @helping-others: nobody who calls her gets into her computer. For half an hour the voice was nicer than the rule. Then she remembered the other half, *call Mira*, and reached for the landline before she approved anything a second time.
+
+## When the letters keep coming
+
+Whoever has your name, address and date of birth can order in your name for months. You did nothing wrong, and yet you have to answer, because a claim that nobody contradicts grows. Get a folder and put in it: the police report with its case number, every letter with the date it arrived, and a copy of every answer. You will need the case number in almost every letter.
+
+| Letter | What you do |
+|---|---|
+| Bill, reminder, debt collection agency | Do not pay, and do not throw it away. Object in writing: you ordered nothing, somebody used your data, here is the case number. The consumer advice centers have a free model letter in German [9] |
+| **Court payment order** (*Mahnbescheid*), mostly in a yellow envelope | Object within **two weeks**, see below |
+| A bank or a phone company refuses you a contract | Ask the credit agencies what they have stored about you |
+
+### The yellow envelope
+
+A court payment order looks like a verdict and is none. The court has *not* checked whether the claim is right, and the order says so itself [10]. Anybody can apply for one. What counts now is only the time: you have two weeks from the day it was delivered. The objection must have reached the court by then [8][10][11].
+
+1. Write down the day of delivery and keep the envelope.
+2. Fill in the form that is enclosed and object to the *whole* claim.
+3. Send it to the court so that you can prove it, for example by registered mail, and keep a copy.
+
+After that, the other side has to go to court and explain what you are supposed to have bought. If you are late, object all the same, because it still counts as long as the court has not issued the next paper, the enforcement order (*Vollstreckungsbescheid*) [10]. Against that one you again have two weeks, but there is no form for it [11]. At that point at the latest, get advice from a consumer advice center or a lawyer.
+
+### What the credit agencies know
+
+A **credit agency** collects data on how people pay and passes it on to shops, banks and phone companies. The best known in Germany is SCHUFA, others are CRIF and Experian. If somebody has run up debts in your name, that may be stored there, and then *you* get no phone contract.
+
+- **Ask for your data.** Every agency has to give you a free copy, under Article 15 of the General Data Protection Regulation (GDPR). At SCHUFA the free one is called *Datenkopie nach Art. 15 DS-GVO*. The paid offers are sometimes easier to find, and you do not need them [12].
+- **Have mistakes corrected.** Name the wrong entry in writing and enclose the police report. Correction and erasure cost nothing [12].
+- **Report the identity theft.** Then the agency can warn the companies that ask about you. SCHUFA wants a form, a copy of your ID and a copy of the police report with its case number. The automatic receipt of an online police station is not enough [13].
+
+Ask for the copy again after half a year. Many contracts turn up only when the first bill has not been paid.
+
+> **Outside Germany:** Courts in many countries know a similar order, with another name and another time limit. The rule is the same everywhere: never leave a letter from a court unanswered, and look at the date first. In the EU, the right to a free copy of your data holds for every credit agency. Elsewhere, look for "credit report", "identity theft" and the name of your country.
 
 ## The card on the fridge
 
@@ -192,6 +224,7 @@ Do not forget to plug the router in again.
 - First you stop what is still going on: hang up, internet off.
 - Then the money: 116 116 and the bank.
 - You secure the mailbox from another device and check whether forwarding has been set up.
+- After identity theft, you object to every claim in writing. For a court payment order you have two weeks.
 - An infected device is installed from scratch. Only after that is the backup disk connected again.
 - Whoever offers to bring lost money back mostly wants more of it.
 - The first sentence to somebody who has been cheated is: "I'm glad you called."
@@ -202,6 +235,7 @@ Do not forget to plug the router in again.
 2. You have changed the password of your mailbox. How could the stranger still read along?
 3. There is a ransom demand on the computer, and your backup disk is in the drawer. Do you connect it?
 4. Three weeks after the fraud, a "BaFin recovery office" calls. What do you do?
+5. A yellow envelope from a court demands 389 euros for headphones that you never bought. You have already told the shop so in writing. Is that enough?
 
 <details>
 <summary>Answers</summary>
@@ -210,12 +244,13 @@ Do not forget to plug the router in again.
 2. Through a device that is still signed in, or through forwarding. You check both after you have changed the password.
 3. No. First the computer is installed from scratch, then the disk is connected.
 4. Hang up. BaFin does not bring money back and does not call on its own initiative.
+5. No. The court knows nothing of your letter to the shop. Object on the form within two weeks.
 
 </details>
 
 ### New terms
 
-chargeback, mail forwarding, identity theft, emergency card. Short explanations are in the glossary (chapter @glossary).
+chargeback, mail forwarding, identity theft, court payment order, credit agency, emergency card. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -223,7 +258,7 @@ Helga never gave the second approval. Mira is still arguing with the bank about 
 
 This is the end of the first part. Pick two Sundays a year in the calendar when you check the card, the backup and the permissions of the apps. Everyday life does not ask for much more.
 
-On Monday, Mira tells the story at the office. The boss listens and then asks Jonas: "Do we actually have a card like that?" Jonas looks at the printer. For everybody else who has to put up with that question, the second part begins with chapter @risks.
+On Monday, Mira tells the story at the office. The boss listens and then asks Jonas: "Do we actually have a card like that?" Jonas looks at the printer. For everybody else who has to put up with that question, the second part begins with chapter @first-week.
 
 ## Sources {-}
 
@@ -234,3 +269,9 @@ On Monday, Mira tells the story at the office. The boss listens and then asks Jo
 5. BSI and the crime prevention program of the German police: Gehackter Account, Checkliste für den Ernstfall (hacked account, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Fremdzugriff_Account.pdf?__blob=publicationFile>
 6. BSI and the crime prevention program of the German police: Identitätsdiebstahl, Checkliste für den Ernstfall (identity theft, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Identit%C3%A4tsdiebstahl.pdf?__blob=publicationFile>
 7. BSI and the crime prevention program of the German police: Infektion mit Schadprogrammen, Checkliste für den Ernstfall (malware infection, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
+8. Verbraucherzentrale: Welche Folgen Identitätsdiebstahl im Internet haben kann (consequences of identity theft, in German), as of March 20, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/welche-folgen-identitaetsdiebstahl-im-internet-haben-kann-17750>
+9. Verbraucherzentrale Niedersachsen: Identitätsdiebstahl, unerklärliche Post vom Inkassounternehmen (identity theft and letters from debt collectors, in German), as of November 13, 2025, <https://www.verbraucherzentrale-niedersachsen.de/wissen/digitale-welt/datenschutz/identitaetsdiebstahl-unerklaerliche-post-vom-inkassounternehmen-so-reagieren-sie-richtig-120390>
+10. Code of Civil Procedure (Zivilprozessordnung, ZPO), Sections 692 and 694 (in German), retrieved on December 31, 2026, <https://www.gesetze-im-internet.de/zpo/__692.html> and <https://www.gesetze-im-internet.de/zpo/__694.html>
+11. Verbraucherzentrale: Gerichtliches Mahnverfahren, was tun bei einem Mahnbescheid? (what to do about a court payment order, in German), as of July 31, 2026, <https://www.verbraucherzentrale.de/wissen/geld-versicherungen/kredit-schulden-insolvenz/gerichtliches-mahnverfahren-was-tun-bei-einem-mahnbescheid-10851>
+12. Verbraucherzentrale: So verlangen Sie Auskunft bei Schufa & Co. (asking credit agencies for your data, in German), as of November 12, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/schufa-auskunft-so-verlangen-sie-auskunft-bei-schufa-co-12756>
+13. SCHUFA: Registration of identity fraud, retrieved on December 31, 2026, <https://www.schufa.de/en/contact-us/registration-identity-fraud/>

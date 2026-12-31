@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @lab, @cryptography, @hardening-servers and @server-backup.
 
-> **Tested with:** The domain, the logins and all counter-checks ran in December 2026 with Samba 4.22 on Debian 13, with three computers in containers. The details about Windows and Microsoft Entra ID come from Microsoft's documentation and have not been tried out. The commands for Proxmox were run with version 9.3 in a container, the setup of the second factor in the web interface was not. Details about the commands of Samba are in the manual pages [7]. LAPS has not been tried out, not with the Samba domain either. The section about it follows Microsoft's documentation.
+> **Tested with:** The domain, the logins and all counter-checks ran in December 2026 with Samba 4.22 on Debian 13, with three computers in containers. The details about Windows and Microsoft Entra ID come from Microsoft's documentation and have not been tried out. The commands for Proxmox were run with version 9.3 in a container, the setup of the second factor in the web interface was not. Details about the commands of Samba are in the manual pages [7]. LAPS has not been tried out, not with the Samba domain either. The section about it follows Microsoft's documentation. The restore of the domain and the change of the `krbtgt` key ran with Samba only, with one domain controller.
 
 ## A password in memory
 
@@ -225,6 +225,7 @@ The lines with `idmap` make sure that every account gets the same number on ever
 office# net ads join -U joiner
 Using short domain name -- LAB
 Joined 'OFFICE' to dns domain 'ad.lab.example'
+office# systemctl enable winbind
 office# systemctl restart winbind
 office# pam-auth-update --enable winbind mkhomedir
 ```
@@ -322,6 +323,53 @@ Backup succeeded.
 
 It contains the keys of all accounts. Treat it like the envelope: the backup computer from chapter @server-backup fetches it, nobody else has access. And the *backup computer* does not join the domain. Otherwise the same password opens the server and the copy that is meant to save you. The same applies to the Proxmox host.
 
+### When the domain itself was taken over
+
+Now the bad case: somebody had an account from *Domain Admins* or was on the domain controller. Then assume that they have copied the keys of *all* accounts. One of them is **krbtgt**. Nobody signs in with this account. The domain controller uses its key to sign every Kerberos ticket. Whoever has the key writes tickets for any name themselves, and a new password for Jonas or `Administrator` does not stop them. Reports call this a *golden ticket*.
+
+There are two ways out:
+
+| | New keys for `krbtgt` | Rebuilding the domain controller |
+|---|---|---|
+| Ends | all tickets, the forged ones too | the same, and everything that the intruder left on the computer |
+| Leaves | programs, accounts and rights that they added and you do not find | nothing, if the backup is from before the break-in |
+| Costs with 15 computers | a few minutes | one to two days |
+
+**For an office with 15 computers, we recommend rebuilding.** Creating 15 accounts anew takes a morning. Searching a directory with thousands of entries for a changed right takes weeks, and you never know whether you have finished. New keys are the emergency brake until then. They are enough alone only if it is certain that nobody was on the domain controller and that nothing in the directory has changed.
+
+**The emergency brake.** The command sets a random password, no matter what you would enter:
+
+```console {on="accounts, Debian 13, Samba"}
+accounts# samba-tool user setpassword krbtgt --random-password
+accounts# samba-tool user show krbtgt --attributes=msDS-KeyVersionNumber
+...
+msDS-KeyVersionNumber: 2
+```
+
+Once is not enough, because the domain controller still accepts older keys for a while, so that nobody is thrown out in the middle of work. For Windows, Microsoft says: change it twice, at least ten hours apart, because that is how long a ticket is valid [8]. In our test, Samba keeps *two* older keys. A ticket from before still worked after the second change and was refused only after the third. So with Samba, change it three times. In quiet times, leave ten hours in between, then nobody notices. During an incident, do it at once, and everybody has to sign in again.
+
+**Rebuilding,** in this order:
+
+1. Disconnect the old domain controller from the network, but leave it switched on. It is evidence (chapter @responding).
+2. Find a backup of the domain from *before* the first sign of the intruder. Look at the logs, not at your feeling. If there is none, set up an empty domain and create the accounts by hand from your list.
+3. Set up a new computer from the template, `accounts2`, as in section @a-domain-in-the-lab up to the line that deletes `smb.conf`. It gets the old address. Then restore the backup:
+
+   ```console {on="accounts2, Debian 13, Samba"}
+   # samba-tool domain backup restore --backup-file=/root/samba-backup-DATE.tar.bz2 \
+       --targetdir=/var/lib/samba-new --newservername=accounts2 --host-ip=10.10.10.5
+   # cp /var/lib/samba-new/etc/smb.conf /etc/samba/smb.conf
+   # cp /var/lib/samba-new/private/krb5.conf /etc/krb5.conf
+   # systemctl unmask samba-ad-dc
+   # systemctl enable --now samba-ad-dc
+   ```
+
+   The command removes the old domain controller from the directory and changes `krbtgt` twice. Change it a third time with the command from above.
+4. Give **every** account a new password: first the administrators, then the accounts of services, then the people. Hand the passwords over in person. Compare all groups with your list on paper.
+5. Delete the entries of the computers with `samba-tool computer delete NAME` and join each one again. Rebuild the computers on which the intruder was *before* that.
+6. Make a new backup of the domain on the same day. Mark the old ones, so that nobody restores a taken-over state later.
+
+The proof is an old ticket: before the first step, get one with `kinit mira`, and afterwards ask with it for access to a service that you have not used yet. The domain controller must refuse.
+
 ### The two messages that matter
 
 In a small network, `Administrator` hardly ever signs in, and there are hardly ever new members of *Domain Admins*. So every message of this kind is a reason to pick up the phone. Switch on the recording in the section `[global]` of `smb.conf` on `accounts` and restart `samba-ad-dc`:
@@ -339,7 +387,7 @@ Group Change [Added] at [Thu, 24 Dec 2026 09:21:35.735708 UTC] status [Success]
   Remote host [ipv4:10.10.10.10:37620] Group [CN=Domain Admins,...] User [CN=Mira,...]
 ```
 
-Chapter @monitoring shows how a line like this becomes a message on your phone.
+Section [Two more alarms: backup and administrators](#two-more-alarms-backup-and-administrators) in chapter @monitoring shows how a line like this becomes a message on your phone.
 
 > **Careful:** In our test, groups that `root` changes directly on the domain controller with `samba-tool` were *not* in this file. Whoever is `root` there can also work without leaving traces. So once a month, compare `samba-tool group listmembers "Domain Admins"` with your list on paper.
 
@@ -428,6 +476,7 @@ At the end, roll `admin` and `office` back to their snapshots and switch off `ac
 - SSH keys get past the account lock as long as you do not demand the password as well.
 - The backup computer and the Proxmox host do not depend on the domain.
 - For a failure, there is a tested break-glass account.
+- A domain that was taken over is rebuilt from a backup from before. Changing the key of `krbtgt` is the emergency brake.
 
 ### Review questions
 
@@ -436,6 +485,7 @@ At the end, roll `admin` and `office` back to their snapshots and switch off `ac
 3. You lock the account of a colleague who has left in the domain. What may still be open?
 4. Why does the backup computer not belong in the domain?
 5. Your threshold locks accounts after three failed attempts. What could an attacker do with that?
+6. An intruder was on the domain controller. Jonas changes the passwords of all administrators the same evening. Why is that not enough?
 
 <details>
 <summary>Answers</summary>
@@ -445,12 +495,13 @@ At the end, roll `admin` and `office` back to their snapshots and switch off `ac
 3. SSH keys, running sessions, local accounts on single computers and access to services outside the building.
 4. Otherwise, whoever takes over the domain would also get at the backup and could delete it.
 5. With three wrong passwords for each name, they lock out the whole staff without ever knowing a password.
+6. With the key of `krbtgt`, the intruder writes tickets themselves and needs no password. They may also have left programs, accounts and rights behind.
 
 </details>
 
 ### New terms
 
-directory service, domain, domain controller, Active Directory, Kerberos, tier model, LAPS. Short explanations are in the glossary (chapter @glossary).
+directory service, domain, domain controller, Active Directory, Kerberos, krbtgt, tier model, LAPS. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -465,3 +516,4 @@ The computers are hardened, the data backed up, the accounts divided. Each of th
 5. Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
 6. Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
 7. Samba: manual pages samba-tool(8), pam_winbind.conf(5) and smb.conf(5), version 4.22, <https://www.samba.org/samba/docs/current/man-html/>
+8. Microsoft: Active Directory Forest Recovery, Reset the krbtgt password, <https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password>

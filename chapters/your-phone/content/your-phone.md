@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapter @one-password. You need your phone, a second device with a browser, and one evening.
 
-> **Tested with:** The advice comes from the Federal Office for Information Security (BSI), the German consumer advice centers (Verbraucherzentralen), Google and Apple, retrieved on December 24, 2026. The section on the ad filter follows the instructions of Google and DNS4EU of December 28, 2026. For this chapter they were not tried on real phones. On Android, the menus have different names depending on the maker.
+> **Tested with:** The advice comes from the Federal Office for Information Security (BSI), the German consumer advice centers (Verbraucherzentralen), Google and Apple, retrieved on December 24, 2026. The section on the ad filter follows the instructions of Google and DNS4EU of December 28, 2026, the one on the messenger those of WhatsApp, Signal and the consumer advice centers of December 31, 2026. For this chapter they were not tried on real phones. On Android, the menus have different names depending on the maker.
 
 ## Coach 7
 
@@ -63,9 +63,28 @@ Look up the date of your last *security update*. If it is more than half a year 
 
 A no is never final. If the app is missing something, it will tell you. Under *Privacy* or *Permissions* you can see who has each permission. Look in there twice a year, because after an update an app can ask for more than before [1].
 
+## Your messenger hangs on your number
+
+Most messengers know you by your phone number. Whoever wants to set up *your* messenger on *their* phone needs one thing for it: the six-digit code that arrives by text message at your number. So a friend writes: "I sent you a code by mistake, can you pass it on?" The friend has already lost their own account, and you are next. After that, somebody writes to all your contacts in your name and asks for money.
+
+A second trick needs no code from a text message. You are supposed to vote for a girl in a dance contest, and for the vote to count, you scan a QR code or type in a number. In reality you are connecting a stranger's computer to your messenger. It reads along, and your phone goes on working as if nothing had happened [12].
+
+Four settings help. In the messenger, they are mostly under *Account*, *Linked devices* and *Chats*:
+
+| What | Why | Search for |
+|---|---|---|
+| A PIN of your own for the registration | Then the code from the text message is not enough to take over your number | *two-step verification*, in Signal *registration lock* [13][14] |
+| Look at the linked devices | Sign out everything that you do not know [12] | *linked devices* |
+| Encrypt the chat backup | Otherwise the chats may lie in the cloud with weaker protection than on the phone | *end-to-end encrypted backup* [15] |
+| Hide the preview | You did that in section @the-door-lock-and-preview | *notifications* |
+
+Write the PIN and the password of the backup on your piece of paper. Signal cannot tell you a forgotten PIN and may keep you out for up to seven days [14]. And the code from the text message goes to nobody, not even to your sister. She does not need it, whatever she writes.
+
+**Has it already happened?** Install the messenger again, or sign in once more with your own number. You get a new code, and with it, the stranger is thrown out. If they have set a PIN that you do not know, WhatsApp makes you wait seven days [11]. Sign out all linked devices as well, and warn your contacts by another way.
+
 ## Ads that never arrive
 
-Mira's weather app shows the weather, two video ads and a prize draw. For every video, the phone first has to ask: "Where on the internet do I find the advertising company?" Such questions are answered by a directory service, normally the one of your mobile provider or your router. You may use a different one, and there are some that simply answer "never heard of them" when they are asked for companies that advertise and track. That is an **ad filter** (DNS filter). It works in all apps at once, and you do not have to install anything.
+Mira's weather app shows the weather, two video ads and a prize draw. For every video, the phone first has to ask: "Where on the internet do I find the advertising company?" Such questions are answered by a *name server*. It works like directory assistance: you say a name, and it tells you the address where you can find it. Normally your phone asks the name server of your mobile provider or your router. You may use a different one, and there are some that simply answer "never heard of them" when they are asked for companies that advertise and track. That is an **ad filter**. It works in all apps at once, and you do not have to install anything. An office can protect all its devices in this way. There it is called a DNS filter, and you find it in chapter @wifi.
 
 **On an Android phone** from version 9 on, it works like this:
 
@@ -74,7 +93,7 @@ Mira's weather app shows the weather, two video ads and a prize draw. For every 
 3. Choose the option to enter a *provider hostname* and type `noads.joindns4.eu`.
 4. Open a website that you know, and then the app with the most ads.
 
-The name belongs to DNS4EU, a service from the Czech Republic that the EU helped to set up. It costs private users nothing, and you do not need an account [9]. Other providers work the same way. With each of them, keep in mind that the directory service learns which addresses your phone calls up. Until now, your mobile provider learned that.
+The name belongs to DNS4EU, a service from the Czech Republic that the EU helped to set up. It costs private users nothing, and you do not need an account [9]. Other providers work the same way. With each of them, keep in mind that the name server learns which addresses your phone calls up. Until now, your mobile provider learned that.
 
 **An iPhone** does not have this field. The way there leads through a configuration file, a *profile*, and you should not get into the habit of installing profiles from the internet at all. Instead, take the content blocker *uBlock Origin Lite* for Safari from the App Store [10]. It helps in the browser, but not in the apps. There is more about it in chapter @what-others-know.
 
@@ -110,7 +129,7 @@ If you are sure that it will not come back, you can *erase* it from afar. An And
 All of this works only if it was set up before the loss:
 
 - Locating is turned on. On Android it is called *Find My Device* or *Find Hub*, on the iPhone *Find My*.
-- You can get into your Google or Apple account **without your phone**. You know the password, and there is a recovery code on paper. Otherwise the account sends the code to the very device that is lying in coach 7.
+- You can get into your Google or Apple account **without your phone**. The password is on your piece of paper and not only in the manager on this phone (section @let-the-password-manager-remember), and there is a recovery code on the same paper. Otherwise the account sends the code to the very device that is lying in coach 7.
 - The same paper has the IMEI on it (type `*#06#` like a phone number) and two numbers of people who will help you.
 
 Newer Android devices also have a *theft protection* that locks the screen when somebody snatches the phone from your hand [5]. An iPhone has *Stolen Device Protection*. If your phone has it, turn it on.
@@ -132,7 +151,7 @@ With current phones, the reset is enough to delete your data. Make sure that you
 
 **Part A: The door (15 minutes).** Set the five points from the table on locking. Lock the phone, ask somebody to send you a message, and see what is on the screen.
 
-**Part B: Clear out (15 minutes).** Delete three apps that you do not need. Open the list of permissions and see who gets your *location*. Take it away from at least one app.
+**Part B: Clear out (20 minutes).** Delete three apps that you do not need. Open the list of permissions and see who gets your *location*. Take it away from at least one app. Then set the PIN for the registration in your messenger and look at the list of linked devices.
 
 **Part C: The filter (10 minutes).** Find an app or a website with many ads and write down what you see. Turn on the ad filter or the content blocker and look again. Then turn everything back: the ads must return. After that, decide whether you want to keep it. With Android, do the test twice, once over Wi-Fi and once over the mobile network.
 
@@ -145,16 +164,18 @@ With current phones, the reset is enough to delete your data. Make sure that you
 
 You do not try out *locking and erasing*. Just look at where the buttons are.
 
-**Part E: The piece of paper (5 minutes).** Write the IMEI, the card blocking hotline 116 116 and two important phone numbers on the paper with the recovery codes.
+**Part E: The piece of paper (5 minutes).** Write the IMEI, the card blocking hotline 116 116, two important phone numbers and the PIN of your messenger on the paper with the recovery codes. Is the password of your Google or Apple account on it too?
 
 <details>
 <summary>Hints</summary>
 
 **Part A:** If the text of the message is still there, the app may have a preview setting of its own.
 
+**Part B:** If a linked device is called "Chrome" or "Windows" and you once used the messenger on your computer, it is probably yours. If you are not sure, sign it out. You can connect your own computer again in a minute.
+
 **Part C:** The phone has already stored some ads. Close the app completely and open it again before you judge. If the filter works at home but not on the road, you have set it for the Wi-Fi and not for the phone.
 
-**Part D, step 1** is the step where it fails most often. If the account wants you to confirm on the phone, choose *Try another way* and take a recovery code. If you have none, stop and create some. You have just found the most important mistake, and you found it on the sofa. Afterwards, cross out the code that you used, because each one works only once.
+**Part D, step 1** is the step where it fails most often. If the account wants you to confirm on the phone, choose *Try another way* and take a recovery code. If you do not know the password by heart, take the paper, not the manager. If you have no recovery code, stop and create some. You have just found the most important mistake, and you found it on the sofa. Afterwards, cross out the code that you used, because each one works only once.
 
 **Part D, step 2:** It rings although it is set to *silent*. If it does not, locating is turned off, or the device is connected to another account.
 
@@ -166,13 +187,15 @@ You do not try out *locking and erasing*. Just look at where the buttons are.
 
 - The locked screen shows no text and no code.
 - You have made your phone ring from another device without needing the phone for it.
-- The IMEI, the card blocking hotline and two phone numbers are on paper.
+- The IMEI, the card blocking hotline, two phone numbers and the password of your Google or Apple account are on paper.
+- Your messenger has a PIN, and you know every device on its list.
 
 ## Summary
 
 - A good code and a quick lock protect almost everything else as well.
 - Codes and messages do not belong on the lock screen.
 - Apps come from the built-in store and may do only what they need to.
+- The messenger gets a PIN of its own. The code from the text message goes to nobody.
 - An ad filter cleans up in all apps. The way back is called *Automatic*.
 - After a loss: call, lock, and only then the SIM card.
 - This works only if you can get into your account without the phone.
@@ -214,3 +237,8 @@ A conductor handed the phone in at Göttingen, and Mira picks it up in the eveni
 8. Google: DNS over TLS support in Android P Developer Preview, April 13, 2018, <https://security.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html>
 9. DNS4EU: For Public, retrieved on December 28, 2026, <https://joindns4.eu/for-public>; DNS set up guidelines, <https://joindns4.eu/dns-guidelines>
 10. uBlock Origin, unofficial guide to the extension, retrieved on December 28, 2026, <https://ublockorigin.com/>
+11. WhatsApp: Gehacktes Konto wiederherstellen (recovering a hacked account, in German), retrieved on December 31, 2026, <https://faq.whatsapp.com/1131652977717250/?locale=de_DE>
+12. Verbraucherzentrale: "Bitte stimme für die Tochter meiner Freundin ab", so kapern Kriminelle Ihr WhatsApp-Konto (how criminals take over a WhatsApp account, in German), as of September 23, 2026, <https://www.verbraucherzentrale.de/node/125890>
+13. Verbraucherzentrale Niedersachsen: Ghost Pairing erkennen und stoppen (recognizing and stopping ghost pairing, in German), as of October 6, 2026, <https://www.verbraucherzentrale-niedersachsen.de/node/126255>
+14. Signal: Signal PIN, retrieved on December 31, 2026, <https://support.signal.org/hc/en-us/articles/360007059792>
+15. WhatsApp: Encrypting Your WhatsApp Chat Backup Just Got Easier, October 30, 2025, <https://blog.whatsapp.com/encrypting-your-whatsapp-chat-backup-just-got-easier?lang=en>

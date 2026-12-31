@@ -245,7 +245,7 @@ cookie, advertising ID, right of access, content blocker. Short explanations are
 
 Seven people now see the album, and the first day of school is no longer in it. Lena was allowed to sort the pictures out herself. After three weeks, the garden shop answered: five orders, an old phone number and the note "Complaint, very polite".
 
-Things quiet down. Then, on Sunday at 10:40, the phone rings. It is Helga, and she is whispering.
+On Sunday there is coffee at Helga's. Between the plum cake and the cream, she puts her own phone on the table. "Could you make mine like yours?" And Lena, who has had Mira's old phone since last week, would like to buy a game.
 
 How an office has to treat other people's data is in chapter @data-protection.
 

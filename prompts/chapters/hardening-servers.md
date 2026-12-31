@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first.
   improvement, write a host firewall with nftables and build a share in which every group may
   change only its own project.
 - **Prerequisites:** Chapters @keys-and-certificates, @host-firewalls and @setting-up-pf. Chapter
-  @workplaces deals with workplaces, phones and email.
+  @workplaces deals with workplaces and phones, chapter @office-email with email.
 
 ## Opening scene
 In the case from chapter @university-network, three servers had the same old local administrator account
@@ -77,7 +77,8 @@ Say at the end of the chapter what was tested. In the first edition:
 
 - Lynis: the output shown is from version 3.0.9 on an Ubuntu test machine.
 - The share ran with Samba 4.22 on Debian 13.
-- Workplaces, phones, email and outside accounts belong to chapter @workplaces.
+- Workplaces and phones belong to chapter @workplaces, email to chapter @office-email, outside accounts to chapter @accounts-and-people.
+- Samba comes with the template and is switched off there: the chapter switches it on and off again.
 
 ## Tests
 - `debian.sh`: the SSH settings, locking an account, the nftables file and the order of its rules,

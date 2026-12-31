@@ -95,16 +95,16 @@ For the planning office, this gives eight zones:
 
 | Zone | Contains | Who may enter |
 |---|---|---|
-| **1 Administration** | the computer with which Jonas manages everything | nobody |
+| **1 Management** | the computer with which Jonas manages everything | nobody |
 | **2 Devices** | printers, cameras, building technology | workplaces, for printing |
 | **3 Servers** | file sharing, internal services | workplaces, backup |
-| **4 Backup** | the computer that fetches the backups | only administration |
+| **4 Backup** | the computer that fetches the backups | only management |
 | **5 DMZ** | services that can be reached from outside | internet, workplaces, guests, backup |
-| **6 Workplaces** (LAN) | managed computers of the staff | only administration |
+| **6 Workplaces** (LAN) | managed computers of the staff | only management |
 | **7 Guests** | visitors, private phones | nobody |
 | **8 Logs** | the collection point from chapter @monitoring | everybody except the guests, only for delivering |
 
-Administration also reaches every zone except the guests. Here the word means the management of the IT, not the people who handle personnel and accounting.
+The **management zone** also reaches every zone except the guests. Everybody else enters only with the services in the table, and SSH and the settings pages of the devices belong to management alone.
 
 Is that worthwhile for twelve people? We worked it out for an invented office with 27 devices: twelve workplaces, the administrator's computer, file server, backup, collection point, two printers, three cameras, a web server and five devices of guests. What is counted is the devices that an attacker reaches from one that was taken over, if need be through several stations:
 
@@ -113,26 +113,26 @@ Is that worthwhile for twelve people? We worked it out for an invented office wi
 | one network for everything | 26 | 26 | 26 | yes |
 | only guests separated | 21 | 21 | 21 | yes |
 | five zones: LAN, servers, DMZ, guests, devices | 8 | 3 | 21 | **yes** |
-| seven: plus administration and backup | 6 | 2 | 19 | **no** |
+| seven: plus management and backup | 6 | 2 | 19 | **no** |
 | eight: plus logs | 5 | 1 | 19 | no |
 
 The guest network alone helps against guests and against nothing else. Five zones stop the camera but not the workplace, and that is where the attack with the email attachment begins. In the step to seven, the number of devices hardly drops, and yet the most important thing changes: the backup survives. The eighth zone closes a bridge. If the collection point stands with the servers, the way of the logs leads from every camera to the file server.
 
 The calculation assumes that every permitted way is enough for a takeover. That is too strict on purpose. It compares plans and says nothing about probabilities.
 
-**You may begin with fewer.** A sensible order is: first guests, then devices without updates, then backup and administration, and last logs and the separation of servers and workplaces. Before every move, capture for a week who speaks with the device (chapter @traffic-analysis).
+**You may begin with fewer.** A sensible order is: first guests, then devices without updates, then backup and management, and last logs and the separation of servers and workplaces. Before every move, capture for a week who speaks with the device (chapter @traffic-analysis).
 
 ### A ninth zone for personnel and finance
 
-If salaries, personnel files and payments are handled *in-house*, the second question gets a different answer there than at the other workplaces. A zone of its own is worthwhile for this. It holds the computers of the two areas and their data on a server of its own. Only administration and backup may connect to it. What the work needs goes out: bank, tax office, payroll service.
+If salaries, personnel files and payments are handled *in-house*, the second question gets a different answer there than at the other workplaces. A zone of its own is worthwhile for this. It holds the computers of the two areas and their data on a server of its own. Only management and backup may connect to it. What the work needs goes out: bank, tax office, payroll service.
 
-![Two divisions one below the other: eight zones with administration at the top, devices, servers, backup and DMZ in the middle, workplaces, guests and logs at the bottom, and below that the same with a ninth zone for personnel and finance](../images/office-zones.svg)
+![Two divisions one below the other: eight zones with management at the top, devices, servers, backup and DMZ in the middle, workplaces, guests and logs at the bottom, and below that the same with a ninth zone for personnel and finance](../images/office-zones.svg)
 
 *Figure: Eight zones for the small office, and below them the variant with personnel (HR) and finance. No way leads from the workplaces to the backup.*
 
 What the ninth zone does not solve:
 
-- **Administration** can still get at everything. What helps is encryption with a key it does not have, or a log that somebody else checks.
+- **Management** can still get at everything. What helps is encryption with a key it does not have, or a log that somebody else checks.
 - **The backup** now contains salaries as well. This part needs a key of its own.
 - **Job applications and invoices from strangers** are everyday work here. They are opened outside the zone.
 - **Stolen passwords** work from anywhere if payroll or banking is in the cloud. That is what the second factor is for.
@@ -150,9 +150,9 @@ Even a good zone plan tempts you into errors of thought. The Australian authorit
 
 1. **The plan is not the network.** The service provider's line and the test device under the table are not in it.
 2. **"It is in the LAN, so it may."** A zone does not replace a sign-in.
-3. **Administration connects everything again** that you separated. Its computer is the most dangerous one in the house: in our calculation it reaches 21 of the 26 other devices. Nobody surfs or reads mail on it.
+3. **Management connects everything again** that you separated. Its computer is the most dangerous one in the house: in our calculation it reaches 21 of the 26 other devices. Nobody surfs or reads mail on it.
 
-**And the regulations?** The compendium of the BSI separates workplaces from servers, guests and the management of the network devices, and allows only devices with a similar security level in one segment. With mixed protection requirements, the highest counts [3]. Grundschutz++ expressly names networks for administration, for tests and for printers [4]. For an office, virtual networks on shared switches are enough for this (VLANs, chapter @university-network). For a very high protection requirement, the BSI advises against them [3].
+**And the regulations?** The compendium of the BSI separates workplaces from servers, guests and the management of the network devices, and allows only devices with a similar security level in one segment. With mixed protection requirements, the highest counts [3]. Grundschutz++ expressly names networks for administration, for tests and for printers [4]. For an office, virtual networks on shared switches are enough for this (VLANs, section [Rules for a guest Wi-Fi](#rules-for-a-guest-wi-fi) in chapter @setting-up-pf). For a very high protection requirement, the BSI advises against them [3].
 
 ## Who may start the connection?
 
@@ -164,9 +164,9 @@ If a computer in the weaker zone is taken over, the attacker finds no way that t
 
 | From | To | May begin? |
 |---|---|---|
-| Administration | Servers, devices, DMZ | yes, for managing |
+| Management | Servers, devices, DMZ | yes, for managing |
 | Workplaces | DMZ | yes, only the services needed |
-| DMZ | Workplaces, servers, administration | no |
+| DMZ | Workplaces, servers, management | no |
 | Internet | DMZ | yes, only published services |
 | Internet, guests | everything internal | no |
 
@@ -229,9 +229,9 @@ The way there has seven stations, and most of them are paper:
 6. **Divide or merge** until no single break-in paralyzes the office and somebody can still maintain the rules.
 7. **Record it:** for each zone its purpose, who is responsible and why it exists.
 
-Our lab gets by with three zones: LAN, guest network and DMZ. That is enough to practice all rules, and for simplicity `admin` stands in the LAN as well. The fourth, for logs, follows in chapter @monitoring.
+Our lab gets by with three zones: LAN, guest network and DMZ. That is enough to practice all rules. A real office gives the management zone a network of its own. In the lab, `admin` stands in the LAN, and the rules for managing name its single address instead of the whole network. The fourth zone, for logs, follows in chapter @monitoring: all zones except the guests deliver to it, and no connection starts there.
 
-Do not forget the firewall itself. It is a target too and gets a column of its own. Its administration may be reachable from only one zone.
+Do not forget the firewall itself. It is a target too and gets a column of its own. You may manage it from only one zone, in the lab from one computer.
 
 ### Step 2: Collect the needs
 
@@ -245,7 +245,7 @@ For our lab, this gives:
 
 | from ↓ / to → | Firewall | LAN | Guest network | DMZ |
 |---|---|---|---|---|
-| **LAN** | SSH (1), ping (2) | not applicable | – | SSH (3), application 3000 (4) |
+| **LAN** | SSH from `admin` only (1), ping (2) | not applicable | – | SSH from `admin` only (3), application 3000 (4) |
 | **Guest network** | ping (2) | – | not applicable | application 3000 (5) |
 | **DMZ** | ping (2) | – | – | not applicable |
 
@@ -257,11 +257,13 @@ Look at the many dashes. In a good matrix, they are in the majority. A cell with
 
 | No. | Rule | What for? | Responsible | Risk from chapter @risks | Review |
 |---|---|---|---|---|---|
-| 1 | LAN to the firewall, TCP 22 | Administration | Jonas | – | yearly |
+| 1 | `admin` to the firewall, TCP 22 | Managing | Jonas | – | yearly |
 | 2 | Everybody to the firewall, ping | Finding faults | Jonas | – | yearly |
-| 3 | LAN to `web`, TCP 22 | Administration | Jonas | – | yearly |
+| 3 | `admin` to `web`, TCP 22 | Managing | Jonas | – | yearly |
 | 4 | LAN to `web`, TCP 3000 | Internal use | Jonas | – | yearly |
 | 5 | Guests to `web`, TCP 3000 | Customers see drafts | the boss | risk 5 | every six months |
+
+Rules 1 and 3 name one computer and not the LAN. Otherwise a workplace that was taken over could try passwords on the firewall.
 
 Rule 5 deserves a second look. Would it be better if guests did not get to the application at all? The matrix does not answer that. But it makes sure that somebody asks the question and that the person responsible decides it.
 
@@ -274,6 +276,8 @@ Every cell of the matrix is a claim, and you already know how to check claims. F
 | `admin` | `fw` `10.10.10.1` | 22 | open |
 | `admin` | `web` | 22, 3000 | open |
 | `admin` | `guest` | 22 | filtered |
+| another computer in the LAN | `fw` `10.10.10.1`, `web` | 22 | filtered |
+| another computer in the LAN | `web` | 3000 | open |
 | `guest` | `web` | 3000 | open |
 | `guest` | `web` | 22 | filtered |
 | `guest` | `admin` | 22 | filtered |
@@ -322,7 +326,7 @@ Keep the plan together with the rules and always change both. A change begins in
 
 ## Exercise: Your rule matrix
 
-**Part A: Lab (20 minutes).** Take the matrix from section @from-the-need-to-the-rule-matrix and add a requirement: it should be possible to manage `guest` by SSH from the LAN. Adapt the matrix, the reasons and the proof table.
+**Part A: Lab (20 minutes).** Take the matrix from section @from-the-need-to-the-rule-matrix and add a requirement: it should be possible to manage `guest` by SSH from `admin`. Adapt the matrix, the reasons and the proof table.
 
 **Part B: Your network (60 minutes).** Plan the zones for your own network, your office or the planning office. Use your asset inventory from chapter @nmap. Begin with the eight zones and cross out what you do not need or cannot maintain, each time with one sentence of explanation. The firewall gets a column of its own.
 
@@ -335,13 +339,13 @@ Keep the plan together with the rules and always change both. A change begins in
 <details>
 <summary>Hints</summary>
 
-**Part A:** Rule 6 is new, from the LAN to the guest network, TCP 22. In the proof table, `filtered` turns into `open` for `admin` to `guest`. Consider whether the rule should apply to the whole guest network or only to the one address. The narrower version is the better one.
+**Part A:** Rule 6 is new, from `admin` to the guest network, TCP 22. In the proof table, `filtered` turns into `open` for `admin` to `guest`. Consider whether the rule should apply to the whole guest network or only to the one address. The narrower version is the better one.
 
 **Part C:** If the red dot reaches the backup, you need a zone of its own for the backup, or a computer that does the fetching itself. Entries without a way out are usually those that have always been there. Ask who requested them.
 
 **Part D:** For the planning office: the matrix covers risk 5 (a visitor reaches the network drive). Risk 1 (extortion through an email attachment) gets only partly smaller, through limited outgoing traffic and separate zones. Risk 2 (the fake boss) is not touched at all. You need other measures for that.
 
-**Part E:** Good ways of attack that are often missing in matrices: the administration interface of the firewall, the shared network for backups, a printer with access to two zones, sign-in details that are stored on the web server.
+**Part E:** Good ways of attack that are often missing in matrices: the settings page of the firewall, the shared network for backups, a printer with access to two zones, sign-in details that are stored on the web server.
 
 </details>
 
@@ -360,7 +364,7 @@ Keep the plan together with the rules and always change both. A change begins in
 - Thanks to stateful inspection, you plan only who may begin connections.
 - Everything is forbidden that is not explicitly permitted.
 - Zones limit the damage. Six questions decide what is separated. A small office plans with eight zones and may begin with fewer.
-- Backup, administration and logs get zones of their own, because you need them after the break-in or because they open everything.
+- Backup, management and logs get zones of their own, because you need them after the break-in or because they open everything.
 - The more trusted zone begins. If the weaker one needs something: turn it around, put something in between, permit it narrowly.
 - Outgoing traffic belongs in the plan too.
 - NAT is not a concept for protection, and IPv6 cannot be ignored.
@@ -391,7 +395,7 @@ packet filter, stateful inspection, application-layer firewall, default deny, zo
 
 ### What comes next
 
-The plan is ready. In chapter @setting-up-pf, the matrix becomes a file with about fifteen lines, and the proof table becomes a test you pass.
+The plan is ready. In chapter @setting-up-pf, the matrix becomes a file with fewer than twenty lines, and the proof table becomes a test you pass.
 
 ## Sources {-}
 

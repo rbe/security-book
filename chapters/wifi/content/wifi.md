@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @network-and-command-line and @nmap. You need a router or access point (AP) that you may manage **yourself**, a laptop with nmap, and a phone.
 
-> **Tested with:** The recommendations follow the sources named, as of December 2026. The names in the menus differ from maker to maker. The setup, the measurement and the DNS filter were not tried out on a real router for this chapter. The advice on phone calls was not tried out on a real phone system either.
+> **Tested with:** The recommendations follow the sources named, as of December 2026. The names in the menus differ from maker to maker. The setup, the measurement, also the one over IPv6, and the DNS filter were not tried out on a real router for this chapter. The advice on phone calls was not tried out on a real phone system either.
 
 ## A port forwarding for emergencies
 
@@ -191,6 +191,15 @@ What you expect is that all ports are `filtered`. Every open one belongs to a po
 
 > **Careful:** Check beforehand that the address really is yours. With some connections (DS-Lite, common with German cable and fiber providers), your router has no public IPv4 address of its own, and devices in the office cannot be reached from outside over IPv4 at all [4]. If the router shows no address, or a different one from a website that tells you your address, this address belongs to the provider and may be shared by many. Then do not scan it. What matters then are the openings for IPv6.
 
+**The branch for IPv6.** With DS-Lite, or whenever your devices have IPv6 addresses, you test one computer instead of the router:
+
+1. Choose a device in the office network that offers a service, for example the office server or a printer. Find its global IPv6 address, in the router's device list or with question 1 from section @four-questions-four-systems. It begins with a 2 or a 3. Addresses with `fe80` or `fd` are valid only inside.
+2. In the office network, check that the service answers there: `nmap -6 -Pn -p 22,80,443,445 ADDRESS`. At least one port must be `open`.
+3. Connect the laptop to your phone's hotspot. First the counter-check whether the cell phone network can do IPv6 at all: `nc -6 -vz -w 3 www.debian.org 443`. If that fails, take a different cell phone network.
+4. Repeat the scan that you made inside. Now all ports have to be `filtered`.
+
+If a port is `open` from outside, the router lets IPv6 requests through to this device. Look for the opening in the router, in the menu often next to the port forwardings.
+
 ## Exercise: Putting the guest network and the router to the test
 
 **Step 1: Taking stock (15 minutes).** For your router and every access point, write down: method, length of the password, WPS on or off, age of the firmware, who knows the password. Add remote access, UPnP and every single port forwarding.
@@ -209,7 +218,7 @@ What you expect is that all ports are `filtered`. Every open one belongs to a po
 | 4 | `nmap -Pn -p 22,80,443,445 PRINTER_OR_SERVER` | everything filtered or closed |
 | 5 | `ping` to a second device in the guest network | no answer |
 
-**Step 5: From the street (20 minutes).** First delete every port forwarding that you cannot justify. Then measure through your phone's hotspot as described in section @into-the-office-from-outside, and only your own address. As a counter-check, test a website from there, for example with `nc -vz -w 3 www.openbsd.org 443`. If that succeeds, your measuring point works.
+**Step 5: From the street (20 minutes).** First delete every port forwarding that you cannot justify. Then measure through your phone's hotspot as described in section @into-the-office-from-outside, and only your own address. If your connection has no IPv4 address of its own (DS-Lite), or if your devices have IPv6 addresses, use the branch for IPv6 there and measure one computer. As a counter-check, test a website from there, for example with `nc -vz -w 3 www.openbsd.org 443`. If that succeeds, your measuring point works.
 
 **Step 6: The filter (20 minutes, only if you may use one).** Set up the DNS filter for the guest network or for a single device. Check a blocked and an ordinary address, before and after. Practice unblocking too.
 
@@ -233,6 +242,7 @@ What you expect is that all ports are `filtered`. Every open one belongs to a po
 - All five attempts are recorded with a date, the counter-check too.
 - The internal password is at least 20 characters long and does not hang anywhere.
 - WPS, UPnP and the remote access to the router are off, and so are WPA and WEP.
+- From the cell phone network, nothing answers: neither the router's IPv4 address, if it has one, nor the IPv6 address of a computer in the office.
 - For every remaining port forwarding, there is a purpose and a name in the inventory.
 
 ## Summary

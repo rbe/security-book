@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @risks, @network-and-command-line and @cryptography. Your own computer and your own router are enough for the exercise.
 
-> **Tested with:** This chapter explains how attacks work so that you can recognize them and fend them off. It contains no instructions for carrying them out. The outputs in sections @attacks-on-the-path and @attacks-on-programs come from our own trials on Linux.
+> **Tested with:** This chapter explains how attacks work so that you can recognize them and fend them off. It contains no instructions for carrying them out. The output in section @attacks-on-the-path comes from our own trial on Linux.
 
 ## Eleven boxes
 
@@ -25,7 +25,7 @@ The many names can be sorted by a single question: *what is being outsmarted?*
 | Place | The attacker makes use of | Section |
 |---|---|---|
 | **Person** | trust, hurry, helpfulness | @attacks-on-people |
-| **Account** | weak or reused passwords | @attacks-on-accounts |
+| **Account** | weak or reused passwords, a stolen session | @attacks-on-accounts |
 | **Path** | the fact that in a network, anybody can pose as somebody else | @attacks-on-the-path |
 | **Program** | mistakes in processing input | @attacks-on-programs |
 | **Availability** | the fact that every line and every computer has limits | @attacks-on-availability |
@@ -34,15 +34,15 @@ A firewall works mainly on the path. It decides who may talk to whom at all. It 
 
 ### The same attacks in the OSI model
 
-The technical attacks can also be sorted by the layers from section @how-computers-talk-to-each-other. That helps in choosing the defense, because a measure sees only its own layer and those below it.
+The technical attacks can also be sorted by the seven layers from section @how-computers-talk-to-each-other. That helps in choosing the defense, because a measure sees only its own layer and those below it.
 
-| OSI layer | Attacks | What helps there |
-|---|---|---|
-| 7 to 5: **Application**, Presentation, Session | Injection, XSS, DNS spoofing, brute force, expensive requests | Updates, checked input, second factor, web proxy |
-| 4: **Transport** | Half-open connections (SYN flood, a form of DoS) | Packet filter with connection limits |
-| 3: **Network** | Forged sender addresses, a full line (DDoS) | Packet filter, provider |
-| 2: **Data Link** | ARP spoofing, fake Wi-Fi | Separate networks on the same switch (VLAN, chapter @university-network), protective functions in the switch, signing in to the network (802.1X, in the same chapter) |
-| 1: **Physical** | Pulled cable, jammed radio | Locked cabinet, second line |
+| OSI layer | Attacks that begin there |
+|---|---|
+| 7 to 5: Application, Presentation, Session | Injection, XSS, DNS spoofing, brute force, expensive requests |
+| 4: Transport | Half-open connections (SYN flood, a form of DoS) |
+| 3: Network | Forged sender addresses, a full line (DDoS) |
+| 2: Data Link | ARP spoofing, fake Wi-Fi |
+| 1: Physical | Pulled cable, jammed radio |
 
 It is not always clear where an attack belongs. A buffer overflow can be in any program that processes data from the network, including the part of the operating system that speaks TCP or Wi-Fi. And phishing is missing from the table because it hits the person. The model has no layer for people.
 
@@ -75,7 +75,7 @@ The channel changes, the trick stays the same:
 
 **How you notice it:** The address in the address bar is a different one. The password manager does not offer a password, because it compares the name of the site and is not impressed by logos. On the other side, sign-ins from unusual countries stand out.
 
-**What protects you:** A security key or passkey signs only for the real website (section @yubikey-keys-you-can-touch). The password manager helps for the same reason. Against CEO fraud, the callback rule in section @email-technology-and-one-rule-for-people helps. That section also covers filters and forged senders.
+**What protects you:** A security key or passkey signs only for the real website (section @yubikey-keys-you-can-touch). A code from the phone does not help here: the fake site passes it on together with the password. The password manager helps for the same reason. Against CEO fraud, the callback rule in section @the-callback-rule helps. Filters and forged senders are in the same chapter.
 
 ### Malware and extortion
 
@@ -95,7 +95,7 @@ A more recent trick is called **ClickFix**. A website claims that something is b
 
 ## Attacks on accounts
 
-With a valid password, a break-in is an ordinary sign-in. Attackers get one in three ways without asking anybody.
+With a valid password, a break-in is an ordinary sign-in. Attackers get one in three ways without asking anybody. A fourth way needs no password at all.
 
 ![Three patterns side by side: many passwords for one account, one password for many accounts, stolen pairs on another website](../images/password-attacks.svg)
 
@@ -119,7 +119,25 @@ With every additional character, it takes 36 times as long. That is why length b
 
 **How you notice it:** With brute force, by many failed attempts on one account. With spraying, by single failed attempts on many accounts. With credential stuffing, you see many unknown user names and the occasional success among them.
 
-**What protects you:** A second factor, against all three patterns at once. OWASP calls it by far the best defense [5]. A separate password for every service comes on top. SSH is best set up to accept no passwords at all (section @ssh-remote-access-with-a-key). You build the brake for too many connections in section @acting-tables-and-limits, and the alarm in chapter @monitoring.
+**What protects you:** A second factor, against all three patterns at once, because a password alone is then no longer enough. OWASP calls it by far the best defense [5]. A separate password for every service comes on top. SSH is best set up to accept no passwords at all (section @ssh-remote-access-with-a-key). You build the brake for too many connections in section @acting-tables-and-limits, and the alarm in chapter @monitoring.
+
+### The stolen session
+
+After you have signed in, a website does not ask for your password on every page. It gives your browser a secret, mostly in a cookie, and whoever shows it counts as signed in. This state is called a *session*. If somebody copies the secret, they are in, without a password and without a second factor [6]. There are two common ways:
+
+- **Malware on the computer** copies the sessions out of the browser. Often it is a private computer on which somebody has "just quickly" opened the office mail.
+- **A phishing site that passes everything on** sits between the victim and the real site. The victim enters the password, confirms the code or the question on the phone, and the real site hands out the session, to the attacker in the middle. In a campaign that Microsoft described in 2022, attackers tried this on more than 10,000 organizations [7].
+
+The second factor did its job in both cases. It was asked once, and the theft came afterwards.
+
+**How you notice it:** The provider's list of sign-ins shows a session from an unknown place or device, without a failed attempt before it. New forwarding rules or a second factor that nobody set up are the next step of the attacker.
+
+**What protects you:**
+
+- **A security key or a passkey** against the site in the middle, because it does not sign for the wrong name. It does not help against malware, which waits until you have signed in.
+- **No office sign-in on computers that the office does not look after.** With some providers you can enforce this [7].
+- **Short sessions for administrators.** Sign in for the task, sign out afterwards. Signing out makes the copied secret worthless too, if the provider does it right.
+- **After an incident, end all sessions** and not only change the password. Otherwise the stranger stays signed in (section @when-a-mailbox-has-been-taken-over).
 
 ## Attacks on the path
 
@@ -148,7 +166,7 @@ $ ip neigh show 192.168.10.1
 192.168.10.1 dev ens18 lladdr 3c:37:12:5a:0e:91 REACHABLE
 ```
 
-**What protects you:** Encryption that checks the other side makes the place in the middle worthless. Zones keep strangers out of the network of the workplaces (chapters @planning-firewalls and @wifi). Larger switches can discard false answers. The functions are called *DHCP snooping* and *dynamic ARP inspection* [6]. DHCP (Dynamic Host Configuration Protocol) hands out the addresses in many networks and tells every computer its gateway. These answers can be forged too.
+**What protects you:** Encryption that checks the other side makes the place in the middle worthless. Zones keep strangers out of the network of the workplaces (chapters @planning-firewalls and @wifi). Larger switches can discard false answers. The functions are called *DHCP snooping* and *dynamic ARP inspection* [8]. DHCP (Dynamic Host Configuration Protocol) hands out the addresses in many networks and tells every computer its gateway. These answers can be forged too.
 
 ### DNS spoofing: the wrong phone book
 
@@ -159,12 +177,12 @@ DNS translates names into addresses. In **DNS spoofing**, the computer gets a wr
 *Figure: The question is harmless, the answer can be falsified in three places.*
 
 - **The setting has been changed.** Whoever gets into the router enters a DNS server of their own there. A password left as the factory set it is enough for that.
-- **The answer is forged.** The name server accepts the first answer that fits its question. Forgers have to be faster and hit the ID number and the port, among other things. That is why name servers choose both at random [7].
+- **The answer is forged.** The name server accepts the first answer that fits its question. Forgers have to be faster and hit the ID number and the port, among other things. That is why name servers choose both at random [9].
 - **The entry itself is wrong,** because somebody has taken over the account at the registrar of the domain. Then *everybody* gets the wrong information (section @accounts-outside-the-house).
 
 **How you notice it:** By a certificate warning on a site that was fine yesterday. Two different name servers give different answers. That alone proves nothing yet, because large providers distribute their visitors on purpose.
 
-**What protects you:** The certificate exposes the swindle, because in the first two cases the attacker normally cannot get one for the right name. In the third case they can: whoever controls the domain can have a valid one issued. A second factor for the domain account helps against that. **DNSSEC** (DNS Security Extensions) adds digital signatures to DNS, so that a name server that checks them recognizes a forgery on the way. Both sides have to have it set up. Section @email-technology-and-one-rule-for-people shows how you sign your domain, section @from-the-lab-to-the-real-line how your own name server checks.
+**What protects you:** The certificate exposes the swindle, because in the first two cases the attacker normally cannot get one for the right name. In the third case they can: whoever controls the domain can have a valid one issued. A second factor for the domain account helps against that. **DNSSEC** (DNS Security Extensions) adds digital signatures to DNS, so that a name server that checks them recognizes a forgery on the way. Both sides have to have it set up. Section @certificates-in-the-name-system-dnssec-and-dane shows how you sign your domain, section @from-the-lab-to-the-real-line how your own name server checks.
 
 ### The fake access point
 
@@ -180,77 +198,21 @@ By radio it is easiest. The attacker sets up a Wi-Fi with a well-known name (evi
 
 ## Attacks on programs
 
-A program expects a certain input and gets a different one. If it handles that wrongly, it does things that nobody intended. Buffer overflow and injection are varieties of this one mistake. Use after free and the race condition are about time: something was right a moment ago and no longer is.
+A program expects a certain input and gets a different one. If it handles that wrongly, it does things that nobody intended.
 
-### Buffer overflow
+### Mistakes in memory and in time
 
-A program puts input into an area of memory with a fixed size, the buffer. In a **buffer overflow**, the input is longer than the space, and the program does not check that. The rest overwrites whatever is behind it in memory.
+You will meet these three words in advisories, the makers' messages about vulnerabilities. You cannot see or repair any of them yourself. Chapter @vulnerabilities shows with small programs what happens inside.
 
-![Memory as a row of boxes: at the top the name fits, at the bottom it overflows and overwrites the guard value and the return address](../images/buffer-overflow.svg)
+**Buffer overflow.** An input is longer than the space the program has set aside for it, and the rest overwrites what lies behind. Mostly the program crashes. An attacker chooses the input so that it runs their commands instead, with the rights of the program. In this way, a mistake in a network service becomes a way in without any password. Advisories say "buffer overflow", "out-of-bounds write" or "memory corruption".
 
-*Figure: Like a form with eight boxes, where somebody simply writes on into the next field. That field says where the program is to continue.*
+**Use after free.** The program gives back a piece of memory and later looks at the old address again. By then, something else may lie there, chosen by the attacker. It is like a hotel key that nobody asked for at checkout. Browsers and operating systems are affected often. Advisories say "use after free" or "memory corruption".
 
-Behind it is data with which the program controls itself, for example the address at which it will continue in a moment. Mostly it crashes when an overflow happens. An attacker chooses the input in such a way that it does *not* crash, but runs commands of their choice. They then work with the rights of the program. In this way, a vulnerability in a network service becomes a way in from outside, without any password at all.
+**Race condition.** The program checks something and then acts on the answer. If somebody changes the situation in between, the check was right and the act is wrong. Two clicks at the same moment, for example, redeem one voucher twice. Advisories say "race condition" or "TOCTOU" (time of check to time of use).
 
-This mainly affects programs in C and C++, where the program has to look after the limits itself. Here is the mistake in one line, with the correction below it:
+**How you notice it:** Hardly at all. A service crashes repeatedly, or it starts a command line, which it never does otherwise. With a race condition, something has happened twice that may happen only once.
 
-```c {on="C"}
-char name[8];
-
-strcpy(name, input);                           /* wrong: copies without a limit */
-snprintf(name, sizeof name, "%s", input);      /* right: stops in time */
-```
-
-Today's compilers put a random guard value (stack canary) behind the buffer and check it before the return. If it has changed, the program would rather stop than obey the attacker. A trial with the wrong code and a name that is too long ends like this:
-
-```console {on="Debian 13, GCC"}
-$ ./greeting Jonas
-Hello Jonas
-$ ./greeting Jonas-from-the-planning-office
-*** stack smashing detected ***: terminated
-```
-
-The mistake is still there, but instead of a break-in there is only a crash. Languages such as Python, Java, Go and Rust normally check the limits by themselves. Even so, the problem has not disappeared: in the list of the 25 most dangerous weaknesses of 2025, writing outside the limits is in 5th place, and three kinds of buffer overflow follow in 11th, 14th and 16th place [8].
-
-**How you notice it:** A service crashes repeatedly, or it starts a command line, which it never does otherwise. Security advisories say "buffer overflow", "out-of-bounds write" or "memory corruption".
-
-**What protects you:** You do not repair the mistake yourself, the maker does. Your means are updates (chapter @vulnerabilities), few services that can be reached, and services without administrator rights (chapter @hardening-servers). The choice of system counts too: OpenBSD switches on guard values, random memory addresses (address space layout randomization, ASLR) and the separation of writable and executable memory (W^X, "write xor execute") from the start [9].
-
-### Use after free
-
-A program borrows a piece of memory, gives it back and later looks at the old address again. By then, something else may lie there. This mistake is called **use after free**. It works like a hotel key that nobody asked for at checkout: the room goes to the next guest, and the old key still opens it.
-
-![Three states of one place in memory: the role guest moves in, the place is given back, the text of a stranger moves in, and the old address still leads there](../images/use-after-free.svg)
-
-*Figure: The address stays the same, the guest changes. The program believes it is reading the role, and it reads what somebody else has put there.*
-
-It becomes an attack when the attacker decides who moves in next. In this example, the program remembers the role of a user, and after signing out it stores a text from outside:
-
-```c {on="C"}
-char *role = malloc(16);
-strcpy(role, "guest");
-free(role);                          /* signed out, the memory is given back */
-
-char *note = malloc(16);
-strcpy(note, "admin");               /* a text that a stranger has typed in */
-
-printf("role: %s\n", role);          /* wrong: the old address */
-```
-
-Built and started, it prints:
-
-```console {on="Debian 13, GCC"}
-$ ./role
-role: admin
-```
-
-Nothing crashed, and no limit was crossed. That is why the guard value from the previous section notices nothing. For developers, there are testing tools that report such an access while the program runs. In languages that manage memory by themselves, such as Python, Java and Go, the mistake normally cannot happen. Rust refuses it when the program is built, except in parts marked as `unsafe`.
-
-In the list just mentioned, use after free is in 7th place. If you count only the vulnerabilities on it that are known to be exploited, it is in 2nd place, ahead of writing outside the limits [12]. Browsers and kernels are affected often, because they are large, written in C and C++, and process foreign data all the time.
-
-**How you notice it:** Hardly at all, sometimes by a crash. Advisories say "use after free" or, more generally, "memory corruption".
-
-**What protects you:** The same as with the buffer overflow, the update first of all. Restart the program afterwards, because a browser that has been open for three weeks is still the old one. Programmers find both mistakes in small programs to try out, with the tools that notice them, in the chapter ["Memory: where the data lives"](https://github.com/rbe/software-development-book/blob/main/chapters/memory/content/memory.md) of *Art of Coding*, our book on software development.
+**What protects you:** The update, and a restart afterwards: a browser that has been open for three weeks is still the old one. Until then, few services that can be reached and few rights limit the damage (chapter @hardening-servers).
 
 ### Input that turns into commands
 
@@ -265,33 +227,15 @@ Web applications put commands together from input. If the program does not separ
 
 Two relatives do not slip in a command, but a request. With *CSRF* (cross-site request forgery), another website makes use of the fact that you are signed in to an application at the moment. With *SSRF* (server-side request forgery), a server fetches an internal address for the attacker.
 
-Injection and XSS lead the list just mentioned, XSS in 1st place and SQL injection in 2nd [8].
+In the list of the 25 most dangerous weaknesses of 2025, XSS is in 1st place and SQL injection in 2nd [10].
 
 **How you notice it:** Error messages from the database appear on the website. The web server's log contains requests with quotation marks and command words.
 
 **What protects you:** Passing commands and data separately, and making output harmless. Chapters @owasp and @untrusted-input show both with examples. If you only use finished applications, updates are your means.
 
-### Faster than the check
-
-A program checks something and then acts on the answer. In between, a moment passes. If somebody changes the situation in this moment, the check was right and the act is wrong. This is a **race condition**: the result depends on who is faster. The special case "checked, then changed, then used" is called TOCTOU (time of check to time of use).
-
-![Two clicks on the same voucher: both ask before either of them has redeemed it, both get a yes, and the voucher is used twice](../images/race.svg)
-
-*Figure: Every single step is correct. The mistake is in the gap between asking and redeeming.*
-
-| Where | Checked | Done | What gets in between |
-|---|---|---|---|
-| Web shop (section @the-ten-risks) | Is the voucher unused? | Redeem it | a second click |
-| Script (section @errors-that-simply-carry-on) | Is the name in `/tmp` free? | Write the file | somebody else's file with this name |
-| Container (section @tightening-containers) | Is this the harmless file? | Mount it | a link to another file |
-
-**How you notice it:** Something happened twice that may happen only once, and nobody can repeat it. In a test by one person, it almost never shows. Advisories say "race condition" or "TOCTOU".
-
-**What protects you:** For finished programs, the update. For your own, checking and acting in one step that nobody can get into. Sections @the-ten-risks and @errors-that-simply-carry-on show one example each.
-
 ### Zero-day: the vulnerability without a fix
 
-A **zero-day vulnerability** is exploited before there is a fix (patch). The maker had zero days. So the name describes a point in time. Any kind of mistake can be behind it, a buffer overflow too.
+A **zero-day vulnerability** is exploited before there is a fix (patch). The maker had zero days. So the name describes a point in time. Any kind of mistake can be behind it, one in memory too.
 
 ![Timeline: a vulnerability comes into being, is exploited, a fix appears, the fix is installed. Before the fix it is a zero-day, after it a homemade gap](../images/zero-day.svg)
 
@@ -311,7 +255,7 @@ Instead of attacking a hundred companies, it is enough to change the program tha
 
 *Figure: The update is genuine, the sender is right, and so is the signature. What was changed is the program before that.*
 
-A well-known case is `xz`, a small program for compressing data that is part of many Linux systems. In March 2024 it was noticed that malicious code was hidden in the project's packages from version 5.6.0 on [10]. It was discovered before it reached the stable release of Debian.
+A well-known case is `xz`, a small program for compressing data that is part of many Linux systems. In March 2024 it was noticed that malicious code was hidden in the project's packages from version 5.6.0 on [11]. It was discovered before it reached the stable release of Debian.
 
 **How you notice it:** Mostly from the news or from the maker. That is why you have to know which programs run in your network.
 
@@ -335,7 +279,7 @@ One variety uses other people's servers as amplifiers (amplification attack). Th
 
 **How you notice it:** From outside, nothing can be reached, the line is full, and the server itself may be bored. Check the harmless reasons first: an excavator, a fault at the provider, a mention on television.
 
-**What protects you:** Preparation. Ask your provider what they do in an attack and whom you can call at night. With an overloaded line, it does not work without them [11]. The website of a small office belongs with a hosting company that already has such filters. For an office without public services of its own, DDoS is a small risk.
+**What protects you:** Preparation. Ask your provider what they do in an attack and whom you can call at night. With an overloaded line, it does not work without them [12]. The website of a small office belongs with a hosting company that already has such filters. For an office without public services of its own, DDoS is a small risk.
 
 ## Attacks rarely come alone
 
@@ -345,13 +289,15 @@ For you, that has a good side. You do not have to stop every attack at the first
 
 | Measure | Works against | Chapter |
 |---|---|---|
-| Second factor, best of all a security key | Phishing, brute force, spraying, credential stuffing | @cryptography, @office-cloud |
-| Updates according to plan | Buffer overflow, use after free, injection and XSS in finished programs, almost everything after the day of the fix | @vulnerabilities |
+| Any second factor | Brute force, spraying, credential stuffing | @cryptography, @office-cloud |
+| Security key or passkey | These three, and phishing that passes everything on | @cryptography, @office-cloud |
+| Office sign-in only on the office's computers | The stolen session | @attacks-on-accounts |
+| Updates according to plan | Mistakes in memory and in time, injection and XSS in finished programs, almost everything after the day of the fix | @vulnerabilities |
 | Encryption that checks the other side | Man-in-the-middle, ARP and DNS spoofing, fake Wi-Fi | @cryptography, @wifi |
 | Zones and few open services | Spreading, zero-day, ARP spoofing by guests | @planning-firewalls to @running-pf, @university-network |
 | Few rights | Malware, extortion, consequences of every vulnerability | @workplaces, @hardening-servers, @central-login |
 | Separate backup | Extortion, defects and mishaps too | @office-backup, @server-backup |
-| Callback rule | CEO fraud, false account numbers | @workplaces |
+| Callback rule | CEO fraud, false account numbers | @office-email |
 | Agreement with the provider | DDoS | @attacks-on-availability |
 
 At the end of the afternoon, Jonas sends the questionnaire back. The empty boxes now hold a sentence, for zero-day for example: "We cannot prevent them. The web server is in a zone of its own and cannot reach the office network." The customer calls and asks whether they may use this wording themselves.
@@ -388,6 +334,7 @@ The right address is mostly on the router's label or in its web interface, often
 | Phishing          |             |                 |                 |           |
 | Extortion         |             |                 |                 |           |
 | Password attacks  |             |                 |                 |           |
+| Stolen session    |             |                 |                 |           |
 | Man-in-the-middle |             |                 |                 |           |
 | Vulnerabilities   |             |                 |                 |           |
 | Supply chain      |             |                 |                 |           |
@@ -427,9 +374,10 @@ Carry the empty fields over as risks into your list from chapter @risks.
 - Attacks begin in five places: person, account, path, program, availability.
 - Phishing fails against a sign-in that checks the name of the website.
 - A second factor helps against brute force, spraying and credential stuffing. A separate password for every service takes away the basis of the third.
+- A stolen session gets past every second factor. Only a security key or passkey stops the phishing site in the middle, and only ending all sessions throws the stranger out.
 - ARP spoofing, DNS spoofing and fake access points put somebody in the middle. Encryption that checks the other side makes that place worthless.
-- Buffer overflow and injection have the same cause: input is not checked or not separated from the command.
-- Use after free and race condition are mistakes in time. Every single step looks right, so nobody finds them by just trying things out.
+- Buffer overflow, use after free and race condition are words from advisories. Your means against them is the update.
+- With injection and XSS, the program does not separate input from commands.
 - Zero-day describes a point in time. More often, the damage comes from the vulnerability that has had a fix for a long time.
 - Against a full line, only somebody in front of it can help.
 
@@ -440,7 +388,8 @@ Carry the empty fields over as risks into your list from chapter @risks.
 3. Can somebody on the internet carry out ARP spoofing in your LAN?
 4. The address bar shows the right name, the certificate is valid. With which kind of DNS spoofing can the site be fake all the same?
 5. Today, a maker publishes the fix for a zero-day vulnerability. Does that make things safer or more dangerous for you?
-6. Your firewall discards all the packets of a DDoS attack. Why can your website still not be reached?
+6. Mira's mailbox has a second factor by app. Somebody reads her mail all the same, and nobody knows her password. How can that be, and why is a new password not enough?
+7. Your firewall discards all the packets of a DDoS attack. Why can your website still not be reached?
 
 <details>
 <summary>Answers</summary>
@@ -450,7 +399,8 @@ Carry the empty fields over as risks into your list from chapter @risks.
 3. Not directly. ARP does not leave its own network. But if they have taken over a computer in the LAN, they can do it from there.
 4. If somebody has taken over the account at the registrar of the domain. Then they can change the entry and have a valid certificate issued.
 5. Both. With the update, you are protected. Without it, the danger grows, because now everybody can read up on what was fixed.
-6. The packets have already filled the line before the firewall sees them. There is no room left for the customers' requests.
+6. Somebody has copied the running session, through malware or through a phishing site that passed everything on. The session may go on running after the password has changed. So end all sessions, and use a security key or passkey from then on.
+7. The packets have already filled the line before the firewall sees them. There is no room left for the customers' requests.
 
 </details>
 
@@ -469,12 +419,12 @@ Several attacks in this chapter give themselves away in the network traffic: by 
 3. Figures from the Verizon DBIR 2026 on ransomware and updates according to: Help Net Security, May 20, 2026, <https://helpnetsecurity.com/2026/05/20/verizon-2026-dbir-findings>
 4. Microsoft: Think before you Click(Fix), Analyzing the ClickFix social engineering technique, August 21, 2025, <https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/>
 5. OWASP: Credential Stuffing Prevention Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html>
-6. MITRE ATT&CK: T1557.002 ARP Cache Poisoning, <https://attack.mitre.org/techniques/T1557/002>
-7. IETF: RFC 5452, Measures for Making DNS More Resilient against Forged Answers, January 2009, <https://datatracker.ietf.org/doc/html/rfc5452>
-8. MITRE: 2025 CWE Top 25 Most Dangerous Software Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html>
-9. OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
-10. Debian Security Tracker: CVE-2024-3094, <https://security-tracker.debian.org/tracker/CVE-2024-3094>
-11. Landesamt für Sicherheit in der Informationstechnik (Bavaria): Leitfaden zur Abwehr von Distributed Denial of Service (DDoS) - Angriffen (guide to fending off DDoS attacks, in German), version 1.0, August 18, 2023, <https://lsi.bayern.de/mam/aktuelles/ddos-prevention-leitfaden_v1_0.pdf>. The BSI has an overview in German at <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Gefaehrdungen/DDoS/ddos_node.html>
-12. MITRE: 2025 CWE Top 10 KEV Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_kev_list.html>
+6. MITRE ATT&CK: T1539 Steal Web Session Cookie, <https://attack.mitre.org/techniques/T1539>
+7. Microsoft: From cookie theft to BEC, Attackers use AiTM phishing sites as entry point to further financial fraud, July 12, 2022, <https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/>
+8. MITRE ATT&CK: T1557.002 ARP Cache Poisoning, <https://attack.mitre.org/techniques/T1557/002>
+9. IETF: RFC 5452, Measures for Making DNS More Resilient against Forged Answers, January 2009, <https://datatracker.ietf.org/doc/html/rfc5452>
+10. MITRE: 2025 CWE Top 25 Most Dangerous Software Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html>
+11. Debian Security Tracker: CVE-2024-3094, <https://security-tracker.debian.org/tracker/CVE-2024-3094>
+12. Landesamt für Sicherheit in der Informationstechnik (Bavaria): Leitfaden zur Abwehr von Distributed Denial of Service (DDoS) - Angriffen (guide to fending off DDoS attacks, in German), version 1.0, August 18, 2023, <https://lsi.bayern.de/mam/aktuelles/ddos-prevention-leitfaden_v1_0.pdf>. The BSI has an overview in German at <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Gefaehrdungen/DDoS/ddos_node.html>
 
 The speeds in the table in section @attacks-on-accounts are assumed, and the times are calculated from them. The examples in the exercise are made up.

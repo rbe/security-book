@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapter @nothing-to-steal and your list. You need your phone, a computer or a tablet, and an hour in which nobody wants anything from you.
 
-> **Tested with:** The advice comes from the Federal Office for Information Security (BSI) and the German consumer advice centers (Verbraucherzentralen), retrieved on December 24, 2026. The exercise was not tried with the accounts of particular providers. The menus have slightly different names everywhere.
+> **Tested with:** The advice comes from the Federal Office for Information Security (BSI) and the German consumer advice centers (Verbraucherzentralen), retrieved on December 24, 2026. What opens a built-in manager is described by Google and Apple, retrieved on December 31, 2026. The exercise was not tried with the accounts of particular providers. The menus have slightly different names everywhere.
 
 ## The tulip bulbs
 
@@ -42,6 +42,7 @@ A **password manager** is a program that keeps your passwords in encrypted form.
 |---|---|---|
 | Advantage | already there, nothing to install | runs on devices from different makers, can do more |
 | Drawback | according to the BSI, malware on the computer gets at passwords in the browser fairly easily [2] | you have to choose it and set it up, and some cost money |
+| What opens it | mostly the password of your Google or Apple account and the code of your device | a master password of its own |
 | Right for you if | you would otherwise use *none at all* | your phone and your computer come from different makers |
 
 Both are much better than one password for everything. Take the one that you will set up today. You can switch later.
@@ -53,6 +54,21 @@ The master password has to be long. In return, it may consist of ordinary words,
 Let chance choose, because on your own you will only think of things that are close to you. Open a book at five random places and take the first noun each time. Do not take a line from a song. The programs know songs too.
 
 Write the master password on paper and put it where you keep your passport. That is allowed. A piece of paper in a drawer is safe from the whole internet, and if you forget the password, in the worst case all the others are lost with it.
+
+### What must not live only in the manager
+
+Mira takes the manager that is built into her phone. It never asks her for a master password. It opens with her Google account and the code of the phone, and she is pleased that there is one thing less to remember. Then she thinks of the lake from chapter @nothing-to-steal. The new phone will ask for the password of the Google account. Where is it? In the manager. And the manager? Behind the Google account.
+
+With a built-in manager, the password of the Google or Apple account *is* the master password. If you forget it, the saved passwords can be out of reach, and depending on the settings even the maker cannot open them [6]. So whatever leads *into* the manager must not lie only *in* the manager:
+
+| What | Why |
+|---|---|
+| The master password of a separate manager | it opens everything |
+| The password of the Google or Apple account, if the manager belongs to it | the same, only under another name |
+| The password of your mailbox, if it is a Gmail or iCloud mailbox | it is the *same* password as that of the account |
+| The code of the phone or computer | a new device may ask for the code of the old one before it hands over the passwords [7] |
+
+Do not let the manager make up random characters for these. Take words, as above, because one day you will have to type them on a strange keyboard. Write them on the same piece of paper. You may save them in the manager *as well*, for everyday life.
 
 > **Tip:** If the password manager offers *no* password on a site where you do have an account, stop. It compares the address exactly and is not taken in by a nice logo. Perhaps you are on a fake site. That is what chapter @urgent-mail is about.
 
@@ -115,10 +131,11 @@ You move your mailbox to the new way, and then you test whether it has helped.
 
 **Part A: Set it up (30 minutes).**
 
-1. Set up the password manager, make up the master password and write it down.
-2. Look in the settings of your mailbox for the phone number and the second mail address that are stored there for emergencies. Are they still correct?
-3. Change the password of the mailbox. Let the password manager make up a new one and save it.
-4. Turn on the second proof and print the recovery codes.
+1. Look in the settings of your mailbox for the phone number and the second mail address that are stored there for emergencies. Are they still correct?
+2. Set up the password manager. Make up a password from words and write it on paper *before* you use it. With a separate manager, it becomes the master password. With a built-in one, it becomes the new password of the Google or Apple account.
+3. Is your mailbox part of this account, as with Gmail or iCloud? Then you have just changed its password, and it is on paper. If not, change the password of the mailbox now. Let the manager make up a new one and save it.
+4. Turn on the second proof for the mailbox, and for the account of a built-in manager too. Print the recovery codes.
+5. Compare the paper with the table in section @let-the-password-manager-remember. Is everything on it that opens your manager?
 
 **Stay signed in on this device** until part B has worked. If something goes wrong, you can still get to the settings.
 
@@ -134,6 +151,8 @@ You move your mailbox to the new way, and then you test whether it has helped.
 
 <details>
 <summary>Hints</summary>
+
+**Part A:** Are you not sure which account your built-in manager belongs to? Open its settings, the mail address of the account is shown there. If the paper gets lost while you are still signed in, nothing has happened yet: choose new words and write them down again.
 
 **Part B, attempt 1:** If the old password still works, you probably did not save the change. Or you changed the password of a *different* account with the same provider.
 
@@ -151,12 +170,13 @@ If a mail program fetches your mail and now reports an error, it knows only the 
 
 - The old password no longer opens your mailbox.
 - The new one does not open it either, as long as the code is missing.
-- You can find the master password and the recovery codes on paper without turning on a device.
+- You can find the master password, or the password of the account that your manager belongs to, and the recovery codes on paper without turning on a device.
 
 ## Summary
 
 - Every account gets a password of its own. The password manager remembers it.
 - The master password consists of several unrelated words and lies on paper next to your passport.
+- A built-in manager opens with your Google or Apple account. Then its password takes the place of the master password and belongs on paper too.
 - The second proof also stops somebody who already has your password.
 - You may accept a passkey when a service offers you one.
 - The mailbox comes first, then the phone account, then the money.
@@ -195,5 +215,7 @@ Why such a key does not fit a fake site is explained later, in section @yubikey-
 3. BSI: Zwei-Faktor-Authentisierung (two-factor authentication, in German), retrieved on December 24, 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Zwei-Faktor-Authentisierung/zwei-faktor-authentisierung_node.html>
 4. BSI: Passkeys, anmelden ohne Passwort (passkeys, in German), retrieved on December 24, 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Passkeys/passkeys-anmelden-ohne-passwort_node.html>
 5. Verbraucherzentrale NRW: So finden Sie heraus, ob Ihre Login-Daten gestohlen wurden (finding out whether your login data was stolen, in German), as of August 6, 2026, <https://www.verbraucherzentrale.nrw/node/92617>
+6. Google: Get started with on-device encryption, retrieved on December 31, 2026, <https://support.google.com/accounts/answer/11350823>
+7. Apple: Use the Passwords app to create, manage, and share passwords and passkeys across Apple devices, retrieved on December 31, 2026, <https://support.apple.com/en-gb/120758>
 
 Mira, the garden shop and the robot vacuums are invented.

@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @cryptography and @lab. For the exercises you need the lab machines `admin`, `fw` and `web`. Part E of the exercise is optional. For it, you also need a YubiKey or another FIDO2 key.
 
-> **Tested with:** In December 2026, the commands in section @the-yubikey-in-operation were compared with the manuals of Yubico, OpenSSH and GnuPG, but not run with a real device. The list of allowed names and the revocation in Part D of the exercise ran with nginx 1.24 on Ubuntu 24.04, not on the lab machine.
+> **Tested with:** In December 2026, the commands in section @the-yubikey-in-operation were compared with the manuals of Yubico, OpenSSH and GnuPG, but not run with a real device. The list of allowed names and the revocation in Part D of the exercise ran with nginx 1.24 on Ubuntu 24.04, not on the lab machine. The records for DNSSEC and DANE are examples, and the queries in section @certificates-in-the-name-system-dnssec-and-dane were not tried out with a mail server.
 
 ## The key nobody misses
 
@@ -121,6 +121,37 @@ Programs offer switches to turn off the check, with `curl` for example `-k`. In 
 ```console {on="admin, Debian 13"}
 $ curl --cacert lab-certificate.pem https://web.lab.example/
 ```
+
+## Certificates in the name system: DNSSEC and DANE
+
+A certificate is only as good as the way in which its owner is confirmed. For mail between servers, the name system does that job. SPF, DKIM and DMARC say *who* a mail comes from (section @checking-the-sender-spf-dkim-and-dmarc). Whether somebody reads along on the way is a different question. Mail servers encrypt between themselves if both offer it. But whoever sits in between can strike out the offer, and then the mail travels on in the open without anybody noticing. Three methods close the gap:
+
+| Method | What it does | What it needs |
+|---|---|---|
+| **DNSSEC** | signs the records of your domain, so that a name server that checks them rejects forgeries | The hosting company and the registrar of the domain have to support it |
+| **DANE** (DNS-based Authentication of Named Entities) | names in the DNS the fingerprint of the certificate that the mail server has to show. Then the connection is always encrypted | DNSSEC, because a fingerprint that can be forged would be worthless |
+| **MTA-STS** (Mail Transfer Agent Strict Transport Security) | puts the same demand on a website | A website with a valid certificate, no DNSSEC |
+
+The BSI demands DANE from mail providers in both directions, and reports about failed encryption (TLS reporting, TLSRPT). It only recommends MTA-STS [7].
+
+**Which part of this is your job.** If your mail is with a hosting company, the record for DANE belongs to the name of *its* mail server. All you can do is choose the company by that. Your own domain, however, you sign yourself, mostly with a switch in the administration called *DNSSEC*. The hosting company signs the records, and the fingerprint of its key, the **DS record** (delegation signer), is deposited with the registry, which for .de is DENIC. If the domain and the name server are with two companies, you carry it over by hand.
+
+> **Careful:** Before you move to another hosting company with a signed domain, switch DNSSEC off at the old one and wait until the DS record has disappeared and its validity has expired, two days to be on the safe side. If it still points to the old key, the domain is gone for everybody whose name server checks it. The website and mail then fail at the same time.
+
+You can check everything from outside. You put the name of the mail server from the first answer into the last line:
+
+```console {on="Linux, macOS"}
+$ dig +short MX office.example
+10 mail.hoster.example.
+$ dig +short DS office.example
+$ dig +short TLSA _25._tcp.mail.hoster.example
+```
+
+If nothing comes back for the second question, the domain is not signed. If nothing comes back for the third, there is no DANE. A good answer begins with `3 1 1`: exactly this key counts, compared by SHA-256 [9]. As a counter-check, you ask the same for a provider for whom the BSI's E-Mail-Checker, a website for testing mail providers, reports everything as fulfilled [8].
+
+If you run the mail server yourself, the new fingerprint goes into the DNS *before* the new key, and the old one stays beside it for the time being [9]. The other way round, exactly those senders who do it especially well will reject your mail.
+
+> **What this does not prevent.** What is protected is the line. Both providers can still read along if they want to. Only end-to-end encryption helps against that (chapter @cryptography).
 
 ## Client certificates: the visitor shows an ID too
 
@@ -323,7 +354,7 @@ $ openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www
 
 Open a second window on `web` and enter `10.10.30.10 web.lab.example` in `/etc/hosts`. Fetch the page three times and explain the differences:
 
-```console {on="admin, Debian 13"}
+```console {on="web, Debian 13"}
 $ curl https://web.lab.example:8443/
 $ curl --cacert certificate.pem https://web.lab.example:8443/
 $ curl --cacert certificate.pem https://localhost:8443/
@@ -409,6 +440,8 @@ Copy `ca.crl` to `/etc/nginx/lab/` again and reload nginx. What does accounting 
 
 **Part F: Tidying up (15 minutes).** Create the register from section @a-register-of-keys-and-certificates for your lab. Enter everything that was created in Parts A to E. Then check with `-checkend` which certificate will still be valid in 60 days.
 
+**Part G: The path of the mail (10 minutes).** On your own computer, query DS and TLSA for your own domain and for two business partners, as in section @certificates-in-the-name-system-dnssec-and-dane.
+
 <details>
 <summary>Hints</summary>
 
@@ -419,6 +452,8 @@ Copy `ca.crl` to `/etc/nginx/lab/` again and reload nginx. What does accounting 
 **Part D:** The six results are in the table in section @which-service-may-call-which. After the revocation, accounting gets error 400, because nginx already rejects the certificate. The new certificate is accepted with 200: what is revoked is the serial number, not the name. In practice this means: if you want to shut out a service completely, take it off the list. If only its key is lost, revoke the certificate. Afterwards, stop nginx with `systemctl stop nginx`.
 
 **Part F:** The certificate from Part B is valid for 30 days, and the command reports `Certificate will expire` for it. The client certificate from Part C is valid for 90 days and passes the check. Do not forget `forged.pem` in the list: leftovers from exercises must be entered or deleted too.
+
+**Part G:** Silence is the normal case for both questions. Note it down as a question for the hosting company.
 
 </details>
 
@@ -436,6 +471,7 @@ Copy `ca.crl` to `/etc/nginx/lab/` again and reload nginx. What does accounting 
 - SSH keys replace passwords. Compare the fingerprint of the server the first time.
 - You switch off passwords only when the sign-in with a key is proven to work.
 - It is best if certificates renew themselves. Forgotten ones are a frequent cause of outages.
+- DNSSEC and DANE protect the path of the mail. Your part is a signed domain and the choice of the provider.
 - With client certificates, the visitor shows an ID too. They need a certificate authority of your own and a plan for revoking.
 - A valid certificate says who is calling. A list decides whether the caller may.
 - A YubiKey keeps SSH keys, certificates and GPG keys in such a way that nobody can copy them.
@@ -462,7 +498,7 @@ Copy `ca.crl` to `/etc/nginx/lab/` again and reload nginx. What does accounting 
 
 ### New terms
 
-SSH key, client certificate, mutual TLS, certificate revocation list, authorization, confused deputy. Short explanations are in the glossary (chapter @glossary).
+SSH key, DANE, MTA-STS, DS record, client certificate, mutual TLS, certificate revocation list, authorization, confused deputy. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -476,3 +512,6 @@ The access to your lab now depends on keys. What travels over the lines, you hav
 4. Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
 5. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
 6. nginx: Module ngx_http_ssl_module and ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>
+7. BSI: TR-03108 Secure Email Transport, version 2.0, June 1, 2023, sections 4.1.5 to 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
+8. BSI: E-Mail-Checker (in German), retrieved on December 28, 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
+9. CaptainDNS: DANE/TLSA, die Komplettanleitung (the complete guide, in German), retrieved on December 28, 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>

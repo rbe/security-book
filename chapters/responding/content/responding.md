@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can act in the right order during a security incident, and you have a yearly plan that brings together all the checks of a larger network.
 
-**Prerequisites:** Chapters @emergency, @running-pf, @hardening-servers and @monitoring. The emergency card, the reporting duties and the fallback operation from chapter @emergency apply here too. This chapter adds what the technicians do in a network with servers and zones.
+**Prerequisites:** Chapters @emergency, @running-pf, @hardening-servers, @central-login and @monitoring. The emergency card, the reporting duties and the fallback operation from chapter @emergency apply here too. This chapter adds what the technicians do in a network with servers and zones.
 
 > **Tested with:** The information about reporting duties applies to Germany, as of December 2026. It is not legal advice. The commands for pf were run on OpenBSD 8.0, including the ruleset for the emergency with measurements from all four zones, the snapshot with memory on Proxmox VE 9.3, both in virtual machines. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks.
 
@@ -53,26 +53,37 @@ Then you check whether the alarm is right. The note from section @from-the-alarm
 
 **Containment** means: it does not get worse. Disconnect the computer from the network, but **do not switch it off**. In memory there are traces that disappear with the power: running programs, open connections, sometimes even keys.
 
-On `fw` (OpenBSD) with the table from chapter @setting-up-pf:
+On `fw` (OpenBSD) with the table from chapter @setting-up-pf, first block new connections. Then write down which ones are open right now:
 
 ```console {on="fw, OpenBSD 8.0, pf"}
+# mkdir -p -m 700 /var/incident && cd /var/incident
+# pfctl -t blocked -T show > blocked.txt
 # pfctl -t blocked -T add 10.10.30.10
+# pfctl -vss > states.txt
+```
+
+`states.txt` is evidence that exists only in this minute: whom the computer is talking to, for how long and how much. The next two lines erase it from the firewall, because they end the connections from this computer and to it:
+
+```console {on="fw, OpenBSD 8.0, pf"}
 # pfctl -k 10.10.30.10
 # pfctl -k 0.0.0.0/0 -k 10.10.30.10
 ```
 
-The last two lines end existing connections from this computer and to it. Without them, they keep running, as you know from chapter @setting-up-pf.
+Without them, open connections keep running, as you know from chapter @setting-up-pf.
 
 > **The same with nftables: containing.**
 >
 > ```console {on="Debian 13, nftables"}
+> # mkdir -p -m 700 /var/incident && cd /var/incident
+> # nft list ruleset > ruleset.txt
 > # nft add element inet fw blocked { 10.10.30.10 }
 > # nft insert rule inet fw forward ip daddr 10.10.30.10 drop
+> # conntrack -L > states.txt
 > # conntrack -D -s 10.10.30.10
 > # conntrack -D -d 10.10.30.10
 > ```
 >
-> The second line also blocks the way *to* this computer, which the list alone does not do.
+> `ruleset.txt` holds the list `blocked` too. The line with `insert` also blocks the way *to* this computer, which the list alone does not do. `conntrack -L` has to come before `-D`, because `-D` deletes what you want to keep.
 
 Keep the limit of this measure in mind: the attacker still reaches other computers *in the same zone*, because this traffic does not pass `fw`. So with a virtual machine, you additionally disconnect the network card, and with a real computer you pull the cable.
 
@@ -83,7 +94,7 @@ Containment includes accounts too. Lock the affected account and end its running
 | A server is behaving suspiciously | Disconnect from the network, leave switched on |
 | An account was taken over | Lock it, end sessions, set up the second factor anew |
 | Encryption is running right now | Immediately disconnect all reachable systems, the hard way too. Here speed counts more than traces |
-| Extent unclear | Cut the connection to the internet and between the zones, take the backup off the network |
+| Extent unclear | Cut the connection to the internet and between the zones (section @a-ruleset-for-the-emergency), take the backup off the network |
 
 The last row hurts. So settle *beforehand* with management who may order it, and that this person can be reached on a Friday evening or has a deputy.
 
@@ -97,21 +108,26 @@ The last row hurts. So settle *beforehand* with management who may order it, and
    # qm snapshot 231 incident --vmstate 1
    ```
 
-2. **The firewall's network state and logs.**
+2. **The firewall's logs.** The open connections are already in `states.txt` from step 2. The log goes next to it:
 
    ```console {on="fw, OpenBSD 8.0, pf"}
-   # pfctl -ss > states.txt
    # cp /var/log/pflog* /var/incident/
    ```
 
 3. **Disks.** A copy of the entire disk, before anybody cleans anything up.
-4. **Checksums** of everything, noted in the written record:
+4. **The collection point.** It deletes logs after 90 days. One command stops that (section [How long to keep it on the collection point](#how-long-to-keep-it-on-the-collection-point)):
+
+   ```console {on="loghost, Debian 13"}
+   # touch /etc/keep-logs
+   ```
+
+5. **Checksums** of everything, noted in the written record:
 
    ```console {on="admin, Debian 13"}
    $ sha256sum * > checksums.txt
    ```
 
-After that, work only with copies. Think of retention: logs that are deleted automatically after 90 days now have to be exempted from this.
+After that, work only with copies.
 
 In an emergency, get professionals for this step. Searching the running system without the necessary skill often does more damage than waiting.
 
@@ -133,6 +149,8 @@ A sensible order:
 4. The application without which the office cannot work
 5. Everything else
 
+If the attacker had an administrator account of the domain or was on the domain controller, all accounts are theirs, and new passwords alone do not change that. Then section [When the domain itself was taken over](#when-the-domain-itself-was-taken-over) comes before point 3.
+
 All passwords and keys that were on affected systems count as known and are replaced. Monitor the restored systems especially closely for a few weeks.
 
 ### Step 5: Evaluate
@@ -146,6 +164,73 @@ The **lessons learned** meeting takes place within two weeks, while memories are
 5. What do we change, who does it, by when?
 
 You are looking for causes, not for somebody to blame. "The employee clicked" is not a cause. "One click was enough to get at all project data" is one. The university from chapter @university-network even published its report. Everybody benefits from that, this book included.
+
+## A ruleset for the emergency
+
+If you do not know how far the attacker has got, you separate everything. You prepare the ruleset for this on a quiet day. It lets nothing through between the zones anymore. What remains is your access to the firewall and to the collection point, and the firewall's own logs:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.emergency"}
+# /etc/pf.emergency on fw: nothing between the zones, only admin may reach loghost
+lan     = "vio0"
+logzone = "vio3"
+admin   = "10.10.10.10"
+loghost = "10.10.50.20"
+
+set block-policy drop
+set skip on lo
+
+block log all
+pass in  on $lan inet proto tcp from $admin to ($lan) port 22
+pass in  on $lan inet proto tcp from $admin to $loghost port 22
+pass out on $logzone inet proto tcp to $loghost port { 22 514 }
+```
+
+No rule in this file uses the table `<blocked>`, so its entries have no effect for now. pf keeps them in memory, but a restart empties the table. So first save the table and the open connections, then load:
+
+```console {on="fw, OpenBSD 8.0, pf"}
+# mkdir -p -m 700 /var/incident && cd /var/incident
+# pfctl -t blocked -T show > blocked-all.txt
+# pfctl -vss > states-all.txt
+# pfctl -nf /etc/pf.emergency && pfctl -f /etc/pf.emergency
+```
+
+Loading it is not enough, because existing connections keep running. End them for the guest network and the DMZ, in both directions:
+
+```console {on="fw, OpenBSD 8.0, pf"}
+# pfctl -k 10.10.20.0/24
+# pfctl -k 0.0.0.0/0 -k 10.10.20.0/24
+# pfctl -k 10.10.30.0/24
+# pfctl -k 0.0.0.0/0 -k 10.10.30.0/24
+```
+
+> **The same with nftables: the "emergency" ruleset.** It is a second file, for example `/etc/nftables.emergency`:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.emergency"}
+> flush ruleset
+> table inet fw {
+>   chain input {
+>     type filter hook input priority filter; policy drop;
+>     iif "lo" accept
+>     ip saddr 10.10.10.10 ip daddr 10.10.10.1 tcp dport 22 accept
+>     ip saddr 10.10.50.20 ct state established accept
+>   }
+>   chain forward {
+>     type filter hook forward priority filter; policy drop;
+>     ip saddr 10.10.10.10 ip daddr 10.10.50.20 tcp dport 22 accept
+>     ip saddr 10.10.50.20 ip daddr 10.10.10.10 tcp sport 22 ct state established accept
+>   }
+> }
+> ```
+>
+> The usual line `ct state established,related accept` is missing here on purpose. Because of this, all other connections stop immediately, without any `conntrack -D`. So here too, save first and then load:
+>
+> ```console {on="Debian 13, nftables"}
+> # nft list ruleset > /var/incident/ruleset-all.txt
+> # conntrack -L > /var/incident/states-all.txt
+> # nft -f /etc/nftables.emergency
+> ```
+
+Your own session from `admin` stays up. Write next to it what you lose by this: `web` no longer delivers anything to the collection point either. When you need the normal rules again, you load `/etc/pf.conf`, and the entries in `<blocked>` count again. If `fw` was restarted in between, you fill the table from the file with `pfctl -t blocked -T add -f /var/incident/blocked-all.txt`.
 
 ## Reporting when the BSI Act applies
 
@@ -173,56 +258,7 @@ In a network with a firewall of its own, the card from section @the-emergency-ca
    Collection point: do NOT switch off, stop the deletion
 ```
 
-You prepare the ruleset for the middle line on a quiet day. It lets nothing through between the zones anymore. What remains is your access to the firewall and to the collection point, and the firewall's own logs:
-
-```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.emergency"}
-# /etc/pf.emergency on fw: nothing between the zones, only admin may reach loghost
-lan     = "vio0"
-logzone = "vio3"
-admin   = "10.10.10.10"
-loghost = "10.10.50.20"
-
-set block-policy drop
-set skip on lo
-
-block log all
-pass in  on $lan inet proto tcp from $admin to ($lan) port 22
-pass in  on $lan inet proto tcp from $admin to $loghost port 22
-pass out on $logzone inet proto tcp to $loghost port { 22 514 }
-```
-
-Loading it is not enough, because existing connections keep running. End them for the guest network and the DMZ, in both directions:
-
-```console {on="fw, OpenBSD 8.0, pf"}
-# pfctl -nf /etc/pf.emergency && pfctl -f /etc/pf.emergency
-# pfctl -k 10.10.20.0/24
-# pfctl -k 0.0.0.0/0 -k 10.10.20.0/24
-# pfctl -k 10.10.30.0/24
-# pfctl -k 0.0.0.0/0 -k 10.10.30.0/24
-```
-
-> **The same with nftables: the "emergency" ruleset.** It is a second file, for example `/etc/nftables.emergency`:
->
-> ```text {on="Debian 13, nftables" file="/etc/nftables.emergency"}
-> flush ruleset
-> table inet fw {
->   chain input {
->     type filter hook input priority filter; policy drop;
->     iif "lo" accept
->     ip saddr 10.10.10.10 ip daddr 10.10.10.1 tcp dport 22 accept
->     ip saddr 10.10.50.20 ct state established accept
->   }
->   chain forward {
->     type filter hook forward priority filter; policy drop;
->     ip saddr 10.10.10.10 ip daddr 10.10.50.20 tcp dport 22 accept
->     ip saddr 10.10.50.20 ip daddr 10.10.10.10 tcp sport 22 ct state established accept
->   }
-> }
-> ```
->
-> The usual line `ct state established,related accept` is missing here on purpose. Because of this, all other connections end immediately, without any `conntrack`.
-
-Your own session from `admin` stays up. Write next to it what you lose by this: `web` and `guest` no longer deliver anything to the collection point either. When you need the normal rules again, you load `/etc/pf.conf`.
+The ruleset for the middle line is in section @a-ruleset-for-the-emergency. How to stop the deletion is in [step 3](#step-3-preserve-evidence).
 
 ## The yearly plan
 
@@ -232,12 +268,14 @@ The calendar from section @the-office-calendar still applies. In a network with 
 |---|---|---|
 | **daily** | Report on the backup and the alarms, filtered advisories | @server-backup, @monitoring, @vulnerabilities |
 | **monthly** | Restarts and updates for devices that do not update automatically | @vulnerabilities |
+| | Are logs older than 90 days gone from the collection point? | @monitoring |
 | | Remove old versions on the second copy | @server-backup |
 | | Compare the members of the administrator groups with the list | @central-login |
 | | Remove expired exceptions | @university-network |
 | **quarterly** | Vulnerability scan | @vulnerabilities |
 | | Inventory of keys and certificates: what expires soon? | @keys-and-certificates |
-| | Trigger every alarm once on purpose | @monitoring |
+| | Trigger every alarm once on purpose, "backup failed" too | @monitoring |
+| | Look at the header lines, limits and expired exceptions of the web proxy | @web-proxy |
 | **every six months** | Move OpenBSD to the new version | @running-pf |
 | | Check the rule matrix from all zones, switch off unused rules | @planning-firewalls, @running-pf |
 | | Remove unused VPN keys | @vpn |
@@ -246,8 +284,10 @@ The calendar from section @the-office-calendar still applies. In a network with 
 | | Restore an entire server, measure the time | @server-backup |
 | **yearly** | Review impact assessments | @requirements |
 | | Play through an incident at the table, load the "emergency" ruleset as a rehearsal | @responding |
-| | Training for management, check the list of participation | @requirements, @workplaces |
+| | Training for management, check the list of participation | @requirements, @office-email |
 | | Restore several systems in the right order | @server-backup |
+| | Read the plan for a domain that was taken over, and check that its backup is there | @central-login |
+| | Which systems lose their support in the coming year? | @vulnerabilities |
 
 ## Exercise: The incident at the table
 
@@ -264,7 +304,7 @@ This exercise needs no computer, but two to five people, among them somebody fro
 
 **Part B: Noting gaps (15 minutes).** Write down where nobody was in charge or a phone number was missing.
 
-**Part C: The "emergency" ruleset (45 minutes).** On `fw`, create the file from section @reporting-when-the-bsi-act-applies. From `admin` and from `guest`, open one connection each to `web` that stays open. Load the ruleset with the lifeline from chapter @setting-up-pf. What do the two connections do? Then end the states and measure from all three zones. At the end, load `/etc/pf.conf` and check the proof table.
+**Part C: The "emergency" ruleset (45 minutes).** On `fw`, create the file from section @a-ruleset-for-the-emergency. From `admin` and from `guest`, open one connection each to `web` that stays open. Save the table and the open connections. Then load the ruleset with the lifeline from chapter @setting-up-pf. What do the two connections do? End the states and measure from all three zones. Are both connections in `states-all.txt`? At the end, load `/etc/pf.conf` and check the proof table.
 
 **Part D: Yearly plan (20 minutes).** Transfer the table from section @the-yearly-plan to the calendar that already holds the dates from chapter @emergency. Cross out what does not fit, and give the reason.
 
@@ -277,7 +317,7 @@ This exercise needs no computer, but two to five people, among them somebody fro
 - **Situation 4:** Do not answer, do not pay, save the email. Personal data is presumably affected. The 72-hour deadline is running, on the weekend too.
 - **Situation 5:** Only the designated person speaks. What is known, what is unknown, when there will be more.
 - **Situation 6:** The backup from Monday is from before the first *known* sign. Check all the same whether there are earlier ones. Check later data item by item and add it. Install programs anew, do not restore them.
-- **Part C:** After loading, both connections keep running unchanged, and only `pfctl -k` ends them. After that, two cells of your table stay open: SSH from `admin` to `fw` and to `loghost`. Another computer in the LAN gets no response anymore. If you have locked yourself out, `admin` has a different address than in the file.
+- **Part C:** After loading, both connections keep running unchanged, and only `pfctl -k` ends them. After that, two cells of your table stay open: SSH from `admin` to `fw` and to `loghost`. Another computer in the LAN gets no response anymore. In `states-all.txt`, each of the two connections appears twice, once for the zone it enters and once for the zone it leaves. If the file is empty, you saved after `pfctl -k`. If you have locked yourself out, `admin` has a different address than in the file.
 
 There is no perfect solution. The exercise was good if Part B did not stay empty.
 
@@ -286,6 +326,7 @@ There is no perfect solution. The exercise was good if Part B did not stay empty
 ### How to check your solution
 
 - The "emergency" ruleset separates all zones, and the administrator still gets onto `fw`.
+- The connections that you ended are in a file.
 - Every gap from Part B has a person in charge and a date.
 - The yearly plan says when the ruleset will be loaded the next time.
 
@@ -294,6 +335,7 @@ There is no perfect solution. The exercise was good if Part B did not stay empty
 - You make the decisions for an emergency beforehand, including the ruleset for it.
 - First begin a written record and change the channel, then act.
 - Disconnect, do not switch off. Only while encryption is running does speed alone count.
+- Save the list of open connections before you end them.
 - Preserve volatile evidence first, then work only with copies.
 - Rebuild instead of cleaning, and only once the way in is known.
 - Whoever falls under the BSI Act has 24 hours for the early warning.

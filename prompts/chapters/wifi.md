@@ -46,7 +46,8 @@ ago. Since then the remote access of the office server has been open to the inte
   A table of ways in. VPN in the router, five things that count.
   - Looking at what is open from outside
     A scan of the own public address through the phone. Warn about DS-Lite: the address may
-    belong to the provider.
+    belong to the provider. The branch for IPv6: test the global address of one computer that offers a
+    service, inside and through the phone.
 - Exercise: Putting the guest network and the router to the test
 
 ## Figures

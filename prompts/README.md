@@ -4,7 +4,7 @@ The book can be made again with these prompts. There are two kinds, and the book
 
 | File | Content |
 |---|---|
-| [`book.md`](book.md) | The prompt for the whole book: Part A with decisions, the two editions, rules, lab and fixed terms, then steps 1 to 7 from the plan to the final edit |
+| [`book.md`](book.md) | The prompt for the whole book: Part A with decisions, the language of the book, rules, lab and fixed terms, then steps 1 to 7 from the plan to the final edit |
 | [`chapters/LABEL.md`](chapters/) | One prompt for each chapter except the glossary: learning goal, outline with content, figures, exercise, tests, terms and sources |
 | [`plan.md`](plan.md) | The book plan, the result of step 1 together with the [table of contents](../CONTENTS.md). When you rebuild the book, step 1 writes both anew |
 
@@ -12,7 +12,7 @@ Only the current version of each prompt is here. Older ones are in the Git histo
 
 ## Rebuild the book
 
-Work through the seven steps in `book.md` in order. This works best with a model that can write files and run commands, for example Claude Code. The whole folder `prompts/` must be in the repository. Three calls as examples:
+Work through the seven steps in `book.md` in order. This works best with a model that can write files and run commands, for example Claude Code. The whole folder `prompts/` must be in the repository. Calls as examples:
 
 ```text
 Read Part A and step 1 of prompts/book.md and do step 1.
@@ -22,6 +22,8 @@ Read Part A and step 1 of prompts/book.md and do step 1.
 Read Part A and step 3 of prompts/book.md, then prompts/chapters/planning-firewalls.md,
 and write chapter `planning-firewalls`.
 ```
+
+Step 4, the translation, waits until Ralf starts it. The call is then:
 
 ```text
 Read Part A and step 4 of prompts/book.md, then translate chapter `planning-firewalls`.

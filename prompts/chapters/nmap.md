@@ -30,10 +30,13 @@ control, a forgotten repeater and the previous tenant's camera.
   `-sV`, `-O`.
 - Step four: a closer look with scripts
   The Nmap Scripting Engine, with `smb-protocols` as the example.
+- The second address: IPv6
+  `-6`, why a /64 cannot be searched, addresses from the device list or the neighbor table, the same
+  computer compared over both ways.
 - Being considerate
   Speed, old devices, time of day, announcing it.
 - From the scan to the inventory
-  A table, and comparing two scans with `ndiff`.
+  A table, also with version and end of support, and comparing two scans with `ndiff`.
 - Exercise: Your network on one sheet
 
 ## Figures
@@ -53,7 +56,7 @@ The view from the other side (a capture of a scan) is in chapter @traffic-analys
 
 ## Tests
 - `debian.sh`: every scan of the chapter in a copy of the office network, and the comparison with
-  ndiff. Not covered: makers behind hardware addresses, printers and other sensitive devices.
+  ndiff. The IPv6 part runs only where the kernel has IPv6, and says so if it does not. Not covered: makers behind hardware addresses, printers and other sensitive devices.
 
 ## New terms
 host discovery, port scan, SYN scan, version detection, OS detection, Nmap Scripting Engine,
@@ -64,3 +67,4 @@ filtered port, asset inventory.
 - Nmap Reference Guide, Port Scanning Techniques, <https://nmap.org/book/man-port-scanning-techniques.html>
 - Nmap Reference Guide, Options Summary, <https://nmap.org/book/man-briefoptions.html>
 - Nmap Network Scanning, Legal Issues, <https://nmap.org/book/legal-issues.html>
+- Nmap Reference Guide, Miscellaneous Options, <https://nmap.org/book/man-misc-options.html>. Read in the manual page that belongs to the program.

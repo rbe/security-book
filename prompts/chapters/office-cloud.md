@@ -6,9 +6,9 @@ Read Part A and step 3 of `../book.md` first.
   and which it does not. You can put your office's administrator accounts and shares in order,
   have a copy of the data outside the service, and know the questions that are asked before
   signing.
-- **Prerequisites:** Chapters @data-protection, @workplaces and @office-backup. Your own account
-  with an online service is enough for the exercise. Whoever manages an office with Microsoft or
-  Google can do more of it.
+- **Prerequisites:** Chapters @data-protection, @accounts-and-people and @office-backup. Your own
+  account with an online service is enough for the exercise. Whoever manages an office with
+  Microsoft or Google can do more of it.
 
 ## Opening scene
 A stonemason calls: the link to a floor plan from two years ago still works, and it also shows
@@ -38,12 +38,14 @@ her photos.
   Four kinds of sharing in a table, four settings for the office, then the old shares: report,
   two questions per line.
 - When somebody leaves
-  Five steps: lock first, delete last. The days until the data is gone.
+  Only what is special in the cloud: block, keep, delete, and the days until account, mailbox and files are
+  gone. The list for the last day is in section @the-last-day-one-list.
 - The recycle bin is not a backup
   A table with the periods at Microsoft and Google. Say what they do not cover: a loss noticed months
   later, a blocked tenant, an administrator who empties the bins.
   - A copy of your own
-    Three ways compared: service of the provider, the NAS fetches, export by hand. Then
+    Three ways compared: service of the provider, the NAS fetches, export by hand. The periods of
+    chapter @office-backup. It is no archive. Then
     expectation, test and counter-check with a file and a mail.
 - When a mailbox has been taken over
   Signs, then the order of the steps: lock the account first. Screenshots before cleaning up.
@@ -109,8 +111,9 @@ defaults, app consent, device code, guest account, Data Act, C5, CLOUD Act.
 - Microsoft: Manage sharing settings for SharePoint and OneDrive, <https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off>
 - Google: Security checklist for small businesses (1–100 users), <https://knowledge.workspace.google.com/admin/security/security-checklist-for-small-businesses-1-100-users>
 - Microsoft: Report on file and folder sharing in a SharePoint site, <https://learn.microsoft.com/en-us/sharepoint/sharing-reports>
-- Microsoft: OneDrive retention and deletion, <https://learn.microsoft.com/en-us/OneDrive/retention-and-deletion>
+- Microsoft: Delete or restore user mailboxes in Exchange Online, <https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/delete-or-restore-mailboxes>
 - Google: Restore a recently deleted user, <https://knowledge.workspace.google.com/admin/users/restore-a-recently-deleted-user>
+- Microsoft: OneDrive retention and deletion, <https://learn.microsoft.com/en-us/OneDrive/retention-and-deletion>
 - Microsoft: SharePoint data deletion, <https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion>
 - Google: Recover deleted files and folders for Drive users, <https://knowledge.workspace.google.com/admin/drive/recover-deleted-files-and-folders-for-drive-users>, and Restore a user’s permanently deleted email, <https://knowledge.workspace.google.com/admin/support/troubleshooting/restore-a-users-permanently-deleted-email>
 - Microsoft: Change how long permanently deleted items are kept, <https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention>
@@ -124,10 +127,10 @@ defaults, app consent, device code, guest account, Data Act, C5, CLOUD Act.
 - Regulation (EU) 2023/2854 (Data Act), Articles 25, 29 and 50, <https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng>
 - General Court of the European Union: judgment of September 3, 2025, Latombe v Commission, T-553/23, <http://data.europa.eu/eli/C/2025/5446/oj>
 - Court of Justice of the European Union: appeal brought on October 31, 2025, C-703/25 P, <http://data.europa.eu/eli/C/2025/6610/oj>. No judgment was to be found in December 2026
-- Data protection commissioner of Hesse (HBDI): Bericht zum Einsatz von Microsoft 365 (report on the use of Microsoft 365, in German), November 15, 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
-- BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), German edition, version 1.1.1, first published on April 7, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>
 - Skadden: Supreme Court Decision Raises New Questions for EU-US Data Transfers, July 2026, <https://www.skadden.com/insights/publications/2026/07/supreme-court-decision-raises-new-questions>
+- Data protection commissioner of Hesse (HBDI): Bericht zum Einsatz von Microsoft 365 (report on the use of Microsoft 365, in German), November 15, 2025, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2025-11/hbdi_bericht_m365_2025_11_15.pdf>
 - 18 U.S.C. § 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
 - heise online: report on an expert opinion by the University of Cologne for the interior ministry about access by US authorities to European cloud data, in German, <https://heise.de/-11111060>
 - European Alternatives: About, retrieved on December 28, 2026, <https://european-alternatives.eu/about>
 - Notebookcheck: Deine alte GMX-Adresse gehört nach einem Jahr jemand anderem (after a year, your old GMX address belongs to somebody else, in German), referring to the terms of GMX and WEB.DE, no. 5.3, retrieved on December 28, 2026, <https://www.notebookcheck.com/Deine-alte-GMX-Adresse-gehoert-nach-einem-Jahr-jemand-anderem.1388858.0.html>
+- BSI: Cloud Computing Compliance Criteria Catalogue (C5:2026), German edition, version 1.1.1, first published on April 7, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/CloudComputing/Anforderungskatalog/2026/C5_2026.pdf?__blob=publicationFile>

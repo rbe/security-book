@@ -41,6 +41,8 @@ for the token as another user.
 - Part E: Eavesdropping (15 minutes)
 
 ## Take care
+ShellCheck comes with the template of chapter @lab, so no `apt install` in the lab. A `pgrep` or `grep` for a process is written
+as `passwor[d]`, so that it does not find itself.
 Not a chapter on secure programming in general. The topic is the few dozen lines an
 administrator writes. Handling foreign input stays in chapter @untrusted-input. Nobody starts
 the bad script.

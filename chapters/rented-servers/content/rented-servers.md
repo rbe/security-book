@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @keys-and-certificates, @planning-firewalls and @hardening-servers. Chapter @office-cloud deals with ready-made cloud services such as mailboxes and file storage. The exercise runs in the lab, you do not need an account with a provider.
 
-> **Tested with:** The startup file and the rule against the metadata service ran in December 2026 on Debian 13 with cloud-init 25.1.4, not in the lab on Proxmox and not at a provider. The test machine could not download any packages, `nftables` was already installed. The details about Hetzner and AWS come from their documentation. They are here as examples and are not a recommendation.
+> **Tested with:** The startup file and the rule against the metadata service ran in December 2026 on Debian 13 with cloud-init 25.1.4, not in the lab on Proxmox and not at a provider. The test machine could not download any packages, `nftables` was already installed. The firewall in the file ran between simulated computers, with one of them as a container behind the server. The details about Hetzner and AWS come from their documentation. They are here as examples and are not a recommendation.
 
 ## Four minutes to a server
 
@@ -49,13 +49,13 @@ The provider has a firewall *in front of* your server, and on the server your ow
 | Knows users and programs | no | yes |
 | Applies as soon as the server starts | yes, if you assign it *beforehand* | only once it is set up |
 
-**Look up the default.** At Hetzner, as soon as a firewall is assigned, everything incoming is blocked and everything outgoing permitted if there is no rule. It does not filter traffic in the private network [2]. At AWS, a new *security group* also starts without an incoming rule and with outgoing traffic permitted [3]. In both cases, the way *out* stays open, which concerns principle 3 from chapter @planning-firewalls. Close it by hand except for updates, name resolution and time.
+**Look up the default.** At Hetzner, as soon as a firewall is assigned, everything incoming is blocked and everything outgoing permitted if there is no rule. It does not filter traffic in the private network [2]. At AWS, a new *security group* also starts without an incoming rule and with outgoing traffic permitted [3]. In both cases, the way *out* stays open, which concerns principle 3 from chapter @planning-firewalls. Close it by hand except for updates, name resolution and time. The file in the next section does the same on the server, but a program that has become `root` there can open it again. The provider's firewall stays closed then.
 
 For the matrix, the provider is a zone of its own with low trust. The rented server starts no connection into the office. It is managed over the VPN, or with SSH only from the fixed address of the office.
 
 ## Born hardened: cloud-init
 
-Between the first start and your first move, the server stands on the network unprotected. **cloud-init** closes this gap: when you order, almost all providers give the server a text file, the *user data*, and the program works through it at the first start. Here is one in four pieces, which belong in the same file:
+Between the first start and your first move, the server stands on the network unprotected. **cloud-init** closes this gap: when you order, almost all providers give the server a text file, the *user data*, and the program works through it at the first start. Here is one in five pieces, which belong in the same file:
 
 ```yaml {on="cloud-init" file="user-data"}
 #cloud-config
@@ -84,7 +84,7 @@ write_files:
       PermitRootLogin no
 ```
 
-The second one is the host firewall. From outside, only SSH and ping get in:
+The second one is the host firewall. From outside, only ping gets in, and SSH from a single address. `203.0.113.5` is a placeholder for the fixed address of your office:
 
 ```yaml {on="cloud-init" file="user-data"}
   - path: /etc/nftables.conf
@@ -99,22 +99,42 @@ The second one is the host firewall. From outside, only SSH and ping get in:
           ct state established,related accept
           icmp type echo-request accept
           icmpv6 type { echo-request, nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
-          tcp dport 22 accept
+          ip saddr 203.0.113.5 tcp dport 22 accept
         }
 ```
 
-On the way out, only the address of the metadata service is blocked, except for `root`. The last section, `runcmd`, puts everything into effect:
+The way out is closed too. The first rule concerns the metadata service, which the next section explains. After that come name resolution (53), addresses (67, 547) and time (123). Only `root` and `_apt`, the user that fetches packages, may open web addresses, because updates come from there:
 
 ```yaml {on="cloud-init" file="user-data"}
         chain output {
-          type filter hook output priority filter; policy accept;
-          ip daddr 169.254.169.254 meta skuid != 0 counter reject
+          type filter hook output priority filter; policy drop;
+          ip daddr 169.254.169.254 tcp dport 80 meta skuid != 0 counter reject
+          oif "lo" accept
+          ct state established,related accept
+          icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit } accept
+          udp dport { 53, 67, 123, 547 } accept
+          tcp dport 53 accept
+          meta skuid { root, _apt } tcp dport { 80, 443 } accept
+          counter reject
+        }
+```
+
+Containers with a network of their own do not pass the chain `output`. Their packets are forwarded, so they need the rule for the metadata service a second time. The last section, `runcmd`, puts everything into effect:
+
+```yaml {on="cloud-init" file="user-data"}
+        chain forward {
+          type filter hook forward priority filter; policy accept;
+          ip daddr 169.254.169.254 tcp dport 80 counter reject
         }
       }
 runcmd:
   - systemctl enable --now nftables
   - systemctl restart ssh
 ```
+
+If your application needs another way out, for example to a mail server, add a line for exactly this port. Everything else that containers send out passes here, so for them only the provider's firewall closes the way out.
+
+> **Careful:** If the address of your office changes, you are locked out. If you have no fixed address, put the address of your VPN server there. The way back leads through the console or the rescue system of the provider, or you order the server again.
 
 In a minute, the file does what took an afternoon in chapter @hardening-servers: updates, an account of your own with a key, no login with a password or as `root`, a host firewall. Because it is text, it is kept in version control, and the second server becomes like the first. A damaged server is deleted and born again.
 
@@ -141,7 +161,7 @@ The service does not ask *which* program is asking. If your web application retr
 
 1. **Give the server no rights to the account,** or only the one it needs.
 2. **Demand the new version.** At AWS, it is called IMDSv2. The server first has to fetch a session token with a `PUT` request, and the service refuses requests with the header `X-Forwarded-For` [5]. Most SSRF vulnerabilities cannot manage that. Check the setting, because according to the documentation both versions are permitted if nothing else is specified [6].
-3. **Only `root` may ask.** The chain `output` in the file above does that. Services run under a user of their own and are refused.
+3. **Only `root` may ask.** The chains `output` and `forward` in the file above do that. A service that runs under a user of its own is refused, and so is every container, even one that is `root` inside. A service that runs directly on the server as `root` still gets an answer. That is one more reason not to have one.
 
 ## What is often left open
 
@@ -175,14 +195,14 @@ rental# printf 'instance-id: rental-1\nlocal-hostname: rental\n' \
     > /var/lib/cloud/seed/nocloud/meta-data
 ```
 
-Save the file from section @born-hardened-cloud-init with *your* public key as `/var/lib/cloud/seed/nocloud/user-data`. Check it and restart:
+Save the file from section @born-hardened-cloud-init as `/var/lib/cloud/seed/nocloud/user-data`, with *your* public key, and with the address of your computer instead of `203.0.113.5`. Check it and restart:
 
 ```console {on="rental, Debian 13"}
 rental# cloud-init schema --config-file /var/lib/cloud/seed/nocloud/user-data
 rental# reboot
 ```
 
-**Part C: Proving (20 minutes).** Wait at the console with `cloud-init status --wait` and compare the fingerprint at the first login. Prove from your computer: login as `jonas` with a key works, with a password and as `root` it does not, and nmap finds only port 22.
+**Part C: Proving (20 minutes).** Wait at the console with `cloud-init status --wait` and compare the fingerprint at the first login. Prove from your computer: login as `jonas` with a key works, with a password and as `root` it does not, and nmap finds only port 22. From a second computer in your network, nmap finds nothing at all. Then prove the way out on `rental`: `curl -sI -m 5 http://deb.debian.org` as `jonas` must fail, and with `sudo` in front of it, it must succeed.
 
 **Part D: The metadata service (20 minutes).** Play the service on the machine itself and ask it as `root` and as a normal user:
 
@@ -199,7 +219,7 @@ rental# su nobody -s /bin/sh -c 'curl -s -m 3 http://169.254.169.254/user-data; 
 <details>
 <summary>Hints</summary>
 
-**Part A:** The internet may reach it on port 443 and the office on port 22. It may itself reach only updates, name server and time. Both firewalls put the incoming rules into effect, at least the provider's does so for the outgoing ones, because that one is still standing after a break-in. It may not reach the office at all.
+**Part A:** The internet may reach it on port 443 and the office on port 22. It may itself reach only updates, name server and time. Both firewalls put the rules into effect. For the way out, the provider's counts more, because it is still standing after a break-in. It may not reach the office at all.
 
 **Part C:** If `cloud-init status` reports the state `error`, the reason is in `/var/log/cloud-init.log` and the output of the commands in `/var/log/cloud-init-output.log`.
 
@@ -212,7 +232,8 @@ rental# su nobody -s /bin/sh -c 'curl -s -m 3 http://169.254.169.254/user-data; 
 ### How to check your solution
 
 - After the restart, you have not set anything by hand on `rental`.
-- The three login attempts end as predicted.
+- The three login attempts end as predicted, and a second computer finds no open port.
+- `jonas` gets no web page from the server, `root` does.
 - For every rule, the matrix says which firewall puts it into effect.
 - The metadata service answers only `root`.
 
@@ -247,7 +268,7 @@ cloud-init, metadata service. Short explanations are in the glossary (chapter @g
 
 ### What comes next
 
-Whether in your own rack or rented: a click, a defect or an extortionist can delete any server. Chapter @server-backup decides what is still there then.
+One rented server is quickly ordered. With the tenth, somebody suggests a program that starts and distributes everything by itself. Chapter @kubernetes says when that pays off and what has to be set up before it is safe.
 
 ## Sources {-}
 

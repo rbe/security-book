@@ -31,6 +31,8 @@ printf '%s\n' 'flush chain inet fw physics' \
     'add rule inet fw physics ip saddr 10.20.140.0/24 tcp dport 443 accept' | on fw nft -f -
 is "the file of the institute opens its own network" open try 140 130 443
 is "only for this port" closed try 140 130 22
+printf '%s\n' 'flush chain inet fw informatics' 'add rule inet fw informatics tcp dport 22 accept' | on fw nft -f -
+is "physics gets as far as computer science allows" open try 130 140 22
 printf '%s\n' 'flush chain inet fw physics' 'add rule inet fw physics accept' | on fw nft -f -
 is "even with accept for everything: the core stays closed" closed try 130 160 443
 is "and so does the network of computer science" closed try 130 140 443

@@ -39,6 +39,10 @@ took the credentials of a central administrator. Four days later 252 servers wen
 - When the login itself fails
   Emergency account, second controller, backup of the domain. The backup host and Proxmox do not
   join the domain.
+  - When the domain itself was taken over
+    The key of `krbtgt`: Microsoft's rule (twice, ten hours apart) and what Samba does in the test (it keeps
+    two older keys, so three times). For 15 computers the book recommends rebuilding from a backup from
+    before the break-in, in six steps, with an old ticket as the proof. Chapter @responding points here.
   - The two messages that matter
     Use of `Administrator`, changes to Domain Admins.
 - The same with Windows, Entra and Proxmox
@@ -78,11 +82,12 @@ the domain.
 ## Tests
 - `debian.sh`: the domain with Samba, password rules, Protected Users, joining with an account that
   can do nothing else, who may log in where, the back door with SSH keys and how it is closed, the
-  emergency account, the backup, both messages in the log. Not covered: Windows, LAPS, Entra ID,
+  emergency account, the backup, both messages in the log, an old ticket after each change of the
+  `krbtgt` key, the restore on a new domain controller and joining again. Not covered: Windows, LAPS, Entra ID,
   Proxmox VE, a restart, loginctl.
 
 ## New terms
-directory service, domain, domain controller, Active Directory, Kerberos, tier model, LAPS.
+directory service, domain, domain controller, Active Directory, Kerberos, krbtgt, tier model, LAPS.
 
 ## Sources
 - Berliner Hochschule für Technik: Post-Mortem-Bericht zum Akira-Cyberangriff, April 29, 2024, <https://bht-berlin.de/fileadmin/oe/hrz/akira-post-mortem.pdf> (post-mortem report on the Akira cyberattack, in German)
@@ -91,4 +96,5 @@ directory service, domain, domain controller, Active Directory, Kerberos, tier m
 - Microsoft: Plan for mandatory Microsoft Entra multifactor authentication, <https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication>
 - Microsoft: What is Windows LAPS?, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview>
 - Microsoft: Get started with Windows LAPS and Windows Server Active Directory, <https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory>
+- Microsoft: Active Directory Forest Recovery, Reset the krbtgt password, <https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password>
 - Samba: manual pages samba-tool(8), pam_winbind.conf(5) and smb.conf(5), version 4.22, <https://www.samba.org/samba/docs/current/man-html/>

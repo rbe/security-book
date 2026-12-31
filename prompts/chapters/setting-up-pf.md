@@ -40,8 +40,11 @@ that allows remote access, and the office is forty minutes away.
     The 120-second lifeline.
   - Step 6: See what applies
 - The proof
-  From every zone, table row by table row.
+  From every zone, table row by table row. `admin` plays another computer in the LAN with `nmap -S`.
 - From the lab to the real line
+  - Attaching OpenBSD to the line
+    Behind the provider's router (double NAT, forward UDP 51820, its Wi-Fi off) or at a modem with PPPoE. A changing
+    address and a name for the VPN. No public address (DS-Lite).
   - Translating addresses
     `nat-to`.
   - Publishing a service
@@ -62,6 +65,11 @@ that allows remote access, and the office is forty minutes away.
     Then a proof table, and `pfctl -F states`, because connections that exist when the rules
     are loaded go on. Servers reach only DNS and their update sources (rules 26 and 27),
     through the table `<updates>` that `cron` refills every hour. Say that port 443 stays open.
+    A table filled by name can get old: symptom (`apt` hangs) and check (table against `dig`).
+  - Rules for a guest Wi-Fi
+    VLAN and rules 28 to 31, with the trap of `quick`: the block of internal addresses hits the firewall too.
+    `dhcpd` takes the requests before pf sees them: without rule 29 addresses are handed out too and
+    nothing is in the log (measured). Say what the rule is there for. A separate access point.
   - What is different with IPv6
     With the rules.
 - Common mistakes
@@ -97,14 +105,16 @@ networks inside one machine; `ntpd` and `cron` were not part of that test. Valid
 ## Tests
 - `debian.sh`: the boxes for nftables with fw as a Debian machine: every field of the proof
   table, false senders, the lifeline, translation and publishing, the way out with the proof
-  table, IPv6. Not covered: Alpine, rule 20 over two weeks, a real internet line. IPv6 is only
+  table, guests, IPv6. Not covered: Alpine, rule 20 over two weeks, a real internet line. IPv6 is only
   checked where the kernel of the container has it.
 - `lab.sh`: the rule set and every field of the proof table, the lifeline, parts B to D of the
-  exercise, the rules for the way into the internet, IPv6, validation and blocking in unbound. Not
-  covered: a real internet line, ntpd, cron, dnssec.works, a filtering DNS provider.
+  exercise, the rules for the way into the internet, the guest network with its trap, dhcpd behind closed
+  rules, the file for PPPoE is accepted, IPv6, validation and blocking in unbound. Not covered: a real internet line, a PPPoE partner, an
+  address by DHCP for fw itself, dynamic DNS, ntpd, cron, dnssec.works, a filtering DNS provider, an access point.
 
 ## New terms
-ruleset, macro, table, state table, antispoofing, spoofing, uRPF, IP forwarding, chain, hook.
+ruleset, macro, table, state table, antispoofing, spoofing, uRPF, IP forwarding, chain, hook, double
+NAT, dynamic DNS, VLAN.
 
 ## Sources
 - OpenBSD PF User’s Guide, <https://www.openbsd.org/faq/pf/>, especially "Packet Filtering", "Tables", "Network Address Translation", "Traffic Redirection" and "Building a Router"
@@ -116,5 +126,9 @@ ruleset, macro, table, state table, antispoofing, spoofing, uRPF, IP forwarding,
 - OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, and Package Management, <https://www.openbsd.org/faq/faq15.html>
 - nftables: documentation of the statements, section "Verdict statement", <https://git.netfilter.org/nftables/tree/doc/statements.txt>
 - Alpine Linux: Nftables, <https://wiki.alpinelinux.org/wiki/Nftables>
+- OpenBSD manual page hostname.if(5), <https://man.openbsd.org/hostname.if.5>
+- OpenBSD manual page pppoe(4), <https://man.openbsd.org/pppoe.4>
+- OpenBSD manual page dhcpd(8), description of the option `-u`, <https://man.openbsd.org/dhcpd.8>
+- OpenBSD FAQ, part 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 
 Further reading: Peter N. M. Hansteen, *The Book of PF*, 4th edition, No Starch Press 2026.

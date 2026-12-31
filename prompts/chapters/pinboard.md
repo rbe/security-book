@@ -55,7 +55,7 @@ printer, open the router page. The second phone has mobile data and Bluetooth of
 - Some routers show their login page in the guest network, too.
 - A printer with Wi-Fi Direct can be found without the home network.
 - A working website in the guest network does not prove the separation.
-- The section "What comes next" says that Mira's photos exist only once (chapter @photos-gone), and that chapter
+- The section "What comes next" leads to the link with the family photos (chapter @what-others-know), and says that chapter
   @wifi shows how the office does it.
 
 ## New terms

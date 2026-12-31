@@ -39,7 +39,7 @@ Cover the answers and explain the difference for each pair in one or two sentenc
 3. You remember the master password, and it opens the password manager. The passkey is a key inside the device and replaces the password of a single service. (Chapter @one-password)
 4. The lock stops anyone who holds the device while it is switched on. The encryption still protects you when somebody takes out the disk. (Chapter @your-computer)
 5. The vulnerability is the hole. The risk also counts how likely it is that somebody uses it, and what the damage would be. (Chapter @risks)
-6. The protection requirement says how bad a violation would be. The protection class says how thoroughly the data carrier is destroyed. (Chapter @risks)
+6. The protection requirement says how bad a violation would be. The protection class says how thoroughly the data carrier is destroyed. (Chapters @risks and @accounts-and-people)
 7. Integrity: the message is unchanged. Authenticity: it really comes from the person it names. (Chapter @risks)
 8. IT security protects the organization and all its data. Data protection protects the people the data is about, even from the organization itself. (Chapter @data-protection)
 9. With the key, you can turn encrypted data back. A hash cannot be turned back at all. (Chapter @cryptography)

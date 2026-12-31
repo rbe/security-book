@@ -26,7 +26,8 @@ Nobody made a mistake; nobody set anything.
     VM `cluster` (217) alone on `vmbr60`, 10.10.60.10, without a way out. The gateway does not
     exist, but K3s needs a default route.
   - Step 2: Download while there is internet
-    K3s with its image archive, one nginx image that plays all three services.
+    `ipset` first (K3s needs it for the rules), K3s with its image archive, one nginx image that plays all
+    three services.
   - Step 3: Move and start
   - Step 4: Three services
     Print all of `services.yaml`, one object after the other: `pdf`, `accounting`, `webshop`.
@@ -35,7 +36,7 @@ Nobody made a mistake; nobody set anything.
   ends.
   - Accepted does not mean enforced
     It happened to us: without `ipset` K3s skipped the controller, accepted the rules and
-    enforced nothing. Quote the log line.
+    enforced nothing. Quote the log line, and say what to do when the reader sees it.
 - Who is calling?
   Service mesh with Istio: `PeerAuthentication` STRICT and `AuthorizationPolicy`. Measured
   table with three callers. Who may create pods may also use another service account.

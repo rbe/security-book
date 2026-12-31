@@ -124,7 +124,7 @@ The same input, no match. (That passwords are compared in plain text here would 
 
 **What helps:** A threat model *before* development (chapter @risks). For every requirement, also write one that says what must *not* be possible.
 
-**Two clicks at the same time** are such a case. A voucher may be redeemed once. The application first asks whether it is unused, and then marks it as used. Every step is right, and yet there is a race condition (section @attacks-on-programs): if two clicks arrive together, both can ask before one of them has marked it.
+**Two clicks at the same time** are such a case. A voucher may be redeemed once. The application first asks whether it is unused, and then marks it as used. Every step is right, and yet there is a race condition (section [Faster than the check](#faster-than-the-check)): if two clicks arrive together, both can ask before one of them has marked it.
 
 ```sql {on="SQLite"}
 -- wrong: two steps, and a second click fits in between
@@ -204,13 +204,13 @@ ZAP has two ways of working, and the difference is important:
 - **Passively,** it looks at what the application delivers and reports what is unusual, such as missing protective settings. It changes nothing.
 - **Actively,** it sends thousands of manipulated requests. This creates entries, emails and orders, and data can be destroyed. You test actively *only* in the lab or on a test system with explicit permission.
 
-To start with, the passive baseline scan is enough. Because the lab machines have no internet, the image must be loaded in the template beforehand. Then create `admin` anew from the template, and first save what you want to keep, such as your keys:
+To start with, the passive baseline scan is enough. The image has been in the template since section @building-the-lab, so `admin` has it too. Check it as the same normal user who fetched it there:
 
 ```console {on="admin, Debian 13, Podman"}
-$ podman pull ghcr.io/zaproxy/zaproxy:stable
+$ podman images
 ```
 
-Then from `admin`:
+If `zaproxy` is missing in the list, your lab is older than the template of today. Then load the image on a fresh clone on `vmbr0` with `podman pull ghcr.io/zaproxy/zaproxy:stable` and save it with `podman save -o zap.tar ghcr.io/zaproxy/zaproxy:stable`. Copy the file to `admin` and read it in with `podman load -i zap.tar`. Then start the scan:
 
 ```console {on="admin, Debian 13, Podman"}
 $ mkdir -m 777 report
@@ -260,13 +260,19 @@ If the application runs at a cloud provider, you cannot test their computing cen
 
 ### Protection in front of it: the web proxy
 
-If you cannot change the application, the web proxy from chapter @university-network helps. It can put a login and a second factor in front, limit the number of requests and show administration pages only to internal addresses. A **web application firewall** (WAF) additionally recognizes typical attack patterns. It is a safety net, not a repair. It would not have noticed the case of the client with the invoice, because the request looked completely normal. Chapter @web-proxy builds all of this and measures it.
+If you cannot change the application, a web proxy in front of it helps. It can put a login and a second factor in front, limit the number of requests and show administration pages only to internal addresses. A **web application firewall** (WAF) additionally recognizes typical attack patterns. It is a safety net, not a repair. It would not have noticed the case of the client with the invoice, because the request looked completely normal. Chapter @web-proxy builds all of this and measures it.
 
 ## Exercise: Juice Shop
 
 Juice Shop is a deliberately vulnerable web shop by OWASP with more than a hundred challenges. The application itself recognizes when you have solved one. You use the browser on `office`, the workplace in the lab's LAN (setup in section @building-the-lab).
 
 > What you do here can be a criminal offense against somebody else's website without permission (chapter @permission). Check the address before you begin: `http://10.10.30.10:3000`.
+
+Before you begin, take a snapshot of `web`, because you will fill the shop with accounts and test data. On the Proxmox host:
+
+```console {on="Proxmox VE"}
+# qm snapshot 231 before-owasp
+```
 
 **Part A: Getting to know it (20 minutes).** Create two accounts and use the shop like a customer. Note which data belongs to a person.
 
@@ -352,7 +358,7 @@ Start it with `python3 voucher.py`. Write down beforehand which number you expec
 - Three findings of your own are described, assigned and given a countermeasure.
 - At least one finding did not come from the scanner.
 - `voucher.py` reports 0 for `right`. The counter-check is `wrong`: if it reports 0 too, the clicks never met, and the test has proved nothing.
-- `web` has been rolled back to the snapshot from before the exercise.
+- `web` has been rolled back to the snapshot from before the exercise, with `qm rollback 231 before-owasp`.
 
 ## Summary
 

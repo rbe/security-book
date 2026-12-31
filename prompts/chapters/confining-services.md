@@ -61,6 +61,8 @@ measuring and goes too far on purpose once.
 ## Take care
 No instructions for breaking out of a container. No AppArmor profiles of one's own. Kubernetes
 has its own chapter, @kubernetes. The firewall of Proxmox is only read up, and the box says so.
+The image of Juice Shop is pinned: `docker.io/bkimminich/juice-shop:v20.5.0`, the same version as in the template of chapter
+@lab and in `tests/lab.sh`.
 One link to the chapter `containers` of *Art of Coding*, at the containers (rules in `../book.md`).
 
 ## Tests

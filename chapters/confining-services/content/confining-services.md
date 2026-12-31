@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @lab, @setting-up-pf and @hardening-servers.
 
-> **Tested with:** All examples for Linux ran in December 2026 on Debian 13 with systemd 257, Podman 5.4.2 and Docker 26.1.5, but in a test machine and not in the lab on Proxmox. The list of processes comes from OpenBSD 8.0. That Podman renews images by itself, and the firewall of Proxmox, are only taken from the documentation.
+> **Tested with:** All examples for Linux ran in December 2026 on Debian 13 with systemd 257, Podman 5.4.2 and Docker 26.1.5, but in a test machine and not in the lab on Proxmox. The list of processes comes from OpenBSD 8.0. That Podman renews images by itself, and the firewall of Proxmox, are only taken from the documentation. The runs used the pinned version of Juice Shop.
 
 ## The hour before the update
 
@@ -180,7 +180,7 @@ Nobody types a long command line the same way twice. Podman can start a containe
 Description=Juice Shop
 
 [Container]
-Image=docker.io/bkimminich/juice-shop
+Image=docker.io/bkimminich/juice-shop:v20.5.0
 PublishPort=10.10.30.10:3000:3000
 DropCapability=all
 NoNewPrivileges=true
@@ -336,7 +336,7 @@ pledge, unveil, seccomp, Landlock, capability, system call. Short explanations a
 
 ### What comes next
 
-You now have ready-made services and containers under control. The most dangerous lines on a server are often the ones written in-house, and chapter @own-scripts is about those. Chapter @ai-agents puts the same fence around AI agents. After that, chapter @kubernetes deals with many containers on several computers. There, the same switches turn up again under different names. If you have no cluster, read on in chapter @server-backup.
+You now have ready-made services and containers under control. The most dangerous lines on a server are often the ones written in-house, and chapter @own-scripts is about those. Later on, chapter @kubernetes shows the same switches under different names, for many containers on several computers, and chapter @ai-agents puts the same fence around AI agents.
 
 ## Sources {-}
 

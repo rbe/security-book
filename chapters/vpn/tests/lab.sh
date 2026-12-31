@@ -1,6 +1,7 @@
 # Proves: remote access with WireGuard and its three proofs, what an eavesdropper sees, the
-#   stolen laptop, the maintenance zone with an open session, the MTU rule, valid site-to-site files.
-# Not covered: a tunnel between two sites, IPsec with a real partner, clients on Windows, macOS and phones.
+#   stolen laptop, names through the tunnel, the maintenance zone with an open session, the MTU rule, a
+#   tunnel to a branch played by Linux, a valid file for iked.
+# Not covered: IPsec with a real partner, clients on Windows, macOS and phones, a changing public address.
 
 start_lab
 for name in admin web; do listen $name 22 3000; done
@@ -19,7 +20,7 @@ secret=$(fw openssl rand -base64 32)
 fw sh -c "$(commands 'chmod 640 /etc/hostname.wg0')" > wgpubkey
 has "fw shows its public key" 'wgpubkey' cat wgpubkey
 server=$(awk '/wgpubkey/ { print $2 }' wgpubkey)
-{ lab_rules; block 'port 51820    # (7)'; block '# (15)'; } | rules "rules 7, 8 and the empty anchor 15"
+{ lab_rules; block 'port 51820    # (7)'; block 'port 53 # (19)'; block '# (15)'; } | rules "rules 7, 8, 19 and the empty anchor 15"
 
 connect() {  # connect KEYFILE ADDRESS: connects guest with this key
     on guest sh -c 'wg-quick down office 2>/dev/null'
@@ -45,6 +46,15 @@ has "outside: only UDP to port 51820" '10.10.20.10.*10.10.20.1.51820' cat outsid
 is "outside: nothing else" "" grep -v -e 51820 -e arp outside.log
 has "inside: the real connection" '10.10.40.2.* > 10.10.30.10.22' cat inside.log
 
+echo "--- Names through the tunnel"
+block 'interface: 10.10.40.1' | put fw /tmp/lines
+fw sh -c 'awk "{ print } /^server:/ { while ((getline line < \"/tmp/lines\") > 0) print line }" /var/unbound/etc/unbound.conf > /tmp/u && cp /tmp/u /var/unbound/etc/unbound.conf'
+works "unbound accepts the lines and starts" fw sh -c "$(commands 'rcctl restart unbound' | sed 's/^pfctl .*//')"
+question() { on guest sh -c "$(commands 'dig +short @10.10.40.1' | sed -n "$1p") 2>/dev/null | grep -v '^;'"; }
+is "the laptop gets the internal name through the tunnel" 10.10.30.10 question 1
+is "from the guest network there is no answer" "" question 2
+works "fw answers ping in the tunnel (rule 2)" on guest ping -c 1 -W 5 10.10.40.1
+
 echo "--- Exercise, part C: the stolen laptop"
 fw sh -c "$(commands 'ifconfig wg0 -wgpeer' | sed "s|PUBLIC_KEY_LAPTOP|$laptop|")"
 prove guest "web with the stolen key" 10.10.30.10 22 filtered
@@ -68,11 +78,21 @@ is "the open session survives -F rules" 1 connections 10.10.41.2
 fw pfctl -q -k 10.10.41.2
 is "pfctl -k ends it" 0 connections 10.10.41.2
 
+echo "--- A branch: guest plays its firewall"
+on guest sh -c 'wg-quick down office; ip addr add 10.30.10.1/24 dev lo' 2>/dev/null
+{ echo "wgkey $secret"; echo 'wgport 51820'; echo 'inet 10.10.40.1 255.255.255.0'
+  block 'wgendpoint 198.51.100.7' | sed "s|PUBLIC_KEY_BRANCH|$spare|; s/198.51.100.7/10.10.20.10/"; } | put fw /etc/hostname.wg0
+fw sh -c 'ifconfig wg0 destroy; sh /etc/netstart wg0'
+{ echo '[Interface]'; echo "PrivateKey = $(on guest cat /etc/wireguard/ersatz)"; echo 'ListenPort = 51820'; echo 'Address = 10.10.42.2/24'
+  echo '[Peer]'; echo "PublicKey = $server"; echo 'AllowedIPs = 10.10.42.1/32, 10.10.10.0/24'; } | put guest /etc/wireguard/branch.conf
+on guest wg-quick up branch > wg-quick.log 2>&1
+works "fw reaches the network of the branch through the tunnel" fw ping -c 1 -w 10 -I 10.10.42.1 10.30.10.1
+has "over the route in the file" '10.10.42.2' fw route -n get 10.30.10.1
+fails "without a rule, the branch does not reach admin" on guest nc -z -w 3 -s 10.30.10.1 10.10.10.10 22
+on guest wg-quick down branch 2> /dev/null
+
 echo "--- Checked for valid syntax only"
 { lab_rules; block 'match on wg0 scrub'; } | rules "the rule for the MTU"
 block 'ikev2 "branch"' | put fw /etc/iked.conf
 works "iked accepts the example" fw sh -c 'chmod 600 /etc/iked.conf; iked -n'
-{ block 'wgkey PRIVATE_KEY_FW' | sed "s|PRIVATE_KEY_FW|$secret|; s/51820/51821/; s/10.10.40.1/10.10.42.1/"
-  block 'wgendpoint 198.51.100.7' | sed "s|PUBLIC_KEY_BRANCH|$spare|"; } | put fw /etc/hostname.wg1
-fw sh -c 'route -qn add default 10.10.10.10; chmod 640 /etc/hostname.wg1; sh /etc/netstart wg1' > site.log 2>&1
-has "the peer of the branch is accepted" 'wgendpoint 198.51.100.7 51820' fw ifconfig wg1
+

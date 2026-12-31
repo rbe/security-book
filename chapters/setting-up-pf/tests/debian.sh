@@ -1,5 +1,5 @@
 # Proves: the boxes for nftables with fw as a Debian machine: every field of the proof table, false
-#   senders, the lifeline, translation and publishing, the way out with the proof table, IPv6.
+#   senders, the lifeline, translation and publishing, the way out with the proof table, guests, IPv6.
 # Not covered: Alpine, rule 20 over two weeks, a real internet line. IPv6 is only checked where the
 #   kernel of the container has it.
 
@@ -37,7 +37,7 @@ block 'oifname $outside masquerade' | nft_add table forward
 block 'iifname $outside ct status dnat accept' | nft_add last forward
 block 'set private {' | nft_add table arrival
 echo '    iifname $outside ip saddr @private drop' | nft_add last arrival
-block 'meta l4proto { tcp, udp } th dport 53 accept' | nft_add last input
+block 'ip daddr 10.10.10.1 meta l4proto { tcp, udp } th dport 53' | nft_add last input
 block 'log prefix "outgoing: " accept' | nft_add last forward
 nft_rules "all lines of the boxes"
 prove admin mail 198.51.100.1 25 open
@@ -54,6 +54,15 @@ while IFS='|' read -r from to port state; do
     esac
     [ "$from" = web ] || prove "$from" "$to" $address "$port" "$state"
 done < <(table '| From | To | Port | Expected |')
+block 'udp sport 68 udp dport 67' | nft_add last input
+block 'iifname $guest oifname $outside tcp dport' | nft_add last forward
+nft_rules "the lines for guests"
+prove guest internet 203.0.113.9 443 open
+prove guest internet 203.0.113.9 25 filtered
+prove guest admin 10.10.10.10 22 filtered
+background fw python3 -m http.server --bind 10.10.20.1 --directory /var/empty 5353
+prove guest fw 10.10.20.1 53 open
+prove guest fw 10.10.20.1 5353 filtered
 on internet timeout 10 tcpdump -ni ens18 -c 1 'tcp dst port 443' > nat.log 2>/dev/null &
 sleep 2; ports admin 203.0.113.9 443 > /dev/null; wait $!
 has "the internet sees only the address of fw" 'IP 198.51.100.2\.' cat nat.log

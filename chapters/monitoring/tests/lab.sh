@@ -1,6 +1,6 @@
 # Proves: the log zone with its rules, central collection, both rules for Suricata, the whole way of
-#   one alarm from a blocked packet to a mailbox, the daily report. The log forwarding on fw is
-#   started by cron, as printed.
+#   one alarm from a blocked packet to a mailbox. The log forwarding on fw is started by cron, as
+#   printed. The other alarms, the daily report and the deletion are in debian.sh.
 # Not covered: Wazuh, Zeek, a mail provider, the commands on the Proxmox host, a restart of fw.
 
 start_lab
@@ -12,7 +12,7 @@ echo "--- The log zone"
 fw sh -c "$(commands "echo 'inet 10.10.50.1 255.255.255.0' > /etc/hostname.vio3" | sed '1a chmod 640 /etc/hostname.vio3')"
 block 'logzone = "vio3"' > zone
 {
-    grep '=' zone
+    grep '^[a-z]* *=' zone
     lab_rules | grep -v -e '^antispoof' -e '^pass out inet' | sed "/^block log all/a $(grep '^antispoof' zone)"
     grep '^pass' zone
     echo 'pass out inet'
@@ -36,18 +36,18 @@ proof_table
 
 echo "--- Collecting"
 table '| System | Setting |' | sed -n 's/^Debian.*|\(\*\.\* .*\)/\1/p' > forward
-for name in guest web; do put $name /etc/rsyslog.d/90-forward.conf < forward; syslog_on $name; done
+for name in admin web; do put $name /etc/rsyslog.d/90-forward.conf < forward; syslog_on $name; done
 fw sh -c "printf '*.*\t@tcp://10.10.50.20:514\n' >> /etc/syslog.conf; rcctl restart syslogd" > /dev/null
 on admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nobody-here@10.10.30.10 2> /dev/null
 sleep 3
 has "a failed login on web arrives" 'sshd.*nobody-here' on loghost sh -c 'cat /var/log/remote/10.10.30.10/*'
-on guest logger -t probe "Hello from guest"
+on admin logger -t probe "Hello from admin"
 fw logger -t probe "Hello from fw"
 sleep 3
-has "guest arrives" 'Hello from guest' on loghost sh -c 'cat /var/log/remote/10.10.20.10/*'
+has "admin arrives" 'Hello from admin' on loghost sh -c 'cat /var/log/remote/10.10.10.10/*'
 has "fw arrives" 'Hello from fw' on loghost sh -c 'cat /var/log/remote/10.10.50.1/*'
-on loghost touch -d yesterday /var/log/remote/10.10.20.10
-is "the line for silent computers" "/var/log/remote/10.10.20.10" \
+on loghost touch -d yesterday /var/log/remote/10.10.10.10
+is "the line for silent computers" "/var/log/remote/10.10.10.10" \
     on loghost find /var/log/remote -mindepth 1 -maxdepth 1 -type d ! -newermt "$(date +%F)"
 
 echo "--- Suricata"
@@ -90,13 +90,7 @@ has "alarm.log has every attempt" '10.10.10.10.25' on loghost cat /var/log/alarm
 sleep 60
 is "cron starts it only once" 1 fw sh -c 'pgrep -f "^/usr/sbin/tcpdump.*pflog0" | wc -l | xargs'
 
-echo "--- The daily report"
-block '# Daily report by mail' | put loghost /etc/cron.daily/report
-on loghost sh -c 'chmod 755 /etc/cron.daily/report; mkdir -p /var/log/remote/10.10.30.99; date -d yesterday +%FT10:00:00 >> /var/log/alarm.log; /etc/cron.daily/report'
-sleep 5
-has "the report arrives" '^Subject: Daily report from loghost' mailbox
-has "it counts the alarms of yesterday" '^Alarms yesterday: 1$' mailbox
-has "it names the silent computer" '^Hosts silent for 24 hours: 10.10.30.99$' mailbox
+echo "--- To the phone"
 block 'table access file:/etc/smtpd-access' > relay
 on loghost sh -c 'echo "office account:test" > /etc/smtpd-access'
 on loghost cat /etc/smtpd.conf | awk '/^action "relay" relay/ { while ((getline line < "relay") > 0) print line; next } { print }' | put loghost /tmp/smtpd.conf

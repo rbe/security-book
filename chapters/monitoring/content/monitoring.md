@@ -2,9 +2,9 @@
 
 **Learning goal:** After this chapter you can collect logs centrally and create an alarm rule that demonstrably triggers and stays quiet in everyday life.
 
-**Prerequisites:** Chapters @traffic-analysis, @nmap, @running-pf and @hardening-servers. Outside the lab, first settle the questions from section @data-you-see-along-the-way, because monitoring always affects people too.
+**Prerequisites:** Chapters @traffic-analysis, @nmap, @running-pf, @hardening-servers and @server-backup. The alarm about new administrators also needs chapter @central-login. Outside the lab, first settle the questions from section @data-you-see-along-the-way, because monitoring always affects people too.
 
-> **Tested with:** The experiments with Suricata were carried out in a replica of the lab network with the versions 7.0.3 and 7.0.10. The alarm path from section @from-the-alarm-to-the-human was tried out with OpenBSD 8.0 and Debian 13 in virtual machines, including a restart of the firewall. The log zone from section @collecting-centrally was added after that. Rules, proof and alarm path ran once more with it, the firewall on OpenBSD 8.0, the other computers as network namespaces on Debian 13. The commands on the Proxmox host have not been run. The decoy from section @decoys-an-alarm-without-false-alarms ran on a single machine with Debian 13, without the way through `loghost`.
+> **Tested with:** The experiments with Suricata were carried out in a replica of the lab network with the versions 7.0.3 and 7.0.10. The alarm path from section @from-the-alarm-to-the-human was tried out with OpenBSD 8.0 and Debian 13 in virtual machines, including a restart of the firewall. The log zone from section @collecting-centrally was added after that. Rules, proof and alarm path ran once more with it, the firewall on OpenBSD 8.0, the other computers as network namespaces on Debian 13. The commands on the Proxmox host have not been run. The decoy, the alarms for the backup and the administrator groups, the daily report and the deletion after 90 days ran on Debian 13 between simulated computers. The lines from Samba came from the example in chapter @central-login, not from a running domain in the same test. Wazuh and the way of Windows events to the collection point have not been tried out.
 
 ## The warning nobody saw
 
@@ -84,7 +84,7 @@ In an emergency, logs on the computer they are about belong to the attacker. In 
 
 ### A simple collection point in the lab
 
-A new machine `loghost` is enough. It has no business in the LAN: `web` is in the DMZ, and according to chapter @planning-firewalls no rule leads from there into the LAN. If `loghost` were there, it would be the bridge to the workplaces for an attacker on `web`. So it gets a fourth network all to itself, the **log zone** `10.10.50.0/24`. Everybody may deliver something there. Nobody may go out. This is the second way out from section @who-may-start-the-connection: a go-between for a weak and a strong zone.
+A new machine `loghost` is enough. It has no business in the LAN: `web` is in the DMZ, and according to chapter @planning-firewalls no rule leads from there into the LAN. If `loghost` were there, it would be the bridge to the workplaces for an attacker on `web`. So it gets a fourth network all to itself, the **log zone** `10.10.50.0/24`. Your own computers may deliver something there, the guests may not. Nobody may go out. This is the second way out from section @who-may-start-the-connection: a go-between for a weak and a strong zone.
 
 **The network.** On the Proxmox host, create the bridge `vmbr50`, with the same lines as for `vmbr30` in section @building-the-lab. After that, `fw` gets a fourth card:
 
@@ -108,20 +108,19 @@ On `fw`, the new card is called `vio3`. If the card from the exercise in chapter
 
 | No. | From | To | Allowed | What for? |
 |---|---|---|---|---|
-| 9 | LAN, guest network, DMZ | `loghost` | TCP 514 | Delivering logs |
+| 9 | LAN, DMZ | `loghost` | TCP 514 | Delivering logs |
 | 14 | `admin` | `loghost` | SSH | Administration |
 
-The row for the log zone holds only dashes, apart from the ping from rule 2. In `/etc/pf.conf`, you add the macros, include `$logzone` in the line with `antispoof` and insert the two rules before `pass out inet`:
+The devices of guests are none of your business, and whoever may write to `loghost` can also fill its disk. The row for the log zone holds only dashes, apart from the ping from rule 2. In `/etc/pf.conf`, you add two names, include `$logzone` in the line with `antispoof` and insert the two rules before `pass out inet`:
 
 ```text {on="fw, OpenBSD 8.0, pf"}
 logzone = "vio3"
-admin   = "10.10.10.10"
 loghost = "10.10.50.20"
 
 antispoof log quick for { $lan $guest $dmz $logzone }
 
 # --- To the log zone ---
-pass in on { $lan $guest $dmz } inet proto tcp to $loghost port 514 # (9)
+pass in on { $lan $dmz } inet proto tcp to $loghost port 514        # (9)
 pass in on $lan inet proto tcp from $admin to $loghost port 22      # (14)
 ```
 
@@ -148,19 +147,20 @@ On the senders:
 | Debian, `/etc/rsyslog.d/90-forward.conf` | `*.* @@10.10.50.20:514` |
 | OpenBSD, `/etc/syslog.conf` | `*.*` and, separated by a tab, `@tcp://10.10.50.20:514` |
 
-For `rsyslog`, two at signs mean TCP, one means UDP. On OpenBSD, `rcctl restart syslogd` applies the change [3].
+For `rsyslog`, two at signs mean TCP, one means UDP. On OpenBSD, `rcctl restart syslogd` applies the change [3]. Windows does not speak syslog: there, an additional program has to read the Event Viewer and send the events on, for example the agent from section @the-next-step-a-siem-such-as-wazuh.
 
 **The proof.** Rule 9 is the first one that allows something *out of* the DMZ. So check both directions:
 
 | From | To | Port | Expected state |
 |---|---|---|---|
-| `web`, `guest` | `loghost` | 514 | open |
-| `web`, `guest` | `loghost` | 22 | filtered |
+| `web` | `loghost` | 514 | open |
+| `web` | `loghost` | 22 | filtered |
+| `guest` | `loghost` | 22, 514 | filtered |
 | `admin` | `loghost` | 22, 514 | open |
 | `loghost` | `admin`, `web`, `guest` | 22 | filtered |
 | `loghost` | `fw` `10.10.50.1` | 22 | filtered |
 
-The fourth row is the reason for all the effort: whoever takes over `loghost` gets no further from there.
+The two rows that begin with `loghost` are the reason for all the effort: whoever takes over `loghost` gets no further from there.
 
 In the lab, this runs unencrypted. In a real network you use TLS, on OpenBSD with `@tls://`.
 
@@ -169,6 +169,34 @@ In the lab, this runs unencrypted. In a real network you use TLS, on OpenBSD wit
 > ```console {on="loghost, Debian 13"}
 > # find /var/log/remote -mindepth 1 -maxdepth 1 -type d ! -newermt "$(date +%F)"
 > ```
+
+### How long to keep it on the collection point
+
+You have set a period in writing, for example 90 days. Nothing happens by itself after that: `rsyslog` writes a new file every day and never deletes one. On `loghost`, this file goes to `/etc/cron.daily/delete-logs` and is made executable with `chmod 755`:
+
+```sh {on="loghost, Debian 13" file="/etc/cron.daily/delete-logs"}
+#!/bin/sh
+# Deletes logs older than 90 days. "touch /etc/keep-logs" stops it during an incident
+[ -e /etc/keep-logs ] && exit 0
+find /var/log/remote -type f -mtime +90 -delete
+# alarm.log is one long file: keep the lines of the last 90 days
+oldest=$(date -d '90 days ago' +%F)
+alarms=$(awk -v oldest="$oldest" '$0 >= oldest' /var/log/alarm.log) || exit
+echo "$alarms" > /var/log/alarm.log
+```
+
+The second half concerns the file `alarm.log`, which you create in the sections below.
+
+Test it with a file that is old enough, and with the counter-check, a file from yesterday that has to stay:
+
+```console {on="loghost, Debian 13"}
+# touch -d '92 days ago' /var/log/remote/10.10.30.10/old.log
+# touch -d yesterday /var/log/remote/10.10.30.10/new.log
+# /etc/cron.daily/delete-logs
+# ls /var/log/remote/10.10.30.10/
+```
+
+During an incident, the old days are the most valuable ones, because they show when it began. `touch /etc/keep-logs` stops the deletion. Write down who did this and when, and delete the file when the case is closed. The daily report from section [The daily proof that the way still works](#the-daily-proof-that-the-way-still-works) reminds you of it.
 
 ## Detecting attacks in the network
 
@@ -191,7 +219,7 @@ In real networks, the sensor gets a copy of the traffic from a mirror port of th
 
 ### A rule of your own
 
-Install `suricata` in the template and create `web` anew, so that the machine does not have to go on the production network. Then write `/etc/suricata/rules/lab.rules`:
+`suricata` is in the template and therefore on `web` too, switched off until you need it. If `suricata -V` finds nothing, your lab is older than the list in section @building-the-lab. Then download the package on a fresh clone on `vmbr0`, as chapter @central-login does for its members, and copy it to `web`. Now write `/etc/suricata/rules/lab.rules`:
 
 ```text {on="web, Debian 13, Suricata" file="/etc/suricata/rules/lab.rules"}
 alert tcp any any -> 10.10.30.0/24 any (msg:"LAB port scan suspected"; flags:S,12; threshold: type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
@@ -298,9 +326,9 @@ So you know two things: somebody is reading files that are none of their busines
 
 Begin with the first and leave out the last. A decoy replaces nothing: whoever does not find it triggers nothing [8]. Let a second person in on the secret, so that nobody kindly tidies the file away or creates the account. Real passwords never belong in it, and no similar ones either.
 
-## Monitoring computers with Wazuh
+## The next step: a SIEM such as Wazuh
 
-With a few dozen computers, searching through text files becomes tedious. A **SIEM** (Security Information and Event Management) collects messages from many sources, links them and shows them in one place. **Wazuh** is a widely used free system of this kind. An agent runs on the monitored computers, and in the middle are the server, the storage and the user interface. Among other things, the agent detects changed system files, unusual logins and known vulnerabilities.
+This section helps you decide and is no guide to setting it up. With a few dozen computers, searching through text files becomes tedious. A **SIEM** (Security Information and Event Management) collects messages from many sources, links them and shows them in one place. **Wazuh** is a widely used free system of this kind. An agent runs on the monitored computers, and in the middle are the server, the storage and the user interface. Among other things, the agent detects changed system files, unusual logins and known vulnerabilities.
 
 Before you start:
 
@@ -348,8 +376,8 @@ The command runs permanently. `cron` still tries to start it every minute, and `
 module(load="ommail")
 template(name="subject" type="string" string="ALARM: DMZ wants into the LAN")
 
-if ($programname == "pf" and $msg contains "block in on vio2"
-    and $msg contains " > 10.10.10.") then {
+if ($fromhost-ip == "10.10.50.1" and $programname == "pf"
+    and $msg contains "block in on vio2" and $msg contains " > 10.10.10.") then {
     action(type="omfile" file="/var/log/alarm.log")
     action(type="ommail" server="127.0.0.1" port="25"
            mailfrom="loghost@localhost" mailto="jonas@localhost"
@@ -358,7 +386,7 @@ if ($programname == "pf" and $msg contains "block in on vio2"
 }
 ```
 
-The last line limits the messages to one in five minutes [7]. A scan with a thousand attempts should wake you once, not a thousand times. Every single one is in `alarm.log` all the same.
+The condition begins with the sender. Every computer that may deliver logs can also write `pf` into a message, and only `fw` is to be believed here. The last line limits the messages to one in five minutes [7]. A scan with a thousand attempts should wake you once, not a thousand times. Every single one is in `alarm.log` all the same.
 
 **3. Triggering it.** Check the file with `rsyslogd -N1`, restart with `systemctl restart rsyslog` and play the intruder on `web`:
 
@@ -386,30 +414,88 @@ action "relay" relay host smtp+tls://office@mail.provider.example:587 auth <acce
 
 `/etc/smtpd-access` holds one line with `office`, a space and the credentials in the form `account:password`. Only `root` and the group `opensmtpd` may read it. In the alarm rule, you enter the real addresses for `mailfrom` and `mailto`. The log zone then does need a way out after all: a rule on `fw` that allows `loghost` exactly two things, TCP 587 to the provider's mail server and name resolution. We checked this change only for valid syntax, not with a provider.
 
+### Two more alarms: backup and administrators
+
+**Backup failed.** `vault` from chapter @server-backup writes `backup: FAILED` to its own log. So it gets the file `90-forward.conf` too. In `05-alarm.conf` on `loghost`, you add below the first rule:
+
+```text {on="loghost, Debian 13, rsyslog" file="/etc/rsyslog.d/05-alarm.conf"}
+template(name="backup" type="string" string="ALARM: backup failed")
+if ($fromhost-ip == "10.10.10.40" and $programname == "backup"
+    and $msg contains "FAILED") then {
+    action(type="omfile" file="/var/log/alarm.log")
+    action(type="ommail" server="127.0.0.1" port="25"
+           mailfrom="loghost@localhost" mailto="jonas@localhost"
+           subject.template="backup")
+}
+```
+
+Trigger it on `vault` with `pull-backup nohost`. A backup that did not even start writes no `FAILED`. The daily report in the next section notices that one.
+
+**A new administrator.** If you run the domain from chapter @central-login, its two messages are in a file, `/var/log/samba/log.samba`. `rsyslog` reads such a file with the module `imfile`. On `accounts`, create `/etc/rsyslog.d/80-samba.conf`, next to the forwarding:
+
+```text {on="accounts, Debian 13, rsyslog" file="/etc/rsyslog.d/80-samba.conf"}
+module(load="imfile")
+input(type="imfile" File="/var/log/samba/log.samba" Tag="samba:"
+      Facility="local1" Severity="notice")
+```
+
+The rule on `loghost` reports both: every use of the account in the envelope, and every change of the group that may do everything:
+
+```text {on="loghost, Debian 13, rsyslog" file="/etc/rsyslog.d/05-alarm.conf"}
+template(name="admins" type="string" string="ALARM: domain administrators")
+if ($fromhost-ip == "10.10.10.5" and $programname == "samba"
+    and (($msg contains "Group Change" and $msg contains "CN=Domain Admins")
+      or ($msg contains "Auth: " and $msg contains "Administrator"))) then {
+    action(type="omfile" file="/var/log/alarm.log")
+    action(type="ommail" server="127.0.0.1" port="25"
+           mailfrom="loghost@localhost" mailto="jonas@localhost"
+           subject.template="admins" action.execOnlyOnceEveryInterval="300")
+}
+```
+
+Trigger it with a wrong password for `Administrator` from `admin`, and with part F of the exercise in chapter @central-login.
+
 ### The daily proof that the way still works
 
-A broken alarm path looks exactly like a quiet day. So let `loghost` write every morning, even if nothing happened. This file is at `/etc/cron.daily/report` and is executable:
+A broken alarm path looks exactly like a quiet day. So let `loghost` write every morning, even if nothing happened. This file is at `/etc/cron.daily/report` and is executable. The first piece collects what is missing:
 
 ```sh {on="loghost, Debian 13" file="/etc/cron.daily/report"}
 #!/bin/sh
-# Daily report by mail: proves that the mail path works and names silent hosts
+# Daily report by mail: proves that the mail path works and names what is missing
 silent=$(for dir in /var/log/remote/*/; do
     [ -n "$(find "$dir" -type f -mmin -1440)" ] || basename "$dir"
 done)
 alarms=$(grep -c "^$(date -d yesterday +%F)" /var/log/alarm.log 2>/dev/null)
+tonight=/var/log/remote/10.10.10.40/$(date +%F).log
+missing=$(for job in "web" "copy to offsite"; do
+    grep -q "backup: OK $job" "$tonight" 2>/dev/null || echo "$job,"
+done)
+```
+
+`job` lists the backups that you expect every night. Whoever adds a server to the backup adds it here too. The second piece looks at the disk and sends the report:
+
+```sh {on="loghost, Debian 13" file="/etc/cron.daily/report"}
+used=$(df --output=pcent /var/log | tail -1 | tr -d ' %')
+[ "$used" -lt 80 ] || full="  <-- ALMOST FULL"
+[ ! -e /etc/keep-logs ] || kept="Deletion of old logs is STOPPED since $(date -r /etc/keep-logs +%F)"
 /usr/sbin/sendmail jonas <<END
 Subject: Daily report from $(hostname)
 
 Alarms yesterday: ${alarms:-0}
 Hosts silent for 24 hours: ${silent:-none}
+Backups missing tonight: ${missing:-none}
+Disk: $used percent used$full
+$kept
 END
 ```
 
-This also takes care of the fifth alarm from section @false-alarms-and-the-normal-state: the report names computers that have been silent for a day. If the report *itself* does not arrive, that is an alarm too. Note down the time at which you expect it.
+When the disk is full, `rsyslog` writes nothing anymore, and nobody notices, because no message says so. An attacker can bring this about on purpose, with a flood of messages. That is why the disk is in the report every day and not only when it is too late.
+
+This also takes care of the fifth alarm from section @false-alarms-and-the-normal-state: the report names computers that have been silent for a day. And it takes care of the second half of the sixth, the backup that did not happen. If the report *itself* does not arrive, that is an alarm too. Note down the time at which you expect it.
 
 ## Exercise: An alarm that hits
 
-**Part A: Collecting (60 minutes).** Set up `loghost` in the log zone and let `fw`, `guest` and `web` log to it. Add to the matrix and the rules. Proof: a failed SSH login on `web` appears on `loghost`, and the table from section @collecting-centrally matches your measurements.
+**Part A: Collecting (60 minutes).** Set up `loghost` in the log zone and let `fw`, `web` and `vault` log to it. Add to the matrix and the rules. Proof: a failed SSH login on `web` appears on `loghost`, and the table from section @collecting-centrally matches your measurements. Set up the deletion after 90 days and test it with the two files.
 
 **Part B: Detecting (45 minutes).** Implement the rule for port scans and trigger it. Then find out by experiment at which speed a scan stays undetected.
 
@@ -417,7 +503,7 @@ This also takes care of the fifth alarm from section @false-alarms-and-the-norma
 
 **Part D: Reporting the impossible (30 minutes).** Write a rule without a threshold that reacts only to something that must never happen according to your matrix. Trigger it.
 
-**Part E: All the way to the human (45 minutes).** Set up the way from section @from-the-alarm-to-the-human and trigger the alarm. Then break *one* link of your choice, for example with `systemctl stop rsyslog`, and let somebody else find out which one is missing.
+**Part E: All the way to the human (45 minutes).** Set up the way from section @from-the-alarm-to-the-human and trigger the alarm. Then break *one* link of your choice, for example with `systemctl stop rsyslog`, and let somebody else find out which one is missing. Add the alarm for the backup and the daily report. What does the report say if `vault` was switched off at night?
 
 **Part F: The note (15 minutes).** For your best alarm, write the note from section @from-the-alarm-to-the-human. Give it to somebody who was not there. Does this person understand what to do?
 
@@ -436,7 +522,7 @@ alert tcp 10.10.30.10 any -> 10.10.10.0/24 any (msg:"LAB DMZ wants into the LAN"
 
 You can trigger it on `web` with `nc -z -w 1 10.10.10.10 22`. The firewall blocks the attempt, and Suricata reports it all the same, because it runs on the sender. On a computer that has been taken over, the attacker could switch it off. The pflog on `fw` delivers the same alarm independently of that, if you forward it as in section @from-the-alarm-to-the-human.
 
-**Part E:** Start at the front: Is the block in the pflog? Is the `tcpdump` of the forwarding running on `fw`? Is the line on `loghost` under `/var/log/remote/10.10.50.1`? Is it in `alarm.log`? Only then do you look at the mail program with `journalctl -u opensmtpd`. If only the second message does not arrive, nothing is broken: within five minutes, none comes on purpose.
+**Part E:** Start at the front: Is the block in the pflog? Is the `tcpdump` of the forwarding running on `fw`? Is the line on `loghost` under `/var/log/remote/10.10.50.1`? Is it in `alarm.log`? Only then do you look at the mail program with `journalctl -u opensmtpd`. If only the second message does not arrive, nothing is broken: within five minutes, none comes on purpose. If `vault` was off, no `FAILED` arrives, because nobody was there to write it. The report says `Backups missing tonight: web, copy to offsite,`.
 
 **Part G:** It takes seconds. If nothing arrives, first check on `web` whether the line with `Invalid user` is in the log, and then the way as in Part E. If the decoy raises an alarm without you, that is an incident until the opposite is certain.
 
@@ -448,6 +534,7 @@ You can trigger it on `web` with `nc -z -w 1 10.10.10.10 22`. The firewall block
 - For every rule, there is a test that triggers it, with a date.
 - A week of everyday operation produces at most two false alarms.
 - The alarm from Part E is in a mailbox, and it still works after a restart of `fw`.
+- A log file from 92 days ago is deleted, one from yesterday is not, and with `/etc/keep-logs` both stay.
 - For every alarm there is a note and a person in charge.
 
 ## Summary
@@ -455,10 +542,11 @@ You can trigger it on `web` with `nc -z -w 1 10.10.10.10 22`. The firewall block
 - Monitoring is a chain from the event to the human who acts.
 - Record what makes your risks visible, and settle purpose and duration beforehand.
 - Logs leave the computer immediately, and the collection point is in a zone of its own.
+- The collection point deletes after the period that you have promised, and stops doing so during an incident.
 - Suricata reports patterns, Zeek writes down what happened.
 - Every threshold lets slow attacks through. Rules about the impossible need no threshold.
 - Too many alarms are as good as none.
-- Missing messages are a message too. A daily report proves that the way to the human still works.
+- Missing messages are a message too. A daily report proves that the way to the human still works, and names silent computers, missing backups and a full disk.
 - A decoy is a name or a file that nobody needs. Every touch is an alarm.
 
 ### Review questions

@@ -10,7 +10,7 @@
 
 On Saturday, the drive in the hallway sounds different. It clicks. Mira listens to it for a while, the way you listen to a dripping tap. On Sunday it no longer clicks, and it no longer does anything else either.
 
-Nine years were on it: Lena on her first day of school with the big paper cone of sweets that German children get, the vacation with the broken tent, the last pictures of Grandpa. Mira had set up the guest network, changed the passwords and thrown the piece of paper away. No stranger got at these photos.
+Nine years were on it: Lena on her first day of school with the big paper cone of sweets that German children get, the vacation with the broken tent, the last pictures of Grandpa. Mira had given her mailbox a new password and a second proof, and she had not paid any customs. No stranger got at these photos.
 
 On the phone, a data recovery company names a price of more than a thousand euros and promises nothing. Then Mira remembers the digital picture frame that Aunt Helga got for Christmas last year. There are 214 photos on it. It is the only backup that the family has, and it stands between two china dogs.
 
@@ -92,7 +92,7 @@ Throwing files in the trash is not enough. Even if you empty it, mostly only the
 
 | Device | How to make it empty |
 |---|---|
-| Current phone, tablet | Factory reset, take out the cards (chapter @your-phone) |
+| Current phone, tablet | In the settings, set it back to the state in which you bought it, and take out the cards. The right order is in chapter @your-phone |
 | Computer that still runs | Reset it, and choose *Clean the drive* or *Erase All Content* when you do. If it was encrypted, that is even safer |
 | External disk, USB stick | Overwrite it completely with an erasing program |
 | Broken hard disk | Destroy it: put on safety glasses and bend the platters, or drill through them several times. With SSDs, the memory chips themselves must be broken. *Not* in the microwave, the BSI explicitly warns against that [5] |
@@ -166,7 +166,9 @@ backup, synchronization, cloud storage. Short explanations are in the glossary (
 
 ### What comes next
 
-Mira has copied 214 photos from the picture frame and asked the family for more. By now there are over a thousand. The picture with the paper cone was among them, in Lena's old phone. For Christmas, Helga is getting a hard disk. It now stands behind the china dogs. And because everybody wants to see the pictures, Mira sends a link around.
+Mira has copied 214 photos from the picture frame and asked the family for more. By now there are over a thousand. The picture with the paper cone was among them, in Lena's old phone. For Christmas, Helga is getting a hard disk. It is going to stand behind the china dogs.
+
+Mira's notebook has done the copying, and it has been slow about it. It has also been showing a window since March that Mira keeps clicking away. On Sunday, Lena is coming, and she needs a computer for school.
 
 If you have to protect the data of a whole office, even from somebody who is already in the network, read chapter @office-backup later.
 

@@ -5,8 +5,8 @@ Read Part A and step 3 of `../book.md` first.
 - **Learning goal:** After this chapter you know who can get at the devices in your office, you
   can choose, let in, supervise and say goodbye to a service provider, and you recognize which way
   of remote maintenance suits which task.
-- **Prerequisites:** Chapters @data-protection, @wifi and @workplaces. For the tour in the
-  exercise you need permission from the management and a laptop with a network cable.
+- **Prerequisites:** Chapters @data-protection, @wifi and @accounts-and-people. For the tour in
+  the exercise you need permission from the management and a laptop with a network cable.
 
 ## Opening scene
 Mira holds the door for a man with a ladder who comes for the air conditioning. Forty minutes

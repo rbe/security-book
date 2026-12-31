@@ -27,7 +27,9 @@ cost nothing, and a way back.
   - Step 2: The firewall with OpenBSD
     The machine `fw`.
   - Step 3: A template for the Debian machines
-    With all tools for the later chapters.
+    With all tools for the later chapters, services that start by themselves switched off, the images of
+    Juice Shop (pinned version) and ZAP, and a clone of `rbe/security-book-examples` in `/opt`: the one way for
+    files into the lab.
   - Step 4: Assigning addresses
   - Step 5: Starting the vulnerable application
     Juice Shop with Podman.
@@ -35,6 +37,9 @@ cost nothing, and a way back.
     Snapshots.
   - From chapter @central-login on: a workplace with a browser
     The optional fifth machine `office`. It is installed on `vmbr0` and then moved to the LAN.
+  - All machines of the lab
+    A table: number, name, bridge and address, memory, the chapter that adds it, when it may be switched off. Below it the
+    honest sum. Collect it from the chapters again when one of them adds or changes a machine.
 - Proving the separation
   Three pings with a counter-check, and a look at the bridges from the host.
   - If something is wrong
@@ -65,6 +70,8 @@ hardware address of `fw`. Later chapters compare with it.
 ## Take care
 The use of the Proxmox web interface was not checked; say so. Forwarding on `fw` stays off
 here. Chapter @traffic-analysis switches it on; chapter @setting-up-pf makes it permanent.
+Before a new edition, look for the current version of Juice Shop, and change it here, in chapter @confining-services and
+in `../book.md` together. Try the installation of the template and the line that switches the services off.
 
 ## New terms
 isolated lab, virtual machine, snapshot, hypervisor, container.

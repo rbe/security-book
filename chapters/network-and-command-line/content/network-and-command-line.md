@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapter @permission. You need your own computer, and for the exercise also a phone or a second computer in the same network.
 
-> **Tested with:** The commands from the overview in section @four-questions-four-systems ran in December 2026 (except `ping` on Windows and macOS) on Linux, Windows 11, Windows Server 2025, macOS 26 and OpenBSD 8.0. The Linux output shown comes from a replica of the office network and may differ in detail from yours.
+> **Tested with:** The commands from the overview in section @four-questions-four-systems ran in December 2026 (except `ping` on Windows and macOS) on Linux, Windows 11, Windows Server 2025, macOS 26 and OpenBSD 8.0. The commands that remove the exception of the Windows firewall in the exercise have not run yet. The Linux output shown comes from a replica of the office network and may differ in detail from yours.
 
 ## The service nobody ordered
 
@@ -299,7 +299,13 @@ On a workstation this list is long, because browsers and programs constantly kee
 
 So far you have looked *on* the computer. Whether a service can really be reached is something you learn only from outside, because there may be a firewall in between.
 
-The program `nc` (netcat) sets up a connection to a port. With `-z` it closes it again at once, `-v` explains the result, `-w` limits the waiting time in seconds. If you try it on a port where nobody is listening, the answer comes immediately:
+The program `nc` (netcat) sets up a connection to a port. macOS and OpenBSD come with it. Debian and Ubuntu have two versions with different options. This book uses the one from OpenBSD:
+
+```console {on="Debian 13"}
+# apt install netcat-openbsd
+```
+
+With `-z` it closes it again at once, `-v` explains the result, `-w` limits the waiting time in seconds. If you try it on a port where nobody is listening, the answer comes immediately:
 
 ```console {on="Debian 13"}
 $ nc -vz -w 3 192.168.10.10 8080
@@ -327,7 +333,7 @@ In the output, look at the line `TcpTestSucceeded`.
 
 A list of listening services is only the beginning. Five questions belong to every entry:
 
-1. **Which program is it?** If you do not know the name, look in the manual or in the package manager. On Debian, `dpkg -S $(which sshd)` tells you which package a program belongs to.
+1. **Which program is it?** If you do not know the name, look in the manual or in the package manager. On Debian, `dpkg -S bin/sshd` tells you which package a program belongs to. It answers an ordinary user too, who often cannot start such a program.
 2. **What is it needed for, and by whom?** "It has always been there" is not an answer.
 3. **Does it have to listen on the network?** Often `127.0.0.1` is enough.
 4. **Does everybody on the network have to reach it?** If not, that is a case for the firewall.
@@ -384,6 +390,16 @@ $ nc -l 127.0.0.1 8000
 
 On Windows, first close with `$door.Stop()` and then replace `Any` with `Loopback`. Write down what you expect. Then try again with the phone, and after that in the browser of the computer itself with `http://127.0.0.1:8000`. Close the door at the end.
 
+If you allowed the access on Windows, the firewall has kept an exception for PowerShell. It holds for every port that PowerShell opens from now on, so delete it. As administrator, look at the exceptions for this program first, and then remove them:
+
+```console {on="Windows 11"}
+PS> $program = (Get-Process -Id $PID).Path
+PS> $exceptions = Get-NetFirewallApplicationFilter |
+      Where-Object Program -eq $program | Get-NetFirewallRule
+PS> $exceptions | Select-Object DisplayName, Profile, Action
+PS> $exceptions | Remove-NetFirewallRule
+```
+
 **Step 5: Decide (10 minutes).** Answer the five questions from section @needed-or-not for the three services that surprised you most.
 
 **Step 6: Keep it.** Save the output with the date in the file name, for example `ports-2026-12-22.txt`. In a month, compare with `diff`, on Windows with `Compare-Object`.
@@ -404,7 +420,7 @@ On Windows, first close with `$door.Stop()` and then replace `Any` with `Loopbac
 - Every entry has a program with a name. "Unknown" is allowed, but only with a date by which you will find out.
 - For every service you can say whether it listens on all addresses or on loopback only.
 - Your prediction from step 1 is beside it.
-- Nothing is listening on port 8000 anymore.
+- Nothing is listening on port 8000 anymore, and on Windows there is no exception for PowerShell left in the firewall.
 
 ## Summary
 

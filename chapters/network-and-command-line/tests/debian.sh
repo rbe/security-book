@@ -22,6 +22,10 @@ on server nft -f - <<< 'table inet t { chain i { type filter hook input priority
 has "nobody listens" "$(block '192.168.10.10 8080' | tail -1 | sed 's/[()]/\\&/g')" on jonas sh -c "$(commands '192.168.10.10 8080')"
 has "a firewall drops" 'port 443 \(tcp\) timed out: Operation now in progress' on jonas nc -vz -w 3 192.168.10.10 443
 
+has "an ordinary user finds the package of a program" '^openssh-server: /usr/sbin/sshd$' \
+    on server setpriv --reuid nobody --regid nogroup --clear-groups \
+    sh -c "PATH=/usr/bin:/bin; $(grep -o '`dpkg -S [^`]*`' "$(chapter)" | tr -d '`')"
+
 echo "--- Exercise: a door of your own"
 background mira sh -c "$(commands 'nc -l 8000') > /root/door"
 wait_for 5 on mira sh -c 'ss -tln | grep -q :8000'

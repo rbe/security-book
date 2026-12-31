@@ -78,11 +78,11 @@ And how good is good enough? Think of a bicycle lock. With enough time and tools
 |---|---|---|
 | A different password for every account, and a second proof for the important ones | stolen passwords | chapter @one-password |
 | Do not answer through the link, go there yourself | false messages and calls | chapter @urgent-mail |
-| Visitors use the guest network | other people's devices next to yours | chapter @pinboard |
-| Let updates install themselves, and lock the screen | known gaps, curious finders | chapters @your-computer and @your-phone |
 | Keep what matters three times | lakes, blackmailers, tidy children | chapter @photos-gone |
+| Let updates install themselves, and lock the screen | known gaps, curious finders | chapters @your-computer and @your-phone |
+| Visitors use the guest network | other people's devices next to yours | chapter @pinboard |
 
-There are two more chapters. Who learns what about you is in chapter @what-others-know, and what you do when something goes wrong anyway is in chapter @it-happened. If it has just happened to you, start there.
+There are three more chapters. Who learns what about you is in chapter @what-others-know. How you help others with all this is in chapter @helping-others, and what you do when something goes wrong anyway is in chapter @it-happened. If it has just happened to you, start there.
 
 ## Exercise: Your list
 
@@ -91,6 +91,10 @@ There are two more chapters. Who learns what about you is in chapter @what-other
 **Part B: What depends on the mailbox? (15 minutes).** Mark every account on the list where you signed up with your mail address. Then search your mailbox for "welcome" and "confirm". Usually this turns up accounts that you have not thought of for years. Add them.
 
 **Part C: The proof (10 minutes).** Use a harmless account to test whether the mailbox really is a master key. Take a shop or a forum, not the bank.
+
+You need a **private window** for this. It is a window of your browser that does not know your sign-ins and forgets everything when you close it. To the website, you are a stranger there, and that is what the test needs. Look in the menu of the browser for *New private window*, in Chrome for *Incognito*, in Edge for *InPrivate*. On a phone it is often called a private *tab*.
+
+It hides nothing from the outside. The website and your internet provider still see that you are there, and what you download stays on the device [2]. You will need this window again in many chapters.
 
 1. First write down what you expect: what will you be asked for, and where will the message arrive?
 2. Open the site in a private window, so that you are not signed in there. Click "Forgot password" and enter your mail address.
@@ -133,6 +137,7 @@ Keep the list. In the next chapter you will work through it from top to bottom.
 - The mailbox opens almost all other accounts.
 - Data also gets lost without a thief.
 - Three questions sort out what comes first: irreplaceable, expensive, private.
+- In a private window, a website meets you as a stranger. That is good for tests, and it does not make you invisible.
 
 ### Review questions
 
@@ -151,6 +156,10 @@ Keep the list. In the next chapter you will work through it from top to bottom.
 
 </details>
 
+### New terms
+
+private window. Short explanations are in the glossary (chapter @glossary).
+
 ### What comes next
 
 Helga has a new password by now. When asked, she admits that it is the same as the one for the garden center, only with a 2 at the end. Mira takes a deep breath. Then it occurs to her that her own is not much better.
@@ -160,5 +169,6 @@ If you want to weigh risks more thoroughly, for a club or an office, read chapte
 ## Sources {-}
 
 1. BSI and the crime prevention program of the German police (Polizeiliche Kriminalprävention der Länder und des Bundes): Befragung zur Cybersicherheit 2026, Kurzbericht (survey on cybersecurity, in German). 3,060 interviews from January 6 to 12, 2026, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Digitalbarometer/CyMon-ProPK-BSI_2026_Kurzbericht.pdf?__blob=publicationFile>
+2. Mozilla: Common Myths about Private Browsing, retrieved on December 31, 2026, <https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing>
 
 Aunt Helga, her message and Mira's list are invented.

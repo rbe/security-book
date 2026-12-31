@@ -27,11 +27,12 @@ the public report and look for the places where separation would have stopped th
   cannot tell students from staff. Explain in a few sentences how the VPN puts a person into the
   right zone.
   - VLANs on OpenBSD
+    Chapter @setting-up-pf has explained the VLAN; here come tag, trunk and access port.
 - The rule set: limits from the center, decisions on site
   Two stages: central limits on the way in, institutes decide on the way out to their own
   network, in their own anchor. Prof. Lind leads the physics institute. A `quick` rule protects
   the core (rules 10 to 13). An anchor can narrow the frame but never widen it. Rule 12 names
-  only the staff VPN, and both VPN zones are in `antispoof`.
+  the institutes and only the staff VPN, in pf and nftables alike, and both VPN zones are in `antispoof`.
   - The proof: how far does a stolen account get?
     Scan from the student network with and without zones, in one table. Repeat it from the
     student VPN with an anchor that lets any source in.
@@ -39,10 +40,8 @@ the public report and look for the places where separation would have stopped th
   802.1X, RADIUS, EAP-TLS, eduroam, also for network sockets.
   - The sore point of 802.1X
     The unchecked certificate.
-  - Rules for a guest Wi-Fi
-    VLAN and pf, with the trap of `quick`.
-  - OpenBSD as a client and access point
-    And where drivers set limits.
+  - Guests and visitors from elsewhere
+    One paragraph: VLAN 180, the rules are in section "Rules for a guest Wi-Fi" of chapter @setting-up-pf.
 - Protecting applications and data
   - The web proxy as a reception desk
   - Three layers
@@ -86,6 +85,8 @@ to break out of an anchor, in part E they switch one firewall off.
 - Part D: The institute (30 minutes)
 - Part E: Failure (60 minutes, for advanced readers)
 
+Afterwards `fw` is rolled back, because chapter @monitoring uses the place of the extra card.
+
 ## Take care
 A box with nftables shows the two stages as chains, and says that nothing stops a file from naming
 another chain.
@@ -100,12 +101,12 @@ it. Use only facts from the public report for the case.
   writes into its chain, and the chain of an institute only opens the way into its own network.
   Not covered: real VLANs (cables with their names stand for them), 802.1X.
 - `lab.sh`: VLANs, the flat network against the zones, what an institute can and cannot decide in
-  its anchor, the script for expired rules, the trap in the guest rules, the pair of firewalls with
-  a running transfer. Not covered: 802.1X and RADIUS, addresses by group in the VPN, real switches
+  its anchor, the block to the core at the firewall's own address, the script for expired rules, the pair of
+  firewalls with a running transfer. Not covered: 802.1X and RADIUS, addresses by group in the VPN, real switches
   and access points.
 
 ## New terms
-VLAN, IEEE 802.1X, RADIUS, jump host, reverse proxy, Science DMZ, zero trust, time-limited exception,
+IEEE 802.1X, RADIUS, jump host, reverse proxy, Science DMZ, zero trust, time-limited exception,
 delegated administration.
 
 ## Sources
@@ -114,8 +115,6 @@ delegated administration.
 - OpenBSD PF User’s Guide, sections "Anchors" and "Firewall Redundancy with CARP and pfsync", <https://www.openbsd.org/faq/pf/>
 - RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057> (why the certificate must be checked with eduroam, in German)
 - eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
-- OpenBSD manual page ifconfig(8), <https://man.openbsd.org/ifconfig.8>
-- OpenBSD FAQ, part 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 - NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
 - Dart et al.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
 - BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.3.1 Router und Switches, requirements A1, A13 and A19, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4> (module on routers and switches, in German)

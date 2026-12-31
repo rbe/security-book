@@ -320,10 +320,9 @@ On `web`, you set up two users who cannot look into each other's files: `registr
 
 **Part A: Designing (30 minutes).** Take a shop that you know and fill in the table from section @who-knows-what for it. Then cross out one entry from the "Knows" column in every row. Next to it, write which question replaces it.
 
-**Part B: Building (30 minutes).** Create the users and save the program as `/home/registry/registry.py`:
+**Part B: Building (30 minutes).** All the programs you need are already in the template. Create the users and save the program as `/home/registry/registry.py`:
 
 ```console {on="web, Debian 13"}
-web# apt install curl openssl python3
 web# useradd -m -s /bin/bash registry
 web# useradd -m -s /bin/bash shop
 web# chmod 700 /home/registry /home/shop

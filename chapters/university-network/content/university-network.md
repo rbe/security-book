@@ -109,7 +109,7 @@ $ ssh -J jump.university.example admin@10.20.190.20
 
 ### VLANs on OpenBSD
 
-A **VLAN** (virtual LAN) is a separate network that shares a cable with others. Every packet carries the number of its VLAN. The standard IEEE 802.1Q defines this mark (tag). On the switch, a port for several VLANs is called a *trunk*, one for a single VLAN an *access port*. So one fast port is enough for the firewall and all zones. There is a file for each zone, here `/etc/hostname.vlan130`:
+You know VLANs from section [Rules for a guest Wi-Fi](#rules-for-a-guest-wi-fi) in chapter @setting-up-pf: separate networks share a cable, and every packet carries the number of its VLAN. The standard IEEE 802.1Q defines this mark (tag). On the switch, a port for several VLANs is called a *trunk*, one for a single VLAN an *access port*. So one fast port is enough for the firewall and all zones. There is a file for each zone, here `/etc/hostname.vlan130`:
 
 ```text {on="fw, OpenBSD 8.0" file="/etc/hostname.vlan130"}
 parent vio0 vnetid 130 description "Lab Physics"
@@ -178,7 +178,8 @@ pass in on $server inet proto tcp from $proxy to $database port 5432 # (11)
 
 # Between labs and from the remote access of the staff: possible
 # in principle, the target institute decides in stage 2
-pass in on { $informatics $vpn_staff } inet proto tcp to <labs>      # (12)
+pass in on $institutes inet proto tcp to <labs>                      # (12)
+pass in on $vpn_staff inet proto tcp to <labs>                       # (12)
 
 # The management zone may administer
 pass in on $management inet proto tcp to any port 22                 # (13)
@@ -207,7 +208,7 @@ pass out inet proto tcp from 10.20.140.0/24 to $instrument port 443   # (P1) eva
 
 Two details make the division safe:
 
-- The block to the core has `quick` and stands *before* everything else. No anchor can overrule it.
+- The block to the core has `quick` and stands *before* everything else. No anchor can overrule it. It also hits the firewall itself, because `10.20.110.1` lies in the network of the administration. If the computers there are to ping their gateway or ask it for names, a later rule has no effect. It needs `quick` and a place *before* the block.
 - The anchors are read only for packets that go out *to the institute's own network* (`out on $physics`). Physics can write whatever it likes into its file, it only concerns traffic into its own lab.
 
 Every anchor is checked and loaded on its own, without touching the others:
@@ -235,6 +236,8 @@ Every anchor is checked and loaded on its own, without touching the others:
 >   chain physics { }
 >   chain informatics { }
 > ```
+>
+> The block to the core stands in `forward` and so leaves the firewall's own addresses alone.
 >
 > The institute is responsible for `physics` and so can permit only traffic that goes into its own network. Its file begins with `flush chain inet fw physics`. Before loading, check that it names no other chain, because nftables would not prevent that. `pfctl -a` does so by itself.
 
@@ -269,47 +272,9 @@ The same method also protects network sockets. Without a valid login, a device t
 
 With 802.1X, the *other side* identifies itself too, with a certificate as you know it from chapter @cryptography. If the device does not check this certificate, anybody can put up a Wi-Fi with the name "eduroam" and collect credentials. That is why universities urgently advise setting up eduroam with the setup program CAT and not by hand [4, 5]. The program enters which certificate is the right one.
 
-### Rules for a guest Wi-Fi
+### Guests and visitors from elsewhere
 
-An access point broadcasts several network names and gives the packets of every network a VLAN number. On the firewall, each of them becomes an interface, as shown in section @the-zones-of-a-university. In a smaller network with the number 20 for guests, `/etc/hostname.vlan20` looks like this:
-
-```text {on="fw, OpenBSD 8.0" file="/etc/hostname.vlan20"}
-parent vio1 vnetid 20
-inet 10.10.20.1 255.255.255.0
-```
-
-In `pf.conf`, a few rules are enough for the guest network:
-
-```text {on="fw, OpenBSD 8.0, pf"}
-guest  = "vlan20"
-table <internal> const { 10/8, 172.16/12, 192.168/16 }
-
-pass in on $guest inet proto { tcp udp } to ($guest) port 53
-pass in on $guest inet proto udp from any port 68 to any port 67
-block in log quick on $guest inet from any to <internal>
-pass in on $guest inet proto tcp to any port { 80 443 }
-pass in on $guest inet proto udp to any port 443
-```
-
-Careful, there is a trap hidden here that you can recognize after chapter @setting-up-pf. The block with `quick` is meant to prevent guests from reaching internal addresses. But it also hits the firewall itself, because `10.10.20.1` is in the table `<internal>`. The DNS rule above it has no `quick`, so it is overruled. This is how it should read:
-
-```text {on="fw, OpenBSD 8.0, pf"}
-pass in quick on $guest inet proto { tcp udp } to ($guest) port 53
-```
-
-### OpenBSD as a client and access point
-
-To connect an OpenBSD laptop to a Wi-Fi, a file like `/etc/hostname.iwx0` is enough:
-
-```text {on="OpenBSD 8.0" file="/etc/hostname.iwx0"}
-join "Office" wpakey "a-long-and-random-password"
-join "eduroam-guest"
-inet autoconf
-```
-
-If the driver supports protected management frames, OpenBSD 8.0 uses WPA2 and WPA3 by itself, otherwise only WPA2 [6].
-
-With certain cards, OpenBSD can also put up a Wi-Fi itself. The FAQ says which drivers can do this [7]. They are few and rather old. Almost always, the other solution that the FAQ mentions is more practical: a firewall with ordinary network cards and a **separate access point** that only translates radio into cable. Address assignment, rules and logs stay on the firewall. When you buy one, look for WPA3, several networks with VLAN and, above all, how long the vendor promises updates.
+Guests and eduroam users from other universities land in VLAN 180. The access points give their packets this number, and on the firewall it is one more interface. The rules are the same as in the small office, with the same trap around `quick` (section [Rules for a guest Wi-Fi](#rules-for-a-guest-wi-fi) in chapter @setting-up-pf). Only the table of internal networks is longer here: the public addresses of the university belong in it too.
 
 ## Protecting applications and data
 
@@ -323,7 +288,7 @@ Web proxy, application and database stand in separate networks or at least prote
 
 ### Access by role instead of by location
 
-"From the administration network" is a weak argument if a foreign laptop can be plugged in there as well. The basic idea of **zero trust** is: no trust follows from the place in the network [8]. Every access is checked on its own: who is it, with which device, to which application?
+"From the administration network" is a weak argument if a foreign laptop can be plugged in there as well. The basic idea of **zero trust** is: no trust follows from the place in the network [6]. Every access is checked on its own: who is it, with which device, to which application?
 
 This is a direction, not a product you can buy. Begin with these steps:
 
@@ -341,7 +306,7 @@ pf decides by addresses, ports and connections. It does not recognize whether th
 
 Astrophysics wants to fetch 40 terabytes from a telescope every night. Through a firewall that checks every packet, this is too slow. The usual reaction, an "allow everything" exception for this computer, is the worst one.
 
-A structure with the name **Science DMZ** has proven itself. The American research network ESnet developed it [9]. The idea:
+A structure with the name **Science DMZ** has proven itself. The American research network ESnet developed it [7]. The idea:
 
 - The transfer computer stands *outside* the general firewall in a fast network of its own close to the internet connection.
 - It does *only* this: transfer large data. No email, no browser, no user accounts for everybody.
@@ -432,11 +397,11 @@ The firewall sees only what runs between the zones. Within a zone, there is only
 | **Unused ports off,** or in an empty VLAN | the laptop at the socket in the corridor | somebody has to switch them on when needed |
 | **Port security:** only a few hardware addresses per port | the secret second switch | docking stations and phones count too |
 | **DHCP snooping:** only the port of the real server hands out addresses | the fake router that enters itself over DHCP | enter the port of the server as trusted first |
-| **Dynamic ARP inspection:** compares ARP with the list from DHCP snooping | ARP spoofing | devices with a fixed address are missing from the list and are thrown out of the network [11] |
+| **Dynamic ARP inspection:** compares ARP with the list from DHCP snooping | ARP spoofing | devices with a fixed address are missing from the list and are thrown out of the network [9] |
 
 The last two belong together and are switched on in this order. Let the list grow for a few days first, and enter printers and servers with a fixed address by hand. Begin with *one* VLAN in which you sit yourself.
 
-**The switch is a computer too.** It needs updates, a password of its own instead of the factory one, a date on which its support ends and a backup of its configuration. It is managed only from the management network and with SSH or HTTPS, never with Telnet. The requirements of the BSI also include switching off unused ports and separating the management [10].
+**The switch is a computer too.** It needs updates, a password of its own instead of the factory one, a date on which its support ends and a backup of its configuration. It is managed only from the management zone and with SSH or HTTPS, never with Telnet. The requirements of the BSI also include switching off unused ports and separating the management [8].
 
 The names differ from vendor to vendor. A cheap unmanaged switch can do none of this.
 
@@ -468,7 +433,7 @@ Begin where the gain is largest and the resistance smallest. Usually that means:
 
 **Part A: Planning (60 minutes).** For a university, a hospital or your own organization, fill in the table from section @first-the-data-then-the-network with at least eight applications. Derive at most ten zones and a matrix from it.
 
-**Part B: Building (3 hours).** On Proxmox, create a VLAN-aware bridge `vmbr40` without a network card, with the additional lines `bridge-vlan-aware yes` and `bridge-vids 2-4094`. Give `fw` a card on it. There it is called `vio3`, and you put this name after `parent` in the files `hostname.vlan…`. Copy your Debian template five times and put the copies into five zones with `tag=`: students, physics, computer science, servers, databases:
+**Part B: Building (3 hours).** Take a snapshot of `fw` first, and shut down the other machines of the lab to save memory. After the exercise, you roll `fw` back. That also removes the extra cards, whose place chapter @monitoring needs. On Proxmox, create a VLAN-aware bridge `vmbr40` without a network card, with the additional lines `bridge-vlan-aware yes` and `bridge-vids 2-4094`. Give `fw` a card on it. There it is called `vio3`, and you put this name after `parent` in the files `hostname.vlan…`. Copy your Debian template five times, as the machines 241 to 245, and put the copies into five zones with `tag=`: students, physics, computer science, servers, databases:
 
 ```console {on="Proxmox VE"}
 # qm set 241 --net0 virtio,bridge=vmbr40,tag=120
@@ -533,7 +498,7 @@ Take over the ruleset from section @the-rule-set-limits-from-the-center-decision
 
 ### New terms
 
-VLAN, IEEE 802.1X, RADIUS, jump host, reverse proxy, Science DMZ, zero trust, time-limited exception, delegated administration. Short explanations are in the glossary (chapter @glossary).
+IEEE 802.1X, RADIUS, jump host, reverse proxy, Science DMZ, zero trust, time-limited exception, delegated administration. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -546,9 +511,7 @@ The ways are limited. But in the case study, a weak password on three servers wa
 3. OpenBSD PF User’s Guide, sections "Anchors" and "Firewall Redundancy with CARP and pfsync", <https://www.openbsd.org/faq/pf/>
 4. RWTH Aachen, IT Center: Warum das Zertifikat bei eduroam geprüft werden muss, <https://blog.rwth-aachen.de/itc/?p=16057> (why the certificate must be checked with eduroam, in German)
 5. eduroam Configuration Assistant Tool, <https://cat.eduroam.org>
-6. OpenBSD manual page ifconfig(8), <https://man.openbsd.org/ifconfig.8>
-7. OpenBSD FAQ, part 6: Networking, <https://www.openbsd.org/faq/faq6.html>
-8. NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
-9. Dart et al.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
-10. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.3.1 Router und Switches, requirements A1, A13 and A19, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4> (module on routers and switches, in German)
-11. Cisco: Troubleshoot Dynamic ARP Inspection (DAI), <https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html>
+6. NIST SP 800-207: Zero Trust Architecture, August 2020, <https://csrc.nist.gov/pubs/sp/800/207/final>
+7. Dart et al.: The Science DMZ. A Network Design Pattern for Data-Intensive Science, <https://escholarship.org/uc/item/9h875207>
+8. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.3.1 Router und Switches, requirements A1, A13 and A19, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4> (module on routers and switches, in German)
+9. Cisco: Troubleshoot Dynamic ARP Inspection (DAI), <https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html>
