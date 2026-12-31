@@ -19,7 +19,7 @@ is "SYN scan with reasons" "22/tcp open syn-ack ttl
 443/tcp closed reset ttl
 445/tcp open syn-ack ttl" fields 'nmap -sS --reason'
 has "without root nmap uses the connect scan" 'Connect Scan' \
-    on jonas setpriv --reuid nobody --regid nogroup --clear-groups nmap -v -n -Pn -p 22 192.168.10.10
+    as_user nobody jonas nmap -v -n -Pn -p 22 192.168.10.10
 is "UDP: closed ports say so" "53/udp closed port-unreach ttl
 161/udp closed port-unreach ttl" fields 'nmap -sU --reason'
 on server nft -f - <<< 'table inet t { chain i { type filter hook input priority 0; udp dport 161 drop; }; }'
@@ -38,7 +38,7 @@ is "the versions of SMB" "2:0:2 2:1:0 3:0:0 3:0:2 3:1:1" \
 has "help for a script" 'ssl-enum-ciphers' on jonas sh -c "$(commands 'script-help ssl-enum-ciphers')"
 
 echo "--- IPv6"
-if [ -d /proc/sys/net/ipv6 ]; then
+if has_ipv6; then
     for pair in router=1 server=10 jonas=20 drucker=50; do
         on ${pair%=*} ip addr add 2001:db8:10::${pair#*=}/64 dev ens18 nodad
     done
@@ -51,7 +51,7 @@ if [ -d /proc/sys/net/ipv6 ]; then
         } | grep '^[0-9]'"
     on server nft flush ruleset
 else
-    echo "SKIPPED: this kernel has no IPv6, so the section about IPv6 was not tested"
+    skip "the scans over IPv6: this kernel has no IPv6"
 fi
 
 echo "--- From the scan to the inventory"

@@ -8,10 +8,10 @@ rest. A chapter writer reads Part A, step 3 and one file from `chapters/`.
 | 1 | `prompts/plan.md` and `CONTENTS.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures, glossary, translation and tests |
 | 3 | chapters @nothing-to-steal to @responding in English, each from `chapters/LABEL.md` |
-| 4 | the German edition of each approved chapter (waits, see "Two editions") |
+| 4 | the German edition of each approved chapter (only with `de` in `LANGS`, see "Two editions") |
 | 5 | chapter @glossary, the glossary |
 | 6 | checked commands and sources, no open marks |
-| 7 | a book read from start to end in both languages, and a list of larger changes |
+| 7 | a book read from start to end in every edition, and a list of larger changes |
 
 # Part A: for every step
 
@@ -50,18 +50,16 @@ them with their dates, and below them what is open. Write every new decision by 
     appears only as an example of a fact, with its source.
 
 ## Two editions
-**Right now there is only the English edition.** I had the German one taken out on 31 December 2026, because the English
-book changes a lot, and it is translated again later. Until I say so, skip step 4, write no files with `.de.` in their
-name, leave the German explanations in `glossary.txt` empty, and read "both editions" as "the English edition". The German
-titles and names of terms stay. `LANGS` in the Makefile says which editions are built. The rest of this section holds
-once there is a translation again.
+`LANGS` in the Makefile says which editions there are. Without `de` in it, skip step 4, write no files with `.de.` in
+their name and leave the German explanations in `glossary.txt` empty. The German titles and names of terms are always
+written. How things stand is said in one place only: [The German edition](../README.md#the-german-edition).
 
 The book is written in English. Then it is translated into German. English is the source: a change of
 content starts there and reaches the German edition by translation, never the other way round. If a
 mistake shows up while translating, correct the English chapter first.
 
 - `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
-- Labels, file names, machine names, code and its comments are English in both editions, so that one set
+- Labels, file names, machine names, code and its comments are English in every edition, so that one set
   of commands is tested once.
 - A new chapter is translated after I have approved its English version. Until then, the German
   edition shows the English text with a note.
@@ -132,7 +130,7 @@ is a mistake. The build makes the links, so write the reference as usual:
   Otherwise it is the heading or bold beginning ("**Step 3: Test.**") of the chapter, then the last numbered list or table before it
   in the same section. A rule is searched in its chapter first and then in the whole book, a risk in the table of chapter @risks.
 - Where the build finds nothing, it stops. Where it finds the wrong place, link by hand: `[rule 3](#no-lower-tier)`, and
-  `[the text it means]{#no-lower-tier}` at the place, with the same English label in both editions. Run `make links` after a
+  `[the text it means]{#no-lower-tier}` at the place, with the same English label in every edition. Run `make links` after a
   change and read where these references lead.
 - A number that refers to nothing, such as a rule in a story, is written `[rule 87]{.plain}`.
 - Another book, a website or a document gets a normal link, at every mention that sends the reader there. Sources
@@ -181,7 +179,7 @@ is a mistake. The build makes the links, so write the reference as usual:
   name, German titles and terms.
 - Change generated files at their source: figures in `diagrams.py` and `diagrams.de.txt`, chapter
   @glossary in `glossary.txt`, the intro or the self-test.
-- Change a term everywhere: text, figures, glossary, plan, both editions.
+- Change a term everywhere: text, figures, glossary, plan, every edition.
 - Keep keys, passwords of real accounts, addresses of real systems and test workflows out of the
   repository. A test makes its own keys while it runs.
 
@@ -245,7 +243,8 @@ office, without the lab.
 - Files get into the lab one way only: the template has a clone of `rbe/security-book-examples` in
   `/opt/security-book-examples`. Everything else the reader types.
 - Section "All machines of the lab" of chapter @lab lists every machine with its number, bridge, memory, the chapter that adds it and when
-  it may be switched off. A chapter that adds a machine adds a row there and checks the sum below the table.
+  it may be switched off. A chapter that adds a machine adds a row there and in the table above, and corrects the sum. `make check` compares them, and the tests take
+  the addresses from there.
 - The Debian interface is `ens18`. The snapshot is called `clean`.
 - The log zone 10.10.50.0/24 (firewall .1) is added in chapter @monitoring. All zones except the guests deliver
   to it, and no connection starts there.
@@ -316,7 +315,7 @@ here, never changed. So far, only its English edition exists.
 ## Names of technical terms
 Readers meet the English names in tools and manuals, and the German names in German laws, forms and
 talks. The glossary has both.
-- Take a term from `glossary.txt`, in both editions. One thing has one name.
+- Take a term from `glossary.txt`, in every edition. One thing has one name.
 - Spell out an abbreviation at first mention, or say in a few words what it stands for. If a
   later chapter explains the term, add half a sentence and the label of the chapter.
 - In the English edition, give the German name in brackets only where the reader needs it to find
@@ -425,7 +424,7 @@ Not like this: "The reader learns everything important about firewalls. Figure: 
 
 # Step 2: the repository
 
-The book is written in Markdown and built in two editions, each as HTML, Word, LibreOffice and PDF,
+The book is written in Markdown and built in up to two editions, each as HTML, Word, LibreOffice and PDF,
 from one repository. It starts empty, except for `prompts/`, which holds the plan from step 1.
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
@@ -447,7 +446,7 @@ Containerfile           image with all tools for the build
 Makefile
 CLAUDE.md               rules for everybody who changes the book: docs and prompts follow every change
 CONTENTS.md             table of contents
-metadata.yaml           settings for pandoc, both editions
+metadata.yaml           settings for pandoc, every edition
 metadata.en.yaml        title and language of the English edition
 metadata.de.yaml        title and language of the German edition
 chapters/order.txt      parts and chapters in reading order
@@ -485,20 +484,21 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | Target | What it does |
 |---|---|
 | `all` | the editions in `LANGS`: `build/it-security.*` in English, `build/it-security-de.*` in German |
-| `en`, `de` | one edition in all four formats, with one PDF per part |
+| `en`, `de` | one edition in all four formats, with one PDF per part. One that is not in `LANGS` stops with a message |
 | `html` | one file per edition with embedded images and `tools/book.css` |
 | `docx`, `odt` | with the style templates `tools/reference.*`, and `tools/odt_lines.py` for the borders in LibreOffice tables |
 | `pdf` | through XeLaTeX with `tools/pdf.tex`, numbered sections, contents with depth 1 |
 | `parts` | one PDF for each part that has chapters, with a glossary of its own terms and the numbers of the whole book |
-| `check` | runs `tools/check.py`, runs the filter over both editions and stops at a reference that leads nowhere, finds broken SVG files, and figures or a glossary that no longer fit their source |
-| `links` | lists where the references without a label lead ("step 3", "part B", "rule 7"), for both editions |
+| `check` | runs `tools/check.py`, runs the filter over the editions in `LANGS` and stops at a reference that leads nowhere, finds broken SVG files, and figures or a glossary that no longer fit their source |
+| `links` | lists where the references without a label lead ("step 3", "part B", "rule 7"), for the editions in `LANGS` |
 | `status` | lists chapters whose translation is missing or behind |
 | `translated CHAPTER=LABEL` | notes that the German chapter follows the current English one |
 | `test` | runs the tests of all chapters, or of those in `LABEL="vpn nmap"`; `OPENBSD=8.1` tries another version |
 | `open-marks` | lists open `[CHECK` marks |
-| `diagrams` | runs every `chapters/*/scripts/diagrams.py` for both editions |
-| `glossary` | rebuilds chapter @glossary in both editions and checks its terms |
-| `release` | `check`, then stops at open marks and at missing or old translations, then `all`. With `LANGS=en`, only the English edition |
+| `diagrams` | runs every `chapters/*/scripts/diagrams.py` for the editions in `LANGS` |
+| `glossary` | rebuilds chapter @glossary in every edition and checks its terms |
+| `export` | writes the code of all chapters to `build/examples`. With `EXAMPLES=FOLDER`, also into a clone of `rbe/security-book-examples` |
+| `release` | `check`, then stops at open marks and, with `de` in `LANGS`, at missing or old translations, then `all` |
 | `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
 
@@ -585,7 +585,11 @@ dark `#334155` (default for lines), and red and green like the box strokes.
 Stops with a list of everything that is out of order:
 - a folder or a chapter prompt that is missing in `order.txt`, or the other way round
 - in `plan.md`, a label that does not exist or a prerequisite that comes later
-- a chapter that is missing in the table of required items in `plan.md`, or under "Topics" in `README.md`
+- a chapter that is missing in the table of required items in `plan.md`, or under "Topics" in `README.md`, and topics that
+  are not in the order of the book
+- the lab: a machine in the commands of a chapter, in the first table of chapter @lab or in the table of Part A that differs from section
+  "All machines of the lab" in number, name, address, bridge or memory, a wrong sum of the memory, a rule number (`# (7)`) in a chapter that the rule matrix
+  of Part A does not have, or the other way round, and a rule whose chapter in the matrix does not print it
 - parts, chapters, titles or an order in `CONTENTS.md` that differ from `plan.md` or `order.txt`, and
   sections that differ from the chapters
 - a chapter that does not start or end as the house style says
@@ -599,7 +603,7 @@ Stops with a list of everything that is out of order:
 - a labeled code block of more than 16 lines, and two blocks of a different kind without text between them
 - an up-to-date translation with other section labels, code, code labels or citations than the English chapter
 
-Without any German chapter, it says nothing about translations.
+At the end it lists the translations that are missing or behind. Without any German chapter, one line says that there is no German edition.
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
@@ -609,6 +613,10 @@ when a file is out of date.
 It takes the English text of a chapter. Several blocks for the same file on the same machine are its pieces and are
 joined with an empty line, as `block` in `tools/lab/check.sh` does it for the tests. `tools/examples-license.txt`
 becomes the `LICENSE` of that repository.
+
+`make export EXAMPLES=../security-book-examples` also puts it into a clone. It removes every file that Git knows there before it copies the
+new ones, because a file that left the book must leave the repository too. It stops if the folder is not a clone of that repository or
+has changes that are not committed, and it shows the differences at the end. It commits nothing.
 
 ## tools/translation.py
 The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
@@ -638,10 +646,14 @@ switch they refuse, because they change accounts and firewall settings.
 
 | File | Holds |
 |---|---|
-| `check.sh`, `check.ps1` | `is`, `has`, `works`, `fails`, `wait_for`; `block 'text'` prints the code block that holds the text, `commands` its commands without prompt and output, `table` the rows of a table |
-| `machines.sh` | the namespaces: `machine`, `on NAME COMMAND`, `put`, services such as Samba |
-| `vm.sh`, `install.conf`, `install.exp` | the virtual machines, and the installation of OpenBSD |
+| `check.sh`, `check.ps1` | `is`, `has`, `works`, `fails`, `wait_for`; only in `check.sh`: `skip 'text'` for what this computer cannot check (`run.sh` counts and names it at the end), `has_ipv6`, `insert_after`; `block 'text'` prints the code block that holds the text, `commands` its commands without prompt and output, `table` the rows of a table |
+| `machines.sh` | the namespaces: `machine`, `lab_machine` with bridge and address from the table in chapter @lab, `address_of NAME`, `on NAME COMMAND`, `as_user`, `put`, `ports` (nmap), `reach` (open or closed), services such as Samba and a mailbox |
+| `vm.sh`, `install.conf`, `install.exp` | the virtual machines, the installation of OpenBSD, `rules` and `unbound_lines` for `fw`, `prove`, and `prove_table` for a whole proof table of a chapter |
+| `nft.sh` | `fw` as a Debian machine with nftables |
 
+What two tests need becomes a function there and is not copied. A test waits for a condition with `wait_for` and does not sleep for a fixed time,
+except where time itself is tested, or where nothing may happen and a short moment has to show it. For `rsyslog`, a line logged afterwards shows that
+everything before it has arrived.
 A missing or ambiguous block and a test without a single check count as failures.
 
 ## Glossary generator
@@ -652,7 +664,7 @@ in that language and the self-test. It builds an edition only if its intro exist
 is missing from the list "New terms" or "Neue Begriffe" of its chapter, or the other way round.
 
 **Done when**
-1. `make all` builds both editions in all four formats without an error or a missing character, on a machine
+1. `make all` builds the editions in `LANGS` in all four formats without an error or a missing character, on a machine
    that has only make and Podman.
 2. `make check` reports nothing, and it does report a missing image, an uncited source, an edited
    figure, changed code in a translation and an old translation when you put them in as a test.
@@ -742,13 +754,13 @@ Avoid these habits, because they make the text sound generated:
 
 Commands: `$` is a normal user, `#` is root, `PS>` is PowerShell. Outputs are real and
 shortened, never invented. Comments in code examples are English. A block marked `text` holds words for the
-reader, such as a form or a mail, and may be translated. Every other block is the same in both editions.
+reader, such as a form or a mail, and may be translated. Every other block is the same in every edition.
 
 Beside every command, program and configuration stands where it belongs. The first line of the block says
 it: ` ```console {on="fw, OpenBSD 8.0, pf"} `. First the machine of the lab, if the block belongs to one,
 then the operating system with its version, then the program or framework if the block is about one:
 `on="Windows 11"`, `on="web, Debian 13, nginx"`, `on="Proxmox VE"`. Two machines are written
-`admin/web`. The labels hold names only, so they are the same in both editions. A `text` block with a
+`admin/web`. The labels hold names only, so they are the same in every edition. A `text` block with a
 configuration, a log or an output has a label too. A form, a letter or a mail has none.
 
 If a block is a whole file, it also names the file: ` ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"} `.
@@ -929,7 +941,7 @@ ATT&CK, and BSI C5.
 1. `make open-marks` finds nothing, or only marks that I decided to keep.
 2. For every removed mark you can name the source or the command output.
 3. The boxes "Tested with" and the state in `README.md` match what was tested.
-4. `make release` builds both editions.
+4. `make release` builds the editions in `LANGS`.
 
 Say "not checked" where that is the truth. A guess that looks like a result is the worst
 outcome of this step.
@@ -942,12 +954,12 @@ The book reads as if one person had written it in one go. A reader who works thr
 the first chapter to @glossary never meets a wrong reference, a contradiction, a term with two names or an
 exercise that does not work.
 
-Read all English chapters completely and in order, as an editor. Then read the German edition the same way,
+Read all English chapters completely and in order, as an editor. If there is a German edition, read it the same way afterwards,
 as a German book. Read them yourself, because consistency shows only to somebody who has seen everything.
 
 1. Check consistency, repetition, terms and cross-references, and whether each chapter builds
    only on the ones before it.
-2. Fix clear errors in one pull request, in both editions.
+2. Fix clear errors in one pull request, in every edition.
 3. List larger changes for me, each with place, problem, proposal and recommendation. Do not
    make them.
 
@@ -975,13 +987,13 @@ as a German book. Read them yourself, because consistency shows only to somebody
   difference
 
 **Done when**
-1. Every chapter was read completely in both languages. Name each one with the number of corrections.
+1. Every chapter was read completely in every edition. Name each one with the number of corrections.
 2. Points 1, 2 and 4 of step 3 hold for every chapter, and every reference to a chapter fits
    what stands there. Check the numbers with a script, the meaning by reading.
 3. The calendar in chapter @emergency holds every recurring check that a chapter of part II asks for,
    and the yearly plan in chapter @responding those of part III. No check stands in both.
 4. The matrix, the rule set and the proof tables agree in chapters @planning-firewalls to @vpn, @host-firewalls, @university-network, @server-backup, @monitoring.
-5. `make release` builds both editions.
+5. `make release` builds the editions in `LANGS`.
 
 If you cannot tell whether something is an error or intended, put it on the list and leave the
 text alone.

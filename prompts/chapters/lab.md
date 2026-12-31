@@ -39,7 +39,8 @@ cost nothing, and a way back.
     The optional fifth machine `office`. It is installed on `vmbr0` and then moved to the LAN.
   - All machines of the lab
     A table: number, name, bridge and address, memory, the chapter that adds it, when it may be switched off. Below it the
-    honest sum. Collect it from the chapters again when one of them adds or changes a machine.
+    honest sum. `make check` compares it with the commands of the chapters and adds up the memory, and the tests take the
+    addresses from it.
 - Proving the separation
   Three pings with a counter-check, and a look at the bridges from the host.
   - If something is wrong

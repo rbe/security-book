@@ -4,7 +4,7 @@
 # Not covered: Wazuh, Zeek, a mail provider, the commands on the Proxmox host, a restart of fw.
 
 start_lab
-machine loghost vmbr50 10.10.50.20/24 10.10.50.1
+lab_machine loghost
 for name in admin guest web loghost; do sshd_on $name; done
 listen web 3000
 
@@ -23,15 +23,7 @@ block 'module(load="ommail")' | put loghost /etc/rsyslog.d/05-alarm.conf
 works "rsyslog accepts both files" on loghost rsyslogd -N1
 syslog_on loghost
 wait_for 10 on loghost nc -z 127.0.0.1 514
-while IFS='|' read -r from to numbers state; do
-    for one in ${from//,/ }; do for other in ${to//,/ }; do for number in ${numbers//,/ }; do
-        case $other in
-            loghost) address=10.10.50.20 ;; admin) address=10.10.10.10 ;; guest) address=10.10.20.10 ;;
-            web) address=10.10.30.10 ;; fw) address=10.10.50.1 ;; *) continue ;;
-        esac
-        prove $one $other $address $number $state
-    done; done; done
-done < <(table '| From | To | Port | Expected state |')
+prove_table '| From | To | Port | Expected state |'
 proof_table
 
 echo "--- Collecting"
@@ -39,11 +31,11 @@ table '| System | Setting |' | sed -n 's/^Debian.*|\(\*\.\* .*\)/\1/p' > forward
 for name in admin web; do put $name /etc/rsyslog.d/90-forward.conf < forward; syslog_on $name; done
 fw sh -c "printf '*.*\t@tcp://10.10.50.20:514\n' >> /etc/syslog.conf; rcctl restart syslogd" > /dev/null
 on admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nobody-here@10.10.30.10 2> /dev/null
-sleep 3
+wait_for 15 on loghost grep -q nobody-here -r /var/log/remote/10.10.30.10
 has "a failed login on web arrives" 'sshd.*nobody-here' on loghost sh -c 'cat /var/log/remote/10.10.30.10/*'
 on admin logger -t probe "Hello from admin"
 fw logger -t probe "Hello from fw"
-sleep 3
+for name in admin fw; do wait_for 15 on loghost grep -q "Hello from $name" -r /var/log/remote; done
 has "admin arrives" 'Hello from admin' on loghost sh -c 'cat /var/log/remote/10.10.10.10/*'
 has "fw arrives" 'Hello from fw' on loghost sh -c 'cat /var/log/remote/10.10.50.1/*'
 on loghost touch -d yesterday /var/log/remote/10.10.10.10
@@ -71,17 +63,15 @@ is "a slow scan gives none" 1 alerts 'LAB port scan'
 fw pfctl -f /etc/pf.conf
 
 echo "--- From the alarm to a person"
-on loghost useradd -m jonas
-background loghost smtpd -d
+mail_on loghost
 line=$(block 'logger -t pf -p local0.info')
 echo "$line" | fw sh -c 'crontab -l > /tmp/tab; cat >> /tmp/tab; crontab /tmp/tab'
 works "cron starts the forwarding" wait_for 90 fw pgrep -f '^/usr/sbin/tcpdump.*pflog0'
 sleep 10
 on web sh -c "$(commands 'nc -z -w 1 10.10.10.10 22')"
-mailbox() { on loghost sh -c 'cat /home/jonas/Maildir/new/* 2>/dev/null'; }
-wait_for 20 on loghost sh -c 'ls /home/jonas/Maildir/new/* >/dev/null'
-has "the mail has the subject" '^Subject: ALARM: DMZ wants into the LAN' mailbox
-has "the mail names the packet" 'block in on vio2: 10.10.30.10.* > 10.10.10.10.22' mailbox
+wait_for 20 has_mail loghost
+has "the mail has the subject" '^Subject: ALARM: DMZ wants into the LAN' mailbox loghost
+has "the mail names the packet" 'block in on vio2: 10.10.30.10.* > 10.10.10.10.22' mailbox loghost
 is "Suricata on web reports the same" yes sh -c "[ $(alerts 'LAB DMZ wants into the LAN') -ge 1 ] && echo yes"
 for number in 23 24 25; do on web nc -z -w 1 10.10.10.10 $number; done
 sleep 5
@@ -93,5 +83,5 @@ is "cron starts it only once" 1 fw sh -c 'pgrep -f "^/usr/sbin/tcpdump.*pflog0" 
 echo "--- To the phone"
 block 'table access file:/etc/smtpd-access' > relay
 on loghost sh -c 'echo "office account:test" > /etc/smtpd-access'
-on loghost cat /etc/smtpd.conf | awk '/^action "relay" relay/ { while ((getline line < "relay") > 0) print line; next } { print }' | put loghost /tmp/smtpd.conf
+on loghost cat /etc/smtpd.conf | insert_after '^action "relay" relay' relay | sed '/^action "relay" relay$/d' | put loghost /tmp/smtpd.conf
 works "smtpd accepts the lines for a provider (syntax only)" on loghost smtpd -n -f /tmp/smtpd.conf

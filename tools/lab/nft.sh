@@ -7,9 +7,7 @@ start_linux_fw() {  # the computers of chapter "lab" with fw as a Debian machine
     cable fw ens20 vmbr30 10.10.30.1/24
     cable fw ens21 vmbr60 198.51.100.2/24
     on fw sysctl -qw net.ipv4.ip_forward=1
-    machine admin vmbr10 10.10.10.10/24 10.10.10.1
-    machine guest vmbr20 10.10.20.10/24 10.10.20.1
-    machine web vmbr30 10.10.30.10/24 10.10.30.1
+    lab_machine admin guest web
     machine internet vmbr60 198.51.100.1/24
     for name in fw admin guest web; do listen $name 22 3000; done
 }

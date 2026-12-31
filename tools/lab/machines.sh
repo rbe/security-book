@@ -48,6 +48,28 @@ machine() {  # machine NAME BRIDGE ADDRESS/PREFIX [GATEWAY]: starts a computer w
         : > /etc/resolv.conf  # nobody waits for a name server that cannot be reached"
 }
 
+lab_row() {  # lab_row NAME: the row of this machine in "All machines of the lab", as number|name|bridge, address|memory|...
+    table '| ID | Name |' lab | awk -F'|' -v name="$1" '$2 == name'
+}
+
+address_of() {  # address_of NAME [FROM]: the address of a computer in the lab, from the table in chapter "lab"
+    case $1 in
+        *[0-9].[0-9]*) echo "${1##* }" ;;  # a proof table may name the address itself: "fw 10.10.20.1"
+        fw) on "$2" sh -c "ip route | awk '/default/ { print \$3 }'" ;;  # it has one in each network
+        *DNS*) echo 203.0.113.9 ;;         # everything on the internet is the machine "internet"
+        *server*) echo 198.51.100.1 ;;
+        *) lab_row "$1" | grep -oE '10(\.[0-9]+){3}' ;;
+    esac
+}
+
+lab_machine() {  # lab_machine NAME...: starts computers with the bridge and address they have in chapter "lab"
+    local name address
+    for name in "$@"; do
+        address=$(address_of "$name")
+        machine "$name" "$(lab_row "$name" | grep -o 'vmbr[0-9]*')" "$address/24" "${address%.*}.1"
+    done
+}
+
 cable() {  # cable MACHINE INTERFACE BRIDGE ADDRESS/PREFIX: one more network for this computer
     bridge "$3"
     ip link add "p-$1-$2" type veth peer name "$2" netns "${PID[$1]}"
@@ -85,16 +107,28 @@ background() {  # background MACHINE COMMAND...: starts a service there
     on "$name" sh -c 'mkdir -p /var/log; exec "$@" >> /var/log/test.log 2>&1' sh "$@" </dev/null 2>/dev/null &
 }
 
-ports() {  # ports MACHINE ADDRESS PORTS: "22 open, 3000 filtered", scanned with nmap
-    on "$1" nmap -n -Pn -sS -oG - -p "$3" "$2" |
+as_user() {  # as_user USER MACHINE COMMAND...: runs a command there without the rights of root
+    local user=$1 name=$2
+    shift 2
+    on "$name" setpriv --reuid "$user" --regid nogroup --clear-groups "$@"
+}
+
+ports() {  # ports MACHINE ADDRESS PORTS [OPTION...]: "22 open, 3000 filtered", scanned with nmap
+    on "$1" nmap -n -Pn -sS "${@:4}" -oG - -p "$3" "$2" |
         sed -n 's/.*Ports: //p' | sed 's/\t.*//; s/, /\n/g' |
         awk -F/ '{ printf "%s%s %s", (NR > 1 ? ", " : ""), $1, $2 }'
 }
 
+reach() {  # reach MACHINE ADDRESS PORT [SOURCE]: "open", or "closed" when no connection comes about, for any reason
+    # shellcheck disable=SC2086
+    on "$1" nc -z -w 2 ${4:+-s $4} "$2" "$3" 2>/dev/null && echo open || echo closed
+}
+
 listen() {  # listen MACHINE PORT...: a small web server on each port, stands for the real service
+    # It has no pages, or those of the directory in FILES
     local name=$1 port
     shift
-    for port in "$@"; do background "$name" python3 -m http.server --directory /var/empty "$port"; done
+    for port in "$@"; do background "$name" python3 -m http.server --directory "${FILES:-/var/empty}" "$port"; done
     on "$name" mkdir -p /var/empty
     for port in "$@"; do wait_for 15 on "$name" nc -z 127.0.0.1 "$port"; done
 }
@@ -107,6 +141,15 @@ sshd_on() {  # sshd_on MACHINE: starts the SSH server with the settings that are
 syslog_on() {  # syslog_on MACHINE: starts rsyslog with the settings that are there now
     on "$1" sh -c 'pkill -x rsyslogd; sed -i /imklog/d /etc/rsyslog.conf; sleep 1; rm -f /run/rsyslogd.pid; rsyslogd'
 }
+
+mail_on() {  # mail_on MACHINE: a mail server there, with a mailbox for jonas
+    on "$1" useradd -m jonas
+    background "$1" smtpd -d
+}
+
+mailbox() { on "$1" sh -c 'cat /home/jonas/Maildir/new/* 2>/dev/null'; }  # mailbox MACHINE: all mails of jonas
+
+has_mail() { [ -n "$(mailbox "$1")" ]; }  # has_mail MACHINE, for wait_for
 
 start_office() {  # the office network of part II: server, NAS, Jonas, Mira, printer, router and a guest
     machine router vmbr1 192.168.10.1/24

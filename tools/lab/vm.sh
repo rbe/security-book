@@ -5,6 +5,9 @@ accel="-accel tcg,thread=multi"
 [ -w /dev/kvm ] && accel="-accel kvm -cpu host"
 KEY=$CACHE/ssh-key
 SSH="ssh -q -i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=20"  # without KVM the machines answer slowly
+# All commands for a machine share one connection, because each new one costs up to a second. boot() opens it.
+# Without it, ssh opens one of its own
+SSH="$SSH -o ControlPath=$WORK/ssh-%p -o ServerAliveInterval=15"
 
 fetch() {  # fetch URL FILE: downloads into the cache
     [ -f "$2" ] || { curl -fsSL -o "$2.part" "$1" && mv "$2.part" "$2"; }
@@ -106,6 +109,8 @@ boot() {  # boot NAME DISK OPTIONS...: starts QEMU and waits for SSH
         kill -0 ${QEMU[$name]} 2>/dev/null && break
         echo "      QEMU stopped, start $start of $name"
     done
+    on "$name" true || return 1
+    $SSH -M -N -f -p "${SSH_PORT[$name]}" root@127.0.0.1 > /dev/null 2>&1 < /dev/null
     on "$name" true
 }
 
@@ -129,9 +134,7 @@ start_fw() {  # start_fw [fw2|clients]: a firewall in the state right after its 
 }
 
 start_lab() {  # fw and the three Debian computers of chapter "lab"
-    machine admin vmbr10 10.10.10.10/24 10.10.10.1
-    machine guest vmbr20 10.10.20.10/24 10.10.20.1
-    machine web vmbr30 10.10.30.10/24 10.10.30.1
+    lab_machine admin guest web
     # shellcheck disable=SC2119
     start_fw
 }
@@ -218,26 +221,45 @@ lab_rules() {  # the rule set of chapter "setting-up-pf", with forwarding
     block '# Plan: rule matrix from chapter @planning-firewalls' setting-up-pf
 }
 
-prove() {  # prove FROM TO ADDRESS PORT EXPECTED: one field of a proof table
-    is "$1 to $2, port $4: $5" "$4 $5" ports "$1" "$3" "$4"
+prove() {  # prove FROM TO ADDRESS PORT EXPECTED [OPTION...]: one field of a proof table, with options for nmap
+    is "$1 to $2, port $4: $5" "$4 $5" ports "$1" "$3" "$4" "${@:6}"
+}
+
+prove_table() {  # prove_table HEADER [LABEL]: every row "from, to, ports, expected state" of a proof table
+    local from targets to numbers number state rest other
+    # admin plays another computer in the LAN, with the second address from chapter "setting-up-pf"
+    other=$(commands 'nmap -n -Pn -sS -S' setting-up-pf | grep -o -m 1 -e '-S [^ ]* -e [^ ]*')
+    while IFS='|' read -r from targets numbers state rest; do
+        while read -r to; do for number in ${numbers//,/ }; do
+            case $from in
+                another*)
+                    # shellcheck disable=SC2086
+                    is "$from to $to, port $number: $state" "$number $state" \
+                        ports admin "$(address_of "$to" admin)" "$number" $other ;;
+                *) prove "$from" "$to" "$(address_of "$to" "$from")" "$number" "$state" ;;
+            esac
+        done; done <<< "${targets//, /$'\n'}"
+    done < <(table "$@")
 }
 
 proof_table() {  # every field of the proof table in chapter "setting-up-pf"
     local from to ssh app rest address
     while IFS='|' read -r from to ssh app rest; do
-        case $to in
-            fw) address=$(on "$from" sh -c "ip route | awk '/default/ { print \$3 }'") ;;
-            admin) address=10.10.10.10 ;;
-            guest) address=10.10.20.10 ;;
-            web) address=10.10.30.10 ;;
-        esac
+        address=$(address_of "$to" "$from")
         prove "$from" "$to" "$address" 22 "$ssh"
         prove "$from" "$to" "$address" 3000 "$app"
     done < <(table '| From | To | 22 | 3000 |' setting-up-pf)
 }
 
-pflog() {  # pflog [FILTER]: what pf logged. pflogd writes only once a minute, unless it is told to
-    fw sh -c 'pkill -ALRM -x pflogd; sleep 1; tcpdump -n -e -ttt -r /var/log/pflog "$@" 2>/dev/null' sh "$@"
+unbound_lines() {  # puts standard input into the section "server" of the name server on fw
+    cat > "$WORK/unbound.lines"
+    fw cat /var/unbound/etc/unbound.conf < /dev/null | insert_after '^server:' "$WORK/unbound.lines" > "$WORK/unbound.conf"
+    put fw /var/unbound/etc/unbound.conf < "$WORK/unbound.conf"
+}
+
+pflog() {  # pflog [FILTER]: what pf logged. pflogd writes only once a minute, unless it is told to.
+    # The first second gives it time to read the last packets
+    fw sh -c 'sleep 1; pkill -ALRM -x pflogd; sleep 1; tcpdump -n -e -ttt -r /var/log/pflog "$@" 2>/dev/null' sh "$@"
 }
 
 pflog_new() {  # starts an empty log

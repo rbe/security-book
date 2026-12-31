@@ -56,14 +56,7 @@ fw sh -c 'ifconfig vio3 inet 198.51.100.254/24 && route -qn add default 198.51.1
     block '# (26)'
 } > internet.conf
 rules "rules 21 to 27 and the translation" < internet.conf
-while IFS='|' read -r from to port state; do
-    case $to in
-        web) address=10.10.30.10 ;;
-        *DNS*) address=203.0.113.9 ;;
-        *) address=198.51.100.1 ;;
-    esac
-    prove "$from" "$to" $address "$port" "$state"
-done < <(table '| From | To | Port | Expected |')
+prove_table '| From | To | Port | Expected |'
 on internet tcpdump -ni ens18 -c 1 'tcp dst port 443' > nat.log 2>/dev/null &
 sleep 2; ports admin 203.0.113.9 443 >/dev/null; wait $!
 has "the internet sees only the address of fw" 'IP 198.51.100.254' cat nat.log
@@ -104,14 +97,9 @@ END
 on internet pkill -f 'http.server.* 53$' || true
 background internet named -g -c /srv/dns/named.conf
 on internet cat /srv/dns/anchor | put fw /var/unbound/etc/test.key
-{ block 'access-control: 10.10.10.0/24 allow'; block 'local-zone: "ads.example."'; } | put fw /tmp/lines
-fw sh -s <<'END'
-awk '{ print } /^server:/ { while ((getline line < "/tmp/lines") > 0) print line
-    print "\ttrust-anchor-file: /var/unbound/etc/test.key" }' \
-    /var/unbound/etc/unbound.conf > /tmp/unbound.conf
-printf 'stub-zone:\n\tname: dnssec.works\n\tstub-addr: 203.0.113.9\n' >> /tmp/unbound.conf
-cp /tmp/unbound.conf /var/unbound/etc/unbound.conf
-END
+{ block 'access-control: 10.10.10.0/24 allow'; block 'local-zone: "ads.example."'
+  printf '\ttrust-anchor-file: /var/unbound/etc/test.key\n'; } | unbound_lines
+fw sh -c "printf 'stub-zone:\n\tname: dnssec.works\n\tstub-addr: 203.0.113.9\n' >> /var/unbound/etc/unbound.conf"
 works "unbound starts with the lines of the chapter" fw rcctl -f start unbound
 has "without complaints" 'no errors' fw unbound-checkconf
 has "a good signature is marked with ad" 'NOERROR.*flags:[^;]* ad[ ;]' fw sh -c 'dig @127.0.0.1 dnssec.works | tr "\n" " "'
@@ -124,8 +112,7 @@ has "a computer in the LAN gets an answer" '203.0.113.9' on admin dig +short @10
 echo "--- The guest network"
 { cat internet.conf; block 'port 53 # (28)'; } | sed 's/^guest = .*/guest = "vio1"/' > guests.conf
 rules "rules 28 to 31" < guests.conf
-printf '\tinterface: 10.10.20.1\n\taccess-control: 10.10.20.0/24 allow\n' | put fw /tmp/lines
-fw sh -c 'awk "{ print } /^server:/ { while ((getline line < \"/tmp/lines\") > 0) print line }" /var/unbound/etc/unbound.conf > /tmp/u && cp /tmp/u /var/unbound/etc/unbound.conf'
+printf '\tinterface: 10.10.20.1\n\taccess-control: 10.10.20.0/24 allow\n' | unbound_lines
 works "unbound also listens for guests" fw rcctl -f restart unbound
 names() { on guest dig +time=2 +tries=1 +short @10.10.20.1 dnssec.works; }
 has "guests get names from fw (28)" '203.0.113.9' names
@@ -141,7 +128,7 @@ fw sh -c 'touch /var/db/dhcpd.leases; rcctl enable dhcpd; rcctl set dhcpd flags 
 works "dhcpd starts for both networks" fw rcctl start dhcpd
 grep -v '# (29)' guests.conf | rules "without rule 29"
 pflog_new
-offer() { on guest timeout 60 nmap -n --script broadcast-dhcp-discover 2>/dev/null; }
+offer() { on guest timeout 60 nmap -n --script broadcast-dhcp-discover --script-args broadcast-dhcp-discover.timeout=5 2>/dev/null; }
 renew() { on guest timeout 90 nmap -n -Pn -sU -p 67 --script dhcp-discover 10.10.20.1 2>/dev/null; }
 has "dhcpd offers an address although no rule permits it" 'IP Offered: 10.10.20.1[0-9][0-9]' offer
 renew > /dev/null

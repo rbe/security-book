@@ -18,4 +18,4 @@ has "restic find" "snapshot $good" restic find plan5.txt
 has "restic restore" 'Restored' restic restore "$good" --target restored
 is "the file is back" "Plan 5" sh -c 'cat "$(find restored -name plan5.txt)"'
 has "the check" 'no errors were found' restic check --read-data-subset=5%
-works "removing old versions" restic forget --keep-within 90d --keep-within-monthly 1y --prune
+works "removing old versions" sh -c "$(commands 'restic backup /srv' | grep '^restic forget')"

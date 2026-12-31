@@ -1,8 +1,7 @@
 # Build the book: make help
 NAME     := it-security
 OUT      := build
-# English is the source. The German translation is left out until it is written again:
-# "make LANGS='en de'" builds both editions, and shows the English text of a chapter without a translation
+# The editions. With "en de", a chapter without a translation appears in English (README.md, "The German edition")
 LANGS    := en
 BOOK_en  := $(NAME)
 BOOK_de  := $(NAME)-de
@@ -44,7 +43,9 @@ FORMATS  := html docx odt pdf
 
 all: $(LANGS)                 ## Build the book in all four formats, and one PDF per part
 en:                           ## Only the English edition
-de:                           ## Only the German edition, with LANGS="en de"
+de:                           ## Only the German edition, if LANGS has it
+$(filter-out $(LANGS),en de):
+	@echo "The edition \"$@\" is switched off. The Makefile builds: LANGS := $(LANGS)"; exit 1
 html:                         ## One HTML file per edition, with embedded images
 docx:                         ## Word
 odt:                          ## LibreOffice
@@ -123,9 +124,18 @@ diagrams: image               ## Redraw the diagrams from the chapter scripts
 glossary: image               ## Rebuild the glossary chapter and check its terms
 	@$(RUN) python3 $(GLOSSARY)
 
-export: image                 ## Write the code of all chapters to build/examples
+# A file that left the book must also leave the repository with the code. So a clone of it, given in EXAMPLES,
+# is emptied first (Git keeps the old state) and then gets the new export.
+export: image                 ## Write the code of all chapters to build/examples, and to a clone with EXAMPLES=FOLDER
 	rm -rf $(OUT)/examples
 	@$(RUN) python3 tools/export.py $(OUT)/examples
+ifneq ($(EXAMPLES),)
+	@git -C "$(EXAMPLES)" remote -v | grep -q security-book-examples || { echo "Not a clone of security-book-examples: $(EXAMPLES)"; exit 1; }
+	@[ -z "$$(git -C "$(EXAMPLES)" status --porcelain)" ] || { echo "It has changes that are not committed: $(EXAMPLES)"; exit 1; }
+	@git -C "$(EXAMPLES)" rm -rq --ignore-unmatch .
+	@mkdir -p "$(EXAMPLES)" && cp -R $(OUT)/examples/. "$(EXAMPLES)"
+	@git -C "$(EXAMPLES)" add -A && git -C "$(EXAMPLES)" status --short
+endif
 
 release: check                ## Like all, but stops at open marks and missing translations
 	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi

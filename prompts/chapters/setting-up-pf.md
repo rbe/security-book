@@ -106,7 +106,7 @@ networks inside one machine; `ntpd` and `cron` were not part of that test. Valid
 - `debian.sh`: the boxes for nftables with fw as a Debian machine: every field of the proof
   table, false senders, the lifeline, translation and publishing, the way out with the proof
   table, guests, IPv6. Not covered: Alpine, rule 20 over two weeks, a real internet line. IPv6 is only
-  checked where the kernel of the container has it.
+  checked where the kernel of the container has it, otherwise it is listed as skipped.
 - `lab.sh`: the rule set and every field of the proof table, the lifeline, parts B to D of the
   exercise, the rules for the way into the internet, the guest network with its trap, dhcpd behind closed
   rules, the file for PPPoE is accepted, IPv6, validation and blocking in unbound. Not covered: a real internet line, a PPPoE partner, an

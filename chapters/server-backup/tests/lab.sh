@@ -2,9 +2,7 @@
 #   that "vault" cannot delete on "offsite". The firewall fw stands between LAN and DMZ.
 # Not covered: Proxmox VE (vzdump, qmrestore), dumps of databases, cron, a copy to another place.
 
-machine web vmbr30 10.10.30.10/24 10.10.30.1
-machine vault vmbr10 10.10.10.40/24 10.10.10.1
-machine offsite vmbr10 10.10.10.41/24 10.10.10.1
+lab_machine web vault offsite
 start_fw
 listen web 22
 lab_rules | rules "the rule set of chapter setting-up-pf"

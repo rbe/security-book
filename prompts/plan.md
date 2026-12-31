@@ -576,7 +576,7 @@ Decided by Ralf:
 9. **Grundschutz:** Grundschutz++ is the main version, the old Kompendium is only put into context.
 10. **Data protection:** a chapter of its own, @data-protection, before technology; the impact assessment in chapter @requirements, the Standard Data Protection Model in chapter @one-analysis.
 11. **Three parts:** beginners, small office, administration. Only part III needs the lab. The examples in part II play in the office network 192.168.10.0/24.
-12. **Two editions:** English is the main language. The German translation was taken out on 31 December 2026 and is made again later (decision 42). Commands, files and machine names are the same in both.
+12. **Two editions:** English is the main language, German follows (decision 42). Commands, files and machine names are the same in both.
 13. **Germany and the EU:** the English edition keeps BSI, GDPR, BDSG and German criminal law, and explains them in English. A short box says what readers in other countries should look up at home.
 14. **Attacks:** explained as far as the defense needs it, without instructions for breaking in.
 15. **nftables:** a box beside each pf example, for Debian and Alpine. pf stays the main text. Alpine is the Linux counterpart to OpenBSD, and Debian is shown too. Chapter @confining-services explains how OpenBSD is developed and confined, and how to do the same yourself on Linux.
@@ -589,7 +589,7 @@ Decided by Ralf:
 22. **Both books follow the same rules (31 December 2026):** what is decided for one book about how it is written holds for the other one too. The decisions for *Art of Coding* are in section 3 of [its plan](https://github.com/rbe/software-development-book/blob/main/prompts/plan.md). Where the two differ, the difference is put to Ralf.
 23. **Title (29 December 2026):** "IT Security in Germany".
 24. **Model chapter (28 December 2026):** @risks, with the marks and table borders Ralf asked for, is the model for the others.
-25. **Code in a repository of its own (28 December 2026):** all code of the book is in [security-book-examples](https://github.com/rbe/security-book-examples). It is generated from the chapters, and changes arrive there as pull requests.
+25. **Code in a repository of its own (28 December 2026):** all code of the book is in [security-book-examples](https://github.com/rbe/security-book-examples). It is generated from the chapters with `make export`, which also removes what is no longer in the book, and changes arrive there as pull requests.
 26. **Tests in the repository (28 December 2026):** every chapter whose setup can be tested has its scripts in its folder.
 27. **Prompts (23 December 2026):** the book can be made again with the prompts in this repository. Only the latest version of each is kept.
 28. **Build (23 December 2026):** all tools run in a Podman container on the latest LTS release of Linux, without snapshots.
@@ -607,8 +607,8 @@ Decided by Ralf:
 39. **File name in the mark (31 December 2026):** the mark beside a block that belongs to a file shows its name.
 40. **License of the code (31 December 2026):** `security-book-examples` has the MIT license, like the examples of *Art of Coding*.
 41. **English first, then the translation (31 December 2026):** the book is updated regularly. Every change is made in the English edition first, and the German one is updated from it afterwards.
-42. **English only for now (31 December 2026):** the German texts, figures and explanations were removed, because the English book was changed in many places. The translation is made again later. The old one is in the Git history up to 93ecc08.
-43. **Review of 31 December 2026:** all points of the review are carried out: corrections, a complete path through the lab, new topics, a new order of the chapters.
+42. **English only for now (31 December 2026):** the German edition is paused. [The German edition](../README.md#the-german-edition) in the README is the one place that says why, where the old texts are and how it starts again.
+43. **Review of 31 December 2026:** all points of the review are carried out: corrections, a complete path through the lab, new topics, a new order of the chapters. On the same day, Ralf also had all points of a second review carried out, the one of the tests and tools: shared helpers for the tests, checks of the lab and the topics in `make check`, and an export that removes old files.
 
 Chosen while writing. The book follows them, and Ralf can still change them:
 

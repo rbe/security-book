@@ -197,7 +197,74 @@ def check_topics(plan, names):
     items = plan.partition("\n## 2. ")[2].partition("\n## 3. ")[0]
     topics = read(ROOT / "README.md").partition("\n## Topics\n")[2].partition("\n## ")[0]
     compare("plan.md, required items", set(names), set(re.findall(r"@([a-z][a-z0-9-]*)", items)))
-    compare("README.md, topics", set(names), set(re.findall(r"`([a-z][a-z0-9-]*)`", topics)))
+    listed = re.findall(r"`([a-z][a-z0-9-]*)`", topics)
+    compare("README.md, topics", set(names), set(listed))
+    if set(listed) == set(names) and listed != names:
+        moved = next(found for found, wanted in zip(listed, names) if found != wanted)
+        problems.append(f"README.md, topics: not in the order of the book, from {moved} on")
+
+
+def rows(text, header):
+    """The rows of the table that starts with this header, as lists of cells without backticks."""
+    table = text.partition(f"\n{header}")[2].partition("\n\n")[0]
+    return [[cell.strip() for cell in line.replace("`", "").strip("| ").split("|")] for line in table.splitlines()[2:]]
+
+
+def numbers(text):
+    """All numbers in a text such as "10 to 13" or "21, 22"."""
+    spans = re.findall(r"(\d+)(?: to (\d+))?", text)
+    return {number for first, last in spans for number in range(int(first), int(last or first) + 1)}
+
+
+def check_machines(chapters, book):
+    """Chapter "lab" lists every machine. Its commands, its sum and prompts/book.md must fit this table."""
+    machines, memory = {}, 0
+    for number, name, place, size, *_ in rows(chapters["lab"], "| ID | Name | Bridge and address | Memory |"):
+        memory += int(size.split()[0]) * max(len(numbers(number)), 1)
+        if number.isdigit():
+            bridge, address = (re.search(pattern, place) for pattern in (r"vmbr\d+", r"10(?:\.\d+){3}"))
+            machines[name] = {"number": number, "memory": size, "bridge": bridge and bridge[0], "address": address and address[0]}
+    if f"All of them together would need {memory} GB" not in chapters["lab"]:
+        problems.append(f"lab: all machines together need {memory} GB, the text below their table says something else")
+    for name, _, _, address, *_ in rows(chapters["lab"], "| Machine | System | Network | Address |"):
+        if name not in machines or machines[name]["address"] not in (address, None):
+            problems.append(f"lab: {name} differs between the two tables of machines")
+
+    names = {machine["number"]: name for name, machine in machines.items()}
+    for label, text in chapters.items():
+        for number, name in re.findall(r"^# qm (?:clone 900|create) (\d+) --name ([\w-]+)", text, re.M):
+            if number != "900" and names.get(number) != name:
+                problems.append(f"{label}: {name} ({number}) is not in the table of all machines in chapter lab")
+        for number, size in re.findall(r"qm set (\d+) --memory (\d+)", text):
+            if number in names and f"{int(size) // 1024} GB" != machines[names[number]]["memory"]:
+                problems.append(f"{label}: the memory of {names[number]} differs from the table of all machines in chapter lab")
+        # The last command counts: a machine is set up on vmbr0 and moves afterwards
+        for number, bridge in dict(re.findall(r"qm set (\d+) --net0 virtio,bridge=(vmbr\d+)", text)).items():
+            if number in names and bridge != machines[names[number]]["bridge"]:
+                problems.append(f"{label}: the bridge of {names[number]} differs from the table of all machines in chapter lab")
+
+    listed = set()
+    for cell, _, places in rows(book, "| Machine | Role | Address |"):
+        found = re.findall(r"([\w-]+) \((?:VM )?(\d+)\)", cell)
+        # Two machines in one row share the start of the address: "10.10.10.40, .41"
+        for (name, number), place in zip(found, places.split(", ") if len(found) > 1 else [places]):
+            listed.add(name)
+            machine = machines.get(name, {"number": None, "address": None})
+            if number != machine["number"] or not (machine["address"] or place).endswith(place):
+                problems.append(f"prompts/book.md: {name} differs from the table of all machines in chapter lab")
+    compare("prompts/book.md, machines of the lab", set(machines), listed)
+
+
+def check_rules(chapters, book):
+    """The rule matrix in prompts/book.md has every rule number that a chapter prints, and names the right chapter."""
+    printed = {label: numbers(" ".join(re.findall(r"# \((\d+)\)", text))) for label, text in chapters.items()}
+    matrix = {number: re.findall(r"chapter @([a-z0-9-]+)", allowed)
+              for cell, *_, allowed in rows(book, "| No. | From | To | Allowed |") for number in numbers(cell)}
+    compare("prompts/book.md, rule matrix", {f"rule {number}" for number in set().union(*printed.values())},
+            {f"rule {number}" for number in matrix})
+    for number, labels_of_rule in matrix.items():
+        if labels_of_rule and not any(number in printed.get(label, ()) for label in labels_of_rule):
+            problems.append(f"prompts/book.md, rule matrix: rule {number} is not in chapter {' or '.join(labels_of_rule)}")
 
 
 def check_contents(order_parts, written):
@@ -261,6 +328,11 @@ if not problems:
         check_tests(name)
         if translation.state(name)[0] == "current":  # one that is behind may differ
             check_translation(name, texts["en"], texts["de"])
+    if not problems:
+        chapters = {name: read(CHAPTERS / name / "content" / f"{name}.md") for name in labels}
+        book = read(ROOT / "prompts" / "book.md")
+        check_machines(chapters, book)
+        check_rules(chapters, book)
 if problems:
     sys.exit("\n".join(problems))
 print(f"{len(labels)} chapters are in order")
