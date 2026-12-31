@@ -1,0 +1,19 @@
+name: Temporary tests
+on: {push: {branches: [feature/project-thread-lrp62b]}}
+permissions: {contents: read}
+jobs:
+  windows:
+    strategy: {fail-fast: false, matrix: {os: [windows-2025, windows-11-arm], label: [network-and-command-line, host-firewalls, workplaces, office-backup, monitoring]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/lab/run.ps1 -Label ${{ matrix.label }} -Throwaway
+        shell: pwsh
+  macos:
+    strategy: {fail-fast: false, matrix: {label: [network-and-command-line, host-firewalls, workplaces, office-backup, monitoring]}}
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/lab/run.sh ${{ matrix.label }} --throwaway
