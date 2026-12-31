@@ -89,7 +89,7 @@ Embedding in foreign pages is forbidden, a Content Security Policy is missing. T
 3. Does your server request addresses that users enter? Which targets are allowed?
 4. Where do uploaded files go?
 
-And two habits help even against mistakes that nobody knows about: open administration pages in a separate browser profile and sign out afterwards. Without a valid cookie in the same profile, the page with the office chairs achieves nothing. Some missing header lines you can add in front of the application yourself (section [What the proxy adds to the answers](#step-5-what-the-proxy-adds-to-the-answers)).
+And two habits help even against mistakes that nobody knows about: open administration pages in a separate browser profile and sign out afterwards. Without a valid cookie in the same profile, a foreign page that sends requests in your name (section @foreign-pages-your-id-card-csrf) achieves nothing. Some missing header lines you can add in front of the application yourself (section [What the proxy adds to the answers](#step-5-what-the-proxy-adds-to-the-answers)).
 
 ## Receiver by receiver
 

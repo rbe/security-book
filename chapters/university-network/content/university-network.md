@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @risks, @wifi, @host-firewalls and @planning-firewalls to @vpn.
 
-> **Tested with:** The examples apply to pf on **OpenBSD** and follow the PF User’s Guide. The zone model, anchors, VLANs and the pair of firewalls were built and measured on OpenBSD 8.0 in virtual machines. That was before rule 12 got its second line and the block to the core was explained at the address of the firewall itself. Both are tested with nftables only. The case study is based on the published report of the university concerned [1]. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. The protective functions of the switches have not been tried out and follow the documentation from Cisco.
+> **Tested with:** The examples apply to pf on **OpenBSD** and follow the PF User’s Guide. The zone model, anchors, VLANs and the pair of firewalls were built and measured on OpenBSD 8.0 in virtual machines. The second source of rule 12 and the effect of the block to the core on the firewall's own address were tested with nftables only, not with pf. The case study is based on the published report of the university concerned [1]. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. The protective functions of the switches have not been tried out and follow the documentation from Cisco.
 
 ## Six days in February
 
@@ -401,7 +401,7 @@ The firewall sees only what runs between the zones. Within a zone, there is only
 
 The last two belong together and are switched on in this order. Let the list grow for a few days first, and enter printers and servers with a fixed address by hand. Begin with *one* VLAN in which you sit yourself.
 
-**The switch is a computer too.** It needs updates, a password of its own instead of the factory one, a date on which its support ends and a backup of its configuration. It is managed only from the management network and with SSH or HTTPS, never with Telnet. The requirements of the BSI also include switching off unused ports and separating the management [8].
+**The switch is a computer too.** It needs updates, a password of its own instead of the factory one, a date on which its support ends and a backup of its configuration. It is managed only from the management zone and with SSH or HTTPS, never with Telnet. The requirements of the BSI also include switching off unused ports and separating the management [8].
 
 The names differ from vendor to vendor. A cheap unmanaged switch can do none of this.
 

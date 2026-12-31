@@ -192,12 +192,12 @@ During the installation, choose only "SSH server" and "standard system utilities
     sudo lynis nginx samba smbclient shellcheck conntrack \
     unattended-upgrades debsecan ipset suricata apache2-utils \
     restic jq bind9-dnsutils
-# systemctl disable --now nginx smbd nmbd winbind samba-ad-dc suricata exim4
+# for s in nginx smbd nmbd winbind samba-ad-dc suricata exim4; do systemctl disable --now $s; done
 ```
 
-These are more programs than you need in this chapter. Later, the lab machines have no internet, so everything that later chapters use on them goes into the template. Debian starts many services right after the installation. The last line switches them off until you need them: the web server, the file sharing of Samba, the intrusion detection Suricata and a mail program that comes along.
+These are more programs than you need in this chapter. Later, the lab machines have no internet, so everything that later chapters use on them goes into the template. Debian starts many services right after the installation. The last line switches them off until you need them: the web server, the file sharing of Samba, the intrusion detection Suricata and a mail program that comes along. If a service is not there at all, the message about it does no harm.
 
-If you built your lab with an older edition of this book, compare your list with this one now and add what is missing before you copy the machines.
+If your lab was built from a shorter list, compare your list with this one now and add what is missing before you copy the machines.
 
 You answer the question whether normal users may also capture packets with "No".
 

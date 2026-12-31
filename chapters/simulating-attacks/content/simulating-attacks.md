@@ -119,7 +119,7 @@ Do not mistake the map for a list of tasks. Nobody covers all the techniques, an
 
 **What protects:** It is best if there is nothing to guess. With `PasswordAuthentication no` (chapters @keys-and-certificates and @hardening-servers), SSH accepts no passwords. Where they are necessary, a second factor helps, and so does the connection limit with `overload` (section @acting-tables-and-limits).
 
-**What you should prove:** The server offers no login with a password. A single failed attempt appears on `loghost`. The table `<guessers>` works for the published service on port 2222, and entries expire again.
+**What you should prove:** The server offers no login with a password. A single failed attempt appears on `loghost`. Where you publish a service with a connection limit, the table `<guessers>` fills after too many connections, and entries expire again. The lab has no such service, so this proof waits for a real line.
 
 ### Scenario 2: A known vulnerability is exploited
 

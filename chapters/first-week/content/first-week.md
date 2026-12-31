@@ -33,7 +33,7 @@ Your network has been running for years, nobody planned it, and you are supposed
 Some words in the table are explained in the chapters beside them. For this week, half a sentence is enough:
 
 - **Backup:** a copy of the data that survives when the original is gone. A file that comes back is the only proof that you have one.
-- **Second factor:** something beside the password, such as a security key or a code on the phone. You know it from chapter @one-password.
+- **Second factor:** something beside the password, such as a security key or a code on the phone. Chapter @one-password introduces it.
 - **Domain:** the name of your office on the internet, behind the `@` of the mail address. Whoever has the account for it can redirect all your mail.
 - **Administrator:** an account that may change everything on a device or in a service.
 - **Callback rule:** before money goes to a new account, somebody calls back, at a number they already know.
@@ -69,7 +69,7 @@ If the office grows, if you get servers of your own or a customer demands eviden
 
 After the first week, reading in order is fine again. The rest of part @part-2 has four steps:
 
-1. **Understand** what you protect and what you may do. Three chapters come before any technology: risks, permission and data protection. The law is that early because you may not even scan your own office without permission. All three need only something to write with. Then come the network, cryptography and the common attacks.
+1. **Understand** what you protect and what you may do. Three chapters come before any technology: chapters @risks, @permission and @data-protection. The law is that early because you may not even scan your own office without permission. All three need only something to write with. Then come the network, cryptography and the common attacks.
 2. **See** what is in your network (chapter @nmap).
 3. **Protect** it, from the router (chapter @wifi) to the cloud (chapter @office-cloud).
 4. **Be ready** for the bad day (chapter @emergency). There you also find the calendar that keeps everything alive.

@@ -448,7 +448,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 ### How to check your solution
 
 - The key of `vault` can read on `web`, but neither write nor open a command line.
-- From `web`, you do not reach `vault`. From `vault`, you reach only port 22 on `web`, and from another computer in the LAN not even that.
+- From `web`, you do not reach `vault`. From `vault`, SSH to `web` works, and from another computer in the LAN it does not.
 - All five checksums are right after the restore, and you know how long it took.
 - The attempt to delete on `offsite` failed, the number of versions has stayed the same.
 - A failed backup leaves a line with `FAILED`.

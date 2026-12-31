@@ -50,7 +50,7 @@ Helga does the first two. The sheet stays in her drawer. A copy goes into an env
 
 If you both have an iPhone, there is a way without an envelope. A *recovery contact* can help somebody who has forgotten the password of the Apple Account. The contact gets a code for them and does *not* get into the account [3].
 
-Two things do not go into the envelope: the PIN of the bank card and the access to online banking. If money is taken with it, the bank does not refund the damage [4]. If Mira is to do bank business for Helga, Helga gives her a power of attorney at the bank. Then Mira signs in with an access of her own.
+Two things do not go into the envelope: the PIN of the bank card and the access to online banking. If money is taken with it, the bank can refuse to refund the damage [4]. If Mira is to do bank business for Helga, Helga gives her a power of attorney at the bank. Then Mira signs in with an access of her own.
 
 ## Helping from afar
 
@@ -207,7 +207,7 @@ Things quiet down. Then, on Sunday at 10:40, the phone rings. It is Helga, and s
 ## Sources {-}
 
 1. Verbraucherzentrale: Warnung, Abzocke durch angeblichen Microsoft-Support (false Microsoft support, in German), as of November 16, 2026, <https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/abzocke/warnung-abzocke-durch-angeblichen-microsoftsupport-24641>
-2. Microsoft: Solve PC problems remotely using Quick Assist, retrieved on December 31, 2026, <https://support.microsoft.com/en-gb/help>
+2. Microsoft: Use Quick Assist to help users, retrieved on December 31, 2026, <https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist>
 3. Apple: Set up an account recovery contact, retrieved on December 31, 2026, <https://support.apple.com/102641>
 4. Verbraucherzentrale: Digitale Vorsorge, digitaler Nachlass, was passiert mit meinen Daten? (planning ahead for your data, in German), as of November 3, 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/digitale-vorsorge-digitaler-nachlass-was-passiert-mit-meinen-daten-12002>
 5. Apple: How to add a Legacy Contact for your Apple Account, September 22, 2026, <https://support.apple.com/en-gb/102631>

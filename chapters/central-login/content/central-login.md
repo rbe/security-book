@@ -387,7 +387,7 @@ Group Change [Added] at [Thu, 24 Dec 2026 09:21:35.735708 UTC] status [Success]
   Remote host [ipv4:10.10.10.10:37620] Group [CN=Domain Admins,...] User [CN=Mira,...]
 ```
 
-Section [The whole way in one example](#the-whole-way-in-one-example) shows how a line like this becomes a message on your phone.
+Section [Two more alarms: backup and administrators](#two-more-alarms-backup-and-administrators) in chapter @monitoring shows how a line like this becomes a message on your phone.
 
 > **Careful:** In our test, groups that `root` changes directly on the domain controller with `samba-tool` were *not* in this file. Whoever is `root` there can also work without leaving traces. So once a month, compare `samba-tool group listmembers "Domain Admins"` with your list on paper.
 

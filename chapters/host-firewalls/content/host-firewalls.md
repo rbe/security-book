@@ -149,7 +149,7 @@ PS> nmap -Pn -p 139,445,3389,5985,5986 ADDRESS
 | Mira (192.168.10.21) | all five `filtered` |
 | Jonas (192.168.10.20) | 445 `open`, and every other service that is switched on |
 
-Jonas's row is the counter-check. If 445 is `filtered` there too, the file share is not running on this workplace, or its address is wrong. Then Mira's result proves nothing. Repeat the scan after a large Windows update and whenever somebody has changed the sharing settings.
+Jonas's row is the counter-check. If 445 is `filtered` there too, the file share is not running on this workplace, or its address is wrong. Then Mira's result proves nothing. If no folder was ever shared there, switch on file and printer sharing in the network settings for the length of the test, and switch it off again afterwards. Repeat the scan after a large Windows update and whenever somebody has changed the sharing settings.
 
 In a domain, the jointly managed group of Windows computers from chapter @central-login, you distribute this centrally with a **Group Policy**.
 

@@ -180,7 +180,7 @@ On Windows, `restic backup --use-fs-snapshot C:\Projects` also backs up files th
 | You notice the loss | What helps |
 |---|---|
 | after days or weeks | a version of the last 90 days |
-| after months, like Jonas at the beginning | the monthly version from before |
+| after months | the monthly version from before |
 | after more than a year | no backup. Only what is in the archive |
 
 The office in the scene lost its project after eight months of empty backups. With 90 days alone, even a *good* backup would have forgotten a folder that somebody deleted in March and missed in November. Why not keep everything, then? Because a backup that never forgets anything breaks every promise to delete. So the period is in the deletion concept (section @what-you-have-to-deliver), and data with a short period, such as security logs, does not go into this backup.
@@ -189,7 +189,7 @@ The office in the scene lost its project after eight months of empty backups. Wi
 
 ### Reading the numbers
 
- An office changes perhaps two hundred files a week. If one Friday it says `48000 changed`, somebody or something has touched all the files. Then you disconnect the disk *before* you think any further, and turn to chapter @emergency. If it says `0 new, 0 changed` although everybody has been working, you are backing up the wrong folder. By now, Jonas recognizes that case at once.
+An office changes perhaps two hundred files a week. If one Friday it says `48000 changed`, somebody or something has touched all the files. Then you disconnect the disk *before* you think any further, and turn to chapter @emergency. If it says `0 new, 0 changed` although everybody has been working, you are backing up the wrong folder. By now, Jonas recognizes that case at once.
 
 ### Or over the internet?
 

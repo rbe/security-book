@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @cryptography, @common-attacks and @host-firewalls. For the exercise you need a Windows computer or a Mac with administrator rights and an empty USB stick.
 
-> **Tested with:** The commands in section @windows-workplaces for accounts, virus protection and measuring ran on Windows 11 Enterprise (build 26200), those for BitLocker on a virtual disk there instead of the USB stick, `winget upgrade` on Windows Server 2025. The commands for the Mac ran on macOS 26, except for `fdesetup changerecovery`. Not tried out: device management for phones, device encryption in Windows Home, administrator protection, and the Office rule with a real macro. These parts follow the makers' documentation. The commands for the version of the system and for the screen lock are new and have not run yet, and nobody waited ten minutes in front of a screen.
+> **Tested with:** The commands in section @windows-workplaces for accounts, virus protection and measuring ran on Windows 11 Enterprise (build 26200), those for BitLocker on a virtual disk there instead of the USB stick, `winget upgrade` on Windows Server 2025. The commands for the Mac ran on macOS 26, except for `fdesetup changerecovery`. Not tried out: device management for phones, device encryption in Windows Home, administrator protection, and the Office rule with a real macro. These parts follow the makers' documentation. The commands for the version of the system and for the screen lock have not run yet, and nobody waited ten minutes in front of a screen.
 
 ## A tour with a clipboard
 
@@ -76,6 +76,7 @@ Expect one program that supposedly needs administrator rights. Often it only wan
 Mira locks her screen when she gets up. Most of the time. For the rest there is a setting that locks every session after a period without a key or the mouse [2]. Ten minutes are a good beginning, five in a room with visitors:
 
 ```console {on="Windows 11"}
+PS> $policy = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
 PS> Set-ItemProperty $policy -Name InactivityTimeoutSecs -Value 600 -Type DWord
 PS> Restart-Computer
 ```
@@ -378,7 +379,7 @@ BYOD, work profile, mobile device management. Short explanations are in the glos
 
 ### What comes next
 
-The computers, phones and drives are in order. On Monday, Jonas has just hung up his clipboard when a mail arrives in accounting that no virus protection can find fault with. Chapter @office-email is about it, and about a rule that costs nothing.
+The computers, phones and drives are in order. On Thursday, Jonas has just hung up his clipboard when a mail arrives in accounting that no virus protection can find fault with. Chapter @office-email is about it, and about a rule that costs nothing.
 
 ## Sources {-}
 

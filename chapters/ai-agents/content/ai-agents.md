@@ -26,7 +26,7 @@ A chat writes text, and a person does something with it. An **AI agent** is a pr
 
 The steps are called **tool use**. A tool is an ordinary function: read a file, open a web page, send a mail. The model answers with the name of the tool and the values for it, and the program calls it. How to build such a program yourself is shown in the chapter ["AI agents that work on their own"](https://github.com/rbe/software-development-book/blob/main/chapters/ai-agents/content/ai-agents.md) of *Art of Coding*, our book on software development.
 
-What the paragraph in white letters did is **prompt injection**, which you know from section [AI models](#ai-models). New is what follows from it. With a chat, a planted sentence spoils an answer. With an agent, it triggers a step. OWASP puts this first in its list of the ten largest risks for agents, under the name "Agent Goal Hijack" [1]. A reliable prevention is still missing here too [2].
+What the paragraph in white letters did is **prompt injection**, which you know from section [AI models](#ai-models) in chapter @untrusted-input. New is what follows from it. With a chat, a planted sentence spoils an answer. With an agent, it triggers a step. OWASP puts this first in its list of the ten largest risks for agents, under the name "Agent Goal Hijack" [1]. A reliable prevention is still missing here too [2].
 
 ## Three things that must not meet
 
@@ -106,7 +106,7 @@ A coding agent reads and writes files and runs commands. It is useful for exactl
 
 - the SSH keys for all servers
 - tokens in configuration files and environment variables
-- the VPN into the management network
+- the VPN into the management zone
 - the browser in which he is signed in to the provider
 
 At the same time it reads foreign text all the time: instructions of packages, error messages, web pages. All three properties are there from the start.

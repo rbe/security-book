@@ -55,7 +55,7 @@ power of attorney, legacy contact, child account.
 
 ## Sources
 - Verbraucherzentrale: Warnung, Abzocke durch angeblichen Microsoft-Support (false Microsoft support, in German), as of November 16, 2026, <https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/abzocke/warnung-abzocke-durch-angeblichen-microsoftsupport-24641>
-- Microsoft: Solve PC problems remotely using Quick Assist, retrieved on December 31, 2026, <https://support.microsoft.com/en-gb/help>
+- Microsoft: Use Quick Assist to help users, retrieved on December 31, 2026, <https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist>
 - Apple: Set up an account recovery contact, retrieved on December 31, 2026, <https://support.apple.com/102641>
 - Verbraucherzentrale: Digitale Vorsorge, digitaler Nachlass, was passiert mit meinen Daten? (planning ahead for your data, in German), as of November 3, 2025, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/digitale-vorsorge-digitaler-nachlass-was-passiert-mit-meinen-daten-12002>
 - Apple: How to add a Legacy Contact for your Apple Account, September 22, 2026, <https://support.apple.com/en-gb/102631>
