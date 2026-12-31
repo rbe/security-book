@@ -33,7 +33,7 @@ that allows remote access, and the office is forty minutes away.
   - Step 2: Keep the old file
     As `pf.conf.good`.
   - Step 3: Write the ruleset
-    Print the whole file.
+    Print the whole file in three pieces: names and options, basic rule and firewall, ways between the networks.
   - Step 4: Check without loading
     `pfctl -nf`.
   - Step 5: Load with a lifeline

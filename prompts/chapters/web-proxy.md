@@ -20,7 +20,7 @@ somebody in front of it.
   Four stations and what each one misses. Two conditions: no way around, and headers from
   outside are claims.
 - The doorkeeper in the lab
-  A new machine `proxy` in the DMZ. Rules 16 to 18. All configuration is printed whole. The
+  A new machine `proxy` in the DMZ. Rules 16 to 18. All configuration is printed completely, long files in pieces. The
   trap: one `proxy_set_header` in a block removes the inherited ones, measured.
   - Step 1: The machine
   - Step 2: Rules and names

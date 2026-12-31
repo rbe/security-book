@@ -29,9 +29,9 @@ Nobody made a mistake; nobody set anything.
     K3s with its image archive, one nginx image that plays all three services.
   - Step 3: Move and start
   - Step 4: Three services
-    Print `services.yaml` in full: `pdf`, `accounting`, `webshop`.
+    Print all of `services.yaml`, one object after the other: `pdf`, `accounting`, `webshop`.
 - Who may reach whom?
-  Measure, then print `rules.yaml` in full: block all, allow DNS, allow the one way on both
+  Measure, then print all of `rules.yaml`, one rule after the other: block all, allow DNS, allow the one way on both
   ends.
   - Accepted does not mean enforced
     It happened to us: without `ipset` K3s skipped the controller, accepted the rules and
@@ -41,7 +41,7 @@ Nobody made a mistake; nobody set anything.
   table with three callers. Who may create pods may also use another service account.
 - What may a pod do?
   A valid pod that mounts the disk of the node. Pod Security Standards, the strict PDF service
-  printed in full.
+  printed in two pieces: the pod, then its container.
 - Who may operate the cluster?
   RBAC, `kubectl auth can-i`, the master key `k3s.yaml`, tokens in pods, Secrets are only
   Base64, ports 6443 and 10250.

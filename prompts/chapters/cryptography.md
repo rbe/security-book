@@ -38,8 +38,6 @@ the problem; integrity and authenticity were.
   - Reading warnings correctly
     Including the self-signed certificate of the own router.
 - GPG: protecting files and email
-  A short note under the heading marks the section as skippable on a first reading and names the
-  exercise part belonging to it.
   - Creating a key pair
   - The hard part: whose key is this?
     The fingerprint.

@@ -19,5 +19,6 @@ summary{cursor:pointer;font-weight:bold}
 .mark{position:absolute;right:calc(100% + .8rem);top:.2rem;text-align:right;white-space:nowrap}
 blockquote .mark{right:calc(100% + 2.2rem)}
 .mark p{margin:0;font:.78rem/1.6 Helvetica,Arial,sans-serif;color:var(--mark)}
+.mark a{color:inherit}
 .mark strong{background:var(--mark);color:#fff;padding:.15rem .45rem;border-radius:3px}
 @media (max-width:66rem){.mark{position:static;text-align:left}.mark br{display:none}.mark strong{margin-right:.4rem}}

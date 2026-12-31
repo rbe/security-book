@@ -57,8 +57,10 @@ mistake shows up while translating, correct the English chapter first.
 - `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
 - Labels, file names, machine names, code and its comments are English in both editions, so that one set
   of commands is tested once.
-- A chapter is translated after I have approved its English version. Until then, the German
+- A new chapter is translated after I have approved its English version. Until then, the German
   edition shows the English text with a note.
+- The book is updated regularly, and every update takes the same way: first the English chapter, then the
+  German one from the difference. "If the English chapter changes later" in step 4 says how.
 - A German chapter ends with a hidden line that names the English version it follows. `make status`
   lists the chapters that are missing or behind.
 
@@ -519,7 +521,8 @@ are relative to the chapter file.
   header row is shaded, except in LibreOffice. In the PDF, long words in a cell are hyphenated.
 - The label `{on="..."}` of a code block becomes a mark beside it in the margin, in the look of *Art of
   Coding*: the first part in white on a colored ground, the others below it, one per line. Two short systems
-  share the ground (`on="Linux, macOS"`), and a name that is too long for the margin goes on below it. The
+  share the ground (`on="Linux, macOS"`), and a name that is too long for the margin goes on below it. The last
+  line is the name of the file from `file="..."`, as a link to `rbe/security-book-examples`. The
   color names the operating system: OpenBSD green, Linux and Proxmox VE amber, Windows blue, macOS gray, several
   systems amber, no system dark. In HTML, the block has a line in the same color at its left edge, and on a
   narrow screen the mark stands above the block. The colors stand in `book.css`, `pdf.tex`, `book.lua` and
@@ -574,6 +577,7 @@ Stops with a list of everything that is out of order:
 - a test that does not say what it proves, a helper that no test uses, and a test that is missing
   in `prompts/chapters/LABEL.md`, or the other way round
 - a code block without the label that says where it belongs. Only `text` blocks may lack it
+- a labeled code block of more than 16 lines, and two blocks of a different kind without text between them
 - an up-to-date translation with other section labels, code, code labels or citations than the English chapter
 
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
@@ -581,8 +585,9 @@ when a file is out of date.
 
 ## tools/export.py
 `make export` writes the code of all chapters to `build/examples`, the content of `rbe/security-book-examples`.
-It takes the English text of a chapter. It stops when two blocks of a
-chapter are the same file.
+It takes the English text of a chapter. Several blocks for the same file on the same machine are its pieces and are
+joined with an empty line, as `block` in `tools/lab/check.sh` does it for the tests. `tools/examples-license.txt`
+becomes the `LICENSE` of that repository.
 
 ## tools/translation.py
 The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
@@ -726,9 +731,16 @@ then the operating system with its version, then the program or framework if the
 configuration, a log or an output has a label too. A form, a letter or a mail has none.
 
 If a block is a whole file, it also names the file: ` ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"} `.
-The book does not print this name, so the text says it as well. `make export` uses it: all code of the book
+The mark shows the last part of this name, and it leads to the file in the repository with the code. The text
+names the full path where the reader has to create the file. `make export` uses the name too: all code of the book
 is available in the repository `rbe/security-book-examples`, one folder per chapter, one per machine, and
 `commands.md` for commands and excerpts. The chapters are the source. Nothing is edited over there.
+
+Show no more than about 15 lines at once. Cut a longer file at its empty lines, or between two of its parts,
+into pieces with the same first line, and explain each piece before the next one. The pieces are joined with an empty
+line, so cut only where the file allows one. Say at the first piece that they belong in the same file if the
+reader has to type it. In an exercise with mistakes, the text between the pieces gives nothing away. Two blocks of a
+different kind, such as a file and a command, never follow each other without a sentence between them.
 
 <example>
 The command `ping` sends a question to a computer and waits for an answer. But silence alone proves
@@ -812,7 +824,7 @@ ausbleibendes Echo allein beweist aber wenig. Vielleicht ist die Netzwerkkarte f
 eingerichtet, und `ping` würde *überhaupt nichts* erreichen.
 </example>
 
-If the English chapter changes later, `make status` names it and the `git diff` that shows the change. Carry
+If the English chapter changes later, the German one is updated from it, never the other way round. `make status` names it and the `git diff` that shows the change. Carry
 only that change over, then run `make translated CHAPTER=LABEL` again. Never run it without having looked at
 the difference.
 

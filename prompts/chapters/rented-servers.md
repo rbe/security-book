@@ -22,7 +22,7 @@ and it hangs on the password set in a hurry.
 - In front of the server and on it: the firewalls
   What each one sees. Read the default. Private networks are often not filtered.
 - Born hardened: cloud-init
-  The user data file printed whole. No secrets in it. Check with `cloud-init schema`.
+  The complete user data file, in four pieces. No secrets in it. Check with `cloud-init schema`.
 - The address that knows everything
   Metadata service, SSRF, IMDSv2, only `root` may ask.
 - What is often left open
