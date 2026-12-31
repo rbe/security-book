@@ -28,7 +28,8 @@ breadth: many topics and several operating systems, every command must work, and
 versions and laws change.
 
 ## Decisions
-They are made. Do not reopen them. What concerns one chapter is in its file.
+They are made. Do not reopen them. What concerns one chapter is in its file. Section 3 of `plan.md` lists all of
+them with their dates, and below them what is open. Write every new decision by Ralf there.
 
 1. No page limit. A topic gets the space it needs to reach its learning goal.
 2. The reader is addressed as "you", in German as "du".
@@ -45,6 +46,8 @@ They are made. Do not reopen them. What concerns one chapter is in its file.
 9. The book contains no step-by-step instructions for breaking in.
 10. The English edition keeps the focus on Germany and the EU: BSI, Grundschutz++, GDPR, BDSG and
     the Criminal Code. See "Germany in English" below.
+11. The book recommends no cloud provider to rent from and shows steps that work with any of them. A provider
+    appears only as an example of a fact, with its source.
 
 ## Two editions
 The book is written in English. Then it is translated into German. English is the source: a change of
@@ -332,7 +335,7 @@ draw diagrams yet.
 2. In the table of contents: the parts, and for each chapter its label, both titles and the sections before
    the exercise.
 3. In the plan, a table: required item -> chapter.
-4. The decisions, one line each.
+4. The decisions, one line each, those of Ralf apart from the choices made while writing. Below them what is open.
 5. The tools (group, purpose, systems, license, chapter). The glossary terms stay in the chapter
    files.
 
