@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @lab, @setting-up-pf and @hardening-servers.
 
-> **Tested with:** All examples for Linux ran in December 2026 on Debian 13 with systemd 257, Podman 5.4.2 and Docker 26.1.5, but in a test machine and not in the lab on Proxmox. The list of processes comes from OpenBSD 8.0. That Podman renews images by itself, and the firewall of Proxmox, are only taken from the documentation. The runs used the image of Juice Shop that was current then, not the pinned version.
+> **Tested with:** All examples for Linux ran in December 2026 on Debian 13 with systemd 257, Podman 5.4.2 and Docker 26.1.5, but in a test machine and not in the lab on Proxmox. The list of processes comes from OpenBSD 8.0. That Podman renews images by itself, and the firewall of Proxmox, are only taken from the documentation. The runs used the pinned version of Juice Shop.
 
 ## The hour before the update
 

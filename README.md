@@ -77,7 +77,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 - The boxes "The same with nftables" ran on Debian 13 between simulated networks, and the basic rule set also with the tools of Alpine. A complete Alpine was not started.
 - Proxmox VE 9.3 ran in a virtual machine, not on a server of its own.
 - The commands for the YubiKey (chapters `cryptography` and `keys-and-certificates`) were compared with the manuals, but not run with a device.
-- The commands for Windows (chapters `network-and-command-line`, `host-firewalls`, `workplaces`, `office-backup` and `monitoring`) ran on Windows 11 or Windows Server 2025, those for macOS on macOS 26, all on test machines of GitHub. LAPS (chapter `central-login`) was not tried.
+- The commands for Windows (chapters `network-and-command-line`, `host-firewalls`, `workplaces`, `office-backup` and `monitoring`) ran on Windows 11 or Windows Server 2025, those for macOS on macOS 26, all on test machines of GitHub. The commands that were added or changed on 31 December 2026 were checked for valid syntax only and have not run yet, see the box "Tested with" in each of these chapters. LAPS (chapter `central-login`) was not tried.
 - A real NAS, USB disks in rotation, and phones with a work profile or device management (chapters `workplaces` and `office-backup`) were not tried. The share for the NAS ran in the copy of the office network.
 - Chapter `office-cloud` is based on the guides of Microsoft and Google. Nothing in it was tried in a real office at either of them.
 - Chapter `confining-services` ran on a test machine with Debian 13, not in the lab on Proxmox VE. The firewall of Proxmox VE was only read about.

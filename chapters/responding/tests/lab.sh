@@ -39,7 +39,7 @@ fw pfctl -q -t blocked -T add 192.0.2.1
 works "it loads as printed" fw sh -c "$(commands 'pfctl -nf /etc/pf.emergency')"
 fw sh -c "$(commands 'pfctl -k 10.10.20.0/24')" > /dev/null 2>&1
 has "the connection of guest is in the file" '10.10.20.10:.*ESTABLISHED:ESTABLISHED' fw cat /var/incident/states-all.txt
-fails "the table is gone with the normal rules" fw sh -c 'pfctl -t blocked -T show | grep 192.0.2.1'
+works "the entries of the table stay in memory" fw sh -c 'pfctl -t blocked -T show | grep 192.0.2.1'
 is "guests and DMZ: open connections are ended" 0 connections 10.10.20.10
 is "the session of admin on fw stays" 1 connections 10.10.10.10
 prove admin fw 10.10.10.1 22 open
@@ -55,5 +55,7 @@ done
 prove guest fw 10.10.20.1 22 filtered
 works "fw still delivers its log to loghost" fw nc -z -w 3 10.10.50.20 514
 works "the normal rules come back" fw pfctl -f /etc/pf.conf
-works "the table comes back from the file" fw sh -c 'pfctl -t blocked -T add -f /var/incident/blocked-all.txt && pfctl -t blocked -T show | grep 192.0.2.1'
+works "the entries count again" fw sh -c 'pfctl -t blocked -T show | grep 192.0.2.1'
+fw pfctl -q -t blocked -T flush
+works "an empty table is filled from the file" fw sh -c 'pfctl -t blocked -T add -f /var/incident/blocked-all.txt && pfctl -t blocked -T show | grep 192.0.2.1'
 prove guest web 10.10.30.10 3000 open

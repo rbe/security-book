@@ -185,7 +185,7 @@ pass in  on $lan inet proto tcp from $admin to $loghost port 22
 pass out on $logzone inet proto tcp to $loghost port { 22 514 }
 ```
 
-This file does not know the table `<blocked>`. So first save the table and the open connections, then load:
+No rule in this file uses the table `<blocked>`, so its entries have no effect for now. pf keeps them in memory, but a restart empties the table. So first save the table and the open connections, then load:
 
 ```console {on="fw, OpenBSD 8.0, pf"}
 # mkdir -p -m 700 /var/incident && cd /var/incident
@@ -230,7 +230,7 @@ Loading it is not enough, because existing connections keep running. End them fo
 > # nft -f /etc/nftables.emergency
 > ```
 
-Your own session from `admin` stays up. Write next to it what you lose by this: `web` no longer delivers anything to the collection point either. When you need the normal rules again, you load `/etc/pf.conf` and fill the table from the file with `pfctl -t blocked -T add -f /var/incident/blocked-all.txt`.
+Your own session from `admin` stays up. Write next to it what you lose by this: `web` no longer delivers anything to the collection point either. When you need the normal rules again, you load `/etc/pf.conf`, and the entries in `<blocked>` count again. If `fw` was restarted in between, you fill the table from the file with `pfctl -t blocked -T add -f /var/incident/blocked-all.txt`.
 
 ## Reporting when the BSI Act applies
 

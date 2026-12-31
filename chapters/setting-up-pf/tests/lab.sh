@@ -122,11 +122,11 @@ has "a blocked name does not exist" 'NXDOMAIN' on admin dig @10.10.10.1 www.ads.
 has "a computer in the LAN gets an answer" '203.0.113.9' on admin dig +short @10.10.10.1 dnssec.works
 
 echo "--- The guest network"
-{ grep -v 'to ! <internal> port 443 ' internet.conf; block '# (28)'; } | sed 's/^guest = .*/guest = "vio1"/' > guests.conf
+{ cat internet.conf; block 'port 53 # (28)'; } | sed 's/^guest = .*/guest = "vio1"/' > guests.conf
 rules "rules 28 to 31" < guests.conf
 printf '\tinterface: 10.10.20.1\n\taccess-control: 10.10.20.0/24 allow\n' | put fw /tmp/lines
 fw sh -c 'awk "{ print } /^server:/ { while ((getline line < \"/tmp/lines\") > 0) print line }" /var/unbound/etc/unbound.conf > /tmp/u && cp /tmp/u /var/unbound/etc/unbound.conf'
-works "unbound also listens for guests" fw rcctl restart unbound
+works "unbound also listens for guests" fw rcctl -f restart unbound
 names() { on guest dig +time=2 +tries=1 +short @10.10.20.1 dnssec.works; }
 has "guests get names from fw (28)" '203.0.113.9' names
 prove guest internet 203.0.113.9 443 open
@@ -135,7 +135,7 @@ prove guest admin 10.10.10.10 22 filtered
 prove guest "web, rule 5 no longer applies" 10.10.30.10 3000 filtered
 prove guest fw 10.10.20.1 22 filtered
 sed 's/^pass in quick on $guest inet proto { tcp udp }/pass in on $guest inet proto { tcp udp }/' guests.conf | rules "rule 28 without quick"
-is "without quick, guests have no names" "" sh -c "$(declare -f names on); $(declare -p PID); names 2>/dev/null | grep -v '^;'"
+fails "without quick, guests have no names" names
 { block 'option domain-name-servers 10.10.10.1;' setting-up-pf; block 'option domain-name-servers 10.10.10.1;' | sed 's/10\.10\.10\./10.10.20./g'; } | put fw /etc/dhcpd.conf
 fw sh -c 'touch /var/db/dhcpd.leases; rcctl enable dhcpd; rcctl set dhcpd flags vio0 vio1'
 works "dhcpd starts for both networks" fw rcctl start dhcpd
@@ -145,8 +145,10 @@ offer() { on guest timeout 60 nmap -n --script broadcast-dhcp-discover 2>/dev/nu
 renew() { on guest timeout 90 nmap -n -Pn -sU -p 67 --script dhcp-discover 10.10.20.1 2>/dev/null; }
 has "dhcpd offers an address although no rule permits it" 'IP Offered: 10.10.20.1[0-9][0-9]' offer
 renew > /dev/null
-has "a packet straight to dhcpd is in the log without rule 29" '10.10.20.10.* > 10.10.20.1.67' pflog
+is "dhcpd takes the requests before pf sees them: nothing in the log" "" pflog dst port 67
 fw rcctl stop dhcpd > /dev/null
+renew > /dev/null
+has "counter-check: without dhcpd, the same packet is in the log" '10.10.20.10.* > 10.10.20.1.67' pflog
 block 'parent vio1 vnetid 20' | put fw /etc/hostname.vlan20
 has "the file for the VLAN is accepted" 'inet 10.10.20.1 ' fw sh -c 'ifconfig vio1 -inet; chmod 640 /etc/hostname.vlan20; sh /etc/netstart vlan20; ifconfig vlan20'
 has "it carries the number 20" 'vnetid 20 parent vio1|encap: vnetid 20' fw ifconfig vlan20

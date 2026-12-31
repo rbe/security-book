@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @risks, @wifi, @host-firewalls and @planning-firewalls to @vpn.
 
-> **Tested with:** The examples apply to pf on **OpenBSD** and follow the PF User’s Guide. The zone model, anchors, VLANs and the pair of firewalls were built and measured on OpenBSD 8.0 in virtual machines. The second source of rule 12 and the effect of the block to the core on the firewall's own address were tested with nftables only, not with pf. The case study is based on the published report of the university concerned [1]. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. The protective functions of the switches have not been tried out and follow the documentation from Cisco.
+> **Tested with:** The examples apply to pf on **OpenBSD** and follow the PF User’s Guide. The zone model, anchors, VLANs and the pair of firewalls were built and measured on OpenBSD 8.0 in virtual machines. The case study is based on the published report of the university concerned [1]. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. The protective functions of the switches have not been tried out and follow the documentation from Cisco.
 
 ## Six days in February
 

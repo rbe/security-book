@@ -68,7 +68,8 @@ that allows remote access, and the office is forty minutes away.
     A table filled by name can get old: symptom (`apt` hangs) and check (table against `dig`).
   - Rules for a guest Wi-Fi
     VLAN and rules 28 to 31, with the trap of `quick`: the block of internal addresses hits the firewall too.
-    `dhcpd` reads past pf. A separate access point.
+    `dhcpd` takes the requests before pf sees them: without rule 29 addresses are handed out too and
+    nothing is in the log (measured). Say what the rule is there for. A separate access point.
   - What is different with IPv6
     With the rules.
 - Common mistakes

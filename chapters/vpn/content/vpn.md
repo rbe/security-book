@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @keys-and-certificates, @traffic-analysis, @setting-up-pf and @running-pf.
 
-> **Tested with:** The commands follow the manual pages for OpenBSD 8.0 [1, 2] and the FAQ on VPN [3]. The rules for the tunnel apply to pf on **OpenBSD**. The tunnel was built between OpenBSD 8.0 and a Linux client and checked with nmap. The connection between two sites and the example for `iked` were checked only for a valid configuration, not with a real partner. [Rule 19]{.plain} for names through the tunnel ran with nftables only, not with pf yet, and the settings for `unbound` there have not run. The maintenance zone ran on OpenBSD 8.0 between simulated networks in a single machine. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. In place of the tunnel, there was an ordinary connection with the name `wg0`.
+> **Tested with:** The commands follow the manual pages for OpenBSD 8.0 [1, 2] and the FAQ on VPN [3]. The rules for the tunnel apply to pf on **OpenBSD**. The tunnel was built between OpenBSD 8.0 and a Linux client and checked with nmap. [Rule 19]{.plain} for names through the tunnel ran there too, with the settings for `unbound`. In the connection between two sites with WireGuard, a Linux machine played the branch. The example for `iked` was checked only for a valid configuration, not with a real partner. The maintenance zone ran on OpenBSD 8.0 between simulated networks in a single machine. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. In place of the tunnel, there was an ordinary connection with the name `wg0`.
 
 ## The convenient remote access
 

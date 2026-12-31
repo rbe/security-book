@@ -31,7 +31,8 @@ things: switch off, update, delete, hope.
   - Step 5: Evaluate
     Without blame.
 - A ruleset for the emergency
-  Separates all zones. Save table and states, load, end the states. The same with nftables.
+  Separates all zones. Save table and states, load, end the states. The entries of the
+  table stay in memory without effect, only a restart empties it (measured). The same with nftables.
 - Reporting when the BSI Act applies
   Only the second clock: 24 hours, 72 hours, one month. Everyone else is in section
   @whom-you-call-and-what-you-report.

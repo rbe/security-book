@@ -79,7 +79,7 @@ fw pfctl -q -k 10.10.41.2
 is "pfctl -k ends it" 0 connections 10.10.41.2
 
 echo "--- A branch: guest plays its firewall"
-on guest sh -c 'wg-quick down office; ip link add branch0 type dummy; ip addr add 10.30.10.1/24 dev branch0; ip link set branch0 up' 2>/dev/null
+on guest sh -c 'wg-quick down office; ip addr add 10.30.10.1/24 dev lo' 2>/dev/null
 { echo "wgkey $secret"; echo 'wgport 51820'; echo 'inet 10.10.40.1 255.255.255.0'
   block 'wgendpoint 198.51.100.7' | sed "s|PUBLIC_KEY_BRANCH|$spare|; s/198.51.100.7/10.10.20.10/"; } | put fw /etc/hostname.wg0
 fw sh -c 'ifconfig wg0 destroy; sh /etc/netstart wg0'

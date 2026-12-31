@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @permission, @nmap, @lab and @keys-and-certificates. You work only in the lab. Outside it, the rules from section @data-you-see-along-the-way apply.
 
-> **Tested with:** The captures in this chapter come from a replica of the lab network with Debian 13, where Linux machines stand for all computers, `fw` too. Technical extras such as the options of TCP are left out. With OpenBSD as `fw`, the captures have not been repeated. The windows of Wireshark were not tried out.
+> **Tested with:** The captures in this chapter come from a replica of the lab network with Debian 13, where Linux machines stand for all computers, `fw` too. Technical extras such as the options of TCP are left out. The three cases, the comparison of HTTP and HTTPS and the scan were repeated with OpenBSD 8.0 as `fw` and showed the same. The windows of Wireshark were not tried out.
 
 ## Three opinions and one capture
 
