@@ -1,6 +1,6 @@
 # Book plan: IT Security in Germany
 
-State: December 29, 2026. Systems: OpenBSD 8.0 (main example), Linux, Windows, macOS. Lab: Proxmox VE and Podman. `[CHECK]` means: syntax, version, license or law has not been checked against a source.
+State: December 31, 2026. Systems: OpenBSD 8.0 (main example), Linux, Windows, macOS. Lab: Proxmox VE and Podman. `[CHECK]` means: syntax, version, license or law has not been checked against a source.
 
 The way through the book: first understand, then see, then protect, then monitor, test and respond.
 
@@ -516,6 +516,8 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 
 ## 3. Decisions
 
+Decided by Ralf:
+
 1. **Length:** no page limit. Chapters @risks to @running-pf came first, because they alone already make a usable book.
 2. **Advisories (CVE, OpenBSD errata, BSI):** a chapter of their own, @vulnerabilities.
 3. **pf on macOS:** only in comparison, `socketfilterfw` comes first.
@@ -530,13 +532,43 @@ Chapters and sections stand here without numbers. `@wifi` means the chapter in `
 12. **Two editions:** English is the main language, German the translation. Commands, files and machine names are the same in both.
 13. **Germany and the EU:** the English edition keeps BSI, GDPR, BDSG and German criminal law, and explains them in English. A short box says what readers in other countries should look up at home.
 14. **Attacks:** explained as far as the defense needs it, without instructions for breaking in.
-15. **nftables:** a box beside each pf example, for Debian and Alpine. pf stays the main text.
+15. **nftables:** a box beside each pf example, for Debian and Alpine. pf stays the main text. Alpine is the Linux counterpart to OpenBSD, and Debian is shown too. Chapter @confining-services explains how OpenBSD is developed and confined, and how to do the same yourself on Linux.
 16. **Zones:** eight zones for a small office, a ninth for staff and finance. Fewer are fine to begin with.
 17. **Kubernetes:** a chapter of its own, with a small cluster in the lab.
 18. **Art of Coding:** the other book is linked for depth, with one or two links per chapter. Everything needed is explained here.
 19. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
-20. **The look of both books (29 December 2026):** tables have full borders, and the marks beside code are colored labels, as in *Art of Coding*. The marks keep their own content, machine and system.
+20. **The look of both books (29 December 2026):** tables have full borders, and the marks beside code are colored labels, as in *Art of Coding*. The marks name machine, operating system and framework, as Ralf asked on 28 December 2026.
 21. **Every reference is a link (30 December 2026):** chapters, sections, figures, parts, steps, rules, sources and glossary terms can be clicked in all formats, in both books. The build makes the links and stops at a reference that leads nowhere.
+22. **Both books follow the same rules (31 December 2026):** what is decided for one book about how it is written holds for the other one too. The decisions for *Art of Coding* are in section 3 of [its plan](https://github.com/rbe/software-development-book/blob/main/prompts/plan.md). Where the two still differ stands under "Open".
+23. **Title (29 December 2026):** "IT Security in Germany".
+24. **Model chapter (28 December 2026):** @risks, with the marks and table borders Ralf asked for, is the model for the others.
+25. **Code in a repository of its own (28 December 2026):** all code of the book is in [security-book-examples](https://github.com/rbe/security-book-examples). It is generated from the chapters, and changes arrive there as pull requests.
+26. **Tests in the repository (28 December 2026):** every chapter whose setup can be tested has its scripts in its folder.
+27. **Prompts (23 December 2026):** the book can be made again with the prompts in this repository. Only the latest version of each is kept.
+28. **Build (23 December 2026):** all tools run in a Podman container on the latest LTS release of Linux, without snapshots.
+29. **English names of technical terms (24 December 2026):** texts and figures show them, because readers know the OSI layers, for example, by these names.
+30. **Common attacks (24 December 2026):** a chapter of their own, @common-attacks, with text and a diagram for each.
+31. **One risk analysis (23 December 2026):** data protection and IT security look at the same data with different questions and share one list of measures, in chapter @requirements. The work with the Standard Data Protection Model is shown there step by step.
+32. **Online shop (28 December 2026):** a design chapter of its own in part III, with a second example company.
+33. **Web proxy (28 December 2026):** it scans uploads and the outgoing traffic of the staff, with an exercise and the data protection side.
+34. **What was not checked is said openly (22 December 2026):** no lawyer reviewed the legal parts, and the YubiKey commands were only compared with the manuals.
+35. **Skippable on a first reading (23 December 2026):** the section on GPG in @cryptography and the one on using a YubiKey in @keys-and-certificates.
+36. **Glossary of a part (24 December 2026):** the PDF of a single part ends with an unnumbered glossary of its own terms.
+37. **Publication (22 December 2026):** private use first, maybe published later.
+
+Chosen while writing. The book follows them, and Ralf can still change them:
+
+38. **English name first in German** only for the seven OSI layers and the ten OWASP categories. Everywhere else, the German term leads.
+39. **Links between parts:** in the PDF of a single part, a link to another part opens the chapter on GitHub.
+
+Open:
+
+- **Long programs:** *Art of Coding* shows no more than about 15 lines at once and puts text between two blocks. Here, 22 programs, configurations and command blocks are longer, ten of them over 40 lines, the longest in @online-shop. Splitting them also needs a change in `tools/export.py`, which allows each file only one block.
+- **No shortcut:** in *Art of Coding* every topic counts, and nothing may be skipped. That contradicts point 35.
+- **File names:** in *Art of Coding* the mark beside a program shows its file. Here only the text names it.
+- **When to translate:** *Art of Coding* is translated after Ralf has read the whole English book. Here, each chapter is translated once its English version is approved, and all of them are.
+- **Licenses:** the examples of *Art of Coding* have the MIT license. `security-book-examples` has none yet. Neither book has a license for its text.
+- **Private repositories:** this repository, `security-book-examples` and the one of *Art of Coding* are private. The book links to them, so they must be public before it is published.
 
 ## 4. Tools
 
