@@ -102,6 +102,8 @@ query = "SELECT name, role FROM users WHERE name = ? AND password = ?"
 db.execute(query, (input_name, pw))
 ```
 
+Dieselbe Eingabe liefert jetzt:
+
 ```text {on="Python, SQLite"}
 safe:    []
 ```
@@ -274,7 +276,7 @@ Juice Shop ist ein absichtlich verwundbarer Webshop von OWASP mit über hundert 
 
 **Teil E: Anbieter prüfen (20 Minuten).** Stelle die sechs Fragen aus Abschnitt @if-you-do-not-write-the-program-yourself zu einer Anwendung, die du wirklich benutzt. Suche die Antworten in Dokumentation und Vertrag.
 
-**Teil F: Ein Gutschein, zwei Klicks (15 Minuten).** Speichere dieses Programm auf `admin` als `voucher.py`. Es lässt zwei Klicks im selben Augenblick ankommen, 200-mal für jede Fassung:
+**Teil F: Ein Gutschein, zwei Klicks (15 Minuten).** Speichere dieses Programm auf `admin` als `voucher.py`. Es lässt zwei Klicks im selben Augenblick ankommen, 200-mal für jede Fassung. Die drei Stücke gehören in dieselbe Datei:
 
 ```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
 import sqlite3
@@ -291,8 +293,11 @@ def wrong(db):
 
 def right(db):
     return db.execute("UPDATE vouchers SET used = 1 WHERE used = 0").rowcount == 1
+```
 
+`wrong` fragt erst und schreibt danach. `right` tut beides in einem Befehl. Die nächste Funktion legt einen frischen Gutschein an und bereitet einen Klick vor. Die Schranke (`Barrier`) lässt beide Klicks aufeinander warten:
 
+```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
 def two_clicks(redeem):
     db = sqlite3.connect("shop.db", isolation_level=None)
     db.execute("DROP TABLE IF EXISTS vouchers")
@@ -307,7 +312,11 @@ def two_clicks(redeem):
         if redeem(db):
             accepted.append("yes")
         db.close()
+```
 
+Jetzt klicken zwei Threads, und das Programm zählt, wie oft beide angenommen wurden:
+
+```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
     clicks = [threading.Thread(target=click) for _ in range(2)]
     for thread in clicks:
         thread.start()
@@ -389,4 +398,4 @@ Die zehn Risiken sind die Landkarte. Kapitel @untrusted-input geht an die Stelle
 6. OWASP Cheat Sheet Series, <https://cheatsheetseries.owasp.org>
 7. BSI: Ein Praxis-Leitfaden für den IS-Webcheck, Version 1.6, 31. Januar 2020, <https://epflicht.ulb.uni-bonn.de/download/pdf/594006>
 
-<!-- translated from 4505b92e03d66488443a119d828d143fa156a04f -->
+<!-- translated from 8ccd260ed285bb9667a1e2a2af4b5ae25dd88895 -->

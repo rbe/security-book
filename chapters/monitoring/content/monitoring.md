@@ -60,6 +60,8 @@ Some useful queries:
 # grep 'Failed password' /var/log/authlog
 ```
 
+On Windows, you ask for the number of an event:
+
 ```console {on="Windows 11"}
 PS> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-1)}
 ```

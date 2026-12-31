@@ -243,6 +243,8 @@ ikev2 "branch" active esp \
         srcid office.example.org
 ```
 
+Check the file, start the service and look at the connection:
+
 ```console {on="fw, OpenBSD 8.0, iked"}
 # iked -n
 # rcctl enable iked

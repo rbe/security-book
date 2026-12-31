@@ -102,6 +102,8 @@ query = "SELECT name, role FROM users WHERE name = ? AND password = ?"
 db.execute(query, (input_name, pw))
 ```
 
+Now the same input returns:
+
 ```text {on="Python, SQLite"}
 safe:    []
 ```
@@ -276,7 +278,7 @@ Juice Shop is a deliberately vulnerable web shop by OWASP with more than a hundr
 
 **Part E: Checking a vendor (20 minutes).** Ask the six questions from section @if-you-do-not-write-the-program-yourself about an application that you really use. Look for the answers in the documentation and the contract.
 
-**Part F: One voucher, two clicks (15 minutes).** On `admin`, save this program as `voucher.py`. It lets two clicks arrive at the same moment, 200 times for each version:
+**Part F: One voucher, two clicks (15 minutes).** On `admin`, save this program as `voucher.py`. It lets two clicks arrive at the same moment, 200 times for each version. The three pieces belong in the same file:
 
 ```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
 import sqlite3
@@ -293,8 +295,11 @@ def wrong(db):
 
 def right(db):
     return db.execute("UPDATE vouchers SET used = 1 WHERE used = 0").rowcount == 1
+```
 
+`wrong` asks first and writes afterwards. `right` does both in one command. The next function creates a fresh voucher and prepares a click. The barrier makes both clicks wait for each other:
 
+```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
 def two_clicks(redeem):
     db = sqlite3.connect("shop.db", isolation_level=None)
     db.execute("DROP TABLE IF EXISTS vouchers")
@@ -309,7 +314,11 @@ def two_clicks(redeem):
         if redeem(db):
             accepted.append("yes")
         db.close()
+```
 
+Now two threads click, and the program counts how often both were accepted:
+
+```python {on="admin, Debian 13, Python, SQLite" file="voucher.py"}
     clicks = [threading.Thread(target=click) for _ in range(2)]
     for thread in clicks:
         thread.start()

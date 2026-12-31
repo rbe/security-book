@@ -4,7 +4,9 @@ The folder becomes the repository with the code of the book. Nobody edits it by 
 the source. Each chapter gets a folder with
 - the files that the text prints in full, sorted by machine, such as setting-up-pf/fw/etc/pf.conf.
   Their code blocks name them: ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
+  A long file stands in several blocks with the same label. Its pieces are joined with an empty line.
 - commands.md with everything else in the order of the text: commands, excerpts, outputs
+At the top are README.md and the license, tools/examples-license.txt.
 """
 import re
 import sys
@@ -27,6 +29,8 @@ Please report mistakes there: a change made here is lost with the next export.
 The files are made for the lab of the book. Some are wrong on purpose, because an exercise looks for the
 mistake. Read the chapter before you use one anywhere else.
 
+The code has the [MIT license](LICENSE).
+
 | Chapter | Files |
 |---|---|
 """
@@ -45,7 +49,7 @@ def blocks(text):
 
 
 def target(folder, m):
-    """Where a file goes: the machine, then its path. "~" is the home folder."""
+    """Where a file goes: the machine, then its path. "~" is the home folder. tools/book.lua links to the same place."""
     machine = re.sub(r"[^a-z0-9]+", "-", m["on"].split(", ")[0].lower()).strip("-")
     return folder / machine / m["file"].replace("~/", "home/").lstrip("/")
 
@@ -70,7 +74,8 @@ def export(out):
             if m["file"]:
                 path = target(out / label, m)
                 if path.exists():
-                    sys.exit(f"{label}: two code blocks are the file {m['file']}")
+                    write(path, path.read_text(encoding="utf-8") + "\n" + code)
+                    continue
                 write(path, code)
                 name = path.relative_to(out / label)
                 files.append(name)
@@ -82,6 +87,7 @@ def export(out):
             listed = ", ".join(f"[`{name.name}`]({label}/{name})" for name in files)
             readme += f"| [{names[label]}]({label}/commands.md) | {listed} |\n"
     write(out / "README.md", readme)
+    write(out / "LICENSE", (ROOT / "tools/examples-license.txt").read_text(encoding="utf-8"))
 
 
 if len(sys.argv) != 2:

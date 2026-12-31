@@ -17,13 +17,12 @@ has "the checksums are right" 'k3s: OK' root "$(commands 'V=https://github.com/k
 root "$(commands 'V=https://github.com/k3s-io/k3s' | sed '1,/^sha256sum/d')"
 image docker.io/nginxinc/nginx-unprivileged:alpine
 root "$(commands 'podman save -o' | sed 1d)" 2> /dev/null
-number=0
-for name in config services rules mesh too-much pdf-strict; do  # the YAML files in the order of the chapter
-    number=$((number + 1))
-    awk -v wanted=$number '/^```yaml/ { on = (++n == wanted); next } /^```/ { on = 0 } on' \
-        "$(chapter)" > $name.yaml
-    put server /root/k3s/$name.yaml < $name.yaml
-done
+block 'secrets-encryption: true' > config.yaml
+block 'kind: Namespace' > services.yaml
+block 'name: deny-all' > rules.yaml
+block 'name: too-much' > too-much.yaml
+block 'readOnlyRootFilesystem: true' > pdf-strict.yaml
+for name in services rules too-much pdf-strict; do put server /root/k3s/$name.yaml < $name.yaml; done
 put server /etc/rancher/k3s/config.yaml < config.yaml
 has "the installation script" 'systemd: ' root "$(commands 'INSTALL_K3S_SKIP_DOWNLOAD=true' | tail -1)"
 root 'systemctl start --no-block k3s'

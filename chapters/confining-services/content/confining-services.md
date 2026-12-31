@@ -187,13 +187,19 @@ NoNewPrivileges=true
 PidsLimit=100
 PodmanArgs=--memory=512m
 # ReadOnly=true is missing: the application writes logs next to the program.
+```
 
+These are the same switches as on the command line. The rest of the file is for systemd: restart after a crash, and start with the user's other services:
+
+```text {on="web, Debian 13, Podman" file="~/.config/containers/systemd/juice.container"}
 [Service]
 Restart=on-failure
 
 [Install]
 WantedBy=default.target
 ```
+
+Then load the file and start the service:
 
 ```console {on="web, Debian 13, Podman"}
 $ systemctl --user daemon-reload

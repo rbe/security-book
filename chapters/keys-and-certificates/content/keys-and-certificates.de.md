@@ -216,7 +216,7 @@ Für zwei oder drei Dienste genügen Firewall und eine solche Liste. Laufen drei
 
 ## Der YubiKey im Betrieb {#the-yubikey-in-operation}
 
-> **Beim ersten Lesen überspringbar,** solange du kein Gerät hast. Warum ein Sicherheitsschlüssel hilft und welche Regeln im Alltag gelten, steht in Abschnitt @yubikey-keys-you-can-touch. Übungsteil E gehört dazu.
+Für diesen Abschnitt und Übungsteil E brauchst du ein Gerät. Warum ein Sicherheitsschlüssel hilft und welche Regeln im Alltag gelten, steht in Abschnitt @yubikey-keys-you-can-touch.
 
 Alle Schlüssel dieses Kapitels sind bisher Dateien, und Dateien lassen sich kopieren. Auf einem YubiKey liegen sie so, dass sie das Gerät nicht verlassen.
 
@@ -374,6 +374,8 @@ default_md       = sha256
 default_crl_days = 30
 ```
 
+Lege dann die beiden Dateien an, die sie nennt, und die erste Liste:
+
 ```console {on="web, Debian 13, OpenSSL"}
 $ touch index.txt && echo 01 > crlnumber
 $ openssl ca -config ca.cnf -gencrl -out ca.crl
@@ -475,4 +477,4 @@ Der Zugang zu deinem Labor hängt jetzt an Schlüsseln. Was über die Leitungen 
 5. Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
 6. nginx: Module ngx_http_ssl_module und ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>
 
-<!-- translated from 5b056925357ef469521cbd53d927b72f6cbb98aa -->
+<!-- translated from 6302bed0528d556988e33e55bdf6d20ab09a30b8 -->

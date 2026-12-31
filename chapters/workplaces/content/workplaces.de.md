@@ -329,6 +329,8 @@ $ dig +short TXT office.example
 $ dig +short TXT _dmarc.office.example
 ```
 
+Auf Windows geht es mit diesem Befehl:
+
 ```console {on="Windows 11"}
 PS> Resolve-DnsName -Type TXT _dmarc.office.example
 ```
@@ -579,4 +581,4 @@ Die Rechner, Laufwerke und Konten sind geordnet. Bleibt die Frage, wer an die Ge
 19. U.S. Customs and Border Protection: Border Search of Electronic Devices, abgerufen am 28. Dezember 2026, <https://cbp.gov/travel/cbp-search-authority/border-search-electronic-devices>
 20. § 87 BetrVG, <https://www.gesetze-im-internet.de/betrvg/__87.html>
 
-<!-- translated from cfeff82f896731f7d76a4b79daa9ea186508fda5 -->
+<!-- translated from 1b99bf7e2ef9ea28a1e1a382ca6a5050139da085 -->

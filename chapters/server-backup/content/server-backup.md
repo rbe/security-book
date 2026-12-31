@@ -229,6 +229,8 @@ BACKUP_DIR=/srv/offsite
 ARGS="--append-only --private-repos --htpasswd-file /etc/restic-rest-server/users.htpasswd --tls --tls-cert /etc/restic-rest-server/offsite.crt --tls-key /etc/restic-rest-server/offsite.key"
 ```
 
+Switch the service on and check that it is listening:
+
 ```console {on="offsite, Debian 13, restic"}
 offsite# systemctl enable restic-rest-server
 offsite# systemctl restart restic-rest-server
@@ -312,6 +314,11 @@ ID        Time                 Host    Tags    Size
 df6474d4  2026-12-24 09:04:05  vault  web     976.562 KiB
 91a31b8c  2026-12-24 09:04:10  vault  web     976.562 KiB
 45872658  2026-12-24 09:04:14  vault  web     781.250 KiB
+```
+
+The latest version is smaller than the others. `restic diff` shows what has changed (`M`) and what is missing (`-`), and `restic find` in which version the missing file still exists:
+
+```console {on="vault, Debian 13, restic"}
 vault# restic diff 91a31b8c 45872658
 M    /srv/image/web/projects/north/plan1.txt
 M    /srv/image/web/projects/north/plan2.txt

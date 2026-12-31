@@ -216,7 +216,7 @@ For two or three services, a firewall and such a list are enough. If thirty are 
 
 ## The YubiKey in operation
 
-> **You can skip this on a first reading,** as long as you have no device. Why a security key helps, and which rules apply in everyday life, is in section @yubikey-keys-you-can-touch. Part E of the exercise belongs to it.
+This section and part E of the exercise need a device. Why a security key helps, and which rules apply in everyday life, is in section @yubikey-keys-you-can-touch.
 
 So far, all keys in this chapter are files, and files can be copied. On a YubiKey they are stored in such a way that they do not leave the device.
 
@@ -373,6 +373,8 @@ private_key      = ca.key
 default_md       = sha256
 default_crl_days = 30
 ```
+
+Then create the two files that it names, and the first list:
 
 ```console {on="web, Debian 13, OpenSSL"}
 $ touch index.txt && echo 01 > crlnumber

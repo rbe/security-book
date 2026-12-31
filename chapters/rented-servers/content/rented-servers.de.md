@@ -55,7 +55,7 @@ Für die Matrix ist der Anbieter eine eigene Zone mit niedrigem Vertrauen. Der g
 
 ## Geboren gehärtet: cloud-init {#born-hardened-cloud-init}
 
-Zwischen dem ersten Start und deinem ersten Handgriff steht der Server ungeschützt im Netz. Die Lücke schließt **cloud-init**: Fast alle Anbieter geben dem Server beim Bestellen eine Textdatei mit, die *user data*, und das Programm arbeitet sie beim ersten Start ab.
+Zwischen dem ersten Start und deinem ersten Handgriff steht der Server ungeschützt im Netz. Die Lücke schließt **cloud-init**: Fast alle Anbieter geben dem Server beim Bestellen eine Textdatei mit, die *user data*, und das Programm arbeitet sie beim ersten Start ab. Hier ist eine in vier Stücken, die in dieselbe Datei gehören:
 
 ```yaml {on="cloud-init" file="user-data"}
 #cloud-config
@@ -73,11 +73,20 @@ users:
     sudo: "ALL=(ALL) NOPASSWD:ALL"
     ssh_authorized_keys:
       - ssh-ed25519 AAAA…YOUR-KEY… jonas@admin
+```
 
+Nach den Updates und dem Konto schreibt die Datei zwei andere. Die erste sperrt die Anmeldung als `root` über SSH:
+
+```yaml {on="cloud-init" file="user-data"}
 write_files:
   - path: /etc/ssh/sshd_config.d/10-rental.conf
     content: |
       PermitRootLogin no
+```
+
+Die zweite ist die Host-Firewall. Von außen kommen nur SSH und Ping herein:
+
+```yaml {on="cloud-init" file="user-data"}
   - path: /etc/nftables.conf
     permissions: "0755"
     content: |
@@ -92,6 +101,11 @@ write_files:
           icmpv6 type { echo-request, nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
           tcp dport 22 accept
         }
+```
+
+Nach außen ist nur die Adresse des Metadatendienstes gesperrt, außer für `root`. Der letzte Abschnitt, `runcmd`, setzt alles in Kraft:
+
+```yaml {on="cloud-init" file="user-data"}
         chain output {
           type filter hook output priority filter; policy accept;
           ip daddr 169.254.169.254 meta skuid != 0 counter reject
@@ -151,6 +165,8 @@ Im Labor spielt Proxmox den Anbieter. Die Datei liegt statt im Metadatendienst i
 # qm clone 900 240 --name rental --full
 # qm start 240
 ```
+
+Die übrigen Befehle laufen auf der neuen Maschine:
 
 ```console {on="rental, Debian 13"}
 rental# apt update && apt install cloud-init
@@ -242,4 +258,4 @@ Ob im eigenen Schrank oder gemietet: Ein Klick, ein Defekt oder ein Erpresser ka
 5. AWS: Defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities, <https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/>
 6. AWS: Instance-Metadaten-Services für den Zugriff auf Instance-Metadaten verwenden, <https://docs.aws.amazon.com/de_de/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html>
 
-<!-- translated from 730fe13bd82ddb56dfd7bf7384c36c16ebfb7031 -->
+<!-- translated from a7b0b9006ae89837e0100f9f2ec9e27d583e2f34 -->

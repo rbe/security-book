@@ -181,7 +181,7 @@ This copy is your way back. It always contains the last ruleset that you *know* 
 
 ### Step 3: Write the ruleset
 
-Replace the content of `/etc/pf.conf`:
+Replace the content of `/etc/pf.conf` with the following three pieces. The first one contains names, tables and options:
 
 ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # /etc/pf.conf on fw
@@ -199,7 +199,11 @@ table <blocked> persist
 # --- Options ---
 set block-policy drop
 set skip on lo
+```
 
+**`set skip on lo`** exempts the loopback interface. There the firewall talks only to itself. Next come the basic rule, the two blocks and the ways to the firewall itself:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # --- Basic rule: block and log everything ---
 block log all
 
@@ -210,7 +214,14 @@ block in log quick from <blocked>
 # --- To the firewall ---
 pass in on $lan inet proto tcp from $lan:network to ($lan) port 22        # (1)
 pass in inet proto icmp to self icmp-type echoreq                         # (2)
+```
 
+- **`block log all`** is default deny. The `log` records what was blocked. You work with that in chapter @running-pf.
+- **`antispoof`** blocks packets with a forged sender. **Spoofing** is, for example, when a packet with a LAN address arrives at the interface to the guest network. This packet cannot be genuine.
+
+Last come the ways between the networks:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # --- LAN to DMZ ---
 pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 } # (3, 4)
 
@@ -221,15 +232,12 @@ pass in on $guest inet proto tcp from $guest:network to $web port 3000    # (5)
 pass out inet
 ```
 
-Fifteen lines without the comments, and each of them can be traced back to the plan. Some explanations:
+Fifteen lines without the comments, and each of them can be traced back to the plan. Two more explanations:
 
-- **`set skip on lo`** exempts the loopback interface. There the firewall talks only to itself.
-- **`block log all`** is default deny. The `log` records what was blocked. You work with that in chapter @running-pf.
-- **`antispoof`** blocks packets with a forged sender. **Spoofing** is, for example, when a packet with a LAN address arrives at the interface to the guest network. This packet cannot be genuine.
 - **IPv6** is blocked completely because all `pass` rules contain `inet`. This is the explicit decision from the plan.
 - **`pass out inet`** also permits all outgoing connections of the firewall itself. In the lab, that is fine. In a real network, you should limit this as well.
 
-> **The same with nftables: the whole ruleset.**
+> **The same with nftables: the whole ruleset.** The file begins with the names and the table:
 >
 > ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 > #!/usr/sbin/nft -f
@@ -242,7 +250,11 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 >
 > table inet fw {
 >   set blocked { type ipv4_addr; flags interval; }
+> ```
 >
+> The brace of the table stays open until the end of the file. The first chain looks at everything that arrives:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- Forged senders and blocklist ---
 >   chain arrival {
 >     type filter hook prerouting priority raw; policy accept;
@@ -250,7 +262,11 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 >     fib saddr . iif oif missing drop
 >     ip saddr @blocked drop
 >   }
+> ```
 >
+> `fib saddr . iif oif missing` is the counterpart to `antispoof`: if the way back to the sender does not lead through the same interface, the packet is forged. The second chain is for traffic *to* the firewall:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- To the firewall ---
 >   chain input {
 >     type filter hook input priority filter; policy drop;
@@ -262,7 +278,11 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 >     icmp type echo-request accept
 >     limit rate 5/minute log prefix "blocked: "
 >   }
+> ```
 >
+> The third one is for traffic *through* it:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- Between the networks ---
 >   chain forward {
 >     type filter hook forward priority filter; policy drop;
@@ -276,7 +296,7 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 > }
 > ```
 >
-> pf has *one* list for everything. Here, traffic *to* the firewall and traffic *through* it are two chains, and a packet passes only one of the two. `fib saddr . iif oif missing` is the counterpart to `antispoof`: if the way back to the sender does not lead through the same interface, the packet is forged. You switch on forwarding with `net.ipv4.ip_forward=1` in `/etc/sysctl.d/fw.conf`.
+> pf has *one* list for everything. Here, traffic *to* the firewall and traffic *through* it are two chains, and a packet passes only one of the two. You switch on forwarding with `net.ipv4.ip_forward=1` in `/etc/sysctl.d/fw.conf`.
 
 Compare rule 1 with this more convenient version:
 

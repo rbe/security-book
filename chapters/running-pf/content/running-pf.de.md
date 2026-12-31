@@ -215,6 +215,8 @@ Makros aus der Hauptdatei gelten in einem Anker mit eigener Datei nicht, du muss
 > add rule inet fw guestnet ip daddr 10.10.30.10 tcp dport 443 accept
 > ```
 >
+> Erst prüfen, dann laden:
+>
 > ```console {on="Debian 13, nftables"}
 > # nft -c -f /etc/nftables.guestnet && nft -f /etc/nftables.guestnet
 > ```
@@ -252,11 +254,13 @@ Für mehr als einen Schritt zurück brauchst du eine Versionsverwaltung (version
 # cp /etc/pf.conf . && git add pf.conf && git commit -m "State after chapter @setting-up-pf"
 ```
 
-Im Labor hat `fw` kein Internet, `pkg_add` scheitert dort also. Führe das Verzeichnis dann auf `admin`, wo `git` aus der Vorlage schon vorhanden ist. Stelle die Datei auf `fw` für dein Konto bereit, hier `jonas`, und hole sie von `admin` aus ab:
+Im Labor hat `fw` kein Internet, `pkg_add` scheitert dort also. Führe das Verzeichnis dann auf `admin`, wo `git` aus der Vorlage schon vorhanden ist. Stelle die Datei auf `fw` für dein Konto bereit, hier `jonas`:
 
 ```console {on="fw, OpenBSD 8.0"}
 # install -o jonas -m 600 /etc/pf.conf /home/jonas/
 ```
+
+Auf `admin` holst du sie dann ab:
 
 ```console {on="admin, Debian 13"}
 $ scp jonas@10.10.10.1:pf.conf .
@@ -378,7 +382,7 @@ Wer mehrere Macs verwaltet, nimmt besser eine Geräteverwaltung (mobile device m
 
 ## Übung: Drei Fehler
 
-Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor.
+Ein Praktikant hat das Regelwerk „verbessert“. Seitdem häufen sich die Klagen. Lade diese Fassung mit Rettungsleine auf `fw`. Die Adressen gehören zum Labor. Beide Stücke sind eine Datei:
 
 ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf.three-mistakes"}
 lan   = "vio0"
@@ -390,7 +394,11 @@ table <blocked> persist { 10.10.20.0/24 }
 
 set block-policy drop
 set skip on lo
+```
 
+Nach diesen Einstellungen kommen die Regeln:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf.three-mistakes"}
 block log all
 antispoof log quick for { $lan $guest $dmz }
 block in log quick from <blocked>
@@ -479,4 +487,4 @@ Damit steht die Firewall: Du kannst ein Netz erfassen, planen, schützen und bet
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
 
-<!-- translated from f556c37d1aca1241ba11e248d9d919dd62159d8a -->
+<!-- translated from 3c5ebd9d0dd17b5a12b0233731b87350460305ab -->

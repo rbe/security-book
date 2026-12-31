@@ -38,7 +38,7 @@ the provider's and one nobody can name.
   a `map` of allowed names in nginx decides who may. Table with the six tested results. What the
   list does not solve: a stolen key, the confused deputy, the person behind the service.
 - The YubiKey in operation
-  Marked as skippable without a device.
+  Says that the section and part E of the exercise need a device.
   - One device, several functions
     The applications and their factory PINs.
   - SSH with a security key

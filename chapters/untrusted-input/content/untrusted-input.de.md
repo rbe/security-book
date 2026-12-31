@@ -73,6 +73,8 @@ subprocess.run(f"wc -c {name}", shell=True)
 subprocess.run(["wc", "-c", "--", name])
 ```
 
+Die Ausgabe der beiden Aufrufe:
+
 ```text {on="Python"}
 wrong:   10 plan.txt
          Hello from a stranger
@@ -410,7 +412,7 @@ Du startest eine kleine Testseite, der jeder Schutz fehlt, und schaltest einen n
 
 > Die Testseite ist absichtlich unsicher. Sie läuft nur im Labor und nur für diese Übung.
 
-**Teil A: Vorbereiten (20 Minuten).** Speichere das Programm auf `admin` als `testpage.py`. Jedes Wort beim Start schaltet einen Schutz ein:
+**Teil A: Vorbereiten (20 Minuten).** Speichere das Programm auf `admin` als `testpage.py`. Jedes Wort beim Start schaltet einen Schutz ein. Die Stücke gehören untereinander in dieselbe Datei:
 
 ```python {on="admin, Debian 13, Python" file="testpage.py"}
 # testpage.py: small page without protection. For the lab only!
@@ -423,7 +425,11 @@ from urllib.parse import parse_qs
 
 on = set(sys.argv[1:])
 sessions, comments, approvals = set(), [], []
+```
 
+Sitzungen, Kommentare und Freigaben liegen nur im Speicher und sind nach einem Neustart weg. Die ersten beiden Funktionen der Seite schicken eine Antwort und prüfen, ob jemand angemeldet ist:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
 class Page(BaseHTTPRequestHandler):
     def reply(self, status, text, *headers):
         self.send_response(status)
@@ -438,7 +444,11 @@ class Page(BaseHTTPRequestHandler):
     def logged_in(self):
         cookie = SimpleCookie(self.headers.get("Cookie", "")).get("session")
         return cookie is not None and cookie.value in sessions
+```
 
+Auf die Freigabe hat es die fremde Seite abgesehen. Mit dem Wort `origin` prüft das Programm, von welcher Seite die Anfrage kommt:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
     def approve(self):
         origin = self.headers.get("Origin")
         if not self.logged_in():
@@ -447,7 +457,11 @@ class Page(BaseHTTPRequestHandler):
             return self.reply(403, "Foreign origin")
         approvals.append(origin)
         self.reply(200, f"Approved. So far: {len(approvals)}")
+```
 
+Es folgen die Adressen, die der Browser abruft. Die Anmeldung setzt das Cookie, mit oder ohne seinen Schutz. Ohne das Wort `post` reicht für eine Freigabe schon ein Link:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
     def do_GET(self):
         if self.path == "/login":
             sessions.add(number := secrets.token_urlsafe(32))
@@ -459,6 +473,11 @@ class Page(BaseHTTPRequestHandler):
             return self.reply(405, "Only with POST") if "post" in on else self.approve()
         if self.path != "/":
             return self.reply(404, "Not found")
+```
+
+Die Seite selbst zeigt die Kommentare. Die erste Zeile entscheidet, ob sie maskiert werden:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
         show = html.escape if "escape" in on else str
         text = (
             "<!DOCTYPE html><title>Test page</title>"
@@ -468,7 +487,11 @@ class Page(BaseHTTPRequestHandler):
             "<form method='post' action='/comment'><input name='text' size='70'>"
             "<button>Send</button></form>")
         self.reply(200, text + "".join(f"<p>{show(c)}</p>" for c in comments))
+```
 
+Zuletzt nimmt das Programm an, was die Formulare schicken, und startet den Server:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode()
         if self.path == "/approve":
@@ -488,7 +511,7 @@ $ podman stop juice
 $ python3 testpage.py
 ```
 
-Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `stranger.html` und starte dort einen kleinen Webserver:
+Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `stranger.html`:
 
 ```html {on="office, Debian 13" file="stranger.html"}
 <!DOCTYPE html>
@@ -498,6 +521,8 @@ Jetzt die fremde Seite. Speichere sie auf `office` in einem leeren Ordner als `s
 </form>
 <a href="http://10.10.30.10:3000/approve">Learn more</a>
 ```
+
+Starte dann den Server im selben Ordner:
 
 ```console {on="office, Debian 13"}
 $ python3 -m http.server 8000
@@ -613,4 +638,4 @@ Alles in diesem Kapitel setzt voraus, dass jemand die Anwendung ändern kann. Of
 
 Die Zuordnung zu den Kategorien folgt den Listen in OWASP Top 10:2025, <https://top10.owasp.org/2025/>.
 
-<!-- translated from 52c0f5cb4fabb43ba16e23f8b7999d08cdd198b5 -->
+<!-- translated from a9ec90615c2f22f8b62488dbbe6417316016b6e6 -->

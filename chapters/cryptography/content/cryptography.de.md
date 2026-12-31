@@ -170,8 +170,6 @@ Beim eigenen Router oder Netzwerkspeicher wirst du der dritten Zeile oft begegne
 
 ## GPG: Dateien und E-Mails schützen {#gpg-protecting-files-and-email}
 
-> **Beim ersten Lesen überspringbar.** Kein späteres Kapitel baut auf diesem Abschnitt auf. Komm zurück, wenn du Dateien oder E-Mails verschlüsseln oder signieren willst. Übungsteil C und Kontrollfrage 4 gehören dazu.
-
 TLS schützt Daten *unterwegs*. Kommt eine Datei an, liegt sie wieder offen da. Soll der Schutz an der Datei selbst haften, brauchst du ein anderes Werkzeug. Das bekannteste ist **GPG** (GNU Privacy Guard, auch GnuPG), die freie Umsetzung des Standards **OpenPGP**.
 
 GPG kann beides, was du aus Abschnitt @the-building-blocks kennst: verschlüsseln und signieren. In der Praxis begegnen dir diese Aufgaben:
@@ -400,4 +398,4 @@ Phishing-Seite, Angreifer in der Mitte, durchprobierte Passwörter: In diesem Ka
 4. Yubico: YubiKey Technical Manual, Firmware Overview, <https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html>
 5. OWASP: Password Storage Cheat Sheet, <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
 
-<!-- translated from a722ea00942305ddc83fc034455835b825527653 -->
+<!-- translated from cdb7b672c5a1db9810379181c39ce509002ee373 -->

@@ -329,6 +329,8 @@ $ dig +short TXT office.example
 $ dig +short TXT _dmarc.office.example
 ```
 
+On Windows, this command does it:
+
 ```console {on="Windows 11"}
 PS> Resolve-DnsName -Type TXT _dmarc.office.example
 ```

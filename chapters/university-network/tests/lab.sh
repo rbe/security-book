@@ -30,7 +30,7 @@ echo "--- The rule set"
 fw pfctl -q -e
 block 'instrument = "10.20.130.10"' | put fw /etc/pf.institute.physics
 echo 'pass out inet proto tcp from any to 10.20.140.10 port 22' | put fw /etc/pf.institute.informatics
-block '# --- Macros (excerpt) ---' > campus.conf
+for piece in '# --- Macros (excerpt) ---' 'table <core>' '# --- Stage 1' '# --- Stage 2'; do block "$piece"; done > campus.conf
 rules "the rule set as printed" < campus.conf
 while IFS='|' read -r zone flat zoned; do
     for number in 22 443 5432; do

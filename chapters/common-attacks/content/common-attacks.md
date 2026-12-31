@@ -237,6 +237,8 @@ strcpy(note, "admin");               /* a text that a stranger has typed in */
 printf("role: %s\n", role);          /* wrong: the old address */
 ```
 
+Built and started, it prints:
+
 ```console {on="Debian 13, GCC"}
 $ ./role
 role: admin

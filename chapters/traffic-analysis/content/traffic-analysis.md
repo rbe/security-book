@@ -129,6 +129,8 @@ The port `38682` on the side of the client is chosen at random and different for
 $ curl http://10.10.30.10:8080/
 ```
 
+The capture on `web` shows two packets:
+
 ```text {on="web, Debian 13"}
 15:03:23.070440 IP 10.10.10.10.54210 > 10.10.30.10.8080: Flags [S], seq 1628658832, length 0
 15:03:23.070504 IP 10.10.30.10.8080 > 10.10.10.10.54210: Flags [R.], seq 0, ack 1628658833, length 0

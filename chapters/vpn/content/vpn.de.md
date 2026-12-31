@@ -243,6 +243,8 @@ ikev2 "branch" active esp \
         srcid office.example.org
 ```
 
+Prüfe die Datei, starte den Dienst und sieh dir die Verbindung an:
+
 ```console {on="fw, OpenBSD 8.0, iked"}
 # iked -n
 # rcctl enable iked
@@ -420,4 +422,4 @@ Der Weg von draußen ist gesichert. Kapitel @university-network setzt Zonen, pf,
 4. WireGuard: Quick Start, <https://www.wireguard.com/quickstart/>
 5. WireGuard: Installation, <https://www.wireguard.com/install/>
 
-<!-- translated from d62ae0a145f3f8cdd1a536979eab35278d01c8f4 -->
+<!-- translated from 4a190bd0c01300d4590a6a95fd02ec2c04f85196 -->

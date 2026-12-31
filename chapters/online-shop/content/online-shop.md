@@ -120,7 +120,7 @@ Both rules only allow the way. The client certificate checks who is speaking at 
 
 ## The model
 
-The following program is the customer registry in miniature. It shows the places that matter and does not replace a finished product: the payment service is a file, accounting is a second one, and the counters are empty after a restart.
+The following program is the customer registry in miniature. It shows the places that matter and does not replace a finished product: the payment service is a file, accounting is a second one, and the counters are empty after a restart. It begins with the rights, the prices and the upper limits:
 
 ```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 """Customer registry: answers questions, never hands out a whole customer."""
@@ -129,7 +129,11 @@ import csv, datetime, http.server, json, secrets, sqlite3, ssl, sys, time
 RIGHTS = {"shop": {"adult", "order"}, "shipping": {"label"}}
 PRICES = {"wine-0815": 1290, "glass-2": 890}   # cents, kept here and not in the shop
 PER_CUSTOMER, PER_CALLER = 5, 30               # questions per hour
+```
 
+`RIGHTS` assigns its questions to every name from the certificate. What is not in the list is denied and logged. The database comes next:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 db = sqlite3.connect("registry.db")
 db.executescript("""
 pragma secure_delete = on;
@@ -137,7 +141,13 @@ create table if not exists customer(
     nr integer primary key autoincrement, name, address, born);
 create table if not exists id(value primary key, nr, system);
 create table if not exists sale(payment primary key, nr, item, amount, day);""")
+```
 
+`secure_delete` overwrites what has been deleted. Otherwise SQLite only takes the entry out of the directory, and the name is still in the file. In the test, a simple text search found it. Debian's version of SQLite overwrites by default, others do not.
+
+Two functions create and delete a customer. Every system gets its own random identifier:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def add(name, address, born):
     nr = db.execute("insert into customer(name, address, born) values(?,?,?)",
                     (name, address, born)).lastrowid
@@ -151,7 +161,11 @@ def forget(shop_id):
     db.execute("delete from customer where nr=?", (nr,))
     db.execute("delete from id where nr=?", (nr,))
     db.execute("update sale set nr=null where nr=?", (nr,))
+```
 
+When a customer is deleted, the sale stays for accounting, but without the number of the customer. The next function looks up who is behind an identifier, and the first question uses the result:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def find(system, value):
     row = db.execute("select nr from id where system=? and value=?",
                      (system, str(value))).fetchone()
@@ -161,7 +175,13 @@ def adult(nr, _):
     row = db.execute("select born from customer where nr=?", (nr,)).fetchone()
     today = datetime.date.today()
     return {"ok": bool(row) and row[0] <= f"{today.year - 18}{today:-%m-%d}"}
+```
 
+`find` looks for an identifier only among those of the *caller*. Shipping cannot do anything with the identifier from the shop. `adult` answers yes or no and does not reveal the date of birth.
+
+Reporting an order takes the most work, because the registry does not believe the shop. It compares the price and asks the payment service itself:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def order(nr, q):
     item, payment = q.get("item"), q.get("payment")
     with open("paid.csv") as f:                # stands for asking the payment service
@@ -177,13 +197,21 @@ def order(nr, q):
     with open("invoices.csv", "a") as f:       # stands for the accounting system
         csv.writer(f).writerow([*who, item, PRICES[item], datetime.date.today()])
     return {"ok": True}
+```
 
+The payment is the key of the table `sale`, so the same payment counts only once. The third question is the one from shipping. After it, a list says which function answers which question:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def label(nr, _):
     row = db.execute("select name, address from customer where nr=?", (nr,)).fetchone()
     return {"to": row}
 
 QUESTIONS = {"adult": adult, "order": order, "label": label}
+```
 
+A counter limits how many questions are allowed in an hour:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 seen = {}
 def too_many(key, limit):
     now = time.time()
@@ -192,7 +220,11 @@ def too_many(key, limit):
         return True
     seen[key].append(now)
     return False
+```
 
+What is left is the part that talks to the network. It takes the name of the caller from the client certificate, not from the request:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 class Handler(http.server.BaseHTTPRequestHandler):
     timeout = 5
     def reply(self, code, data):
@@ -206,6 +238,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if question not in RIGHTS.get(caller, ()):
             print("DENIED", caller, question, flush=True)
             return self.reply(403, {})
+```
+
+Only a caller with the right to this question gets here. Now the program reads the request, at most 1000 bytes, and counts:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
         size = min(int(self.headers.get("Content-Length", 0)), 1000)
         q = json.loads(self.rfile.read(size))
         if (too_many(caller, PER_CALLER)
@@ -217,7 +254,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.reply(200, answer)
     def log_message(self, *args):
         pass
+```
 
+`too_many` counts twice: per customer and per caller. The exercise shows why both are necessary.
+
+The end is the start of the program. With words on the command line, it creates or deletes a customer. Without them, it answers questions, and only over TLS with a client certificate:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 if __name__ == "__main__":
     if len(sys.argv) > 1:                      # add NAME ADDRESS BORN | forget SHOP_ID
         with db:
@@ -231,13 +274,6 @@ if __name__ == "__main__":
                                     do_handshake_on_connect=False)
     server.serve_forever()
 ```
-
-Four places are worth a second look:
-
-- `RIGHTS` assigns its questions to every name from the certificate. What is not in the list is denied and logged.
-- `find` looks for an identifier only among those of the *caller*. Shipping cannot do anything with the identifier from the shop.
-- `too_many` counts twice: per customer and per caller. The exercise shows why both are necessary.
-- `secure_delete` overwrites what has been deleted. Otherwise SQLite only takes the entry out of the directory, and the name is still in the file. In the test, a simple text search found it. Debian's version of SQLite overwrites by default, others do not.
 
 ## What even this does not solve
 

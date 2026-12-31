@@ -11,6 +11,8 @@ START = {"en": ("Learning goal", "Prerequisites"), "de": ("Lernziel", "Vorausset
 ENDING = {"en": ["## Exercise", "## Summary", "### Review questions", "### New terms", "### What comes next", "## Sources {-}"],
           "de": ["## Übung", "## Zusammenfassung", "### Kontrollfragen", "### Neue Begriffe", "### Ausblick", "## Quellen {-}"]}
 OPTIONAL = 3
+# Lines of a code block. The rule is "about 15"
+LONGEST = 16
 # A test is named after the machine it runs on. Everything else in tests/ is a helper that a test uses.
 MACHINES = {"debian.sh", "lab.sh", "windows.ps1", "macos.sh"}
 
@@ -133,6 +135,19 @@ def check_code_labels(label, text):
             problems.append(f"{label}: a code block has no label {{on=\"MACHINE, SYSTEM\"}}: {block.splitlines()[1][:60]}")
 
 
+def check_code_length(label, text):
+    """Nobody reads a page of code in one go: a long file is cut into pieces, with an explanation before each one."""
+    for block, _, on in code_blocks(text):
+        if on and block.count("\n") - 1 > LONGEST:
+            problems.append(f"{label}: a code block is longer than {LONGEST} lines, cut it into pieces with the same label: "
+                            f"{block.splitlines()[1][:60]}")
+    found = list(re.finditer(r"^(?:> | +)?```(\w.*)\n(.*)\n(?:.*\n)*?(?:> | +)?```$", text, re.M))
+    for first, second in zip(found, found[1:]):
+        # Two blocks may follow each other only if they are the same kind of code for the same place
+        if first[1] != second[1] and not text[first.end():second.start()].strip("> \n"):
+            problems.append(f"{label}: no text between a code block and the next one: {second[2][:60]}")
+
+
 def check_translation(label, english, german):
     """Same sections, code and citations. Only blocks marked as "text" may be translated."""
     if [section_label(name) for name in sections(english, "en")] != [section_label(name) for name in sections(german, "de")]:
@@ -239,6 +254,7 @@ if not problems:
                 check_shape(f"{name} ({language})", text, language)
                 check_sources(f"{name} ({language})", text, language)
                 check_code_labels(f"{name} ({language})", text)
+                check_code_length(f"{name} ({language})", text)
         if name == "glossary":
             continue
         check_prompt(name, texts["en"])

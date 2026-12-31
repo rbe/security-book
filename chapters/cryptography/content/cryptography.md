@@ -172,8 +172,6 @@ With your own router or network storage, you will often meet the third line. Tak
 
 ## GPG: protecting files and email
 
-> **You can skip this on a first reading.** No later chapter builds on this section. Come back when you want to encrypt or sign files or mail. Part C of the exercise and review question 4 belong to it.
-
 TLS protects data *on the way*. When a file arrives, it lies there in the open again. If the protection is to stick to the file itself, you need another tool. The best known is **GPG** (GNU Privacy Guard, also GnuPG), the free implementation of the standard **OpenPGP**.
 
 GPG can do both things that you know from section @the-building-blocks: encrypt and sign. In practice you meet these tasks:

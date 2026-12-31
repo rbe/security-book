@@ -27,7 +27,8 @@ second example company and appears only here.
 - In the network
   Who starts the connection, sorted by urgency. One exception rule in pf and nftables.
 - The model
-  `registry.py` from `scripts/` printed whole.
+  All of `registry.py` from `scripts/`, in ten pieces. Between them, the four places that matter:
+  the rights, `secure_delete`, `find` and `too_many`.
 - What even this does not solve
   A hijacked shop may still ask. The limit can be abused. The registry is the best target.
 - What the law demands of the design
