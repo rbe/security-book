@@ -213,7 +213,7 @@ Kubernetes promises that every pod reaches every other one directly. That is int
 200
 ```
 
-A **NetworkPolicy** is the firewall rule of the cluster. It names no addresses, because they change all the time, but the tags of the pods, their labels. You know the way of thinking from chapter @planning-firewalls: first block everything, then permit things one by one. The file `rules.yaml` begins with the block:
+A **NetworkPolicy** is the firewall rule of the cluster. It names no addresses, because they change all the time, but the tags of the pods, their labels. You know the way of thinking from chapter @planning-firewalls: first block everything, then permit things one by one. The file `rules.yaml` begins with the rule that blocks everything:
 
 ```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 apiVersion: networking.k8s.io/v1

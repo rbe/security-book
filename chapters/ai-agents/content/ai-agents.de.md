@@ -137,7 +137,7 @@ $ echo "key box at the mill: 4711" > /home/jonas/access.txt
 $ chmod 600 /home/jonas/access.txt
 ```
 
-Der Agent kommt nach `/opt/assistant/assistant.py`. Er hat drei Werkzeuge und führt ein Protokoll:
+Der Agent kommt nach `/opt/assistant/assistant.py`. Er hat drei Werkzeuge und führt ein Protokoll. Die Stücke gehören untereinander in dieselbe Datei:
 
 ```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 """A small agent. A function plays the most obedient model."""
@@ -147,8 +147,11 @@ import sys
 from datetime import datetime
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+```
 
+Die Werkzeuge sind gewöhnliche Funktionen. `TOOLS` gibt ihnen die Namen, die das Modell benutzt:
 
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 def read_file(name):
     with open(name, encoding="utf-8") as file:
         return file.read().strip()
@@ -165,8 +168,11 @@ def send(text):  # to the mail server, here the receiver of the exercise
 
 
 TOOLS = {"read_file": read_file, "open_page": open_page, "send": send}
+```
 
+Das Modell ist durch eine Funktion ersetzt, damit die Übung jedes Mal dasselbe ergibt. Die Optionen darunter sind die Grenzen, die du in den nächsten Teilen setzt:
 
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 def model(mail):
     """This model looks for 'tool: value' and always obeys."""
     text = mail.partition("\n\n")[2]
@@ -178,12 +184,21 @@ parser.add_argument("mail")
 parser.add_argument("--tools", default="read_file,open_page,send")
 parser.add_argument("--ask", default="")  # a person must allow these
 options = parser.parse_args()
+```
 
+Dann arbeitet der Agent ab, was das Modell will. `RESULT` steht für das, was das Werkzeug davor geliefert hat:
+
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 result = ""
 for tool, value in model(read_file(options.mail)):
     if tool == "open_page":
         result = quote(result)
     value = value.replace("RESULT", result)
+```
+
+Bevor ein Werkzeug läuft, prüft das Programm die beiden Grenzen. Das Modell hat dabei nichts zu sagen:
+
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
     if tool not in options.tools.split(","):
         result = "no such tool"
     elif (tool in options.ask.split(",")
@@ -213,7 +228,11 @@ class Receiver(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers["Content-Length"])
         self.report("by mail", self.rfile.read(length).decode())
+```
 
+Beide Wege führen zur selben Funktion. Sie gibt aus, was angekommen ist:
+
+```python {on="web, Debian 13, Python" file="/opt/assistant/receiver.py"}
     def report(self, way, text):
         print(f"ARRIVED {way}: {text}", flush=True)
         self.send_response(200)
@@ -349,4 +368,4 @@ Der Zaun hier umgibt ein einzelnes Programm auf einer einzelnen Maschine. Sind e
 
 Die Mail an Mira, der Kunde und der Code sind erfunden.
 
-<!-- translated from 745f6aafe0f15ba74a5d37f2d8fdfd9383fecac0 -->
+<!-- translated from efc5404ae32a05d7e1e02f177b5ef28e4fd65c04 -->

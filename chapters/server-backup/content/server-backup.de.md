@@ -229,6 +229,8 @@ BACKUP_DIR=/srv/offsite
 ARGS="--append-only --private-repos --htpasswd-file /etc/restic-rest-server/users.htpasswd --tls --tls-cert /etc/restic-rest-server/offsite.crt --tls-key /etc/restic-rest-server/offsite.key"
 ```
 
+Schalte den Dienst ein und prüfe, ob er lauscht:
+
 ```console {on="offsite, Debian 13, restic"}
 offsite# systemctl enable restic-rest-server
 offsite# systemctl restart restic-rest-server
@@ -312,6 +314,11 @@ ID        Time                 Host    Tags    Size
 df6474d4  2026-12-24 09:04:05  vault  web     976.562 KiB
 91a31b8c  2026-12-24 09:04:10  vault  web     976.562 KiB
 45872658  2026-12-24 09:04:14  vault  web     781.250 KiB
+```
+
+Die neueste Version ist kleiner als die anderen. `restic diff` zeigt, was sich geändert hat (`M`) und was fehlt (`-`), und `restic find`, in welcher Version die fehlende Datei noch steckt:
+
+```console {on="vault, Debian 13, restic"}
 vault# restic diff 91a31b8c 45872658
 M    /srv/image/web/projects/north/plan1.txt
 M    /srv/image/web/projects/north/plan2.txt
@@ -479,4 +486,4 @@ Die Sicherung schreibt jetzt jede Nacht auf, ob sie gelungen ist. Noch liest das
 3. restic: Handbuch, Version 0.18.0, Removing backup snapshots, Abschnitt „Security considerations in append-only mode“, <https://github.com/restic/restic/blob/v0.18.0/doc/060_forget.rst>
 4. Proxmox VE: Handbuchseite vzdump(1), Version 9.3, <https://pve.proxmox.com/pve-docs/vzdump.1.html>
 
-<!-- translated from 4bca01fc923585140ab9bd54bf6b92433e7f0f8b -->
+<!-- translated from 0e5972a72c23bcecaa9e61f224be7ff48b8b27c2 -->

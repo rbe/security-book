@@ -120,7 +120,7 @@ Beide Regeln erlauben nur den Weg. Wer am anderen Ende spricht, prüft das Clien
 
 ## Das Modell {#the-model}
 
-Das folgende Programm ist die Kundenkartei in klein. Es zeigt die Stellen, auf die es ankommt, und ersetzt kein fertiges Produkt: Der Zahlungsdienst ist eine Datei, die Buchhaltung eine zweite, und die Zähler sind nach einem Neustart leer.
+Das folgende Programm ist die Kundenkartei in klein. Es zeigt die Stellen, auf die es ankommt, und ersetzt kein fertiges Produkt: Der Zahlungsdienst ist eine Datei, die Buchhaltung eine zweite, und die Zähler sind nach einem Neustart leer. Am Anfang stehen die Rechte, die Preise und die Obergrenzen:
 
 ```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 """Customer registry: answers questions, never hands out a whole customer."""
@@ -129,7 +129,11 @@ import csv, datetime, http.server, json, secrets, sqlite3, ssl, sys, time
 RIGHTS = {"shop": {"adult", "order"}, "shipping": {"label"}}
 PRICES = {"wine-0815": 1290, "glass-2": 890}   # cents, kept here and not in the shop
 PER_CUSTOMER, PER_CALLER = 5, 30               # questions per hour
+```
 
+`RIGHTS` ordnet jedem Namen aus dem Zertifikat seine Fragen zu. Was nicht in der Liste steht, wird abgelehnt und protokolliert. Als Nächstes die Datenbank:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 db = sqlite3.connect("registry.db")
 db.executescript("""
 pragma secure_delete = on;
@@ -137,7 +141,13 @@ create table if not exists customer(
     nr integer primary key autoincrement, name, address, born);
 create table if not exists id(value primary key, nr, system);
 create table if not exists sale(payment primary key, nr, item, amount, day);""")
+```
 
+`secure_delete` überschreibt Gelöschtes. Sonst nimmt SQLite nur den Eintrag aus dem Verzeichnis, und der Name steht weiter in der Datei. Im Test war er mit einer einfachen Textsuche zu finden. Die SQLite-Version von Debian überschreibt schon von sich aus, andere tun es nicht.
+
+Zwei Funktionen legen einen Kunden an und löschen ihn. Jedes System bekommt seine eigene zufällige Kennung:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def add(name, address, born):
     nr = db.execute("insert into customer(name, address, born) values(?,?,?)",
                     (name, address, born)).lastrowid
@@ -151,7 +161,11 @@ def forget(shop_id):
     db.execute("delete from customer where nr=?", (nr,))
     db.execute("delete from id where nr=?", (nr,))
     db.execute("update sale set nr=null where nr=?", (nr,))
+```
 
+Wird ein Kunde gelöscht, bleibt der Verkauf für die Buchhaltung stehen, aber ohne die Nummer des Kunden. Die nächste Funktion sucht, wer hinter einer Kennung steckt, und die erste Frage benutzt das Ergebnis:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def find(system, value):
     row = db.execute("select nr from id where system=? and value=?",
                      (system, str(value))).fetchone()
@@ -161,7 +175,13 @@ def adult(nr, _):
     row = db.execute("select born from customer where nr=?", (nr,)).fetchone()
     today = datetime.date.today()
     return {"ok": bool(row) and row[0] <= f"{today.year - 18}{today:-%m-%d}"}
+```
 
+`find` sucht eine Kennung nur unter denen des *Anrufers*. Mit der Kennung aus dem Shop kann der Versand nichts anfangen. `adult` antwortet mit Ja oder Nein und verrät das Geburtsdatum nicht.
+
+Am meisten Arbeit macht die Meldung einer Bestellung, denn die Kartei glaubt dem Shop nicht. Sie vergleicht den Preis und fragt selbst beim Zahlungsdienst nach:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def order(nr, q):
     item, payment = q.get("item"), q.get("payment")
     with open("paid.csv") as f:                # stands for asking the payment service
@@ -177,13 +197,21 @@ def order(nr, q):
     with open("invoices.csv", "a") as f:       # stands for the accounting system
         csv.writer(f).writerow([*who, item, PRICES[item], datetime.date.today()])
     return {"ok": True}
+```
 
+Die Zahlung ist der Schlüssel der Tabelle `sale`, deshalb zählt dieselbe Zahlung nur einmal. Die dritte Frage stellt der Versand. Danach sagt eine Liste, welche Funktion welche Frage beantwortet:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 def label(nr, _):
     row = db.execute("select name, address from customer where nr=?", (nr,)).fetchone()
     return {"to": row}
 
 QUESTIONS = {"adult": adult, "order": order, "label": label}
+```
 
+Ein Zähler begrenzt, wie viele Fragen in einer Stunde erlaubt sind:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 seen = {}
 def too_many(key, limit):
     now = time.time()
@@ -192,7 +220,11 @@ def too_many(key, limit):
         return True
     seen[key].append(now)
     return False
+```
 
+Übrig ist der Teil, der mit dem Netz spricht. Den Namen des Anrufers nimmt er aus dem Client-Zertifikat und nicht aus der Anfrage:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 class Handler(http.server.BaseHTTPRequestHandler):
     timeout = 5
     def reply(self, code, data):
@@ -206,6 +238,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if question not in RIGHTS.get(caller, ()):
             print("DENIED", caller, question, flush=True)
             return self.reply(403, {})
+```
+
+Bis hierher kommt nur, wer das Recht zu dieser Frage hat. Jetzt liest das Programm die Anfrage, höchstens 1000 Byte, und zählt:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
         size = min(int(self.headers.get("Content-Length", 0)), 1000)
         q = json.loads(self.rfile.read(size))
         if (too_many(caller, PER_CALLER)
@@ -217,7 +254,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.reply(200, answer)
     def log_message(self, *args):
         pass
+```
 
+`too_many` zählt doppelt: je Kunde und je Anrufer. Warum beides nötig ist, zeigt die Übung.
+
+Am Ende steht der Start des Programms. Mit Wörtern auf der Kommandozeile legt es einen Kunden an oder löscht ihn. Ohne sie beantwortet es Fragen, und zwar nur über TLS mit Client-Zertifikat:
+
+```python {on="web, Debian 13, Python" file="/home/registry/registry.py"}
 if __name__ == "__main__":
     if len(sys.argv) > 1:                      # add NAME ADDRESS BORN | forget SHOP_ID
         with db:
@@ -231,13 +274,6 @@ if __name__ == "__main__":
                                     do_handshake_on_connect=False)
     server.serve_forever()
 ```
-
-Vier Stellen lohnen den zweiten Blick:
-
-- `RIGHTS` ordnet jedem Namen aus dem Zertifikat seine Fragen zu. Was nicht in der Liste steht, wird abgelehnt und protokolliert.
-- `find` sucht eine Kennung nur unter denen des *Anrufers*. Mit der Kennung aus dem Shop kann der Versand nichts anfangen.
-- `too_many` zählt doppelt: je Kunde und je Anrufer. Warum beides nötig ist, zeigt die Übung.
-- `secure_delete` überschreibt Gelöschtes. Sonst nimmt SQLite nur den Eintrag aus dem Verzeichnis, und der Name steht weiter in der Datei. Im Test war er mit einer einfachen Textsuche zu finden. Die SQLite-Version von Debian überschreibt schon von sich aus, andere tun es nicht.
 
 ## Was auch das nicht löst {#what-even-this-does-not-solve}
 
@@ -442,4 +478,4 @@ Der Shop weiß wenig, und du hast ihn selbst schon einmal übernommen. Wie du ei
 8. Adyen: SAQ A eligibility, <https://docs.adyen.com/development-resources/pci-dss-compliance-guide/saq-a-eligibility>
 9. datenschutzticker.de: Digital Omnibus: EU-Rat legt Standpunkt zu Änderungen der DSGVO und ePrivacy-RL fest, November 2026, <https://www.datenschutzticker.de/2026/11/digital-omnibus-eu-rat-legt-standpunkt-zu-aenderungen-der-dsgvo-und-eprivacy-rl-fest/>
 
-<!-- translated from 8d483c3d1fd7a335bac036f2a1afe3253f26927f -->
+<!-- translated from 3e428361ae19a187dabdb2d512b9db5c49aab267 -->

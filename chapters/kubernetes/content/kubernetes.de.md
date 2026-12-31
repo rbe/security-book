@@ -128,7 +128,7 @@ Der Knoten muss `Ready` zeigen und der Pod `coredns` den Zustand `Running`. Lege
 
 ### Schritt 4: Drei Dienste
 
-Die Datei `services.yaml` beschreibt den Namespace `services` mit drei Pods und dem Service `pdf`:
+Die Datei `services.yaml` beschreibt den Namespace `services` mit drei Pods und dem Service `pdf`. Am Anfang stehen der Namespace und der erste Pod:
 
 ```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 apiVersion: v1
@@ -146,6 +146,11 @@ spec:
   containers:
   - name: web
     image: docker.io/nginxinc/nginx-unprivileged:alpine
+```
+
+Die Zeile `---` trennt die Objekte. Der Service gibt dem Pod einen festen Namen im Cluster. Er findet ihn an seinem Label `app: pdf`:
+
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 ---
 apiVersion: v1
 kind: Service
@@ -156,6 +161,11 @@ spec:
   selector: {app: pdf}
   ports:
   - {port: 80, targetPort: 8080}
+```
+
+Die Buchhaltung ist ein zweiter Pod mit demselben Image. Wir brauchen sie nur als Anrufer:
+
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 ---
 apiVersion: v1
 kind: Pod
@@ -167,6 +177,11 @@ spec:
   containers:
   - name: web
     image: docker.io/nginxinc/nginx-unprivileged:alpine
+```
+
+Der dritte Pod unterscheidet sich nur in Name und Label:
+
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 ---
 apiVersion: v1
 kind: Pod
@@ -198,7 +213,7 @@ Kubernetes verspricht, dass jeder Pod jeden anderen ohne Umweg erreicht. Das ist
 200
 ```
 
-Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `rules.yaml`:
+Eine **NetworkPolicy** ist die Firewallregel des Clusters. Sie nennt keine Adressen, denn die wechseln ständig, sondern die Schilder der Pods, ihre Labels. Die Denkweise kennst du aus Kapitel @planning-firewalls: erst alles sperren, dann einzeln erlauben. Die Datei `rules.yaml` beginnt mit der Regel, die alles sperrt:
 
 ```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 apiVersion: networking.k8s.io/v1
@@ -209,6 +224,11 @@ metadata:
 spec:
   podSelector: {}
   policyTypes: [Ingress, Egress]
+```
+
+`podSelector: {}` meint alle Pods im Namespace. `deny-all` erlaubt nichts und sperrt deshalb beide Richtungen, eingehend (Ingress) und ausgehend (Egress). Die nächste Regel erlaubt allen Pods wieder, nach Namen zu fragen:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -218,6 +238,11 @@ metadata:
 spec:
   podSelector: {}
   policyTypes: [Egress]
+```
+
+Das Ziel ist der Namensdienst des Clusters im Namespace `kube-system`:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
   egress:
   - to:
     - namespaceSelector:
@@ -227,6 +252,11 @@ spec:
     ports:
     - {protocol: UDP, port: 53}
     - {protocol: TCP, port: 53}
+```
+
+`resolve-names` brauchst du immer. Ohne sie findet kein Pod mehr einen Namen, und alles sieht kaputt aus. Jetzt der erlaubte Weg, zuerst beim Empfänger:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -243,6 +273,11 @@ spec:
         matchLabels: {app: accounting}
     ports:
     - {protocol: TCP, port: 8080}
+```
+
+Und noch einmal beim Absender:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -261,11 +296,9 @@ spec:
     - {protocol: TCP, port: 8080}
 ```
 
-So liest du sie:
+Drei Dinge gelten für alle:
 
-- `podSelector: {}` meint alle Pods im Namespace. `deny-all` erlaubt nichts und sperrt deshalb beide Richtungen, eingehend (Ingress) und ausgehend (Egress).
 - Mehrere Regeln addieren sich. Es gibt nur Erlaubnisse und keine Reihenfolge, anders als bei pf.
-- `resolve-names` brauchst du immer. Ohne sie findet kein Pod mehr einen Namen, und alles sieht kaputt aus.
 - Der erlaubte Weg steht zweimal da, einmal beim Empfänger und einmal beim Absender. Fehlt eine Hälfte, bleibt er zu.
 - Der Port ist der des Containers (8080) und nicht der des Service (80).
 
@@ -310,6 +343,11 @@ metadata:
 spec:
   mtls:
     mode: STRICT
+```
+
+`STRICT` lehnt jede Verbindung ohne Zertifikat ab. Das zweite Objekt sagt, wer den PDF-Dienst rufen darf:
+
+```yaml {on="Kubernetes, Istio" file="mesh.yaml"}
 ---
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
@@ -399,6 +437,11 @@ spec:
   securityContext:
     runAsNonRoot: true
     seccompProfile: {type: RuntimeDefault}
+```
+
+Diese Angaben gelten für den ganzen Pod. Die übrigen gehören zum Container:
+
+```yaml {on="cluster, Debian 13, K3s" file="pdf-strict.yaml"}
   containers:
   - name: web
     image: docker.io/nginxinc/nginx-unprivileged:alpine
@@ -554,4 +597,4 @@ Ein Cluster startet abgestürzte Dienste von allein neu. Wer keine eigenen Rechn
 5. Istio: Ambient and Kubernetes NetworkPolicy, <https://istio.io/latest/docs/ambient/usage/networkpolicy/>
 6. Kubernetes: Pod Security Standards, <https://kubernetes.io/docs/concepts/security/pod-security-standards/>
 
-<!-- translated from bc3564fb907843f3bddecbe740c7d9f395b961d8 -->
+<!-- translated from 4cd9a7fec4fa76972ec4e59120d4087431fdd4ad -->

@@ -133,7 +133,7 @@ Ein Institut kann damit den zentralen Rahmen enger machen, aber nie weiter.
 
 *Abbildung: Zwei Stufen. Die Anker der Institute können zentrale Grenzen nicht aufheben.*
 
-Das technische Mittel dafür sind Anker, die du aus Kapitel @running-pf kennst [3]. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei.
+Das technische Mittel dafür sind Anker, die du aus Kapitel @running-pf kennst [3]. **Delegierte Regelpflege** (delegated administration) heißt: Jedes Institut bekommt einen eigenen Anker und eine eigene Datei. Die Hauptdatei beginnt mit den Namen:
 
 ```text {on="fw, OpenBSD 8.0, pf"}
 # --- Macros (excerpt) ---
@@ -149,7 +149,11 @@ vpn_students   = "vlan210"
 users          = "{ vlan110 vlan120 vlan130 vlan140 vlan200 vlan210 }"
 proxy          = "10.20.150.10"
 database       = "10.20.160.10"
+```
 
+Das nächste Stück benennt Gruppen von Netzen und setzt die Grundregel. Alles ist gesperrt und wird protokolliert:
+
+```text {on="fw, OpenBSD 8.0, pf"}
 table <core>    const { 10.20.110.0/24, 10.20.160.0/24, 10.20.170.0/24, 10.20.190.0/24 }
 table <labs>  const { 10.20.130.0/24, 10.20.140.0/24 }
 table <blocked> persist
@@ -159,7 +163,11 @@ set skip on lo
 block log all
 antispoof log quick for { vlan110 vlan120 vlan130 vlan140 vlan150 vlan160 vlan170 vlan180 vlan190 vlan200 vlan210 }
 block in log quick from <blocked>
+```
 
+Stufe 1 enthält die zentralen Grenzen:
+
+```text {on="fw, OpenBSD 8.0, pf"}
 # --- Stage 1: central borders, on the way in ---
 # No user network ever reaches the core
 block in log quick on $users inet from any to <core>
@@ -174,7 +182,11 @@ pass in on { $informatics $vpn_staff } inet proto tcp to <labs>      # (12)
 
 # The management zone may administer
 pass in on $management inet proto tcp to any port 22                 # (13)
+```
 
+In Stufe 2 übernehmen die Anker der Institute:
+
+```text {on="fw, OpenBSD 8.0, pf"}
 # --- Stage 2: on the way out ---
 pass out inet
 block out log on $institutes inet
@@ -395,6 +407,8 @@ for f in "$@"; do
 done
 ```
 
+Du übergibst ihm die Hauptdatei und die Dateien der Institute:
+
 ```console {on="fw, OpenBSD 8.0"}
 # sh expired.sh /etc/pf.conf /etc/pf.institute.*
 ```
@@ -539,4 +553,4 @@ Die Wege sind begrenzt. In der Fallstudie genügte am Ende aber auch ein schwach
 10. BSI: IT-Grundschutz-Kompendium, Edition 2023, Baustein NET.3.1 Router und Switches, Anforderungen A1, A13 und A19, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 11. Cisco: Troubleshoot Dynamic ARP Inspection (DAI), <https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html>
 
-<!-- translated from cf106564cb9189838923d8d6b18dbcc2525001e6 -->
+<!-- translated from a2ed2110eb6f073b5d01f4fb48bc9d27902add8a -->

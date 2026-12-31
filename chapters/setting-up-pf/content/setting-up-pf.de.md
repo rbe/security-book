@@ -181,7 +181,7 @@ Diese Kopie ist dein Rückweg. Sie enthält immer das letzte Regelwerk, von dem 
 
 ### Schritt 3: Das Regelwerk schreiben
 
-Ersetze den Inhalt von `/etc/pf.conf`:
+Ersetze den Inhalt von `/etc/pf.conf` durch die folgenden drei Stücke. Das erste enthält Namen, Tabellen und Optionen:
 
 ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # /etc/pf.conf on fw
@@ -199,7 +199,11 @@ table <blocked> persist
 # --- Options ---
 set block-policy drop
 set skip on lo
+```
 
+**`set skip on lo`** nimmt die Loopback-Schnittstelle aus. Dort spricht die Firewall nur mit sich selbst. Es folgen die Grundregel, die beiden Sperren und die Wege zur Firewall selbst:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # --- Basic rule: block and log everything ---
 block log all
 
@@ -210,7 +214,14 @@ block in log quick from <blocked>
 # --- To the firewall ---
 pass in on $lan inet proto tcp from $lan:network to ($lan) port 22        # (1)
 pass in inet proto icmp to self icmp-type echoreq                         # (2)
+```
 
+- **`block log all`** ist Default Deny. Das `log` schreibt mit, was gesperrt wurde. Damit arbeitest du in Kapitel @running-pf.
+- **`antispoof`** sperrt Pakete mit gefälschtem Absender. Eine **Adressfälschung** (spoofing) liegt zum Beispiel vor, wenn an der Schnittstelle zum Gastnetz ein Paket mit einer LAN-Adresse ankommt. Dieses Paket kann nicht echt sein.
+
+Zuletzt die Wege zwischen den Netzen:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # --- LAN to DMZ ---
 pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 } # (3, 4)
 
@@ -221,15 +232,12 @@ pass in on $guest inet proto tcp from $guest:network to $web port 3000    # (5)
 pass out inet
 ```
 
-Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückführen. Einige Erläuterungen:
+Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückführen. Noch zwei Erläuterungen:
 
-- **`set skip on lo`** nimmt die Loopback-Schnittstelle aus. Dort spricht die Firewall nur mit sich selbst.
-- **`block log all`** ist Default Deny. Das `log` schreibt mit, was gesperrt wurde. Damit arbeitest du in Kapitel @running-pf.
-- **`antispoof`** sperrt Pakete mit gefälschtem Absender. Eine **Adressfälschung** (spoofing) liegt zum Beispiel vor, wenn an der Schnittstelle zum Gastnetz ein Paket mit einer LAN-Adresse ankommt. Dieses Paket kann nicht echt sein.
 - **IPv6** ist vollständig gesperrt, weil alle `pass`-Regeln `inet` enthalten. Das ist die ausdrückliche Entscheidung aus dem Plan.
 - **`pass out inet`** erlaubt auch der Firewall selbst alle ausgehenden Verbindungen. Im Labor ist das in Ordnung. In einem echten Netz solltest du auch das eingrenzen.
 
-> **Dasselbe mit nftables: das ganze Regelwerk.**
+> **Dasselbe mit nftables: das ganze Regelwerk.** Die Datei beginnt mit den Namen und der Tabelle:
 >
 > ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 > #!/usr/sbin/nft -f
@@ -242,7 +250,11 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 >
 > table inet fw {
 >   set blocked { type ipv4_addr; flags interval; }
+> ```
 >
+> Die Klammer der Tabelle bleibt bis zum Ende der Datei offen. Die erste Kette sieht sich alles an, was ankommt:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- Forged senders and blocklist ---
 >   chain arrival {
 >     type filter hook prerouting priority raw; policy accept;
@@ -250,7 +262,11 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 >     fib saddr . iif oif missing drop
 >     ip saddr @blocked drop
 >   }
+> ```
 >
+> `fib saddr . iif oif missing` ist das Gegenstück zu `antispoof`: Führt der Rückweg zum Absender nicht über dieselbe Schnittstelle, ist das Paket gefälscht. Die zweite Kette gilt für Verkehr *an* die Firewall:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- To the firewall ---
 >   chain input {
 >     type filter hook input priority filter; policy drop;
@@ -262,7 +278,11 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 >     icmp type echo-request accept
 >     limit rate 5/minute log prefix "blocked: "
 >   }
+> ```
 >
+> Die dritte gilt für Verkehr *durch* sie:
+>
+> ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- Between the networks ---
 >   chain forward {
 >     type filter hook forward priority filter; policy drop;
@@ -276,7 +296,7 @@ Fünfzehn Zeilen ohne die Kommentare, und jede lässt sich auf den Plan zurückf
 > }
 > ```
 >
-> Bei pf gibt es *eine* Liste für alles. Hier sind Verkehr *an* die Firewall und Verkehr *durch* sie zwei Ketten, und ein Paket kommt nur an einer von beiden vorbei. `fib saddr . iif oif missing` ist das Gegenstück zu `antispoof`: Führt der Rückweg zum Absender nicht über dieselbe Schnittstelle, ist das Paket gefälscht. Die Weiterleitung schaltest du mit `net.ipv4.ip_forward=1` in `/etc/sysctl.d/fw.conf` ein.
+> Bei pf gibt es *eine* Liste für alles. Hier sind Verkehr *an* die Firewall und Verkehr *durch* sie zwei Ketten, und ein Paket kommt nur an einer von beiden vorbei. Die Weiterleitung schaltest du mit `net.ipv4.ip_forward=1` in `/etc/sysctl.d/fw.conf` ein.
 
 Vergleiche Regel 1 mit dieser bequemeren Fassung:
 
@@ -735,4 +755,4 @@ Das Regelwerk läuft. Jetzt beginnt der Alltag: Änderungswünsche, Störungen, 
 
 Zum Weiterlesen: Peter N. M. Hansteen, *The Book of PF*, 4. Auflage, No Starch Press 2026.
 
-<!-- translated from a22d8914fbde385cf05f75b55cb597b761db4b0f -->
+<!-- translated from 4c635bb7296e5fb6c7d2187f25566e8f00081bbb -->

@@ -48,6 +48,8 @@ Erzeuge sie aus der Vorlage und lade alles, solange sie noch an `vmbr0` hängt:
 # qm start 232
 ```
 
+Auf der neuen Maschine:
+
 ```console {on="proxy, Debian 13"}
 proxy# apt update
 proxy# apt install apache2-utils clamav-daemon clamdscan \
@@ -141,7 +143,11 @@ server {
     auth_request /oauth2/auth;
     auth_request_set $user $upstream_http_x_auth_request_email;
     error_page 401 = @login;
+```
 
+Die ersten Zeilen legen zwei Geschwindigkeiten fest, eine schnelle für Seiten und eine langsame für Anmeldungen. Danach geht jede Anfrage zuerst an `/oauth2/auth`. Wer nicht angemeldet ist, landet bei `@login`. Jetzt kommen die Adressen, die zu einer Anwendung führen:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
     location / {
         limit_req zone=pages burst=60 nodelay;
         proxy_pass http://127.0.0.1:8080;
@@ -154,6 +160,11 @@ server {
         limit_req zone=login burst=5 nodelay;
         proxy_pass http://127.0.0.1:8090;
     }
+```
+
+Die Anmeldung selbst muss ohne Anmeldung gehen, deshalb ist `auth_request` hier aus. Die Adresse, die prüft, darf nur nginx selbst aufrufen (`internal`):
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
     location /oauth2/ {
         auth_request off;
         proxy_pass http://127.0.0.1:4180;
@@ -166,12 +177,21 @@ server {
         include lab/headers.conf;
         proxy_pass http://127.0.0.1:4180;
     }
+```
+
+Wer nicht angemeldet ist, wird zur Anmeldung geschickt und kommt danach auf dieselbe Seite zurück:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
     location @login {
         auth_request off;
         return 302 /oauth2/start?rd=$request_uri;
     }
 }
+```
 
+Die zentrale Anmeldung bekommt einen eigenen Namen und einen eigenen `server`-Block:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
 server {
     listen 443 ssl;
     server_name login.lab.example;
@@ -253,6 +273,11 @@ staticClients:
     name: Webproxy
     secret: SECRET_1
     redirectURIs: ['https://shop.lab.example/oauth2/callback']
+```
+
+`staticClients` zählt auf, wer Menschen bei Dex anmelden lassen darf, hier nur der Proxy. Das einzige Konto im Labor gehört Mira:
+
+```yaml {on="proxy, Debian 13, Podman" file="dex.yaml"}
 enablePasswordDB: true
 staticPasswords:
   - email: mira@lab.example
@@ -274,6 +299,11 @@ redirect_url = "https://shop.lab.example/oauth2/callback"
 code_challenge_method = "S256"
 approval_prompt = "auto"
 email_domains = ["lab.example"]
+```
+
+So weit geht es um die zentrale Anmeldung. Der Rest sagt, wie nginx den Helfer erreicht und wie das Cookie aussieht:
+
+```text {on="proxy, Debian 13, Podman" file="oauth2-proxy.cfg"}
 http_address = "127.0.0.1:4180"
 reverse_proxy = true
 trusted_proxy_ips = ["127.0.0.1"]
@@ -373,7 +403,7 @@ systemctl restart clamav-daemon
 
 ### Eine Annahme, die prüft
 
-Der Juice Shop lässt sich nicht ändern. Belege nimmt deshalb ein eigenes kleines Programm an. Es setzt die Regeln aus Abschnitt @the-server-as-a-messenger-ssrf-and-paths um: Größe begrenzen, die Art am Inhalt erkennen, prüfen lassen, unter neuem Namen und außerhalb des Webverzeichnisses ablegen.
+Der Juice Shop lässt sich nicht ändern. Belege nimmt deshalb ein eigenes kleines Programm an. Es setzt die Regeln aus Abschnitt @the-server-as-a-messenger-ssrf-and-paths um: Größe begrenzen, die Art am Inhalt erkennen, prüfen lassen, unter neuem Namen und außerhalb des Webverzeichnisses ablegen. Es heißt `/usr/local/bin/intake.py`:
 
 ```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
 #!/usr/bin/env python3
@@ -384,7 +414,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 FOLDER = "/srv/receipts"
 LIMIT = 5_000_000
 TYPES = {b"%PDF-": ".pdf", b"\x89PNG\r\n": ".png", b"\xff\xd8\xff": ".jpg"}
+```
 
+`TYPES` enthält die ersten Bytes der erlaubten Arten. Der Name der Datei und die Angabe des Browsers zählen nicht. Eine Antwort ist eine Zeile Text, und ein gewöhnlicher Aufruf zeigt, wer angemeldet ist:
+
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
 class Receiver(BaseHTTPRequestHandler):
     def answer(self, code, text):
         self.send_response(code)
@@ -394,7 +428,11 @@ class Receiver(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self.answer(200, f"Logged in as: {self.headers.get('X-User', 'nobody')}")
+```
 
+Kommt eine Datei an, prüft das Programm die Größe, bevor es überhaupt liest, und dann die Art:
+
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
     def do_POST(self):
         size = int(self.headers.get("Content-Length", 0))
         if not 0 < size <= LIMIT:
@@ -403,6 +441,11 @@ class Receiver(BaseHTTPRequestHandler):
         ending = next((e for start, e in TYPES.items() if data.startswith(start)), None)
         if ending is None:
             return self.answer(415, "only PDF, PNG and JPEG")
+```
+
+Was übrig bleibt, geht als vorläufige Datei an den Scanner. Nur eine saubere Datei bekommt einen dauerhaften Namen, und den denkt sich das Programm selbst aus:
+
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
         with tempfile.NamedTemporaryFile(dir=FOLDER, prefix="scan-") as temp:
             temp.write(data)
             temp.flush()
@@ -420,7 +463,7 @@ class Receiver(BaseHTTPRequestHandler):
 ThreadingHTTPServer(("127.0.0.1", 8090), Receiver).serve_forever()
 ```
 
-Die Datei heißt `/usr/local/bin/intake.py`. `--stream` schickt dem Scanner den Inhalt statt der Datei. Unser erster Versuch reichte die Datei selbst weiter. Das ging, bis das Programm hinter seinem Zaun lief: Dann verbot AppArmor dem Scanner den Zugriff. Zwei Schutzmaßnahmen können sich gegenseitig stören, auch das zeigt erst die Probe.
+`--stream` schickt dem Scanner den Inhalt statt der Datei. Unser erster Versuch reichte die Datei selbst weiter. Das ging, bis das Programm hinter seinem Zaun lief: Dann verbot AppArmor dem Scanner den Zugriff. Zwei Schutzmaßnahmen können sich gegenseitig stören, auch das zeigt erst die Probe.
 
 Wenn der Scanner nicht antwortet, sagt das Programm 503 und speichert nichts. Das ist Absicht. Wer im Zweifel durchwinkt, hat genau dann keinen Schutz, wenn jemand den Scanner zum Absturz bringt.
 
@@ -440,6 +483,8 @@ CapabilityBoundingSet=
 [Install]
 WantedBy=multi-user.target
 ```
+
+Zuerst kommen Benutzer und Ordner, dann startet der Dienst:
 
 ```sh {on="proxy, Debian 13"}
 useradd --system --shell /usr/sbin/nologin receipts
@@ -513,7 +558,13 @@ acl private ssl::server_name "/etc/squid/do-not-open.txt"
 ssl_bump peek start
 ssl_bump splice private
 ssl_bump bump all
+```
 
+Die drei Zeilen mit `ssl_bump` entscheiden alles [13]. `peek` schaut nur nach, welchen Server der Browser meint. `splice` reicht die Verbindung ungeöffnet durch, `bump` öffnet sie.
+
+Der Rest schickt jede Antwort zum Virenscanner und lässt nur das Büro herein:
+
+```text {on="proxy, Debian 13, Squid" file="/etc/squid/squid.conf"}
 icap_enable on
 icap_service scanner respmod_precache bypass=off icap://127.0.0.1:1344/virus_scan
 adaptation_access scanner allow all
@@ -522,8 +573,6 @@ http_access allow office
 http_access deny all
 cache deny all
 ```
-
-Die drei Zeilen mit `ssl_bump` entscheiden alles [13]. `peek` schaut nur nach, welchen Server der Browser meint. `splice` reicht die Verbindung ungeöffnet durch, `bump` öffnet sie.
 
 Squid spricht mit dem Virenscanner über **ICAP** (Internet Content Adaptation Protocol). Dazwischen sitzt `c-icap`, das drei Zeilen braucht:
 
@@ -665,4 +714,4 @@ Der Türsteher steht, und die Anwendung dahinter ist noch immer dieselbe. Wer ei
 12. de lege data: Bericht über den Jahresbericht 2024 der LDI NRW, Juli 2024, <https://www.delegedata.de/2024/07/endlich-keine-anwendbarkeit-des-fernmeldegeheimnisses-fuer-arbeitgeber-bei-erlaubter-geduldeter-privater-nutzung-von-betrieblichen-e-mail-oder-internetdiensten-datenschutzbehoerde-nrw/>
 13. Squid: ssl_bump, <http://www.squid-cache.org/Doc/config/ssl_bump/>
 
-<!-- translated from 98be40fc40bbc687fa626d0c46387ce49be85f2b -->
+<!-- translated from 14dcab01900258673ef7159815bbdd57394761e2 -->

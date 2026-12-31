@@ -129,6 +129,8 @@ Der Port `38682` auf der Seite des Clients ist zufällig gewählt und bei jeder 
 $ curl http://10.10.30.10:8080/
 ```
 
+Der Mitschnitt auf `web` zeigt zwei Pakete:
+
 ```text {on="web, Debian 13"}
 15:03:23.070440 IP 10.10.10.10.54210 > 10.10.30.10.8080: Flags [S], seq 1628658832, length 0
 15:03:23.070504 IP 10.10.30.10.8080 > 10.10.10.10.54210: Flags [R.], seq 0, ack 1628658833, length 0
@@ -354,4 +356,4 @@ Du kannst jetzt messen, was in einem Netz erreichbar ist und was wirklich darüb
 1. tcpdump: Handbuch und Filtersprache, <https://www.tcpdump.org/manpages/>
 2. Wireshark User’s Guide, <https://www.wireshark.org/docs/wsug_html_chunked/>
 
-<!-- translated from 6cb807268f5433b6d8cd612f4eb9cc30de436daa -->
+<!-- translated from 22a8d358d90c487d344f9537c4163ad2ddc48132 -->

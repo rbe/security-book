@@ -187,13 +187,19 @@ NoNewPrivileges=true
 PidsLimit=100
 PodmanArgs=--memory=512m
 # ReadOnly=true is missing: the application writes logs next to the program.
+```
 
+Das sind dieselben Schalter wie auf der Kommandozeile. Der Rest der Datei gilt systemd: Neustart nach einem Absturz und Start zusammen mit den übrigen Diensten des Benutzers:
+
+```text {on="web, Debian 13, Podman" file="~/.config/containers/systemd/juice.container"}
 [Service]
 Restart=on-failure
 
 [Install]
 WantedBy=default.target
 ```
+
+Lade dann die Datei und starte den Dienst:
 
 ```console {on="web, Debian 13, Podman"}
 $ systemctl --user daemon-reload
@@ -345,4 +351,4 @@ Fertige Dienste und Container hast du jetzt im Griff. Die gefährlichsten Zeilen
 9. Proxmox VE: pve-firewall(8), <https://pve.proxmox.com/pve-docs/pve-firewall.8.html>
 10. runc: container breakout vulnerabilities, oss-security, 5. November 2025, <https://www.openwall.com/lists/oss-security/2025/11/05/3>
 
-<!-- translated from b748e49ed4a9c271b860739225e059c80dfbddfd -->
+<!-- translated from 8dc72a23b2ad233090dc0ea9c3acf31085ac6218 -->

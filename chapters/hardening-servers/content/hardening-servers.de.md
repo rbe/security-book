@@ -184,7 +184,7 @@ Achte auf `--permanent`. Ohne diesen Zusatz gilt eine Änderung sofort, ist aber
 
 ### Der direkte Weg: nft
 
-Meist lohnt es sich, nftables unmittelbar zu benutzen. Die ganze Konfiguration steht in einer lesbaren Datei, `/etc/nftables.conf`:
+Meist lohnt es sich, nftables unmittelbar zu benutzen. Die ganze Konfiguration steht in einer lesbaren Datei, `/etc/nftables.conf`. Auf die erste Kette kommt es an:
 
 ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 #!/usr/sbin/nft -f
@@ -201,6 +201,11 @@ table inet filter {
     ip saddr 10.10.10.0/24 tcp dport 22 accept
     limit rate 5/minute log prefix "blocked: "
   }
+```
+
+Der Server leitet nichts für andere weiter, deshalb hat die zweite Kette gar keine Regel. Was der Server selbst sendet, ist erlaubt:
+
+```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
   chain forward {
     type filter hook forward priority 0; policy drop;
   }
@@ -476,4 +481,4 @@ Du hast geschützt, was sich schützen lässt. Der Rest heißt Restrisiko. Wenn 
 5. Samba: Handbuchseite smb.conf(5), <https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html>
 6. BSI: IT-Grundschutz-Kompendium, Edition 2023, Bausteine OPS.1.1.3 Patch- und Änderungsmanagement und OPS.1.1.6 Software-Tests und -Freigaben, Anforderung A13, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 
-<!-- translated from ea7ba0e0042573034153d0d968439cc24a95c7fd -->
+<!-- translated from ef535618322f9e88d442116db78d8b39c53d67ee -->

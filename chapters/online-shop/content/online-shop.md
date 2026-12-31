@@ -275,13 +275,6 @@ if __name__ == "__main__":
     server.serve_forever()
 ```
 
-Four places are worth a second look:
-
-- `RIGHTS` assigns its questions to every name from the certificate. What is not in the list is denied and logged.
-- `find` looks for an identifier only among those of the *caller*. Shipping cannot do anything with the identifier from the shop.
-- `too_many` counts twice: per customer and per caller. The exercise shows why both are necessary.
-- `secure_delete` overwrites what has been deleted. Otherwise SQLite only takes the entry out of the directory, and the name is still in the file. In the test, a simple text search found it. Debian's version of SQLite overwrites by default, others do not.
-
 ## What even this does not solve
 
 - **The hijacked shop watches.** Foreign code on the page can show a fake payment page or ask for the address. Separate addresses for checkout and address entry help only customers who look closely.

@@ -252,7 +252,7 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 >   set blocked { type ipv4_addr; flags interval; }
 > ```
 >
-> The braces of the table stay open until the end of the file. The first chain looks at everything that arrives:
+> The brace of the table stays open until the end of the file. The first chain looks at everything that arrives:
 >
 > ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 >   # --- Forged senders and blocklist ---

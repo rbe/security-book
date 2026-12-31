@@ -77,7 +77,11 @@ iface vmbr10 inet manual
         bridge-fd 0
         post-up sysctl -w net.ipv6.conf.vmbr10.disable_ipv6=1
 # Lab: LAN
+```
 
+Die beiden anderen Netze unterscheiden sich nur in der Nummer:
+
+```text {on="Proxmox VE"}
 auto vmbr20
 iface vmbr20 inet manual
         bridge-ports none
@@ -429,4 +433,4 @@ Dein Labor steht, und Fehler kosten dort nichts. `fw` leitet noch nichts weiter 
 
 Technische Grundlagen: Proxmox VE Administration Guide, <https://pve.proxmox.com/pve-docs/>; OpenBSD FAQ, Teil 4 (Installation) und Teil 6 (Netzwerk), <https://www.openbsd.org/faq/>; Podman-Dokumentation, <https://docs.podman.io>; OWASP Juice Shop, <https://hub.docker.com/r/bkimminich/juice-shop>.
 
-<!-- translated from 73e2232a19a35472fc064243e4bf180b5ce48bde -->
+<!-- translated from 55759933f2de4770d6e3d47c3b608e7f730ce7ed -->

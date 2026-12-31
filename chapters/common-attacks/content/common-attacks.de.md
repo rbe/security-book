@@ -237,6 +237,8 @@ strcpy(note, "admin");               /* a text that a stranger has typed in */
 printf("role: %s\n", role);          /* wrong: the old address */
 ```
 
+Beim Start gibt das Programm aus:
+
 ```console {on="Debian 13, GCC"}
 $ ./role
 role: admin
@@ -477,4 +479,4 @@ Mehrere Angriffe dieses Kapitels verraten sich im Netzverkehr: an einer falschen
 
 Das Tempo in der Tabelle in Abschnitt @attacks-on-accounts ist angenommen, die Dauer daraus berechnet. Die Beispiele in der Übung sind erfunden.
 
-<!-- translated from a3dc912c966a009634fedae2e99f4a8b80d5f16f -->
+<!-- translated from e1364238cacc20fe0127e3ff38676019f467ce3a -->
