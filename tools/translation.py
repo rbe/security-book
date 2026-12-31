@@ -44,6 +44,9 @@ def labels():
 
 def report():
     """Print every chapter whose translation needs work. Return how many there are."""
+    if all(state(label)[0] == "missing" for label in labels()):
+        print("There is no German edition right now")
+        return len(labels())
     open_work = 0
     for label in labels():
         name, old = state(label)

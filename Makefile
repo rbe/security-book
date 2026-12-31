@@ -1,8 +1,9 @@
 # Build the book: make help
 NAME     := it-security
 OUT      := build
-# Two editions: English is the source, German the translation
-LANGS    := en de
+# English is the source. The German translation is left out until it is written again:
+# "make LANGS='en de'" builds both editions, and shows the English text of a chapter without a translation
+LANGS    := en
 BOOK_en  := $(NAME)
 BOOK_de  := $(NAME)-de
 # Order of the chapters, and the numbers of the parts that already have chapters
@@ -38,12 +39,12 @@ LAB      := localhost/$(NAME)-lab:$(firstword $(shell cksum < tools/lab/Containe
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all $(LANGS) $(FORMATS) parts image check links test status translated open-marks diagrams glossary export release clean help
+.PHONY: all en de $(FORMATS) parts image check links test status translated open-marks diagrams glossary export release clean help
 .DELETE_ON_ERROR:
 
-all: $(LANGS)                 ## Build both editions in all four formats, and one PDF per part
+all: $(LANGS)                 ## Build the book in all four formats, and one PDF per part
 en:                           ## Only the English edition
-de:                           ## Only the German edition
+de:                           ## Only the German edition, with LANGS="en de"
 html:                         ## One HTML file per edition, with embedded images
 docx:                         ## Word
 odt:                          ## LibreOffice
@@ -116,10 +117,10 @@ translated: image             ## CHAPTER=label: note that the German chapter fol
 open-marks:                   ## List open [CHECK] marks
 	@$(MARKS) || echo "No open marks"
 
-diagrams: image               ## Redraw the diagrams of both editions from the chapter scripts
+diagrams: image               ## Redraw the diagrams from the chapter scripts
 	@$(RUN) sh -ec 'export PYTHONPATH=tools; for script in "$$@"; do for lang in $(LANGS); do BOOK_LANG=$$lang python3 "$$script"; done; done' sh $(DIAGRAMS)
 
-glossary: image               ## Rebuild the glossary chapter of both editions and check its terms
+glossary: image               ## Rebuild the glossary chapter and check its terms
 	@$(RUN) python3 $(GLOSSARY)
 
 export: image                 ## Write the code of all chapters to build/examples

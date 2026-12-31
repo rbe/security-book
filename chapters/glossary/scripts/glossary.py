@@ -1,4 +1,4 @@
-"""Builds the glossary chapter of both editions from glossary.txt, intro and self-test. Run with: make glossary
+"""Builds the glossary chapter of every edition from glossary.txt, intro and self-test. Run with: make glossary
 
 Each line of glossary.txt reads:
 chapter label|English term|German term|English explanation|German explanation|everyday
@@ -16,11 +16,12 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 GLOSSARY = SCRIPTS.parent
 CHAPTERS = GLOSSARY.parent
-# File suffix, word for "chapter", and the list of terms in a chapter
+# File suffix, word for "chapter", and the list of terms in a chapter. An edition without an intro is not built.
 EDITIONS = {
     "en": ("", "Chapter", r"### New terms\n\n(.+?)\. Short"),
     "de": (".de", "Kapitel", r"### Neue Begriffe\n\n(.+?)\. Kurze"),
 }
+EDITIONS = {language: edition for language, edition in EDITIONS.items() if (SCRIPTS / f"intro{edition[0]}.md").exists()}
 
 
 def read(path):
@@ -84,7 +85,7 @@ def build(entries, language):
 
 entries = [line.split("|") for line in read(SCRIPTS / "glossary.txt").splitlines()]
 problems = [f"glossary.txt: needs 5 or 6 fields: {'|'.join(entry)[:60]}" for entry in entries if len(entry) not in (5, 6)]
-problems = problems or check_terms(entries, "en") + check_terms(entries, "de")
+problems = problems or [problem for language in EDITIONS for problem in check_terms(entries, language)]
 labels = {folder.name for folder in CHAPTERS.iterdir()}
 problems += [f"glossary.txt: no such chapter: {entry[0]}" for entry in entries if entry[0] not in labels]
 if problems:
