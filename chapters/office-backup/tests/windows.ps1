@@ -1,6 +1,7 @@
 # Proves: restic from the first copy to the way back, also for a file that is open, and the folder
-#   for the drive letter. A folder stands for the USB disk.
-# Not covered: installing with winget, online storage, a share on a Windows server.
+#   for the drive letter, and a network folder. A folder stands for the USB disk.
+# Not covered: installing with winget, online storage, a share on a Windows server, a real NAS and
+#   signing in to it with "net use".
 
 $version = '0.20.0'
 Invoke-WebRequest "https://github.com/restic/restic/releases/download/v$version/restic_${version}_windows_amd64.zip" -OutFile "$env:TEMP\restic.zip"
@@ -25,4 +26,10 @@ Has 'restic diff' '-\s+/C/Projects/North/plan5.txt' { restic diff $snapshots[-2]
 Has 'restic restore' 'Restored' { restic restore $snapshots[-2].short_id --target C:\restored }
 Is 'the drive is a folder' 'Plan 5' { Get-Content C:\restored\C\Projects\North\plan5.txt }
 Has 'the check' 'no errors were found' { restic check --read-data-subset=5% }
-Works 'removing old versions' { restic forget --keep-within 90d --prune }
+Works 'removing old versions' { restic forget --keep-within 90d --keep-within-monthly 1y --prune }
+
+# A share on this computer stands for the NAS that is the file server
+New-SmbShare -Name office -Path C:\Projects -ReadAccess "$env:USERDOMAIN\$env:USERNAME" | Out-Null
+$weekly = (Commands 'net use \\nas\office /user') -split "`n" | Where-Object { $_ -like 'restic backup*' }
+Has 'restic reads a network folder' 'snapshot [0-9a-f]+ saved' ([scriptblock]::Create($weekly.Replace('\\nas', '\\localhost')))
+Has 'and the files are in it' 'plan1.txt' { restic ls latest }

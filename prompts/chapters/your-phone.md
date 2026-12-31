@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first, "Rules for part I" included.
   ring, lock it and erase it from another device. You have tried out the ringing.
 - **Prerequisites:** Chapter @one-password. You need your phone, a second device with a browser,
   and one evening.
-- **Box "Tested with":** follows the BSI, the consumer advice centers, Google and Apple; not tried on
+- **Box "Tested with":** follows the BSI, the consumer advice centers, Google, Apple, WhatsApp and Signal; not tried on
   real phones.
 
 ## Opening scene
@@ -22,16 +22,19 @@ shows a confirmation code that somebody has just requested.
   At least five years for models new on the market since June 20, 2025.
 - Apps: who may do what?
   Where from, how many, permissions. Accessibility services are the dangerous permission.
+- Your messenger hangs on your number
+  Registration code by text message, linking a stranger's device with a QR code. Table: PIN for the registration
+  (two-step verification, registration lock), linked devices, encrypted chat backup, preview. What to do when it has happened.
 - Ads that never arrive
   *Private DNS* on Android with `noads.joindns4.eu` as the example (EU, free, no account), chosen by
-  the author. Explain it as a directory service, without the word DNS beyond the name of the menu.
+  the author. Explain it as a name server, like directory assistance, and point to the DNS filter of chapter @wifi.
   iPhone: no profile, a content blocker for Safari instead. The way back is *Automatic*; when the
   service fails, Android has no internet at all.
 - Gone. Now what?
   Call, locate and lock, then block the SIM card, then accounts and police. Do not fetch the phone
   yourself. The message "your phone was found" is the thief.
   - What you need beforehand
-    A way into the Google or Apple account without the phone; IMEI on paper.
+    A way into the Google or Apple account without the phone, with the password on paper; IMEI on paper.
 - Moving to a new phone
   Move, check the codes, wait a week, only then reset the old one.
 - Exercise: Where are you?
@@ -42,12 +45,12 @@ shows a confirmation code that somebody has just requested.
 
 ## Exercise
 Part A: check what the locked screen shows. Part B: delete three apps, take the location away from
-one. Part C: ads with and without the filter, on Android in Wi-Fi and in the mobile network. Part D:
+one, set the PIN of the messenger and look at its linked devices. Part C: ads with and without the filter, on Android in Wi-Fi and in the mobile network. Part D:
 make the silent phone ring from a private window *without using the phone*; again in
-airplane mode to see the limit. Part E: IMEI, 116 116, two numbers.
+airplane mode to see the limit. Part E: IMEI, 116 116, two numbers, PIN of the messenger, password of the account.
 
 - Part A: The door (15 minutes)
-- Part B: Clear out (15 minutes)
+- Part B: Clear out (20 minutes)
 - Part C: The filter (10 minutes)
 - Part D: The proof (15 minutes)
 - Part E: The piece of paper (5 minutes)
@@ -73,3 +76,8 @@ screen lock, permission, IMEI, factory reset, ad filter.
 - Google: DNS over TLS support in Android P Developer Preview, April 13, 2018, <https://security.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html>
 - DNS4EU: For Public, retrieved on December 28, 2026, <https://joindns4.eu/for-public>; DNS set up guidelines, <https://joindns4.eu/dns-guidelines>
 - uBlock Origin, unofficial guide to the extension, retrieved on December 28, 2026, <https://ublockorigin.com/>
+- WhatsApp: Gehacktes Konto wiederherstellen (recovering a hacked account, in German), retrieved on December 31, 2026, <https://faq.whatsapp.com/1131652977717250/?locale=de_DE>
+- Verbraucherzentrale: "Bitte stimme für die Tochter meiner Freundin ab", so kapern Kriminelle Ihr WhatsApp-Konto (how criminals take over a WhatsApp account, in German), as of September 23, 2026, <https://www.verbraucherzentrale.de/node/125890>
+- Verbraucherzentrale Niedersachsen: Ghost Pairing erkennen und stoppen (recognizing and stopping ghost pairing, in German), as of October 6, 2026, <https://www.verbraucherzentrale-niedersachsen.de/node/126255>
+- Signal: Signal PIN, retrieved on December 31, 2026, <https://support.signal.org/hc/en-us/articles/360007059792>
+- WhatsApp: Encrypting Your WhatsApp Chat Backup Just Got Easier, October 30, 2025, <https://blog.whatsapp.com/encrypting-your-whatsapp-chat-backup-just-got-easier?lang=en>

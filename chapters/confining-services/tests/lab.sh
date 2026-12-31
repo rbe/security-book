@@ -63,7 +63,7 @@ is "a secret" geheim as_jonas 'printf geheim > file; podman secret create db fil
     podman run --rm --secret db docker.io/library/alpine:3.23 cat /run/secrets/db 2>/dev/null'
 
 echo "--- The Juice Shop as a service"
-image docker.io/bkimminich/juice-shop:latest
+image docker.io/bkimminich/juice-shop:v20.5.0
 unit=/home/jonas/.config/containers/systemd/juice.container
 juice() {
     on server chown -R jonas: /home/jonas/.config

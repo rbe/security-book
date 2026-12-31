@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @permission, @nmap, @lab and @keys-and-certificates. You work only in the lab. Outside it, the rules from section @data-you-see-along-the-way apply.
 
-> **Tested with:** The captures in this chapter come from a replica of the lab network, with technical extras left out.
+> **Tested with:** The captures in this chapter come from a replica of the lab network with Debian 13, where Linux machines stand for all computers, `fw` too. Technical extras such as the options of TCP are left out. With OpenBSD as `fw`, the captures have not been repeated. The windows of Wireshark were not tried out.
 
 ## Three opinions and one capture
 
@@ -87,26 +87,33 @@ net.inet.ip.forwarding: 0 -> 1
 
 After a restart, the setting is gone again. The traffic is not controlled yet, that follows in chapter @setting-up-pf.
 
-You need two windows on `admin`: one for the capture, one for the attempt.
+`web` needs a web server that you can listen to. nginx is in the template, only switched off. Give it a small page and start it:
+
+```console {on="web, Debian 13, nginx"}
+# echo '<h1>Secret project list</h1>' > /var/www/html/projects.html
+# systemctl start nginx
+```
+
+You need two windows: one on `web` for the capture, one on `admin` for the attempt. In the first one runs `tcpdump -ni ens18 'host 10.10.10.10 and not port 22'`.
 
 ### Case 1: The connection succeeds
 
 ```console {on="admin, Debian 13"}
-$ curl -s http://10.10.30.10:3000/ > /dev/null
+$ curl -s http://10.10.30.10/projects.html
 ```
 
-This is how a complete request to an ordinary web server at port 80 begins (shortened):
+This is what the whole request looks like (shortened):
 
 ```text {on="web, Debian 13"}
-15:06:08.572241 IP 10.10.10.10.38682 > 10.10.30.10.80: Flags [S], seq 254084145, win 64240, length 0
-15:06:08.572271 IP 10.10.30.10.80 > 10.10.10.10.38682: Flags [S.], seq 2432224410, ack 254084146, length 0
-15:06:08.572282 IP 10.10.10.10.38682 > 10.10.30.10.80: Flags [.], ack 1, length 0
-15:06:08.572331 IP 10.10.10.10.38682 > 10.10.30.10.80: Flags [P.], seq 1:75, ack 1, length 74
-15:06:08.572337 IP 10.10.30.10.80 > 10.10.10.10.38682: Flags [.], ack 75, length 0
-15:06:08.572861 IP 10.10.30.10.80 > 10.10.10.10.38682: Flags [P.], seq 1:187, ack 75, length 186
+12:31:02.101426 IP 10.10.10.10.45292 > 10.10.30.10.80: Flags [S], seq 2064008250, win 64240, length 0
+12:31:02.101432 IP 10.10.30.10.80 > 10.10.10.10.45292: Flags [S.], seq 2070270317, ack 2064008251, length 0
+12:31:02.101440 IP 10.10.10.10.45292 > 10.10.30.10.80: Flags [.], ack 1, length 0
+12:31:02.101474 IP 10.10.10.10.45292 > 10.10.30.10.80: Flags [P.], seq 1:89, ack 1, length 88: HTTP: GET ...
+12:31:02.101476 IP 10.10.30.10.80 > 10.10.10.10.45292: Flags [.], ack 89, length 0
+12:31:02.103423 IP 10.10.30.10.80 > 10.10.10.10.45292: Flags [P.], seq 1:259, ack 89, length 258: HTTP: ...
 ...
-15:06:08.573094 IP 10.10.10.10.38682 > 10.10.30.10.80: Flags [F.], seq 75, ack 217, length 0
-15:06:08.573102 IP 10.10.30.10.80 > 10.10.10.10.38682: Flags [F.], seq 217, ack 75, length 0
+12:31:02.103547 IP 10.10.10.10.45292 > 10.10.30.10.80: Flags [F.], seq 89, ack 259, length 0
+12:31:02.103578 IP 10.10.30.10.80 > 10.10.10.10.45292: Flags [F.], seq 259, ack 90, length 0
 ```
 
 Every line names the time, the sender with port, the recipient with port and then the **flags**. The letters in them tell the story:
@@ -119,9 +126,9 @@ Every line names the time, the sender with port, the recipient with port and the
 | `F` | FIN | I am finished |
 | `R` | RST | Abort or refusal |
 
-The first three lines are the TCP handshake from chapter @network-and-command-line: `[S]`, `[S.]`, `[.]`. Line four carries the request with 74 bytes, line six the answer. At the end, both sides say goodbye.
+The first three lines are the TCP handshake from chapter @network-and-command-line: `[S]`, `[S.]`, `[.]`. Line four carries the request with 88 bytes, line six the answer. At the end, both sides say goodbye.
 
-The port `38682` on the side of the client is chosen at random and different for every connection. So it is of no use for rules and filters. Go by the port of the server.
+The port `45292` on the side of the client is chosen at random and different for every connection. So it is of no use for rules and filters. Go by the port of the server.
 
 ### Case 2: The service is missing
 
@@ -140,15 +147,15 @@ One question, one refusal, after less than one ten-thousandth of a second. This 
 
 ### Case 3: Somebody discards the packet
 
-A firewall that silently drops packets creates this pattern:
+A firewall that silently drops packets creates this pattern. There is none in the lab yet, but `fw` does the same when it does not forward. Switch forwarding off for a moment with `sysctl net.inet.ip.forwarding=0`, and let `guest` ask for the page with `curl -m 5 http://10.10.30.10/projects.html`. This time, the capture runs on `guest` itself:
 
-```text {on="web, Debian 13"}
-15:06:20.891268 IP 10.10.20.10.42392 > 10.10.30.10.443: Flags [S], seq 4149668323, length 0
-15:06:21.911855 IP 10.10.20.10.42392 > 10.10.30.10.443: Flags [S], seq 4149668323, length 0
-15:06:22.935843 IP 10.10.20.10.42392 > 10.10.30.10.443: Flags [S], seq 4149668323, length 0
+```text {on="guest, Debian 13"}
+12:31:08.123968 IP 10.10.20.10.43334 > 10.10.30.10.80: Flags [S], seq 1764836592, length 0
+12:31:09.143305 IP 10.10.20.10.43334 > 10.10.30.10.80: Flags [S], seq 1764836592, length 0
+12:31:10.167311 IP 10.10.20.10.43334 > 10.10.30.10.80: Flags [S], seq 1764836592, length 0
 ```
 
-Three times the same question, about one second apart, no answer. You recognize that it is the same question by the same number after `seq`. Either somebody discards the request, or the *answer* does not find its way back. A second capture on the server shows which of the two it is. If the request arrives there, look for the fault on the way back.
+Three times the same question, about one second apart, no answer. You recognize that it is the same question by the same number after `seq`. Either somebody discards the request, or the *answer* does not find its way back. A second capture on the server shows which of the two it is. If the request arrives there, look for the fault on the way back. Here, nothing arrives on `web`. Afterwards, switch forwarding on again.
 
 ### Memory aid
 
@@ -164,7 +171,7 @@ An empty capture is no proof that there is no traffic. Do the counter-check: sen
 
 ## What an eavesdropper sees
 
-Now you can see for yourself what chapter @cryptography was talking about. Capture an unencrypted request including its content:
+Now you can see for yourself what chapter @cryptography was talking about. Capture the request for the project list once more on `web`, this time including its content:
 
 ```console {on="web, Debian 13"}
 # tcpdump -A -ni ens18 'tcp port 80'
@@ -173,20 +180,35 @@ Now you can see for yourself what chapter @cryptography was talking about. Captu
 In the output, request and answer are there for anybody to read:
 
 ```text {on="web, Debian 13"}
-GET / HTTP/1.1
+GET /projects.html HTTP/1.1
 Host: 10.10.30.10
 ...
 <h1>Secret project list</h1>
 ```
 
-The same page fetched over HTTPS gives only unreadable characters. A search for the word "Secret" in the capture finds nothing. You are still not entirely invisible. The program `tshark` takes the capture apart:
+For the comparison, the same page has to come over HTTPS. You need the certificate `certificate.pem` and its key from Part B of the exercise in chapter @keys-and-certificates. If you have rolled `web` back since then, create them again. Start the test server from a folder of its own, because with `-WWW` it hands out every file in its folder, and the key must not be one of them:
+
+```console {on="web, Debian 13, OpenSSL"}
+$ mkdir page && cp /var/www/html/projects.html page && cd page
+$ openssl s_server -accept 8443 -key ../key.pem -cert ../certificate.pem -WWW
+```
+
+`admin` has to know the name and trust the certificate. So fetch the certificate, enter the name, and then ask for the page:
+
+```console {on="admin, Debian 13"}
+$ scp 10.10.30.10:certificate.pem .
+# echo '10.10.30.10 web.lab.example' >> /etc/hosts
+$ curl --cacert certificate.pem https://web.lab.example:8443/projects.html
+```
+
+Repeat the last line while `tcpdump -ni ens18 -w tls.pcap 'tcp port 8443'` runs on `web`. In the capture there are only unreadable characters. A search for the word "Secret" finds nothing. You are still not entirely invisible. The program `tshark` takes the capture apart (shortened):
 
 ```console {on="web, Debian 13"}
 $ tshark -r tls.pcap -Y tls
-    4   0.006523  10.10.10.10 → 10.10.30.10  TLSv1 1649 Client Hello (SNI=web.lab.example)
-    6   0.007631  10.10.30.10 → 10.10.10.10  TLSv1.3 1962 Server Hello, Change Cipher Spec, Application Data, ...
-    9   0.010405  10.10.10.10 → 10.10.30.10  TLSv1.3 168 Application Data
-   11   0.011194  10.10.30.10 → 10.10.10.10  TLSv1.3 581 Application Data, Application Data, Application Data
+    4   0.001660  10.10.10.10 → 10.10.30.10  TLSv1.2 1641 Client Hello (SNI=web.lab.example)
+    6   0.002442  10.10.30.10 → 10.10.10.10  TLSv1.3 1957 Server Hello, Change Cipher Spec, Application Data, ...
+    9   0.003139  10.10.10.10 → 10.10.30.10  TLSv1.3 185 Application Data
+   10   0.003175  10.10.30.10 → 10.10.10.10  TLSv1.3 321 Application Data
 ```
 
 Line 4 names the website in plain text after `SNI` (section @tls-how-does-the-browser-know-who-it-is-talking-to). The size and the time of the packets stay visible as well.
@@ -209,6 +231,8 @@ With longer captures, you lose track in the text output. **Wireshark** shows the
 3. Evaluate it there in Wireshark and delete it afterwards.
 
 This way the server needs no graphical interface. That is also safer: Wireshark takes hundreds of protocols apart, and in so much program code, bugs keep being found. So open captures from other people with an up-to-date version and never as an administrator.
+
+In the lab, step 2 does not work, and that is intended: no way leads from the lab to your own computer. There you evaluate the captures with `tshark` on `admin`. If you want to see Wireshark in the lab, install it on `office` (section @building-the-lab) while that machine still hangs on `vmbr0`.
 
 ### Two kinds of filters
 
@@ -273,7 +297,7 @@ And what do you do about scans from the internet? Little, because they are part 
 
 ## Exercise: The comparison
 
-**Part A: Plain text and encrypted (30 minutes).** From `admin`, fetch Juice Shop over HTTP at port 3000 and the test server from chapter @keys-and-certificates over HTTPS at port 8443. Capture both into separate files:
+**Part A: Plain text and encrypted (30 minutes).** From `admin`, fetch Juice Shop over HTTP at port 3000 and the page from section @what-an-eavesdropper-sees over HTTPS at port 8443. The test server must be running for that. Capture both into separate files:
 
 ```console {on="web, Debian 13"}
 # tcpdump -ni ens18 -w http.pcap 'host 10.10.30.10 and tcp port 3000'
@@ -312,6 +336,7 @@ Answer for each file: which addresses speak with each other? Which page was fetc
 - For every case there is a file in which the flags show the pattern.
 - You can explain why two measuring points would not have been enough in Part C.
 - For one open and one closed port, you can show the request and the answer of a scan in the capture.
+- On `web`, nginx is switched off again with `systemctl stop nginx`, and the test server has ended.
 - The captures are deleted after the exercise. In the lab that would not be necessary, but it is a good habit.
 
 ## Summary

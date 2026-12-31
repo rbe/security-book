@@ -22,9 +22,11 @@ and it hangs on the password set in a hurry.
 - In front of the server and on it: the firewalls
   What each one sees. Read the default. Private networks are often not filtered.
 - Born hardened: cloud-init
-  The complete user data file, in four pieces. No secrets in it. Check with `cloud-init schema`.
+  The complete user data file, in five pieces. SSH only from the office's fixed address (placeholder). The way out
+  is closed except for updates (`root` and `_apt`), name resolution and time. No secrets in it. Check with
+  `cloud-init schema`.
 - The address that knows everything
-  Metadata service, SSRF, IMDSv2, only `root` may ask.
+  Metadata service, SSRF, IMDSv2, only `root` may ask. Containers are forwarded and need the rule a second time.
 - What is often left open
   Object storage, databases, forgotten servers, DNS entries, snapshots.
 - Exercise: A server that sets itself up
@@ -51,7 +53,8 @@ stay in chapter @office-cloud. The file in the exercise must equal the printed o
 
 ## Tests
 - `debian.sh`: cloud-init accepts the file for the first start and finds a mistyped name, the
-  firewall in it loads, only port 22 is open, and only root reaches the metadata service. Not
+  firewall in it loads, only port 22 is open and only for the office, the way out is closed except for
+  updates, names and time, and neither other users nor containers reach the metadata service. Not
   covered: a real first start (cloud-init needs systemd for it), a cloud provider.
 
 ## New terms

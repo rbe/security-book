@@ -1,4 +1,4 @@
-# Proves: the read-only access, both scripts, the way back with checksums, the empty folder, and
+# Proves: rule 3 for "vault", the read-only access, both scripts, the way back with checksums, the empty folder, and
 #   that "vault" cannot delete on "offsite". The firewall fw stands between LAN and DMZ.
 # Not covered: Proxmox VE (vzdump, qmrestore), dumps of databases, cron, a copy to another place.
 
@@ -6,7 +6,16 @@ machine web vmbr30 10.10.30.10/24 10.10.30.1
 machine vault vmbr10 10.10.10.40/24 10.10.10.1
 machine offsite vmbr10 10.10.10.41/24 10.10.10.1
 start_fw
+listen web 22
 lab_rules | rules "the rule set of chapter setting-up-pf"
+prove vault web 10.10.30.10 22 filtered
+block 'vault = "10.10.10.40"' > rule3
+lab_rules | sed "s/^admin = .*/&\n$(grep '^vault' rule3)/; s|^pass in on .lan inet proto tcp from .admin to .web port 22 .*|$(grep '^pass' rule3)|" > pf.conf
+is "rule 3 stands there once" 1 grep -c '^pass.*(3)' pf.conf
+rules "rule 3 for the backup" < pf.conf
+prove vault web 10.10.30.10 22 open
+prove offsite web 10.10.30.10 22 filtered
+on web pkill -f http.server
 
 echo "--- Exercise, part A: practice data and the account that can only read"
 run() { commands "$1" | sed "${3:-}" | on "$2" sh -e; }

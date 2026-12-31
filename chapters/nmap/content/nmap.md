@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @permission and @network-and-command-line. You scan only what belongs to you or what you have written permission for. So keep the device list and the permission to test from chapter @permission at hand.
 
-> **Tested with:** The outputs shown come from a copy of the office network with nmap 7.95 on Debian 13, December 2026. They are shortened.
+> **Tested with:** The outputs shown come from a copy of the office network with nmap 7.95 on Debian 13, December 2026, those over IPv6 from the same network rebuilt in a virtual machine. They are shortened.
 
 ## How many devices do you have?
 
@@ -187,6 +187,40 @@ The scripts are divided into categories. `default` and `safe` are harmless. Be c
 $ nmap --script-help ssl-enum-ciphers
 ```
 
+## The second address: IPv6
+
+All scans so far used IPv4. Most devices also have an IPv6 address, and a firewall that knows only IPv4 leaves this second way open. With `-6`, nmap checks it. All kinds of scans from this chapter work the same way [5].
+
+Searching the whole network does not work any more. An IPv4 network with `/24` has 256 addresses. An ordinary IPv6 network with `/64` has 2⁶⁴, and at a million addresses per second a sweep would take more than 500,000 years. It would find only what happens to have a low number. So you need the addresses first. Take them from two places:
+
+- **the device list** of your router, which mostly shows both addresses
+- **the neighbor table** of your computer. It knows whoever has talked to you just now. The address `ff02::1` means "everybody in this network", so ask it first:
+
+```console {on="Debian 13"}
+$ ping -c 2 ff02::1%ens18
+$ ip -6 neigh
+fe80::3e37:12ff:fe5a:e91 dev ens18 lladdr 3c:37:12:5a:0e:91 DELAY
+fe80::1a66:daff:fe7c:19d4 dev ens18 lladdr 18:66:da:7c:19:d4 DELAY
+fe80::21b:a9ff:fec4:26f dev ens18 lladdr 00:1b:a9:c4:02:6f DELAY
+```
+
+The hardware addresses after `lladdr` tell you who is who: router, server and printer from the first step. After the `%` stands your network card, because addresses with `fe80::` are valid only behind it. You can scan them in the same way: `nmap -6 -F fe80::1a66:daff:fe7c:19d4%ens18`. Windows computers mostly do not answer this question. For them, use the device list, or look on the computer itself with question 1 from section @four-questions-four-systems.
+
+Then compare both ways to the same computer. `2001:db8:10::10` stands for the global address of the office server, from the device list. Here somebody has blocked the file share, but only for IPv4:
+
+```console {on="Debian 13, nmap"}
+# nmap --reason -p 22,445 192.168.10.10
+PORT    STATE    SERVICE      REASON
+22/tcp  open     ssh          syn-ack ttl 64
+445/tcp filtered microsoft-ds no-response
+# nmap -6 --reason -p 22,445 2001:db8:10::10
+PORT    STATE SERVICE      REASON
+22/tcp  open  ssh          syn-ack ttl 64
+445/tcp open  microsoft-ds syn-ack ttl 64
+```
+
+The two results have to be the same. If they are not, a rule is missing for one of the two.
+
 ## Being considerate
 
 A scan is harmless for a modern system. But there are devices that react to unusual requests by crashing: old printers, machine controls, medical technology, laboratory devices. That is how the company in chapter @permission lost its printer. The nmap manual calls such crashes rare but possible, and advises getting permission beforehand [4].
@@ -220,12 +254,12 @@ Lines with a minus have disappeared, lines with a plus are new. Here Jonas has s
 
 The inventory itself needs only a few columns:
 
-| Address | Device | Responsible | Services | Needed? | Last checked |
-|---|---|---|---|---|---|
-| `192.168.10.10` | Office server, Debian 13 | Jonas | SSH, file share | yes | December 25, 2026 |
-| `192.168.10.50` | Printer in the hallway | Mira | Printing, web interface | yes | December 25, 2026 |
+| Address | Device | Version, updates until | Responsible | Services | Needed? | Last checked |
+|---|---|---|---|---|---|---|
+| `192.168.10.10` | Office server | Debian 13, August 2028 | Jonas | SSH, file share | yes | December 25, 2026 |
+| `192.168.10.50` | Printer in the hallway | Firmware of March 2025, *ask the maker* | Mira | Printing, web interface | yes | December 25, 2026 |
 
-Always enter a name under *Responsible*. A device that nobody is responsible for gets no updates. The previous tenant's camera was taken down the same day.
+Always enter a name under *Responsible*. A device that nobody is responsible for gets no updates. The third column says until when the maker delivers security updates (*end of support* in the makers' lists). After this date, a vulnerability stays open for good. So plan the replacement before it, and put the date in the calendar. The date for Debian comes from its package `distro-info-data`. The previous tenant's camera was taken down the same day.
 
 > **Careful:** To an attacker, an inventory like this is worth its weight in gold. Do not put it on a network drive that everybody can read.
 
@@ -237,7 +271,7 @@ The goal is an inventory of your own network, at home or in the office. Everybod
 
 **Part B: Finding names (30 minutes).** For every address, find out which device it is and who looks after it. The maker behind the hardware address, the device list in your router's interface and the plug help you: pull it and see who is missing. Do not do that with devices that belong to others or are in use.
 
-**Part C: Counting doors (30 minutes).** Check the devices from part B that your permission covers with `nmap -F`, one after the other. Leave out sensitive ones. Repeat the scan with `-sV` on the two devices with the most open ports. Enter everything in the inventory and answer the column *Needed?*.
+**Part C: Counting doors (30 minutes).** Check the devices from part B that your permission covers with `nmap -F`, one after the other. Leave out sensitive ones. Repeat the scan with `-sV` on the two devices with the most open ports. Repeat it with `-6` on one device that has an IPv6 address. Enter everything in the inventory, look up the version and the end of support, and answer the column *Needed?*.
 
 **Part D: Comparing inside and outside (15 minutes).** Scan your own computer from a *second* one. Compare the result with the list from chapter @network-and-command-line that you made *on* the computer. Do they match? If not, why?
 
@@ -258,6 +292,7 @@ The goal is an inventory of your own network, at home or in the office. Everybod
 
 - Every line in the inventory has a responsible person.
 - You have noted from which network the scan was made.
+- Every device has a version and a date until which it gets updates, or a question to the maker.
 - Every open port has a purpose, or a date by which you will clear it up.
 - The result file has a date in its name, and the next round is in the calendar.
 
@@ -267,6 +302,7 @@ The goal is an inventory of your own network, at home or in the office. Everybod
 - nmap derives states from answers. `--reason` shows from which one.
 - Open means: somebody is listening. Closed means: nobody at the moment. Filtered means: something is standing in front of it.
 - There are four steps: hosts, ports, versions, scripts.
+- An IPv6 network is too large to search. Take the addresses from the device list or the neighbor table, and scan with `-6`.
 - A result holds only for the place from which the scan was made.
 - Comparing two scans tells you more than either of them alone.
 
@@ -275,7 +311,8 @@ The goal is an inventory of your own network, at home or in the office. Everybod
 1. A port is `open` from inside and `filtered` from outside. Is that a contradiction?
 2. From a defender's point of view, why is `closed` less reassuring than `filtered`?
 3. nmap reports the service `http-proxy` at port 8080. How certain is that?
-4. Your scan of all ports finds an unknown service at port 48123 on a server. What do you do next?
+4. Why do you not search an IPv6 network with `nmap -6 -sn`, and what do you do instead?
+5. Your scan of all ports finds an unknown service at port 48123 on a server. What do you do next?
 
 <details>
 <summary>Answers</summary>
@@ -283,7 +320,8 @@ The goal is an inventory of your own network, at home or in the office. Everybod
 1. No. That is how it should be if a firewall shields the service from the outside.
 2. The port is closed only as long as no program is running there. A filtered port stays out of reach even if somebody starts a service by accident.
 3. Without `-sV`, not at all. nmap has only looked up the usual meaning of the port number.
-4. Find out the program behind it on the server with `ss -tulpn` and ask the five questions from section @needed-or-not. If you cannot find the program there, that is a serious sign of a break-in.
+4. It has too many addresses, 2⁶⁴ in an ordinary network. You take the addresses from the router's device list or from the neighbor table and scan them one by one.
+5. Find out the program behind it on the server with `ss -tulpn` and ask the five questions from section @needed-or-not. If you cannot find the program there, that is a serious sign of a break-in.
 
 </details>
 
@@ -301,3 +339,4 @@ You now know what is in your network. Some of the devices are there only because
 2. Nmap Reference Guide, Port Scanning Techniques, <https://nmap.org/book/man-port-scanning-techniques.html>
 3. Nmap Reference Guide, Options Summary, <https://nmap.org/book/man-briefoptions.html>
 4. Nmap Network Scanning, Legal Issues, <https://nmap.org/book/legal-issues.html>
+5. Nmap Reference Guide, Miscellaneous Options, <https://nmap.org/book/man-misc-options.html>. Read in the manual page that belongs to the program.

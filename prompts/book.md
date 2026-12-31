@@ -8,7 +8,7 @@ rest. A chapter writer reads Part A, step 3 and one file from `chapters/`.
 | 1 | `prompts/plan.md` and `CONTENTS.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures, glossary, translation and tests |
 | 3 | chapters @nothing-to-steal to @responding in English, each from `chapters/LABEL.md` |
-| 4 | the German edition of each approved chapter |
+| 4 | the German edition of each approved chapter (waits, see "Two editions") |
 | 5 | chapter @glossary, the glossary |
 | 6 | checked commands and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
@@ -50,6 +50,12 @@ them with their dates, and below them what is open. Write every new decision by 
     appears only as an example of a fact, with its source.
 
 ## Two editions
+**Right now there is only the English edition.** I had the German one taken out on 31 December 2026, because the English
+book changes a lot, and it is translated again later. Until I say so, skip step 4, write no files with `.de.` in their
+name, leave the German explanations in `glossary.txt` empty, and read "both editions" as "the English edition". The German
+titles and names of terms stay. `LANGS` in the Makefile says which editions are built. The rest of this section holds
+once there is a translation again.
+
 The book is written in English. Then it is translated into German. English is the source: a change of
 content starts there and reaches the German edition by translation, never the other way round. If a
 mistake shows up while translating, correct the English chapter first.
@@ -81,8 +87,9 @@ mistake shows up while translating, correct the English chapter first.
 says what each chapter must achieve. If a title or the order changes, change both together; if a section
 changes, change `CONTENTS.md`. `make check` compares them with each other and with the chapters.
 
-Part I stands on its own. Parts II and III each open with what comes before technology: risks,
-permission and data protection in part II, formal requirements and the lab in part III. The lab
+Part I stands on its own. Part II opens with one chapter on what to do first, `first-week`, so that nobody waits for a
+backup until the last chapter. Then both parts begin with what comes before technology: risks,
+permission and data protection in part II, the rules that apply, one shared analysis and the lab in part III. The lab
 is needed only in part III. Part II works with the reader's own computer, phone and network; its
 examples use the office network below. The way through part II: understand (up to
 `common-attacks`), see (`nmap`), protect (`wifi` to
@@ -217,11 +224,11 @@ office, without the lab.
 | Machine | Role | Address |
 |---|---|---|
 | `fw` (VM 201) | OpenBSD, 1 GB RAM, 32 GB disk | `vio0` 10.10.10.1, `vio1` 10.10.20.1, `vio2` 10.10.30.1 |
-| `admin` (211) | Debian, administration, in the LAN | 10.10.10.10 |
+| `admin` (211) | Debian, for managing, in the LAN | 10.10.10.10 |
 | `guest` (221) | Debian, guest network | 10.10.20.10 |
-| `web` (231) | Debian with Podman, Juice Shop on port 3000, DMZ | 10.10.30.10 |
+| `web` (231) | Debian with Podman, Juice Shop (`docker.io/bkimminich/juice-shop:v20.5.0`, pinned) on port 3000, DMZ | 10.10.30.10 |
 | `office` (212) | Debian with Xfce and Firefox, in the LAN, from chapter @central-login | 10.10.10.30 |
-| `vault` (213), `offsite` (214) | backup hosts, in the LAN, from chapter @server-backup | 10.10.10.40, .41 |
+| `vault` (213), `offsite` (214) | backup hosts, in the LAN of the lab (in a real network `vault` stands in the backup zone), from chapter @server-backup | 10.10.10.40, .41 |
 | `accounts` (215) | Samba domain controller for `ad.lab.example`, only in chapter @central-login | 10.10.10.5 |
 | `loghost` (216) | log collector with rsyslog and OpenSMTPD, alone in its own zone (`vmbr50`, `vio3` of `fw`), from chapter @monitoring | 10.10.50.20 |
 | `cluster` (217) | K3s, alone on `vmbr60` without a way out, only in chapter @kubernetes | 10.10.60.10 |
@@ -231,13 +238,22 @@ office, without the lab.
 - Bridges `vmbr10` (LAN), `vmbr20` (guests) and `vmbr30` (DMZ) have no network card and no
   address on the Proxmox host. The lab has no way to the internet: tools are installed in
   the Debian template (900, `debian-template`) beforehand. A tool for the machines of chapter @lab
-  goes into the template in section @building-the-lab. A machine that a later chapter adds gets its own
+  goes into the template in section @building-the-lab, so no later chapter creates `web` or `admin` anew. The template also holds the
+  images of Juice Shop and ZAP. Its services that start by themselves are switched off. cloud-init and opensmtpd stay out of it.
+  A machine that a later chapter adds gets its own
   packages while its clone still hangs on `vmbr0`, and moves into the lab afterwards.
+- Files get into the lab one way only: the template has a clone of `rbe/security-book-examples` in
+  `/opt/security-book-examples`. Everything else the reader types.
+- Section "All machines of the lab" of chapter @lab lists every machine with its number, bridge, memory, the chapter that adds it and when
+  it may be switched off. A chapter that adds a machine adds a row there and checks the sum below the table.
 - The Debian interface is `ens18`. The snapshot is called `clean`.
-- The log zone 10.10.50.0/24 (firewall .1) is added in chapter @monitoring. All zones deliver to it, and
-  no connection starts there.
-- WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The branch office is
-  10.20.10.0/24. The maintenance zone for service providers is 10.10.41.0/24. Chapter @university-network has its own bridge and addresses.
+- The log zone 10.10.50.0/24 (firewall .1) is added in chapter @monitoring. All zones except the guests deliver
+  to it, and no connection starts there.
+- The zone of the IT is the "management zone", lower case. "Administration" is only the personnel and exam office
+  of the university.
+- WireGuard uses 10.10.40.0/24 (firewall .1, laptop .2) and UDP 51820. The maintenance zone for service
+  providers is 10.10.41.0/24 (technician .2). The link to the branch office uses 10.10.42.0/24 (firewall .1, branch .2), and the network of
+  the branch is 10.30.10.0/24. 10.20.0.0/16 belongs to the university. Chapter @university-network has its own bridge and addresses.
 
 ### Reference versions and how to test
 | System | Version (December 2026) | Tests |
@@ -254,30 +270,33 @@ they run.
 ## The rule matrix (planned in @planning-firewalls, built in @setting-up-pf, extended later)
 | No. | From | To | Allowed |
 |---|---|---|---|
-| 1 | LAN | firewall | SSH |
+| 1 | `admin` | firewall | SSH |
 | 2 | all | firewall | ping |
-| 3 | LAN | `web` | SSH, also the backup of chapter @server-backup |
+| 3 | `admin` | `web` | SSH; chapter @server-backup adds `vault` as a second source |
 | 4 | LAN | `web` | 3000 |
 | 5 | guests | `web` | 3000 |
-| 6 | LAN | `guest` | SSH (exercise @exercise-your-rule-matrix) |
+| 6 | `admin` | `guest` | SSH (exercise @exercise-your-rule-matrix) |
 | 7 | guests | firewall | UDP 51820 (chapter @vpn) |
 | 8 | tunnel | `web` | SSH (chapter @vpn) |
-| 9 | LAN, guests, DMZ | `loghost` | TCP 514 (chapter @monitoring) |
+| 9 | LAN, DMZ | `loghost` | TCP 514 (chapter @monitoring) |
 | 10 to 13 | university zones | | chapter @university-network |
 | 14 | `admin` | `loghost` | SSH (chapter @monitoring) |
 | 15 | maintenance zone | `web` | SSH, only while the anchor `maintenance` is loaded (chapter @vpn) |
 | 16 | LAN, guests | `proxy` | TCP 443 (chapter @web-proxy) |
 | 17 | LAN | `proxy` | TCP 3128 (chapter @web-proxy) |
 | 18 | `admin` | `proxy` | SSH (chapter @web-proxy) |
+| 19 | tunnel | firewall | DNS (section "Names through the tunnel" of chapter @vpn) |
 | 20 | LAN | internet | everything, logged, for two weeks (section @from-the-lab-to-the-real-line) |
 | 21, 22 | LAN | firewall | DNS, time (section @from-the-lab-to-the-real-line) |
 | 23 to 25 | LAN | internet | web, mail at the provider (section @from-the-lab-to-the-real-line) |
 | 26, 27 | `web` | firewall, internet | DNS, update sources (section @from-the-lab-to-the-real-line) |
+| 28, 29 | guests | firewall | DNS, DHCP, both with `quick` (section "Rules for a guest Wi-Fi" of chapter @setting-up-pf) |
+| 30, 31 | guests | internet | web (section "Rules for a guest Wi-Fi" of chapter @setting-up-pf) |
 
-Rules 20 to 27 are for a real internet line and are not part of the lab.
+Rules 20 to 31 are for a real internet line and are not part of the lab.
 
 Everything else is blocked and logged. `pf.conf` uses `set block-policy drop`,
-`block log all`, `antispoof`, the table `<blocked>` (later also `<guessers>`), rule
+`block log all`, `antispoof`, the macros `web` and `admin`, the table `<blocked>` (later also `<guessers>`), rule
 numbers as comments and `pass out inet`. IPv6 is blocked on purpose until section @from-the-lab-to-the-real-line. New
 rules are loaded with a lifeline that restores `pf.conf.good` after 120 seconds.
 
@@ -316,7 +335,7 @@ talks. The glossary has both.
 | table of proofs, counter-check | Nachweistabelle, Gegenprobe |
 | security objectives, protection requirement | Schutzziele, Schutzbedarf |
 | ZAP (not OWASP ZAP) | ZAP |
-| low, medium, high (risk levels in the impact assessment and the joint analysis of chapter @requirements) | gering, mittel, hoch |
+| low, medium, high (risk levels in the impact assessment of chapter @requirements and the joint analysis of chapter @one-analysis) | gering, mittel, hoch |
 
 ## Questions and report
 If something is unclear and a wrong guess would waste the work, ask me first. If you do
@@ -465,7 +484,7 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 ## Makefile targets
 | Target | What it does |
 |---|---|
-| `all` | both editions: `build/it-security.*` in English, `build/it-security-de.*` in German |
+| `all` | the editions in `LANGS`: `build/it-security.*` in English, `build/it-security-de.*` in German |
 | `en`, `de` | one edition in all four formats, with one PDF per part |
 | `html` | one file per edition with embedded images and `tools/book.css` |
 | `docx`, `odt` | with the style templates `tools/reference.*`, and `tools/odt_lines.py` for the borders in LibreOffice tables |
@@ -580,6 +599,8 @@ Stops with a list of everything that is out of order:
 - a labeled code block of more than 16 lines, and two blocks of a different kind without text between them
 - an up-to-date translation with other section labels, code, code labels or citations than the English chapter
 
+Without any German chapter, it says nothing about translations.
+
 With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write nothing and stop
 when a file is out of date.
 
@@ -627,7 +648,7 @@ A missing or ambiguous block and a test without a single check count as failures
 `glossary.txt` has one term per line: `chapter label|English (second name)|German|English explanation|German
 explanation`. A sixth field names the languages (`en`, `de` or `both`) in which the term is also an everyday
 word. `glossary.py` builds `content/glossary.md` and `content/glossary.de.md` from the intro, the terms sorted
-in that language and the self-test. It sorts umlauts like the base letter and stops with an error when a term
+in that language and the self-test. It builds an edition only if its intro exists. It sorts umlauts like the base letter and stops with an error when a term
 is missing from the list "New terms" or "Neue Begriffe" of its chapter, or the other way round.
 
 **Done when**

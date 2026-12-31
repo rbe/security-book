@@ -12,7 +12,7 @@ pic = Drawing(900, 360, "Remote access and site-to-site VPN", "On the left, two 
 pic.text(215, 28, "Remote access", 17, True); pic.text(675, 28, "Site-to-site VPN", 17, True)
 pic.box(20, 60, 140, 70, ["Laptop", "on the road"], "blue"); pic.box(20, 230, 140, 70, ["Phone", "at home"], "blue"); pic.box(290, 60, 130, 240, ["Firewall", "office"], "red")
 pic.line((160, 95), (286, 95), color="green"); pic.line((160, 265), (286, 265), color="green"); pic.text(223, 82, "Tunnel"); pic.text(223, 252, "Tunnel")
-pic.box(480, 60, 160, 70, ["Office network", "10.10.10.0/24"], "blue"); pic.box(480, 230, 160, 70, ["Firewall", "office"], "red"); pic.box(720, 60, 160, 70, ["Branch network", "10.20.10.0/24"], "blue"); pic.box(720, 230, 160, 70, ["Firewall", "branch"], "red")
+pic.box(480, 60, 160, 70, ["Office network", "10.10.10.0/24"], "blue"); pic.box(480, 230, 160, 70, ["Firewall", "office"], "red"); pic.box(720, 60, 160, 70, ["Branch network", "10.30.10.0/24"], "blue"); pic.box(720, 230, 160, 70, ["Firewall", "branch"], "red")
 pic.line((560, 134), (560, 226), both=True); pic.line((800, 134), (800, 226), both=True); pic.line((644, 265), (716, 265), both=True, color="green"); pic.text(680, 252, "Tunnel")
 pic.text(215, 340, "Devices connect one by one", italic=True); pic.text(680, 340, "Computers notice nothing", italic=True)
 pic.save("vpn-types.svg")

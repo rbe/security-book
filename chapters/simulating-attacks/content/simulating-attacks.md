@@ -8,7 +8,7 @@
 
 ## "Have we ever tried that?"
 
-The planning office has a good year behind it. The firewall is in place, the logs come together on `loghost`, six alarms are set up. Jonas presents the state of things to the boss. She listens and asks: "And if somebody comes in through the web server tomorrow, what happens then?"
+The planning office has a good year behind it. The firewall is in place, the logs come together on `loghost`, the alarms from chapter @monitoring are set up. Jonas presents the state of things to the boss. She listens and asks: "And if somebody comes in through the web server tomorrow, what happens then?"
 
 "The firewall blocks the way into the LAN, and I get an alarm."
 
@@ -119,7 +119,7 @@ Do not mistake the map for a list of tasks. Nobody covers all the techniques, an
 
 **What protects:** It is best if there is nothing to guess. With `PasswordAuthentication no` (chapters @keys-and-certificates and @hardening-servers), SSH accepts no passwords. Where they are necessary, a second factor helps, and so does the connection limit with `overload` (section @acting-tables-and-limits).
 
-**What you should prove:** The server offers no login with a password. A single failed attempt appears on `loghost`. The table `<guessers>` works, and entries expire again.
+**What you should prove:** The server offers no login with a password. A single failed attempt appears on `loghost`. The table `<guessers>` works for the published service on port 2222, and entries expire again.
 
 ### Scenario 2: A known vulnerability is exploited
 

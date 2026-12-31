@@ -26,11 +26,16 @@ fw pfctl -q -t blocked -T delete 10.10.20.10
 prove guest web 10.10.30.10 3000 open
 
 echo "--- Connection limit"
+# The LAN plays the internet: vio0 belongs to the group egress
+listen web 2222
 fw ifconfig vio0 group egress
 { lab_rules; block 'table <guessers> persist'; } | rules "the connection limit"
-for number in 1 2 3 4 5 6 7 8; do on admin nc -z -w 1 10.10.10.1 22; done 2>/dev/null
+is "the first connections reach the service on web" "open open" \
+    sh -c 'cat | xargs' < <(for number in 1 2; do on admin nc -z -w 3 10.10.10.1 2222 2>/dev/null && echo open || echo closed; done)
+for number in 1 2 3 4 5 6 7 8; do on admin nc -z -w 1 10.10.10.1 2222; done 2>/dev/null
 has "too many connections end in the table" '10.10.10.10' fw pfctl -t guessers -T show
-prove admin fw 10.10.10.1 22 filtered
+prove admin "the published service" 10.10.10.1 2222 filtered
+prove admin "fw, the block covers everything" 10.10.10.1 22 filtered
 line=$(block 'guessers -T expire' | cut -d' ' -f6-)
 fw sh -c "$line" 2>/dev/null
 has "after a minute the entry is still there" '10.10.10.10' fw pfctl -t guessers -T show

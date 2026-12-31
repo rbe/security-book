@@ -2,7 +2,7 @@
 
 A book in three parts: "Safe in Everyday Life" for everybody who uses a computer, a phone and Wi-Fi, "The Small Office", and "Networks and Servers" for administrators and technically skilled readers in universities, small companies and home labs. The main example is pf on OpenBSD, joined by Linux, Windows and macOS. Laws, authorities and standards are those of Germany and the EU.
 
-The book has two editions from this repository. English is the main language, and German is the translation. As long as a new chapter is not translated, the German edition shows the English text with a note. `make status` lists what is missing.
+The book is written in English. A German translation follows later. The first one was taken out on December 31, 2026, because the English text is changing a lot. It is in the Git history up to commit `93ecc08`, and the tools for a second edition are still here (section [The German edition](#the-german-edition)).
 
 ## Topics
 
@@ -12,32 +12,37 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 |---|---|---|
 | I | What there is to steal, and what to protect first | `nothing-to-steal` |
 | I | Passwords, password manager, second factor, passkeys | `one-password` |
-| I | False messages, calls and shops | `urgent-mail` |
-| I | Computer and phone: updates, accounts, apps, loss, ad filter | `your-computer`, `your-phone` |
-| I | Wi-Fi at home and guest network | `pinboard` |
+| I | False messages, attachments, calls and shops | `urgent-mail` |
 | I | Backup of photos and files, disposal of old devices | `photos-gone` |
+| I | Computer and phone: updates, accounts, apps, messenger, loss, ad filter | `your-computer`, `your-phone` |
+| I | Wi-Fi at home and guest network | `pinboard` |
 | I | Privacy, tracking, AI chats, choice of provider, right of access | `what-others-know` |
-| I | The first hour after an incident | `it-happened` |
+| I | Helping relatives, children's devices, accounts after an illness or a death | `helping-others` |
+| I | The first hour after an incident, identity theft and its letters | `it-happened` |
+| II | Where to start: the first week, month and three months | `first-week` |
 | II | Risks, protection requirement, defense in depth | `risks` |
 | II | German criminal law, permission to test | `permission` |
-| II | GDPR and BDSG, deletion, AI services in the office | `data-protection` |
+| II | GDPR and BDSG, informing employees, deletion, AI services in the office | `data-protection` |
 | II | Networks, OSI model, command line on four systems | `network-and-command-line` |
 | II | Encryption, signatures, TLS, GPG, YubiKey | `cryptography` |
-| II | Common attacks, from phishing to use after free, race conditions and DDoS | `common-attacks` |
-| II | Inventory of a network with nmap | `nmap` |
+| II | Common attacks, from phishing to stolen sessions and DDoS | `common-attacks` |
+| II | Inventory of a network with nmap, IPv6 included | `nmap` |
 | II | Wi-Fi, router, DNS filter and phone calls in the office | `wifi` |
 | II | Firewalls of Linux, Windows and macOS | `host-firewalls` |
-| II | Workplaces, phones, shared drives, email (SPF, DKIM, DMARC, DNSSEC, DANE), joining and leaving | `workplaces` |
+| II | Workplaces, phones, shared drives | `workplaces` |
+| II | Email: SPF, DKIM, DMARC, the callback rule | `office-email` |
+| II | Accounts outside the house, joining and leaving, archive, disposal of devices, on the road | `accounts-and-people` |
 | II | Physical security, service providers, remote maintenance | `visitors-and-providers` |
 | II | Backup with a NAS and USB disks | `office-backup` |
 | II | Cloud services, sharing, alternatives from the EU | `office-cloud` |
-| II | Where to start, policy, emergency card, working without IT | `emergency` |
-| III | NIS-2, Grundschutz++, impact assessment, Standard Data Protection Model | `requirements` |
+| II | Policy, emergency card, working without IT, office calendar | `emergency` |
+| III | NIS-2, Grundschutz++, impact assessment | `requirements` |
+| III | One risk analysis for the organization and for people, Standard Data Protection Model | `one-analysis` |
 | III | A lab with Proxmox VE and Podman | `lab` |
-| III | SSH keys, certificates, client certificates between services | `keys-and-certificates` |
+| III | SSH keys, certificates, client certificates between services, DNSSEC and DANE for mail | `keys-and-certificates` |
 | III | tcpdump and Wireshark | `traffic-analysis` |
 | III | Network zones, rule matrix, industrial and building technology (OT) | `planning-firewalls` |
-| III | pf on OpenBSD, the same with nftables, DNSSEC, IPv6 | `setting-up-pf`, `running-pf` |
+| III | pf on OpenBSD, the same with nftables, German internet lines, VLANs and guests in the office, DNSSEC, IPv6 | `setting-up-pf`, `running-pf` |
 | III | WireGuard, IPsec, access on call | `vpn` |
 | III | VLANs, 802.1X, switches, two firewalls | `university-network` |
 | III | Hardening, changes with a way back | `hardening-servers` |
@@ -47,12 +52,12 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | III | Kubernetes | `kubernetes` |
 | III | Rented servers, cloud-init, metadata service | `rented-servers` |
 | III | Backups that an intruder cannot delete | `server-backup` |
-| III | Central login, administrator tiers, LAPS | `central-login` |
+| III | Central login, administrator tiers, LAPS, a taken-over domain | `central-login` |
 | III | Logs, intrusion detection, decoys, alarms | `monitoring` |
-| III | Advisories, CVE and CVSS, vulnerability scan | `vulnerabilities` |
+| III | Advisories, CVE and CVSS, buffer overflow, use after free, race conditions, vulnerability scan | `vulnerabilities` |
 | III | OWASP Top 10, ZAP | `owasp` |
 | III | Injection, XSS, CSRF, SSRF, cookies | `untrusted-input` |
-| III | Web proxy, login in front of an application, web application firewall, virus scanner | `web-proxy` |
+| III | Web proxy, login in front of an application, web application firewall, response headers, virus scanner | `web-proxy` |
 | III | An online shop that knows little about its customers | `online-shop` |
 | III | Penetration test, attack simulation, MITRE ATT&CK | `simulating-attacks` |
 | III | Incident response, evidence, reporting, yearly plan | `responding` |
@@ -61,11 +66,11 @@ Terms from all chapters, in English and German, are in `glossary`.
 
 ## State
 
-- All chapters are written in English and translated into German. The lab (chapter `lab`) is needed only in part III.
+- All chapters are written in English. The German edition is left out for now. The lab (chapter `lab`) is needed only in part III.
 - The instructions in part I follow the BSI, the police and the consumer advice centers. They were not tried with real phones, private computers, a router or accounts of particular providers.
 - Chapter `simulating-attacks` covers planning, proof and report, but has no instructions for breaking in. Chapter `common-attacks` too explains attacks only as far as the defense needs it. The exercise of chapter `simulating-attacks` has not been played through in the lab yet.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now there are none.
-- The examples for OpenBSD (pf, httpd, WireGuard, CARP and pfsync) ran on OpenBSD 8.0 in virtual machines. The box "Tested with" ("Zum Stand" in German) at the start of a chapter always says what was tried and what was not.
+- The examples for OpenBSD (pf, httpd, WireGuard, CARP and pfsync) ran on OpenBSD 8.0 in virtual machines. The box "Tested with" at the start of a chapter always says what was tried and what was not.
 - The tests are in the `tests/` folder of each chapter and can be repeated (section [Test](#test)). Chapter `lab` has none, because they would need a computer with Proxmox VE.
 - The outputs of `nmap` and `ufw` in part II come from a copy of the office network made of network namespaces on Debian 13. Setup and measurement in chapter `wifi` were not tried on a real router.
 - The DNS filters and the browser extension (chapters `your-phone`, `what-others-know` and `wifi`) were not tried on real phones or a real router. DNSSEC validation and the blocklist in `unbound` ran on OpenBSD 8.0 with a practice zone.
@@ -83,7 +88,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 - Chapter `kubernetes` ran with K3s on a single test machine, not in the lab on Proxmox VE.
 - Backup and central login (chapters `server-backup` and `central-login`) ran in a copy, not in the lab on Proxmox VE.
 - The practice page of chapter `untrusted-input` ran with Firefox 153 ESR and Chromium 159 in a copy, not in the lab on Proxmox VE. Safari was not checked.
-- No lawyer has reviewed the legal sections (chapters `permission`, `data-protection`, `office-cloud`, `requirements`, `emergency`, `untrusted-input`, `web-proxy`, `online-shop` and `responding`).
+- No lawyer has reviewed the legal sections (chapters `permission`, `data-protection`, `accounts-and-people`, `office-cloud`, `requirements`, `one-analysis`, `emergency`, `it-happened`, `helping-others`, `untrusted-input`, `web-proxy`, `online-shop` and `responding`).
 - Look again before every release: step 6 in [`prompts/book.md`](prompts/book.md) lists laws, periods, prices and versions that were changing in December 2026.
 
 ## Build
@@ -93,14 +98,11 @@ You need only `make` and [Podman](https://podman.io). All other tools (pandoc, X
 The first call builds the image. That takes some minutes and about 1 GB. After that, the build works without a network.
 
 ```console
-$ make            # both editions as HTML, Word, LibreOffice and PDF in build/, and one PDF per part
-$ make en         # only the English edition: build/it-security.*
-$ make de         # only the German edition: build/it-security-de.*
-$ make pdf        # only one format, in both languages
+$ make            # the book as HTML, Word, LibreOffice and PDF in build/, and one PDF per part
+$ make pdf        # only one format: build/it-security.pdf
 $ make parts      # one PDF per part, each with a glossary of its terms
-$ make check      # check chapters, contents, translations, sources, references, images and generated files
+$ make check      # check chapters, contents, sources, references, images and generated files
 $ make links      # where "step 3", "part B" or "rule 7" lead
-$ make status     # which chapters are not translated yet, or behind
 $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
@@ -110,7 +112,7 @@ $ make help       # all targets
 $ make -j4        # everything, four files at the same time
 ```
 
-`make release` stops as long as marks are open or translations are missing or behind. `make release LANGS=en` looks at the marks only and builds the English edition.
+`make release` stops as long as marks are open.
 
 The image is based on Ubuntu 26.04 LTS with the normal packages of this version. So the versions of pandoc and LaTeX stay the same, and Ubuntu only delivers fixes. To get them, delete the image and run `make image`. After every change to `Containerfile`, `make` builds a new image. `podman images` shows old images, `podman rmi` deletes them.
 
@@ -150,10 +152,8 @@ Everything that belongs to a chapter is in one folder:
 ```text
 chapters/setting-up-pf/
 ├── content/setting-up-pf.md       English text with exercise, review questions and sources
-├── content/setting-up-pf.de.md    German text
-├── images/                        figures: router.svg and router.de.svg
+├── images/                        figures: router.svg and others
 ├── scripts/diagrams.py            draws the figures of this chapter
-├── scripts/diagrams.de.txt        the German words in them
 └── tests/lab.sh                   checks the commands of this chapter
 ```
 
@@ -163,7 +163,7 @@ chapters/setting-up-pf/
 | `CONTENTS.md` | Table of contents: parts, chapters with German titles, sections |
 | `chapters/` | The chapters, one folder each |
 | `chapters/order.txt` | The parts of the book, and the chapters in order |
-| `metadata*.yaml` | Titles of both editions, and settings for the formats |
+| `metadata*.yaml` | Titles, and settings for the formats. `metadata.de.yaml` waits for the German edition |
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book can be rebuilt with, and the book plan `plan.md` |
@@ -178,11 +178,11 @@ chapters/setting-up-pf/
 4. Add new terms to `chapters/glossary/scripts/glossary.txt`, with their German names.
 5. Run `make diagrams glossary check`, then `make`.
 
-### The two languages
+### The German edition
 
-A change of content starts in the English chapter and is then carried over to the German one. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
+There is none right now. `LANGS := en` in the `Makefile` builds the English book alone. When the translation starts again, set `LANGS := en de`. Chapters without a German text then appear in English with a note, and `make status` lists them. A change of content always starts in the English chapter and is then carried over to the German one. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
 
-1. Write the German text in `content/LABEL.de.md`. Headings name the English label: `## Dahinter trennen {#separating-what-comes-behind-it}`. Commands and files stay the same.
+1. Write `chapters/glossary/scripts/intro.de.md` and `self-test.de.md` first, because the German glossary is built only with them. Then write the German text of a chapter in `content/LABEL.de.md`. Headings name the English label: `## Dahinter trennen {#separating-what-comes-behind-it}`. Commands and files stay the same.
 2. Put the German words of the figures into `scripts/diagrams.de.txt`, one `English = German` per line.
 3. Add the German explanations to `glossary.txt`.
 4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
@@ -195,7 +195,7 @@ There are no numbers in the texts. The build counts:
 
 | In the text | In the book |
 |---|---|
-| `chapter @wifi`, `Kapitel @wifi` | number of the chapter in `chapters/wifi/` |
+| `chapter @wifi` | number of the chapter in `chapters/wifi/` |
 | `section @separating-what-comes-behind-it` | number of the section with the English heading "Separating what comes behind it" |
 | `figure @wifi-zones` | number of the figure `wifi-zones.svg` |
 | `part @part-3` | number of the part: "III" |
@@ -206,5 +206,5 @@ To move a chapter, move its line in `order.txt` and its entries in `CONTENTS.md`
 
 Two groups of files are generated and never changed by hand:
 
-- Figures: change `scripts/diagrams.py` or `scripts/diagrams.de.txt` in the chapter, then run `make diagrams`. Only the figures of chapters `risks` and `lab` are drawn by hand.
+- Figures: change `scripts/diagrams.py` in the chapter, then run `make diagrams`. Only the figures of chapters `risks` and `lab` are drawn by hand.
 - The glossary: change `chapters/glossary/scripts/glossary.txt`, then run `make glossary`. The script checks that the terms match the chapters.

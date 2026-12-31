@@ -29,6 +29,11 @@ the provider's and one nobody can name.
   Let's Encrypt, `acme-client`, automatic renewal.
   - Telling the program the right certificate
     `--cacert` instead of `-k`.
+- Certificates in the name system: DNSSEC and DANE
+  A table of DNSSEC, DANE and MTA-STS. What the office does itself (sign the domain) and what only the provider can
+  do (DANE belongs to the name of the mail server). Switch DNSSEC off before moving the domain. Three
+  `dig` queries and a counter-check with a provider from the BSI's E-Mail-Checker. Chapter @office-email comes before
+  this one, so SPF, DKIM and DMARC are known.
 - Client certificates: the visitor shows an ID too
   Own CA, `httpd` on OpenBSD, limits and revocation. Let's Encrypt no longer issues client
   certificates.
@@ -63,17 +68,18 @@ of allowed names and the revocation.
 - Part D: Showing an ID and being allowed (45 minutes)
 - Part E: With a YubiKey (optional, 20 minutes)
 - Part F: Tidying up (15 minutes)
+- Part G: The path of the mail (10 minutes)
 
 ## Take care
 The YubiKey commands were checked only against the manuals, not with a device. Say so.
 
 ## Tests
 - `lab.sh`: the signature of the OpenBSD image, parts A to D and F of the exercise, httpd on OpenBSD
-  with client certificates and a revocation list. Not covered: everything with a YubiKey.
+  with client certificates and a revocation list. Not covered: everything with a YubiKey, the queries for DNSSEC and DANE.
 
 ## New terms
-SSH key, client certificate, mutual TLS, certificate revocation list, authorization, confused
-deputy.
+SSH key, DANE, MTA-STS, DS record, client certificate, mutual TLS, certificate revocation list,
+authorization, confused deputy.
 
 ## Sources
 - OpenBSD manual page httpd.conf(5), <https://man.openbsd.org/httpd.conf>
@@ -82,3 +88,6 @@ deputy.
 - Yubico: YubiKey Manager CLI Guide, OpenPGP Commands, <https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html>
 - Let's Encrypt: Ending TLS Client Authentication Certificate Support in 2026, <https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html>
 - nginx: Module ngx_http_ssl_module and ngx_http_map_module, <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>
+- BSI: TR-03108 Secure Email Transport, version 2.0, June 1, 2023, sections 4.1.5 to 4.1.10, <https://www.bsi.bund.de/dok/TR-03108-en>
+- BSI: E-Mail-Checker (in German), retrieved on December 28, 2026, <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Onlinekommunikation/E-Mail-Sicherheit/E-Mail-Checker/E-Mail-Checker_node.html>
+- CaptainDNS: DANE/TLSA, die Komplettanleitung (the complete guide, in German), retrieved on December 28, 2026, <https://www.captaindns.com/de/blog/dane-tlsa-complete-guide>

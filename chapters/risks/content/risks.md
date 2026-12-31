@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can name the five greatest risks to your network, rate them, and put them in order of urgency.
 
-**Prerequisites:** none. You need only something to write with, and about an hour for the exercise.
+**Prerequisites:** none. You need only something to write with, and about an hour for the exercise. If your network has no backup and no second factor yet, do the first week from chapter @first-week beforehand.
 
 ## Why a firewall alone is not enough
 
@@ -10,7 +10,7 @@ A planning office with twelve staff buys a good firewall. A service provider set
 
 The firewall worked without a fault. An employee had opened an attachment that looked like an invoice. The malware made a connection from the inside to the outside, and outgoing connections were allowed. It found the network drive that all twelve people could write to. The backup was on the same drive.
 
-The office is invented, and it will stay with us through the whole book. What happened there is ordinary. Three things can be learned from it:
+The office is invented, as before. What happened there is ordinary. Three things can be learned from it:
 
 1. **There was no single mistake.** Four circumstances came together: a convincing attachment, outgoing traffic that was allowed, a drive with too many writers, and a backup in the wrong place. Fixing any one of them would have prevented the damage or made it smaller.
 2. **The product they bought solved another problem.** The firewall protected against connections from outside. What the office needed was protection against a program that was already inside.
@@ -60,7 +60,7 @@ The security objectives say *what* can be violated. The **protection requirement
 
 Damage is more than money. Think too of broken laws and contracts, danger to people, interrupted work, and your reputation.
 
-Older documents have a third level, *very high*. The new BSI Standard 300-1 needs only *normal* and *high*. You may use finer levels of your own if you assign them to these two [1]. Chapter @university-network does that for a university.
+Older documents have a third level, *very high*, and some standards still do. The new BSI Standard 300-1 needs only *normal* and *high*, and so does this book. You may use finer levels of your own if you assign them to these two [1]. Chapter @university-network does that for a university.
 
 Technology has no protection requirement of its own, it *inherits* one. Three rules help:
 
@@ -68,33 +68,9 @@ Technology has no protection requirement of its own, it *inherits* one. Three ru
 - **Many small things add up.** Twenty applications with a normal protection requirement on a single server can add up to a high one, because they all fail at the same time.
 - **Spreading helps.** If two equal servers run side by side, the failure of one is less bad. That holds only for availability.
 
-### Protection classes: how is it destroyed?
+The protection requirement also decides what happens at the end: how thoroughly a printout, a hard disk or an old phone has to be destroyed. A standard has classes of its own for that, and section @when-devices-leave uses them.
 
-Protection includes the end: what happens to the printout, the hard disk, the old phone? The standard DIN 66399, internationally ISO/IEC 21964, has **protection classes** for that. They sort data by how thoroughly the medium must be destroyed [2]:
-
-| Protection class | For | Examples | Security levels |
-|---|---|---|---|
-| **1** | normal protection requirement, internal data | ordinary letters, advertising | 1 to 3 |
-| **2** | high protection requirement, confidential data | personnel files, salaries, offers, tax documents | 3 to 5 |
-| **3** | very high protection requirement, secret data | health data of patients, secret research | 4 to 7 |
-
-The **security level** describes the result: the higher the number, the smaller the pieces. A letter in front of it names the material, for example `P` for paper, `H` for hard disks with magnetic platters, and `E` for electronic storage such as SSDs and USB sticks. A shredder for personnel files should therefore say at least `P-3`, better `P-4`. For personal data, the choice does not start below level 3 [3].
-
-It is hard to prove that an SSD has been overwritten, because the device itself decides where it writes. So encrypt such drives from the first day. When you retire them, it is then mostly enough to destroy the key.
-
-### Three terms that are easy to mix up
-
-| Term | Answers | Possible values |
-|---|---|---|
-| **Security objective** | What must not happen? | confidentiality, integrity, availability, authenticity |
-| **Protection requirement** | How bad would it be? | normal, high |
-| **Protection class** | How thoroughly must the medium be destroyed? | 1, 2, 3 |
-
-One example with all three: for the salary data, the leading *security objective* is confidentiality, its *protection requirement* is high, and the printout falls into *protection class* 2.
-
-Some organizations also call their internal levels of confidentiality "protection classes". Ask which meaning they have in mind.
-
-So far, all three terms look at the damage to *the office*. Data protection asks the same question for the *people* whose data is stored there, and sometimes gets another answer. That is the topic of chapter @data-protection.
+So far, both terms look at the damage to *the office*. Data protection asks the same question for the *people* whose data is stored there, and sometimes gets another answer. That is the topic of chapter @data-protection.
 
 ## Threat, vulnerability, risk
 
@@ -138,9 +114,9 @@ Protection must fit the attacker. A door lock stops a casual thief, but not a lo
 
 This sentence mixes up two kinds of attack. In a targeted attack, somebody chooses you. In an untargeted attack, a program chooses everybody who has a certain gap, and only then asks what there is to take. Almost always something can be used: computing power, a mail account with a good reputation, the way to a larger customer, or your willingness to pay for your own data.
 
-According to the BSI in November 2026, about 90 percent of the blackmail cases reported in Germany in 2025 hit small and medium-sized companies [4]. This number does not say how likely an attack on a single company is, because most companies are small. But it does refute the idea that you have to be big to be hit.
+According to the BSI in November 2026, about 90 percent of the blackmail cases reported in Germany in 2025 hit small and medium-sized companies [2]. This number does not say how likely an attack on a single company is, because most companies are small. But it does refute the idea that you have to be big to be hit.
 
-The speed has changed too. The BSI recently counted 160 new vulnerabilities a day. In the second quarter of 2026, 8 days passed between the moment a gap became known and its first use in attacks. In the reporting period before, it was 53 [5]. If you install updates once a quarter, you are regularly too late.
+The speed has changed too. The BSI recently counted 160 new vulnerabilities a day. In the second quarter of 2026, 8 days passed between the moment a gap became known and its first use in attacks. In the reporting period before, it was 53 [3]. If you install updates once a quarter, you are regularly too late.
 
 ### Mistakes count too
 
@@ -170,7 +146,7 @@ A model that tries to cover everything is never finished. So write down what you
 
 After collecting, there may be twenty sentences on the paper. You cannot work on all of them at once. You need an order.
 
-In its Standard 200-3, the BSI proposes four levels each for frequency and damage [6]. Levels are enough, because exact percentages pretend to a certainty that nobody has.
+In its Standard 200-3, the BSI proposes four levels each for frequency and damage [4]. Levels are enough, because exact percentages pretend to a certainty that nobody has.
 
 **How often must you expect it?**
 
@@ -230,7 +206,7 @@ With layers, the incident from section @why-a-firewall-alone-is-not-enough looks
 
 | Layer | Measure | Effect in the example | Chapter |
 |---|---|---|---|
-| People and mail | Filter attachments, explicitly allow people to ask | Perhaps the attachment never arrives | @workplaces |
+| People and mail | Filter attachments, explicitly allow people to ask | Perhaps the attachment never arrives | @office-email |
 | Computer | Updates, restricted rights | The program does not start, or may do little | @workplaces |
 | Network | Limit outgoing traffic, separate zones | The connection to the outside fails | @planning-firewalls to @running-pf |
 | Data | Write access only where needed | One project is hit, not all of them | @workplaces |
@@ -276,7 +252,7 @@ This is how the phases are spread over the book:
 
 | Phase | Chapter |
 |---|---|
-| Plan | @risks to @data-protection, @requirements and @planning-firewalls; for large networks @university-network; the basics for it in @network-and-command-line and @common-attacks |
+| Plan | @first-week to @data-protection, @requirements, @one-analysis and @planning-firewalls; for large networks @university-network; the basics for it in @network-and-command-line and @common-attacks |
 | Protect | @cryptography, @wifi to @office-cloud, @keys-and-certificates, @setting-up-pf to @central-login and @untrusted-input |
 | Detect | @traffic-analysis, @nmap, @monitoring, @vulnerabilities, @owasp and @simulating-attacks |
 | Respond | @emergency and @responding |
@@ -289,7 +265,7 @@ For a small network, one fixed review a year is enough. Three events call for an
 - Something has happened, to you or to a similar business.
 - A new vulnerability affects a system that can be reached from the internet.
 
-A small office needs no more procedure than that. If a client asks for a recognized method, or a project grows, use Grundschutz++, the method of the BSI, or one of the others from chapter @requirements.
+A small office needs no more procedure than that. If a client asks for a recognized method, or a project grows, use Grundschutz++, the method of the BSI, explained in chapter @requirements.
 
 ## Exercise: Your risk list
 
@@ -338,7 +314,7 @@ A firewall that blocks only incoming connections solves neither of the two highe
 
 - Security is a cycle of planning, protecting, detecting and responding.
 - Security objectives turn the wish for security into something you can check: confidentiality, integrity, availability and authenticity.
-- The protection requirement rates the possible damage, the protection class decides how media are destroyed.
+- The protection requirement rates the possible damage, with two levels: normal and high.
 - Threats come from outside or inside, vulnerabilities belong to your own system. Only together with damage do they become a risk.
 - Untargeted attacks hit everybody who has a matching gap.
 - You can avoid, mitigate, transfer or accept risks. Ignoring them is not on the list.
@@ -366,7 +342,7 @@ A firewall that blocks only incoming connections solves neither of the two highe
 
 ### New terms
 
-security objective, confidentiality, integrity, availability, authenticity, protection requirement, protection class, security level, threat, vulnerability, risk, residual risk, threat model, defense in depth. Short explanations are in the glossary (chapter @glossary).
+security objective, confidentiality, integrity, availability, authenticity, protection requirement, threat, vulnerability, risk, residual risk, threat model, defense in depth. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -375,10 +351,8 @@ You now know what you want to protect, and from what. Before you examine your ne
 ## Sources {-}
 
 1. BSI Standard 300-1: Methodik Grundschutz++, version 1.0, October 20, 2026, published on October 26, 2026 (in German), <https://www.bsi.bund.de/dok/grundschutz-plus-plus>. The levels of the protection requirement are in section 2.6.
-2. Deutsches Ärzteblatt: Datenträgervernichtung nach DIN 66399 (destroying media, in German), <https://www.aerzteblatt.de/archiv/149244>
-3. TU Braunschweig: Datenträgervernichtung nach DIN 66399, December 2018 (in German), <https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Stabsstellen/Datenschutz/Infotexte_und_Rundschreiben/datentraegervernichtung_nach_din_66399_121218.pdf>
-4. BSI situation report 2026 (Lagebericht), presented on November 19, 2026, statement on blackmail cases quoted from MS Aktuell (in German), <https://ms-aktuell.de/welt/bsi-lagebericht-cyberangriffe-20-11-2026/>
-5. BSI press release on the situation report 2026, quoted by Silicon Saxony (in German), <https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/>
-6. BSI Standard 200-3: Risikoanalyse auf der Basis von IT-Grundschutz, version 1.0, October 2017 (in German). Levels from tables 8 and 9, matrix from figure 3 (p. 26 f.), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/BSI_Standards/standard_200_3.pdf?__blob=publicationFile>
+2. BSI situation report 2026 (Lagebericht), presented on November 19, 2026, statement on blackmail cases quoted from MS Aktuell (in German), <https://ms-aktuell.de/welt/bsi-lagebericht-cyberangriffe-20-11-2026/>
+3. BSI press release on the situation report 2026, quoted by Silicon Saxony (in German), <https://silicon-saxony.de/bsi-bsi-jahreslagebericht-cybersicherheitslage-in-deutschland-ist-angespannt-bis-kritisch/>
+4. BSI Standard 200-3: Risikoanalyse auf der Basis von IT-Grundschutz, version 1.0, October 2017 (in German). Levels from tables 8 and 9, matrix from figure 3 (p. 26 f.), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/BSI_Standards/standard_200_3.pdf?__blob=publicationFile>
 
 Further reading: Bruce Schneier, *Secrets and Lies. Digital Security in a Networked World*, 15th Anniversary Edition, Wiley 2015.

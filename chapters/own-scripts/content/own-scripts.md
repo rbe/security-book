@@ -36,7 +36,7 @@ A script that runs alone at night cannot ask anybody. The secret has to be somew
 The third row surprises most people. On Linux, the list of running programs is visible to everybody, arguments included:
 
 ```console {on="web, Debian 13"}
-$ ps -eo user,args | grep passwor[t]
+$ ps -eo user,args | grep passwor[d]
 root     /bin/sh /usr/local/bin/report.sh --password=secret
 ```
 
@@ -173,10 +173,9 @@ rm -r $TARGTE/old
 echo "Report sent"
 ```
 
-Compare your list with the one from ShellCheck:
+Compare your list with the one from ShellCheck, which comes with the template of the lab:
 
 ```console {on="web, Debian 13"}
-# apt install shellcheck curl
 # shellcheck /usr/local/bin/report.sh
 ```
 
@@ -260,7 +259,7 @@ credential, ShellCheck. Short explanations are in the glossary (chapter @glossar
 
 ### What comes next
 
-A script does exactly what is written in it, mistakes included. An AI agent decides for itself what to do next. Chapter @ai-agents puts a fence around that too.
+Your servers are hardened, their services confined, and your scripts keep their secrets. One attack still gets through all of this: somebody with administrator rights who deletes everything, the backups first. Chapter @server-backup builds a backup that survives even that.
 
 ## Sources {-}
 

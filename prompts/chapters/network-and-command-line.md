@@ -42,7 +42,7 @@ ago.
   - Everything at a glance
     All of it in one table.
 - Checking a single port from outside
-  `nc` and `Test-NetConnection`.
+  `nc` (on Debian from the package `netcat-openbsd`) and `Test-NetConnection`.
 - Needed or not?
   Five questions for each service.
 - Exercise: Taking stock
@@ -60,7 +60,7 @@ ago.
 ## Exercise
 Works without the lab. The reader opens a port with `nc -l` (PowerShell: a `TcpListener`),
 visits it with a phone, and then binds it to loopback only. From outside that looks like a
-closed port.
+closed port. On Windows, the exception that the firewall made for PowerShell is deleted at the end.
 
 - Step 1: Prediction (5 minutes)
 - Step 2: Your own computer (15 minutes)
@@ -75,10 +75,11 @@ build on it.
 
 ## Tests
 - `debian.sh`: the commands for Linux with the services of the office server, "refused" against
-  "timed out", the door on port 8000, also on loopback only. Not covered: Windows and macOS (own
-  files), a phone as the second device.
+  "timed out", the door on port 8000, also on loopback only. The package of a program, asked by an
+  ordinary user. Not covered: Windows and macOS (own files), a phone as the second device.
 - `windows.ps1`: the commands for Windows about addresses, routes, ports and programs, and the own
-  door on port 8000. Not covered: ping, a second device, the question of the firewall.
+  door on port 8000, and removing the exception for PowerShell. Not covered: ping, a second device, the
+  question of the firewall itself.
 - `macos.sh`: the commands for macOS about addresses, routes, ports and programs, and the own door.
   Not covered: ping, a second device.
 

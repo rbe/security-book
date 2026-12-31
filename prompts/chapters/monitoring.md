@@ -4,8 +4,8 @@ Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can collect logs centrally and create an alarm rule
   that demonstrably triggers and stays quiet in everyday life.
-- **Prerequisites:** Chapters @traffic-analysis, @nmap, @running-pf and @hardening-servers.
-  Outside the lab, first settle the questions from section @data-you-see-along-the-way, because
+- **Prerequisites:** Chapters @traffic-analysis, @nmap, @running-pf, @hardening-servers and
+  @server-backup. The alarm about new administrators also needs chapter @central-login. Outside the lab, first settle the questions from section @data-you-see-along-the-way, because
   monitoring always affects people too.
 
 ## Opening scene
@@ -25,13 +25,17 @@ passed. Detection worked; the way to a person was missing.
 - Collecting centrally
   - A simple collection point in the lab
     `loghost` gets a zone of its own, because no rule may lead from the DMZ into the LAN: bridge, fourth
-    card of `fw`, rules 9 and 14 in matrix and `pf.conf`, a proof in both directions. rsyslog on `loghost`. Directories on
-    `loghost` are named by sender address, not by the host name in the message.
+    card of `fw`, rules 9 (LAN and DMZ, no guests) and 14 in matrix and `pf.conf`, a proof in both directions.
+    rsyslog on `loghost`. Directories on `loghost` are named by sender address, not by the host name in the
+    message. One sentence on Windows, which needs a program that sends its events.
+  - How long to keep it on the collection point
+    A script in `cron.daily` deletes after 90 days, with a test on two files. `touch /etc/keep-logs` stops it
+    during an incident; chapter @responding uses that.
 - Detecting attacks in the network
   Suricata and Zeek.
   - Where to put the sensor?
   - A rule of your own
-    For port scans.
+    For port scans. Suricata comes from the template; `web` is not created anew.
   - Triggering it
     Also a slow scan that stays unnoticed.
 - False alarms and the normal state
@@ -40,17 +44,21 @@ passed. Detection worked; the way to a person was missing.
 - Decoys: an alarm without false alarms
   A name of an account that doesn't exist, in a file on the share, and one rule for it. Table of
   four decoys with their traps.
-- Monitoring computers with Wazuh
-  What a SIEM is, and that it answers no question by itself.
-  As the next step. Check the current version.
+- The next step: a SIEM such as Wazuh
+  What a SIEM is, and that it answers no question by itself. A help for the decision, no setup.
+  Check the current version.
 - From the alarm to the human
   A note that says what to do.
   - The whole way in one example
     One complete, tested path: pflog to syslog on `fw` (a `crontab` line with `-s`, which
     survives a restart), a rule in rsyslog on `loghost` that writes `alarm.log` and sends at
-    most one mail in five minutes (`ommail` to a local OpenSMTPD).
+    most one mail in five minutes (`ommail` to a local OpenSMTPD). The rule believes only the address of `fw`.
+  - Two more alarms: backup and administrators
+    `backup: FAILED` from `vault`, as chapter @server-backup promises, and the two messages of the domain from
+    chapter @central-login, read from the log of Samba with `imfile`.
   - The daily proof that the way still works
-    A daily report that names silent hosts and proves that the mail path works.
+    A daily report that names silent hosts, missing backups, a disk that fills up and a stopped deletion, and
+    proves that the mail path works.
 - Exercise: An alarm that hits
 
 ## Figures
@@ -82,10 +90,12 @@ one more rule from `admin` to `web` into memory only, and load the right file ag
 
 ## Tests
 - `debian.sh`: a login with the name of the decoy leaves the line on web that the alarm rule on
-  loghost finds. Not covered: the mail (lab.sh sends one for another alarm).
+  loghost finds. The alarms for a failed backup and for the administrators of the domain send a mail,
+  the alarm of the firewall only believes `fw`. The daily report names what is missing, old logs are
+  deleted, and both stop as printed. Not covered: a running domain, cron itself.
 - `lab.sh`: the log zone with its rules, central collection, both rules for Suricata, the whole way
-  of one alarm from a blocked packet to a mailbox, the daily report. The log forwarding on fw is
-  started by cron, as printed. Not covered: Wazuh, Zeek, a mail provider, the commands on the
+  of one alarm from a blocked packet to a mailbox. The log forwarding on fw is started by cron, as
+  printed. Not covered: Wazuh, Zeek, a mail provider, the commands on the
   Proxmox host, a restart of fw.
 - `windows.ps1`: a failed login appears under number 4625, a successful one under 4624. Not covered:
   everything else in the chapter, see lab.sh.

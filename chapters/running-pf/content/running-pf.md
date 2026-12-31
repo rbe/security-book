@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @traffic-analysis, @nmap and @setting-up-pf. The ruleset from chapter @setting-up-pf is running on `fw`.
 
-> **Tested with:** Commands and syntax follow the PF User’s Guide and the manual pages for OpenBSD 8.0. All examples apply to pf on **OpenBSD**. The log, tables, connection limit, fault finding and the pair of firewalls were run through on OpenBSD 8.0 in virtual machines, `authpf` and the system upgrade were not. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. `keepalived` and `conntrackd` have not been tried out.
+> **Tested with:** Commands and syntax follow the PF User’s Guide and the manual pages for OpenBSD 8.0. All examples apply to pf on **OpenBSD**. The log, tables, connection limit, fault finding and the pair of firewalls were run through on OpenBSD 8.0 in virtual machines, `authpf` and the system upgrade were not. The connection limit ran on OpenBSD at the SSH port of the firewall, and with nftables as it stands here, on a published service. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. `keepalived` and `conntrackd` have not been tried out.
 
 ## "Nothing has worked since yesterday"
 
@@ -104,7 +104,7 @@ The first one prevents new connections, the second one ends existing ones that s
 > # conntrack -D -d 10.10.20.10
 > ```
 >
-> On Debian, `conntrack` is a package of its own.
+> On Debian, `conntrack` is a package of its own. In the lab, it comes with the template.
 
 ## Acting: tables and limits
 
@@ -132,18 +132,20 @@ Entries like these disappear at a restart. What is to stay belongs in a file, wh
 
 ### Blocking excessive connections automatically
 
-Somebody who tries to sign in over SSH a hundred times a minute has not mistyped a password. pf can count new connections per sender and put those who overdo it into a table. This technique is called a **connection limit**:
+Suppose customers of the office deliver large plans over SFTP, the file transfer of SSH. The service runs on `web` in the DMZ on port 2222, with accounts that can do nothing else, and it is published to the internet. Somebody who connects to it a hundred times a minute has not mistyped a password. pf can count new connections per sender and put those who overdo it into a table. This technique is called a **connection limit**:
 
 ```text {on="fw, OpenBSD 8.0, pf"}
 table <guessers> persist
 block in log quick from <guessers>
 
-pass in log on egress inet proto tcp to (egress) port 22 \
+pass in log on egress inet proto tcp to (egress) port 2222 rdr-to $web \
     keep state (max-src-conn 10, max-src-conn-rate 5/60, \
                 overload <guessers> flush global)
 ```
 
 In words: at most 10 connections per sender at the same time, at most 5 new ones in 60 seconds. Whoever tries more ends up in the table, and `flush global` ends all of their connections.
+
+Port 22 of the firewall itself does not get a rule like this. It stays closed towards the internet, with or without a limit. You reach it from `admin` (rule 1), and from outside only through the VPN (chapter @vpn).
 
 Let entries expire again, because addresses change owners. This line in the `crontab` of `root` removes, every hour, everything that has not attracted attention for more than a day:
 
@@ -164,12 +166,13 @@ Let entries expire again, because addresses change owners. This line in the `cro
 > ```
 >
 > ```text {on="Debian 13, nftables"}
->     # input, before the rule that allows SSH
->     tcp dport 22 ct state new add @attempts { ip saddr limit rate over 5/minute } \
+>     # forward, before the line with "ct status dnat accept"
+>     ip daddr $web tcp dport 2222 ct state new \
+>         add @attempts { ip saddr limit rate over 5/minute } \
 >         add @guessers { ip saddr } drop
 > ```
 >
-> The sixth attempt within a minute blocks the address. `timeout 1d` makes it expire by itself after a day, so no entry in the `crontab` is needed. Because the block is in `arrival`, it also hits open connections.
+> Publishing the port itself is done as in section @from-the-lab-to-the-real-line. The sixth attempt within a minute blocks the address. `timeout 1d` makes it expire by itself after a day, so no entry in the `crontab` is needed. Because the block is in `arrival`, it also hits open connections.
 
 > **Careful:** The rule counts connections, not failed attempts. A whole office can sit behind one address, and a backup program also opens many connections quickly. Start with generous values, watch, and then tighten them. And keep in mind: the best protection against password guessing is not to accept any passwords (chapter @keys-and-certificates).
 
@@ -389,6 +392,7 @@ lan   = "vio0"
 guest = "vio1"
 dmz   = "vio2"
 web   = "10.10.30.10"
+admin = "10.10.10.10"
 
 table <blocked> persist { 10.10.20.0/24 }
 
@@ -403,10 +407,11 @@ block log all
 antispoof log quick for { $lan $guest $dmz }
 block in log quick from <blocked>
 
-pass in on $lan inet proto tcp from $lan:network to ($lan) port 22
+pass in on $lan inet proto tcp from $admin to ($lan) port 22
 pass in inet proto icmp to self icmp-type echoreq
 pass in on $guest inet proto tcp from $guest:network to $web port 3000
-pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 }
+pass in on $lan inet proto tcp from $admin to $web port 22
+pass in on $lan inet proto tcp from $lan:network to $web port 3000
 block in on $lan proto tcp to port 3000
 pass out inet proto tcp from any to any port 22
 ```
@@ -414,7 +419,7 @@ pass out inet proto tcp from any to any port 22
 There are three complaints:
 
 1. "As a guest, I cannot reach the application."
-2. "From the LAN, I cannot reach the application either, but SSH to `web` works."
+2. "From `admin`, I cannot reach the application either, but SSH to `web` works."
 3. "Since the intern fixed complaints 1 and 2, the application still does not work."
 
 **Task (60 minutes):** Find the causes *with the help of pflog and captures*, not just by reading the file. For each one, write down: observation, guilty rule, correction, proof. After that, work through the complete proof table.

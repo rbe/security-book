@@ -26,10 +26,10 @@ technology but the plan.
   - Six questions for every device
     Who reaches it, how bad, who manages it, updates, what it opens, what must survive.
   - Eight zones for a small office
-    Decided by the author: administration, devices, servers, backup, DMZ, workplaces, guests, logs. The table that compares one network, guests only, five, seven and eight zones for an
+    Decided by the author: management, devices, servers, backup, DMZ, workplaces, guests, logs. The table that compares one network, guests only, five, seven and eight zones for an
     invented office with 27 devices: count the devices that can be reached from a camera, the web server
     and a workplace, over several stations. Starting with fewer is fine; say in which order. The zone of
-    the IT is called "administration" in German too ("Administration", not "Verwaltung").
+    the IT is the "management zone", never "administration".
   - A ninth zone for personnel and finance
     Only for offices that do this work in-house, and what it does not solve.
   - When a zone does more harm than good
@@ -46,7 +46,8 @@ technology but the plan.
 - From the need to the rule matrix
   For the lab, with rules 1 to 5 of the matrix in `../book.md`.
   - Step 1: Define the zones
-    Seven stations from the list to the written plan. The lab keeps its three zones.
+    Seven stations from the list to the written plan. The lab keeps its three zones. `admin` stands in the LAN,
+    so rules 1 and 3 name its single address.
   - Step 2: Collect the needs
   - Step 3: Fill in the matrix
   - Step 4: Give a reason for every rule
@@ -64,7 +65,7 @@ technology but the plan.
   remembered state."
 - `zones.svg`: Three zones with permitted and blocked directions of connections Caption: "Arrows
   show who may begin a connection. No arrow starts from the DMZ."
-- `office-zones.svg`: Two divisions one below the other: eight zones with administration at the
+- `office-zones.svg`: Two divisions one below the other: eight zones with management at the
   top, devices, servers, backup and DMZ in the middle, workplaces, guests and logs at the bottom,
   and below that the same with a ninth zone for personnel and finance Caption: "Eight zones for
   the small office, and below them the variant with personnel (HR) and finance. No way leads from
@@ -82,6 +83,7 @@ five risks from chapter @risks. Part E plays devil's advocate.
 - Part E: Devil's advocate (10 minutes)
 
 ## Take care
+The fourth zone takes logs from every zone except the guests.
 Rules come from the need, not from ports. No pf syntax yet.
 
 ## Tests

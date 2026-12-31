@@ -46,26 +46,38 @@ Three computers take part:
 | `vault` | 10.10.10.40 | fetches it every night and keeps all versions for 90 days |
 | `offsite` | 10.10.10.41 | accepts a second copy and gives nobody the right to delete it over the network |
 
-You do not need a new firewall rule in the lab. Rule 3 permits SSH from the LAN to `web`, and the opposite direction has been blocked since chapter @setting-up-pf. In the real network, `vault` stands in the management zone, and the rule matrix gets an entry from there to the servers. There, `offsite` stands in the branch or in the boss's basement and can be reached only through the tunnel from chapter @vpn, on one single port. In the lab, it is in the same network for simplicity's sake.
+Rule 3 permits SSH to `web`, but so far only from `admin`. In the matrix, its row now reads "`admin`, `vault`". In `/etc/pf.conf` on `fw`, add the name `vault` to the macros and replace rule 3:
+
+```text {on="fw, OpenBSD 8.0, pf"}
+vault = "10.10.10.40"
+
+pass in on $lan inet proto tcp from { $admin $vault } to $web port 22     # (3)
+```
+
+Load the file with the lifeline from section @from-the-matrix-to-the-rule-set. The opposite direction, from `web` to `vault`, stays blocked, and nothing has to be done for that.
+
+> **The same with nftables: rule 3.** Below the other names, add `define vault = 10.10.10.40`. The rule then says `ip saddr { $admin, $vault }`.
+
+In the real network, `vault` stands in a backup zone of its own and not next to the workplaces. The rule has the same content there, only the interface is a different one. `offsite` stands in the branch or in the boss's basement and can be reached only through the tunnel from chapter @vpn, on one single port. In the lab, both are in the LAN for simplicity's sake.
 
 ### Creating the two computers
 
-`vault` and `offsite` are made from the template from section @building-the-lab. At first they hang on `vmbr0`, because they still download programs:
+`vault` and `offsite` are made from the template from section @building-the-lab. The program `restic` is already in it. Only `offsite` needs its counterpart too, so it first hangs on `vmbr0`:
 
 ```console {on="Proxmox VE"}
 # qm clone 900 213 --name vault --full
 # qm clone 900 214 --name offsite --full
-# qm start 213 && qm start 214
+# qm start 214
 ```
 
-Install the program `restic` on `vault`, and on `offsite` additionally its counterpart and a tool for password files. Switch both off afterwards:
+There you install it and switch the machine off again:
 
-```console {on="vault/offsite, Debian 13"}
-vault# apt update && apt install restic
-offsite#   apt update && apt install restic restic-rest-server apache2-utils sudo
+```console {on="offsite, Debian 13"}
+offsite# apt update && apt install restic-rest-server sudo
+offsite# poweroff
 ```
 
-Then they move into the lab. You change address, name and SSH keys as in section @building-the-lab, step 4:
+Then both move into the lab. You change address, name and SSH keys as in section @building-the-lab, step 4. If `restic version` finds nothing on `vault`, your template is older than its list in that section. Then `vault` takes the same detour over `vmbr0` with `apt install restic`, and `offsite` gets `apache2-utils` as well.
 
 ```console {on="Proxmox VE"}
 # qm set 213 --net0 virtio,bridge=vmbr10
@@ -183,7 +195,7 @@ logger -s -t backup "OK $host $(echo "$report" | sed -n 's|  *| |g; s|^Files: ||
 There are three decisions in it:
 
 - **Every error aborts and reports itself.** `set -e` ends the script at the first error, and `trap` then writes `FAILED` to the log. The line with `find` would have told Jonas eight months earlier (section @eight-months-of-success).
-- **After 90 days, versions are deleted.** This period is in the deletion plan from section @what-you-have-to-deliver. A backup that never forgets anything breaks every promise to delete. If you restore an old state, delete once more afterwards what has had to be deleted since then.
+- **After 90 days, versions are deleted.** This period is in the deletion plan from section @what-you-have-to-deliver. The monthly versions of a whole year from chapter @office-backup are for project files. Configuration and databases of a server do not need them. If a server holds project files itself, add `--keep-within-monthly 1y` for this host. A backup that never forgets anything breaks every promise to delete. If you restore an old state, delete once more afterwards what has had to be deleted since then.
 - **Every run includes a check.** `restic check` reads five percent of the stored data and compares their checksums. In this way, a dying disk is noticed before you need it.
 
 Try out both outcomes, the good one and the bad one:
@@ -436,7 +448,7 @@ web# for i in 1 2 3; do head -c 200000 /dev/urandom > plan$i.txt; done; rm plan5
 ### How to check your solution
 
 - The key of `vault` can read on `web`, but neither write nor open a command line.
-- From `web`, you do not reach `vault`.
+- From `web`, you do not reach `vault`. From `vault`, you reach only port 22 on `web`, and from another computer in the LAN not even that.
 - All five checksums are right after the restore, and you know how long it took.
 - The attempt to delete on `offsite` failed, the number of versions has stayed the same.
 - A failed backup leaves a line with `FAILED`.

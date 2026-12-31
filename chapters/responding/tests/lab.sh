@@ -1,4 +1,5 @@
-# Proves: isolating one computer, the emergency rule set from all four zones, evidence on fw.
+# Proves: isolating one computer, the emergency rule set from all four zones, evidence on fw saved
+#   before the states end.
 # Not covered: the snapshot with memory on Proxmox VE, everything that people decide.
 
 start_lab
@@ -12,15 +13,21 @@ background guest sh -c 'sleep 300 | nc 10.10.30.10 3000'
 background admin sh -c 'sleep 300 | nc 10.10.30.10 22'
 sleep 3
 is "two connections to web are open" 2 connections 10.10.30.10
+fw pfctl -q -t blocked -T add 192.0.2.1
 fw sh -c "$(commands 'pfctl -t blocked -T add 10.10.30.10')" > /dev/null 2>&1
+has "the table was saved as it was before" '192\.0\.2\.1' fw cat /var/incident/blocked.txt
+fails "without the new address" fw grep 10.10.30.10 /var/incident/blocked.txt
+is "still two connections: the table alone ends none" 2 connections 10.10.30.10
+is "both are in the file" 2 fw sh -c 'grep -c "10.10.30.10:.*<-.*ESTABLISHED:ESTABLISHED" /var/incident/states.txt'
+has "with their age and size" 'age .*pkts.*bytes' fw cat /var/incident/states.txt
+fw sh -c "$(commands 'pfctl -k 0.0.0.0/0 -k 10.10.30.10')" > /dev/null 2>&1
 is "both are ended" 0 connections 10.10.30.10
 prove web fw 10.10.30.1 22 filtered
 is "web gets no ping either" 1 on web sh -c 'ping -c 1 -W 2 10.10.30.1 > /dev/null; echo $?'
-fw pfctl -q -t blocked -T delete 10.10.30.10
+fw pfctl -q -t blocked -T delete 10.10.30.10 192.0.2.1
 
 echo "--- Step 3: evidence"
-fw mkdir -p /var/incident
-works "states and log are saved" fw sh -c "$(commands 'pfctl -ss > states.txt')"
+works "the log is saved" fw sh -c "$(commands 'cp /var/log/pflog* /var/incident/')"
 works "the log can be read later" fw sh -c 'tcpdump -n -r /var/incident/pflog >/dev/null'
 
 echo "--- The emergency rule set"
@@ -28,7 +35,11 @@ background guest sh -c 'sleep 300 | nc 10.10.30.10 3000'
 background admin sh -c 'sleep 300 | nc 10.10.10.1 22'
 sleep 3
 block '# /etc/pf.emergency' | put fw /etc/pf.emergency
+fw pfctl -q -t blocked -T add 192.0.2.1
 works "it loads as printed" fw sh -c "$(commands 'pfctl -nf /etc/pf.emergency')"
+fw sh -c "$(commands 'pfctl -k 10.10.20.0/24')" > /dev/null 2>&1
+has "the connection of guest is in the file" '10.10.20.10:.*ESTABLISHED:ESTABLISHED' fw cat /var/incident/states-all.txt
+fails "the table is gone with the normal rules" fw sh -c 'pfctl -t blocked -T show | grep 192.0.2.1'
 is "guests and DMZ: open connections are ended" 0 connections 10.10.20.10
 is "the session of admin on fw stays" 1 connections 10.10.10.10
 prove admin fw 10.10.10.1 22 open
@@ -44,4 +55,5 @@ done
 prove guest fw 10.10.20.1 22 filtered
 works "fw still delivers its log to loghost" fw nc -z -w 3 10.10.50.20 514
 works "the normal rules come back" fw pfctl -f /etc/pf.conf
+works "the table comes back from the file" fw sh -c 'pfctl -t blocked -T add -f /var/incident/blocked-all.txt && pfctl -t blocked -T show | grep 192.0.2.1'
 prove guest web 10.10.30.10 3000 open

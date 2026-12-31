@@ -11,11 +11,11 @@
 <rect x="115" y="145" width="172" height="105" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="201" y="181.75" font-size="15" text-anchor="middle" fill="#0f172a">failed attempts,</text>
 <text x="201" y="202.75" font-size="15" text-anchor="middle" fill="#0f172a">then a success</text>
-<text x="201" y="223.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapter 41</text>
+<text x="201" y="223.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapter 43</text>
 <rect x="115" y="280" width="172" height="95" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="201" y="311.75" font-size="15" text-anchor="middle" fill="#0f172a">only keys,</text>
 <text x="201" y="332.75" font-size="15" text-anchor="middle" fill="#0f172a">connection limit</text>
-<text x="201" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 30 and 33</text>
+<text x="201" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 35 and 38</text>
 <polyline points="201,110 201,145" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="201,250 201,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="287,70 307,70" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
@@ -26,11 +26,11 @@
 <text x="397" y="171.25" font-size="15" text-anchor="middle" fill="#0f172a">unusual</text>
 <text x="397" y="192.25" font-size="15" text-anchor="middle" fill="#0f172a">behavior of the</text>
 <text x="397" y="213.25" font-size="15" text-anchor="middle" fill="#0f172a">service</text>
-<text x="397" y="234.25" font-size="15" text-anchor="middle" fill="#0f172a">Chapter 41</text>
+<text x="397" y="234.25" font-size="15" text-anchor="middle" fill="#0f172a">Chapter 43</text>
 <rect x="311" y="280" width="172" height="95" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="397" y="311.75" font-size="15" text-anchor="middle" fill="#0f172a">updates, few</text>
 <text x="397" y="332.75" font-size="15" text-anchor="middle" fill="#0f172a">services and rights</text>
-<text x="397" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 33 and 42</text>
+<text x="397" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 38 and 44</text>
 <polyline points="397,110 397,145" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="397,250 397,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="483,70 503,70" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
@@ -41,11 +41,11 @@
 <text x="593" y="171.25" font-size="15" text-anchor="middle" fill="#0f172a">connection that</text>
 <text x="593" y="192.25" font-size="15" text-anchor="middle" fill="#0f172a">the matrix</text>
 <text x="593" y="213.25" font-size="15" text-anchor="middle" fill="#0f172a">rules out</text>
-<text x="593" y="234.25" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 30 and 41</text>
+<text x="593" y="234.25" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 35 and 43</text>
 <rect x="507" y="280" width="172" height="95" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="593" y="311.75" font-size="15" text-anchor="middle" fill="#0f172a">zones and</text>
 <text x="593" y="332.75" font-size="15" text-anchor="middle" fill="#0f172a">host firewalls</text>
-<text x="593" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 28 to 32</text>
+<text x="593" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 33 to 37</text>
 <polyline points="593,110 593,145" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="593,250 593,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="679,70 699,70" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
@@ -54,11 +54,11 @@
 <rect x="703" y="145" width="172" height="105" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="789" y="181.75" font-size="15" text-anchor="middle" fill="#0f172a">amount, destination</text>
 <text x="789" y="202.75" font-size="15" text-anchor="middle" fill="#0f172a">and time</text>
-<text x="789" y="223.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapter 41</text>
+<text x="789" y="223.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapter 43</text>
 <rect x="703" y="280" width="172" height="95" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
 <text x="789" y="311.75" font-size="15" text-anchor="middle" fill="#0f172a">outgoing only</text>
 <text x="789" y="332.75" font-size="15" text-anchor="middle" fill="#0f172a">what is necessary</text>
-<text x="789" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 28 and 29</text>
+<text x="789" y="353.75" font-size="15" text-anchor="middle" fill="#0f172a">Chapters 33 and 34</text>
 <polyline points="789,110 789,145" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 <polyline points="789,250 789,280" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
 </svg>

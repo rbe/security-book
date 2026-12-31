@@ -22,16 +22,18 @@ server refuses at once, so an update had switched the service off.
   - Filters you need all the time
   - Useful options
 - Reading three connections
-  The three side by side.
+  The three side by side. nginx on `web`, from the template, serves one small page at port 80.
   - Case 1: The connection succeeds
   - Case 2: The service is missing
     Reset.
   - Case 3: Somebody discards the packet
-    Silence.
+    Silence: forwarding on `fw` switched off. The capture runs on `guest`, because nothing arrives on `web`.
   - Memory aid
 - What an eavesdropper sees
-  HTTP against HTTPS.
+  HTTP against HTTPS, with the same page. Say what has to be set up: the certificate from chapter
+  @keys-and-certificates, the test server, the name in `/etc/hosts` and the certificate on `admin`.
 - Wireshark: the same data, better sorted
+  No way leads from the lab to your own computer, so in the lab `tshark` evaluates.
   - Two kinds of filters
     Capture filters against display filters.
   - Three functions to begin with

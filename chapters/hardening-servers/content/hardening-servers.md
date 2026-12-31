@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can harden a server with a checklist, measure the improvement, write a host firewall with nftables and build a share in which every group may change only its own project.
 
-**Prerequisites:** Chapters @keys-and-certificates, @host-firewalls and @setting-up-pf. Chapter @workplaces deals with workplaces, phones and email.
+**Prerequisites:** Chapters @keys-and-certificates, @host-firewalls and @setting-up-pf. Chapter @workplaces deals with workplaces and phones, chapter @office-email with email.
 
 > **Tested with:** The output of Lynis shown here comes from version 3.0.9 on an Ubuntu test machine. The share and the permissions from section @a-share-with-group-permissions were checked with Samba 4.22 on Debian 13. The timer from section @changing-with-a-way-back ran on Debian 13.
 
@@ -124,9 +124,10 @@ Make sure that the clock is right (`timedatectl` on Linux, `ntpctl -s status` on
 How do you know that the effort has achieved something? **Lynis** checks a system for several hundred points and runs on Linux, macOS and OpenBSD [3]:
 
 ```console {on="Debian 13"}
-# apt install lynis
 # lynis audit system --quick
 ```
+
+In the lab, Lynis comes with the template. Everywhere else, `apt install lynis` brings it.
 
 At the end there is a summary. On a freshly installed test machine, it looked like this:
 
@@ -260,10 +261,9 @@ In section @shared-drives-one-project-not-all you decided who may write to which
 
 ### Creating folders and groups
 
-The example shows a Linux server with Samba, the program that shares files for Windows, macOS and Linux. Jonas works on the project North, Mira on the project South:
+The example shows a Linux server with Samba, the program that shares files for Windows, macOS and Linux. Jonas works on the project North, Mira on the project South. In the lab, `samba` and `smbclient` come with the template. On any other Debian server, you install them first:
 
 ```console {on="Debian 13, Samba"}
-# apt install samba smbclient
 # groupadd office
 # groupadd p-north
 # groupadd p-south
@@ -305,6 +305,7 @@ Samba keeps passwords of its own. After that, you check the file and restart the
 # smbpasswd -a jonas
 # smbpasswd -a mira
 # testparm -s
+# systemctl enable smbd
 # systemctl restart smbd
 ```
 
@@ -407,7 +408,7 @@ If it does not work, you wait ten minutes.
 
 **Part C: Measuring again (15 minutes).** Compare the numbers. For three suggestions from Lynis that you do *not* follow, write a reason in one sentence each.
 
-**Part D: The shared drive (45 minutes).** Set up the share from section @a-share-with-group-permissions on `web`. So that it can be reached only on the machine itself, add the lines `interfaces = lo` and `bind interfaces only = yes` in the section `[global]`. Carry out the proof as Mira. Then close the project North and show that Jonas cannot change anything there anymore either. Remove Samba again at the end.
+**Part D: The shared drive (45 minutes).** Set up the share from section @a-share-with-group-permissions on `web`. So that it can be reached only on the machine itself, add the lines `interfaces = lo` and `bind interfaces only = yes` in the section `[global]`. Carry out the proof as Mira. Then close the project North and show that Jonas cannot change anything there anymore either. Switch Samba off again at the end.
 
 **Part E: The host firewall (60 minutes).** Carry out the task from section @the-host-firewall-on-servers on `guest` with nftables. So that you see the effect of the host firewall, you have to open the way temporarily on `fw`: from LAN and DMZ to the guest network, port 22. Carry out the proofs from `admin` and from `web`. After that, put the line `tcp dport 22 drop` into the nft file, once before and once after the permission. Predict the result beforehand and compare it with the exercise @exercise-from-the-matrix-to-the-passed-test, Part D. Finally, add a column "within the zone" to your rule matrix from chapter @planning-firewalls. What do devices in the same zone really need from each other?
 
@@ -416,7 +417,7 @@ If it does not work, you wait ten minutes.
 <details>
 <summary>Hints</summary>
 
-**Part D:** `ss -tlnp` shows only `127.0.0.1:445` for `smbd`. If Jonas can still overwrite a file after closing, the `chown` is missing. If Mira is already refused when connecting, she is missing from the group `office` or has no Samba password yet. Cleaning up: `apt purge samba smbclient`, then `rm -r /srv/projects` and `userdel -r mira`.
+**Part D:** `ss -tlnp` shows only `127.0.0.1:445` for `smbd`. If Jonas can still overwrite a file after closing, the `chown` is missing. If Mira is already refused when connecting, she is missing from the group `office` or has no Samba password yet. Cleaning up: `systemctl disable --now smbd`, then `rm -r /srv/projects` and `userdel -r mira`.
 
 **Part E:** Do not forget to remove the temporary rule on `fw` and to check the proof table from chapter @setting-up-pf once more. If the block stands before the permission, SSH is blocked, because the first matching rule decides. After it, it has no effect on the administration. With pf it was exactly the other way around. For workplaces, what devices in the same zone need from each other is usually "nothing". For servers, it can be database connections or backups, and those are named ones between certain computers.
 

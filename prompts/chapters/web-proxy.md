@@ -25,9 +25,12 @@ somebody in front of it.
   - Step 1: The machine
   - Step 2: Rules and names
   - Step 3: A certificate
-  - Step 4: The headers
-  - Step 5: The proxy
-  - Step 6: Closing the way past
+  - Step 4: The headers for the application
+  - Step 5: What the proxy adds to the answers
+    `answers.conf`: HSTS (explained, one day first), `nosniff`, `frame-ancestors`, the full Content
+    Security Policy only as Report-Only, `proxy_cookie_flags`. What each line can break.
+  - Step 6: The proxy
+  - Step 7: Closing the way past
 - Limiting requests
   Count by the address of the connection. 429 instead of 503. Dry run first.
 - Putting the login in front
@@ -68,7 +71,7 @@ somebody in front of it.
 On `proxy`, with the Juice Shop as the application nobody can change. Every part has a
 counter-check: around the proxy, a forged header, a foreign basket, a scanner that is stopped.
 
-- Part A: The way past (30 minutes)
+- Part A: The way past and the answers (40 minutes)
 - Part B: The login (60 minutes)
 - Part C: Patterns (45 minutes)
 - Part D: Files (30 minutes)
@@ -80,17 +83,19 @@ the direct way to the internet (rule 23) stays open until only `proxy` may go ou
 test file is a harmless text with a signature of our own.
 
 ## Tests
-- `debian.sh`: login, headers and the header trap, both limits, the table and the exception for
+- `debian.sh`: login, headers and the header trap, the lines added to the answers, both limits, the table and the exception for
   the web application firewall, the table for the virus scanner, uploads, the table for the way
   out through Squid, no way around the proxy, parts B to E of the exercise. Not covered: a
   browser, the Juice Shop itself (a small program stands for it), Podman (only the files of the
   images are used), the units of systemd, the rules for pf, the large database of ClamAV.
 
 ## New terms
-rate limiting, OpenID Connect, PKCE, Core Rule Set, forward proxy, TLS inspection, ICAP.
+HTTP Strict Transport Security, rate limiting, OpenID Connect, PKCE, Core Rule Set, forward proxy, TLS inspection, ICAP.
 
 ## Sources
 - IETF: RFC 9700, Best Current Practice for OAuth 2.0 Security, sections 2.1 and 4.13, <https://rfc-editor.org/rfc/rfc9700.html>
+- MDN: Strict-Transport-Security, <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security>. Further header lines are in the HTTP Headers Cheat Sheet by OWASP, <https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html>
+- nginx: Module ngx_http_headers_module, <https://nginx.org/en/docs/http/ngx_http_headers_module.html>
 - nginx: Module ngx_http_proxy_module, <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>
 - nginx: Module ngx_http_limit_req_module, <https://nginx.org/r/limit_req>
 - OpenID Foundation: How OpenID Connect Works, <https://openid.net/foundation/how-connect-works/>

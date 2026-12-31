@@ -16,9 +16,9 @@ State: **idea** (one line), **worked out** (facts checked, place proposed), **pl
 
 | No. | Topic | State | Place |
 |---|---|---|---|
-| 1 | DNSSEC | in the book | `@setting-up-pf`, `@workplaces` and `@responding` |
+| 1 | DNSSEC | in the book | `@setting-up-pf`, `@keys-and-certificates` and `@responding` |
 | 2 | Filters against ads and tracking | in the book | `@your-phone`, `@what-others-know`, `@wifi` and `@setting-up-pf` |
-| 3 | Email: providers and transport | in the book | `@what-others-know`, `@office-cloud` and `@workplaces` |
+| 3 | Email: providers and transport | in the book | `@what-others-know`, `@office-cloud` and `@office-email` |
 | 4 | Alternatives from the EU | in the book | `@office-cloud` and `@what-others-know` |
 | 5 | Web application firewall | in the book | Chapter `@web-proxy` |
 | 6 | Which service may call which? | in the book | `@keys-and-certificates` and chapter `@kubernetes` |
@@ -33,9 +33,9 @@ State: **idea** (one line), **worked out** (facts checked, place proposed), **pl
 | 15 | Untrusted input: validate, encode, sanitize | in the book | Part III: chapter `@untrusted-input` |
 | 16 | Planning network zones | in the book | `@planning-firewalls` and `@wifi` |
 | 17 | Changes and tests beyond the firewall | in the book | `@hardening-servers` |
-| 18 | People join, move and leave | in the book | `@workplaces` |
+| 18 | People join, move and leave | in the book | `@accounts-and-people` |
 | 19 | Switches and other network devices | in the book | `@university-network` |
-| 20 | At home, on the road, other people's USB sticks | in the book | `@workplaces` |
+| 20 | At home, on the road, other people's USB sticks | in the book | `@accounts-and-people` |
 | 21 | Phone calls over the internet | in the book | `@wifi` |
 | 22 | Writing your own scripts safely | in the book | Chapter `@own-scripts` |
 | 23 | Roles and a policy on one page | in the book | `@emergency` |

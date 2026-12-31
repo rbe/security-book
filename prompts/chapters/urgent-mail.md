@@ -16,7 +16,7 @@ does expect one. The approval in the bank app says 1,990.00 euros. Mira presses 
 ## Outline and content
 - 1.99 euros
 - The trick is the hurry
-  Table: way, bait, feeling. SMS, mail, messenger, QR code, call, advertisement.
+  Table: way, bait, feeling. SMS, mail, attachment, messenger, QR code, call, advertisement.
   - Why looking closely is not enough
     A mistake proves the fake; no mistake proves nothing.
 - One rule instead of twenty signs
@@ -24,7 +24,9 @@ does expect one. The approval in the bank app says 1,990.00 euros. Mira presses 
   - If you do look at the link
     The end of the part before the first single slash counts. `.example` addresses only.
   - What you never do
-    Pass on codes, approve without reading the amount, paste commands (ClickFix).
+    Pass on codes, approve without reading the amount, paste commands (ClickFix), open an unexpected attachment.
+  - The attachment
+    Invoice, application, scan. ZIP with the password in the mail, "Enable content". Ask the sender by your own way.
 - When the phone rings
   Shock call, false bank, false support. Hang up, no redial button, dial yourself, hand nothing
   over. Code word in the family.
@@ -34,7 +36,7 @@ does expect one. The approval in the bank app says 1,990.00 euros. Mira presses 
   - The shop that does not exist
     Fakeshop-Finder, pay by invoice.
 - You clicked. Now what?
-  Table: what happened, what to do now. 116 116, from abroad +49 116 116.
+  Table: what happened, what to do now, an opened attachment included. 116 116, from abroad +49 116 116.
 - Exercise: The prank you order
 
 ## Figures
@@ -47,13 +49,14 @@ Part A: the answer is how to go there oneself, not true or false. Part B: save t
 a code word. Part C: somebody sends one agreed urgent message without a real link. Second test: the
 password manager offers the password on the real page and stays silent on another one.
 
-- Part A: Five messages (10 minutes)
+- Part A: Six messages (10 minutes)
 - Part B: Get ready (10 minutes)
 - Part C: The proof (10 minutes, spread over a week)
 
 ## Take care
 - Box "Outside Germany", only in the English edition: 116 116 reaches German
   banks only, so save the number of your own bank.
+- The last section leads to the clicking drive in chapter @photos-gone.
 - No template for a fake message and no hints how to make one better.
 - The police never call from 110.
 - A matching name in the payee check says nothing about honesty.
@@ -72,5 +75,8 @@ phishing, shock call, code word, card blocking hotline.
 - BSI and the crime prevention program of the German police: Phishing, Checkliste für den Ernstfall (emergency checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Phishing.pdf?__blob=publicationFile>
 - BSI: Deepfakes, Gefahren und Gegenmaßnahmen (dangers and countermeasures, in German), retrieved on December 24, 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
 - Microsoft: Think before you Click(Fix), Analyzing the ClickFix social engineering technique, August 21, 2025, <https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/>
+- BSI: How to Protect Yourself Against Spam, retrieved on December 31, 2026, <https://www.bsi.bund.de/dok/6596282>
+- Verbraucherzentrale: Emotet, Trojaner beantwortet empfangene E-Mails und klaut Anhänge (malware that answers mails and steals attachments, in German), as of September 19, 2023, <https://www.verbraucherzentrale.de/wissen/digitale-welt/apps-und-software/emotet-gefaehrlicher-trojaner-beantwortet-empfangene-emails-35502>
+- BSI and the crime prevention program of the German police: Infektion mit Schadprogrammen, Checkliste für den Ernstfall (malware infection, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
 
 Mira, her package and the messages in the exercise are invented.

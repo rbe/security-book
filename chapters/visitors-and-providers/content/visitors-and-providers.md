@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you know who can get at the devices in your office, you can choose, let in, supervise and say goodbye to a service provider, and you recognize which way of remote maintenance suits which task.
 
-**Prerequisites:** Chapters @data-protection, @wifi and @workplaces. For the tour in the exercise you need permission from the management and a laptop with a network cable.
+**Prerequisites:** Chapters @data-protection, @wifi and @accounts-and-people. For the tour in the exercise you need permission from the management and a laptop with a network cable.
 
 > **Tested with:** The sources were read in December 2026. Which rules for fire protection, escape routes and cameras apply in your building, you learn from the building authority, the accident insurance or a specialist company. This chapter is not legal advice. It names no resistance classes for doors and safes, because the standards for them were not available to us.
 
@@ -53,7 +53,7 @@ Free network sockets in the meeting room and hallway are unplugged in the cabine
 - The whiteboard still shows the Wi-Fi password for last week's customer.
 - The draft contract that nobody shredded is in the wastepaper basket.
 
-You set up the locked screen in chapter @workplaces. For the rest, a fixed round at the end of the working day helps, two minutes, somebody else every week.
+You set up the screen that locks itself in section @windows-workplaces. What happens to old disks and the copier is in section @when-devices-leave. For the rest, a fixed round at the end of the working day helps, two minutes, somebody else every week.
 
 ### Fire, water, heat
 
@@ -114,12 +114,11 @@ Larger IT service providers are now covered by the BSI Act (BSIG) themselves [5]
 
 ### Saying goodbye
 
-A contract ends at the end of the month, an access only when somebody blocks it. Grundschutz++ demands that permissions are deactivated without delay when a contract ends (DLS.4.1.2) [1]. Work through this list on the last day:
+A contract ends at the end of the month, an access only when somebody blocks it. Grundschutz++ demands that permissions are deactivated without delay when a contract ends (DLS.4.1.2) [1]. For every person from the company who had an account or a key, work through the list in section @the-last-day-one-list. These lines are added for the company:
 
-- [ ] Accounts on servers, in the router and in the cloud blocked, running sessions ended
+- [ ] Accounts of the company itself found and blocked, in the router and in the cloud too
 - [ ] Remote maintenance program uninstalled on all computers
-- [ ] Shared passwords changed, including the one for the Wi-Fi
-- [ ] Keys, cards and codes returned or blocked
+- [ ] Way through the VPN closed
 - [ ] Documents, network plan and passwords handed over *before* the access ends
 - [ ] Confirmation in writing that our data has been deleted there
 
@@ -134,7 +133,7 @@ A contract ends at the end of the month, an access only when somebody blocks it.
 
 Part @part-3 builds the third way with a rule that applies only on call (section @an-access-that-opens-only-on-call). With your router's VPN you come close to it: create a separate user for the service provider and switch it on only for the appointment.
 
-**The catch is called telephone.** "Hello, I'm calling from your IT service provider, we just need to get onto the computer for a moment." The sentence is often true. Attackers use it because it is often true. The callback rule from section @email-technology-and-one-rule-for-people applies: hang up and dial the number from the *contract*. Tell your service provider beforehand that this is how you do it. A good one will approve.
+**The catch is called telephone.** "Hello, I'm calling from your IT service provider, we just need to get onto the computer for a moment." The sentence is often true. Attackers use it because it is often true. The callback rule from section @the-callback-rule applies: hang up and dial the number from the *contract*. Tell your service provider beforehand that this is how you do it. A good one will approve.
 
 ## Exercise: With a stranger's eyes
 

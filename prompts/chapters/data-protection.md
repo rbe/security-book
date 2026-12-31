@@ -3,8 +3,8 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can say for a system in your network which personal
-  data it processes, fill in the record for it, set a deletion deadline and prove that it is kept.
-  You recognize when a project needs a more thorough check.
+  data it processes, fill in the record for it, inform the people concerned, set a deletion
+  deadline and prove that it is kept. You recognize when a project needs a more thorough check.
 - **Prerequisites:** Chapters @risks and @permission. For the exercise you need only something to
   write with.
 
@@ -32,23 +32,27 @@ the whole EU, and which parts of the chapter are German.
   - Pseudonymous or anonymous?
     Four examples from a log and the relative view of the European Court of Justice
     (C-413/23 P).
-  - Specially protected: Art. 9 and Art. 10
-    What falls under them, also by inference; the exceptions a technician meets; Art. 6 is
-    needed as well; legitimate interest is not an exception; criminal record certificates
-    and incident files; what follows for protection requirement, record, DPIA and measures (§ 22
-    BDSG).
+  - Specially protected: Art. 9
+    What falls under it, also by inference; the exceptions a technician meets; Art. 6 is
+    needed as well; legitimate interest is not an exception; what follows for protection
+    requirement, record, DPIA and measures (§ 22 BDSG). Art. 10 (offenses) gets one paragraph.
   - Seven principles, translated into technology
   - Nothing works without a legal basis
-    With care for employee data.
+    With care for employee data. The works council is asked before a log is switched on.
   - What are the penalties?
     Fines.
 - Who is responsible for what?
   - When is a data protection officer mandatory?
     § 38 BDSG.
-  - The Data Protection Conference (DSK)
+  - Where to look things up
+    Two sentences on the DSK and its short papers. More is in part III.
+  - What is about to change
+    One box for all pending bills, each with its date.
 - What you have to deliver
   - The record of processing activities
-    With a filled example.
+    With a filled example and a line "Informed on".
+  - The information sheet
+    Art. 13 GDPR: what it must say, and half a page filled in for the security log and the guest Wi-Fi.
   - Technical and organizational measures
     A table that points to other chapters.
   - Who may do what? The authorization concept
@@ -68,17 +72,19 @@ the whole EU, and which parts of the chapter are German.
   - The deletion concept
     Data type, start, period, action; the retention periods of HGB and AO (10, 8 and 6
     years, from the end of the calendar year; § 257 HGB binds merchants only, § 147 AO
-    covers tax records); locking instead of deleting; backups; proof through the oldest
-    entry.
+    covers tax records). Backup and archive are two things: the backup keeps 90 days and one version
+    per month for a year, the archive keeps what the law demands. Proof through the oldest entry.
+    Chapters @office-backup, @office-cloud and @accounts-and-people use the same periods.
   - Rights of the people concerned
     Art. 15 to 18, 20, 21: what the person can ask for and what the system must be able to
     do, limits, how to refuse a request (reasons and the right to complain, Art. 12), and a
     procedure in six steps.
   - When something happens
-    Breaches, and the open EU plans to change the deadline.
+    One sentence, the rest is in chapter @emergency.
   - When that is not enough
     Four signs that a project needs the check in section @the-data-protection-impact-assessment. Say
-    that they are the book's own short version and decide nothing.
+    that they are the book's own short version. Three results say what to do next, so that the exercise needs
+    nothing from part III.
 - Exercise: Your first record
 
 ## Figures
@@ -92,7 +98,7 @@ oldest entry; the counter-check is an entry from today. Sample solution: the gue
 planning office.
 
 - Step 1: Look (15 minutes)
-- Step 2: The record (20 minutes)
+- Step 2: The record and the sheet (30 minutes)
 - Step 3: Two ratings (10 minutes)
 - Step 4: Prove the deadline (15 minutes)
 - Step 5: Is that enough? (10 minutes)
@@ -120,20 +126,20 @@ protection by design, deletion concept, processing on behalf of a controller, DS
 - Federal Commissioner for Data Protection and Freedom of Information (BfDI): Die Grundlagen des Datenschutzrechts (foundations of data protection law, in German), <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Federal Constitutional Court, judgment of December 15, 1983, 1 BvR 209/83 and others, headnote 1 (in German), <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
 - Bundesdatenschutzgesetz (BDSG), §§ 1, 22, 26 and 34 (in German), <https://www.gesetze-im-internet.de/bdsg_2018/>. English translation, as of June 2021: <https://www.gesetze-im-internet.de/englisch_bdsg/>
 - European Court of Justice, judgment of September 4, 2025, C-413/23 P, paras. 76 to 86, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413>. It concerned the data protection regulation for the institutions of the EU (2018/1725), which uses the same term. On anonymous data: recital 26 GDPR
-- GDPR, Art. 9, 10, 12, 15 to 21, 25 and 34, official text as in source 12
+- GDPR, Art. 9, 10, 12, 15 to 21, 25 and 34, official text as in source 16
 - DSK: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten (short paper on special categories, in German), as of March 27, 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
 - European Court of Justice, judgment of October 4, 2024, C-21/23 (Lindenapotheke), paras. 83 to 90, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0021>
 - Data Protection Commissioner of Hesse: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21 (employee data after the ruling, in German), May 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
+- Section 87(1) no. 6 of the Works Constitution Act (BetrVG), in German, <https://www.gesetze-im-internet.de/betrvg/__87.html>
 - § 38 BDSG (in German), <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
 - Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG (in German), as of December 8, 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Federal Government: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026 (results of the cabinet meeting, in German), <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
-- DSK: Geschäftsordnung (rules of procedure, in German), as of February 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
-- GDPR, Chapter IV (Art. 25, 28, 30, 32, 33 and 35), official text: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679>
 - Council of the EU: regulation "Omnibus IV", PE-CONS 49/26, procedure 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; list of "A" items of December 11, 2026, document 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
+- European Commission: proposal COM(2025) 837, November 19, 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
+- Council of the EU: negotiating mandate, document 14756/26, October 22, 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, and press release of October 21, 2026
+- European Parliament: procedure 2025/0360(COD), as of October 27, 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
+- GDPR, Art. 13 and Chapter IV (Art. 25, 28, 30, 32, 33 and 35), official text: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679>
 - DSK: Orientierungshilfe Künstliche Intelligenz und Datenschutz (guidance on AI and data protection, in German), version 1.0, May 6, 2024, sections 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 and 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
 - Regulation (EU) 2024/1689 (AI Act), Art. 4 as amended by Regulation (EU) 2026/1744 of July 8, 2026, Art. 1 point 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng>
 - DIN EN ISO/IEC 27555:2025-09, guidelines on personally identifiable information deletion, replaces DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. The text of the standard was not available to us.
 - § 257 HGB (in German), <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO (in German), <https://www.gesetze-im-internet.de/ao_1977/__147.html>
 - § 15 Abs. 4 AGG (equal treatment act, in German), <https://www.gesetze-im-internet.de/agg/__15.html>; § 61b ArbGG (labor courts act, in German), <https://www.gesetze-im-internet.de/arbgg/__61b.html>
-- European Commission: proposal COM(2025) 837, November 19, 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
-- Council of the EU: negotiating mandate, document 14756/26, October 22, 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, and press release of October 21, 2026
-- European Parliament: procedure 2025/0360(COD), as of October 27, 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>

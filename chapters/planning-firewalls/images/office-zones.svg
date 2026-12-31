@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
 <title id="t">Eight and nine zones compared</title>
-<desc id="d">Both divisions have a zone of their own for logs, and the administration reaches the workplaces. In the second, HR and finance have a zone of their own that only administration and backup may enter.</desc>
+<desc id="d">Both divisions have a zone of their own for logs, and management reaches the workplaces. In the second, HR and finance have a zone of their own that only management and backup may enter.</desc>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
 <rect width="860" height="1400" fill="#ffffff"/>
 <text x="10" y="28" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Eight zones: with logs</text>
 <rect x="10" y="50" width="740" height="74" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="380" y="81.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration</text>
+<text x="380" y="81.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Management</text>
 <text x="380" y="104.45" font-size="17" text-anchor="middle" fill="#0f172a">1 IT computer, manages all zones except guests</text>
 <rect x="765" y="50" width="85" height="74" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="807.5" y="92.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>
@@ -54,7 +54,7 @@
 <text x="392" y="542" font-size="15" text-anchor="start" fill="#0f172a">logs</text>
 <text x="10" y="698" font-size="21" text-anchor="start" fill="#0f172a" font-weight="bold">Nine zones: with HR and finance</text>
 <rect x="10" y="720" width="740" height="74" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
-<text x="380" y="751.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Administration</text>
+<text x="380" y="751.45" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">1 Management</text>
 <text x="380" y="774.45" font-size="17" text-anchor="middle" fill="#0f172a">1 IT computer, manages all zones except guests</text>
 <rect x="765" y="720" width="85" height="74" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
 <text x="807.5" y="762.6" font-size="17" text-anchor="middle" fill="#0f172a" font-weight="bold">Internet</text>

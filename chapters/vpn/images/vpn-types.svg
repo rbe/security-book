@@ -26,7 +26,7 @@
 <text x="560" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">office</text>
 <rect x="720" y="60" width="160" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
 <text x="800" y="89.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Branch network</text>
-<text x="800" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">10.20.10.0/24</text>
+<text x="800" y="110.75" font-size="15" text-anchor="middle" fill="#0f172a">10.30.10.0/24</text>
 <rect x="720" y="230" width="160" height="70" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
 <text x="800" y="259.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Firewall</text>
 <text x="800" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">branch</text>

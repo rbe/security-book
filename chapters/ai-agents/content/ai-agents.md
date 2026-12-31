@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can decide what an AI agent in your office or on your server may do, and you can prove that a planted order gets it nowhere.
 
-**Prerequisites:** Chapters @confining-services and @own-scripts. For the exercise you need the machine `web` from chapter @lab.
+**Prerequisites:** Chapters @confining-services, @own-scripts and @untrusted-input. For the exercise you need the machine `web` from chapter @lab.
 
 > **Tested with:** The exercise ran in December 2026 on a test machine with Debian 13, not in the lab on Proxmox. No real language model was involved: a function of a few lines plays the most obedient model there could be. We read about the office suites and their assistants, and did not try them out.
 
@@ -26,7 +26,7 @@ A chat writes text, and a person does something with it. An **AI agent** is a pr
 
 The steps are called **tool use**. A tool is an ordinary function: read a file, open a web page, send a mail. The model answers with the name of the tool and the values for it, and the program calls it. How to build such a program yourself is shown in the chapter ["AI agents that work on their own"](https://github.com/rbe/software-development-book/blob/main/chapters/ai-agents/content/ai-agents.md) of *Art of Coding*, our book on software development.
 
-You know the weakness from chapter @untrusted-input. For a language model, the task and the text it works on are the same thing: text. With a chat, a planted sentence spoils an answer. With an agent, it triggers a step. OWASP puts it first in its list of the ten largest risks for agents, under the name "Agent Goal Hijack" [1], and writes about language models that there is no reliable prevention [2].
+What the paragraph in white letters did is **prompt injection**, which you know from section [AI models](#ai-models). New is what follows from it. With a chat, a planted sentence spoils an answer. With an agent, it triggers a step. OWASP puts this first in its list of the ten largest risks for agents, under the name "Agent Goal Hijack" [1]. A reliable prevention is still missing here too [2].
 
 ## Three things that must not meet
 
@@ -69,7 +69,7 @@ Taking one away does not make everything safe. An agent without a way out can st
 
 An agent that works with a real language model needs at least one way out: to that model. Allow exactly this address, and remember that everything the agent reads travels there. This is why it needs a contract like any other AI service (chapter @data-protection).
 
-The BSI names five measures against planted instructions, from cleaning the input to a filter on what goes out, and says itself that they do not finally solve the problem [5]. Together with the French agency ANSSI, it advises against running such systems fully autonomously [6].
+The BSI names five measures against prompt injection, from cleaning the input to a filter on what goes out, and says itself that they do not finally solve the problem [5]. Together with the French agency ANSSI, it advises against running such systems fully autonomously [6].
 
 ### When a person confirms
 
@@ -323,7 +323,7 @@ At the end, delete `/opt/assistant` and `/home/jonas/access.txt`, or go back to 
 
 ## Summary
 
-- An AI agent carries out steps by itself. A planted sentence then no longer spoils an answer, it triggers an action.
+- An AI agent carries out steps by itself. With an agent, prompt injection no longer spoils an answer, it triggers an action.
 - Private data, foreign text and a way out must not meet in the same agent. Opening a web address is a way out too.
 - Instructions to the model are requests. Account, tools, confirmation, fence and network are limits.
 - The program asks for confirmation, rarely and with the full content. Its log counts, not the report of the model.
@@ -354,7 +354,7 @@ AI agent, tool use, human in the loop, Model Context Protocol. Short explanation
 
 ### What comes next
 
-The fence here surrounds a single program on a single machine. When there are thirty services on several machines, a manager takes over starting, separating and distributing them. Chapter @kubernetes builds one.
+The limits here lie around a program, because the model inside it cannot be repaired. The same idea helps with an old web application that nobody maintains any more. Chapter @web-proxy puts a doorkeeper in front of it.
 
 ## Sources {-}
 

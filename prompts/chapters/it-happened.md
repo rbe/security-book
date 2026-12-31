@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first, "Rules for part I" included.
   the table in section @the-first-hour. For the exercise you need paper, a pen and a second
   person.
 - **Box before "Tested with":** three steps for a reader who is in the middle of it.
-- **Box "Tested with":** follows BSI, police and the consumer advice centers; no real case was played through;
+- **Box "Tested with":** follows BSI, police, the consumer advice centers, the Code of Civil Procedure and SCHUFA; no real case was played through;
   no legal advice.
 
 ## Opening scene
@@ -35,6 +35,14 @@ wants a second approval in the banking app. Mira says: hang up.
     Only a link to section @gone-now-what.
 - Write it down and report it
   - What you say to Helga
+    She knew the rule from chapter @helping-others and forgot it for half an hour.
+- When the letters keep coming
+  Identity theft, the months after. A folder with the case number. Table: letter and answer.
+  - The yellow envelope
+    Court payment order (*Mahnbescheid*): the court has not checked the claim, two weeks from delivery, object to the whole claim on
+    the form. A late objection counts until the enforcement order.
+  - What the credit agencies know
+    Free copy of the data under Art. 15 GDPR, correction, registering the identity theft.
 - The card on the fridge
   The card as a text block. No password and no hiding place on it.
 - Exercise: The drill
@@ -53,15 +61,15 @@ C: the same case with the card, phone and computer out of use.
 - Part D: Put it up (5 minutes)
 
 ## Take care
-- Two boxes "Outside Germany", only in the English edition: refunds after a payment, and which lines
+- Three boxes "Outside Germany", only in the English edition: refunds after a payment, court orders and credit agencies, and which lines
   of the emergency card change.
 - Nobody calls 116 116 for a test.
 - Not every bank takes part in the card blocking hotline.
 - No promise that money comes back.
-- The chapter ends part I and leads to chapter @risks.
+- The chapter ends part I and leads to chapter @first-week.
 
 ## New terms
-chargeback, mail forwarding, identity theft, emergency card.
+chargeback, mail forwarding, identity theft, court payment order, credit agency, emergency card.
 
 ## Sources
 - Verbraucherzentrale: Internet-Betrug, so können Sie versuchen, Ihr Geld zurückzuholen (getting your money back after online fraud, in German), as of August 3, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/internetbetrug-so-koennen-sie-versuchen-ihr-geld-zurueckzuholen-33155>
@@ -71,3 +79,9 @@ chargeback, mail forwarding, identity theft, emergency card.
 - BSI and the crime prevention program of the German police: Gehackter Account, Checkliste für den Ernstfall (hacked account, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Fremdzugriff_Account.pdf?__blob=publicationFile>
 - BSI and the crime prevention program of the German police: Identitätsdiebstahl, Checkliste für den Ernstfall (identity theft, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Identit%C3%A4tsdiebstahl.pdf?__blob=publicationFile>
 - BSI and the crime prevention program of the German police: Infektion mit Schadprogrammen, Checkliste für den Ernstfall (malware infection, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
+- Verbraucherzentrale: Welche Folgen Identitätsdiebstahl im Internet haben kann (consequences of identity theft, in German), as of March 20, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/welche-folgen-identitaetsdiebstahl-im-internet-haben-kann-17750>
+- Verbraucherzentrale Niedersachsen: Identitätsdiebstahl, unerklärliche Post vom Inkassounternehmen (identity theft and letters from debt collectors, in German), as of November 13, 2025, <https://www.verbraucherzentrale-niedersachsen.de/wissen/digitale-welt/datenschutz/identitaetsdiebstahl-unerklaerliche-post-vom-inkassounternehmen-so-reagieren-sie-richtig-120390>
+- Code of Civil Procedure (Zivilprozessordnung, ZPO), Sections 692 and 694 (in German), retrieved on December 31, 2026, <https://www.gesetze-im-internet.de/zpo/__692.html> and <https://www.gesetze-im-internet.de/zpo/__694.html>
+- Verbraucherzentrale: Gerichtliches Mahnverfahren, was tun bei einem Mahnbescheid? (what to do about a court payment order, in German), as of July 31, 2026, <https://www.verbraucherzentrale.de/wissen/geld-versicherungen/kredit-schulden-insolvenz/gerichtliches-mahnverfahren-was-tun-bei-einem-mahnbescheid-10851>
+- Verbraucherzentrale: So verlangen Sie Auskunft bei Schufa & Co. (asking credit agencies for your data, in German), as of November 12, 2026, <https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/schufa-auskunft-so-verlangen-sie-auskunft-bei-schufa-co-12756>
+- SCHUFA: Registration of identity fraud, retrieved on December 31, 2026, <https://www.schufa.de/en/contact-us/registration-identity-fraud/>

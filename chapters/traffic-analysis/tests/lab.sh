@@ -4,9 +4,12 @@
 
 start_lab
 for name in admin guest web; do sshd_on $name; done
-on web sh -c 'mkdir -p /srv/seite && echo "<h1>Secret project list</h1>" > /srv/seite/index.html'
-background web python3 -m http.server --directory /srv/seite 3000
-wait_for 10 on web nc -z 127.0.0.1 3000
+on web sh -c "mkdir -p /var/www/html; $(commands 'systemctl start nginx' | sed '/^systemctl/d')"
+listen web 3000
+# The default page of Debian without its line for IPv6, which not every host has
+on web sed -i '/\[::\]/d' /etc/nginx/sites-available/default
+on web nginx
+wait_for 10 on web nc -z 127.0.0.1 80
 
 capture() {  # capture MACHINE FILE FILTER...: records for a few seconds
     local machine=$1 file=$2
@@ -21,34 +24,36 @@ capture admin /root/fall3.pcap host 10.10.30.10
 on fw sh -c 'timeout 10 tcpdump -lni vio0 host 10.10.30.10 > /tmp/vio0 2>/dev/null &
     timeout 10 tcpdump -lni vio2 host 10.10.30.10 > /tmp/vio2 2>/dev/null &' < /dev/null
 sleep 1
-fails "no answer" on admin curl -s -m 5 http://10.10.30.10:3000/
+fails "no answer" on admin curl -s -m 5 http://10.10.30.10/projects.html
 sleep 7
 has "case 3: only [S], several times" '^\[S\]\[S\]\[S\]' flags admin /root/fall3.pcap
-has "the packet arrives at vio0" '10.10.10.10.* > 10.10.30.10.3000: S' fw cat /tmp/vio0
+has "the packet arrives at vio0" '10.10.10.10.* > 10.10.30.10.80: S' fw cat /tmp/vio0
 is "it never leaves at vio2" "" fw cat /tmp/vio2
 
 echo "--- Forwarding on: cases 1 and 2"
 has "sysctl as printed" 'net.inet.ip.forwarding: 0 -> 1' fw sh -c "$(commands 'net.inet.ip.forwarding: 0 -> 1')"
 capture admin /root/http.pcap host 10.10.30.10
-has "case 1: the page arrives" 'project list' on admin curl -s http://10.10.30.10:3000/
+has "case 1: the page arrives" 'project list' on admin sh -c "$(commands 'curl -s http://10.10.30.10/projects.html')"
 fails "case 2: nobody listens" on admin curl -s http://10.10.30.10:8080/
 sleep 11
-on admin sh -c 'tcpdump -nr http.pcap -w fall1.pcap tcp port 3000; tcpdump -nr http.pcap -w fall2.pcap tcp port 8080' 2>/dev/null
+on admin sh -c 'tcpdump -nr http.pcap -w fall1.pcap tcp port 80; tcpdump -nr http.pcap -w fall2.pcap tcp port 8080' 2>/dev/null
 has "case 1: handshake, data, end" '^\[S\]\[S\.\]\[\.\]\[P\.\].*\[FP?\.\].*\[F\.\]' flags admin /root/fall1.pcap
 is "case 2: [S], then [R.]" "[S][R.]" flags admin /root/fall2.pcap
 
 echo "--- What an eavesdropper sees"
 has "HTTP: the page can be read" 'Secret project list' on admin tcpdump -Anr fall1.pcap
-has "HTTP: the software can be read" 'Server: SimpleHTTP' on admin tcpdump -Anr fall1.pcap
+has "HTTP: the software can be read" 'Server: nginx' on admin tcpdump -Anr fall1.pcap
 on web sh -c "$(commands 'openssl s_server -accept 8443 -key key.pem -cert certificate.pem -www' keys-and-certificates | sed '/s_server/d')" 2> /dev/null
-background web openssl s_server -accept 8443 -key key.pem -cert certificate.pem -WWW
-on web cp /srv/seite/index.html list.html
+background web sh -c "$(commands 'cert ../certificate.pem -WWW' | tr '\n' ';')"
+wait_for 10 on web nc -z 127.0.0.1 8443
+on web cat certificate.pem | put admin /root/certificate.pem
 capture admin /root/tls.pcap tcp port 8443
 has "HTTPS: the client gets the page" 'project list' \
-    on admin curl -sk --resolve web.lab.example:8443:10.10.30.10 https://web.lab.example:8443/list.html
+    on admin sh -c "$(commands 'scp 10.10.30.10:certificate.pem .' | sed '/^scp/d')"
+fails "the key is not handed out" on admin sh -c 'curl -s --cacert certificate.pem https://web.lab.example:8443/../key.pem --path-as-is | grep "PRIVATE KEY"'
 sleep 11
 has "HTTPS: the name can be read" 'Client Hello \(SNI=web.lab.example\)' on admin tshark -r tls.pcap -d tcp.port==8443,tls -Y tls
-fails "HTTPS: the page cannot" on admin sh -c 'tcpdump -Anr tls.pcap 2>/dev/null | grep -i -e project list -e list.html'
+fails "HTTPS: the page cannot" on admin sh -c 'tcpdump -Anr tls.pcap 2>/dev/null | grep -i -e "project list" -e projects.html'
 
 echo "--- Part D: the lab before there are rules"
 found() { on admin sh -c 'for net in 10 20 30; do nmap -n -sn $1 -oG - 10.10.$net.0/24; done' sh "${1:-}" | awk '/Status: Up/ { print $2 }' | sort | tr '\n' ' '; }

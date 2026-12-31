@@ -4,7 +4,8 @@ Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can read an advisory and decide, with reasons, whether
   you act immediately, later or not at all.
-- **Prerequisites:** Chapters @risks, @nmap and @hardening-servers.
+- **Prerequisites:** Chapters @risks, @common-attacks, @nmap and @hardening-servers.
+- **Box "Tested with":** the C programs with GCC on Debian 13; Greenbone and `debsecan` were not run.
 
 ## Opening scene
 Jonas subscribes to a newsletter with security warnings. He reads all of them on day
@@ -19,9 +20,16 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
   - CVSS: severity, not risk
   - Is it already being exploited?
     KEV and EPSS.
-  - Words in advisories
-    Out-of-bounds write, use after free, race condition, one sentence each. `CVE-2024-6387` and
-    `CVE-2024-1086` as real cases.
+- What the words in an advisory mean
+  For readers of advisories. Chapter @common-attacks has one paragraph per word, here is what happens inside.
+  - Buffer overflow
+    One wrong and one right line of C, and the real abort by the stack protector.
+  - Use after free
+    A few lines of C print the role `admin`. Rank among the exploited vulnerabilities from the list of
+    MITRE. `CVE-2024-1086` as a real case.
+  - Faster than the check
+    Race condition and TOCTOU, one table with the script, the container and the shop. `CVE-2024-6387` as
+    a real case.
 - Where the advisories come from
   A table: vendor, OpenBSD errata, Debian, CERT-Bund (WID), DFN-CERT, CISA. Explain what a
   CERT is and whom CERT-Bund and DFN-CERT serve.
@@ -53,7 +61,7 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
     From outside and with login.
   - The report is the beginning
   - A small tool for Debian
-    `debsecan`.
+    `debsecan`, from the template. It needs the internet for its list.
 - An update plan
   From daily to yearly.
 - Exercise: Three advisories, three decisions
@@ -61,6 +69,17 @@ six one of them concerns the office. The BSI counts about 160 new ones a day.
 ## Figures
 - `decision.svg`: Decision path from the advisory to the measure Caption: "Four questions lead to
   the deadline. Most advisories end at the first."
+- `buffer-overflow.svg`: Memory as a row of boxes: at the top the name fits, at the bottom it
+  overflows and overwrites the guard value and the return address Caption: "Like a form with eight
+  boxes, where somebody simply writes on into the next field. That field says where the program is
+  to continue."
+- `use-after-free.svg`: Three states of one place in memory: the role guest moves in, the place is
+  given back, the text of a stranger moves in, and the old address still leads there Caption: "The
+  address stays the same, the guest changes. The program believes it is reading the role, and it reads
+  what somebody else has put there."
+- `race.svg`: Two clicks on the same voucher: both ask before either of them has redeemed it, both
+  get a yes, and the voucher is used twice Caption: "Every single step is correct. The mistake is in
+  the gap between asking and redeeming."
 
 ## Exercise
 Part A has three invented advisories. Part B confirms or refutes three findings. Part C
@@ -75,6 +94,13 @@ and one news site.
 ## Take care
 The number 160 also appears in chapter @risks. Take it from the same BSI report in both places.
 State a share of EPSS scores only with its source and the date of the data.
+The C program for use after free is so small that it shows the mistake and nothing that can be used.
+One link to the chapter `memory` of *Art of Coding*.
+
+## Tests
+- `debian.sh`: the small programs in C: the guard value stops the long name, the corrected line cuts it,
+  the old address shows the new text, and a testing tool reports it. Not covered: Greenbone, debsecan
+  (it needs the internet), syspatch.
 
 ## New terms
 CVE, EUVD, CVSS, KEV, EPSS, advisory, errata, CERT, vulnerability scan, backport, patch
@@ -93,3 +119,6 @@ management.
 - FIRST: Probability, Percentiles, and Binning. How to understand and interpret EPSS Scores, <https://www.first.org/epss/articles/prob_percentile_bins>
 - Qualys: regreSSHion, Remote Unauthenticated Code Execution Vulnerability in OpenSSH server, July 1, 2024, <https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server>
 - CISA: Known Exploited Vulnerabilities Catalog, CVE-2024-1086, <https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-1086>
+- MITRE: 2025 CWE Top 25 Most Dangerous Software Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_top25_list.html>
+- OpenBSD: Innovations, <https://www.openbsd.org/innovations.html>
+- MITRE: 2025 CWE Top 10 KEV Weaknesses, <https://cwe.mitre.org/top25/archive/2025/2025_kev_list.html>

@@ -20,7 +20,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Active Directory** (AD). Microsoft's directory service for Windows networks. *Chapter @central-login*
 
-**ad filter** (Werbefilter). A directory service on the network that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them. *Chapter @your-phone*
+**ad filter** (Werbefilter). A name server that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them. It is a DNS filter with a blocklist for ads. *Chapter @your-phone*
 
 **administrator account** (Administratorkonto). An account that may install programs and change all settings of a computer. *Chapter @your-computer*
 
@@ -96,9 +96,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **CARP** (Common Address Redundancy Protocol). Lets several OpenBSD computers serve a common address, so that one of them may fail. *Chapter @running-pf*
 
-**catalog of reference measures** (Referenzmaßnahmen-Katalog). Collection of the modules for the Standard Data Protection Model, for example on deleting, separating or logging. *Chapter @requirements*
+**catalog of reference measures** (Referenzmaßnahmen-Katalog). Collection of the modules for the Standard Data Protection Model, for example on deleting, separating or logging. *Chapter @one-analysis*
 
-**CEO fraud** (Chef-Betrug). Fraudsters pose as management or as a business partner and get somebody to make a payment. *Chapter @workplaces*
+**CEO fraud** (Chef-Betrug). Fraudsters pose as management or as a business partner and get somebody to make a payment. *Chapter @office-email*
 
 **CERT** (Computer Emergency Response Team). Group of experts that warns about vulnerabilities and helps with incidents, in Germany for example CERT-Bund at the BSI. *Chapter @vulnerabilities*
 
@@ -113,6 +113,8 @@ Each entry names the term, a second name where there is one, the German term whe
 **chain of trust** (Vertrauenskette). Series of signatures from the server certificate up to a root that is already trusted. *Chapter @cryptography*
 
 **chargeback** (Rückbuchung). A procedure by which a bank takes back a card payment. *Chapter @it-happened*
+
+**child account** (Kinderkonto). An account that belongs to a child and is tied to the account of a parent, who approves purchases and apps and sets limits. *Chapter @helping-others*
 
 **ClickFix**. Trick in which a website gets you to paste and start a harmful command yourself. *Chapter @common-attacks*
 
@@ -152,9 +154,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Core Rule Set** (CRS). Free ruleset by OWASP that supplies a web application firewall with the attack patterns. *Chapter @web-proxy*
 
+**court payment order** (Mahnbescheid). A court's order to pay, issued without checking whether the claim is right. In Germany you have two weeks to object. *Chapter @it-happened*
+
 **credential**. Secret that systemd puts into a folder of its own for a service at startup. Other users and services do not see it. *Chapter @own-scripts*
 
 **credential stuffing**. Trying sign-in details that were stolen from another service. *Chapter @common-attacks*
+
+**credit agency** (Auskunftei). A company that collects data on how people pay and passes it on to shops, banks and phone companies. The best known in Germany is SCHUFA. *Chapter @it-happened*
 
 **cross-site scripting** (XSS; Cross-Site-Scripting). Injected program code runs in the browser of other visitors. *Chapter @owasp*
 
@@ -170,7 +176,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 ### D
 
-**DANE** (DNS-based Authentication of Named Entities). Entry in signed DNS that states which certificate a mail server must show. *Chapter @workplaces*
+**DANE** (DNS-based Authentication of Named Entities). Entry in signed DNS that states which certificate a mail server must show. *Chapter @keys-and-certificates*
 
 **Data Act**. EU regulation that, among other things, governs changing the cloud provider. *Chapter @office-cloud*
 
@@ -210,9 +216,9 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **display filter** (Anzeigefilter). Determines after the recording which packets are shown. Nothing is lost. *Chapter @traffic-analysis*
 
-**DKIM** (DomainKeys Identified Mail). Digital signature of the sending domain in an email. *Chapter @workplaces*
+**DKIM** (DomainKeys Identified Mail). Digital signature of the sending domain in an email. *Chapter @office-email*
 
-**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM. *Chapter @workplaces*
+**DMARC** (Domain-based Message Authentication, Reporting and Conformance). DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM. *Chapter @office-email*
 
 **DMZ** (demilitarized zone). Separate zone for services that can be reached from outside. *Chapter @planning-firewalls*
 
@@ -230,9 +236,13 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **domain controller** (Domänencontroller). The server that runs the domain and checks logins. *Chapter @central-login*
 
-**DS record** (delegation signer; DS-Eintrag). Fingerprint of the key of a signed domain, kept at the level above it. *Chapter @workplaces*
+**double NAT** (Doppeltes NAT). Two routers in a row that both rewrite addresses. A port from outside must be forwarded on both. *Chapter @setting-up-pf*
+
+**DS record** (delegation signer; DS-Eintrag). Fingerprint of the key of a signed domain, kept at the level above it. *Chapter @keys-and-certificates*
 
 **DSK** (German Data Protection Conference; Datenschutzkonferenz). Association of the German data protection authorities, federal and state. Its decisions bind only its members. *Chapter @data-protection*
+
+**dynamic DNS** (DynDNS; Dynamisches DNS). Service that lets a name point to a connection whose address changes. *Chapter @setting-up-pf*
 
 ### E
 
@@ -312,6 +322,8 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **host-based firewall** (Host-Firewall). Firewall on the computer itself. It also protects within a zone. *Chapter @host-firewalls*
 
+**HTTP Strict Transport Security** (HSTS). Instruction from a website that the browser may call it only over HTTPS for a certain time. *Chapter @web-proxy*
+
 **HttpOnly**. Setting of a cookie that keeps program code on the page from reading it. *Chapter @untrusted-input*
 
 **human in the loop** (Mensch in der Schleife). A person without whose yes a program does not carry out a step. *Chapter @ai-agents*
@@ -370,6 +382,8 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **kill chain** (Angriffskette). Sequence of the steps of an attack. Each one is an opportunity to detect and interrupt it. *Chapter @simulating-attacks*
 
+**krbtgt**. The account whose key signs all Kerberos tickets of a domain. Whoever has this key can write tickets for any name. *Chapter @central-login*
+
 **Kubernetes**. Software that starts many containers on several computers, distributes them and keeps them running. *Chapter @kubernetes*
 
 ### L
@@ -381,6 +395,8 @@ Each entry names the term, a second name where there is one, the German term whe
 **lateral movement** (Laterale Bewegung). An attacker works their way from one computer they took over to the next. *Chapter @host-firewalls*
 
 **least privilege** (Minimale Rechte). Everybody gets only the rights that the task requires. *Chapter @hardening-servers*
+
+**legacy contact** (Nachlasskontakt). A person you name at a provider who gets access to certain data of your account after your death. *Chapter @helping-others*
 
 **lessons learned** (Nachbereitung). Evaluation of an incident with causes, tasks and dates. *Chapter @responding*
 
@@ -418,7 +434,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **Model Context Protocol** (MCP). Standard by which AI assistants find tools of other programs and call them. *Chapter @ai-agents*
 
-**MTA-STS** (Mail Transfer Agent Strict Transport Security). Rule on a website that lets mail to a domain be delivered only encrypted. *Chapter @workplaces*
+**MTA-STS** (Mail Transfer Agent Strict Transport Security). Rule on a website that lets mail to a domain be delivered only encrypted. *Chapter @keys-and-certificates*
 
 **multi-factor authentication** (Mehr-Faktor-Authentisierung). Login with at least two different kinds of proof, such as knowledge and possession. *Chapter @vpn*
 
@@ -512,6 +528,10 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **port scan** (Portscan). Systematically checking which ports of a computer are open. *Chapter @nmap*
 
+**power of attorney** (Vollmacht). A signed paper that allows a person you trust to act for you. *Chapter @helping-others*
+
+**private window** (Privates Fenster). A browser window that does not know your sign-ins and forgets everything when it is closed. It does not hide you from the website or the provider. *Chapter @nothing-to-steal*
+
 **privilege escalation** (Rechteausweitung). Somebody gains more rights than they are entitled to. *Chapter @hardening-servers*
 
 **processing on behalf of a controller** (Auftragsverarbeitung). A service provider processes data on instructions. This needs a contract under Art. 28 GDPR. *Chapter @data-protection*
@@ -522,7 +542,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **protected management frames** (Geschützte Verwaltungsrahmen). Protection of the Wi-Fi control messages, for example against forged disconnections. *Chapter @wifi*
 
-**protection class** (Schutzklasse). Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed. *Chapter @risks*
+**protection class** (Schutzklasse). Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed. *Chapter @accounts-and-people*
 
 **protection goal** (Gewährleistungsziel). One of the seven goals into which the Standard Data Protection Model translates the requirements of the GDPR. *Chapter @data-protection*
 
@@ -604,7 +624,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **screen lock** (Bildschirmsperre). Locks a device until a code, a finger or a face opens it. *Chapter @your-phone*
 
-**SDM cube** (SDM-Würfel). Search aid of the Standard Data Protection Model with three sides: operations or phases, levels and protection goals. *Chapter @requirements*
+**SDM cube** (SDM-Würfel). Search aid of the Standard Data Protection Model with three sides: operations or phases, levels and protection goals. *Chapter @one-analysis*
 
 **seccomp**. Filter in the Linux kernel that leaves a program only certain system calls. *Chapter @confining-services*
 
@@ -614,7 +634,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **security key** (Sicherheitsschlüssel). Small device that keeps private keys and signs only after a touch or a PIN. *Chapter @cryptography*
 
-**security level** (Sicherheitsstufe). Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be. *Chapter @risks*
+**security level** (Sicherheitsstufe). Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be. *Chapter @accounts-and-people*
 
 **security misconfiguration** (Fehlkonfiguration). Insecure setup of a system that is usable in itself. *Chapter @owasp*
 
@@ -648,7 +668,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **special categories of personal data** (Besondere Kategorien personenbezogener Daten). Especially sensitive details under Art. 9 GDPR, for example on health, religion or trade union membership. Processing them is forbidden unless an exception applies. *Chapter @data-protection*
 
-**SPF** (Sender Policy Framework). DNS entry that states which servers may send email for a domain. *Chapter @workplaces*
+**SPF** (Sender Policy Framework). DNS entry that states which servers may send email for a domain. *Chapter @office-email*
 
 **split tunneling** (Geteilter Tunnel). Only the traffic to your own network runs through the VPN, the rest goes directly. *Chapter @vpn*
 
@@ -680,7 +700,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **table** (Tabelle). List of addresses in pf that can be changed during operation. *Chapter @setting-up-pf*
 
-**target value** (Sollwert). Defined property of a processing activity that a test can confirm or refute. Its counterpart is the measured value. *Chapter @requirements*
+**target value** (Sollwert). Defined property of a processing activity that a test can confirm or refute. Its counterpart is the measured value. *Chapter @one-analysis*
 
 **TCP handshake** (TCP-Handshake). Three packets (SYN, SYN-ACK, ACK) with which a TCP connection begins. *Chapter @network-and-command-line*
 
@@ -732,7 +752,7 @@ Each entry names the term, a second name where there is one, the German term whe
 
 **virtual machine** (Virtuelle Maschine). A complete computer as software, with an operating system and a kernel of its own. *Chapter @lab*
 
-**VLAN** (virtual LAN). Logically separate network on shared hardware. *Chapter @university-network*
+**VLAN** (virtual LAN). Logically separate network on shared hardware. *Chapter @setting-up-pf*
 
 **VPN** (virtual private network). Encrypted connection that links distant devices or networks over a foreign network. *Chapter @vpn*
 
@@ -807,7 +827,7 @@ Cover the answers and explain the difference for each pair in one or two sentenc
 3. You remember the master password, and it opens the password manager. The passkey is a key inside the device and replaces the password of a single service. (Chapter @one-password)
 4. The lock stops anyone who holds the device while it is switched on. The encryption still protects you when somebody takes out the disk. (Chapter @your-computer)
 5. The vulnerability is the hole. The risk also counts how likely it is that somebody uses it, and what the damage would be. (Chapter @risks)
-6. The protection requirement says how bad a violation would be. The protection class says how thoroughly the data carrier is destroyed. (Chapter @risks)
+6. The protection requirement says how bad a violation would be. The protection class says how thoroughly the data carrier is destroyed. (Chapters @risks and @accounts-and-people)
 7. Integrity: the message is unchanged. Authenticity: it really comes from the person it names. (Chapter @risks)
 8. IT security protects the organization and all its data. Data protection protects the people the data is about, even from the organization itself. (Chapter @data-protection)
 9. With the key, you can turn encrypted data back. A hash cannot be turned back at all. (Chapter @cryptography)

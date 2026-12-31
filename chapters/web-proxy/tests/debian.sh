@@ -1,6 +1,6 @@
-# Proves: login, headers and the header trap, both limits, the table and the exception for the web
-#   application firewall, the table for the virus scanner, uploads, the table for the way out
-#   through Squid, no way around the proxy, parts B to E of the exercise.
+# Proves: login, headers and the header trap, the lines added to the answers, both limits, the table
+#   and the exception for the web application firewall, the table for the virus scanner, uploads, the
+#   table for the way out through Squid, no way around the proxy, parts B to E of the exercise.
 # Not covered: a browser, the Juice Shop itself (a small program stands for it), Podman (only the
 #   files of the images are used), the units of systemd, the rules for pf, the large database of ClamAV.
 
@@ -20,7 +20,9 @@ class App(BaseHTTPRequestHandler):
     def do_GET(self):
         self.rfile.read(int(self.headers.get("Content-Length", 0)))
         code = 401 if "login" in self.path else 500 if "UNION" in self.path else 200
-        self.send_response(code); self.send_header("Content-Length", "3"); self.end_headers(); self.wfile.write(b"ok\n")
+        self.send_response(code); self.send_header("Content-Length", "3")
+        self.send_header("X-Content-Type-Options", "nosniff"); self.send_header("Set-Cookie", "session=1; Path=/")
+        self.send_header("Set-Cookie", "language=en; Path=/"); self.end_headers(); self.wfile.write(b"ok\n")
     do_POST = do_GET
 ThreadingHTTPServer(("0.0.0.0", 3000), App).serve_forever()
 END
@@ -29,6 +31,7 @@ background web python3 /root/app.py
 echo "--- The proxy"
 { echo 'exec 2>/dev/null'; block 'mkdir -p /etc/nginx/lab && cd'; } | on proxy sh
 block 'X-Forwarded-For   $remote_addr' | put proxy /etc/nginx/lab/headers.conf
+block 'add_header Strict-Transport-Security' | put proxy /etc/nginx/lab/answers.conf
 # Port 443 only on the first address, the "internet" lies on the second machine
 block 'limit_req_zone $binary_remote_addr zone=pages' | put proxy /etc/nginx/conf.d/shop.conf
 on proxy cat /etc/nginx/lab/ca.pem | put office /root/ca.pem
@@ -124,6 +127,24 @@ is "the trap: one line of its own, and the forged name counts" 'Logged in as: bo
 on proxy sh -c 'cp /tmp/shop.conf /etc/nginx/conf.d/; nginx -s reload'
 sleep 2
 
+echo "--- What the proxy adds to the answers"
+lines() { on office sh -c 'curl -s --cacert ca.pem -b jar -o /dev/null -D - "$1" | tr -d "\r" | grep -iE "^(strict|x-content|content-security|set-cookie)" | sort' sh "$1"; }
+added="Content-Security-Policy-Report-Only: default-src 'self'
+Content-Security-Policy: frame-ancestors 'self'"
+own='Strict-Transport-Security: max-age=86400
+X-Content-Type-Options: nosniff'
+is "a page: every line once, only the named cookie gets its marks" "$added
+Set-Cookie: language=en; Path=/
+Set-Cookie: session=1; Path=/; Secure; HttpOnly; SameSite=Lax
+$own" lines $S/
+jar=$(on office cat jar); on office sh -c ': > jar'
+is "the detour to the login" "$added
+$own" lines $S/
+echo "$jar" | on office sh -c 'cat > jar'
+sleep 2
+is "the central login" "$added
+$own" lines https://login.lab.example/nothing
+
 echo "--- Limits"
 many() {  # many NUMBER ARGUMENTS...: at the same time, prints how often which answer came
     on office sh -c 'n=$1; shift; seq $n | xargs -P $n -I{} curl -s --cacert ca.pem -b jar -o /dev/null -w "%{http_code}\n" "$@" | sort | uniq -c | xargs' sh "$@"
@@ -203,7 +224,7 @@ on proxy pkill -x c-icap; sleep 1
 is "without the scanner nothing comes through" "Inspection proxy of the office, 500" out inspect-ca.pem https://store.example/
 
 echo "--- No way around the proxy"
-is "before step 6 the application answers directly" "3000 open" ports office 10.10.30.10 3000
+is "before step 7 the application answers directly" "3000 open" ports office 10.10.30.10 3000
 { echo 'table inet filter { chain input { type filter hook input priority 0; policy drop'
   echo 'ct state established,related accept'; block 'tcp dport { 443, 3000 } accept'; printf '}\n}\n'; } | on web nft -f -
 is "after it no longer" "3000 filtered" ports office 10.10.30.10 3000

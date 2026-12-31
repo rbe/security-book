@@ -1,3 +1,4 @@
+nothing-to-steal|private window|Privates Fenster|A browser window that does not know your sign-ins and forgets everything when it is closed. It does not hide you from the website or the provider.|
 your-computer|update|Update|A repair or improvement of a program by its maker. It often closes security gaps.|
 your-computer|administrator account|Administratorkonto|An account that may install programs and change all settings of a computer.|
 your-computer|antivirus|Virenschutz|A program that detects known malware and stops it.|
@@ -7,7 +8,7 @@ your-phone|screen lock|Bildschirmsperre|Locks a device until a code, a finger or
 your-phone|permission|Berechtigung|What an app is allowed to use, such as the location, the camera or the contacts.||en
 your-phone|IMEI (International Mobile Equipment Identity)|IMEI|The unique serial number of a cell phone, important for the police report after a theft.|
 your-phone|factory reset|Zurücksetzen|Returns a device to the state in which it was delivered, and erases the personal data.|
-your-phone|ad filter|Werbefilter|A directory service on the network that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them.|
+your-phone|ad filter|Werbefilter|A name server that does not give out the addresses of advertising and tracking companies, so that apps and websites cannot load them. It is a DNS filter with a blocklist for ads.|
 photos-gone|backup|Datensicherung|A second version of data that survives the loss of the first.|
 photos-gone|synchronization|Abgleich|Keeps data the same on several devices. Deleting something therefore works everywhere.|
 photos-gone|cloud storage|Onlinespeicher|Storage space with a provider, reached over the internet.|
@@ -15,9 +16,14 @@ what-others-know|cookie|Cookie|A small piece of data that a website stores in th
 what-others-know|advertising ID|Werbe-ID|A number of a phone that lets advertising networks connect what somebody does in different apps.|
 what-others-know|right of access|Auskunft|The right to learn from a company which data it has stored about you.|
 what-others-know|content blocker|Inhaltsblocker|A browser extension that does not even let ads and trackers load.|
+helping-others|power of attorney|Vollmacht|A signed paper that allows a person you trust to act for you.|
+helping-others|legacy contact|Nachlasskontakt|A person you name at a provider who gets access to certain data of your account after your death.|
+helping-others|child account|Kinderkonto|An account that belongs to a child and is tied to the account of a parent, who approves purchases and apps and sets limits.|
 it-happened|chargeback|Rückbuchung|A procedure by which a bank takes back a card payment.|
 it-happened|mail forwarding|Mail-Weiterleitung|A mailbox setting that sends every incoming mail on to another address as well.|
 it-happened|identity theft|Identitätsdiebstahl|Somebody uses another person's data to pose as them, for example to order things.|
+it-happened|court payment order|Mahnbescheid|A court's order to pay, issued without checking whether the claim is right. In Germany you have two weeks to object.|
+it-happened|credit agency|Auskunftei|A company that collects data on how people pay and passes it on to shops, banks and phone companies. The best known in Germany is SCHUFA.|
 it-happened|emergency card|Notfallkarte|A sheet of paper with the first steps and phone numbers for an emergency.|
 one-password|data breach|Datenleck|Data of a service that was stolen or published by mistake, often with mail addresses and passwords.|
 one-password|password manager|Passwortmanager|A program that creates passwords, stores them encrypted and enters them on the right site.|
@@ -112,6 +118,8 @@ setting-up-pf|uRPF (unicast reverse path forwarding)|uRPF|Check of whether the w
 setting-up-pf|IP forwarding|Paketweiterleitung|Setting that turns a computer into a router.|
 setting-up-pf|chain|Kette|List of rules in nftables that are checked one after the other.||en
 setting-up-pf|hook|Haken|Place on the path of a packet through the Linux kernel where nftables checks a chain.||en
+setting-up-pf|double NAT|Doppeltes NAT|Two routers in a row that both rewrite addresses. A port from outside must be forwarded on both.|
+setting-up-pf|dynamic DNS (DynDNS)|Dynamisches DNS|Service that lets a name point to a connection whose address changes.|
 running-pf|anchor|Anker|Named part of a pf ruleset that can be loaded on its own.||en
 running-pf|pflog|pflog|Interface and file in which pf records marked packets.|
 running-pf|connection limit|Verbindungsgrenze|Upper limit for simultaneous or new connections from one source.|
@@ -144,7 +152,7 @@ hardening-servers|nftables|nftables|Packet filter of the Linux kernel, controlle
 host-firewalls|firewall profile|Profil|Set of rules that applies depending on the connected network, for example private or public.||de
 host-firewalls|Group Policy|Gruppenrichtlinie|Setting that a domain controller hands out to Windows computers.|
 host-firewalls|lateral movement|Laterale Bewegung|An attacker works their way from one computer they took over to the next.|
-university-network|VLAN (virtual LAN)|VLAN|Logically separate network on shared hardware.|
+setting-up-pf|VLAN (virtual LAN)|VLAN|Logically separate network on shared hardware.|
 risks|protection requirement|Schutzbedarf|Rating of how bad a violation of the security objectives would be.|
 university-network|jump host|Sprungrechner|The only, strictly secured way into the management zone.|
 university-network|reverse proxy|Vorgeschalteter Webproxy|Accepts web requests and passes them on to internal applications.|
@@ -157,10 +165,10 @@ hardening-servers|attack surface|Angriffsfläche|All places where an attack coul
 hardening-servers|least privilege|Minimale Rechte|Everybody gets only the rights that the task requires.|
 hardening-servers|privilege escalation|Rechteausweitung|Somebody gains more rights than they are entitled to.|
 hardening-servers|setgid|Setgid|Mark on a folder that makes new files take over its group.|
-workplaces|CEO fraud|Chef-Betrug|Fraudsters pose as management or as a business partner and get somebody to make a payment.|
-workplaces|SPF (Sender Policy Framework)|SPF|DNS entry that states which servers may send email for a domain.|
-workplaces|DKIM (DomainKeys Identified Mail)|DKIM|Digital signature of the sending domain in an email.|
-workplaces|DMARC (Domain-based Message Authentication, Reporting and Conformance)|DMARC|DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM.|
+office-email|CEO fraud|Chef-Betrug|Fraudsters pose as management or as a business partner and get somebody to make a payment.|
+office-email|SPF (Sender Policy Framework)|SPF|DNS entry that states which servers may send email for a domain.|
+office-email|DKIM (DomainKeys Identified Mail)|DKIM|Digital signature of the sending domain in an email.|
+office-email|DMARC (Domain-based Message Authentication, Reporting and Conformance)|DMARC|DNS entry that tells recipients what to do with email that passes neither SPF nor DKIM.|
 central-login|LAPS (Local Administrator Password Solution)|LAPS|Gives every Windows computer an administrator password of its own that changes regularly.|
 office-backup|3-2-1 rule|3-2-1-Regel|Three copies on two kinds of storage, one of them in another place.|
 office-backup|RPO (recovery point objective)|RPO|How much work may be lost at most in an outage, measured as the time since the last backup.|
@@ -173,6 +181,7 @@ central-login|domain|Domäne|All the accounts and computers that a directory ser
 central-login|domain controller|Domänencontroller|The server that runs the domain and checks logins.|
 central-login|Active Directory (AD)|Active Directory|Microsoft's directory service for Windows networks.|
 central-login|Kerberos|Kerberos|A login method with tickets that expire. The password does not travel over the network.|
+central-login|krbtgt|krbtgt|The account whose key signs all Kerberos tickets of a domain. Whoever has this key can write tickets for any name.|
 central-login|tier model|Ebenenmodell|Division of the computers by the damage they could cause. An account signs in only on its own tier.|
 monitoring|logging|Protokollierung|Recording events on systems and in the network.||en
 monitoring|intrusion detection (IDS)|Angriffserkennung|Watches traffic or computers and reports what is unusual.|
@@ -223,8 +232,8 @@ requirements|NIS-2 (NIS 2 Directive)|NIS-2|EU directive on the cybersecurity of 
 requirements|IT-Grundschutz|IT-Grundschutz|The BSI's previous method, with a compendium and modules. Since October 2026 replaced step by step by Grundschutz++.|
 permission|IS penetration test|IS-Penetrationstest|Commissioned security test of IT systems by specialists, following the guide of the BSI.|
 owasp|IS web check|IS-Webcheck|Security test of a web application over the internet according to the BSI's guide.|
-risks|protection class|Schutzklasse|Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed.|
-risks|security level|Sicherheitsstufe|Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be.|
+accounts-and-people|protection class|Schutzklasse|Classes 1 to 3 in DIN 66399: how thoroughly media with certain data must be destroyed.|
+accounts-and-people|security level|Sicherheitsstufe|Levels 1 to 7 in DIN 66399. The higher the level, the smaller the pieces of a destroyed medium must be.|
 requirements|Grundschutz++|Grundschutz++|The BSI's method for information security (BSI Standard 300-1) with a machine-readable catalog of requirements.|
 data-protection|data protection|Datenschutz|Protecting people from the consequences that handling their data can have.|
 data-protection|personal data|Personenbezogene Daten|All information that relates to an identified or identifiable person.|
@@ -235,9 +244,9 @@ data-protection|purpose limitation|Zweckbindung|Data is used only for the purpos
 data-protection|data minimization|Datenminimierung|Processing only as much data as the purpose requires.|
 data-protection|protection goal|Gewährleistungsziel|One of the seven goals into which the Standard Data Protection Model translates the requirements of the GDPR.|
 data-protection|Standard Data Protection Model (SDM)|Standard-Datenschutzmodell|Method of the German Data Protection Conference for deriving technical and organizational measures from legal rules.|
-requirements|SDM cube|SDM-Würfel|Search aid of the Standard Data Protection Model with three sides: operations or phases, levels and protection goals.|
-requirements|catalog of reference measures|Referenzmaßnahmen-Katalog|Collection of the modules for the Standard Data Protection Model, for example on deleting, separating or logging.|
-requirements|target value|Sollwert|Defined property of a processing activity that a test can confirm or refute. Its counterpart is the measured value.|
+one-analysis|SDM cube|SDM-Würfel|Search aid of the Standard Data Protection Model with three sides: operations or phases, levels and protection goals.|
+one-analysis|catalog of reference measures|Referenzmaßnahmen-Katalog|Collection of the modules for the Standard Data Protection Model, for example on deleting, separating or logging.|
+one-analysis|target value|Sollwert|Defined property of a processing activity that a test can confirm or refute. Its counterpart is the measured value.|
 data-protection|records of processing activities|Verzeichnis von Verarbeitungstätigkeiten|List of all processing of personal data with purpose, kinds of data, recipients and deletion periods.|
 data-protection|technical and organizational measures (TOM)|TOM|Technical and organizational measures that protect data in a way that fits the risk.|
 data-protection|processing on behalf of a controller|Auftragsverarbeitung|A service provider processes data on instructions. This needs a contract under Art. 28 GDPR.|
@@ -285,9 +294,9 @@ common-attacks|botnet|Botnetz|Many devices that were taken over and that an atta
 workplaces|BYOD (bring your own device)|BYOD|Staff also use their own device for work.|
 workplaces|work profile|Arbeitsprofil|Separate area on a phone for the apps and data of work.|
 workplaces|mobile device management (MDM)|Geräteverwaltung|Service with which a business sets rules on phones and computers and deletes work data remotely.|
-workplaces|DANE (DNS-based Authentication of Named Entities)|DANE|Entry in signed DNS that states which certificate a mail server must show.|
-workplaces|MTA-STS (Mail Transfer Agent Strict Transport Security)|MTA-STS|Rule on a website that lets mail to a domain be delivered only encrypted.|
-workplaces|DS record (delegation signer)|DS-Eintrag|Fingerprint of the key of a signed domain, kept at the level above it.|
+keys-and-certificates|DANE (DNS-based Authentication of Named Entities)|DANE|Entry in signed DNS that states which certificate a mail server must show.|
+keys-and-certificates|MTA-STS (Mail Transfer Agent Strict Transport Security)|MTA-STS|Rule on a website that lets mail to a domain be delivered only encrypted.|
+keys-and-certificates|DS record (delegation signer)|DS-Eintrag|Fingerprint of the key of a signed domain, kept at the level above it.|
 office-backup|RAID (redundant array of independent disks)|RAID|Several disks joined together, one of which may fail. It does not replace a backup.|
 office-backup|NAS (network attached storage)|NAS|Storage device in the network that offers folders to several computers.|
 emergency|UPS (uninterruptible power supply)|USV|A battery that keeps devices running for some minutes during a power cut.|
@@ -334,6 +343,7 @@ confining-services|seccomp|seccomp|Filter in the Linux kernel that leaves a prog
 confining-services|Landlock|Landlock|Protection in the Linux kernel with which a program restricts itself to certain files.|
 confining-services|capability|Capability|Single piece of the rights of `root` that a program can get or lose.||en
 confining-services|system call|Systemaufruf|A program's request to the kernel to do something, for example to open a file.|
+web-proxy|HTTP Strict Transport Security (HSTS)|HTTP Strict Transport Security|Instruction from a website that the browser may call it only over HTTPS for a certain time.|
 web-proxy|rate limiting|Rate Limiting|Limit on how many requests somebody may make in a period of time.|
 web-proxy|OpenID Connect (OIDC)|OpenID Connect|Method by which a central login tells an application who somebody is.|
 web-proxy|PKCE (Proof Key for Code Exchange)|PKCE|Addition to OAuth: only whoever began a login can redeem its one-time code.|

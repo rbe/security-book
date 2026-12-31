@@ -28,6 +28,8 @@ has "the installation script" 'systemd: ' root "$(commands 'INSTALL_K3S_SKIP_DOW
 root 'systemctl start --no-block k3s'
 ready() { root 'kubectl get nodes 2>/dev/null | grep -qw Ready && kubectl -n kube-system get pods 2>/dev/null | grep -q "^coredns.*1/1 *Running"'; }
 works "the node is ready and coredns is running" wait_for 900 ready
+works "ipset is there" root "$(commands 'ipset --version' | tail -1)"
+fails "and K3s doesn't miss it" root 'journalctl -u k3s | grep "ipset unavailable"'
 fails "the cluster reaches nothing outside" on server ping -c 1 -W 2 10.10.10.1
 
 echo "--- Who reaches whom?"

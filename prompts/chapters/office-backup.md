@@ -28,17 +28,25 @@ mistake and finds out what the report was worth.
     NAS. Counter-check: writing and deleting are refused, other accounts and other addresses
     too.
   - The NAS itself
-    Own password that is in no browser, second factor, updates, versions for 90 days, no way in
-    from the internet. Locked versions (WriteOnce) as an extra.
+    Own password that is in no browser, second factor, updates, versions for 90 days and one per
+    month for a year, no way in from the internet. Locked versions (WriteOnce) as an extra.
 - The weekly copy: two USB disks
   One disk in the cupboard, one at the home of the boss. `restic`, the same commands on Linux,
   Windows and macOS.
   - Setting it up once
     The password goes on paper.
   - Every Friday
-    Back up, check, forget with `--keep-within`, unplug, swap.
+    Back up, check, forget with `--keep-within` and `--keep-within-monthly`, unplug, swap.
+  - How far back, and what for?
+    Three cases by time. A backup is not an archive; the folder `Archive` is part of the backup.
+  - Reading the numbers
   - Or over the internet?
     Three questions: duration, who may delete, contract.
+- If the NAS is the file server
+  The whole way for an office with Windows computers and no Linux server: snapshots, a second device that
+  fetches every night, encrypted USB disks with the maker's program or `restic`, the archive.
+  - The proof for this way
+    A table of attempts. The last one restores without the NAS.
 - Getting it back
   `snapshots`, `diff`, `find`, `restore` to a new place, never over the original.
   - Practicing at three levels
@@ -68,16 +76,17 @@ good version, restore it and prove it with checksums.
   one day with `--time`; say so. The same commands ran on Windows Server 2025 and macOS 26 with
   restic 0.20.0.
 - The share for the NAS was tried with Samba 4.22 in the copy of the office network. A real NAS, the
-  change of disks and online storage were not tried; say so.
+  change of disks and online storage were not tried; say so, also for the way without a Linux server.
+- The periods are the same as in chapters @data-protection and @office-cloud and in the calendar.
 - A copy that nobody can delete belongs to chapter @server-backup. Here the disk in the cupboard does that job.
 
 ## Tests
 - `debian.sh`: the share that only the NAS can read, and the restic commands from the first copy to
-  the way back with checksums. A folder stands for the USB disk. Not covered: Windows and macOS (own
+  the way back with checksums, and which old versions stay. A folder stands for the USB disk. Not covered: Windows and macOS (own
   files), a real NAS, changing disks, online storage.
 - `windows.ps1`: restic from the first copy to the way back, also for a file that is open, and the
-  folder for the drive letter. A folder stands for the USB disk. Not covered: installing with
-  winget, online storage, a share on a Windows server.
+  folder for the drive letter, and a network folder. A folder stands for the USB disk. Not covered:
+  installing with winget, online storage, a share on a Windows server, a real NAS.
 - `macos.sh`: installing restic with Homebrew, and restic from the first copy to the way back. A
   folder stands for the USB disk. Not covered: online storage.
 
@@ -87,4 +96,6 @@ good version, restore it and prove it with checksums.
 ## Sources
 - BSI: Top 10 Ransomware-Maßnahmen (top 10 measures against ransomware, in German), measure 8, retrieved on December 25, 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Top-10-Ransomware-Massnahmen/top-10-ransomware-massnahmen.html>
 - Synology: WriteOnce White Paper for DSM 7.2, <https://global.download.synology.com/download/Document/Software/WhitePaper/Os/DSM/7.2/enu/WriteOnce_White_Paper_enu.pdf>
+- restic: help text of `restic forget`, version 0.18.0
 - restic: manual, Backing up, <https://restic.readthedocs.io/en/stable/040_backup.html>
+- Synology: Hyper Backup, software specifications for DSM 7.3, <https://www.synology.com/en-us/dsm/7.3/software_spec/hyper_backup>

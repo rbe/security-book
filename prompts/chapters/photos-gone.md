@@ -48,6 +48,8 @@ set a date.
 - The test never deletes an original.
 - If `test.jpg` is still found before the restore, the test proves nothing.
 - The password of the disk also belongs on paper.
+- The chapter comes before @your-computer, @your-phone and @pinboard and must not need anything from them. It may point to
+  @your-phone for the order when a phone is given away. The last section leads to Mira's notebook and Lena.
 
 ## New terms
 backup, synchronization, cloud storage.

@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapter @one-password. For the exercise you need somebody among your family or friends who enjoys a prank.
 
-> **Tested with:** Scams change quickly. The examples are invented, but they follow the descriptions of the Federal Office for Information Security (BSI), the German police and the consumer advice centers (Verbraucherzentralen), retrieved on December 24, 2026.
+> **Tested with:** Scams change quickly. The examples are invented, but they follow the descriptions of the Federal Office for Information Security (BSI), the German police and the consumer advice centers (Verbraucherzentralen), retrieved on December 24 and 31, 2026. No attachment with malware was opened for this chapter.
 
 ## 1.99 euros {#one-euro-ninety-nine}
 
@@ -24,6 +24,7 @@ Messages that lure you to a false site to get at passwords or money are called *
 |---|---|---|
 | Text message | "Your package could not be delivered" | Expectation, a small amount |
 | Email | "Your account will be locked in 24 hours" | Fear |
+| Attachment | "Enclosed is your invoice", "my application", "the scan" | Duty, curiosity |
 | Messenger | "Hi Mom, my phone is broken, this is my new number" | Care |
 | QR code | A sticker on the parking meter, a letter from "the bank" | Convenience |
 | Call | "This is the police, your son has had an accident" | Panic |
@@ -66,6 +67,18 @@ The password manager compares the address too, and it never gets tired. If it of
 - **Pass on a code or a password.** No bank and no authority asks for it by mail or phone.
 - **Approve something without reading the amount.** The app of your bank says *what* you are approving. That is what saved Mira.
 - **Paste a command to "prove that you are human".** If a website asks for a key combination and then for "Paste", you are starting somebody else's program [10]. Close the site.
+- **Open an attachment that you did not expect.** Not even if you know the sender.
+
+### The attachment
+
+An invoice from a company where you bought nothing, an application although nobody is looking for staff, a "scan" from a device you do not have: the bait is in the attached file. Malware hides in Word and Excel files as well as in ZIP archives [11]. And the sender can be real. There is malware that reads other people's mailboxes and answers their old mails, with a file attached [12].
+
+At two signs you stop at once:
+
+- **A ZIP file, and its password is in the same mail.** Such a password protects nothing from strangers, because it travels with the file. But it keeps the virus scanner of the mail service from looking inside.
+- **A document that wants you to click "Enable content"** so that you can read it. The click starts small programs in the document, called *macros*. An invoice needs none. The consumer advice centers advise turning macros off altogether [12].
+
+The rule stays the same: go there yourself. Call the sender at a number you already have, and ask: "Did you send me a file?" With an invoice, sign in to the shop by your own way and look for it there.
 
 ## When the phone rings
 
@@ -117,9 +130,11 @@ It happens to clever people, and it happens on Fridays at 4:20. Be angry with yo
 | Link opened, nothing entered, nothing installed | Close the site, download and allow nothing |
 | Password entered | Go to the real site yourself, change the password, sign out all other devices. Do the same everywhere else that password still works |
 | Bank details entered or something approved | Call **116 116**, the German card blocking hotline, from abroad +49 116 116. Then the bank |
+| Attachment opened, nothing enabled | Close it, delete the mail, and let the antivirus check the computer |
+| Attachment opened and "Enable content" clicked, or a file from a ZIP archive started | The same as in the next row |
 | Program installed, or somebody let into the computer | Cut the computer off from the internet. Change passwords from *another* device. Have the computer checked by somebody who knows about it |
 
-These steps are recommended by the BSI, the police and the consumer advice centers [2][8]. Afterwards, report it to the police, even if the damage is small. And talk about it. People who are ashamed warn nobody. The first hour is described in detail in chapter @it-happened.
+These steps are recommended by the BSI, the police and the consumer advice centers [2][8][13]. Afterwards, report it to the police, even if the damage is small. And talk about it. People who are ashamed warn nobody. The first hour is described in detail in chapter @it-happened.
 
 > **Tip:** Save 116 116 in your phone now. At the moment when you need it, you do not want to search for it first. The first results could come from the same fraudster.
 
@@ -127,13 +142,14 @@ These steps are recommended by the BSI, the police and the consumer advice cente
 
 ## Exercise: The prank you order
 
-**Part A: Five messages (10 minutes).** What do you do in each case? The question is not whether the message is real. Write down how you *go there yourself*.
+**Part A: Six messages (10 minutes).** What do you do in each case? The question is not whether the message is real. Write down how you *go there yourself*.
 
 1. Mail from the streaming service: the payment has failed, please enter the card again.
 2. Messenger, unknown number: "Hi Dad, new phone, can you pay a bill for me today?"
 3. Call from the bank, with the correct number on the display.
 4. Text message from the dentist: a reminder of the appointment tomorrow at 9, no link.
 5. Mail from your sports club: from now on, the membership fee goes to a new account.
+6. Mail from a friend, with an answer to your last mail above it: "Here is the scan." Attached is a ZIP file, and the password is in the mail.
 
 **Part B: Get ready (10 minutes).** Save 116 116 and the number of your bank. Agree on a code word in the family, by word of mouth and not in the group chat.
 
@@ -151,6 +167,7 @@ And a second test, right now: use your bookmark to open the sign-in page of your
 3. Hang up and dial the number on the card. The display proves nothing.
 4. Nothing. Nobody wants anything from you. If you do not remember the appointment, call the practice.
 5. Call the treasurer whom you know. The club can be real and its mailbox still be in somebody else's hands.
+6. Call the friend. The old mail proves only that somebody has it, and that may be somebody who took over the friend's mailbox. The password in the mail is a reason to leave the file closed.
 
 **Part C:** Perhaps you answered before you remembered what you had agreed. Then the test has done its job, because now you know which bait makes you twitch. If you noticed at once, ask for something meaner next time.
 
@@ -169,6 +186,7 @@ And a second test, right now: use your bookmark to open the sign-in page of your
 
 - Fraudsters pull at hurry, fear and helpfulness.
 - Nobody can reliably recognize a good fake. So go there yourself.
+- Leave an attachment that you did not expect closed until you have asked the sender by your own way.
 - On the phone: hang up, dial a number you know.
 - Have a new account number read to you before you transfer anything.
 - After a mistake, speed counts: 116 116, change the password, tell the police.
@@ -196,9 +214,9 @@ phishing, shock call, code word, card blocking hotline. Short explanations are i
 
 ### What comes next
 
-Mira's bank has blocked the card, and a new one is coming in the mail. The real package has arrived too. In it is a new microfiber cloth for the notebook, which is just showing the window again that Mira has been clicking away since March.
+Mira's bank has blocked the card, and a new one is coming in the mail. The real package has arrived too: a set of dust cloths. On Saturday Mira tries them out in the hallway. There, next to the router, stands the drive with the photos of nine years. It makes a noise that she has not heard from it before.
 
-How an office writes down the same rule for transfers is in section @email-technology-and-one-rule-for-people.
+How an office writes down the same rule for transfers is in section @the-callback-rule.
 
 ## Sources {-}
 
@@ -212,5 +230,8 @@ How an office writes down the same rule for transfers is in section @email-techn
 8. BSI and the crime prevention program of the German police: Phishing, Checkliste für den Ernstfall (emergency checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Phishing.pdf?__blob=publicationFile>
 9. BSI: Deepfakes, Gefahren und Gegenmaßnahmen (dangers and countermeasures, in German), retrieved on December 24, 2026, <https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/Deepfakes/deepfakes.html>
 10. Microsoft: Think before you Click(Fix), Analyzing the ClickFix social engineering technique, August 21, 2025, <https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/>
+11. BSI: How to Protect Yourself Against Spam, retrieved on December 31, 2026, <https://www.bsi.bund.de/dok/6596282>
+12. Verbraucherzentrale: Emotet, Trojaner beantwortet empfangene E-Mails und klaut Anhänge (malware that answers mails and steals attachments, in German), as of September 19, 2023, <https://www.verbraucherzentrale.de/wissen/digitale-welt/apps-und-software/emotet-gefaehrlicher-trojaner-beantwortet-empfangene-emails-35502>
+13. BSI and the crime prevention program of the German police: Infektion mit Schadprogrammen, Checkliste für den Ernstfall (malware infection, checklist, in German), <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Checkliste_BSI_ProPK_Schadprogramme.pdf?__blob=publicationFile>
 
 Mira, her package and the messages in the exercise are invented.

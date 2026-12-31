@@ -24,11 +24,12 @@ computers are infected, and no packet went through the firewall.
 - Windows
   - Profiles
   - Solving the task
-    `New-NetFirewallRule`, finding wider rules that already exist, why a block rule for "all
+    `New-NetFirewallRule`, two rules for `ping`, finding wider rules that already exist, why a block rule for "all
     others" is wrong.
   - Log
   - What pays off on every Windows workplace
-    Which ports to close between workplaces.
+    139, 445, 3389, 5985 and 5986 only from Jonas's computer: find the existing exceptions by port, because
+    their names depend on the language, and narrow them. Proof with nmap from Mira's and Jonas's computer.
 - macOS
   `socketfilterfw`, and what it cannot do. `--blockapp` has no effect and gives no error when
   the program is not in the list yet. pf is in section @pf-is-not-always-the-same-pf.
@@ -55,6 +56,7 @@ measured from a second machine if it was not.
 
 ## Tests
 - `debian.sh`: ufw as printed, measured from three places, and the three attempts of the exercise.
+  The scan of a workplace, against a Linux computer with the same rule.
   Not covered: Windows and macOS (own files), a restart.
 - `windows.ps1`: the commands for the Windows firewall and what they set. Not covered: the effect of
   the rules, measured from a second computer.
@@ -68,4 +70,5 @@ host-based firewall, firewall profile, Group Policy, lateral movement.
 ## Sources
 - Microsoft: Windows Firewall rules, <https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/rules>
 - Microsoft: New-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule>
+- Microsoft: Set-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/set-netfirewallrule>, and Get-NetFirewallPortFilter, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallportfilter>
 - Apple Community: log switches of socketfilterfw on macOS 26, <https://discussions.apple.com/thread/256159586>

@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @network-and-command-line and @nmap. For the exercise you need your own computer and a second device in the same network.
 
-> **Tested with:** The commands for Windows ran in December 2026 on Windows 11 (25H2) and Windows Server 2025, those for macOS on macOS 26. The effect of the rules on Windows was not measured from a second computer.
+> **Tested with:** The commands for Windows ran in December 2026 on Windows 11 (25H2) and Windows Server 2025, those for macOS on macOS 26. The effect of the rules on Windows was not measured from a second computer. The rules for `ping` and for the Windows workplaces were compared with Microsoft's documentation and have not run yet.
 
 ## Two desks away
 
@@ -94,9 +94,13 @@ If `DefaultInboundAction` has the value `NotConfigured`, nothing has been specif
 PS> Set-NetFirewallProfile -All -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow
 PS> New-NetFirewallRule -DisplayName "SSH from Jonas" -Direction Inbound `
       -Protocol TCP -LocalPort 22 -RemoteAddress 192.168.10.20 -Action Allow
+PS> New-NetFirewallRule -DisplayName "Ping" -Direction Inbound `
+      -Protocol ICMPv4 -IcmpType 8 -Action Allow
+PS> New-NetFirewallRule -DisplayName "Ping, IPv6" -Direction Inbound `
+      -Protocol ICMPv6 -IcmpType 128 -Action Allow
 ```
 
-Microsoft's documentation explains the parameters [2]. If the installed SSH service creates a wider rule of its own, the new one has no effect: the old one still allows SSH for everybody. So look for existing permissions for the same port:
+The last two rules answer `ping`. Without them, Windows mostly stays silent. The numbers 8 and 128 stand for the question of `ping` in IPv4 and IPv6. Microsoft's documentation explains the parameters [2]. If the installed SSH service creates a wider rule of its own, the new one has no effect: the old one still allows SSH for everybody. So look for existing permissions for the same port:
 
 ```console {on="Windows 11"}
 PS> Get-NetFirewallRule -Direction Inbound -Action Allow -Enabled True |
@@ -117,7 +121,37 @@ The file is usually `%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log`.
 
 ### What pays off on every Windows workplace
 
-Workplaces almost never have to reach each other directly. If you block the ports for the file share (SMB, 445), remote control (Remote Desktop, 3389) and remote management (WinRM, 5985 and 5986) *between* them, you take the most important paths away from the attacker in section @two-desks-away. They stay allowed only from the computer that looks after the others. In a domain, the jointly managed group of Windows computers from chapter @central-login, you distribute this centrally with a **Group Policy**.
+Workplaces almost never have to reach each other directly. If you block the ports for the file share (SMB, 445), remote control (Remote Desktop, 3389) and remote management (WinRM, 5985 and 5986) *between* them, you take the most important paths away from the attacker in section @two-desks-away. They stay allowed only from the computer that looks after the others, in our office Jonas's. Port 139 belongs to the list too, because the file share can also be reached there.
+
+A blocking rule does not help, because it would lock Jonas out as well. Instead you narrow the exceptions that exist. Windows brings them along, and their names depend on the language of the system. So the first two commands search by port:
+
+```console {on="Windows 11"}
+PS> $ports = '139', '445', '3389', '5985', '5986'
+PS> $doors = Get-NetFirewallPortFilter -Protocol TCP |
+      Where-Object { $_.LocalPort | Where-Object { $_ -in $ports } } |
+      Get-NetFirewallRule | Where-Object { $_.Direction -eq 'Inbound' -and $_.Action -eq 'Allow' }
+PS> $doors | Select-Object DisplayName, Enabled, Profile
+PS> $doors | Set-NetFirewallRule -RemoteAddress 192.168.10.20
+```
+
+The third command shows what was found, and the fourth lets only Jonas's computer in [3]. The rules that are switched off are narrowed too. If somebody turns on Remote Desktop later, it should open only for Jonas. Scan again when that happens. A program with an exception for *all* ports is not in this list. Only the proof finds it.
+
+If a workplace shares its own printer or folder with others, that ends here. Such things belong on the office server. Jonas's computer needs a fixed address, which you set in the router.
+
+**The proof** comes from outside. `ADDRESS` is a third workplace. Scan it once from Jonas's computer and once from Mira's:
+
+```console {on="Windows 11, nmap"}
+PS> nmap -Pn -p 139,445,3389,5985,5986 ADDRESS
+```
+
+| From | Expectation |
+|---|---|
+| Mira (192.168.10.21) | all five `filtered` |
+| Jonas (192.168.10.20) | 445 `open`, and every other service that is switched on |
+
+Jonas's row is the counter-check. If 445 is `filtered` there too, the file share is not running on this workplace, or its address is wrong. Then Mira's result proves nothing. Repeat the scan after a large Windows update and whenever somebody has changed the sharing settings.
+
+In a domain, the jointly managed group of Windows computers from chapter @central-login, you distribute this centrally with a **Group Policy**.
 
 On the internet you will often still find the older command `netsh advfirewall`. It still works:
 
@@ -141,7 +175,7 @@ The **Application Firewall** of macOS decides by *programs*, not by ports and ad
 
 This does *not* solve our sample task: the Application Firewall cannot express "only from `192.168.10.20`". For a laptop, it is the right choice all the same. macOS contains a second packet filter, pf, for special cases (section @pf-is-not-always-the-same-pf). In addition, switch off everything you do not need under "Sharing".
 
-The options change between versions. For example, newer versions no longer have the switches for the log [3], and neither does macOS 26. `$FW -h` shows what your version knows.
+The options change between versions. For example, newer versions no longer have the switches for the log [4], and neither does macOS 26. `$FW -h` shows what your version knows.
 
 Whoever looks after several Macs distributes the setting with a device management system (mobile device management, MDM).
 
@@ -152,6 +186,7 @@ Whoever looks after several Macs distributes the setting with a device managemen
 | Is it on? | `ufw status verbose` | `Get-NetFirewallProfile` | `$FW --getglobalstate` |
 | Show exceptions | `ufw status numbered` | `Get-NetFirewallRule` | `$FW --listapps` |
 | Remove an exception | `ufw delete NUMBER` | `Disable-NetFirewallRule` | `$FW --remove PATH` |
+| Narrow an exception to one sender | delete it and write it anew with `from` | `Set-NetFirewallRule -RemoteAddress` | – |
 | Look at what was blocked | `journalctl -k` | `pfirewall.log` | – |
 | Save the rules | Copy the folder `/etc/ufw` | `netsh advfirewall export FILE` | – |
 
@@ -169,7 +204,7 @@ Whoever looks after several Macs distributes the setting with a device managemen
 
 Attempt 2 is the counter-check. On macOS, you replace the exception by address with allowing and blocking the program, and attempt 3 does not apply. At the end, delete all the rules of the exercise.
 
-**Part C: Who has to reach whom? (15 minutes).** Take your inventory and draw a table: on the left all devices in the office network, at the top the same ones again. Enter who *really* has to reach whom. Which exceptions on the computers follow from that?
+**Part C: Who has to reach whom? (15 minutes).** Take your inventory and draw a table: on the left all devices in the office network, at the top the same ones again. Enter who *really* has to reach whom. Which exceptions on the computers follow from that? If there are Windows workplaces, narrow their exceptions as in section @windows and scan one of them from two others.
 
 <details>
 <summary>Hints</summary>
@@ -184,6 +219,7 @@ Attempt 2 is the counter-check. On macOS, you replace the exception by address w
 
 - All three attempts in part B were measured, not just configured.
 - After a restart, the rules still apply.
+- From an ordinary workplace, the ports for sharing and remote control of another one are `filtered`, and from the computer that looks after them at least one is `open`.
 - For every system, you can say who wins if several rules match.
 - No exception is left over from the exercise.
 
@@ -192,7 +228,7 @@ Attempt 2 is the counter-check. On macOS, you replace the exception by address w
 - Within a network, the firewall in the router has no effect. There, only the host-based firewall protects you.
 - Workplaces almost never have to reach each other. Blocking this slows lateral movement down.
 - Linux: the first matching rule decides, and there is only one tool per computer.
-- Windows: blocking always wins. Look for old, wide permissions and switch them off.
+- Windows: blocking always wins. Look for old, wide permissions and switch them off, or narrow them to one sender.
 - macOS: the firewall decides by programs, not by addresses.
 - What counts is what has been measured from a second device.
 
@@ -219,10 +255,11 @@ host-based firewall, firewall profile, Group Policy, lateral movement. Short exp
 
 ### What comes next
 
-In the office, every computer now also protects itself from its neighbor. What else it needs, namely updates, narrow rights and a copy in another place, is in chapters @workplaces and @office-backup. If you want to separate the networks themselves with a firewall of your own, the way there begins in chapter @lab.
+In the office, every computer now also protects itself from its neighbor. What else it needs, namely updates, narrow rights and rules for phones, is in chapter @workplaces. If you want to separate the networks themselves with a firewall of your own, the way there begins in part @part-3.
 
 ## Sources {-}
 
 1. Microsoft: Windows Firewall rules, <https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/rules>
 2. Microsoft: New-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule>
-3. Apple Community: log switches of socketfilterfw on macOS 26, <https://discussions.apple.com/thread/256159586>
+3. Microsoft: Set-NetFirewallRule, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/set-netfirewallrule>, and Get-NetFirewallPortFilter, <https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallportfilter>
+4. Apple Community: log switches of socketfilterfw on macOS 26, <https://discussions.apple.com/thread/256159586>

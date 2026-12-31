@@ -1,4 +1,5 @@
 # Proves: every scan of the chapter in a copy of the office network, and the comparison with ndiff.
+# The part about IPv6 needs a kernel that has IPv6.
 # Not covered: makers behind hardware addresses, printers and other sensitive devices.
 
 start_office
@@ -35,6 +36,23 @@ has "version of the database" '5432/tcp +open +postgresql +PostgreSQL DB 9.6.0 o
 is "the versions of SMB" "2:0:2 2:1:0 3:0:0 3:0:2 3:1:1" \
     sh -c "echo $(scan 'nmap --script smb-protocols' | grep -o '[23]:[0-9]:[0-9]' | xargs)"
 has "help for a script" 'ssl-enum-ciphers' on jonas sh -c "$(commands 'script-help ssl-enum-ciphers')"
+
+echo "--- IPv6"
+if [ -d /proc/sys/net/ipv6 ]; then
+    for pair in router=1 server=10 jonas=20 drucker=50; do
+        on ${pair%=*} ip addr add 2001:db8:10::${pair#*=}/64 dev ens18 nodad
+    done
+    on server nft -f - <<< 'table ip t { chain i { type filter hook input priority 0; tcp dport 445 drop; }; }'
+    wait_for 10 on jonas ping -c 1 -W 1 2001:db8:10::10
+    on jonas sh -c "$(commands 'ip -6 neigh')" > neighbors
+    works "everybody in the network answers" sh -c "[ \$(grep '^fe80::.* lladdr ' neighbors | awk '{ print \$5 }' | sort -u | wc -l) -ge 5 ]"
+    compare=$(commands 'nmap -6 --reason' | sed 's/^nmap/nmap -n/')
+    is "IPv4 is blocked, IPv6 is not" "$(block 'nmap -6 --reason' | grep '^[0-9]')" on jonas sh -c "{ $compare
+        } | grep '^[0-9]'"
+    on server nft flush ruleset
+else
+    echo "SKIPPED: this kernel has no IPv6, so the section about IPv6 was not tested"
+fi
 
 echo "--- From the scan to the inventory"
 on jonas sh -c "$(commands 'nmap -sS -sV -oA' | sed 's/2026-12-25/2026-11-25/; s/nmap/nmap -n -F/')" > /dev/null

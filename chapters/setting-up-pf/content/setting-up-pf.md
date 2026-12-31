@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @lab, @nmap and @planning-firewalls. You need the rule matrix and the proof table from section @from-the-need-to-the-rule-matrix.
 
-> **Tested with:** Syntax and commands follow the PF User’s Guide and the manual pages for OpenBSD 8.0 [1, 2, 3]. All examples in this chapter apply to pf on **OpenBSD**. FreeBSD and macOS use an older version that differs, see section @pf-is-not-always-the-same-pf. The ruleset from section @from-the-matrix-to-the-rule-set and the proof table were run through on OpenBSD 8.0 in virtual machines. The same goes for the IPv6 rules in section @from-the-lab-to-the-real-line. The rules for the way into the internet (20 to 27) ran on OpenBSD 8.0 between simulated networks in a single machine, with one computer as the internet. `ntpd` and `cron` were not part of that. The validation and the blocklist in `unbound` ran on OpenBSD 8.0 with a signed practice zone of our own, and the message in the log comes from there. `dnssec.works` and the forwarding to a filtering provider were not queried. Of the other examples there, only the syntax was checked, not the operation on an internet line. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. The ruleset of the matrix was also loaded with the tools of Alpine 3.24 (nftables 1.1.6) and gave the same proof table. We did not start a whole Alpine system.
+> **Tested with:** Syntax and commands follow the PF User’s Guide and the manual pages for OpenBSD 8.0 [1, 2, 3]. All examples in this chapter apply to pf on **OpenBSD**. FreeBSD and macOS use an older version that differs, see section @pf-is-not-always-the-same-pf. The ruleset from section @from-the-matrix-to-the-rule-set and the proof table were run through on OpenBSD 8.0 in virtual machines. The same goes for the IPv6 rules in section @from-the-lab-to-the-real-line. The rules for the way into the internet (20 to 27) ran on OpenBSD 8.0 between simulated networks in a single machine, with one computer as the internet. `ntpd` and `cron` were not part of that. The validation and the blocklist in `unbound` ran on OpenBSD 8.0 with a signed practice zone of our own, and the message in the log comes from there. `dnssec.works` and the forwarding to a filtering provider were not queried. Of the other examples there, only the syntax was checked, not the operation on an internet line. The section on attaching OpenBSD to the line and the guest rules for pf (28 to 31, with `dhcpd`) follow the manual pages and have not run on OpenBSD yet. The guest rules for nftables have run. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. The ruleset of the matrix was also loaded with the tools of Alpine 3.24 (nftables 1.1.6) and gave the same proof table. We did not start a whole Alpine system.
 
 ## Five seconds of silence
 
@@ -31,7 +31,7 @@ There are limits too. Packages that you install later are not checked as thoroug
 pf rules almost read like English sentences:
 
 ```text {on="fw, OpenBSD 8.0, pf"}
-pass in on vio0 inet proto tcp from 10.10.10.0/24 to 10.10.30.10 port 22
+pass in on vio0 inet proto tcp from 10.10.10.10 to 10.10.30.10 port 22
 ```
 
 | Part | Meaning |
@@ -192,6 +192,7 @@ lan   = "vio0"
 guest = "vio1"
 dmz   = "vio2"
 web   = "10.10.30.10"
+admin = "10.10.10.10"
 
 # --- Tables ---
 table <blocked> persist
@@ -212,7 +213,7 @@ antispoof log quick for { $lan $guest $dmz }
 block in log quick from <blocked>
 
 # --- To the firewall ---
-pass in on $lan inet proto tcp from $lan:network to ($lan) port 22        # (1)
+pass in on $lan inet proto tcp from $admin to ($lan) port 22              # (1)
 pass in inet proto icmp to self icmp-type echoreq                         # (2)
 ```
 
@@ -223,7 +224,8 @@ Last come the ways between the networks:
 
 ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"}
 # --- LAN to DMZ ---
-pass in on $lan inet proto tcp from $lan:network to $web port { 22 3000 } # (3, 4)
+pass in on $lan inet proto tcp from $admin to $web port 22                # (3)
+pass in on $lan inet proto tcp from $lan:network to $web port 3000        # (4)
 
 # --- Guest network to DMZ ---
 pass in on $guest inet proto tcp from $guest:network to $web port 3000    # (5)
@@ -232,8 +234,9 @@ pass in on $guest inet proto tcp from $guest:network to $web port 3000    # (5)
 pass out inet
 ```
 
-Fifteen lines without the comments, and each of them can be traced back to the plan. Two more explanations:
+Seventeen lines without the comments, and each of them can be traced back to the plan. Three more explanations:
 
+- **`$admin`** in rules 1 and 3 is one computer. `$lan:network` in rule 4 is the whole LAN. Only the computer for managing gets to SSH.
 - **IPv6** is blocked completely because all `pass` rules contain `inet`. This is the explicit decision from the plan.
 - **`pass out inet`** also permits all outgoing connections of the firewall itself. In the lab, that is fine. In a real network, you should limit this as well.
 
@@ -247,6 +250,7 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 > define guest = "ens19"
 > define dmz   = "ens20"
 > define web   = 10.10.30.10
+> define admin = 10.10.10.10
 >
 > table inet fw {
 >   set blocked { type ipv4_addr; flags interval; }
@@ -273,7 +277,7 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 >     ct state established,related accept
 >     iif "lo" accept
 > # (1)
->     iifname $lan ip saddr 10.10.10.0/24 ip daddr 10.10.10.1 tcp dport 22 accept
+>     iifname $lan ip saddr $admin ip daddr 10.10.10.1 tcp dport 22 accept
 > # (2)
 >     icmp type echo-request accept
 >     limit rate 5/minute log prefix "blocked: "
@@ -287,8 +291,10 @@ Fifteen lines without the comments, and each of them can be traced back to the p
 >   chain forward {
 >     type filter hook forward priority filter; policy drop;
 >     ct state established,related accept
-> # (3, 4)
->     iifname $lan  ip saddr 10.10.10.0/24 ip daddr $web tcp dport { 22, 3000 } accept
+> # (3)
+>     iifname $lan  ip saddr $admin ip daddr $web tcp dport 22 accept
+> # (4)
+>     iifname $lan  ip saddr 10.10.10.0/24 ip daddr $web tcp dport 3000 accept
 > # (5)
 >     iifname $guest ip saddr 10.10.20.0/24 ip daddr $web tcp dport 3000 accept
 >     limit rate 5/minute log prefix "blocked: "
@@ -386,6 +392,17 @@ From `guest` and `web` accordingly. This is what the complete result looks like:
 | `web` | `admin` | filtered | filtered | yes |
 | `web` | `guest` | filtered | filtered | yes |
 
+The plan has two rows more, for another computer in the LAN. You do not need a new machine for them. `admin` plays it, with a second address:
+
+```console {on="admin, Debian 13, nmap"}
+# ip addr add 10.10.10.77/24 dev ens18
+# nmap -n -Pn -sS -S 10.10.10.77 -e ens18 -p 22,3000 10.10.30.10
+# nmap -n -Pn -sS -S 10.10.10.77 -e ens18 -p 22 10.10.10.1
+# ip addr del 10.10.10.77/24 dev ens18
+```
+
+`-S` sets the sender address. Port 22 is `filtered` both times, port 3000 on `web` is open. So rules 1 and 3 depend on the address of `admin`. An address can be taken over by another computer in the same network. That is why a real office puts the management zone into a network of its own, and why SSH still asks for a key.
+
 For comparison: in chapter @traffic-analysis, SSH was still open from every network on every machine, including the firewall. You now have this difference in writing.
 
 Do not forget the counter-check. If it said `filtered` everywhere, you might simply have forgotten the forwarding. The open cells prove that the way works in principle.
@@ -394,11 +411,55 @@ We also checked the ruleset for nftables like this, on Debian 13 between four si
 
 ## From the lab to the real line
 
-The lab lacks the internet. A router for a small office also needs address translation, maybe a port forwarding, and two services. The following excerpts are based on the example in the PF User’s Guide.
+The lab lacks the internet. A router for a small office also needs a connection to the line, address translation, maybe a port forwarding, and two services. The excerpts for pf are based on the example in the PF User’s Guide.
 
 ![Router with an internet connection, LAN and DMZ, and the services dhcpd and unbound](../images/router.svg)
 
 *Figure: OpenBSD as a router for a small office.*
+
+### Attaching OpenBSD to the line
+
+`fw` needs one more network card for the outside, here `vio3`. What it is connected to makes the difference:
+
+| | Behind the provider's router | At a modem |
+|---|---|---|
+| In front of `fw` | the box of the provider, as before | only a modem |
+| Outer address of `fw` | private, from the box | the public one |
+| Addresses are translated | twice, by `fw` and by the box (**double NAT**) | once |
+| A port from outside | must be forwarded twice | must be forwarded once |
+| Fits if | the telephones hang on the box, or you want to start today | you have the access data of the provider and nothing else needs the box |
+
+**Behind the router.** One line in `/etc/hostname.vio3` is enough. `fw` then gets its address and the way out by DHCP [10]:
+
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.vio3"}
+inet autoconf
+```
+
+In the box, you do three things: always give `fw` the same address, forward only the ports you need to it, for the VPN from chapter @vpn that is UDP 51820, and switch off the Wi-Fi of the box. Whoever is in that Wi-Fi stands in front of your firewall.
+
+**At a modem.** German DSL lines, and some fiber lines, sign in with PPPoE (Point-to-Point Protocol over Ethernet). The card itself gets only the line `up` in `/etc/hostname.vio3`. The access data go into a second file [11]:
+
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.pppoe0"}
+inet 0.0.0.0 255.255.255.255 NONE \
+        pppoedev vio3 authproto pap \
+        authname 'NAME_FROM_PROVIDER' authkey 'PASSWORD_FROM_PROVIDER' up
+dest 0.0.0.1
+!/sbin/route add default -ifp pppoe0 0.0.0.1
+```
+
+The zeros are placeholders, the provider fills them in. The file holds a password, so `chmod 640`. There must be no `/etc/mygate`, because it would set a second way out. If the provider asks for a VLAN number on the line, a VLAN interface comes in between (section [Rules for a guest Wi-Fi](#rules-for-a-guest-wi-fi)), and `pppoedev` names that one.
+
+PPPoE takes 8 bytes of every packet. If some pages hang after that, limit the packet size:
+
+```text {on="fw, OpenBSD 8.0, pf"}
+match on pppoe0 scrub (max-mss 1440)
+```
+
+In both cases, `egress` now stands for the interface with the way out, and the rules below apply unchanged.
+
+**The address changes.** Many lines get a new public address from time to time. The rules follow if the interface stands in parentheses. A laptop on the road needs a name: with a service for **dynamic DNS**, the box or a small program on `fw` reports every new address, and the name points to it. Many hosting companies offer this for your own domain. This name goes into the settings of the VPN as `Endpoint`.
+
+**No public address at all.** Compare the outer address of the box with the one that a website shows you for your line. If they differ, the provider shares one address among many customers (DS-Lite, section @into-the-office-from-outside). Then no port forwarding helps. Ask the provider for a public IPv4 address, or let the VPN run over IPv6.
 
 ### Translating addresses
 
@@ -492,7 +553,7 @@ So that DNS runs only through your own server (principle 3 from chapter @plannin
 
 ### The name server validates and filters
 
-**Validating.** A forged DNS answer sends the browser to the wrong server before TLS can notice anything. DNSSEC attaches a signature to every answer (section @email-technology-and-one-rule-for-people). Somebody has to check it, and on OpenBSD `unbound` does that by default. The line with `auto-trust-anchor-file` is responsible for it. Leave it in when you change the file. For the proof, the practice domain `dnssec.works` contains a name with a signature that is broken on purpose:
+**Validating.** A forged DNS answer sends the browser to the wrong server before TLS can notice anything. DNSSEC attaches a signature to every answer (section @certificates-in-the-name-system-dnssec-and-dane). Somebody has to check it, and on OpenBSD `unbound` does that by default. The line with `auto-trust-anchor-file` is responsible for it. Leave it in when you change the file. For the proof, the practice domain `dnssec.works` contains a name with a signature that is broken on purpose:
 
 | Command on `fw` | Expected | Meaning |
 |---|---|---|
@@ -536,7 +597,7 @@ In the lab, the LAN has no destination outside. In the office, there is almost a
 mail = "198.51.100.1"        # mail server of your provider
 table <internal> const { 10/8, 172.16/12, 192.168/16 }
 
-# --- LAN ins Internet ---
+# --- LAN to the internet ---
 pass in on $lan inet proto { tcp udp } from $lan:network to ($lan) port 53       # (21)
 pass in on $lan inet proto udp from $lan:network to ($lan) port 123              # (22)
 pass in on $lan inet proto tcp from $lan:network to ! <internal> port { 80 443 } # (23)
@@ -613,7 +674,65 @@ You fill the table after loading, and `cron` repeats it every hour because addre
 # pfctl -t updates -T replace deb.debian.org security.debian.org
 ```
 
+pf stores addresses, not names. `pfctl` asks for the name once and writes down the answer. Large update servers stand behind many addresses and answer with different ones every few minutes. So one day `apt update` on `web` hangs at "Connecting", although nobody changed a rule. Then compare the table with the answer that `web` gets:
+
+```console {on="fw/web"}
+fw# pfctl -t updates -T show
+web$ dig +short deb.debian.org
+```
+
+If an address from the second list is missing in the first, this is the cause. Run the line with `-T replace` again. If it happens often, let `cron` collect the addresses of a day: every ten minutes first `-T expire 86400`, then `-T add` with the same names. A web proxy that knows names instead of addresses solves it for good (chapter @web-proxy).
+
 > **Careful:** Port 443 stays open, and that is where modern malware likes to hide best. Browsers can also resolve names encrypted over port 443 (DNS over HTTPS, DoH) and so bypass your DNS server. These rules make things harder for an attacker and make them more visible. They will not stop everybody.
+
+### Rules for a guest Wi-Fi
+
+A guest network usually shares its cable with the office network. This is done with a **VLAN** (virtual LAN): a separate network in which every packet carries a number. The access point broadcasts several network names and gives the packets of each one a different number. On the firewall, every number becomes an interface of its own.
+
+For guests with the number 20 on the card `vio1`, `/etc/hostname.vio1` keeps only the line `up`. The address moves to `/etc/hostname.vlan20`:
+
+```text {on="fw, OpenBSD 8.0" file="/etc/hostname.vlan20"}
+parent vio1 vnetid 20
+inet 10.10.20.1 255.255.255.0
+```
+
+In `pf.conf`, the macro becomes `guest = "vlan20"`, and guests get names, an address and the web, nothing else. The table `<internal>` is the one from the way out of the office:
+
+```text {on="fw, OpenBSD 8.0, pf"}
+pass in quick on $guest inet proto { tcp udp } from $guest:network to ($guest) port 53 # (28)
+pass in quick on $guest inet proto udp from any port 68 to any port 67                 # (29)
+block in log quick on $guest inet from any to <internal>
+pass in on $guest inet proto tcp from $guest:network to any port { 80 443 }            # (30)
+pass in on $guest inet proto udp from $guest:network to any port 443                   # (31)
+```
+
+The two `quick` at the top are easy to forget. The block below them is meant for the office networks. But it also hits the firewall itself, because `10.10.20.1` is in the table `<internal>` too. If rule 28 has no `quick`, guests have a connection and no names, and every page hangs.
+
+Rule 5 has no `quick` either. With these lines, guests no longer reach `web`. If they should, write `quick` there and put the rule above the block.
+
+`dhcpd` and `unbound` have to know about the new network: a `subnet` of its own, `rcctl set dhcpd flags vio0 vlan20`, a second `interface` and a second `access-control`. `dhcpd` reads the requests directly from the card, so it hands out addresses even where pf blocks them [12]. Rule 29 is there for the log: phones renew their address directly at `10.10.20.1`, and without the rule every renewal looks like an attack.
+
+> **The same with nftables: guests.**
+>
+> ```text {on="Debian 13, nftables"}
+>     # input
+>     # (28)
+>     iifname $guest ip daddr 10.10.20.1 meta l4proto { tcp, udp } th dport 53 accept
+>     # (29)
+>     iifname $guest udp sport 68 udp dport 67 accept
+> ```
+>
+> ```text {on="Debian 13, nftables"}
+>     # forward
+> # (30)
+>     iifname $guest oifname $outside tcp dport { 80, 443 } accept
+> # (31)
+>     iifname $guest oifname $outside udp dport 443 accept
+> ```
+>
+> The trap with `quick` does not exist here. Traffic to the firewall and through it are two chains.
+
+**The access point.** OpenBSD can broadcast a Wi-Fi itself, but only with a few, rather old cards [13]. A separate access point that only translates radio into cable is more practical. Addresses, rules and logs stay on the firewall. When you buy one, look for WPA3, several networks with VLAN and, above all, how long the vendor promises updates.
 
 ### What is different with IPv6
 
@@ -623,13 +742,15 @@ For the lab, you add these lines to the ruleset from section @from-the-matrix-to
 
 ```text {on="fw, OpenBSD 8.0, pf"}
 web6 = "fd10:10:30::10"
+admin6 = "fd10:10:10::10"
 
 # Find neighbors: nothing works without this line
 pass inet6 proto icmp6 icmp6-type { neighbrsol neighbradv }
 pass in inet6 proto icmp6 to self icmp6-type echoreq
 
-pass in on $lan  inet6 proto tcp from $lan:network  to ($lan) port 22         # (1)
-pass in on $lan  inet6 proto tcp from $lan:network  to $web6 port { 22 3000 } # (3, 4)
+pass in on $lan  inet6 proto tcp from $admin6 to ($lan) port 22               # (1)
+pass in on $lan  inet6 proto tcp from $admin6 to $web6 port 22                # (3)
+pass in on $lan  inet6 proto tcp from $lan:network to $web6 port 3000         # (4)
 pass in on $guest inet6 proto tcp from $guest:network to $web6 port 3000      # (5)
 pass out inet6
 ```
@@ -647,12 +768,13 @@ You switch on forwarding separately for IPv6: `sysctl net.inet6.ip6.forwarding=1
 >     # input
 >     icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, echo-request } accept
 >     # (1)
->     iifname $lan ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:10::1 tcp dport 22 accept
+>     iifname $lan ip6 saddr fd10:10:10::10 ip6 daddr fd10:10:10::1 tcp dport 22 accept
 > ```
 >
 > ```text {on="Debian 13, nftables"}
 >     # forward
->     iifname $lan  ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:30::10 tcp dport { 22, 3000 } accept
+>     iifname $lan  ip6 saddr fd10:10:10::10 ip6 daddr fd10:10:30::10 tcp dport 22 accept
+>     iifname $lan  ip6 saddr fd10:10:10::/64 ip6 daddr fd10:10:30::10 tcp dport 3000 accept
 >     iifname $guest ip6 saddr fd10:10:20::/64 ip6 daddr fd10:10:30::10 tcp dport 3000 accept
 > ```
 >
@@ -674,7 +796,7 @@ You switch on forwarding separately for IPv6: `sysctl net.inet6.ip6.forwarding=1
 
 **Part A: Putting it into practice (45 minutes).** Take snapshots. Carry out the six steps from section @from-the-matrix-to-the-rule-set and then work through the proof table.
 
-**Part B: Extending (20 minutes).** Put the additional requirement from exercise @exercise-your-rule-matrix, Part A, into practice: SSH from the LAN to `guest`. Keep to the order: matrix, proof table, rule, loading with a lifeline, test.
+**Part B: Extending (20 minutes).** Put the additional requirement from exercise @exercise-your-rule-matrix, Part A, into practice: SSH from `admin` to `guest`. Keep to the order: matrix, proof table, rule, loading with a lifeline, test.
 
 **Part C: Practicing a lockout (15 minutes).** Remove rule 1 on purpose and load with a lifeline. Watch: does your open session still work? Does a new sign-in succeed? What happens after two minutes?
 
@@ -688,7 +810,7 @@ You switch on forwarding separately for IPv6: `sysctl net.inet6.ip6.forwarding=1
 **Part B:**
 
 ```text {on="fw, OpenBSD 8.0, pf"}
-pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
+pass in on $lan inet proto tcp from $admin to 10.10.20.10 port 22        # (6)
 ```
 
 **Part C:** The existing session goes on because its state is still in the table. The new sign-in hangs. After two minutes, the lifeline loads the old ruleset, and the sign-in succeeds again. Without this precaution, you would have been locked out as soon as you closed the window.
@@ -735,7 +857,7 @@ pass in on $lan inet proto tcp from $lan:network to 10.10.20.10 port 22  # (6)
 
 ### New terms
 
-ruleset, macro, table, state table, antispoofing, spoofing, uRPF, IP forwarding, chain, hook. Short explanations are in the glossary (chapter @glossary).
+ruleset, macro, table, state table, antispoofing, spoofing, uRPF, IP forwarding, chain, hook, double NAT, dynamic DNS, VLAN. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -752,5 +874,9 @@ The ruleset is running. Now everyday life begins: change requests, faults, curio
 7. OpenBSD FAQ: System Management, <https://www.openbsd.org/faq/faq10.html>, and Package Management, <https://www.openbsd.org/faq/faq15.html>
 8. nftables: documentation of the statements, section "Verdict statement", <https://git.netfilter.org/nftables/tree/doc/statements.txt>
 9. Alpine Linux: Nftables, <https://wiki.alpinelinux.org/wiki/Nftables>
+10. OpenBSD manual page hostname.if(5), <https://man.openbsd.org/hostname.if.5>
+11. OpenBSD manual page pppoe(4), <https://man.openbsd.org/pppoe.4>
+12. OpenBSD manual page dhcpd(8), description of the option `-u`, <https://man.openbsd.org/dhcpd.8>
+13. OpenBSD FAQ, part 6: Networking, <https://www.openbsd.org/faq/faq6.html>
 
 Further reading: Peter N. M. Hansteen, *The Book of PF*, 4th edition, No Starch Press 2026.

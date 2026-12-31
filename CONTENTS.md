@@ -2,7 +2,7 @@
 
 "IT Security in Germany" has three parts and a glossary. What each chapter must achieve is in the [book plan](prompts/plan.md).
 
-After the sections listed here, every chapter ends with an exercise, a summary with review questions, the new terms and its sources. English is the main language of the book, and German is the translation. The code name of a chapter, such as `wifi`, is the name of its folder and the same in both editions. The numbers of the chapters are counted when the book is built.
+After the sections listed here, every chapter ends with an exercise, a summary with review questions, the new terms and its sources. The book is in English. The German titles are kept for the translation that follows later. The code name of a chapter, such as `wifi`, is the name of its folder . The numbers of the chapters are counted when the book is built.
 
 ## Part I: Safe in Everyday Life
 
@@ -40,6 +40,17 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - When money is involved
 - You clicked. Now what?
 
+### The Day the Photos Are Gone
+
+`photos-gone`, German: Der Tag, an dem die Fotos weg sind
+
+- Click. Click. Click.
+- One copy is no copy
+- What needs a backup?
+- How to set it up
+- Get it back before it matters
+- Getting rid of old devices
+
 ### Your Computer
 
 `your-computer`, German: Dein Rechner
@@ -59,6 +70,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - The door: lock and preview
 - Updates, and how old a phone may get
 - Apps: who may do what?
+- Your messenger hangs on your number
 - Ads that never arrive
 - Gone. Now what?
 - Moving to a new phone
@@ -74,17 +86,6 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Sharing without a pinboard
 - In other people's networks
 
-### The Day the Photos Are Gone
-
-`photos-gone`, German: Der Tag, an dem die Fotos weg sind
-
-- Click. Click. Click.
-- One copy is no copy
-- What needs a backup?
-- How to set it up
-- Get it back before it matters
-- Getting rid of old devices
-
 ### What Others Know About You
 
 `what-others-know`, German: Was andere über dich wissen
@@ -97,6 +98,17 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Who gets your photos?
 - You are allowed to ask
 
+### Helping Helga, and a Phone for Lena
+
+`helping-others`, German: Hilfe für Helga und ein Telefon für Lena
+
+- The phone beside the plum cake
+- With Helga, not for her
+- Who holds the paper?
+- Helping from afar
+- When somebody can no longer do it themselves
+- A phone for Lena
+
 ### Now It Has Happened
 
 `it-happened`, German: Jetzt ist es passiert
@@ -107,11 +119,21 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - When an account is no longer yours
 - When your device is affected
 - Write it down and report it
+- When the letters keep coming
 - The card on the fridge
 
 ## Part II: The Small Office
 
 *Teil II: Das kleine Büro*
+
+### Where to Start?
+
+`first-week`, German: Wo anfangen?
+
+- Friday afternoon, one hour
+- A list by benefit per hour
+- So that nobody curses
+- How to read on
 
 ### Assessing Risks
 
@@ -195,6 +217,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Step two: which doors are there?
 - Step three: what is behind them?
 - Step four: a closer look with scripts
+- The second address: IPv6
 - Being considerate
 - From the scan to the inventory
 
@@ -221,17 +244,36 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - macOS
 - The same tasks compared
 
-### Workplaces, Email and Accounts
+### Workplaces, Phones and Shared Drives
 
-`workplaces`, German: Arbeitsplätze, E-Mail und Konten
+`workplaces`, German: Arbeitsplätze, Telefone und gemeinsame Laufwerke
 
 - A tour with a clipboard
 - Windows workplaces
 - Phones used for work
 - Shared drives: one project, not all
-- Email: technology and one rule for people
+
+### Email in the Office
+
+`office-email`, German: E-Mail im Büro
+
+- A new account number
+- Making attachments harmless
+- Checking the sender: SPF, DKIM and DMARC
+- The path of the mail
+- The callback rule
+- Practicing instead of lecturing
+- When somebody has clicked after all
+
+### Accounts and People
+
+`accounts-and-people`, German: Konten und Menschen
+
+- The man who still got the mail
 - Accounts outside the house
 - Joining, moving, leaving
+- The last day: one list
+- When devices leave
 - At home, on the road and the USB stick you found
 
 ### Visitors, Keys and Service Providers
@@ -252,6 +294,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - What belongs in it
 - The daily copy: the NAS fetches it
 - The weekly copy: two USB disks
+- If the NAS is the file server
 - Getting it back
 
 ### The Office in the Cloud
@@ -268,12 +311,11 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - When a mailbox has been taken over
 - Buying in, and moving out again
 
-### Where to Start, and What to Do in an Emergency
+### What to Do in an Emergency
 
-`emergency`, German: Wo anfangen, und was im Notfall
+`emergency`, German: Was tun im Notfall?
 
 - Monday, 7:50
-- Where to start?
 - One page for the boss to sign
 - The first quarter of an hour
 - Whom you call and what you report
@@ -285,15 +327,20 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 
 *Teil III: Netze und Server*
 
-### Requirements for Larger Projects
+### Which Rules Apply
 
-`requirements`, German: Vorgaben für größere Vorhaben
+`requirements`, German: Welche Vorgaben gelten
 
 - The questionnaire with 64 rows
 - Which requirement applies to you?
 - NIS-2: ten points and a signature
 - Grundschutz++: a cycle to look things up in
 - The data protection impact assessment
+
+### One Analysis for the Organization and for People
+
+`one-analysis`, German: Eine Analyse für Organisation und Menschen
+
 - One risk analysis, two questions
 - From duty to measure with the SDM
 
@@ -314,6 +361,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Check first, then trust: downloading OpenBSD
 - SSH: remote access with a key
 - Certificates for your own services
+- Certificates in the name system: DNSSEC and DANE
 - Client certificates: the visitor shows an ID too
 - Which service may call which?
 - The YubiKey in operation
@@ -442,43 +490,6 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Code from others
 - A script with a fence
 
-### The Assistant That Acts by Itself
-
-`ai-agents`, German: Der Assistent, der selbst handelt
-
-- A mail that Mira never wrote
-- From chat to agent
-- Three things that must not meet
-- A request is not a limit
-- The assistant in the office
-- The agent on the administrator's computer
-
-### Kubernetes: Many Containers, One Cluster
-
-`kubernetes`, German: Kubernetes: viele Container, ein Cluster
-
-- A cluster for three programs
-- What Kubernetes does
-- Four borders, and who draws them
-- A small cluster in the lab
-- Who may reach whom?
-- Who is calling?
-- What may a pod do?
-- Who may operate the cluster?
-- Five questions for somebody else's cluster
-
-### Rented Servers in the Cloud
-
-`rented-servers`, German: Gemietete Server in der Cloud
-
-- Four minutes to a server
-- What is different from your own rack?
-- The account is the new server room
-- In front of the server and on it: the firewalls
-- Born hardened: cloud-init
-- The address that knows everything
-- What is often left open
-
 ### Backups That Nobody Can Delete
 
 `server-backup`, German: Datensicherung, die niemand löschen kann
@@ -516,7 +527,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Detecting attacks in the network
 - False alarms and the normal state
 - Decoys: an alarm without false alarms
-- Monitoring computers with Wazuh
+- The next step: a SIEM such as Wazuh
 - From the alarm to the human
 
 ### Vulnerabilities and Advisories
@@ -525,10 +536,37 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 
 - 160 new holes, every day
 - The language of advisories
+- What the words in an advisory mean
 - Where the advisories come from
 - Deciding in five minutes
 - Let it search: the vulnerability scan
 - An update plan
+
+### Rented Servers in the Cloud
+
+`rented-servers`, German: Gemietete Server in der Cloud
+
+- Four minutes to a server
+- What is different from your own rack?
+- The account is the new server room
+- In front of the server and on it: the firewalls
+- Born hardened: cloud-init
+- The address that knows everything
+- What is often left open
+
+### Kubernetes: Many Containers, One Cluster
+
+`kubernetes`, German: Kubernetes: viele Container, ein Cluster
+
+- A cluster for three programs
+- What Kubernetes does
+- Four borders, and who draws them
+- A small cluster in the lab
+- Who may reach whom?
+- Who is calling?
+- What may a pod do?
+- Who may operate the cluster?
+- Five questions for somebody else's cluster
 
 ### Web Applications and OWASP
 
@@ -547,12 +585,23 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 
 - "I never clicked on that"
 - Who takes text for a command?
-- Injection speaks many languages
+- All attacks at a glance
+- Receiver by receiver
 - Cookies: the ID card in the browser
 - Foreign code in the browser: XSS
 - Foreign pages, your ID card: CSRF
 - The server as a messenger: SSRF and paths
-- All attacks at a glance
+
+### The Assistant That Acts by Itself
+
+`ai-agents`, German: Der Assistent, der selbst handelt
+
+- A mail that Mira never wrote
+- From chat to agent
+- Three things that must not meet
+- A request is not a limit
+- The assistant in the office
+- The agent on the administrator's computer
 
 ### The Web Proxy as a Doorkeeper
 
@@ -601,6 +650,7 @@ After the sections listed here, every chapter ends with an exercise, a summary w
 - Friday, 16:40
 - Event or incident?
 - The steps of incident response
+- A ruleset for the emergency
 - Reporting when the BSI Act applies
 - The yearly plan
 

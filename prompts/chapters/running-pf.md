@@ -23,7 +23,8 @@ changed a rule yesterday, or was it the day before? And what stood there before?
   Tables at run time.
   - Blocking addresses without reloading
   - Blocking excessive connections automatically
-    `max-src-conn-rate` and `overload`.
+    `max-src-conn-rate` and `overload`, on a service in the DMZ that is published (SFTP for customers, port 2222 to `web`).
+    Say that port 22 of the firewall stays closed to the internet.
 - Tidying: anchors
   - authpf: rules for people who have signed in
 - Changing without fear
@@ -71,7 +72,7 @@ you print it. `authpf`, `syspatch` and `sysupgrade` were not run; say so.
   network), Alpine, keepalived and conntrackd.
 - `lab.sh`: reading and filtering the log, blocking without reloading, connection limit, anchors,
   the three faults of the exercise, keeping old versions, syntax of the CARP and macOS examples. Not
-  covered: authpf, syspatch and sysupgrade. The pair of firewalls runs in "hochschulnetz".
+  covered: authpf, syspatch and sysupgrade. The pair of firewalls runs in "university-network".
 
 ## New terms
 anchor, pflog, connection limit, rollback plan, CARP, pfsync.

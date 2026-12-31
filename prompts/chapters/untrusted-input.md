@@ -3,9 +3,9 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can say for every input of a web application where it
-  could become a command and which protection belongs there. You can also check the cookies of an
-  application.
-- **Prerequisites:** Chapters @lab and @owasp. You do not have to know Python; the examples are
+  could become a command, which trace that leaves in your logs and what you ask the vendor. You can
+  also check the cookies of an application.
+- **Prerequisites:** Chapters @lab and @owasp. You do not have to know Python. The few examples are
   short and are explained.
 
 ## Opening scene
@@ -20,20 +20,30 @@ both, and the first check question asks which trace tells them apart.
   Every receiver has its own language. Input is more than the form.
   - Validate, encode, sanitize
     Three kinds of protection that people mix up, and separating command and data, which beats them.
-- Injection speaks many languages
-  Every kind by its principle, with a harmless example ("Hello from a stranger") and its defense.
+- All attacks at a glance
+  The map of the chapter and its spine: attack, who is deceived, protection, OWASP category, section.
+  - How you notice
+    Traces in the logs. A web server does not log what a form sends.
+  - What you can do without the source code
+    Look at headers and cookies, four more questions to the vendor, a browser profile of its own.
+- Receiver by receiver
+  Written for administrators, not for developers. For every receiver the same three lines: what
+  happens, the trace in the log, the question to the vendor. Little code: only the command line,
+  because it concerns the reader's own scripts. Mistakes seen from inside a program are in *Art of
+  Coding*, linked once.
   - Databases: SQL and relatives
     Only what goes beyond chapter @owasp: column names, raw SQL in an ORM, NoSQL.
   - Command line
     No shell, a list of arguments, and `--`.
   - Templates
-    `{{ 7 * 7 }}` in Jinja2.
+    `{{ 7 * 7 }}` in Jinja2, in one sentence.
   - Files that do something when they are read
     XML with external references, stored objects such as `pickle`.
   - Logs, emails, directories, spreadsheets
     A table. The forged log line is shown, because it hits the evidence.
   - AI models
-    Prompt injection: no reliable prevention, so limit the consequences.
+    Prompt injection is explained here for the first time: no reliable prevention, so limit the
+    consequences. Chapter @ai-agents builds on it.
 - Cookies: the ID card in the browser
   - The settings
     A table with every attribute, what it does and what happens without it. Leaving out `Domain` is
@@ -62,14 +72,11 @@ both, and the first check question asks which trace tells them apart.
 - The server as a messenger: SSRF and paths
   - An address from the user
     Why a block list fails, a list of allowed targets, no redirects, and the firewall as second barrier.
+    The three lines again.
   - A file name from the user
+    A number instead of a name. The three lines again.
   - Files from strangers
     Uploads, and who scans what: web application firewall, virus scanner, application.
-- All attacks at a glance
-  Attack, who is deceived, protection, OWASP category.
-  - How you notice
-  - What you can do without the source code
-    Look at headers and cookies, four more questions to the vendor, a browser profile of its own.
 - Exercise: Securing a page piece by piece
 
 ## Figures
@@ -109,7 +116,9 @@ button on the page itself.
   Say in the text where they differ.
 - `Secure` and `Sec-Fetch-Site` do not work over plain HTTP to an address in the lab. Say so.
 - Web application firewall and virus scanner get one line each, because chapter @web-proxy covers both.
-- One link to the chapter `web-application` of *Art of Coding*, at XSS (rules in `../book.md`).
+- Links to *Art of Coding*: `secure-programs` at "Receiver by receiver", `web-application` at XSS
+  (rules in `../book.md`).
+- The exercise begins with a snapshot of `web` and ends with going back to it.
 
 ## Tests
 - `debian.sh`: the short examples in Python, the table of the exercise with "testseite.py" and the

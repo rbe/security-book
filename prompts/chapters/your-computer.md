@@ -5,7 +5,8 @@ Read Part A and step 3 of `../book.md` first, "Rules for part I" included.
 - **Learning goal:** After this chapter your computer keeps itself up to date, other people's
   programs do not get in without you, and a thief can do little with the device. You have checked
   all of it.
-- **Prerequisites:** Chapter @one-password, because you need your password manager. Also a
+- **Prerequisites:** Chapter @one-password, because you need your password manager, and chapter
+  @photos-gone, because there is a second copy of your data before you change the computer. Also a
   computer of your own with Windows or macOS, and one evening. If the device belongs to your
   employer, just read along. There, whoever manages it decides.
 - **Box "Tested with":** follows the BSI, Microsoft and Apple; not run on a private computer.
@@ -36,18 +37,20 @@ for school by clicking "Next" three times. Now there is a new start page, and th
   are sitting."
 
 ## Exercise
-Part A: table before and after. Part C: start an installation from the everyday account, expect the
+Part A: table before and after. Part B: renew the backup, updates, split the accounts, encryption. Part C: start an installation from the everyday account, expect the
 password question, cancel. Counter-check: document, website and mail still work. Part D: remove
 unused programs.
 
 - Part A: Look (15 minutes)
-- Part B: Change (45 minutes)
+- Part B: Change (60 minutes)
 - Part C: The proof (10 minutes)
 - Part D: Tidy up (15 minutes)
 
 ## Take care
 - Whoever downgrades the only administrator locks themselves out.
-- Encryption comes after the second copy of the data (chapter @photos-gone).
+- Encryption comes after the second copy of the data. It exists since chapter @photos-gone, so the reader renews it and encrypts at
+  once.
+- The password of the administrator account consists of words and is on paper too, because the manager is closed at the sign-in.
 - Some programs install for one user without a question. Say so, because it is the limit of the
   measure.
 - Older advice still names October 2026 as the end of the extended updates.

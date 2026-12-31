@@ -4,8 +4,8 @@ Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can decide what an AI agent in your office or on your
   server may do, and you can prove that a planted order gets it nowhere.
-- **Prerequisites:** Chapters @confining-services and @own-scripts. For the exercise you need the
-  machine `web` from chapter @lab.
+- **Prerequisites:** Chapters @confining-services, @own-scripts and @untrusted-input. For the
+  exercise you need the machine `web` from chapter @lab.
 
 ## Opening scene
 A mail in Mira's "Sent" folder that she never wrote, with the code for a key box. An assistant obeyed a
@@ -15,8 +15,8 @@ the office returns to what Jonas changes.
 ## Outline and content
 - A mail that Mira never wrote
 - From chat to agent
-  The loop. The model asks, the program acts. Prompt injection itself stays in chapter
-  @untrusted-input.
+  The loop. The model asks, the program acts. Prompt injection is explained in chapter
+  @untrusted-input. Use the term here and build on it, do not explain it again.
 - Three things that must not meet
   Private data, foreign text, a way out. Opening a web address is a way out too.
 - A request is not a limit

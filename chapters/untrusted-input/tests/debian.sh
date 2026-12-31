@@ -7,33 +7,13 @@ echo "--- Short examples"
 printf '0123456789' > plan.txt
 { echo 'import subprocess, sys'; block 'subprocess.run(f"wc -c {name}", shell=True)'; } > shell.py
 is "shell or no shell" "$(block 'wrong:   10 plan.txt' | sed 's/^[a-z]*: *//; s/^ *//')" python3 -u shell.py
-block 'Template("Hello " + text).render()' > lines
-template() { python3 -c "from jinja2 import Template; text = '{{ 7 * 7 }}'; print($(grep "$1" lines | sed 's/ *#.*//'))"; }
-is "input in the template" "$(sed -n 's/.*# wrong: //p' lines)" template wrong
-is "input as a value" "$(sed -n 's/.*# right: //p' lines)" template right
-{
-    echo 'import sqlite3, sys; column = sys.argv[1]; db = sqlite3.connect(":memory:")'
-    echo 'db.execute("CREATE TABLE customers (name, city, sales)")'
-    echo 'db.executemany("INSERT INTO customers VALUES (?, ?, 0)", [("b", "x"), ("a", "z"), ("c", "y")])'
-    echo 'print(db.execute("SELECT name FROM customers ORDER BY ?", (column,)).fetchall())'
-    block 'COLUMNS = {' | sed 's/^db.execute(.*)$/print(&.fetchall())/'
-} > columns.py
-is "ORDER BY ? does not sort, a name from the list does" "[('b',), ('a',), ('c',)]
-[('b',), ('c',), ('a',)]" python3 columns.py city
-has "another name is refused" 'unknown column' python3 columns.py '1; --'
+template() { python3 -c "from jinja2 import Template; text = '{{ 7 * 7 }}'; print($1)"; }
+has "the chapter says what becomes of the template" 'then becomes `Hello 49`' cat "$(chapter)"
+is "input in the template" "Hello 49" template 'Template("Hello " + text).render()'
+is "input as a value" "Hello {{ 7 * 7 }}" template 'Template("Hello {{ name }}").render(name=text)'
 log() { python3 -c "import logging; logging.warning('login failed: $1', 'guest\n09:14 INFO login succeeded: jonas')" 2>&1 | wc -l; }
 is "%s writes two lines" 2 log %s
 is "%r writes one" 1 log %r
-mkdir -p /srv/plans
-path() { { echo 'import sys; from pathlib import Path; name = sys.argv[1]'; block 'target.is_relative_to(folder)'; echo 'print(target)'; } | python3 - "$1"; }
-is "a plan in the folder" /srv/plans/floorplan.pdf path floorplan.pdf
-has "one folder up" 'outside the folder' path ../secret.txt
-has "a whole path" 'outside the folder' path /etc/passwd
-target() { { echo 'import sys; from urllib.parse import urlsplit; text = sys.argv[1]'; block 'ALLOWED = {"logos.example.org"}' | grep -v '^requests'; echo 'print("ok")'; } | python3 - "$1"; }
-is "an allowed address" ok target https://logos.example.org/logo.png
-for address in https://127.1/ https://2130706433/ http://logos.example.org/ https://logos.example.org@10.10.10.10/; do
-    has "refused: $address" 'target not allowed' target $address
-done
 is "other ways to write 127.0.0.1" "127.0.0.1 127.0.0.1" \
     python3 -c 'import socket; print(socket.gethostbyname("127.1"), socket.gethostbyname("2130706433"))'
 

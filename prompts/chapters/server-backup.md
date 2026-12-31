@@ -21,12 +21,12 @@ What is left is the disk from Friday, and it is Thursday.
   @office-backup.
 - Fetch instead of deliver
   Why pulling is better is explained in chapter @office-backup; only refer to it. `vault`
-  pulls from `web`; rule 3 already allows it. `offsite` takes the second copy. In a real
-  network `vault` stands in the management zone with its own entry in the matrix, and `offsite`
-  in another building behind the tunnel of chapter @vpn.
+  pulls from `web`; rule 3 is widened from `admin` to `admin` and `vault`, in pf and nftables. `offsite`
+  takes the second copy. In a real network `vault` stands in the backup zone, and `offsite` in another
+  building behind the tunnel of chapter @vpn.
   - Creating the two computers
-    Clones of the template, on `vmbr0` until their packages are installed. `offsite` gets its own
-    administrator password.
+    Clones of the template, which has `restic`. Only `offsite` hangs on `vmbr0` for one package. It gets
+    its own administrator password.
 - Setting up the backup
   - On `web`: an account that can only read
     Account `backup-reader`, one forced command (`rrsync -ro /srv` through `sudo`), and a key with
@@ -83,7 +83,7 @@ checksums and timed.
   its yearly plan.
 
 ## Tests
-- `lab.sh`: the read-only access, both scripts, the way back with checksums, the empty folder, and
+- `lab.sh`: rule 3 for `vault`, the read-only access, both scripts, the way back with checksums, the empty folder, and
   that "vault" cannot delete on "offsite". The firewall fw stands between LAN and DMZ. Not covered:
   Proxmox VE (vzdump, qmrestore), dumps of databases, cron, a copy to another place.
 

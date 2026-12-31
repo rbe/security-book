@@ -1,34 +1,21 @@
-# Where to Start, and What to Do in an Emergency
+# What to Do in an Emergency
 
 Read Part A and step 3 of `../book.md` first.
 
-- **Learning goal:** After this chapter you know where to begin in an office network that has
-  grown over the years, and you have an emergency card, a plan for fallback operation and a
+- **Learning goal:** After this chapter you know what to do in the first quarter of an hour of an
+  incident and whom to tell, and you have an emergency card, a plan for fallback operation and a
   calendar with the checks of the year.
-- **Prerequisites:** Chapters @risks, @workplaces and @office-backup. For the exercise you need
-  two to five people, one of them from the management.
+- **Prerequisites:** Chapters @risks, @data-protection, @workplaces and @office-backup. For the
+  exercise you need two to five people, one of them from the management.
 
 ## Opening scene
 Monday, 7:50. Mira is the first in the office, and her screen shows a ransom note. Jonas is at
 the dentist and cannot be reached. Next to the network cupboard hangs a sheet of paper that says
-KEEP CALM. The chapter first covers the weeks before, so that this sheet exists, and then the Monday
-itself.
+KEEP CALM. The chapter makes this sheet and what belongs to it.
 
 ## Outline and content
 - Monday, 7:50
-- Where to start?
-  An office network that has grown for years. The rows of the first two tables have "Done
-  when" and the chapter.
-  - The first week
-    By day: restore a file, a copy off the network, second factor, updates, call-back rule and
-    emergency card. No firewall rule yet.
-  - The first month
-    By week: inventory, tidying up, a network for guests and old devices, the list of risks.
-  - The first three months
-    The larger things in order: NAS that fetches, shared drives, phones, host firewalls. Then a
-    pointer to part III for offices that outgrow this.
-  - So that nobody curses
-    How to change things without stopping the work.
+  Where to begin on a quiet day is in chapter @first-week.
 - One page for the boss to sign
   The policy as a one-page text with roles, three rules, exceptions and a signature.
 - The first quarter of an hour
@@ -61,7 +48,7 @@ itself.
 
 ## Exercise
 Part A reads six situations aloud. Part C writes the one-page card. Part D tries one substitute
-for real. Part E starts with the first week.
+for real. Part E adapts the calendar.
 
 - Part A: Playing it through (45 minutes)
 - Part B: Noting gaps (15 minutes)
@@ -79,9 +66,9 @@ for real. Part E starts with the first week.
 fallback operation, UPS.
 
 ## Sources
+- BSI: IT-Grundschutz-Kompendium, 2023 edition, module ISMS.1 Sicherheitsmanagement (security management, in German), requirements A1, A3 and A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>
 - BSI: Ich habe einen Vorfall, Checkliste Technik (I have an incident, checklist for IT staff, in German), retrieved on December 25, 2026, <https://www.bsi.bund.de/DE/IT-Sicherheitsvorfall/Unternehmen/Ich-habe-einen-IT-Sicherheitsvorfall-Checkliste-Technik/ich-habe-einen-it-sicherheitsvorfall-checkliste-technik_node.html>
 - European Data Protection Board: data protection guide for small business, Data breaches, <https://edpb.europa.eu/sme-data-protection-guide/data-breaches_en>
 - Central contact points for cybercrime of the police forces (in German), <https://www.allianz-fuer-cybersicherheit.de/ACS/ZACs>
 - Police of North Rhine-Westphalia: Informationsblatt Ransomware (information sheet on ransomware, in German), 2022, <https://polizei.nrw>
 - BSI: IT-Notfallkarte "Verhalten bei IT-Notfällen" (IT emergency card, in German), <https://www.bsi.bund.de/dok/13035678>
-- BSI: IT-Grundschutz-Kompendium, 2023 edition, module ISMS.1 Sicherheitsmanagement (security management, in German), requirements A1, A3 and A4, <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/XML_Kompendium_2023.xml?__blob=publicationFile&v=4>

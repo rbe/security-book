@@ -1,4 +1,4 @@
-# Proves: the boxes for nftables: rules 7 and 8, the line against hanging pages, opening and
+# Proves: the boxes for nftables: rules 7, 8 and 19, the line against hanging pages, opening and
 #   closing the maintenance door while someone is connected.
 # Not covered: WireGuard itself under Linux: a cable with the name wg0 stands for the tunnel.
 
@@ -11,12 +11,16 @@ try() { on remote nc -z -w 2 -s "$1" 10.10.30.10 "$2" 2>/dev/null && echo open |
 
 nft_lab > ruleset
 block 'iifname $guest udp dport 51820 accept' | nft_add last input
-block 'iifname "wg0" ip saddr 10.10.40.0/24' | nft_add last forward
+block 'ip saddr 10.10.40.0/24 ip daddr $web' | nft_add last forward
 echo '    iifname "wg0" ip saddr 10.10.41.0/24 jump maintenance' | nft_add last forward
 echo '  chain maintenance { }' | nft_add table forward
+block 'ip daddr 10.10.40.1 meta l4proto { tcp, udp } th dport 53 accept' | nft_add last input
 nft_rules "the lines of the boxes"
 
 echo "--- The tunnel"
+listen fw 53
+is "the laptop reaches the name server on fw (rule 19)" open sh -c "nsenter -t ${PID[remote]} --net nc -z -w 2 -s 10.10.40.2 10.10.40.1 53 2>/dev/null && echo open || echo closed"
+is "not at its address in the DMZ" closed sh -c "nsenter -t ${PID[remote]} --net nc -z -w 2 -s 10.10.40.2 10.10.30.1 53 2>/dev/null && echo open || echo closed"
 is "the laptop reaches SSH on web (rule 8)" open try 10.10.40.2 22
 is "and nothing else there" closed try 10.10.40.2 3000
 background fw sh -c 'nc -u -l 51820 > /root/udp'

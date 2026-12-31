@@ -30,11 +30,15 @@ desktop to three computers. The story plays before chapter @planning-firewalls.
     goes through the tunnel.
   - Step 4: Introduce the laptop to `fw`
   - Step 5: Rules
+    `AllowedIPs` names the networks that exist, not 10.10.0.0/16.
   - Step 6: Connect and prove
     Three proofs.
+  - Names through the tunnel
+    unbound listens on 10.10.40.1, `access-control`, `local-data`, rule 19 on `wg0`, proof with `dig`.
 - Everything through the tunnel, or only what is needed?
 - The second factor
 - Connecting sites
+  Branch LAN 10.30.10.0/24, tunnel 10.10.42.0/24. 10.20.0.0/16 is the university.
   - With WireGuard
   - With IPsec and iked
   - How much trust?
@@ -71,17 +75,17 @@ limits of the tunnel to the boss.
 ## Take care
 Boxes with nftables for the tunnel rules, the segment size and the maintenance door.
 
-Only the remote access can be tested in the lab. Say that the site-to-site examples,
-WireGuard and IPsec, were checked for syntax only.
+Remote access is tested in the lab. For the branch, a Linux machine plays the other side of the WireGuard tunnel.
+The example for `iked` has no real partner. The "Tested with" box says which of this ran.
 
 ## Tests
-- `debian.sh`: the boxes for nftables: rules 7 and 8, the line against hanging pages, opening
-  and closing the maintenance door while someone is connected. Not covered: WireGuard itself
+- `debian.sh`: the boxes for nftables: rules 7, 8 and 19, the line against hanging pages, opening and
+  closing the maintenance door while someone is connected. Not covered: WireGuard itself
   under Linux: a cable with the name wg0 stands for the tunnel.
 - `lab.sh`: remote access with WireGuard and its three proofs, what an eavesdropper sees, the stolen
-  laptop, the maintenance zone with an open session, the MTU rule, valid site-to-site files. Not
-  covered: a tunnel between two sites, IPsec with a real partner, clients on Windows, macOS and
-  phones.
+  laptop, names through the tunnel, the maintenance zone with an open session, the MTU rule, a
+  tunnel to a branch played by Linux, a valid file for iked. Not covered: IPsec with a real partner,
+  clients on Windows, macOS and phones, a changing public address.
 
 ## New terms
 VPN, tunnel, WireGuard, IPsec, IKEv2, remote access, site-to-site VPN, split tunneling,

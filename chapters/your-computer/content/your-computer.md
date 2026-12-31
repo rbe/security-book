@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter your computer keeps itself up to date, other people's programs do not get in without you, and a thief can do little with the device. You have checked all of it.
 
-**Prerequisites:** Chapter @one-password, because you need your password manager. Also a computer of your own with Windows or macOS, and one evening. If the device belongs to your employer, just read along. There, whoever manages it decides.
+**Prerequisites:** Chapter @one-password, because you need your password manager, and chapter @photos-gone, because there is a second copy of your data before you change the computer. Also a computer of your own with Windows or macOS, and one evening. If the device belongs to your employer, just read along. There, whoever manages it decides.
 
 > **Tested with:** The steps follow the Federal Office for Information Security (BSI), Microsoft and Apple, retrieved on December 24, 2026. For this chapter they were not run through on a private computer. The menus change with every version, so you find words to search for here and no long paths.
 
@@ -40,7 +40,7 @@ At some point, every maker stops. The computer keeps running, and that is what m
 | Your computer | What you do |
 |---|---|
 | Windows 11 or a current macOS | Check the automatic updates, done |
-| Windows 10, and the device can run Windows 11 | Switch. It costs nothing, but back up your data first (chapter @photos-gone) |
+| Windows 10, and the device can run Windows 11 | Switch. It costs nothing, but renew the backup from chapter @photos-gone first |
 | Windows 10, and the device is too old for it | Turn on the extended updates in the settings under *Windows Update*, and plan a replacement by the fall of 2027 |
 | Even older, or a Mac without updates | Do not use it for the internet anymore |
 
@@ -58,7 +58,7 @@ Imagine a hotel. Mira walks around all day with the manager's master key, even t
 
 This is how you split the keys. Keep to the order, or you will lock yourself out:
 
-1. In the settings, under *Accounts* or *Users*, create a **new** account, for example "Administration". Give it a password of its own from the password manager and make it an administrator.
+1. In the settings, under *Accounts* or *Users*, create a **new** account, for example "Administration". Give it a password of its own and make it an administrator. Take words that you can type, because the password manager is not open yet when you sign in. Save the password in the manager and write it on your piece of paper.
 2. **Sign in once with the new account.** Does it work?
 3. From there, change your old account to *standard user* (on a Mac, turn off "Allow this user to administer this computer").
 4. Sign in again as usual. Your files and programs are there, unchanged.
@@ -90,7 +90,7 @@ The password at sign-in stops curious people, but no thief. A thief takes out th
 
 Both give you a **recovery key**, a long series of characters. The computer asks for it when something unusual has happened, for example after a repair. Find out *now* where it is, and write it on paper next to your recovery codes. If the key is gone, the data is gone. The maker cannot help you then.
 
-> **Careful:** Do not turn on encryption until there is a second copy of everything that matters. How to do that is in chapter @photos-gone. Until then, make a note of this point.
+> **Careful:** Without a second copy of your data, do not turn on encryption. You have had one since chapter @photos-gone. Connect the disk, renew the backup, unplug the disk, and then you can turn on encryption right away.
 
 And set the screen to lock itself after five minutes. The disk is encrypted only for somebody who has *not* signed in.
 
@@ -106,7 +106,7 @@ And set the screen to lock itself after five minutes. The disk is encrypted only
 | Is the antivirus on? | | |
 | Is the disk encrypted, and where is the key? | | |
 
-**Part B: Change (45 minutes).** Install all updates. Then split the accounts, in exactly the order given in this chapter.
+**Part B: Change (60 minutes).** First renew your backup and unplug the disk. Install all updates. Then split the accounts, in exactly the order given in this chapter. At the end, turn on the encryption, if your device can do it, and write the recovery key on paper.
 
 **Part C: The proof (10 minutes).** Sign in with your everyday account. First write down what you expect:
 
@@ -132,7 +132,7 @@ And set the screen to lock itself after five minutes. The disk is encrypted only
 
 - The computer reports that it is up to date, and you no longer have to do anything for it.
 - When you install something from your everyday account, it asks for a password that is not your own.
-- You know whether the disk is encrypted. If it is, the recovery key is on paper. If not, it is on your list.
+- You know whether the disk is encrypted. If it is, the recovery key is on paper. If your device cannot do it, you know that you must not leave it on a train.
 
 ## Summary
 

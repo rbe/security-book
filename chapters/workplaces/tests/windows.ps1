@@ -1,7 +1,7 @@
 # Proves: the measurements, a second account for administration, the test file for the virus
 #   protection with and without an exclusion, the rule for Office in the settings, BitLocker with a
-#   recovery key on a virtual disk.
-# Not covered: the Office rule with a real macro, Windows Home, administrator protection.
+#   recovery key on a virtual disk, the version of the system, the setting for the screen lock.
+# Not covered: whether the screen really locks (that needs a restart and ten minutes), the Office rule with a real macro, Windows Home, administrator protection.
 # A Windows Server does not have BitLocker until it is installed: those checks are left out there.
 
 function Typed([string]$Text) { [scriptblock]::Create((Commands $Text)) }
@@ -13,6 +13,13 @@ Has 'the preset of the minimum length' 'Minimum password length:\s+0' { net acco
 net accounts /minpwlen:12 /maxpwage:unlimited | Out-Null
 Has 'now 12' 'Minimum password length:\s+12' { net accounts }
 Has 'and no forced change' 'Maximum password age \(days\):\s+Unlimited' { net accounts }
+
+$system = Commands 'Win32_OperatingSystem'
+Has 'the system and its version' '(?s)Windows.*\d\dH\d' ([scriptblock]::Create($system))
+. ([scriptblock]::Create($system)) | Out-Null
+$lock = (Commands 'Name InactivityTimeoutSecs -Value 600') -split "`n" | Where-Object { $_ -notlike 'Restart-Computer*' }
+Works 'the screen lock is set' ([scriptblock]::Create($lock -join "`n"))
+Is 'and can be read' '600' { (Get-ItemProperty $policy).InactivityTimeoutSecs }
 
 $pw = ConvertTo-SecureString "Probe-$([guid]::NewGuid())" -AsPlainText -Force
 New-LocalUser mira -Password $pw | Out-Null

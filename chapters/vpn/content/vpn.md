@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @keys-and-certificates, @traffic-analysis, @setting-up-pf and @running-pf.
 
-> **Tested with:** The commands follow the manual pages for OpenBSD 8.0 [1, 2] and the FAQ on VPN [3]. The rules for the tunnel apply to pf on **OpenBSD**. The tunnel was built between OpenBSD 8.0 and a Linux client and checked with nmap. The connection between two sites and the example for `iked` were checked only for a valid configuration, not with a real partner. The maintenance zone ran on OpenBSD 8.0 between simulated networks in a single machine. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. In place of the tunnel, there was an ordinary connection with the name `wg0`.
+> **Tested with:** The commands follow the manual pages for OpenBSD 8.0 [1, 2] and the FAQ on VPN [3]. The rules for the tunnel apply to pf on **OpenBSD**. The tunnel was built between OpenBSD 8.0 and a Linux client and checked with nmap. The connection between two sites and the example for `iked` were checked only for a valid configuration, not with a real partner. [Rule 19]{.plain} for names through the tunnel ran with nftables only, not with pf yet, and the settings for `unbound` there have not run. The maintenance zone ran on OpenBSD 8.0 between simulated networks in a single machine. The boxes with nftables ran on Debian 13 with nftables 1.1.3 between simulated networks. In place of the tunnel, there was an ordinary connection with the name `wg0`.
 
 ## The convenient remote access
 
@@ -81,7 +81,7 @@ As always, the matrix comes first. The zone *remote access* is new:
 | from ↓ / to → | Firewall | LAN | Guest network | DMZ |
 |---|---|---|---|---|
 | **Guest network** | Ping (2), WireGuard, UDP 51820 (7) | – | not needed | Application (5) |
-| **Remote access** | Ping (2) | – | – | SSH to `web` (8) |
+| **Remote access** | Ping (2), DNS (19) | – | – | SSH to `web` (8) |
 
 ### Step 2: Key and interface on `fw`
 
@@ -127,11 +127,13 @@ Address = 10.10.40.2/32
 [Peer]
 PublicKey = PUBLIC_KEY_FW
 Endpoint = 10.10.20.1:51820
-AllowedIPs = 10.10.10.0/24, 10.10.30.0/24
+AllowedIPs = 10.10.40.1/32, 10.10.10.0/24, 10.10.30.0/24
 PersistentKeepalive = 25
 ```
 
-Here, `AllowedIPs` determines which destinations go through the tunnel. Everything else takes the ordinary way. The LAN is in the list although it stays blocked. Only then does the third proof in step 6 really go through the tunnel. `PersistentKeepalive` sends a small packet every 25 seconds. That keeps the connection open when the laptop sits behind a router with address translation [4].
+Here, `AllowedIPs` determines which destinations go through the tunnel. Everything else takes the ordinary way. `10.10.40.1` is `fw` itself at the inner end of the tunnel. Without this entry, neither ping nor names from the office would work. The LAN is in the list although it stays blocked. Only then does the third proof in step 6 really go through the tunnel. `PersistentKeepalive` sends a small packet every 25 seconds. That keeps the connection open when the laptop sits behind a router with address translation [4].
+
+In the lab, `Endpoint` is an address. In a real office, it is better to write a name there, such as `vpn.office.example:51820`, because the public address of many lines changes. Section [Attaching OpenBSD to the line](#attaching-openbsd-to-the-line) in chapter @setting-up-pf shows how the name follows the address, what a second router in front of `fw` needs, and what to do if your line has no public IPv4 address. WireGuard looks the name up when the connection is switched on. If the tunnel stays silent after a change of address, switch it off and on again.
 
 ### Step 4: Introduce the laptop to `fw`
 
@@ -205,7 +207,47 @@ With **split tunneling**, only the traffic to the office goes through the VPN, e
 
 For a small office, the split version is usually appropriate. Do not forget IPv6: if you enter only `0.0.0.0/0`, IPv6 traffic still goes past the tunnel.
 
-**DNS** is a special case. If the laptop goes on asking the name server of the hotel, that server learns all the internal names you look up, and cannot even resolve them. With `DNS = 10.10.40.1` in the section `[Interface]`, enter the name server of the office, and permit port 53 from the tunnel to the firewall.
+### Names through the tunnel
+
+If the laptop goes on asking the name server of the hotel, that server learns all the internal names you look up, and cannot even resolve them. So `fw` answers. By default, its name server `unbound` listens only on the firewall itself (section @from-the-lab-to-the-real-line). In `/var/unbound/etc/unbound.conf`, in the section `server:`, you add the address in the tunnel, the network that may ask, and the first internal name:
+
+```text {on="fw, OpenBSD 8.0, unbound"}
+        interface: 10.10.40.1
+        access-control: 10.10.40.0/24 allow
+        local-data: "web.lab.example. IN A 10.10.30.10"
+```
+
+pf needs a rule at the tunnel:
+
+```text {on="fw, OpenBSD 8.0, pf"}
+pass in on wg0 inet proto { tcp udp } from 10.10.40.0/24 to 10.10.40.1 port 53 # (19)
+```
+
+Check the file, load the rules, and restart the service. A new `interface` takes effect only with a restart:
+
+```console {on="fw, OpenBSD 8.0, unbound"}
+# unbound-checkconf
+# pfctl -f /etc/pf.conf
+# rcctl enable unbound
+# rcctl restart unbound
+```
+
+Then ask from the laptop, once through the tunnel and, as a counter-check, once at the outer address of `fw`:
+
+```console {on="guest, Debian 13"}
+$ dig +short @10.10.40.1 web.lab.example
+10.10.30.10
+$ dig +short +time=2 +tries=1 @10.10.20.1 web.lab.example
+```
+
+The second question gets no answer. If the first one works, `DNS = 10.10.40.1` in the section `[Interface]` makes the laptop ask there by itself. On Debian, `wg-quick` needs the package `openresolv` for this line. The lab machines do not have it, so there you ask with `dig`.
+
+> **The same with nftables: names.** This line belongs in `input`:
+>
+> ```text {on="Debian 13, nftables"}
+>     # (19)
+>     iifname "wg0" ip saddr 10.10.40.0/24 ip daddr 10.10.40.1 meta l4proto { tcp, udp } th dport 53 accept
+> ```
 
 ## The second factor
 
@@ -219,18 +261,19 @@ If more than a handful of people you know well depend on your VPN, the second fa
 
 ## Connecting sites
 
-The office opens a branch with the network `10.20.10.0/24`.
+The office opens a branch with the network `10.30.10.0/24`. The link between the two firewalls gets a tunnel network of its own, `10.10.42.0/24`, with the office at `.1` and the branch at `.2`.
 
 ### With WireGuard
 
-Both firewalls enter each other as `wgpeer`. In `wgaip` there is now not a single address, but the whole network of the other side together with its tunnel address:
+Both firewalls enter each other as `wgpeer`. In `wgaip` there is now not a single address, but the whole network of the other side together with its tunnel address. These lines go into `/etc/hostname.wg0`:
 
 ```text {on="fw, OpenBSD 8.0, WireGuard"}
-wgpeer PUBLIC_KEY_BRANCH wgendpoint 198.51.100.7 51820 wgaip 10.10.41.2/32 wgaip 10.20.10.0/24 wgdescr "branch"
-!route add -inet 10.20.10.0/24 10.10.41.2
+inet alias 10.10.42.1 255.255.255.0
+wgpeer PUBLIC_KEY_BRANCH wgendpoint 198.51.100.7 51820 wgaip 10.10.42.2/32 wgaip 10.30.10.0/24 wgdescr "branch"
+!route add -inet 10.30.10.0/24 10.10.42.2
 ```
 
-The second line adds the route when the interface is switched on. In the other direction, the same applies as a mirror image.
+The last line adds the route when the interface is switched on. In the other direction, the same applies as a mirror image. If the branch has no fixed public address, leave out `wgendpoint` here. Then only the branch can start the connection, and it needs `wgpka 25` so that the connection stays open [2].
 
 ### With IPsec and iked
 
@@ -238,7 +281,7 @@ If the other side is a foreign device, there is often no way around IPsec. OpenB
 
 ```text {on="fw, OpenBSD 8.0, iked" file="/etc/iked.conf"}
 ikev2 "branch" active esp \
-        from 10.10.10.0/24 to 10.20.10.0/24 \
+        from 10.10.10.0/24 to 10.30.10.0/24 \
         peer 198.51.100.7 \
         srcid office.example.org
 ```
@@ -252,11 +295,11 @@ Check the file, start the service and look at the connection:
 # ipsecctl -sa
 ```
 
-`iked -n` only checks the file. `ipsecctl -sa` shows whether the connection is up. If it does not come up, start the service in the foreground with `iked -dv` and read along. In pf, you need UDP 500 and 4500 on both sides, and the protocol ESP (Encapsulating Security Payload), which carries the encrypted packets. You filter the decrypted traffic at the interface `enc0`.
+`iked -n` only checks the file. `ipsecctl -sa` shows whether the connection is up. If it does not come up, start the service in the foreground with `iked -dv` and read along. In pf, you need UDP 500 and 4500 on both sides, and the protocol ESP (Encapsulating Security Payload), which carries the encrypted packets. You filter the decrypted traffic at the interface `enc0`. This example connects the two networks directly and does not need `10.10.42.0/24`.
 
 ### How much trust?
 
-Technically, the networks merge. Organizationally, you should go on treating them as separate zones. The branch gets a row of its own in the matrix. Otherwise, somebody who breaks in there is in the main office at once as well.
+Technically, the networks merge. Organizationally, you should go on treating them as separate zones. The branch gets a row of its own in the matrix, and rules on `wg0` that name `10.30.10.0/24` as the sender. Otherwise, somebody who breaks in there is in the main office at once as well. As long as there is no rule, `block log all` stops everything the branch begins.
 
 ## Operation
 

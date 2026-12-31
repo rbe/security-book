@@ -1,5 +1,5 @@
 # Proves: the share that only the NAS can read, and the restic commands from the first copy to the
-#   way back with checksums. A folder stands for the USB disk.
+#   way back with checksums, and which old versions stay. A folder stands for the USB disk.
 # Not covered here: Windows and macOS (own files), a real NAS, changing disks, online storage.
 
 start_office
@@ -40,4 +40,13 @@ has "restic find" "snapshot $good" cat back
 has "restore" 'Restored' run "$(commands 'restic restore a902e6f7' | sed "s/a902e6f7/$good/")"
 is "all five checksums are right" 5 run 'cd /srv/restored/srv/projects/north && sha256sum -c /root/sums.txt | grep -c OK'
 is "the disk shows no file name" 0 run 'find /media/disk-a | grep -c plan'
+echo "--- What is forgotten"
+# A second repository with versions over two years, one every ten days
+run 'mkdir /tmp/old /tmp/small; echo 1 > /tmp/small/file; export RESTIC_REPOSITORY=/tmp/old; restic init
+    for days in $(seq 0 10 720); do restic backup --time "$(date -d "2026-12-25 -$days days" +%F) 15:00:00" /tmp/small; done' > /dev/null
+run "export RESTIC_REPOSITORY=/tmp/old; $(block 'restic backup /srv' | grep -o 'restic forget.*')" > /dev/null
+age() { run "export RESTIC_REPOSITORY=/tmp/old; restic snapshots --json | jq '[.[].time[0:10] | select(. $1)] | length'"; }
+is "all versions of the last 90 days are there" 10 age '>= "2026-09-26"'
+is "before that, one per month" 9 age '< "2026-09-26"'
+is "nothing is older than a year" 0 age '< "2025-12-25"'
 fails "without the password there is nothing" run 'RESTIC_PASSWORD=wrong restic snapshots'

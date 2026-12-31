@@ -65,7 +65,10 @@ Part C compares with ZAP.
 - Part E: Checking a vendor (20 minutes)
 - Part F: One voucher, two clicks (15 minutes)
 
+A snapshot of `web` before Part A, the way back at the end.
+
 ## Take care
+The ZAP image and Juice Shop come from the template. `admin` is not created anew.
 Everything runs only against Juice Shop in the lab. Do not print solutions to its challenges
 beyond a hint. Name the document and version for all OWASP content, because the lists change
 between editions.

@@ -56,20 +56,20 @@ Imagine a padlock that you send out open. Anybody can snap it shut, but only you
 
 If you turn the principle around, you get a **digital signature**: the *private* key signs, the *public* key verifies. The signature fits only exactly this data. That proves integrity and authenticity at the same time.
 
-OpenBSD comes with the small program `signify` for this [1]. On Debian it is called `signify-openbsd` and comes from the package of the same name. It is worth trying out yourself once:
+OpenBSD comes with the small program `signify` for this [1]. On Debian it is called `signify-openbsd` and comes from the package of the same name (`apt install signify-openbsd`). It is worth trying out yourself once. On OpenBSD, leave out the `-openbsd`:
 
-```console {on="Debian 13, signify"}
-$ signify -G -p jonas.pub -s jonas.sec
-$ signify -S -s jonas.sec -m invoice.txt
-$ signify -V -p jonas.pub -m invoice.txt
+```console {on="Debian 13, signify-openbsd"}
+$ signify-openbsd -G -p jonas.pub -s jonas.sec
+$ signify-openbsd -S -s jonas.sec -m invoice.txt
+$ signify-openbsd -V -p jonas.pub -m invoice.txt
 Signature Verified
 ```
 
 `-G` generates the key pair, `-S` signs and creates `invoice.txt.sig`, `-V` verifies. Now change one character in the file and verify again:
 
-```console {on="Debian 13, signify"}
-$ signify -V -p jonas.pub -m invoice.txt
-signify: signature verification failed
+```console {on="Debian 13, signify-openbsd"}
+$ signify-openbsd -V -p jonas.pub -m invoice.txt
+signify-openbsd: signature verification failed
 ```
 
 If the supplier had signed the invoice, and if the office had known the supplier's public key, the fraud would have been noticed.

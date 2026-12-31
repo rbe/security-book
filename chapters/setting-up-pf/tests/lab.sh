@@ -1,6 +1,8 @@
 # Proves: the rule set and every field of the proof table, the lifeline, parts B to D of the
-#   exercise, the rules for the way into the internet, IPv6, validation and blocking in unbound.
-# Not covered: a real internet line, ntpd, cron, dnssec.works, a filtering DNS provider.
+#   exercise, the rules for the way into the internet, the guest network with its trap, dhcpd behind
+#   closed rules, the file for PPPoE is accepted, IPv6, validation and blocking in unbound.
+# Not covered: a real internet line, a PPPoE partner, an address by DHCP for fw itself, dynamic DNS, ntpd,
+#   cron, dnssec.works, a filtering DNS provider, an access point.
 
 start_lab
 for name in admin guest web; do listen $name 22 3000; done
@@ -13,6 +15,9 @@ for from in admin guest web; do
 done
 has "a blocked packet is in the log" 'block in on vio1: 10.10.20.10.* > 10.10.10.10.22' \
     pflog
+on admin sh -c "$(commands 'nmap -n -Pn -sS -S 10.10.10.77')" > other.log 2>&1
+is "another computer in the LAN: SSH filtered on web and fw, the application open" "22 filtered 3000 open 22 filtered" \
+    sh -c "sed -n 's|^\([0-9]*\)/tcp *\([a-z]*\) .*|\1 \2|p' other.log | xargs"
 
 echo "--- Lifeline and exercise, part C"
 fw cp -p /etc/pf.conf /etc/pf.conf.good
@@ -115,6 +120,43 @@ has "with +cd the broken name has an address" '203.0.113.66' fw dig @127.0.0.1 f
 has "the log names the reason" 'validation failure <fail01.dnssec.works. A IN>' fw grep 'validation failure' /var/log/daemon
 has "a blocked name does not exist" 'NXDOMAIN' on admin dig @10.10.10.1 www.ads.example
 has "a computer in the LAN gets an answer" '203.0.113.9' on admin dig +short @10.10.10.1 dnssec.works
+
+echo "--- The guest network"
+{ grep -v 'to ! <internal> port 443 ' internet.conf; block '# (28)'; } | sed 's/^guest = .*/guest = "vio1"/' > guests.conf
+rules "rules 28 to 31" < guests.conf
+printf '\tinterface: 10.10.20.1\n\taccess-control: 10.10.20.0/24 allow\n' | put fw /tmp/lines
+fw sh -c 'awk "{ print } /^server:/ { while ((getline line < \"/tmp/lines\") > 0) print line }" /var/unbound/etc/unbound.conf > /tmp/u && cp /tmp/u /var/unbound/etc/unbound.conf'
+works "unbound also listens for guests" fw rcctl restart unbound
+names() { on guest dig +time=2 +tries=1 +short @10.10.20.1 dnssec.works; }
+has "guests get names from fw (28)" '203.0.113.9' names
+prove guest internet 203.0.113.9 443 open
+prove guest internet 203.0.113.9 25 filtered
+prove guest admin 10.10.10.10 22 filtered
+prove guest "web, rule 5 no longer applies" 10.10.30.10 3000 filtered
+prove guest fw 10.10.20.1 22 filtered
+sed 's/^pass in quick on $guest inet proto { tcp udp }/pass in on $guest inet proto { tcp udp }/' guests.conf | rules "rule 28 without quick"
+is "without quick, guests have no names" "" sh -c "$(declare -f names on); $(declare -p PID); names 2>/dev/null | grep -v '^;'"
+{ block 'option domain-name-servers 10.10.10.1;' setting-up-pf; block 'option domain-name-servers 10.10.10.1;' | sed 's/10\.10\.10\./10.10.20./g'; } | put fw /etc/dhcpd.conf
+fw sh -c 'touch /var/db/dhcpd.leases; rcctl enable dhcpd; rcctl set dhcpd flags vio0 vio1'
+works "dhcpd starts for both networks" fw rcctl start dhcpd
+grep -v '# (29)' guests.conf | rules "without rule 29"
+pflog_new
+offer() { on guest timeout 60 nmap -n --script broadcast-dhcp-discover 2>/dev/null; }
+renew() { on guest timeout 90 nmap -n -Pn -sU -p 67 --script dhcp-discover 10.10.20.1 2>/dev/null; }
+has "dhcpd offers an address although no rule permits it" 'IP Offered: 10.10.20.1[0-9][0-9]' offer
+renew > /dev/null
+has "a packet straight to dhcpd is in the log without rule 29" '10.10.20.10.* > 10.10.20.1.67' pflog
+fw rcctl stop dhcpd > /dev/null
+block 'parent vio1 vnetid 20' | put fw /etc/hostname.vlan20
+has "the file for the VLAN is accepted" 'inet 10.10.20.1 ' fw sh -c 'ifconfig vio1 -inet; chmod 640 /etc/hostname.vlan20; sh /etc/netstart vlan20; ifconfig vlan20'
+has "it carries the number 20" 'vnetid 20 parent vio1|encap: vnetid 20' fw ifconfig vlan20
+fw sh -c 'ifconfig vlan20 destroy; ifconfig vio1 inet 10.10.20.1/24'
+
+echo "--- The line"
+block 'pppoedev vio3' | sed '/^!/d' | put fw /etc/hostname.pppoe0
+has "the file for PPPoE is accepted" 'dev: vio3' fw sh -c 'chmod 640 /etc/hostname.pppoe0; sh /etc/netstart pppoe0; ifconfig pppoe0'
+{ lab_rules; block 'match on pppoe0 scrub'; } | rules "the rule for the packet size"
+fw ifconfig pppoe0 destroy
 
 echo "--- Single examples"
 for text in 'rdr-to $web' 'table <private> const'; do

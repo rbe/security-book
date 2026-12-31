@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapter @permission. You need a computer on which Proxmox VE is already running, and access to its command line. Chapter @network-and-command-line explains addresses, networks and ports.
 
-> **Tested with:** The commands were run with Proxmox VE 9.3, OpenBSD 8.0 and Debian 13, but in virtual machines and not on a server of our own. The workplace with a browser was tried without Proxmox, with Debian 13, 2 GB of memory and the firewall from chapter @setting-up-pf in front of it. OpenBSD and Debian were installed next to Proxmox and then taken over, and the separation was measured with stand-in devices on the bridges. How to operate the web interface was not checked.
+> **Tested with:** The commands were run with Proxmox VE 9.3, OpenBSD 8.0 and Debian 13, but in virtual machines and not on a server of our own. The workplace with a browser was tried without Proxmox, with Debian 13, 2 GB of memory and the firewall from chapter @setting-up-pf in front of it. OpenBSD and Debian were installed next to Proxmox and then taken over, and the separation was measured with stand-in devices on the bridges. The package list of the template was installed in a Debian 13 container, not on Proxmox. How to operate the web interface was not checked.
 
 ## Just quickly over lunch
 
@@ -33,7 +33,7 @@ Our lab is a small copy of the planning office. It has three networks and four m
 
 The DMZ is a network of its own for services that are meant to be reachable from outside. Chapter @planning-firewalls explains why you separate it.
 
-**What hardware you need:** For these four machines, about 8 GB of free memory and 80 GB of disk space are a useful guide. From chapter @monitoring on, a collection point for logs and a workplace with a browser are added. Plan another 4 GB of memory for them. A retired office computer with 16 GB is enough to begin with.
+**What hardware you need:** For these four machines, about 8 GB of free memory and 80 GB of disk space are a useful guide. Later chapters add more. A retired office computer with 16 GB is enough if you switch off what you do not need at the moment. Section [All machines of the lab](#all-machines-of-the-lab) lists them all.
 
 **What does not fit into the virtual lab:** macOS runs on a real Mac, and the Wi-Fi from chapter @wifi needs real radio hardware. You can add a Windows machine for chapter @host-firewalls, but it is not necessary.
 
@@ -189,21 +189,37 @@ During the installation, choose only "SSH server" and "standard system utilities
 # apt update && apt full-upgrade
 # apt install nmap ndiff tcpdump tshark podman curl netcat-openbsd openssl \
     gnupg signify-openbsd git wireguard-tools rsync rsyslog \
-    sudo lynis nginx
-# systemctl disable --now nginx
+    sudo lynis nginx samba smbclient shellcheck conntrack \
+    unattended-upgrades debsecan ipset suricata apache2-utils \
+    restic jq bind9-dnsutils
+# systemctl disable --now nginx smbd nmbd winbind samba-ad-dc suricata exim4
 ```
 
-These are more programs than you need in this chapter. Later, the lab machines have no internet, so everything that later chapters use on them goes into the template. Debian starts the web server nginx right after the installation. The last line switches it off until you need it.
+These are more programs than you need in this chapter. Later, the lab machines have no internet, so everything that later chapters use on them goes into the template. Debian starts many services right after the installation. The last line switches them off until you need them: the web server, the file sharing of Samba, the intrusion detection Suricata and a mail program that comes along.
+
+If you built your lab with an older edition of this book, compare your list with this one now and add what is missing before you copy the machines.
 
 You answer the question whether normal users may also capture packets with "No".
 
-Download the practice application OWASP Juice Shop now, while the template has internet. This command runs as a **normal user**, not as `root`:
+Download two container images now, while the template has internet: the practice application OWASP Juice Shop, and the scanner ZAP for chapter @owasp. These commands run as a **normal user**, not as `root`:
 
 ```console {on="Debian 13, Podman"}
-$ podman pull docker.io/bkimminich/juice-shop
+$ podman pull docker.io/bkimminich/juice-shop:v20.5.0
+$ podman pull ghcr.io/zaproxy/zaproxy:stable
 ```
 
+The version after the colon matters. Without it, you get a different application every few months, and the exercises no longer fit.
+
 Podman can run containers without administrator rights. If somebody breaks out of the container, they then have only the rights of this user. Use this option whenever nothing speaks against it.
+
+Last, fetch the code of this book. It is the only way by which files get into the lab:
+
+```console {on="Debian 13"}
+# git clone https://github.com/rbe/security-book-examples \
+    /opt/security-book-examples
+```
+
+Every chapter has a folder there, with one folder per machine below it. `setting-up-pf/fw/etc/pf.conf`, for example, is the file `/etc/pf.conf` on `fw`. `fw` is not a copy of the template. You bring its files over from `admin` with `scp`. Everything that is not in the folder, you type.
 
 Shut down the template and create three full copies that go straight into the lab:
 
@@ -246,13 +262,13 @@ Change the old name in `/etc/hosts` as well.
 Sign in to `web` as a normal user and start the container:
 
 ```console {on="web, Debian 13, Podman"}
-$ podman run -d --name juice -p 10.10.30.10:3000:3000 docker.io/bkimminich/juice-shop
+$ podman run -d --name juice -p 10.10.30.10:3000:3000 docker.io/bkimminich/juice-shop:v20.5.0
 $ podman ps
 ```
 
 Check on the same machine whether the application answers:
 
-```console {on="admin, Debian 13"}
+```console {on="web, Debian 13"}
 $ curl -sI http://10.10.30.10:3000 | head -1
 HTTP/1.1 200 OK
 ```
@@ -305,6 +321,30 @@ You change the address, name and SSH keys as in step 4. Operate the machine thro
 
 From now on, include `212` in the loops for snapshots and for the check in section @proving-the-separation.
 
+### All machines of the lab
+
+You do not build these machines now. Every chapter says when its turn has come. The table is for planning the memory, and for finding out later which machine may be switched off:
+
+| ID | Name | Bridge and address | Memory | Added by | Switch it off |
+|---|---|---|---|---|---|
+| 201 | `fw` | all lab bridges, `.1` | 1 GB | this chapter | never during an exercise |
+| 211 | `admin` | `vmbr10`, `10.10.10.10` | 2 GB | this chapter | never during an exercise |
+| 221 | `guest` | `vmbr20`, `10.10.20.10` | 2 GB | this chapter | when a chapter does not test from there |
+| 231 | `web` | `vmbr30`, `10.10.30.10` | 2 GB | this chapter | never during an exercise |
+| 212 | `office` | `vmbr10`, `10.10.10.30` | 2 GB | @central-login | when no browser is needed |
+| 213 | `vault` | `vmbr10`, `10.10.10.40` | 2 GB | @server-backup | after the chapter, on again for @monitoring |
+| 214 | `offsite` | `vmbr10`, `10.10.10.41` | 2 GB | @server-backup | after the chapter |
+| 215 | `accounts` | `vmbr10`, `10.10.10.5` | 2 GB | @central-login | after the chapter, on again for the alarm in chapter @monitoring |
+| 216 | `loghost` | `vmbr50`, `10.10.50.20` | 2 GB | @monitoring | when no logs are needed |
+| 217 | `cluster` | `vmbr60`, `10.10.60.10` | 4 GB | @kubernetes | after the chapter |
+| 232 | `proxy` | `vmbr30`, `10.10.30.20` | 4 GB | @web-proxy | after the chapter |
+| 240 | `rental` | `vmbr0`, by DHCP | 2 GB | @rented-servers | delete it after the exercise |
+| 241 to 245 | five zones of the university | `vmbr40`, `10.20.0.0/16` | 2 GB each | @university-network | after the chapter |
+| your choice | a copy of `fw` | like `fw` | 1 GB | @university-network, Part E | after the exercise |
+| your choice | Greenbone | first `vmbr0`, then the lab | 4 GB | @vulnerabilities, optional | after the chapter |
+
+A copy has the 2 GB of the template unless a chapter changes it. All of them together would need 42 GB. You never need them together. The most that one chapter uses at the same time is about 13 GB: the four from this chapter with `loghost`, `office` and `vault`, or with `proxy` and `office`. For the university, switch off everything except `fw`, then 12 GB are enough. With 16 GB in the computer, that leaves a little for Proxmox itself. Every copy may grow to the 20 GB of its disk.
+
 ## Proving the separation
 
 Chapter @risks said: a measure without proof is a hope. Now is the time to take that seriously. The claim is: "The lab does not reach my real network."
@@ -344,9 +384,9 @@ The separation lasts only as long as you do not undo it yourself. These five rul
 
 1. No machine with a vulnerable application ever goes on `vmbr0`. If you need updates, reset it to "clean" and install the updates in the template.
 2. No real data and no real passwords in the lab, not even "just for a quick test".
-3. No shared folders and no shared clipboard between lab and workplace.
+3. No shared folders and no shared clipboard between lab and workplace. Files come in only with the template, in `/opt/security-book-examples`.
 4. A snapshot before every exercise. If something went wrong, or if you damaged something on purpose, you go back to it. What later chapters need, such as the ruleset from chapter @setting-up-pf, you keep and record with a new snapshot.
-5. Attack exercises only against the addresses `10.10.10.0/24`, `10.10.20.0/24` and `10.10.30.0/24`. More lab areas are added later: `10.10.40.0/24` and `10.10.41.0/24` for the VPN (chapter @vpn), `10.10.50.0/24` for the logs (chapter @monitoring), `10.10.60.0/24` for the cluster (chapter @kubernetes) and `10.20.0.0/16` for the university network (chapter @university-network). Look at the address a second time before you press Enter.
+5. Attack exercises only against the addresses `10.10.10.0/24`, `10.10.20.0/24` and `10.10.30.0/24`. More lab areas are added later: `10.10.40.0/24` to `10.10.42.0/24` for the VPN (chapter @vpn), `10.10.50.0/24` for the logs (chapter @monitoring), `10.10.60.0/24` for the cluster (chapter @kubernetes) and `10.20.0.0/16` for the university network (chapter @university-network). Look at the address a second time before you press Enter.
 
 ## Exercise: Your lab
 

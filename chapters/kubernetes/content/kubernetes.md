@@ -67,7 +67,13 @@ Soon, services that are open on purpose will be running on the cluster. So it ge
 
 ### Step 2: Download while there is internet
 
-Sign in to `cluster` as `root`. Download K3s, the archive with its own containers and the checksums, and compare them. The current versions are on the page with the releases of K3s [2]:
+Sign in to `cluster` as `root`. First install `ipset`. K3s enforces its network rules with this program, and it says almost nothing if it is missing (section @who-may-reach-whom). The template already has it, then `apt` changes nothing:
+
+```console {on="cluster, Debian 13"}
+# apt update && apt install ipset
+```
+
+Now download K3s, the archive with its own containers and the checksums, and compare them. The current versions are on the page with the releases of K3s [2]:
 
 ```console {on="cluster, Debian 13, K3s"}
 # mkdir k3s && cd k3s
@@ -322,7 +328,14 @@ This is exactly what happened to us while writing this chapter. Both services we
 level=warning msg="Skipping network policy controller start, ipset unavailable: ipset utility not found"
 ```
 
-So believe only the measurement, with a counter-check: `webshop` must fail, and `accounting` must succeed.
+If `webshop` still gets its 200 after the rules, look for this line and test whether the program is there:
+
+```console {on="cluster, Debian 13, K3s"}
+# journalctl -u k3s | grep -i ipset
+# ipset --version
+```
+
+If it is missing, shut the machine down, put it back on `vmbr0`, install `ipset`, move it to `vmbr60` again and start it. The rules are still stored, and K3s enforces them after the start. But believe only the measurement, with a counter-check: `webshop` must fail, and `accounting` must succeed.
 
 Two more limits: the rules do not log what they block [3]. And they apply to pods. The node itself is still protected by its host firewall (chapter @hardening-servers).
 
@@ -586,7 +599,7 @@ Kubernetes, cluster, pod, network policy, service mesh, service account, pod sec
 
 ### What comes next
 
-A cluster restarts crashed services by itself. Whoever has no computers of their own for it rents some. Chapter @rented-servers shows what matters then.
+The four borders surround a service. Whether the service itself hands a stranger the wrong invoice, none of them can see. Chapter @owasp looks inside the application.
 
 ## Sources {-}
 

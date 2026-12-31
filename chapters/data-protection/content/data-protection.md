@@ -1,10 +1,10 @@
 # Data Protection in the Office
 
-**Learning goal:** After this chapter you can say for a system in your network which personal data it processes, fill in the record for it, set a deletion deadline and prove that it is kept. You recognize when a project needs a more thorough check.
+**Learning goal:** After this chapter you can say for a system in your network which personal data it processes, fill in the record for it, inform the people concerned, set a deletion deadline and prove that it is kept. You recognize when a project needs a more thorough check.
 
 **Prerequisites:** Chapters @risks and @permission. For the exercise you need only something to write with.
 
-> **Tested with:** This chapter describes the legal situation in Germany as of December 2026 from the point of view of technology. The statements were compared with the legal texts and the publications of the supervisory authorities, but no lawyer has reviewed them. The chapter does not replace legal advice. In your organization, the data protection officer is the right person to ask, if there is one.
+> **Tested with:** This chapter describes the legal situation in Germany as of December 2026 from the point of view of technology. The statements were compared with the legal texts and the publications of the supervisory authorities, but no lawyer has reviewed them, nor the information sheet. The chapter does not replace legal advice. In your organization, the data protection officer is the right person to ask, if there is one.
 
 > **Outside Germany:** The General Data Protection Regulation (GDPR) is law in the whole European Union, and also in Iceland, Liechtenstein and Norway. So most of this chapter holds there too. What the chapter calls the BDSG, state law, HGB or AO is German. For each of these, look up the national data protection act of your country and its retention periods for business records. If you work outside the EU but offer your services to people there, the GDPR applies to you as well (Art. 3).
 
@@ -45,7 +45,7 @@ Jonas's case shows how far apart the two guiding questions are. From the point o
 
 ### Seven goals instead of three
 
-You know confidentiality, integrity and availability from chapter @risks. Data protection takes them over and adds four more. The **Standard Data Protection Model** (SDM, Standard-Datenschutzmodell) of the German supervisory authorities names all seven **protection goals** [1]. For everyday life in the office, they serve well as a list of questions. How to work with them in a larger project is shown in section @from-duty-to-measure-with-the-sdm:
+You know confidentiality, integrity and availability from chapter @risks. Data protection takes them over and adds four more. The **Standard Data Protection Model** (SDM, Standard-Datenschutzmodell) of the German supervisory authorities names all seven **protection goals** [1]. For everyday life in the office, they serve well as a list of questions. Section @from-duty-to-measure-with-the-sdm works with them in a larger project:
 
 | Protection goal | Question | For the collection point |
 |---|---|---|
@@ -110,11 +110,9 @@ With **anonymization**, nobody can restore the link with reasonable effort. Then
 | Name removed, but department, age and working hours left in | often still identifiable. In an office with twelve people, that is enough |
 | Only totals: "412 blocked requests on Tuesday" | anonymous, as long as the group is large enough |
 
-### Specially protected: Art. 9 and Art. 10
+### Specially protected: Art. 9
 
-Two kinds of data are so sensitive that the usual permission is not enough.
-
-**Special categories of personal data** are listed in Art. 9 GDPR: racial and ethnic origin, political opinions, religion and philosophical beliefs, trade union membership, health, sex life and sexual orientation, genetic data, and biometric data that uniquely identifies somebody. Processing them is forbidden, unless one of the ten exceptions in paragraph 2 applies [5]. You are most likely to meet three of them:
+Some data is so sensitive that the usual permission is not enough. These **special categories of personal data** are listed in Art. 9 GDPR: racial and ethnic origin, political opinions, religion and philosophical beliefs, trade union membership, health, sex life and sexual orientation, genetic data, and biometric data that uniquely identifies somebody. Processing them is forbidden, unless one of the ten exceptions in paragraph 2 applies [5]. You are most likely to meet three of them:
 
 - The person has given *explicit* consent.
 - It is necessary to exercise rights or fulfill duties under employment or social law, and a law or a collective agreement allows it. Example: sick notes.
@@ -124,7 +122,7 @@ An exception does not replace the legal basis under Art. 6. You need both [6]. A
 
 This also concerns systems that nobody built for the purpose. It is enough that the information can be worked out by thinking about it. In 2024, the European Court of Justice classified even the order of a medicine that needs no prescription but is sold only in pharmacies as health data [7]. Jonas's log with the addresses of hospital sites and counseling centers was dangerously close to that.
 
-**Data about criminal offenses** is covered by Art. 10. Information about convictions and offenses may be processed only under the control of an official authority, or when a law allows it and protects the people concerned [5]. Here too, a legitimate interest alone is not enough. In IT you meet this in two places: with the criminal record certificate in an application, and with the file on an incident in which a colleague appears as a suspect. The wording does not say whether a mere suspicion already falls under Art. 10. Treat the file as if it did. Section 26(1) BDSG gives a good standard for investigations against employees, even though it is disputed whether it still applies (see below): documented indications and a weighing of interests [3].
+**Data about criminal offenses,** such as a criminal record certificate or the file on an incident with a suspect, has a rule of its own in Art. 10. A legitimate interest alone is not enough there either [5]. Do not start such a file without advice.
 
 For your work, this means:
 
@@ -132,7 +130,7 @@ For your work, this means:
 |---|---|
 | Protection requirement | As a rule high for the people concerned |
 | Record | Under current law always needed, regardless of size (Art. 30(5)) |
-| Impact assessment | Mandatory for processing *on a large scale*, see section @the-data-protection-impact-assessment |
+| Impact assessment | A thorough check beforehand, mandatory for processing *on a large scale* |
 | Measures | For Art. 9, Section 22(2) BDSG names examples: restrict access, trace entries and changes, pseudonymize, encrypt, train those involved, check that it works [3] |
 | Best measure | Do not collect it in the first place |
 
@@ -163,7 +161,7 @@ Every processing needs one of the reasons in Art. 6 GDPR. For technology in a co
 - **Legitimate interest:** You weigh your interest against that of the people concerned and write down the result. In recital 49, the GDPR explicitly names network and information security as such an interest, as far as the processing is strictly necessary and proportionate for it. Public authorities cannot rely on it for their tasks. They need a task laid down in law.
 - **Consent:** It must be given freely. Between employer and employees, that is rarely the case, so here it mostly does not work.
 
-For employees, the BDSG has Section 26. Since a ruling of the European Court of Justice in 2023 on an almost identical provision from the state of Hesse (C-34/21), it is doubtful whether its first paragraph still applies. The supervisory authority of Hesse advises relying directly on the GDPR, and for measures of IT security on legitimate interest, for example [8]. Where there is a works council, it also has a say in technology that can monitor behavior.
+For employees, the BDSG has Section 26. Since a ruling of the European Court of Justice in 2023 on an almost identical provision from the state of Hesse (C-34/21), it is doubtful whether its first paragraph still applies. The supervisory authority of Hesse advises relying directly on the GDPR, and for measures of IT security on legitimate interest, for example [8]. Where there is a works council, the elected body that represents the employees, it has a say in every technology that can monitor behavior or performance [9]. A log of web access is such a technology, whatever you want it for. So talk to the works council before you switch it on.
 
 ### What are the penalties?
 
@@ -182,33 +180,25 @@ As an administrator, you are none of these four. But often you are the only pers
 
 ### When is a data protection officer mandatory?
 
-Under Section 38 BDSG, private bodies in Germany have to appoint one if, as a rule, at least 20 people are constantly occupied with the automated processing of personal data [9]. Regardless of this number, one is mandatory as soon as any processing needs a data protection impact assessment, the thorough check beforehand that is described in section @the-data-protection-impact-assessment. Public authorities and state universities always need one (Art. 37 GDPR).
+Under Section 38 BDSG, private bodies in Germany have to appoint one if, as a rule, at least 20 people are constantly occupied with the automated processing of personal data [10]. Regardless of this number, one is mandatory as soon as any processing needs a data protection impact assessment, a thorough check beforehand. Public authorities and state universities always need one (Art. 37 GDPR).
 
-> **Tested with:** The German government wants to delete Section 38 BDSG. The cabinet approved the bill on December 9, 2026, and the earlier draft of the Ministry of the Interior named January 1, 2028 as the date [10]. Parliament has not decided yet, so the duty remains. The duties of the GDPR would still hold afterwards, only in many small companies nobody would be appointed to look after them.
+### Where to look things up
 
-### The Data Protection Conference (DSK)
+The German supervisory authorities coordinate in the **DSK** (Datenschutzkonferenz, the German Data Protection Conference), so that they do not interpret the same rule differently. Its papers are not laws, but whoever follows them knows how their own authority is likely to see the case. For an office, the *short papers* (Kurzpapiere) are the best beginning, a few pages on one topic each, in German: <https://www.datenschutzkonferenz-online.de>.
 
-Germany has one supervisory authority at the federal level and several in the states. So that they do not interpret the same rule differently, they coordinate in the **DSK** (Datenschutzkonferenz, the German Data Protection Conference). Its members are the data protection commissioners of the federation and the states, and the Bavarian State Office for Data Protection Supervision [11].
+### What is about to change
 
-The DSK is not an authority and does not make laws. Its resolutions bind only its members. In practice they carry a lot of weight all the same: whoever follows them knows how their own supervisory authority is likely to see the case. These publications, all in German, help you with your work:
-
-| Publication | What it is good for |
-|---|---|
-| **Short papers** (Kurzpapiere) | One topic on a few pages, no. 5 on the impact assessment |
-| **Guidance** (Orientierungshilfen) | Detailed advice on one field of use |
-| **Resolutions** (Beschlüsse, Entschließungen) | Interpretation of rules, statements on politics |
-| **List of mandatory cases** (Muss-Liste) | Processing that always needs an impact assessment |
-| **Standard Data Protection Model** | A method for deriving technical measures from legal rules, see section @from-duty-to-measure-with-the-sdm |
-
-You find everything at <https://www.datenschutzkonferenz-online.de>.
-
-> **Easy to mix up:** In German, some organizations also use "DSK" as an abbreviation of their *data protection concept* (Datenschutzkonzept). That is an internal document that collects purposes, responsibilities, deletion deadlines and measures. In this book, DSK always means the conference.
+> **Tested with:** Three changes were open in December 2026. Until they are in force, everything in this chapter applies as it stands.
+>
+> - **Data protection officer:** The German government wants to delete Section 38 BDSG. The cabinet approved the bill on December 9, 2026, and an earlier draft named January 1, 2028 as the date [11].
+> - **Record of processing:** On December 11, 2026, the Council of the EU adopted a regulation under which organizations with fewer than 1,000 employees mostly no longer need the record. It applies from the twentieth day after its publication, which was still to come in mid-December [12].
+> - **Reporting a breach:** The EU is negotiating 96 instead of 72 hours, and only for breaches with a high risk. The Commission proposed it [13], the Council supports it in principle [14], Parliament had only a draft report in October 2026 [15].
 
 ## What you have to deliver
 
 ### The record of processing activities
 
-Art. 30 GDPR demands a list of all processing, the **records of processing activities**. There is an exception for organizations with fewer than 250 employees. But it does not apply if the processing is more than occasional [12]. Logs, accounts and salaries run constantly, so almost everybody needs a record. That will change soon: on December 11, 2026, the Council adopted a regulation under which organizations with fewer than 1,000 employees mostly no longer need the record [13]. There, it stays mandatory only for processing that is likely to carry a high risk, and for processing that already requires a data protection officer under the GDPR. The regulation applies from the twentieth day after its publication in the Official Journal of the EU. In mid-December 2026, that was still to come. Check before you rely on the old rule or the new one. The list stays useful even without a duty: without it, you do not know what you have to protect, delete or give information about.
+Art. 30 GDPR demands a list of all processing, the **records of processing activities**. There is an exception for organizations with fewer than 250 employees. But it does not apply if the processing is more than occasional [16]. Logs, accounts and salaries run constantly, so almost everybody needs a record. The law is about to be relaxed here (section @who-is-responsible-for-what). The list stays useful even without a duty: without it, you do not know what you have to protect, delete or give information about.
 
 This is what Jonas's entry could look like after he has planned the collection point again:
 
@@ -224,12 +214,40 @@ This is what Jonas's entry could look like after he has planned the collection p
 | Transfer to third countries | None |
 | Deletion deadline | 90 days, automatic. After an incident, the excerpts concerned are kept separately until it is closed |
 | Measures | Access for two people only, queries are logged, transmission is encrypted |
+| Informed on | January 14: sheet to all employees, notice on the sign-in page of the guest Wi-Fi |
 
 Compare this with section @the-log-that-knew-too-much. The office manager's question now has a short answer: the data is not there for that, and it says so in the record that he has signed himself.
 
+### The information sheet
+
+The third mistake at the beginning was that nobody knew about the log. Art. 13 GDPR demands that you tell people at the moment when you collect their data, and it says what [16]: who you are, what for and on which legal basis, your legitimate interest if you rely on one, who receives the data, whether it leaves the EU, how long it stays, which rights they have, where they can complain, whether they have to provide the data, and whether a machine decides about them. For the security log and the guest Wi-Fi, half a page is enough:
+
+```text
+How we protect our network, and what we record      As of: January 14, 2027
+
+Who:        Planning office, [address, phone, mail]. We have no data
+            protection officer. Please ask the management.
+What:       Security log: time, IP address, device name, name of the other
+            side, allowed or blocked. No contents, no complete web addresses.
+            Guest Wi-Fi: hardware address, access point, time.
+What for:   To detect and clear up attacks and faults. Not to monitor
+            performance or behavior.
+Basis:      Art. 6(1)(f) GDPR. Our interest: a network that works and is safe.
+Who sees it: Jonas and one stand-in. After an incident also experts whom we
+            hire, and authorities. Nothing goes to countries outside the EU.
+How long:   Security log 90 days, guest Wi-Fi 7 days, then deleted by itself.
+Your rights: access, rectification, erasure, restriction, and objection for
+            reasons from your own situation. Write to the management.
+            Complaints: data protection commissioner of [state].
+Must I?     No law or contract demands it. But no device can use the network
+            without these entries. No machine decides about you.
+```
+
+Employees get it on their first day, and everybody gets it again when something changes. For guests, a link on the sign-in page or a sheet beside the Wi-Fi password is enough. Write the date into the record. A sheet that nobody can prove to have handed out does not count for much.
+
 ### Technical and organizational measures
 
-Art. 32 GDPR demands security that is appropriate to the risk *for the people concerned*. As examples it names pseudonymization, encryption, resilient systems, quick recovery and regular checks that the measures work [12]. In German offices they are called **TOM**, short for **technical and organizational measures**. The rest of this book gives them to you. The rule matrix, the proof of the restore and the quarterly scan belong to the documents about them.
+Art. 32 GDPR demands security that is appropriate to the risk *for the people concerned*. As examples it names pseudonymization, encryption, resilient systems, quick recovery and regular checks that the measures work [16]. In German offices they are called **TOM**, short for **technical and organizational measures**. The rest of this book gives them to you. The rule matrix, the proof of the restore and the quarterly scan belong to the documents about them.
 
 Here you find the most important ones:
 
@@ -239,7 +257,7 @@ Here you find the most important ones:
 | Encrypted transmission | @tls-how-does-the-browser-know-who-it-is-talking-to, @ssh-remote-access-with-a-key and chapter @vpn |
 | Encrypted storage | @gpg-protecting-files-and-email, @the-seven-steps and @setting-up-the-backup |
 | Pseudonymize, anonymize | @the-rules-gdpr-bdsg-and-state-law |
-| Delete | below and @what-to-protect-the-security-objectives |
+| Delete | below and @when-devices-leave |
 | Limit logs | @two-views-of-the-same-data and @what-is-worth-recording |
 
 ### Who may do what? The authorization concept
@@ -256,7 +274,7 @@ An **authorization concept** answers two questions for every set of data: which 
 
 The column on sick notes shows the difference from pure IT security. The project managers are trustworthy and signed in. All the same, it concerns them only *that* somebody is away, and not why.
 
-Three dates keep the concept alive: give a role to somebody who joins, *take away* the old one from somebody who moves, and once a year compare the list with the actual rights. If the middle one is left out, the trainee who has passed through all departments may do more than the boss in the end.
+Three dates keep the concept alive: give a role to somebody who joins, *take away* the old one from somebody who moves (section @joining-moving-leaving), and once a year compare the list with the actual rights. If the middle one is left out, the trainee who has passed through all departments may do more than the boss in the end.
 
 ### Encryption: on the road and on the shelf
 
@@ -290,13 +308,13 @@ So when you introduce new software, ask *beforehand* what it records out of the 
 
 ### Contracts with service providers
 
-If somebody processes data for you, you need a contract between you for this **processing on behalf of a controller**, a *data processing agreement*. In Germany it is called an AV contract (Auftragsverarbeitung). Remote maintenance is covered too if the service provider can see personal data in the process. Among other things, the contract deals with instructions, confidentiality, subcontractors, audit rights and deletion at the end [12]. What else to ask a service provider, and how to say goodbye to one, is in chapter @visitors-and-providers. With cloud services, the audit report under C5, the BSI's catalog for cloud services, supplements the contract. It does not replace it. How to read it, and what else to ask before you buy, also about transfers to the United States, is in section @buying-in-and-moving-out-again.
+If somebody processes data for you, you need a contract between you for this **processing on behalf of a controller**, a *data processing agreement*. In Germany it is called an AV contract (Auftragsverarbeitung). Remote maintenance is covered too if the service provider can see personal data in the process. Among other things, the contract deals with instructions, confidentiality, subcontractors, audit rights and deletion at the end [16]. What else to ask a service provider, and how to say goodbye to one, is in chapter @visitors-and-providers. With cloud services, the audit report under C5, the BSI's catalog for cloud services, supplements the contract. It does not replace it. How to read it, and what else to ask before you buy, also about transfers to the United States, is in section @buying-in-and-moving-out-again.
 
 ### AI services in the office
 
 A colleague has a chat service reword a letter to a client who is building a house. To do that, she copies the whole correspondence into it, with the name, address and the payment difficulties in May. She uses her private account, because there is none for work. In terms of data protection, the office has just transferred customer data to a provider with whom it has no contract.
 
-A ban does not help much as long as the service is useful and runs on every phone. The DSK describes exactly this situation: without clear rules, people use AI on their own initiative and without control [14]. Four decisions follow from its recommendations:
+A ban does not help much as long as the service is useful and runs on every phone. The DSK describes exactly this situation: without clear rules, people use AI on their own initiative and without control [17]. Four decisions follow from its recommendations:
 
 | Question | Recommendation |
 |---|---|
@@ -327,15 +345,15 @@ Mistakes:  Entered something wrong? Report it at once, no trouble.
 
 If an assistant reads your mailboxes or folders, there is one more technical question: it sees what the account it runs under sees. Until now, a generous right to read hardly mattered, because nobody searches through all the folders. The assistant does it in seconds. So clean up the rights first (section @shared-drives-one-project-not-all). If it can also act, for example send mails, it is an agent, and chapter @ai-agents is about that.
 
-If an AI ranks people, such as job applicants, this half page is not enough. Then you check the impact assessment in section @the-data-protection-impact-assessment, and Art. 22 GDPR, which limits automated decisions about individuals.
+If an AI ranks people, such as job applicants, this half page is not enough. Then read [on below](#when-that-is-not-enough), and Art. 22 GDPR, which limits automated decisions about individuals.
 
-The AI Act of the EU also concerns small companies. Whoever uses AI systems professionally has to take measures that support building up AI literacy among the staff. Since the amendment of July 2026, they no longer have to guarantee a certain level for anybody [15]. An hour with real examples from the office and a list of participants are a good start.
+The AI Act of the EU also concerns small companies. Whoever uses AI systems professionally has to take measures that support building up AI literacy among the staff. Since the amendment of July 2026, they no longer have to guarantee a certain level for anybody [18]. An hour with real examples from the office and a list of participants are a good start.
 
 ### The deletion concept
 
-"We delete what we no longer need" is a good intention. A **deletion concept** names a period for every kind of data, an event with which it begins, and a way in which the data is deleted. The standard DIN EN ISO/IEC 27555 gives guidance on this. In 2025 it replaced DIN 66398, which was well known in Germany [16].
+"We delete what we no longer need" is a good intention. A **deletion concept** names a period for every kind of data, an event with which it begins, and a way in which the data is deleted. The standard DIN EN ISO/IEC 27555 gives guidance on this. In 2025 it replaced DIN 66398, which was well known in Germany [19].
 
-Two forces pull at the period. Data protection says: delete as soon as the purpose is gone. German commercial and tax law say: keep it, for at least this long [17]:
+Two forces pull at the period. Data protection says: delete as soon as the purpose is gone. German commercial and tax law say: keep it, for at least this long [20]:
 
 | Documents | Period | Basis |
 |---|---|---|
@@ -353,15 +371,18 @@ The duty to keep something applies only to the document named, and not to everyt
 | Documents of rejected applicants | Rejection received | 6 months | delete |
 | Customer account | End of the last job | 3 years | delete, invoices stay |
 | Invoices | End of the calendar year | 8 years | delete, after asking accounting |
-| Backups | Creation | 90 days | overwrite |
+| Business mail, also of somebody who has left | End of the calendar year | 6 years, in the archive | delete |
+| Backups | Creation | 90 days, one version per month for a year | overwrite |
 
-Only the period for the invoices is in the law like this. The office has chosen the others itself and has to give reasons for them. With the applications, it goes like this: whoever feels discriminated against has two months from receiving the rejection to make the claim in writing, and three months after that to sue [18]. A collective agreement can change the first period. With a little air, that makes six.
+Only the periods for the invoices and the business mail are in the law like this. The office has chosen the others itself and has to give reasons for them. With the applications, it goes like this: whoever feels discriminated against has two months from receiving the rejection to make the claim in writing, and three months after that to sue [21]. A collective agreement can change the first period. With a little air, that makes six.
 
-What is no longer needed from day to day but still has to be kept is *locked*: it moves to an archive that only accounting can open. It disappears from the customer system.
+**Backup and archive are two things.** A backup brings back what was lost by mistake, and it forgets on purpose. An archive keeps what has to stay, and nothing else. What is no longer needed from day to day but still has to be kept is *locked*: it moves to an archive that only accounting and the management can open, and disappears from the customer system. That includes the business mail of somebody who leaves, *before* the account is deleted (section @the-last-day-one-list).
+
+**Why does the backup of the office reach back a year?** Because many losses are noticed late. A folder that somebody deletes in March may be missed only in November. The price is that deleted data stays in the monthly versions for up to a year longer. So the office writes this period into the record, uses old versions only for a restore, and leaves the security logs out of this backup, because their 90 days would otherwise not be true.
 
 Instead of deleting, you may also anonymize, if it really is anonymous. Three years of fault reports then become a set of statistics without names.
 
-**A deadline in a document deletes nothing.** Set the deletion up as a program and check it like any other measure: once a quarter, look for the oldest entry. If it is older than allowed, you have a finding. Also think of the copies: backups, excerpts on your own computer, printouts. Keep a list of the identifiers that were deleted, so that a restore does not bring them back to life. For disks that are taken out of service, the protection classes from section @what-to-protect-the-security-objectives help.
+**A deadline in a document deletes nothing.** Set the deletion up as a program and check it like any other measure: once a quarter, look for the oldest entry. If it is older than allowed, you have a finding. Also think of the copies: backups, excerpts on your own computer, printouts. Keep a list of the identifiers that were deleted, so that a restore does not bring them back to life. How disks and devices leave the office without their data is in section @when-devices-leave.
 
 ### Rights of the people concerned
 
@@ -391,20 +412,22 @@ Play this through once with your own name. On the day of the first real request 
 
 ### When something happens
 
-A personal data breach has to be reported within 72 hours, unless it is unlikely to result in a risk for the people concerned. What to do then is in chapter @emergency.
-
-> **Tested with:** Under the name *Digital Omnibus*, the EU is negotiating changes to the GDPR. The Commission wants breaches to be reported only if they are likely to carry a high risk, and within 96 instead of 72 hours [19]. The Council has supported this in principle since October 21, 2026 [20]. In Parliament, there was only a draft report of the committees in October 2026 [21]. So the present law applies.
+A personal data breach has to be reported within 72 hours, unless it is unlikely to result in a risk for the people concerned [16]. What to do then is in chapter @emergency.
 
 ### When that is not enough
 
-The record, the rights and the deadlines are enough for everyday life in an office. Some projects reach deeper into the lives of others. For these, Art. 35 GDPR demands a data protection impact assessment *before* they start [12]. Stop if one of these is true:
+The record, the rights and the deadlines are enough for everyday life in an office. Some projects reach deeper into the lives of others. For these, Art. 35 GDPR demands a data protection impact assessment *before* they start [16]. Stop if one of these is true:
 
 - The technology observes people regularly, for example with cameras, by locating them or by recording what they do on the internet.
 - Health data or other sensitive information under Art. 9 is processed to a larger extent.
 - A program rates or sorts people.
 - Data from different sources is brought together about the same people.
 
-These four signs are our own short version and do not decide anything yet. They only tell you when you have to read on: the complete check is in section @the-data-protection-impact-assessment. If none of them is true, write that down too, with the reason and the date.
+These four signs are our own short version and do not decide anything yet. What to do with the result:
+
+- **None is true:** Write that down, with the reason and the date. You are done.
+- **One is true or you are not sure:** The project waits. Ask your data protection officer or the supervisory authority of your state whether an assessment is needed, and write down the answer. Many projects also become harmless if you leave out a field or shorten the period.
+- **It is needed:** Section @the-data-protection-impact-assessment in part @part-3 shows how it is done.
 
 ## Exercise: Your first record
 
@@ -412,13 +435,13 @@ Choose a system from your network that *could* observe people: the Wi-Fi router,
 
 **Step 1: Look (15 minutes).** Find out what the system *really* stores. Do not rely on the manual, look at an entry. For systems that are not yours, you need the permission from chapter @permission for this.
 
-**Step 2: The record (20 minutes).** Fill in the table from section @what-you-have-to-deliver. Then cross out every data field for which you cannot find a sentence in the purpose. Check whether something under Art. 9 can be read from the others.
+**Step 2: The record and the sheet (30 minutes).** Fill in the table from section @what-you-have-to-deliver, and write the information sheet for the people concerned. Then cross out every data field for which you cannot find a sentence in the purpose. Check whether something under Art. 9 can be read from the others.
 
 **Step 3: Two ratings (10 minutes).** Rate the protection requirement of the data once for the organization and once for the people concerned.
 
 **Step 4: Prove the deadline (15 minutes).** Set a deletion deadline and configure it. Write down how old the oldest entry may be after that. Then look for it. As a counter-check, look for an entry from today: if you do not find that one either, you have looked in the wrong place, and the first test proves nothing.
 
-**Step 5: Is that enough? (10 minutes).** Go through the four signs at the end of section @what-you-have-to-deliver and write down the result with the reason and the date.
+**Step 5: Is that enough? (10 minutes).** Go through the four signs at the end of section @what-you-have-to-deliver. For each one, write yes, no or not sure, with half a sentence as a reason. Then write down which of the three results applies, with the date. You need nothing beyond this chapter for it.
 
 <details>
 <summary>Sample solution for the guest Wi-Fi</summary>
@@ -429,7 +452,7 @@ Choose a system from your network that *could* observe people: the Wi-Fi router,
 
 **Deadline:** The oldest entry may be no more than seven days old. In the device, this is right on the day after the change. But in a folder for faults, there is still a list from March that Jonas once copied out. It is deleted, and since then the record includes this folder too.
 
-**Is that enough?** The network records which device was where and when. Jonas could use it to observe guests, but he does not: he only looks into it when there is a fault, and after seven days everything is gone. He looks in section @the-data-protection-impact-assessment all the same and records: no impact assessment, with the reason and the date. A shopping mall that uses the same data to analyze how people move around would come to the opposite conclusion. *Same technology, different purpose.*
+**Is that enough?** The network records which device was where and when. Jonas could use it to observe guests, but he does not: he only looks into it when there is a fault, and after seven days everything is gone. So the first sign gets "no", with this reason, and so do the other three: no health data, no rating, no data from other sources. The result is "none is true", and Jonas writes it down with the date. A shopping mall that uses the same data to analyze how people move around would come to the opposite conclusion. *Same technology, different purpose.*
 
 </details>
 
@@ -437,6 +460,7 @@ Choose a system from your network that *could* observe people: the Wi-Fi router,
 
 - Another person understands the purpose without having to ask.
 - There is a reason for every field that is stored.
+- The people concerned have the information sheet, and the record says since when.
 - A program enforces the deletion deadline, and you have looked at the oldest entry. You have found the entry from today.
 - You have also thought of copies: printouts, mail attachments, folders for faults.
 
@@ -445,10 +469,10 @@ Choose a system from your network that *could* observe people: the Wi-Fi router,
 - IT security protects the organization, data protection protects the people behind the data. Both often use the same measures.
 - Even a perfectly secured system can violate data protection if the purpose is missing or stretched.
 - The GDPR applies directly. In Germany, the BDSG supplements it for private bodies and federal authorities, and state laws do so for universities and state authorities.
-- For special categories (Art. 9) and criminal offenses (Art. 10), a legitimate interest is not enough. Data from which such things can only be inferred can be covered too.
-- Purpose, extent and deletion deadline are settled before anything is collected. The deletion concept also respects the duties to keep documents.
+- For special categories (Art. 9), a legitimate interest is not enough. Data from which such things can only be inferred can be covered too.
+- Purpose, extent and deletion deadline are settled before anything is collected, and the people concerned are told.
+- The deletion concept also respects the duties to keep documents. They go into an archive, a backup is none.
 - The rights of the people concerned can be fulfilled only if the systems can search for, change, delete and output data by person.
-- The DSK is the association of the German supervisory authorities. Its papers are not laws, but they show how the authorities think.
 - If a project observes, rates or links people, you check before it starts whether an impact assessment is needed.
 
 ### Review questions
@@ -456,7 +480,7 @@ Choose a system from your network that *could* observe people: the Wi-Fi router,
 1. A customer database is encrypted, has strict access controls and good backups. Can it still violate data protection?
 2. In the log, you replace all user names with numbers and keep the link between them in the safe. Does the GDPR still apply?
 3. An office with eight people says: "The record is mandatory only from 250 employees." Is that right?
-4. Is a resolution of the DSK binding for your company?
+4. Jonas has the record, the deadline and the approval of the boss for his log. What do the employees still have to get?
 5. A customer demands that you delete all her data, including the invoice of 2025. What do you do?
 6. The deletion deadline of 90 days is in the record and configured in the device. What is still missing?
 
@@ -466,7 +490,7 @@ Choose a system from your network that *could* observe people: the Wi-Fi router,
 1. Yes. Perhaps there is no legal basis, too much data is stored, or nothing is ever deleted. Security is only one of the principles.
 2. Yes. That is pseudonymization. With the list from the safe, the link can be restored.
 3. Under the law of December 2026, no. The exception does not apply if data is processed more than occasionally. Payroll and logs alone run constantly. The relaxation that has already been adopted would largely free the office once it is in force.
-4. No, it binds only the members of the DSK. But it shows how your supervisory authority is likely to judge the case.
+4. The information sheet under Art. 13, at the latest when the log starts: who, what for, which basis, how long, which rights. If there is a works council, it was asked before.
 5. Delete everything for which there is no longer a reason. The invoice stays locked in the archive until the end of 2033, because Section 147 AO demands eight years. Within a month, the customer gets an answer that explains this and points out her right to complain.
 6. The proof. Look for the oldest entry, also in copies and backups, and as a counter-check for one from today.
 
@@ -486,20 +510,20 @@ The framework is in place: you know your risks, your permission and the rights o
 2. Federal Commissioner for Data Protection and Freedom of Information (BfDI): Die Grundlagen des Datenschutzrechts (foundations of data protection law, in German), <https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/GrundlagenDatenschutzrecht.html>; Federal Constitutional Court, judgment of December 15, 1983, 1 BvR 209/83 and others, headnote 1 (in German), <https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/1983/12/rs19831215_1bvr020983.html>
 3. Bundesdatenschutzgesetz (BDSG), §§ 1, 22, 26 and 34 (in German), <https://www.gesetze-im-internet.de/bdsg_2018/>. English translation, as of June 2021: <https://www.gesetze-im-internet.de/englisch_bdsg/>
 4. European Court of Justice, judgment of September 4, 2025, C-413/23 P, paras. 76 to 86, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413>. It concerned the data protection regulation for the institutions of the EU (2018/1725), which uses the same term. On anonymous data: recital 26 GDPR
-5. GDPR, Art. 9, 10, 12, 15 to 21, 25 and 34, official text as in source 12
+5. GDPR, Art. 9, 10, 12, 15 to 21, 25 and 34, official text as in source 16
 6. DSK: Kurzpapier Nr. 17, Besondere Kategorien personenbezogener Daten (short paper on special categories, in German), as of March 27, 2018, <https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_17.pdf>
 7. European Court of Justice, judgment of October 4, 2024, C-21/23 (Lindenapotheke), paras. 83 to 90, <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0021>
 8. Data Protection Commissioner of Hesse: Handreichung zum Beschäftigtendatenschutz nach dem Urteil C-34/21 (employee data after the ruling, in German), May 2023, <https://datenschutz.hessen.de/sites/datenschutz.hessen.de/files/2023-05/handreichung_beschaeftigtendatenschutz_eugh-urteil.pdf>
-9. § 38 BDSG (in German), <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
-10. Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG (in German), as of December 8, 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Federal Government: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026 (results of the cabinet meeting, in German), <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
-11. DSK: Geschäftsordnung (rules of procedure, in German), as of February 2024, <https://www.datenschutzkonferenz-online.de/media/dsk/Geschaeftsordnung_DSK_Stand_Februar-2024.pdf>
-12. GDPR, Chapter IV (Art. 25, 28, 30, 32, 33 and 35), official text: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679>
-13. Council of the EU: regulation "Omnibus IV", PE-CONS 49/26, procedure 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; list of "A" items of December 11, 2026, document 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
-14. DSK: Orientierungshilfe Künstliche Intelligenz und Datenschutz (guidance on AI and data protection, in German), version 1.0, May 6, 2024, sections 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 and 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
-15. Regulation (EU) 2024/1689 (AI Act), Art. 4 as amended by Regulation (EU) 2026/1744 of July 8, 2026, Art. 1 point 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng>
-16. DIN EN ISO/IEC 27555:2025-09, guidelines on personally identifiable information deletion, replaces DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. The text of the standard was not available to us.
-17. § 257 HGB (in German), <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO (in German), <https://www.gesetze-im-internet.de/ao_1977/__147.html>
-18. § 15 Abs. 4 AGG (equal treatment act, in German), <https://www.gesetze-im-internet.de/agg/__15.html>; § 61b ArbGG (labor courts act, in German), <https://www.gesetze-im-internet.de/arbgg/__61b.html>
-19. European Commission: proposal COM(2025) 837, November 19, 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
-20. Council of the EU: negotiating mandate, document 14756/26, October 22, 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, and press release of October 21, 2026
-21. European Parliament: procedure 2025/0360(COD), as of October 27, 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
+9. Section 87(1) no. 6 of the Works Constitution Act (BetrVG), in German, <https://www.gesetze-im-internet.de/betrvg/__87.html>
+10. § 38 BDSG (in German), <https://www.gesetze-im-internet.de/bdsg_2018/__38.html>
+11. Asshoff Legal: Datenschutzbeauftragter abgeschafft? § 38 BDSG (in German), as of December 8, 2026, <https://asshoff.legal/artikel/datenschutzbeauftragter-pflicht-abschaffung-38-bdsg-buerokratieabbau-2026.html>; Federal Government: Ergebnisse der Kabinettssitzung vom 9. Dezember 2026 (results of the cabinet meeting, in German), <https://www.bundesregierung.de/breg-de/aktuelles/bundeskabinett-ergebnisse-2464072>
+12. Council of the EU: regulation "Omnibus IV", PE-CONS 49/26, procedure 2025/0130(COD), <https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf>; list of "A" items of December 11, 2026, document 16927/26, <https://data.consilium.europa.eu/doc/document/ST-16927-2026-INIT/en/pdf>
+13. European Commission: proposal COM(2025) 837, November 19, 2025, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837>
+14. Council of the EU: negotiating mandate, document 14756/26, October 22, 2026, <https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf>, and press release of October 21, 2026
+15. European Parliament: procedure 2025/0360(COD), as of October 27, 2026, <https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)>
+16. GDPR, Art. 13 and Chapter IV (Art. 25, 28, 30, 32, 33 and 35), official text: <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679>
+17. DSK: Orientierungshilfe Künstliche Intelligenz und Datenschutz (guidance on AI and data protection, in German), version 1.0, May 6, 2024, sections 1.7, 1.9, 2.2, 2.4, 2.5, 3.1 and 3.3, <https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf>
+18. Regulation (EU) 2024/1689 (AI Act), Art. 4 as amended by Regulation (EU) 2026/1744 of July 8, 2026, Art. 1 point 5, <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng>
+19. DIN EN ISO/IEC 27555:2025-09, guidelines on personally identifiable information deletion, replaces DIN 66398:2016-05, <https://www.dinmedia.de/en/standard/din-en-iso-iec-27555/390032326>. The text of the standard was not available to us.
+20. § 257 HGB (in German), <https://www.gesetze-im-internet.de/hgb/__257.html>; § 147 AO (in German), <https://www.gesetze-im-internet.de/ao_1977/__147.html>
+21. § 15 Abs. 4 AGG (equal treatment act, in German), <https://www.gesetze-im-internet.de/agg/__15.html>; § 61b ArbGG (labor courts act, in German), <https://www.gesetze-im-internet.de/arbgg/__61b.html>
