@@ -184,7 +184,7 @@ Mind the `--permanent`. Without it, a change applies at once but is gone after a
 
 ### The direct way: nft
 
-Usually it pays to use nftables directly. The whole configuration is in one readable file, `/etc/nftables.conf`:
+Usually it pays to use nftables directly. The whole configuration is in one readable file, `/etc/nftables.conf`. The first chain is the important one:
 
 ```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
 #!/usr/sbin/nft -f
@@ -201,6 +201,11 @@ table inet filter {
     ip saddr 10.10.10.0/24 tcp dport 22 accept
     limit rate 5/minute log prefix "blocked: "
   }
+```
+
+The server passes nothing on for others, so the second chain has no rule at all. What the server sends itself is permitted:
+
+```text {on="Debian 13, nftables" file="/etc/nftables.conf"}
   chain forward {
     type filter hook forward priority 0; policy drop;
   }

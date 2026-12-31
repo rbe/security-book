@@ -128,7 +128,7 @@ The node must show `Ready` and the pod `coredns` the state `Running`. Take a sna
 
 ### Step 4: Three services
 
-The file `services.yaml` describes the namespace `services` with three pods and the service `pdf`:
+The file `services.yaml` describes the namespace `services` with three pods and the service `pdf`. It begins with the namespace and the first pod:
 
 ```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 apiVersion: v1
@@ -146,6 +146,11 @@ spec:
   containers:
   - name: web
     image: docker.io/nginxinc/nginx-unprivileged:alpine
+```
+
+The line `---` separates the objects. The service gives the pod a fixed name in the cluster. It finds the pod by its label `app: pdf`:
+
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 ---
 apiVersion: v1
 kind: Service
@@ -156,6 +161,11 @@ spec:
   selector: {app: pdf}
   ports:
   - {port: 80, targetPort: 8080}
+```
+
+Accounting is a second pod with the same image. We need it only as a caller:
+
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 ---
 apiVersion: v1
 kind: Pod
@@ -167,6 +177,11 @@ spec:
   containers:
   - name: web
     image: docker.io/nginxinc/nginx-unprivileged:alpine
+```
+
+The third pod differs only in its name and its label:
+
+```yaml {on="cluster, Debian 13, K3s" file="services.yaml"}
 ---
 apiVersion: v1
 kind: Pod
@@ -198,7 +213,7 @@ Kubernetes promises that every pod reaches every other one directly. That is int
 200
 ```
 
-A **NetworkPolicy** is the firewall rule of the cluster. It names no addresses, because they change all the time, but the tags of the pods, their labels. You know the way of thinking from chapter @planning-firewalls: first block everything, then permit things one by one. The file `rules.yaml`:
+A **NetworkPolicy** is the firewall rule of the cluster. It names no addresses, because they change all the time, but the tags of the pods, their labels. You know the way of thinking from chapter @planning-firewalls: first block everything, then permit things one by one. The file `rules.yaml` begins with the block:
 
 ```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 apiVersion: networking.k8s.io/v1
@@ -209,6 +224,11 @@ metadata:
 spec:
   podSelector: {}
   policyTypes: [Ingress, Egress]
+```
+
+`podSelector: {}` means all pods in the namespace. `deny-all` permits nothing and therefore blocks both directions, incoming (Ingress) and outgoing (Egress). The next rule permits asking for names again, for all pods:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -218,6 +238,11 @@ metadata:
 spec:
   podSelector: {}
   policyTypes: [Egress]
+```
+
+The destination is the name service of the cluster, in the namespace `kube-system`:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
   egress:
   - to:
     - namespaceSelector:
@@ -227,6 +252,11 @@ spec:
     ports:
     - {protocol: UDP, port: 53}
     - {protocol: TCP, port: 53}
+```
+
+You always need `resolve-names`. Without it, no pod finds a name anymore, and everything looks broken. Now the permitted way, first at the receiver:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -243,6 +273,11 @@ spec:
         matchLabels: {app: accounting}
     ports:
     - {protocol: TCP, port: 8080}
+```
+
+And once more at the sender:
+
+```yaml {on="cluster, Debian 13, K3s" file="rules.yaml"}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -261,11 +296,9 @@ spec:
     - {protocol: TCP, port: 8080}
 ```
 
-This is how you read them:
+Three things apply to all of them:
 
-- `podSelector: {}` means all pods in the namespace. `deny-all` permits nothing and therefore blocks both directions, incoming (Ingress) and outgoing (Egress).
 - Several rules add up. There are only permissions and no order, unlike with pf.
-- You always need `resolve-names`. Without it, no pod finds a name anymore, and everything looks broken.
 - The permitted way is written down twice, once for the receiver and once for the sender. If one half is missing, it stays closed.
 - The port is that of the container (8080) and not that of the service (80).
 
@@ -310,6 +343,11 @@ metadata:
 spec:
   mtls:
     mode: STRICT
+```
+
+`STRICT` refuses every connection without a certificate. The second object says who may call the PDF service:
+
+```yaml {on="Kubernetes, Istio" file="mesh.yaml"}
 ---
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
@@ -399,6 +437,11 @@ spec:
   securityContext:
     runAsNonRoot: true
     seccompProfile: {type: RuntimeDefault}
+```
+
+These settings apply to the whole pod. The others belong to the container:
+
+```yaml {on="cluster, Debian 13, K3s" file="pdf-strict.yaml"}
   containers:
   - name: web
     image: docker.io/nginxinc/nginx-unprivileged:alpine

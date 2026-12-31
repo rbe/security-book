@@ -48,6 +48,8 @@ Create it from the template and download everything while it is still connected 
 # qm start 232
 ```
 
+On the new machine:
+
 ```console {on="proxy, Debian 13"}
 proxy# apt update
 proxy# apt install apache2-utils clamav-daemon clamdscan \
@@ -141,7 +143,11 @@ server {
     auth_request /oauth2/auth;
     auth_request_set $user $upstream_http_x_auth_request_email;
     error_page 401 = @login;
+```
 
+The first lines define two speeds, a fast one for pages and a slow one for logins. After that, every request goes to `/oauth2/auth` first. Whoever is not signed in lands at `@login`. Now come the addresses that lead to an application:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
     location / {
         limit_req zone=pages burst=60 nodelay;
         proxy_pass http://127.0.0.1:8080;
@@ -154,6 +160,11 @@ server {
         limit_req zone=login burst=5 nodelay;
         proxy_pass http://127.0.0.1:8090;
     }
+```
+
+The login itself must work without a login, so `auth_request` is off here. Only nginx may call the address that checks (`internal`):
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
     location /oauth2/ {
         auth_request off;
         proxy_pass http://127.0.0.1:4180;
@@ -166,12 +177,21 @@ server {
         include lab/headers.conf;
         proxy_pass http://127.0.0.1:4180;
     }
+```
+
+Whoever is not signed in is sent to the login and comes back to the same page afterwards:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
     location @login {
         auth_request off;
         return 302 /oauth2/start?rd=$request_uri;
     }
 }
+```
 
+The central login gets a name and a `server` block of its own:
+
+```text {on="proxy, Debian 13, nginx" file="/etc/nginx/conf.d/shop.conf"}
 server {
     listen 443 ssl;
     server_name login.lab.example;
@@ -253,6 +273,11 @@ staticClients:
     name: Webproxy
     secret: SECRET_1
     redirectURIs: ['https://shop.lab.example/oauth2/callback']
+```
+
+`staticClients` lists who may have people signed in by Dex, here only the proxy. The only account in the lab is Mira's:
+
+```yaml {on="proxy, Debian 13, Podman" file="dex.yaml"}
 enablePasswordDB: true
 staticPasswords:
   - email: mira@lab.example
@@ -274,6 +299,11 @@ redirect_url = "https://shop.lab.example/oauth2/callback"
 code_challenge_method = "S256"
 approval_prompt = "auto"
 email_domains = ["lab.example"]
+```
+
+This much concerns the central login. The rest says how nginx reaches the helper and what the cookie looks like:
+
+```text {on="proxy, Debian 13, Podman" file="oauth2-proxy.cfg"}
 http_address = "127.0.0.1:4180"
 reverse_proxy = true
 trusted_proxy_ips = ["127.0.0.1"]
@@ -373,7 +403,7 @@ systemctl restart clamav-daemon
 
 ### An intake that checks
 
-The Juice Shop cannot be changed. So a small program of its own accepts receipts. It implements the rules from section @the-server-as-a-messenger-ssrf-and-paths: limit the size, recognize the type by the content, have it scanned, store it under a new name and outside the web directory.
+The Juice Shop cannot be changed. So a small program of its own accepts receipts. It implements the rules from section @the-server-as-a-messenger-ssrf-and-paths: limit the size, recognize the type by the content, have it scanned, store it under a new name and outside the web directory. It is called `/usr/local/bin/intake.py`:
 
 ```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
 #!/usr/bin/env python3
@@ -384,7 +414,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 FOLDER = "/srv/receipts"
 LIMIT = 5_000_000
 TYPES = {b"%PDF-": ".pdf", b"\x89PNG\r\n": ".png", b"\xff\xd8\xff": ".jpg"}
+```
 
+`TYPES` holds the first bytes of the permitted types. The name of the file and what the browser says about it do not count. An answer is one line of text, and a normal call shows who is signed in:
+
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
 class Receiver(BaseHTTPRequestHandler):
     def answer(self, code, text):
         self.send_response(code)
@@ -394,7 +428,11 @@ class Receiver(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self.answer(200, f"Logged in as: {self.headers.get('X-User', 'nobody')}")
+```
 
+When a file arrives, the program checks the size before it reads anything, and then the type:
+
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
     def do_POST(self):
         size = int(self.headers.get("Content-Length", 0))
         if not 0 < size <= LIMIT:
@@ -403,6 +441,11 @@ class Receiver(BaseHTTPRequestHandler):
         ending = next((e for start, e in TYPES.items() if data.startswith(start)), None)
         if ending is None:
             return self.answer(415, "only PDF, PNG and JPEG")
+```
+
+What is left goes to the scanner as a temporary file. Only a clean file gets a permanent name, and the program makes it up itself:
+
+```python {on="proxy, Debian 13, Python" file="/usr/local/bin/intake.py"}
         with tempfile.NamedTemporaryFile(dir=FOLDER, prefix="scan-") as temp:
             temp.write(data)
             temp.flush()
@@ -420,7 +463,7 @@ class Receiver(BaseHTTPRequestHandler):
 ThreadingHTTPServer(("127.0.0.1", 8090), Receiver).serve_forever()
 ```
 
-The file is called `/usr/local/bin/intake.py`. `--stream` sends the scanner the content instead of the file. Our first attempt passed on the file itself. That worked until the program ran behind its fence: then AppArmor forbade the scanner to access it. Two protective measures can get in each other's way, and only the test shows that too.
+`--stream` sends the scanner the content instead of the file. Our first attempt passed on the file itself. That worked until the program ran behind its fence: then AppArmor forbade the scanner to access it. Two protective measures can get in each other's way, and only the test shows that too.
 
 If the scanner does not answer, the program says 503 and stores nothing. This is on purpose. Whoever waves things through when in doubt has no protection exactly when somebody makes the scanner crash.
 
@@ -440,6 +483,8 @@ CapabilityBoundingSet=
 [Install]
 WantedBy=multi-user.target
 ```
+
+The user and the folder come first, then the service starts:
 
 ```sh {on="proxy, Debian 13"}
 useradd --system --shell /usr/sbin/nologin receipts
@@ -515,7 +560,13 @@ acl private ssl::server_name "/etc/squid/do-not-open.txt"
 ssl_bump peek start
 ssl_bump splice private
 ssl_bump bump all
+```
 
+The three lines with `ssl_bump` decide everything [13]. `peek` only looks at which server the browser means. `splice` passes the connection through unopened, `bump` opens it.
+
+The rest sends every answer to the virus scanner and lets only the office in:
+
+```text {on="proxy, Debian 13, Squid" file="/etc/squid/squid.conf"}
 icap_enable on
 icap_service scanner respmod_precache bypass=off icap://127.0.0.1:1344/virus_scan
 adaptation_access scanner allow all
@@ -524,8 +575,6 @@ http_access allow office
 http_access deny all
 cache deny all
 ```
-
-The three lines with `ssl_bump` decide everything [13]. `peek` only looks at which server the browser means. `splice` passes the connection through unopened, `bump` opens it.
 
 Squid talks to the virus scanner through **ICAP** (Internet Content Adaptation Protocol). `c-icap` sits in between and needs three lines:
 

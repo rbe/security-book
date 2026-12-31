@@ -215,6 +215,8 @@ Macros from the main file do not apply in an anchor with a file of its own, you 
 > add rule inet fw guestnet ip daddr 10.10.30.10 tcp dport 443 accept
 > ```
 >
+> First check it, then load it:
+>
 > ```console {on="Debian 13, nftables"}
 > # nft -c -f /etc/nftables.guestnet && nft -f /etc/nftables.guestnet
 > ```
@@ -252,11 +254,13 @@ To go back more than one step, you need version control. With `git`, one directo
 # cp /etc/pf.conf . && git add pf.conf && git commit -m "State after chapter @setting-up-pf"
 ```
 
-In the lab, `fw` has no internet, so `pkg_add` fails there. In that case, keep the directory on `admin`, where `git` is already present from the template. Put the file on `fw` where your account can read it, here `jonas`, and fetch it from `admin`:
+In the lab, `fw` has no internet, so `pkg_add` fails there. In that case, keep the directory on `admin`, where `git` is already present from the template. Put the file on `fw` where your account can read it, here `jonas`:
 
 ```console {on="fw, OpenBSD 8.0"}
 # install -o jonas -m 600 /etc/pf.conf /home/jonas/
 ```
+
+On `admin`, you then fetch it:
 
 ```console {on="admin, Debian 13"}
 $ scp jonas@10.10.10.1:pf.conf .
@@ -378,7 +382,7 @@ If you manage several Macs, mobile device management (MDM) and the application f
 
 ## Exercise: Three mistakes
 
-An intern has "improved" the ruleset. Since then, complaints have been piling up. Load this version on `fw` with a lifeline. The addresses belong to the lab.
+An intern has "improved" the ruleset. Since then, complaints have been piling up. Load this version on `fw` with a lifeline. The addresses belong to the lab. Both pieces are one file:
 
 ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf.three-mistakes"}
 lan   = "vio0"
@@ -390,7 +394,11 @@ table <blocked> persist { 10.10.20.0/24 }
 
 set block-policy drop
 set skip on lo
+```
 
+The rules come after these settings:
+
+```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf.three-mistakes"}
 block log all
 antispoof log quick for { $lan $guest $dmz }
 block in log quick from <blocked>

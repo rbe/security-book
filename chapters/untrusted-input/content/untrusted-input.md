@@ -73,6 +73,8 @@ subprocess.run(f"wc -c {name}", shell=True)
 subprocess.run(["wc", "-c", "--", name])
 ```
 
+The output of the two calls:
+
 ```text {on="Python"}
 wrong:   10 plan.txt
          Hello from a stranger
@@ -412,7 +414,7 @@ You start a small test page that has no protection at all, and switch on one pro
 
 > The test page is insecure on purpose. It runs only in the lab and only for this exercise.
 
-**Part A: Preparing (20 minutes).** Save the program on `admin` as `testpage.py`. Every word at the start switches on one protection:
+**Part A: Preparing (20 minutes).** Save the program on `admin` as `testpage.py`. Every word at the start switches on one protection. The pieces belong in the same file, one below the other:
 
 ```python {on="admin, Debian 13, Python" file="testpage.py"}
 # testpage.py: small page without protection. For the lab only!
@@ -425,7 +427,11 @@ from urllib.parse import parse_qs
 
 on = set(sys.argv[1:])
 sessions, comments, approvals = set(), [], []
+```
 
+Sessions, comments and approvals are only in memory and are gone after a restart. The first two functions of the page send an answer, and check whether somebody is signed in:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
 class Page(BaseHTTPRequestHandler):
     def reply(self, status, text, *headers):
         self.send_response(status)
@@ -440,7 +446,11 @@ class Page(BaseHTTPRequestHandler):
     def logged_in(self):
         cookie = SimpleCookie(self.headers.get("Cookie", "")).get("session")
         return cookie is not None and cookie.value in sessions
+```
 
+The approval is what the foreign page is after. With the word `origin`, the program checks which page the request comes from:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
     def approve(self):
         origin = self.headers.get("Origin")
         if not self.logged_in():
@@ -449,7 +459,11 @@ class Page(BaseHTTPRequestHandler):
             return self.reply(403, "Foreign origin")
         approvals.append(origin)
         self.reply(200, f"Approved. So far: {len(approvals)}")
+```
 
+Next come the addresses that the browser fetches. Signing in sets the cookie, with or without its protection. Without the word `post`, a link is enough for an approval:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
     def do_GET(self):
         if self.path == "/login":
             sessions.add(number := secrets.token_urlsafe(32))
@@ -461,6 +475,11 @@ class Page(BaseHTTPRequestHandler):
             return self.reply(405, "Only with POST") if "post" in on else self.approve()
         if self.path != "/":
             return self.reply(404, "Not found")
+```
+
+The page itself shows the comments. The first line decides whether they are escaped:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
         show = html.escape if "escape" in on else str
         text = (
             "<!DOCTYPE html><title>Test page</title>"
@@ -470,7 +489,11 @@ class Page(BaseHTTPRequestHandler):
             "<form method='post' action='/comment'><input name='text' size='70'>"
             "<button>Send</button></form>")
         self.reply(200, text + "".join(f"<p>{show(c)}</p>" for c in comments))
+```
 
+Last, the program accepts what the forms send, and starts the server:
+
+```python {on="admin, Debian 13, Python" file="testpage.py"}
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode()
         if self.path == "/approve":
@@ -490,7 +513,7 @@ $ podman stop juice
 $ python3 testpage.py
 ```
 
-Now the foreign page. On `office`, save it in an empty folder as `stranger.html` and start a small web server there:
+Now the foreign page. On `office`, save it in an empty folder as `stranger.html`:
 
 ```html {on="office, Debian 13" file="stranger.html"}
 <!DOCTYPE html>
@@ -500,6 +523,8 @@ Now the foreign page. On `office`, save it in an empty folder as `stranger.html`
 </form>
 <a href="http://10.10.30.10:3000/approve">Learn more</a>
 ```
+
+Then start the server in the same folder:
 
 ```console {on="office, Debian 13"}
 $ python3 -m http.server 8000

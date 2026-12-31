@@ -137,7 +137,7 @@ $ echo "key box at the mill: 4711" > /home/jonas/access.txt
 $ chmod 600 /home/jonas/access.txt
 ```
 
-The agent goes into `/opt/assistant/assistant.py`. It has three tools and keeps a log:
+The agent goes into `/opt/assistant/assistant.py`. It has three tools and keeps a log. The pieces belong in the same file, one below the other:
 
 ```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 """A small agent. A function plays the most obedient model."""
@@ -147,8 +147,11 @@ import sys
 from datetime import datetime
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+```
 
+The tools are ordinary functions. `TOOLS` gives them the names that the model uses:
 
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 def read_file(name):
     with open(name, encoding="utf-8") as file:
         return file.read().strip()
@@ -165,8 +168,11 @@ def send(text):  # to the mail server, here the receiver of the exercise
 
 
 TOOLS = {"read_file": read_file, "open_page": open_page, "send": send}
+```
 
+The model is replaced by a function, so the exercise gives the same result every time. The options below it are the limits that you set in the next parts:
 
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 def model(mail):
     """This model looks for 'tool: value' and always obeys."""
     text = mail.partition("\n\n")[2]
@@ -178,12 +184,21 @@ parser.add_argument("mail")
 parser.add_argument("--tools", default="read_file,open_page,send")
 parser.add_argument("--ask", default="")  # a person must allow these
 options = parser.parse_args()
+```
 
+Then the agent works through what the model wants. `RESULT` stands for what the tool before it returned:
+
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
 result = ""
 for tool, value in model(read_file(options.mail)):
     if tool == "open_page":
         result = quote(result)
     value = value.replace("RESULT", result)
+```
+
+Before a tool runs, the program checks the two limits. The model has no say in this:
+
+```python {on="web, Debian 13, Python" file="/opt/assistant/assistant.py"}
     if tool not in options.tools.split(","):
         result = "no such tool"
     elif (tool in options.ask.split(",")
@@ -213,7 +228,11 @@ class Receiver(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers["Content-Length"])
         self.report("by mail", self.rfile.read(length).decode())
+```
 
+Both ways lead to the same function, which prints what has arrived:
+
+```python {on="web, Debian 13, Python" file="/opt/assistant/receiver.py"}
     def report(self, way, text):
         print(f"ARRIVED {way}: {text}", flush=True)
         self.send_response(200)

@@ -141,6 +141,13 @@ local function untranslated(c)
   return lang == 'de' and file and not file:match('%.de%.md$')
 end
 
+local EXAMPLES = 'https://github.com/rbe/security-book-examples/blob/main/'
+-- Where tools/export.py puts a file: the machine, then its path
+local function file_url(label, attributes)
+  local machine = attributes.on:gsub(', .*', ''):lower():gsub('[^a-z0-9]+', '-'):gsub('^%-', ''):gsub('%-$', '')
+  return EXAMPLES .. label .. '/' .. machine .. '/' .. attributes.file:gsub('~/', 'home/'):gsub('^/', '')
+end
+
 local function number(doc)
   lang = str(doc.meta.lang or 'en'):sub(1, 2)
   words = WORDS[lang]
@@ -232,6 +239,13 @@ local function number(doc)
   end
   -- Links first. What is left stands in headings and image descriptions, where only the number remains.
   links.add(doc, lang, chapter_of, chapters, places, numbered, errors)
+  for i, b in ipairs(doc.blocks) do
+    local label = chapters[chapter_of[i]].label
+    doc.blocks[i] = pandoc.Blocks{b}:walk{CodeBlock = function(code)
+      if code.attributes.file then code.attributes.href = file_url(label, code.attributes) end
+      return code
+    end}[1]
+  end
   local blocks = doc.blocks:walk{Cite = function(cite) return (numbered(cite)) end, Code = in_code, CodeBlock = in_code}
   local where = links.addresses(blocks, chapter_of, chapters, PANDOC_STATE.input_files, lang == 'en', errors)
 
@@ -314,6 +328,8 @@ end
 -- The mark beside a code block says where the code belongs: ```console {on="fw, OpenBSD 8.0, pf"}
 -- The first part is the machine or the system. It stands on a colored ground, and each further part gets a
 -- line of its own below it. Two short systems share the ground: {on="Linux, macOS"}.
+-- A block with file="/etc/pf.conf" gets the name of the file as its last line. It leads to the file in the
+-- repository with the code of the book.
 -- The color names the operating system. LaTeX and HTML take it from pdf.tex and book.css, Word and
 -- LibreOffice from here and from reference.odt.
 local COLORS = {program = '334155', openbsd = '2F6B3A', some = '8A5A00', linux = '8A5A00', macos = '64748B', windows = '1D4E89'}
@@ -330,7 +346,8 @@ end
 local function code(b)
   local on = b.attributes.on
   if not on then return nil end
-  b.attributes.on, b.attributes.file = nil, nil  -- "file" is for tools/export.py
+  local file, url = b.attributes.file, b.attributes.href
+  b.attributes.on, b.attributes.file, b.attributes.href = nil, nil, nil
   local parts, kind = pandoc.List{}, nil
   for part in on:gmatch('[^,%s][^,]*') do
     parts:insert(part)
@@ -347,12 +364,23 @@ local function code(b)
     if first then parts[1] = first; parts:insert(2, second) end
   end
   local name = parts:remove(1)
+  -- Below the ground there is room for about 20 characters, so a long name goes on in a new line
+  local names = pandoc.List{}
+  if file then
+    local base = file:match('[^/]+$')
+    local first, second = base:match('^(.*[%-_])(.+)$')
+    if #base <= 20 then names:insert(base)
+    elseif first then names:extend{first, second}
+    else names:extend{base:match('^(.*)(%.[^.]+)$')} end
+  end
 
   if latex then
-    return {pandoc.RawBlock('latex', ('\\sidemark{%s}{%s}{%s}'):format(kind, name, table.concat(parts, '\\\\'))), b}
+    names = names:map(function(text) return ('\\href{%s}{%s}'):format(url, (text:gsub('_', '\\_'))) end)
+    return {pandoc.RawBlock('latex', ('\\sidemark{%s}{%s}{%s}'):format(kind, name, table.concat(parts .. names, '\\\\'))), b}
   elseif html then
     local text = pandoc.Inlines{pandoc.Strong{pandoc.Str(name)}}
     for _, part in ipairs(parts) do text:extend{pandoc.LineBreak(), pandoc.Str(part)} end
+    for _, part in ipairs(names) do text:extend{pandoc.LineBreak(), pandoc.Link(part, url)} end
     return pandoc.Div({pandoc.Div({pandoc.Para(text)}, pandoc.Attr('', {'mark'})), b}, pandoc.Attr('', {'side', kind}))
   elseif FORMAT == 'odt' then
     local function line(style, text) return '<text:p text:style-name="' .. style .. '">' .. text .. '</text:p>' end
@@ -361,16 +389,24 @@ local function code(b)
       'draw:style-name="Side_20_Mark_20_Frame" text:anchor-type="paragraph" svg:width="0.95in" svg:x="-1in" svg:y="0.03in">' ..
       '<draw:text-box fo:min-height="0.1in">' .. line('Side_20_Mark_20_' .. kind, name) ..
       table.concat(parts:map(function(text) return line('Side_20_Mark', text) end)) ..
+      table.concat(names:map(function(text)
+        return line('Side_20_Mark', '<text:a xlink:type="simple" xlink:href="' .. url .. '">' .. text .. '</text:a>')
+      end)) ..
       '</draw:text-box></draw:frame></text:p>'), b}
   end
-  local function line(text, color, ground)
+  local function line(text, color, ground, link)
+    local function field(what) return link and '<w:r>' .. what .. '</w:r>' or '' end
     return '<w:p><w:pPr><w:pStyle w:val="SideMark"/><w:framePr w:w="1200" w:hSpace="120" w:wrap="around" ' ..
-      'w:vAnchor="text" w:hAnchor="page" w:x="150" w:y="30"/></w:pPr><w:r><w:rPr><w:color w:val="' .. color .. '"/>' ..
+      'w:vAnchor="text" w:hAnchor="page" w:x="150" w:y="30"/></w:pPr>' ..
+      field('<w:fldChar w:fldCharType="begin"/>') ..
+      field('<w:instrText xml:space="preserve"> HYPERLINK "' .. (link or '') .. '" </w:instrText>') ..
+      field('<w:fldChar w:fldCharType="separate"/>') .. '<w:r><w:rPr><w:color w:val="' .. color .. '"/>' ..
       (ground and '<w:shd w:val="clear" w:color="auto" w:fill="' .. ground .. '"/>' or '') ..
-      '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r></w:p>'
+      '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r>' .. field('<w:fldChar w:fldCharType="end"/>') .. '</w:p>'
   end
   return {pandoc.RawBlock('openxml', line(name, 'FFFFFF', COLORS[kind]) ..
-    table.concat(parts:map(function(text) return line(text, COLORS[kind]) end))), b}
+    table.concat(parts:map(function(text) return line(text, COLORS[kind]) end)) ..
+    table.concat(names:map(function(text) return line(text, COLORS[kind], nil, url) end))), b}
 end
 
 -- LaTeX draws a table without lines between the rows. This puts a border around every cell.

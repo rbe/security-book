@@ -133,7 +133,7 @@ In this way, an institute can make the central frame narrower, but never wider.
 
 *Figure: Two stages. The anchors of the institutes cannot lift central borders.*
 
-The technical means for this are anchors, which you know from chapter @running-pf [3]. **Delegated administration** means that every institute gets an anchor of its own and a file of its own. In the rules, computer science is called `informatics`.
+The technical means for this are anchors, which you know from chapter @running-pf [3]. **Delegated administration** means that every institute gets an anchor of its own and a file of its own. In the rules, computer science is called `informatics`. The main file begins with the names:
 
 ```text {on="fw, OpenBSD 8.0, pf"}
 # --- Macros (excerpt) ---
@@ -149,7 +149,11 @@ vpn_students   = "vlan210"
 users          = "{ vlan110 vlan120 vlan130 vlan140 vlan200 vlan210 }"
 proxy          = "10.20.150.10"
 database       = "10.20.160.10"
+```
 
+The next piece names groups of networks and sets the basic rule. Everything is blocked and logged:
+
+```text {on="fw, OpenBSD 8.0, pf"}
 table <core>    const { 10.20.110.0/24, 10.20.160.0/24, 10.20.170.0/24, 10.20.190.0/24 }
 table <labs>  const { 10.20.130.0/24, 10.20.140.0/24 }
 table <blocked> persist
@@ -159,7 +163,11 @@ set skip on lo
 block log all
 antispoof log quick for { vlan110 vlan120 vlan130 vlan140 vlan150 vlan160 vlan170 vlan180 vlan190 vlan200 vlan210 }
 block in log quick from <blocked>
+```
 
+Stage 1 contains the central borders:
+
+```text {on="fw, OpenBSD 8.0, pf"}
 # --- Stage 1: central borders, on the way in ---
 # No user network ever reaches the core
 block in log quick on $users inet from any to <core>
@@ -174,7 +182,11 @@ pass in on { $informatics $vpn_staff } inet proto tcp to <labs>      # (12)
 
 # The management zone may administer
 pass in on $management inet proto tcp to any port 22                 # (13)
+```
 
+In stage 2, the anchors of the institutes take over:
+
+```text {on="fw, OpenBSD 8.0, pf"}
 # --- Stage 2: on the way out ---
 pass out inet
 block out log on $institutes inet
@@ -394,6 +406,8 @@ for f in "$@"; do
         }' "$f"
 done
 ```
+
+You pass it the main file and the files of the institutes:
 
 ```console {on="fw, OpenBSD 8.0"}
 # sh expired.sh /etc/pf.conf /etc/pf.institute.*

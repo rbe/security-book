@@ -55,7 +55,7 @@ For the matrix, the provider is a zone of its own with low trust. The rented ser
 
 ## Born hardened: cloud-init
 
-Between the first start and your first move, the server stands on the network unprotected. **cloud-init** closes this gap: when you order, almost all providers give the server a text file, the *user data*, and the program works through it at the first start.
+Between the first start and your first move, the server stands on the network unprotected. **cloud-init** closes this gap: when you order, almost all providers give the server a text file, the *user data*, and the program works through it at the first start. Here is one in four pieces, which belong in the same file:
 
 ```yaml {on="cloud-init" file="user-data"}
 #cloud-config
@@ -73,11 +73,20 @@ users:
     sudo: "ALL=(ALL) NOPASSWD:ALL"
     ssh_authorized_keys:
       - ssh-ed25519 AAAA…YOUR-KEY… jonas@admin
+```
 
+After the updates and the account, the file writes two others. The first one closes the login as `root` over SSH:
+
+```yaml {on="cloud-init" file="user-data"}
 write_files:
   - path: /etc/ssh/sshd_config.d/10-rental.conf
     content: |
       PermitRootLogin no
+```
+
+The second one is the host firewall. From outside, only SSH and ping get in:
+
+```yaml {on="cloud-init" file="user-data"}
   - path: /etc/nftables.conf
     permissions: "0755"
     content: |
@@ -92,6 +101,11 @@ write_files:
           icmpv6 type { echo-request, nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
           tcp dport 22 accept
         }
+```
+
+On the way out, only the address of the metadata service is blocked, except for `root`. The last section, `runcmd`, puts everything into effect:
+
+```yaml {on="cloud-init" file="user-data"}
         chain output {
           type filter hook output priority filter; policy accept;
           ip daddr 169.254.169.254 meta skuid != 0 counter reject
@@ -151,6 +165,8 @@ In the lab, Proxmox plays the provider. The file is in a folder on the hard disk
 # qm clone 900 240 --name rental --full
 # qm start 240
 ```
+
+The other commands run on the new machine:
 
 ```console {on="rental, Debian 13"}
 rental# apt update && apt install cloud-init

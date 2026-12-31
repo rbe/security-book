@@ -81,6 +81,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if question not in RIGHTS.get(caller, ()):
             print("DENIED", caller, question, flush=True)
             return self.reply(403, {})
+
         size = min(int(self.headers.get("Content-Length", 0)), 1000)
         q = json.loads(self.rfile.read(size))
         if (too_many(caller, PER_CALLER)

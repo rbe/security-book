@@ -56,17 +56,22 @@ chapter() {  # chapter [LABEL]: the file with the English text of a chapter
 }
 
 cut_blocks() {  # cut_blocks CHAPTER.md DIRECTORY: writes every code block into a file of its own
+    # The pieces of a long file have the same label {on="..." file="..."} and are joined, as tools/export.py does it
     mkdir -p "$2"
     awk -v dir="$2" '
         file == "" { quoted = /^> *```/ }
         quoted     { sub(/^> ?/, "") }  # a code block inside a box
         /^ *```/ { if (file) { close(file); file = "" }
-                   else { match($0, /^ */); indent = RLENGTH; file = sprintf("%s/%03d", dir, ++n); printf "" > file }
+                   else { match($0, /^ */); indent = RLENGTH
+                          label = / file="/ ? substr($0, index($0, "{")) : ""
+                          if (label && label in pieces) { file = pieces[label]; print "" >> file }
+                          else { file = sprintf("%s/%03d", dir, ++n); printf "" > file; close(file)
+                                 if (label) pieces[label] = file } }
                    next }
-        file     { print substr($0, indent + 1) > file }' "$1"
+        file     { print substr($0, indent + 1) >> file }' "$1"
 }
 
-block() {  # block TEXT [LABEL]: prints the one code block that contains this text
+block() {  # block TEXT [LABEL]: prints the one code block that contains this text, or the whole file it is a piece of
     # Runs in a subshell most of the time, so run.sh reports what is missing at the end
     local label=${2:-$LABEL} dir found
     dir=$(dirname "$BLOCKS")/$label
