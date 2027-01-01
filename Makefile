@@ -38,12 +38,12 @@ LAB      := localhost/$(NAME)-lab:$(firstword $(shell cksum < tools/lab/Containe
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all en de $(FORMATS) parts image check links test status translated open-marks diagrams glossary export release clean help
+.PHONY: all en de $(FORMATS) parts image check links test status translated open-marks diagrams glossary code export release clean help
 .DELETE_ON_ERROR:
 
 all: $(LANGS)                 ## Build the book in all four formats, and one PDF per part
 en:                           ## Only the English edition
-de:                           ## Only the German edition, if LANGS has it
+de:                           ## Only the German edition, with LANGS="en de"
 $(filter-out $(LANGS),en de):
 	@echo "The edition \"$@\" is switched off. The Makefile builds: LANGS := $(LANGS)"; exit 1
 html:                         ## One HTML file per edition, with embedded images
@@ -88,7 +88,7 @@ $(foreach lang,$(LANGS),$(eval $(call EDITION,$(lang))))
 # Runs the filter over a whole edition without writing a book. It stops at a reference that leads nowhere.
 READ      = pandoc $(COMMON) --metadata-file=metadata.$(1).yaml -t native -o /dev/null $(CHAPTERS_$(1))
 
-check: image                  ## Check chapters, translations, sources, references, images and generated files
+check: image                  ## Check chapters, contents, translations, sources, references, images and generated files
 	@$(RUN) sh -c 'export PYTHONPATH=tools CHECK=1; fail=0; \
 	  python3 tools/check.py || fail=1; \
 	  $(foreach lang,$(LANGS),$(call READ,$(lang)) || fail=1;) \
@@ -118,24 +118,30 @@ translated: image             ## CHAPTER=label: note that the German chapter fol
 open-marks:                   ## List open [CHECK] marks
 	@$(MARKS) || echo "No open marks"
 
-diagrams: image               ## Redraw the diagrams from the chapter scripts
+diagrams: image               ## Redraw the diagrams of every edition in LANGS
 	@$(RUN) sh -ec 'export PYTHONPATH=tools; for script in "$$@"; do for lang in $(LANGS); do BOOK_LANG=$$lang python3 "$$script"; done; done' sh $(DIAGRAMS)
 
 glossary: image               ## Rebuild the glossary chapter and check its terms
 	@$(RUN) python3 $(GLOSSARY)
 
-# A file that left the book must also leave the repository with the code. So a clone of it, given in EXAMPLES,
-# is emptied first (Git keeps the old state) and then gets the new export.
-export: image                 ## Write the code of all chapters to build/examples, and to a clone with EXAMPLES=FOLDER
-	rm -rf $(OUT)/examples
-	@$(RUN) python3 tools/export.py $(OUT)/examples
-ifneq ($(EXAMPLES),)
-	@git -C "$(EXAMPLES)" remote -v | grep -q security-book-examples || { echo "Not a clone of security-book-examples: $(EXAMPLES)"; exit 1; }
+code: image                   ## Generate the programs of all chapters in build/code, and nothing else
+	@rm -rf $(OUT)/code
+	@$(RUN) python3 tools/export.py $(OUT)/code
+	@echo "Generated: $(OUT)/code"
+
+# A file that left the book must also leave the repository with the code. So every file that Git
+# knows there and that is no longer generated is removed. Git keeps the old state.
+export:                       ## Run code, then make your clone of security-book-examples the same: EXAMPLES=FOLDER
+	@[ -n "$(EXAMPLES)" ] || { echo "Which clone? make export EXAMPLES=../security-book-examples"; echo "To generate the programs only: make code"; exit 1; }
+	@[ -e "$(EXAMPLES)/.git" ] && git -C "$(EXAMPLES)" remote -v | grep -q security-book-examples || { echo "Not a clone of security-book-examples: $(EXAMPLES)"; exit 1; }
 	@[ -z "$$(git -C "$(EXAMPLES)" status --porcelain)" ] || { echo "It has changes that are not committed: $(EXAMPLES)"; exit 1; }
-	@git -C "$(EXAMPLES)" rm -rq --ignore-unmatch .
-	@mkdir -p "$(EXAMPLES)" && cp -R $(OUT)/examples/. "$(EXAMPLES)"
+	@$(MAKE) --no-print-directory code
+	@git -C "$(EXAMPLES)" -c core.quotePath=false ls-files | while IFS= read -r file; do \
+	  [ -e "$(OUT)/code/$$file" ] || git -C "$(EXAMPLES)" rm -q -- "$$file" || exit 1; \
+	done
+	@cp -R $(OUT)/code/. "$(EXAMPLES)"
 	@git -C "$(EXAMPLES)" add -A && git -C "$(EXAMPLES)" status --short
-endif
+	@echo "Exported to $(EXAMPLES). The list shows what is different, nothing is committed yet."
 
 release: check                ## Like all, but stops at open marks and missing translations
 	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi
