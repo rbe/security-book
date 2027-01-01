@@ -7,7 +7,7 @@ cable fw wg0 vmbr40 10.10.40.1/24
 on fw ip addr add 10.10.41.1/24 dev wg0
 machine remote vmbr40 10.10.40.2/24 10.10.40.1
 on remote ip addr add 10.10.41.2/24 dev ens18
-try() { on remote nc -z -w 2 -s "$1" 10.10.30.10 "$2" 2>/dev/null && echo open || echo closed; }
+try() { reach remote 10.10.30.10 "$2" "$1"; }  # try SOURCE PORT: from the laptop to web
 
 nft_lab > ruleset
 block 'iifname $guest udp dport 51820 accept' | nft_add last input
@@ -19,8 +19,8 @@ nft_rules "the lines of the boxes"
 
 echo "--- The tunnel"
 listen fw 53
-is "the laptop reaches the name server on fw (rule 19)" open sh -c "nsenter -t ${PID[remote]} --net nc -z -w 2 -s 10.10.40.2 10.10.40.1 53 2>/dev/null && echo open || echo closed"
-is "not at its address in the DMZ" closed sh -c "nsenter -t ${PID[remote]} --net nc -z -w 2 -s 10.10.40.2 10.10.30.1 53 2>/dev/null && echo open || echo closed"
+is "the laptop reaches the name server on fw (rule 19)" open reach remote 10.10.40.1 53 10.10.40.2
+is "not at its address in the DMZ" closed reach remote 10.10.30.1 53 10.10.40.2
 is "the laptop reaches SSH on web (rule 8)" open try 10.10.40.2 22
 is "and nothing else there" closed try 10.10.40.2 3000
 background fw sh -c 'nc -u -l 51820 > /root/udp'

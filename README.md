@@ -2,7 +2,7 @@
 
 A book in three parts: "Safe in Everyday Life" for everybody who uses a computer, a phone and Wi-Fi, "The Small Office", and "Networks and Servers" for administrators and technically skilled readers in universities, small companies and home labs. The main example is pf on OpenBSD, joined by Linux, Windows and macOS. Laws, authorities and standards are those of Germany and the EU.
 
-The book is written in English. A German translation follows later. The first one was taken out on December 31, 2026, because the English text is changing a lot. It is in the Git history up to commit `93ecc08`, and the tools for a second edition are still here (section [The German edition](#the-german-edition)).
+The book is written in English. A German translation follows later, see [The German edition](#the-german-edition).
 
 ## Topics
 
@@ -48,15 +48,15 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | III | Hardening, changes with a way back | `hardening-servers` |
 | III | Confined services and containers | `confining-services` |
 | III | Scripts without secrets, code from others | `own-scripts` |
-| III | AI agents, prompt injection with consequences, MCP | `ai-agents` |
-| III | Kubernetes | `kubernetes` |
-| III | Rented servers, cloud-init, metadata service | `rented-servers` |
 | III | Backups that an intruder cannot delete | `server-backup` |
 | III | Central login, administrator tiers, LAPS, a taken-over domain | `central-login` |
 | III | Logs, intrusion detection, decoys, alarms | `monitoring` |
 | III | Advisories, CVE and CVSS, buffer overflow, use after free, race conditions, vulnerability scan | `vulnerabilities` |
+| III | Rented servers, cloud-init, metadata service | `rented-servers` |
+| III | Kubernetes | `kubernetes` |
 | III | OWASP Top 10, ZAP | `owasp` |
 | III | Injection, XSS, CSRF, SSRF, cookies | `untrusted-input` |
+| III | AI agents, prompt injection with consequences, MCP | `ai-agents` |
 | III | Web proxy, login in front of an application, web application firewall, response headers, virus scanner | `web-proxy` |
 | III | An online shop that knows little about its customers | `online-shop` |
 | III | Penetration test, attack simulation, MITRE ATT&CK | `simulating-attacks` |
@@ -66,7 +66,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 
 ## State
 
-- All chapters are written in English. The German edition is left out for now. The lab (chapter `lab`) is needed only in part III.
+- All chapters are written. The lab (chapter `lab`) is needed only in part III.
 - The instructions in part I follow the BSI, the police and the consumer advice centers. They were not tried with real phones, private computers, a router or accounts of particular providers.
 - Chapter `simulating-attacks` covers planning, proof and report, but has no instructions for breaking in. Chapter `common-attacks` too explains attacks only as far as the defense needs it. The exercise of chapter `simulating-attacks` has not been played through in the lab yet.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now there are none.
@@ -136,7 +136,7 @@ $ make test LABEL=vpn OPENBSD=8.1              # with another version of OpenBSD
 | `windows.ps1` | Windows 11 or Windows Server 2025 |
 | `macos.sh` | macOS 26 |
 
-The comment at the start of each file says what it proves and what it does not. `debian.sh` and `lab.sh` change nothing on your computer. Their container needs `--privileged`, because it creates networks of its own. The first time, it downloads OpenBSD from the official server, checks the signature and installs it without questions. That takes some minutes with KVM, and about ten minutes without. The finished disks stay in `build/lab/`. This was tried on a Linux computer with x86-64, not on ARM and not on macOS. Behind a proxy, `PODMAN_OPTIONS` passes further options to the container, for example a certificate of your own.
+The comment at the start of each file says what it proves and what it does not. What your computer cannot check, for example IPv6 without a kernel that has it, is listed at the end as skipped. `debian.sh` and `lab.sh` change nothing on your computer. Their container needs `--privileged`, because it creates networks of its own. The first time, it downloads OpenBSD from the official server, checks the signature and installs it without questions. That takes some minutes with KVM, and about ten minutes without. The finished disks stay in `build/lab/`. This was tried on a Linux computer with x86-64, not on ARM and not on macOS. Behind a proxy, `PODMAN_OPTIONS` passes further options to the container, for example a certificate of your own.
 
 The files for Windows and macOS create accounts and change the firewall. Start them only on a computer that you throw away afterwards, for example on a test machine of GitHub:
 
@@ -167,7 +167,7 @@ chapters/setting-up-pf/
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book can be rebuilt with, and the book plan `plan.md` |
-| `tools/` | What all chapters share: filter `book.lua` with `links.lua`, which makes every reference a link, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](https://github.com/rbe/security-book-examples), with its MIT license |
+| `tools/` | What all chapters share: filter `book.lua` with `links.lua`, which makes every reference a link, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](#the-repository-with-the-code), with its MIT license |
 | `tools/lab/` | What the tests share: container image, virtual machines, comparisons |
 
 ### A new chapter
@@ -180,7 +180,9 @@ chapters/setting-up-pf/
 
 ### The German edition
 
-There is none right now. `LANGS := en` in the `Makefile` builds the English book alone. When the translation starts again, set `LANGS := en de`. Chapters without a German text then appear in English with a note, and `make status` lists them. A change of content always starts in the English chapter and is then carried over to the German one. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
+There is none right now. Ralf had it taken out on December 31, 2026, because the English text is changing a lot, and it is translated again later. The first one is in the Git history up to commit `93ecc08`. The German titles and names of terms stay, and so do the tools for a second edition.
+
+`LANGS := en` in the `Makefile` builds the English book alone, and `make de` stops with a message. When the translation starts again, set `LANGS := en de`. Chapters without a German text then appear in English with a note, and `make status` lists them. A change of content always starts in the English chapter and is then carried over to the German one. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
 
 1. Write `chapters/glossary/scripts/intro.de.md` and `self-test.de.md` first, because the German glossary is built only with them. Then write the German text of a chapter in `content/LABEL.de.md`. Headings name the English label: `## Dahinter trennen {#separating-what-comes-behind-it}`. Commands and files stay the same.
 2. Put the German words of the figures into `scripts/diagrams.de.txt`, one `English = German` per line.
@@ -188,6 +190,16 @@ There is none right now. `LANGS := en` in the `Makefile` builds the English book
 4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
 
 If the English chapter changes later, `make status` reports the German one as behind and names the command that shows the change.
+
+### The repository with the code
+
+[security-book-examples](https://github.com/rbe/security-book-examples) is generated from the chapters. After a change of code, export it into a clone with a branch of its own:
+
+```console
+$ make export EXAMPLES=../security-book-examples
+```
+
+This replaces everything in the clone, so that a file that left the book leaves the repository too, and lists what is different. Look through the list, then commit it. The target stops if the folder is not a clone of that repository or has changes that are not committed.
 
 ### Order, parts and numbers
 
@@ -202,7 +214,7 @@ There are no numbers in the texts. The build counts:
 
 Every reference is a link in all formats, also `[1, 2]`, the list "New terms", and "step 3", "part B" or "rule 7" in the text. `make check` stops at one that leads nowhere. "References are links" in [`prompts/book.md`](prompts/book.md) explains how the build finds the place and how to set a link by hand. In the PDF of a single part, a link to another part opens the chapter on GitHub.
 
-To move a chapter, move its line in `order.txt` and its entries in `CONTENTS.md` and `prompts/plan.md`, then run `make diagrams`, because two figures show chapter numbers. `make check` reminds you. The build stops at an unknown or ambiguous reference.
+To move a chapter, move its line in `order.txt`, its entries in `CONTENTS.md` and `prompts/plan.md` and its row under [Topics](#topics), then run `make diagrams`, because two figures show chapter numbers. `make check` reminds you. The build stops at an unknown or ambiguous reference.
 
 Two groups of files are generated and never changed by hand:
 

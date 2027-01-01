@@ -56,7 +56,7 @@ The view from the other side (a capture of a scan) is in chapter @traffic-analys
 
 ## Tests
 - `debian.sh`: every scan of the chapter in a copy of the office network, and the comparison with
-  ndiff. The IPv6 part runs only where the kernel has IPv6, and says so if it does not. Not covered: makers behind hardware addresses, printers and other sensitive devices.
+  ndiff. The IPv6 part runs only where the kernel has IPv6, otherwise it is listed as skipped. Not covered: makers behind hardware addresses, printers and other sensitive devices.
 
 ## New terms
 host discovery, port scan, SYN scan, version detection, OS detection, Nmap Scripting Engine,

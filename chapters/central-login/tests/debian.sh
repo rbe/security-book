@@ -13,18 +13,22 @@ for name in accounts office admin; do block 'search ad.lab.example' | sed '1d;/^
 
 echo "--- The domain controller"
 block '10.10.10.5  accounts.ad.lab.example' | put accounts /etc/hosts
-start_dc() {
-    on accounts pkill -x samba
-    sleep 1
-    background accounts samba --foreground --no-process-group
-    wait_for 60 on accounts nc -z 10.10.10.5 389
-    wait_for 60 on accounts nc -z 10.10.10.5 445
+start_dc() {  # start_dc MACHINE: starts the domain controller there again
+    on "$1" pkill -x samba && sleep 1
+    background "$1" samba --foreground --no-process-group
+    wait_for 60 on "$1" nc -z 10.10.10.5 389
+    wait_for 60 on "$1" nc -z 10.10.10.5 445
+}
+winbind_on() {  # winbind_on MACHINE: the service that knows the accounts of the domain
+    on "$1" pkill -x winbindd && sleep 1
+    background "$1" winbindd --foreground --no-process-group
+    wait_for 20 on "$1" wbinfo -p
 }
 run() { on "$1" sh -c "$2"; }
 # The commands of a block. samba-tool gets the password that it would ask for
 typed() { commands "$1" | sed -e '/systemctl/d' -e 's/^samba-tool user create \([a-z-]*\)/& '$password/; }
 works "provisioning as printed" run accounts "$(typed 'samba-tool domain provision' | sed "s/--dns-backend=/--adminpass=$password &/")"
-start_dc
+start_dc accounts
 has "the server answers for the domain" "$(block 'host -t SRV _ldap' | tail -1)" run accounts "$(typed 'host -t SRV _ldap' | tail -1)"
 show() { run accounts "$(typed 'domain passwordsettings show')"; }
 for line in 'Password complexity: on' 'Minimum password length: 7' 'Maximum password age \(days\): 42' 'Account lockout threshold \(attempts\): 0'; do
@@ -54,8 +58,7 @@ join() {  # join MACHINE ACCOUNT
 fails "mira cannot add a second name for the joining account" run accounts "samba-tool user add x $password -H ldap://accounts.$domain -U joiner%$password"
 for name in office admin; do
     has "$name joins" "Joined '${name^^}' to dns domain '$domain'" join $name joiner
-    background $name winbindd --foreground --no-process-group
-    wait_for 20 on $name wbinfo -p
+    winbind_on $name
     run $name "DEBIAN_FRONTEND=noninteractive $(typed 'net ads join' | tail -1)"
     has "$name: the trust secret" 'succeeded' on $name wbinfo -t
 done
@@ -191,8 +194,7 @@ printf '10.10.10.5  accounts2.%s  accounts2\n127.0.0.1 localhost\n' $domain | pu
 on accounts cat /etc/resolv.conf | put accounts2 /etc/resolv.conf
 on accounts2 rm -f /etc/samba/smb.conf
 works "the restore as printed" run accounts2 "set -e; $(typed 'samba-tool domain backup restore')"
-background accounts2 samba --foreground --no-process-group
-wait_for 60 on accounts2 nc -z 10.10.10.5 389
+start_dc accounts2
 works "the name server knows the new one" \
     wait_for 60 on accounts2 sh -c 'host -t SRV _ldap._tcp.ad.lab.example | grep accounts2'
 works "after the restore a ticket from the backup still works" old_ticket accounts2 second
@@ -202,6 +204,5 @@ has "the accounts are there" jonas-adm on accounts2 samba-tool user list
 works "the entry of office is deleted" on accounts2 samba-tool computer delete office
 on office pkill -x winbindd
 has "office joins again" "Joined 'OFFICE'" join office joiner
-background office winbindd --foreground --no-process-group
-wait_for 20 on office wbinfo -p
+winbind_on office
 has "and trusts the new one" 'succeeded' on office wbinfo -t

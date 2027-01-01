@@ -23,7 +23,7 @@ Read Part A and step 3 of prompts/book.md, then prompts/chapters/planning-firewa
 and write chapter `planning-firewalls`.
 ```
 
-Step 4, the translation, waits until Ralf starts it. The call is then:
+Step 4, the translation, waits ([The German edition](../README.md#the-german-edition)). The call is then:
 
 ```text
 Read Part A and step 4 of prompts/book.md, then translate chapter `planning-firewalls`.
@@ -39,4 +39,4 @@ Read Part A and step 4 of prompts/book.md, then translate chapter `planning-fire
 
 ## Keep them up to date
 
-This is a general rule by Ralf: after every new idea or change, docs and prompts are updated. [`CLAUDE.md`](../CLAUDE.md) lists all files to go through. When the book changes, the matching prompt changes in the same pull request, so that it describes the result: what concerns one chapter goes into its file, everything else into `book.md`. Every fact stands in one place only. `make check` reports when the learning goal, prerequisites, outline, sources or tests in a chapter file no longer match the chapter, and when a chapter is missing in the list of required items in `plan.md` or under "Topics" in the README of the repository. Prompts for single changes and old versions are not added. Internal identifiers, links to sessions and email addresses do not belong here, because the repository may be published with the book.
+This is a general rule by Ralf: after every new idea or change, docs and prompts are updated. [`CLAUDE.md`](../CLAUDE.md) lists all files to go through. When the book changes, the matching prompt changes in the same pull request, so that it describes the result: what concerns one chapter goes into its file, everything else into `book.md`. Every fact stands in one place only. `make check` reports when the learning goal, prerequisites, outline, sources or tests in a chapter file no longer match the chapter, when a chapter is missing in the list of required items in `plan.md`, when it is missing or in the wrong place under "Topics" in the README of the repository, and when the machines or the rule matrix of the lab in `book.md` differ from the chapters. Prompts for single changes and old versions are not added. Internal identifiers, links to sessions and email addresses do not belong here, because the repository may be published with the book.

@@ -60,7 +60,9 @@ has "because of the folder" 'hostPath' cat answer
 has "and because of the user" 'runAsUser=0' cat answer
 root "$(commands 'kubectl -n services delete pod pdf')" > /dev/null
 works "the strict PDF service starts" running
-is "and answers" 200 from accounting
+# The way to a new pod is open only a moment after the pod itself is ready
+answers_page() { [ "$(from accounting)" = 200 ]; }
+works "and answers" wait_for 30 answers_page
 has "no file can be created" 'Read-only file system' root 'kubectl -n services exec pdf -- touch /x'
 
 echo "--- Who may operate the cluster?"

@@ -47,8 +47,7 @@ is "outside: nothing else" "" grep -v -e 51820 -e arp outside.log
 has "inside: the real connection" '10.10.40.2.* > 10.10.30.10.22' cat inside.log
 
 echo "--- Names through the tunnel"
-block 'interface: 10.10.40.1' | put fw /tmp/lines
-fw sh -c 'awk "{ print } /^server:/ { while ((getline line < \"/tmp/lines\") > 0) print line }" /var/unbound/etc/unbound.conf > /tmp/u && cp /tmp/u /var/unbound/etc/unbound.conf'
+block 'interface: 10.10.40.1' | unbound_lines
 works "unbound accepts the lines and starts" fw sh -c "$(commands 'rcctl restart unbound' | sed 's/^pfctl .*//')"
 question() { on guest sh -c "$(commands 'dig +short @10.10.40.1' | sed -n "$1p") 2>/dev/null | grep -v '^;'"; }
 is "the laptop gets the internal name through the tunnel" 10.10.30.10 question 1

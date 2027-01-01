@@ -18,6 +18,7 @@ TESTS=$BOOK/chapters/$LABEL/tests # the test and its fixtures
 BLOCKS=/tmp/blocks/$LABEL         # the code blocks of the chapter
 WORK=/tmp/work
 mkdir -p "$WORK" && cd "$WORK" || exit 1
+rm -f skipped missing
 
 . "$BOOK/tools/lab/check.sh"
 if [ "$names" != macos ]; then
@@ -37,6 +38,10 @@ for name in $names; do
 done
 [ -n "$checks" ] || { echo "Chapter $LABEL has no test for this machine"; exit 2; }
 [ -f missing ] && while IFS= read -r line; do result "$line" failed; done < missing
-[ $failed -eq 0 ] && echo "=== $LABEL: all good" && exit 0
+if [ -f skipped ]; then
+    echo "=== $LABEL: $(grep -c . skipped) skipped on this computer"
+    sed 's/^/      /' skipped
+fi
+[ $failed -eq 0 ] && echo "=== $LABEL: nothing failed" && exit 0
 echo "=== $LABEL: $failed failed"
 exit 1

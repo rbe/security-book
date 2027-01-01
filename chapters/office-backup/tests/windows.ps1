@@ -26,10 +26,11 @@ Has 'restic diff' '-\s+/C/Projects/North/plan5.txt' { restic diff $snapshots[-2]
 Has 'restic restore' 'Restored' { restic restore $snapshots[-2].short_id --target C:\restored }
 Is 'the drive is a folder' 'Plan 5' { Get-Content C:\restored\C\Projects\North\plan5.txt }
 Has 'the check' 'no errors were found' { restic check --read-data-subset=5% }
-Works 'removing old versions' { restic forget --keep-within 90d --keep-within-monthly 1y --prune }
+$weekly = (Commands 'net use \\nas\office /user') -split "`n"
+Works 'removing old versions' ([scriptblock]::Create(($weekly | Where-Object { $_ -like 'restic forget*' })))
 
 # A share on this computer stands for the NAS that is the file server
 New-SmbShare -Name office -Path C:\Projects -ReadAccess "$env:USERDOMAIN\$env:USERNAME" | Out-Null
-$weekly = (Commands 'net use \\nas\office /user') -split "`n" | Where-Object { $_ -like 'restic backup*' }
-Has 'restic reads a network folder' 'snapshot [0-9a-f]+ saved' ([scriptblock]::Create($weekly.Replace('\\nas', '\\localhost')))
+$backup = $weekly | Where-Object { $_ -like 'restic backup*' }
+Has 'restic reads a network folder' 'snapshot [0-9a-f]+ saved' ([scriptblock]::Create($backup.Replace('\\nas', '\\localhost')))
 Has 'and the files are in it' 'plan1.txt' { restic ls latest }

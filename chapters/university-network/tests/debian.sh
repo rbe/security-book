@@ -10,7 +10,7 @@ for net in $nets; do
     machine "v$net" "vmbr$net" "10.20.$net.10/24" "10.20.$net.1"
     listen "v$net" 22 443
 done
-try() { on "v$1" nc -z -w 2 "10.20.$2.10" "$3" 2>/dev/null && echo open || echo closed; }
+try() { reach "v$1" "10.20.$2.10" "$3"; }  # try FROM TO PORT, with the numbers of the networks
 
 { cat <<'END'
 flush ruleset

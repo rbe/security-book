@@ -98,7 +98,7 @@ sh /etc/netstart pfsync0
 END
 }
 block 'pass quick on vlan inet proto carp' > carp.lines
-awk '{ print } /^antispoof/ { while ((getline line < "carp.lines") > 0) print line }' campus.conf > pair.conf
+insert_after '^antispoof' carp.lines < campus.conf > pair.conf
 block 'instrument = "10.20.130.10"' > physics
 for name in fw fw2; do
     put $name /etc/pf.institute.physics < physics

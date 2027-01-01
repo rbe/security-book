@@ -43,7 +43,8 @@ is "the disk shows no file name" 0 run 'find /media/disk-a | grep -c plan'
 echo "--- What is forgotten"
 # A second repository with versions over two years, one every ten days
 run 'mkdir /tmp/old /tmp/small; echo 1 > /tmp/small/file; export RESTIC_REPOSITORY=/tmp/old; restic init
-    for days in $(seq 0 10 720); do restic backup --time "$(date -d "2026-12-25 -$days days" +%F) 15:00:00" /tmp/small; done' > /dev/null
+    for days in $(seq 0 10 720); do date -d "2026-12-25 -$days days" +%F; done |
+        xargs -P 4 -I DAY restic backup --time "DAY 15:00:00" /tmp/small' > /dev/null
 run "export RESTIC_REPOSITORY=/tmp/old; $(block 'restic backup /srv' | grep -o 'restic forget.*')" > /dev/null
 age() { run "export RESTIC_REPOSITORY=/tmp/old; restic snapshots --json | jq '[.[].time[0:10] | select(. $1)] | length'"; }
 is "all versions of the last 90 days are there" 10 age '>= "2026-09-26"'

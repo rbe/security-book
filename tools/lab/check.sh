@@ -42,6 +42,13 @@ fails() {  # fails TEXT COMMAND...: the command is refused
     else result "$text" passed; fi
 }
 
+skip() {  # skip TEXT: this computer cannot check it. run.sh counts these and names them at the end
+    echo "SKIP  $1"
+    echo "$1" >> "$WORK/skipped"
+}
+
+has_ipv6() { [ -d /proc/sys/net/ipv6 ]; }  # not every Linux kernel has it, and containers share that of their host
+
 wait_for() {  # wait_for SECONDS COMMAND...: repeats a command until it succeeds
     local end=$(($(date +%s) + $1))
     shift
@@ -88,6 +95,12 @@ commands() {  # commands TEXT [LABEL]: like block, but only what is typed, witho
     block "$@" | awk '
         more                              { print; more = /\\$/; next }
         sub(/^([a-z]+)?[#$] +/, "")       { print; more = /\\$/ }'
+}
+
+insert_after() {  # insert_after PATTERN FILE: standard input, with the lines of FILE after each line that fits
+    awk -v pattern="$1" -v lines="$2" '
+        { print }
+        $0 ~ pattern { while ((getline line < lines) > 0) print line; close(lines) }'
 }
 
 table() {  # table HEADER [LABEL]: the rows of the table that starts with this header, as a|b|c

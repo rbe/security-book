@@ -3,7 +3,7 @@
 # Not covered: the snapshot with memory on Proxmox VE, everything that people decide.
 
 start_lab
-machine loghost vmbr50 10.10.50.20/24 10.10.50.1
+lab_machine loghost
 fw sh -c 'echo "inet 10.10.50.1 255.255.255.0" > /etc/hostname.vio3; chmod 640 /etc/hostname.vio3; sh /etc/netstart vio3'
 for name in admin guest web loghost; do listen $name 22 514 3000; done
 lab_rules | rules "the normal rule set"

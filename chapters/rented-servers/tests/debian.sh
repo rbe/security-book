@@ -24,10 +24,9 @@ part /etc/ssh/sshd_config.d/10-rental.conf | put rental /etc/ssh/sshd_config.d/1
 
 echo "--- Firewall and access"
 on provider sh -c 'mkdir -p /srv/www && echo secret > /srv/www/user-data'
-for port in 25 80 443; do background provider python3 -m http.server --directory /srv/www $port; done
+FILES=/srv/www listen provider 25 80 443
 background provider nc -klu 203.0.113.9 53
-wait_for 10 on provider nc -z 127.0.0.1 443
-visit() { on "$1" setpriv --reuid "$2" --regid nogroup --clear-groups curl -s -o /dev/null -m 3 -w '%{http_code}\n' "http://$3/"; }
+visit() { as_user "$2" "$1" curl -s -o /dev/null -m 3 -w '%{http_code}\n' "http://$3/"; }
 is "without the rules, a service gets out everywhere" 200 visit rental nobody 203.0.113.9:80
 works "the rules load" on rental nft -f /etc/nftables.conf
 on rental sh -c 'mkdir -p /run/sshd; ssh-keygen -A > /dev/null'
@@ -41,7 +40,7 @@ is "updates: root gets out" 200 visit rental root 203.0.113.9:443
 is "updates: _apt gets out" 200 visit rental _apt 203.0.113.9:80
 is "a service does not" 000 visit rental nobody 203.0.113.9:443
 is "root does not get to other ports" 000 visit rental root 203.0.113.9:25
-works "a service may ask for names" on rental setpriv --reuid nobody --regid nogroup --clear-groups sh -c 'echo x | nc -u -w 1 203.0.113.9 53'
+works "a service may ask for names" as_user nobody rental sh -c 'echo x | nc -u -w 1 203.0.113.9 53'
 
 echo "--- Metadata service on the server itself"
 commands 'ip address add 169.254.169.254' | grep -v '^\(curl\|su\)' | on rental sh > /dev/null 2>&1 &
