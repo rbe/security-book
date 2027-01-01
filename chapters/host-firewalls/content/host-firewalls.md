@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @network-and-command-line and @nmap. For the exercise you need your own computer and a second device in the same network.
 
-> **Tested with:** The commands for Windows ran in December 2026 on Windows 11 (25H2) and Windows Server 2025, those for macOS on macOS 26. The effect of the rules on Windows was not measured from a second computer. The rules for `ping` and for the Windows workplaces were compared with Microsoft's documentation and have not run yet.
+> **Tested with:** The commands for Windows ran in January 2027 on Windows 11 (25H2) and Windows Server 2025, those for macOS on macOS 26. The effect of the rules on Windows was not measured from a second computer.
 
 ## Two desks away
 
@@ -123,11 +123,11 @@ The file is usually `%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log`.
 
 Workplaces almost never have to reach each other directly. If you block the ports for the file share (SMB, 445), remote control (Remote Desktop, 3389) and remote management (WinRM, 5985 and 5986) *between* them, you take the most important paths away from the attacker in section @two-desks-away. They stay allowed only from the computer that looks after the others, in our office Jonas's. Port 139 belongs to the list too, because the file share can also be reached there.
 
-A blocking rule does not help, because it would lock Jonas out as well. Instead you narrow the exceptions that exist. Windows brings them along, and their names depend on the language of the system. So the first two commands search by port:
+A blocking rule does not help, because it would lock Jonas out as well. Instead you narrow the exceptions that exist. Windows brings them along, and their names depend on the language of the system. So the first two commands search by port, for UDP too, because Remote Desktop uses 3389 in both ways:
 
 ```console {on="Windows 11"}
 PS> $ports = '139', '445', '3389', '5985', '5986'
-PS> $doors = Get-NetFirewallPortFilter -Protocol TCP |
+PS> $doors = Get-NetFirewallPortFilter -Protocol TCP, UDP |
       Where-Object { $_.LocalPort | Where-Object { $_ -in $ports } } |
       Get-NetFirewallRule | Where-Object { $_.Direction -eq 'Inbound' -and $_.Action -eq 'Allow' }
 PS> $doors | Select-Object DisplayName, Enabled, Profile

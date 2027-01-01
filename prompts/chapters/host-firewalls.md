@@ -28,7 +28,7 @@ computers are infected, and no packet went through the firewall.
     others" is wrong.
   - Log
   - What pays off on every Windows workplace
-    139, 445, 3389, 5985 and 5986 only from Jonas's computer: find the existing exceptions by port, because
+    139, 445, 3389, 5985 and 5986 only from Jonas's computer: find the existing exceptions by port (TCP and UDP, Remote Desktop uses both), because
     their names depend on the language, and narrow them. Proof with nmap from Mira's and Jonas's computer.
 - macOS
   `socketfilterfw`, and what it cannot do. `--blockapp` has no effect and gives no error when

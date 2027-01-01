@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapter @permission. You need your own computer, and for the exercise also a phone or a second computer in the same network.
 
-> **Tested with:** The commands from the overview in section @four-questions-four-systems ran in December 2026 (except `ping` on Windows and macOS) on Linux, Windows 11, Windows Server 2025, macOS 26 and OpenBSD 8.0. The commands that remove the exception of the Windows firewall in the exercise have not run yet. The Linux output shown comes from a replica of the office network and may differ in detail from yours.
+> **Tested with:** The commands from the overview in section @four-questions-four-systems ran in December 2026 (except `ping` on Windows and macOS) on Linux, Windows 11, Windows Server 2025, macOS 26 and OpenBSD 8.0. The commands that remove the exception of the Windows firewall in the exercise ran on Windows 11 and Windows Server 2025. The Linux output shown comes from a replica of the office network and may differ in detail from yours.
 
 ## The service nobody ordered
 
