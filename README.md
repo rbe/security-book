@@ -71,7 +71,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 - Chapter `simulating-attacks` covers planning, proof and report, but has no instructions for breaking in. Chapter `common-attacks` too explains attacks only as far as the defense needs it. The exercise of chapter `simulating-attacks` has not been played through in the lab yet.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now there are none.
 - The examples for OpenBSD (pf, httpd, WireGuard, CARP and pfsync) ran on OpenBSD 8.0 in virtual machines. The box "Tested with" at the start of a chapter always says what was tried and what was not.
-- The tests are in the `tests/` folder of each chapter and can be repeated (section [Test](#test)). Chapter `lab` has none, because they would need a computer with Proxmox VE.
+- The tests are in the `tests/` folder of each chapter and can be repeated (section [Run the tests](#run-the-tests)). Chapter `lab` has none, because they would need a computer with Proxmox VE.
 - The outputs of `nmap` and `ufw` in part II come from a copy of the office network made of network namespaces on Debian 13. Setup and measurement in chapter `wifi` were not tried on a real router.
 - The DNS filters and the browser extension (chapters `your-phone`, `what-others-know` and `wifi`) were not tried on real phones or a real router. DNSSEC validation and the blocklist in `unbound` ran on OpenBSD 8.0 with a practice zone.
 - The boxes "The same with nftables" ran on Debian 13 between simulated networks, and the basic rule set also with the tools of Alpine. A complete Alpine was not started.
@@ -91,7 +91,25 @@ Terms from all chapters, in English and German, are in `glossary`.
 - No lawyer has reviewed the legal sections (chapters `permission`, `data-protection`, `accounts-and-people`, `office-cloud`, `requirements`, `one-analysis`, `emergency`, `it-happened`, `helping-others`, `untrusted-input`, `web-proxy`, `online-shop` and `responding`).
 - Look again before every release: step 6 in [`prompts/book.md`](prompts/book.md) lists laws, periods, prices and versions that were changing in December 2026.
 
-## Build
+## Change a chapter or a program
+
+Two repositories belong to the book. This one is the source of everything. [security-book-examples](https://github.com/rbe/security-book-examples) holds the programs, configurations and commands that the chapters print, and it is generated: a change made there is lost with the next export.
+
+The whole way of a change, with chapter `vpn` as the example:
+
+1. Clone both repositories side by side. In this one, make a branch from the current `main`.
+2. Change the text in `chapters/vpn/content/vpn.md`. The code stands there too, in code blocks, and nowhere else. A whole file names itself in the first line of its block, for example `{on="fw, OpenBSD 8.0, iked" file="/etc/iked.conf"}`. [`prompts/book.md`](prompts/book.md#step-3-the-chapters) has the rules for the blocks.
+3. Change the tests in `chapters/vpn/tests/` if the chapter now promises something else. They read the code out of the chapter, so a changed command needs no second change there.
+4. Update the docs and prompts. [`CLAUDE.md`](CLAUDE.md) lists the files to go through.
+5. Run `make diagrams glossary check`, then `make links` and read where the references lead.
+6. [Build the book](#build-the-book) and look at the pages you changed.
+7. [Run the tests](#run-the-tests) of the chapter. Afterwards, correct its box "Tested with" and the section [State](#state) if they no longer say what was tried.
+8. Commit, push the branch and open a pull request.
+9. If code changed, [export it](#export-the-programs). That gives a second pull request, in `security-book-examples`. Merge the two right after each other.
+
+For a chapter that does not exist yet, start with [A new chapter](#a-new-chapter).
+
+## Build the book
 
 You need only `make` and [Podman](https://podman.io). All other tools (pandoc, XeLaTeX, `rsvg-convert`, Python, fonts) are in a container image that `Containerfile` describes. On macOS and Windows, Podman needs a running Linux machine: `podman machine init` once, then `podman machine start`.
 
@@ -107,18 +125,19 @@ $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
 $ make test LABEL=vpn  # run the tests of a chapter
+$ make export     # write the code of all chapters to build/examples/
 $ make image      # only build the image
 $ make help       # all targets
 $ make -j4        # everything, four files at the same time
 ```
 
-`make release` stops as long as marks are open.
+`make release` runs the check, stops as long as marks are open, and then builds everything. The results are only on your computer, in `build/`, which is not in Git. Nothing publishes them.
 
 The image is based on Ubuntu 26.04 LTS with the normal packages of this version. So the versions of pandoc and LaTeX stay the same, and Ubuntu only delivers fixes. To get them, delete the image and run `make image`. After every change to `Containerfile`, `make` builds a new image. `podman images` shows old images, `podman rmi` deletes them.
 
 With `make RUN=`, the tools installed on your machine are used instead.
 
-## Test
+## Run the tests
 
 Every chapter whose setup can be rebuilt has tests in `tests/`. They take commands, files and tables from the text of the chapter and compare the result with what stands there. This shows when a new version of OpenBSD or Debian changes something, or when somebody edits the text and damages a command.
 
@@ -129,21 +148,90 @@ $ make test                                    # all of them, which takes hours
 $ make test LABEL=vpn OPENBSD=8.1              # with another version of OpenBSD
 ```
 
-| File | Runs on |
-|---|---|
-| `debian.sh` | Debian 13 in a container, in which every computer of the office network is a network namespace |
-| `lab.sh` | the same container, plus `fw` with OpenBSD and, where needed, a Debian server as virtual machines |
-| `windows.ps1` | Windows 11 or Windows Server 2025 |
-| `macos.sh` | macOS 26 |
+| File | Runs on | Started by |
+|---|---|---|
+| `debian.sh` | Debian 13 in a container, in which every computer of the office network is a network namespace | `make test` |
+| `lab.sh` | the same container, plus `fw` with OpenBSD and, where needed, a Debian server as virtual machines | `make test` |
+| `windows.ps1` | Windows 11 or Windows Server 2025 | [by hand](#what-github-tests) |
+| `macos.sh` | macOS 26 | [by hand](#what-github-tests) |
 
-The comment at the start of each file says what it proves and what it does not. What your computer cannot check, for example IPv6 without a kernel that has it, is listed at the end as skipped. `debian.sh` and `lab.sh` change nothing on your computer. Their container needs `--privileged`, because it creates networks of its own. The first time, it downloads OpenBSD from the official server, checks the signature and installs it without questions. That takes some minutes with KVM, and about ten minutes without. The finished disks stay in `build/lab/`. This was tried on a Linux computer with x86-64, not on ARM and not on macOS. Behind a proxy, `PODMAN_OPTIONS` passes further options to the container, for example a certificate of your own.
+The comment at the start of each file says what it proves and what it does not. What your computer cannot check, for example IPv6 without a kernel that has it, is listed at the end as skipped.
 
-The files for Windows and macOS create accounts and change the firewall. Start them only on a computer that you throw away afterwards, for example on a test machine of GitHub:
+`debian.sh` and `lab.sh` change nothing on your computer. Their container needs `--privileged`, because it creates networks of its own. The first `make test` builds its image, which is larger than the one for the book. The first `lab.sh` downloads OpenBSD from the official server, checks the signature and installs it without questions. That takes some minutes with KVM, and about ten minutes without. The finished disks stay in `build/lab/`, and `make clean` deletes them too. This was tried on a Linux computer with x86-64, not on ARM and not on macOS. Behind a proxy, `PODMAN_OPTIONS` passes further options to the container, for example a certificate of your own.
+
+## Export the programs
+
+`make export` collects the code of all chapters in `build/examples/`: one folder per chapter, in it one per machine, a `commands.md` with commands and excerpts, and at the top the README and the license. With `EXAMPLES`, it also puts them into your clone of `security-book-examples`. Make a branch there first:
+
+```console
+$ git -C ../security-book-examples switch main
+$ git -C ../security-book-examples pull
+$ git -C ../security-book-examples switch -c my-change
+$ make export EXAMPLES=../security-book-examples
+```
+
+This replaces everything in the clone, so that a file that left the book leaves the repository too. At the end it lists what is different. An empty list means that the repository is up to date already. Otherwise look through the list, then commit it, push the branch and open a pull request that links the one of the book.
+
+- The target stops if the folder is not a clone of that repository or has changes that are not committed. It commits nothing itself.
+- If the chapter changes again during the review, export again after committing what is there.
+- Merge both pull requests right after each other. The book links every file to `main` of `security-book-examples`, and until both are merged, the link to a new file leads nowhere.
+- The README and the license over there are generated as well. Their sources are [`tools/export.py`](tools/export.py) and [`tools/examples-license.txt`](tools/examples-license.txt).
+
+## What GitHub tests
+
+Nothing by itself. Neither repository has a workflow, so a pull request shows no checks, and `make check` and `make test` on your own computer are the only ones. In this the book differs from [*Art of Coding*](https://github.com/rbe/software-development-book), whose programs GitHub tests after every change.
+
+| System | Chapters | Where the tests run |
+|---|---|---|
+| Linux, and OpenBSD in virtual machines | all that have `debian.sh` or `lab.sh` | on your computer, with `make test` |
+| Windows and macOS | `network-and-command-line`, `host-firewalls`, `workplaces`, `office-backup`, `monitoring` | on test machines of GitHub, with a temporary workflow |
+| no test | all others, among them `lab`, which needs Proxmox VE, and `simulating-attacks` | |
+
+The files for Windows and macOS create accounts and change the firewall. Start them only on a computer that you throw away afterwards. On Windows, that takes an administrator:
 
 ```console
 PS> ./tools/lab/run.ps1 -Label host-firewalls -Throwaway
 $ ./tools/lab/run.sh host-firewalls --throwaway
 ```
+
+The test machines of GitHub are such computers. When a command for Windows or macOS changes, put this file on your branch as `.github/workflows/tests.yml`, with the name of your branch and the chapters you need:
+
+```yaml
+name: Temporary tests
+on: {push: {branches: [my-change]}}
+permissions: {contents: read}
+jobs:
+  windows:
+    strategy: {fail-fast: false, matrix: {os: [windows-2025, windows-11-arm], label: [host-firewalls, workplaces]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/lab/run.ps1 -Label ${{ matrix.label }} -Throwaway
+        shell: pwsh
+  macos:
+    strategy: {fail-fast: false, matrix: {label: [host-firewalls, workplaces]}}
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/lab/run.sh ${{ matrix.label }} --throwaway
+```
+
+The push starts it, and the tab "Actions" shows the result. Remove the file before you open the pull request: test workflows do not stay in the repository.
+
+## When a job is red
+
+| What is red | What to do |
+|---|---|
+| `make check` | Each line names a file and what is wrong with it. For a figure or a glossary that is out of date, run `make diagrams glossary`. Change the source of a generated file, never the file |
+| The build stops at a reference | The label does not exist or fits several places. [Order, parts and numbers](#order-parts-and-numbers) shows how labels work |
+| `make test` | Look for `FAIL`. Below it stand what the chapter promises and what came out. If the chapter is wrong, correct its text. If the test is wrong, correct the test. Then run the whole test of the chapter again |
+| `make test` says that the chapter has no test for this machine | It has only `windows.ps1` and `macos.sh`, or none. See [What GitHub tests](#what-github-tests) |
+| A job of the temporary workflow | Its log has the same `FAIL` lines. Correct the chapter or the test and push again, which starts all jobs anew. If every job fails at once without having started, look at the billing settings of the GitHub account |
+| `make export` | It names the reason: the wrong folder, or changes in the clone that are not committed. Commit them or throw them away, then export again |
+
+A test that fails is never switched off to get a green result. If something cannot be checked, the box "Tested with" of the chapter says so.
 
 ## Structure
 
@@ -167,8 +255,9 @@ chapters/setting-up-pf/
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book can be rebuilt with, and the book plan `plan.md` |
-| `tools/` | What all chapters share: filter `book.lua` with `links.lua`, which makes every reference a link, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](#the-repository-with-the-code), with its MIT license |
+| `tools/` | What all chapters share: filter `book.lua` with `links.lua`, which makes every reference a link, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, and `export.py`, which writes the code of the chapters for [security-book-examples](#export-the-programs), with its MIT license |
 | `tools/lab/` | What the tests share: container image, virtual machines, comparisons |
+| `build/` | Results of the build and, in `build/lab/`, the disks of the tests. Not in Git |
 
 ### A new chapter
 
@@ -190,16 +279,6 @@ There is none right now. Ralf had it taken out on December 31, 2026, because the
 4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
 
 If the English chapter changes later, `make status` reports the German one as behind and names the command that shows the change.
-
-### The repository with the code
-
-[security-book-examples](https://github.com/rbe/security-book-examples) is generated from the chapters. After a change of code, export it into a clone with a branch of its own:
-
-```console
-$ make export EXAMPLES=../security-book-examples
-```
-
-This replaces everything in the clone, so that a file that left the book leaves the repository too, and lists what is different. Look through the list, then commit it. The target stops if the folder is not a clone of that repository or has changes that are not committed.
 
 ### Order, parts and numbers
 

@@ -589,7 +589,7 @@ Decided by Ralf:
 22. **Both books follow the same rules (31 December 2026):** what is decided for one book about how it is written holds for the other one too. The decisions for *Art of Coding* are in section 3 of [its plan](https://github.com/rbe/software-development-book/blob/main/prompts/plan.md). Where the two differ, the difference is put to Ralf.
 23. **Title (29 December 2026):** "IT Security in Germany".
 24. **Model chapter (28 December 2026):** @risks, with the marks and table borders Ralf asked for, is the model for the others.
-25. **Code in a repository of its own (28 December 2026):** all code of the book is in [security-book-examples](https://github.com/rbe/security-book-examples). It is generated from the chapters with `make export`, which also removes what is no longer in the book, and changes arrive there as pull requests.
+25. **Code in a repository of its own (28 December 2026):** all code of the book is in [security-book-examples](https://github.com/rbe/security-book-examples). It is generated from the chapters with `make export`, which also removes what is no longer in the book, and changes arrive there as pull requests. [The README](../README.md#change-a-chapter-or-a-program) describes the whole way from a changed chapter to both merged pull requests, under the same six headings as the one of *Art of Coding* (1 January 2027).
 26. **Tests in the repository (28 December 2026):** every chapter whose setup can be tested has its scripts in its folder.
 27. **Prompts (23 December 2026):** the book can be made again with the prompts in this repository. Only the latest version of each is kept.
 28. **Build (23 December 2026):** all tools run in a Podman container on the latest LTS release of Linux, without snapshots.
@@ -601,7 +601,7 @@ Decided by Ralf:
 34. **What was not checked is said openly (22 December 2026):** no lawyer reviewed the legal parts, and the YubiKey commands were only compared with the manuals.
 35. **Nothing is marked as skippable (31 December 2026):** every topic counts, as in *Art of Coding*. This replaces the notes "You can skip this on a first reading" of 23 December 2026. The section on using a YubiKey in @keys-and-certificates says that it needs a device.
 36. **Glossary of a part (24 December 2026):** the PDF of a single part ends with an unnumbered glossary of its own terms.
-37. **Publication (22 December 2026):** private use first, maybe published later.
+37. **Publication (22 December 2026):** private use first, maybe published later. All repositories of both books are public since 1 January 2027, so their links lead somewhere for every reader.
 
 38. **Long files in pieces (31 December 2026):** a program or a configuration is shown in pieces of about 15 lines, each with an explanation, as in *Art of Coding*. Blocks of a different kind have text between them.
 39. **File name in the mark (31 December 2026):** the mark beside a block that belongs to a file shows its name.
@@ -623,7 +623,6 @@ Chosen while writing. The book follows them, and Ralf can still change them:
 Open:
 
 - **License of the text:** neither book has one.
-- **Private repositories:** this repository, `security-book-examples` and the one of *Art of Coding* are private. The book links to them, so they must be public before it is published.
 
 ## 4. Tools
 
