@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @cryptography, @common-attacks and @host-firewalls. For the exercise you need a Windows computer or a Mac with administrator rights and an empty USB stick.
 
-> **Tested with:** The commands in section @windows-workplaces for accounts, virus protection and measuring ran on Windows 11 Enterprise (build 26200), those for BitLocker on a virtual disk there instead of the USB stick, `winget upgrade` on Windows Server 2025. The commands for the Mac ran on macOS 26, except for `fdesetup changerecovery`. Not tried out: device management for phones, device encryption in Windows Home, administrator protection, and the Office rule with a real macro. These parts follow the makers' documentation. The commands for the version of the system and for the screen lock have not run yet, and nobody waited ten minutes in front of a screen.
+> **Tested with:** The commands in section @windows-workplaces for accounts, the version, the screen lock, virus protection and measuring ran on Windows 11 Enterprise (build 26200), those for BitLocker on a virtual disk there instead of the USB stick, `winget upgrade` on Windows Server 2025. The commands for the Mac ran on macOS 26, except for `fdesetup changerecovery`. Not tried out: device management for phones, device encryption in Windows Home, administrator protection, and the Office rule with a real macro. These parts follow the makers' documentation. The screen lock was set and read, but nobody waited ten minutes in front of a screen.
 
 ## A tour with a clipboard
 

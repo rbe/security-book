@@ -4,7 +4,7 @@
 
 **Prerequisites:** Chapters @network-and-command-line and @nmap. For the exercise you need your own computer and a second device in the same network.
 
-> **Tested with:** The commands for Windows ran in December 2026 on Windows 11 (25H2) and Windows Server 2025, those for macOS on macOS 26. The effect of the rules on Windows was not measured from a second computer. The rules for `ping` and for the Windows workplaces were compared with Microsoft's documentation and have not run yet.
+> **Tested with:** The commands for Windows ran in January 2027 on Windows 11 (25H2) and Windows Server 2025, those for macOS on macOS 26. The effect of the rules on Windows was not measured from a second computer.
 
 ## Two desks away
 

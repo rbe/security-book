@@ -79,12 +79,11 @@ Everything is done on the reader's own computer, phone and accounts, without the
 ## Take care
 Say at the end of the chapter what was tested. In the first edition:
 
-- The Windows commands for accounts, virus protection and measuring ran on Windows 11 Enterprise,
+- The Windows commands for accounts, version, screen lock, virus protection and measuring ran on Windows 11 Enterprise,
   those for BitLocker on a virtual disk instead of a USB stick, `winget upgrade` on Windows Server
   2025. Not tried: device encryption in Windows Home, Administratorschutz, the Office rule with a
   real macro.
 - The commands for the Mac ran on macOS 26 on a test machine.
-- The registry commands for version and screen lock have not run yet.
 - Check the dates of Windows versions again before every release.
 - Email is in chapter @office-email, leaving staff and old devices are in chapter @accounts-and-people.
 - Work profiles and managed Apple accounts come from the documentation of Google, Apple and the BSI.
