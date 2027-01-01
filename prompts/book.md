@@ -260,7 +260,7 @@ office, without the lab.
 | OpenBSD | 8.0 | `lab.sh`: pf, httpd, WireGuard, anchors, VLANs, CARP and pfsync in virtual machines, scanned with nmap from every zone |
 | Proxmox VE | 9.3 | the `qm` commands, inside a virtual machine |
 | Debian | 13 | `debian.sh` and `lab.sh`: everything on Linux, in a copy of the lab network |
-| Windows | 11 (25H2) and Server 2025 | `windows.ps1` on GitHub's test machines. A temporary workflow is allowed; remove it afterwards |
+| Windows | 11 (25H2) and Server 2025 | `windows.ps1` on GitHub's test machines. A temporary workflow is allowed; remove it afterwards. [What GitHub tests](../README.md#what-github-tests) shows it |
 | macOS | 26 | `macos.sh`, the same |
 
 Every chapter whose setup can be tested has its tests in `chapters/LABEL/tests/`. Step 2 says how
@@ -429,8 +429,11 @@ from one repository. It starts empty, except for `prompts/`, which holds the pla
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
 2. Write the Python helpers for figures, glossary, checks and translation, and what the tests share.
-3. Write `README.md`: topics with their chapters, state of the book, how to build and test, how to edit
-   figures and glossary, how to translate, what each folder holds.
+3. Write `README.md`: topics with their chapters, state of the book, then the way of a change for somebody who
+   opens the repository for the first time, then what each folder holds, how to edit figures and glossary and how to translate.
+   The way of a change has six sections with the same headings in the same order as in *Art of Coding*: "Change a chapter or a
+   program", "Build the book", "Run the tests", "Export the programs", "What GitHub tests", "When a job is red". They say
+   only what the Makefile and the tools really do, also where GitHub tests nothing.
 
 Tools: GNU make, pandoc 3, Python 3 (standard library only), XeLaTeX, `rsvg-convert`
 (librsvg), the DejaVu fonts and Liberation Sans (it stands in for Helvetica in the figures).
@@ -612,7 +615,8 @@ when a file is out of date.
 `make export` writes the code of all chapters to `build/examples`, the content of `rbe/security-book-examples`.
 It takes the English text of a chapter. Several blocks for the same file on the same machine are its pieces and are
 joined with an empty line, as `block` in `tools/lab/check.sh` does it for the tests. `tools/examples-license.txt`
-becomes the `LICENSE` of that repository.
+becomes the `LICENSE` of that repository. The script also writes its README, which says that the repository is generated, links to the
+README of the book for the way of a change, and lists the files of every chapter.
 
 `make export EXAMPLES=../security-book-examples` also puts it into a clone. It removes every file that Git knows there before it copies the
 new ones, because a file that left the book must leave the repository too. It stops if the folder is not a clone of that repository or
