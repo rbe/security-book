@@ -125,7 +125,8 @@ $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
 $ make test LABEL=vpn  # run the tests of a chapter
-$ make export     # write the code of all chapters to build/examples/
+$ make code       # generate the programs of all chapters in build/code/
+$ make export EXAMPLES=../security-book-examples  # the same, and update this clone of the repository
 $ make image      # only build the image
 $ make help       # all targets
 $ make -j4        # everything, four files at the same time
@@ -161,7 +162,9 @@ The comment at the start of each file says what it proves and what it does not. 
 
 ## Export the programs
 
-`make export` collects the code of all chapters in `build/examples/`: one folder per chapter, in it one per machine, a `commands.md` with commands and excerpts, and at the top the README and the license. With `EXAMPLES`, it also puts them into your clone of `security-book-examples`. Make a branch there first:
+`make code` generates the programs of all chapters in `build/code/`: one folder per chapter, in it one per machine, a `commands.md` with commands and excerpts, and at the top the README and the license. It changes nothing else, so use it to look at the result.
+
+`make export` runs `make code` and then makes your clone of `security-book-examples` the same as `build/code/`. Make a branch there first:
 
 ```console
 $ git -C ../security-book-examples switch main
@@ -170,9 +173,9 @@ $ git -C ../security-book-examples switch -c my-change
 $ make export EXAMPLES=../security-book-examples
 ```
 
-This replaces everything in the clone, so that a file that left the book leaves the repository too. At the end it lists what is different. An empty list means that the repository is up to date already. Otherwise look through the list, then commit it, push the branch and open a pull request that links the one of the book.
+New and changed files are copied, and files that left the book are removed, so nothing has to be deleted by hand. At the end it lists what is different. An empty list means that the clone is up to date already. Otherwise look through the list, then commit it, push the branch and open a pull request that links the one of the book.
 
-- The target stops if the folder is not a clone of that repository or has changes that are not committed. It commits nothing itself.
+- The target stops without changing anything if `EXAMPLES` is missing, or if the folder is not a clone of that repository or has changes that are not committed. It commits nothing itself.
 - If the chapter changes again during the review, export again after committing what is there.
 - Merge both pull requests right after each other. The book links every file to `main` of `security-book-examples`, and until both are merged, the link to a new file leads nowhere.
 - The README and the license over there are generated as well. Their sources are [`tools/export.py`](tools/export.py) and [`tools/examples-license.txt`](tools/examples-license.txt).
@@ -229,7 +232,7 @@ The push starts it, and the tab "Actions" shows the result. Remove the file befo
 | `make test` | Look for `FAIL`. Below it stand what the chapter promises and what came out. If the chapter is wrong, correct its text. If the test is wrong, correct the test. Then run the whole test of the chapter again |
 | `make test` says that the chapter has no test for this machine | It has only `windows.ps1` and `macos.sh`, or none. See [What GitHub tests](#what-github-tests) |
 | A job of the temporary workflow | Its log has the same `FAIL` lines. Correct the chapter or the test and push again, which starts all jobs anew. If every job fails at once without having started, look at the billing settings of the GitHub account |
-| `make export` | It names the reason: the wrong folder, or changes in the clone that are not committed. Commit them or throw them away, then export again |
+| `make export` | It names the reason: no folder, the wrong one, or changes in the clone that are not committed. Commit them or throw them away, then export again |
 
 A test that fails is never switched off to get a green result. If something cannot be checked, the box "Tested with" of the chapter says so.
 

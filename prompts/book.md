@@ -500,7 +500,8 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `open-marks` | lists open `[CHECK` marks |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` for the editions in `LANGS` |
 | `glossary` | rebuilds chapter @glossary in every edition and checks its terms |
-| `export` | writes the code of all chapters to `build/examples`. With `EXAMPLES=FOLDER`, also into a clone of `rbe/security-book-examples` |
+| `code` | generates the programs of all chapters in `build/code`, and nothing else |
+| `export EXAMPLES=FOLDER` | runs `code`, then makes this clone of `rbe/security-book-examples` the same as `build/code`, and removes files that left the book. Without `EXAMPLES`, it stops and says what to type |
 | `release` | `check`, then stops at open marks and, with `de` in `LANGS`, at missing or old translations, then `all` |
 | `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
@@ -612,15 +613,15 @@ With `CHECK=1` in the environment, `glossary.py` and the diagram scripts write n
 when a file is out of date.
 
 ## tools/export.py
-`make export` writes the code of all chapters to `build/examples`, the content of `rbe/security-book-examples`.
+`make code` writes the code of all chapters to `build/code`, the content of `rbe/security-book-examples`.
 It takes the English text of a chapter. Several blocks for the same file on the same machine are its pieces and are
 joined with an empty line, as `block` in `tools/lab/check.sh` does it for the tests. `tools/examples-license.txt`
 becomes the `LICENSE` of that repository. The script also writes its README, which says that the repository is generated, links to the
 README of the book for the way of a change, and lists the files of every chapter.
 
-`make export EXAMPLES=../security-book-examples` also puts it into a clone. It removes every file that Git knows there before it copies the
-new ones, because a file that left the book must leave the repository too. It stops if the folder is not a clone of that repository or
-has changes that are not committed, and it shows the differences at the end. It commits nothing.
+`make export EXAMPLES=../security-book-examples` runs `make code` and puts the result into a clone. It removes every file that Git knows there and that is
+no longer generated, because a file that left the book must leave the repository too. First of all, it stops if the folder is not the top
+of a clone of that repository or has changes that are not committed. It shows the differences at the end. It commits nothing.
 
 ## tools/translation.py
 The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
@@ -769,7 +770,7 @@ configuration, a log or an output has a label too. A form, a letter or a mail ha
 
 If a block is a whole file, it also names the file: ` ```text {on="fw, OpenBSD 8.0, pf" file="/etc/pf.conf"} `.
 The mark shows the last part of this name, and it leads to the file in the repository with the code. The text
-names the full path where the reader has to create the file. `make export` uses the name too: all code of the book
+names the full path where the reader has to create the file. `make code` uses the name too: all code of the book
 is available in the repository `rbe/security-book-examples`, one folder per chapter, one per machine, and
 `commands.md` for commands and excerpts. The chapters are the source. Nothing is edited over there.
 
