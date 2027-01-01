@@ -10,7 +10,8 @@ Set-Alias restic (Get-ChildItem "$env:TEMP\restic\*.exe").FullName
 
 New-Item -ItemType Directory C:\Projects\North, C:\disk | Out-Null
 1..5 | ForEach-Object { "Plan $_" | Set-Content "C:\Projects\North\plan$_.txt" }
-. ([scriptblock]::Create((Commands '$env:RESTIC_REPOSITORY').Replace('E:\', 'C:\disk\')))
+$weekly = (Commands 'net use \\nas\office /user') -split "`n"
+. ([scriptblock]::Create(($weekly | Where-Object { $_ -like '$env:RESTIC_REPOSITORY*' }).Replace('E:\', 'C:\disk\')))
 $env:RESTIC_PASSWORD = 'test'
 Has 'a new repository' 'created restic repository' { restic init }
 $open = [IO.File]::Open('C:\Projects\North\plan1.txt', 'Open', 'ReadWrite', 'None')
@@ -26,7 +27,6 @@ Has 'restic diff' '-\s+/C/Projects/North/plan5.txt' { restic diff $snapshots[-2]
 Has 'restic restore' 'Restored' { restic restore $snapshots[-2].short_id --target C:\restored }
 Is 'the drive is a folder' 'Plan 5' { Get-Content C:\restored\C\Projects\North\plan5.txt }
 Has 'the check' 'no errors were found' { restic check --read-data-subset=5% }
-$weekly = (Commands 'net use \\nas\office /user') -split "`n"
 Works 'removing old versions' ([scriptblock]::Create(($weekly | Where-Object { $_ -like 'restic forget*' })))
 
 # A share on this computer stands for the NAS that is the file server
